@@ -16,7 +16,19 @@ normalize = lambda value: re.sub(r'\s+', '', value)
 answer_doc = fitz.open(ROOT / 'public/exams/national-2025-answers.pdf')
 answer_text = '\n'.join(page.get_text(sort=True) for page in answer_doc)
 
-for subject_id, name in [('law', '행정법총론'), ('admin', '행정학개론')]:
+key = json.loads((ROOT / 'data/official-answer-keys.json').read_text())
+subjects = {'law': '행정법총론', 'admin': '행정학개론', 'korean': '국어', 'english': '영어'}
+for subject_id, name in subjects.items():
+    matches = [line.split()[3:] for line in answer_text.splitlines()
+               if line.split()[1:3] == [name, key['booklet']]]
+    # Reject ambiguous rows and unusual answers for manual review.
+    assert len(matches) == 1 and len(matches[0]) == 20, name
+    assert all(n in ('1', '2', '3', '4') for n in matches[0]), name
+    answers = list(map(int, matches[0]))
+    assert answers == key['answers'][subject_id], name
+    if subject_id in ('korean', 'english'):
+        print(f'{name}: 최종정답 20개 일치 (문제지 미확보)')
+        continue
     doc = fitz.open(ROOT / f'public/exams/national-2025-{subject_id}.pdf')
     columns = []
     for page in doc:
@@ -25,8 +37,6 @@ for subject_id, name in [('law', '행정법총론'), ('admin', '행정학개론'
             columns.append(page.get_text(clip=fitz.Rect(*box), sort=True))
     parts = re.split(r'(?m)^\s*(\d{1,2})\.\s+', '\n'.join(columns))
     assert len(parts) == 41
-    keyline = next(line for line in answer_text.splitlines() if name in line)
-    answers = [int(n) for n in re.findall(r'\b[1-4]\b', keyline.split('나')[-1])]
     paper = [q for q in rows if q['subjectId'] == subject_id]
     assert len(paper) == 20
     for i, q in enumerate(paper):

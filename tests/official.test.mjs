@@ -73,3 +73,11 @@ test('official wrong answers flow into scheduled review and weakness analysis', 
   assert.equal(unit.wrong,1);
   assert.equal(unit.accuracy,0);
 });
+
+test('2025 national final key has 20 answers for each target subject', () => {
+  assert.deepEqual(Object.keys(key.answers).sort(), ['admin','english','korean','law']);
+  for (const answers of Object.values(key.answers)) {
+    assert.equal(answers.length, 20);
+    assert.ok(answers.every(n => [1,2,3,4].includes(n)));
+  }
+});
