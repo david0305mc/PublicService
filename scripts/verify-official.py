@@ -1,0 +1,42 @@
+"""Optional content audit: pip install pymupdf; python scripts/verify-official.py.
+
+Compare question and option text against the bundled official PDFs, ignoring
+only whitespace (web line reflow), and compare all answers with the final PDF.
+No network access or source modifications are performed.
+"""
+import json
+import re
+from pathlib import Path
+import fitz
+
+ROOT = Path(__file__).resolve().parent.parent
+source = (ROOT / 'src/official-questions.js').read_text()
+rows = json.loads(source.split('export const OFFICIAL_QUESTIONS = ', 1)[1].rstrip().removesuffix(';'))
+normalize = lambda value: re.sub(r'\s+', '', value)
+answer_doc = fitz.open(ROOT / 'public/exams/national-2025-answers.pdf')
+answer_text = '\n'.join(page.get_text(sort=True) for page in answer_doc)
+
+for subject_id, name in [('law', '행정법총론'), ('admin', '행정학개론')]:
+    doc = fitz.open(ROOT / f'public/exams/national-2025-{subject_id}.pdf')
+    columns = []
+    for page in doc:
+        for box in [(0, 45, page.rect.width / 2, page.rect.height),
+                    (page.rect.width / 2, 45, page.rect.width, page.rect.height)]:
+            columns.append(page.get_text(clip=fitz.Rect(*box), sort=True))
+    parts = re.split(r'(?m)^\s*(\d{1,2})\.\s+', '\n'.join(columns))
+    assert len(parts) == 41
+    keyline = next(line for line in answer_text.splitlines() if name in line)
+    answers = [int(n) for n in re.findall(r'\b[1-4]\b', keyline.split('나')[-1])]
+    paper = [q for q in rows if q['subjectId'] == subject_id]
+    assert len(paper) == 20
+    for i, q in enumerate(paper):
+        assert q['number'] == i + 1
+        text = parts[2 * i + 2]
+        segments = re.split('[①②③④]', text)
+        assert len(segments) == 5
+        assert normalize(q['prompt']) == normalize(segments[0]), q['id']
+        for actual, expected in zip(q['options'], segments[1:]):
+            assert normalize(actual) == normalize(expected), q['id']
+        assert q['answer'] + 1 == answers[i], q['id']
+    print(f'{name}: 20문항 원문·보기·최종정답 일치')
+print('공식 PDF 대조 완료: 40문항')
