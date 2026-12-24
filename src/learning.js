@@ -30,7 +30,7 @@ export function loadState(storage) {
 }
 export function activeSubjects(state, tracks, subjects) {
   const track = tracks.find(t => t.id === state.settings.trackId && t.available) || tracks[0];
-  const ids = [...track.subjectIds, ...(state.settings.year < 2027 ? track.legacySubjectIds || [] : [])];
+  const ids = track.subjectIds;
   return subjects.filter(s => ids.includes(s.id));
 }
 export function dueQuestions(state, questions, today = dayKey()) {

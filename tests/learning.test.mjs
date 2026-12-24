@@ -26,7 +26,7 @@ test('sure correct responses advance intervals, errors reset the interval', () =
   assert.equal(state.progress[q.id].due, '2027-01-22');
 });
 test('daily plan prioritizes overdue reviews and balances new subjects', () => {
-  const pool = SAMPLE_QUESTIONS.filter(q => q.subjectId !== 'history');
+  const pool = SAMPLE_QUESTIONS;
   let state = initialState();
   state.settings.dailyGoal = 5;
   assert.equal(new Set(dailyPlan(state, pool, today).slice(0,4).map(q => q.subjectId)).size, 4);
@@ -47,11 +47,13 @@ test('daily completion counts unique questions, accuracy counts attempts, streak
   assert.equal(stats.streak, 2);
   assert.equal(addDays('2026-12-31',1), '2027-01-01');
 });
-test('2027 curriculum excludes history; 2026 includes it without deleting records', () => {
+test('all exam years offer only the four general administration subjects', () => {
   const state = initialState();
-  assert.ok(!activeSubjects(state, TRACKS, SUBJECTS).some(s => s.id === 'history'));
-  state.settings.year = 2026;
-  assert.ok(activeSubjects(state, TRACKS, SUBJECTS).some(s => s.id === 'history'));
+  for (const year of [2026, 2027, 2028]) {
+    state.settings.year = year;
+    assert.deepEqual(activeSubjects(state, TRACKS, SUBJECTS).map(s => s.id), ['korean','english','law','admin']);
+  }
+  assert.equal(QUESTIONS.some(q => q.subjectId === 'history'), false);
 });
 test('corrupt storage resets gracefully, persisted records round-trip', () => {
   assert.deepEqual(loadState({ getItem: () => '{bad' }), initialState());
@@ -84,9 +86,9 @@ test('invalid answers do not mutate records', () => {
 });
 test('daily goal ignores attempts outside the currently selected curriculum', () => {
   let state = initialState();
-  const history = QUESTIONS.find(q => q.subjectId === 'history');
+  const history = { ...q, id: 'hi-01', subjectId: 'history', answer: 1 };
   state = applyAnswer(state, history, history.answer, 'sure', today);
-  const pool = QUESTIONS.filter(q => q.subjectId !== 'history');
+  const pool = QUESTIONS;
   assert.equal(dailyPlan(state, pool, today).length, 10);
   assert.equal(summary(state, pool, today).todayCount, 0);
 });

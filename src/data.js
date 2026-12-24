@@ -2,7 +2,7 @@ import { OFFICIAL_QUESTIONS } from './official-questions.js';
 
 // Tracks reference shared subjects; adding a track does not require a new UI.
 export const TRACKS = [
-  { id: 'general-admin-9', name: '일반행정', grade: '9급', available: true, subjectIds: ['korean', 'english', 'law', 'admin'], legacySubjectIds: ['history'] },
+  { id: 'general-admin-9', name: '일반행정', grade: '9급', available: true, subjectIds: ['korean', 'english', 'law', 'admin'] },
   { id: 'education-admin-9', name: '교육행정', grade: '9급', available: false, subjectIds: ['korean', 'english', 'law', 'education'] },
   { id: 'tax-9', name: '세무', grade: '9급', available: false, subjectIds: ['korean', 'english', 'tax', 'accounting'] },
 ];
@@ -12,7 +12,6 @@ export const SUBJECTS = [
   { id: 'english', name: '영어', short: '영', color: '#b48a45', tint: '#fcf5e9', description: '하루하루 쌓이는 언어 감각', icon: 'language' },
   { id: 'law', name: '행정법총론', short: '법', color: '#8571b1', tint: '#f2eef9', description: '개념에서 사례까지 차근차근', icon: 'scale' },
   { id: 'admin', name: '행정학개론', short: '행', color: '#438c79', tint: '#eaf5ef', description: '흐름으로 이해하는 행정', icon: 'building' },
-  { id: 'history', name: '한국사', short: '사', color: '#bd745b', tint: '#fcf0eb', description: '시대의 맥락을 연결하는 공부', icon: 'history' },
 ];
 
 const q = (id, subjectId, unit, prompt, options, answer, explanation) => ({ id, subjectId, unit, prompt, options, answer, explanation, kind: 'sample', source: '공:부 자체 제작 학습 예제', year: null });
@@ -50,10 +49,6 @@ export const SAMPLE_QUESTIONS = [
   q('ad-06','admin','정책학','정책의제 설정에 관한 설명으로 가장 적절한 것은?', ['정책의 효과만 사후 측정하는 단계이다.','사회문제가 정부의 공식적인 검토 대상으로 채택되는 과정이다.','예산을 집행하는 회계 절차만 뜻한다.','이미 종료된 정책의 기록을 폐기하는 과정이다.'],1,'정책의제 설정은 여러 사회문제 가운데 정부가 해결을 위해 공식적으로 검토할 문제를 선택하는 과정입니다.'),
   q('ad-07','admin','조직론','분권화의 일반적인 장점으로 가장 적절한 것은?', ['모든 의사결정의 최고관리자 독점','현장 정보의 활용 제한','현장 상황에 대한 신속하고 유연한 대응','하위 조직의 자율성 제거'],2,'분권화는 하위 조직에 의사결정 권한을 배분하여 현장 정보의 활용과 신속한 대응, 자율성과 책임성 향상에 기여할 수 있습니다.'),
   q('ad-08','admin','행정학의 기초','행정의 책임성을 높이는 방안으로 가장 적절한 것은?', ['정책 결정 과정의 일괄 비공개','외부 감시의 전면 차단','성과 정보의 의도적 누락','정보 공개와 시민의 감시·참여 확대'],3,'정보 공개와 시민의 감시·참여는 행정의 투명성을 높이고 행정기관이 자신의 결정과 결과를 설명하도록 하여 책임성을 강화할 수 있습니다.'),
-  q('hi-01','history','조선','훈민정음 창제를 주도한 왕은?', ['태조','세종','정조','고종'],1,'세종은 훈민정음 창제를 주도하였으며, 1446년에 훈민정음이 반포되었습니다.'),
-  q('hi-02','history','고려','고려를 건국한 인물은?', ['궁예','견훤','왕건','이성계'],2,'왕건은 918년에 고려를 건국했습니다.'),
-  q('hi-03','history','근현대','3·1 운동이 일어난 해는?', ['1919년','1905년','1945년','1950년'],0,'3·1 운동은 1919년 3월 1일을 기점으로 전개된 독립운동입니다.'),
-  q('hi-04','history','조선','조선 후기 수원 화성 건설을 추진한 왕은?', ['태종','광해군','영조','정조'],3,'정조는 수원 화성 건설을 추진하였으며, 화성은 1796년에 완공되었습니다.'),
 ];
 
 export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS];
