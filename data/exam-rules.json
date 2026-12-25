@@ -52,5 +52,90 @@
     90,
     100,
     110
-  ]
+  ],
+  "programs": [
+    {
+      "id": "civil-service",
+      "name": "공무원 시험",
+      "status": "available"
+    },
+    {
+      "id": "hann",
+      "name": "한국사능력검정시험",
+      "status": "available"
+    },
+    {
+      "id": "realtor",
+      "name": "공인중개사",
+      "status": "preparing"
+    },
+    {
+      "id": "social-worker",
+      "name": "사회복지사 1급",
+      "status": "preparing"
+    },
+    {
+      "id": "electrical-engineer",
+      "name": "전기기사",
+      "status": "preparing"
+    },
+    {
+      "id": "industrial-safety",
+      "name": "산업안전기사",
+      "status": "preparing"
+    },
+    {
+      "id": "electrical-craftsman",
+      "name": "전기기능사",
+      "status": "preparing"
+    }
+  ],
+  "profiles": {
+    "civil-choice": {
+      "programId": "civil-service",
+      "optionCount": 4,
+      "questionsPerSubject": 20,
+      "subjectCounts": [
+        4,
+        5
+      ],
+      "scoreMode": "normalized",
+      "maxPoints": 100,
+      "allowedMinutes": [
+        80,
+        90,
+        100,
+        110
+      ]
+    },
+    "hann-advanced": {
+      "programId": "hann",
+      "optionCount": 5,
+      "questionsPerSubject": 50,
+      "subjectCounts": [
+        1
+      ],
+      "scoreMode": "points",
+      "maxPoints": 100,
+      "allowedMinutes": [
+        80
+      ],
+      "minutes": 80,
+      "awards": [
+        {
+          "minimum": 80,
+          "label": "1급"
+        },
+        {
+          "minimum": 70,
+          "label": "2급"
+        },
+        {
+          "minimum": 60,
+          "label": "3급"
+        }
+      ],
+      "sourceUrl": "https://www.historyexam.go.kr/web/info/introduce/outline"
+    }
+  }
 }

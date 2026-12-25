@@ -39,8 +39,8 @@ function select(q) {
     <p>출제 당시 정답 ${keyLabel(officialKey(q))} · 버전 ${q.revision||0}
     ${q.sourceUrl?`<a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">문제</a> · <a href="${esc(q.answerSourceUrl)}" target="_blank" rel="noopener">최종정답</a>`:''}</p>
     <form id="revise">${field('unit','단원',q.unit)}${area('explanation','해설',q.explanation)}
-    ${Array.from({length:4},(_,i)=>area('note'+i,(i+1)+'번 근거',notes[q.id][i]||'',notes[q.id].length>0)).join('')}
-    <label>현행 판정<select name="answer">${[['','미검토'],['skip','채점 제외'],...[0,1,2,3].map(i=>[i,(i+1)+'번'])].map(([v,t])=>option(v,t,r?r.answer??'skip':'')).join('')}</select></label>
+    ${Array.from({length:q.options.length},(_,i)=>area('note'+i,(i+1)+'번 근거',notes[q.id][i]||'',notes[q.id].length>0)).join('')}
+    <label>현행 판정<select name="answer">${[['','미검토'],['skip','채점 제외'],...q.options.map((_,i)=>[i,(i+1)+'번'])].map(([v,t])=>option(v,t,r?r.answer??'skip':'')).join('')}</select></label>
     ${field('checked','검토일',r?.checked,'date',false)}${field('url','법령·판례 근거 URL',r?.url,'url',false)}
     ${area('basis','변경 전후 비교 및 근거',r?.basis,false)}
     ${field('reason','이 버전의 수정 사유')}
@@ -60,7 +60,7 @@ function select(q) {
     const review=d.answer===''?null:{answer:d.answer==='skip'?null:Number(d.answer),url:d.url,checked:d.checked,basis:d.basis};
     try {
       if(review&&(!d.url||!d.checked||!d.basis.trim())) throw Error('현행 판정에는 근거 주소, 검토일, 설명이 필요합니다.');
-      const record={id:q.id,revision:q.revision||0,review,unit:d.unit,explanation:d.explanation,choiceNotes:[0,1,2,3].map(i=>d['note'+i])};
+      const record={id:q.id,revision:q.revision||0,review,unit:d.unit,explanation:d.explanation,choiceNotes:q.options.map((_,i)=>d['note'+i])};
       if(record.choiceNotes.every(n=>!n.trim())) record.choiceNotes=[];
       else if(record.choiceNotes.some(n=>!n.trim())) throw Error('선지별 근거를 추가할 때는 네 칸을 모두 입력하세요.');
       await api('admin/save',{items:[record],verified:true,reason:d.reason});
@@ -106,10 +106,10 @@ function prepareImport(){
 }
 function audit() {
   const rows=JSON.parse($('draft').value);
-  const key=readKey($('answer-key').value);
-  if(!Array.isArray(rows)||!rows.length||rows.length>40||new Set(rows.map(r=>r.number)).size!==rows.length)throw Error('문항 수 또는 중복 번호를 확인하세요.');
+  const key=readKey($('answer-key').value,document.querySelector('[name=examType]').value==='hann'?5:4);
+  if(!Array.isArray(rows)||!rows.length||rows.length>100||new Set(rows.map(r=>r.number)).size!==rows.length)throw Error('문항 수 또는 중복 번호를 확인하세요.');
   for(const r of rows) {
-    if(!Number.isInteger(r.number)||r.number<1||key[r.number-1]===undefined||r.answer!==key[r.number-1]||r.options?.length!==4)
+    if(!Number.isInteger(r.number)||r.number<1||key[r.number-1]===undefined||r.answer!==key[r.number-1]||![4,5].includes(r.options?.length))
       throw Error(r.number+'번 문항 번호·정답·보기 수를 확인하세요.');
     if(![r.prompt,...r.options].every(s=>typeof s==='string'&&s.trim()))throw Error(r.number+'번 본문과 보기를 확인하세요.');
   }
@@ -117,7 +117,7 @@ function audit() {
   return rows;
 }
 $('parse').onclick=()=>{
-  const key=readKey($('answer-key').value);
+  const key=readKey($('answer-key').value,document.querySelector('[name=examType]').value==='hann'?5:4);
   const rows=extractRows($('raw').value);
   if($('draft').value&&!confirm('작성 중인 초안을 교체할까요?'))return;
   $('draft').value=JSON.stringify(rows.map(r=>({...r,answer:key[r.number-1]??null})),null,2);
@@ -132,8 +132,8 @@ $('register').onsubmit=async e=>{
     const examId='added-'+d.examType+'-'+d.examDate+'-'+booklet;
     const items=audit().map(r=>({...r,...d,examId,id:examId+'-'+d.subjectId+'-'+r.number,revision:-1,year:Number(d.examDate.slice(0,4)),examName:exams[d.examType],review:null}));
     for(const r of items){
-      if(r.choiceNotes?.length!==4 || ![r.unit,r.explanation,...r.choiceNotes].every(v=>typeof v==='string'&&v.trim())){
-        throw Error(r.number+'번 단원과 해설, 선지별 근거 4개를 확인하세요.');
+      if(r.choiceNotes?.length!==r.options.length || ![r.unit,r.explanation,...r.choiceNotes].every(v=>typeof v==='string'&&v.trim())){
+        throw Error(r.number+'번 단원과 해설, 선지별 근거를 확인하세요.');
       }
     }
     await api('admin/save',{items,verified:true,reason:'최종정답 대조 후 신규 등록'});

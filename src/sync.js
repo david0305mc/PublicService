@@ -50,13 +50,16 @@ export function mergeProgress(local,remote) {
     const fallback=remote.settings[field]===settings[field] ? local : remote;
     settings[field]=winner('setting:'+field,fallback).settings[field];
   }
+  if(local.session||local.mock&&!local.mock.finished)for(const key of ['programId','trackId','targetScore','targetDate','year'])settings[key]=local.settings[key];
   const keys=new Set([...local.bookmarks,...remote.bookmarks,...[...Object.keys(local.edits),...Object.keys(remote.edits)]
     .filter(k=>k.startsWith('star:')).map(k=>k.slice(5))]);
   const bookmarks=[...keys].sort().filter(id=>winner('star:'+id,local.bookmarks.includes(id)?local:remote).bookmarks.includes(id));
   const latest = m=>m?.finished ? m.finishedAt || Date.parse(m.finished) : 0;
   const recent=remote.handoffAt>local.handoffAt?remote:local;
   const mock=latest(remote.mock)>latest(local.mock) ? remote.mock : local.mock;
-  return {...initialState(), settings, edits, ...mergeHistory(local,remote), bookmarks,
+  const studySpaces={...remote.studySpaces,...local.studySpaces};
+  for(const [id,space]of Object.entries(remote.studySpaces||{}))if(space.updatedAt>(studySpaces[id]?.updatedAt||0))studySpaces[id]=space;
+  return {...initialState(), settings, studySpaces, edits, ...mergeHistory(local,remote), bookmarks,
     focus:unionRanges(local.focus,remote.focus), session:local.session,
     handoff:recent.handoff, handoffAt:recent.handoffAt,
     mock:local.mock && !local.mock.finished ? local.mock : mock};

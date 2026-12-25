@@ -9,7 +9,7 @@ const escapeText = text => text.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 export function transcript(q, crossed=[]) {
   if (q.content) return '<div class="paper-text structured-paper">' + renderQuestionText(q) +
-    '<ol class="paper-choices">' + q.options.map((_, i) => '<li' + (crossed.includes(i) ? ' class="removed"' : '') + '><span>' + '①②③④'[i] + '</span><div>' + renderQuestionText(q, 'option', i) + '</div></li>').join('') + '</ol></div>';
+    '<ol class="paper-choices">' + q.options.map((_, i) => '<li' + (crossed.includes(i) ? ' class="removed"' : '') + '><span>' + '①②③④⑤'[i] + '</span><div>' + renderQuestionText(q, 'option', i) + '</div></li>').join('') + '</ol></div>';
   const t=q.text;
   const ranges=underlines[q.id]||[];
   function section(from,to) {

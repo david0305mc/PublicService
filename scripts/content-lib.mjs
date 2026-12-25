@@ -8,7 +8,7 @@ export function applyContentPatches(records,patches){
     const row=byId.get(p.id);if(digest(row)!==p.expectedSourceHash)throw Error('오래된 패치 원본: '+p.id);
     if(!p.changes||!Object.keys(p.changes).length||Object.keys(p.changes).some(k=>!patchFields.has(k)))throw Error('패치 필드를 확인하세요: '+p.id);
     Object.assign(row,p.changes);seen.add(p.id);
-    if(!Array.isArray(row.options)||row.options.length!==4||!row.options.every(v=>typeof v==='string')||!(row.answer===null||Number.isInteger(row.answer)&&row.answer>=0&&row.answer<4)||!Array.isArray(row.choiceNotes)||![0,4].includes(row.choiceNotes.length))throw Error('불완전한 문항 패치: '+p.id);
+    if(!Array.isArray(row.options)||![4,5].includes(row.options.length)||!row.options.every(v=>typeof v==='string')||!(row.answer===null||Number.isInteger(row.answer)&&row.answer>=0&&row.answer<row.options.length)||!Array.isArray(row.choiceNotes)||![0,row.options.length].includes(row.choiceNotes.length))throw Error('불완전한 문항 패치: '+p.id);
   }return records;
 }
-export function gradingDigest(q){return digest([q.prompt,q.text,q.options,q.answer,q.acceptedAnswers,q.voided,q.content,q.media,q.review?.answer]);}
+export function gradingDigest(q){return digest([q.prompt,q.text,q.options,q.answer,q.acceptedAnswers,q.voided,q.content,q.media,q.review?.answer,...(q.points===undefined?[]:[q.points])]);}

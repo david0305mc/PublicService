@@ -11,6 +11,7 @@ const QUESTIONS = (await Promise.all(contentManifest.chunks.map(async chunk => {
   if (digest(text)!==chunk.sha256 || Buffer.byteLength(text)!==chunk.bytes) throw Error('학습 자료 무결성 오류: '+chunk.path);
   return JSON.parse(text);
 }))).flat();
+const hannKeys=JSON.parse(await readFile(new URL('data/hann-81-key.json',root)));
 const keys = JSON.parse(await readFile(new URL('data/paper-keys.json', root)));
 const civilKeys = JSON.parse(await readFile(new URL('data/civil-answer-keys.json', root)));
 const civilSeries = JSON.parse(await readFile(new URL('data/civil-papers.json', root))).papers;
@@ -23,17 +24,21 @@ const stems = new Map();
 for (const q of QUESTIONS) {
   if (seen.has(q.id)) issues.push({ id:q.id, type:'duplicate-id' });
   seen.add(q.id);
-  if (!q.prompt?.trim() || q.options?.length !== 4 || q.options.some(option => !option?.trim()) || (!q.voided && (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3))) issues.push({ id:q.id, type:'missing-text-or-answer' });
+  if (!q.prompt?.trim() || ![4,5].includes(q.options?.length) || q.options.some(option => !option?.trim()) || (!q.voided && (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length))) issues.push({ id:q.id, type:'missing-text-or-answer' });
   if (/\uFFFD|\u0000/.test([q.text || q.prompt, ...q.options].join(''))) issues.push({ id:q.id, type:'broken-character' });
   const stem = [q.text || q.prompt, ...q.options].join('').replace(/\s/g, '');
   if (stems.has(stem)) warnings.push({ id:q.id, type:'duplicate-text', other:stems.get(stem) });
   stems.set(stem,q.id);
   if(q.kind==='official') {
+    if(q.programId==='hann'){
+      if(q.examId!==hannKeys.paperId||q.answer+1!==hannKeys.answers[q.number-1]||q.points!==hannKeys.points[q.number-1])issues.push({id:q.id,type:'final-answer-or-points-mismatch'});
+    }else{
     const civilSubject=q.year===2026&&q.examType==='national'?{'mechanics':'civil-mechanics','civil':'civil-design'}[q.subjectId]:null;
     const seriesRow=civilSeries.find(p=>p.year===q.year&&p.examType===q.examType&&p.subjectId===q.subjectId);
     const row=civilSubject?civilKeys.answers[civilSubject]:seriesRow||keys[`${q.examType}-${q.edition||q.year}`]?.[q.subjectId];
     const actual=q.voided?null:q.acceptedAnswers?.map(answer=>answer+1)??q.answer+1;
     if(!row || row.booklet!==q.booklet || JSON.stringify(row.answers[q.number-1])!==JSON.stringify(actual))issues.push({id:q.id,type:'final-answer-mismatch'});
+    }
   }
   for (const item of q.media || []) {
     const text = item.target === 'prompt' ? q.prompt : item.target === 'option' ? q.options[item.optionIndex] : null;

@@ -1,16 +1,13 @@
 import {TRACKS,examRules} from './curriculum.js';
+import{paperSpec,questionPoints,credentialFor}from'./exam-engine.js';
 import {accepts} from './answer-key.js';
 import { addDays, applyAnswer, dayKey } from './learning.js';
 
 export const subjectOrder = [...TRACKS[0].subjectIds];
 export function makeMock(pool, examId, minutes, now = Date.now(), order=subjectOrder) {
-  const ids = order.flatMap(subject => {
-    const paper=pool.filter(q => q.examId === examId && q.subjectId === subject).sort((a,b) => a.number - b.number);
-    if(paper.length!==20||paper.some((q,i)=>q.number!==i+1)) throw new Error('시험 구성을 확인해 주세요.');
-    return paper.map(q=>q.id);
-  });
-  if (![4,5].includes(order.length) || new Set(order).size!==order.length || ids.length!==order.length*20 || !examRules.allowedMockMinutes.includes(minutes)) throw new Error('시험 구성을 확인해 주세요.');
-  return { ids, examId, index:0, since:now, times:Array(ids.length).fill(0), deadline:now + minutes * 60000, answers:Array(ids.length).fill(null) };
+  const spec=paperSpec(pool,examId,order);const {ids,profile}=spec;
+  if(!profile.allowedMinutes.includes(minutes))throw new Error('시험 구성을 확인해 주세요.');
+  return { ids,examId,profileId:spec.profileId,programId:spec.programId,index:0,since:now,times:Array(ids.length).fill(0),deadline:now+minutes*60000,answers:Array(ids.length).fill(null) };
 }
 
 export function grade(state, pool, today = dayKey()) {
@@ -25,15 +22,18 @@ export function grade(state, pool, today = dayKey()) {
     const q = pool.find(item => item.id === id);
     if(q.voided) {voided.push(id);return;}
     const answer = mock.answers[i];
-    if (accepts(q,answer)) scores[q.subjectId] += 5;
+    if (accepts(q,answer)) scores[q.subjectId] += questionPoints(q);
     else missed.push(id);
     next = applyAnswer(next, q, answer, answer === null ? 'unknown' : 'unsure', today, true);
   });
-  for(const sub of order) {
-    const count=20-voided.filter(id=>pool.find(q=>q.id===id).subjectId===sub).length;
-    if(count>0)scores[sub]=Math.round(scores[sub]*20/count);
+  const profileId=mock.profileId||pool.find(q=>q.id===mock.ids[0])?.profileId||'civil-choice';
+  const profile=examRules.profiles[profileId];
+  if(profile.scoreMode==='normalized')for(const sub of order){
+    const total=mock.ids.map(id=>pool.find(q=>q.id===id)).filter(q=>q.subjectId===sub&&!q.voided).reduce((n,q)=>n+questionPoints(q),0);
+    if(total>0)scores[sub]=Math.round(scores[sub]*100/total);
   }
-  return {...next, mock:{...mock, voided, scores, missed, finished:today, finishedAt:Date.now()}};
+  const totalScore=profile.scoreMode==='points'?Object.values(scores).reduce((a,b)=>a+b,0):null;
+  return {...next,mock:{...mock,voided,scores,missed,profileId,...(totalScore===null?{}:{totalScore,credential:credentialFor(profileId,totalScore)}),finished:today,finishedAt:Date.now()}};
 }
 
 export function planFor(state, pool, today = dayKey()) {

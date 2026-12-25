@@ -74,7 +74,7 @@ test('question bank has unique ids, complete answers and valid subject reference
   assert.equal(new Set(QUESTIONS.map(q => q.id)).size, QUESTIONS.length);
   for (const q of QUESTIONS) {
     assert.ok(SUBJECTS.some(s => s.id === q.subjectId));
-    assert.equal(q.options.length,4);
+    assert.equal(q.options.length,q.profileId==='hann-advanced'?5:4);
     if (q.voided) {
       assert.ok(q.id==='official-2017-local-history-13'||q.id==='official-2021-local-korean-03'||(q.subjectId==='publiclaw'&&q.year===2025&&q.number===21));
       assert.equal(q.answer,null);

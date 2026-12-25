@@ -22,7 +22,9 @@
     "prepare:civil:series": "node scripts/python.mjs scripts/prepare-civil-series.py",
     "verify:civil:series": "node scripts/python.mjs scripts/verify-civil-series.py",
     "content:generate": "node scripts/generate-content.mjs",
-    "content:check": "node scripts/generate-content.mjs --check"
+    "content:check": "node scripts/generate-content.mjs --check",
+    "prepare:hann": "node scripts/python.mjs scripts/prepare-hann.py",
+    "verify:hann": "node scripts/python.mjs scripts/verify-hann.py"
   },
   "engines": {
     "node": ">=22.13"

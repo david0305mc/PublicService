@@ -11,7 +11,7 @@ const q=QUESTIONS[0];
 const answer=(s,item=q,verified=true)=>applyAnswer(s,item,verified?item.answer:(item.answer+1)%4,'sure',day);
 test('full explanations cover all options and earlier papers have core explanations',()=>{
   assert.equal(Object.keys(notes).length,QUESTIONS.length);
-  for(const item of QUESTIONS) {
+  for(const item of QUESTIONS.filter(q=>q.programId!=='hann')) {
     const rows=notes[item.id];
     if(item.edition){
       assert.equal(rows.length,0,item.id);

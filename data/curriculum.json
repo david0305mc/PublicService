@@ -576,6 +576,15 @@
       "description": "전문 과목",
       "tint": "#eaf5ef",
       "color": "#187767"
+    },
+    {
+      "id": "hann-history",
+      "name": "한국사 심화",
+      "short": "한",
+      "icon": "book",
+      "description": "한국사능력검정시험 심화",
+      "tint": "#f6efe7",
+      "color": "#93632c"
     }
   ],
   "tracks": [
@@ -1033,6 +1042,18 @@
         "insurance",
         "computing"
       ]
+    },
+    {
+      "id": "hann-advanced",
+      "programId": "hann",
+      "profileId": "hann-advanced",
+      "grade": "한능검",
+      "name": "심화",
+      "source": "hann",
+      "subjectIds": [
+        "hann-history"
+      ],
+      "available": true
     }
   ],
   "units": [
@@ -7115,6 +7136,54 @@
       "sourceLabels": [
         "PSC · 프리텐션 시공"
       ]
+    },
+    {
+      "id": "unit-hann-prehistoric",
+      "subjectId": "hann-history",
+      "label": "선사·고대",
+      "sourceLabels": [
+        "선사·고대"
+      ]
+    },
+    {
+      "id": "unit-hann-goryeo",
+      "subjectId": "hann-history",
+      "label": "고려",
+      "sourceLabels": [
+        "고려"
+      ]
+    },
+    {
+      "id": "unit-hann-joseon",
+      "subjectId": "hann-history",
+      "label": "조선",
+      "sourceLabels": [
+        "조선"
+      ]
+    },
+    {
+      "id": "unit-hann-modern",
+      "subjectId": "hann-history",
+      "label": "근대",
+      "sourceLabels": [
+        "근대"
+      ]
+    },
+    {
+      "id": "unit-hann-colonial",
+      "subjectId": "hann-history",
+      "label": "일제 강점기",
+      "sourceLabels": [
+        "일제 강점기"
+      ]
+    },
+    {
+      "id": "unit-hann-contemporary",
+      "subjectId": "hann-history",
+      "label": "현대",
+      "sourceLabels": [
+        "현대"
+      ]
     }
   ],
   "exams": {
@@ -7132,7 +7201,8 @@
     "military9": "군무원 9급",
     "military7": "군무원 7급",
     "post": "계리직 9급",
-    "example": "인사혁신처 예시문제"
+    "example": "인사혁신처 예시문제",
+    "hann": "한국사능력검정시험 심화"
   },
   "examNotice": "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4086&mode=view"
 }

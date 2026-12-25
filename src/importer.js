@@ -4,12 +4,12 @@ export function extractRows(text) {
   const starts=[...text.matchAll(/(?:^|\n)\s*(?:문\s*)?(\d{1,3})\s*[.)]\s*/gu)];
   return starts.map((m,index)=>{
     const body=text.slice(m.index+m[0].length,starts[index+1]?.index).trim();
-    const [prompt,...options]=body.split(/[①②③④]/).map(s=>s.trim());
-    return {number:Number(m[1]),prompt,options,answer:null,unit:'',explanation:'',choiceNotes:['','','','']};
+    const [prompt,...options]=body.split(/[①②③④⑤]/).map(s=>s.trim());
+    return {number:Number(m[1]),prompt,options,answer:null,unit:'',explanation:'',choiceNotes:options.map(()=>'')};
   });
 }
-export function readKey(text) {
-  if(!/^[1-4\s,]+$/.test(text)) return [];
+export function readKey(text,optionCount=4) {
+  if(![4,5].includes(optionCount)||!new RegExp('^[1-'+optionCount+'\\s,]+$').test(text)) return [];
   return text.replace(/[\s,]/g,'').split('').map(n=>Number(n)-1);
 }
 export async function pdfText(file) {

@@ -1,3 +1,4 @@
+import{examRules}from'./curriculum.js';
 import { loadState, STORAGE_KEY } from './learning.js';
 
 export function parseBackup(text) {
@@ -10,17 +11,25 @@ export function parseBackup(text) {
   if (raw.session && !restored.session) throw new Error('학습 세션 형식이 손상되었습니다.');
   if (raw.handoff && !restored.handoff) throw new Error('이어 풀기 기록 형식이 손상되었습니다.');
   if (raw.mock && !restored.mock) throw new Error('모의고사 기록 형식이 손상되었습니다.');
-  if (raw.session) {
-    const session = raw.session;
+  function validateSession(session){
+    if(!session)return;
+    const maximum=(examRules.profiles[session.profileId||'civil-choice']?.optionCount||4)-1;
     const invalidResult = (result, i) => !result || result.questionId !== session.ids[i] ||
       (result.excluded !== true && typeof result.correct !== 'boolean') ||
-      (!(result.excluded === true && result.answer == null) && (!Number.isInteger(result.answer) || result.answer < 0 || result.answer > 3)) ||
+      (!(result.excluded === true && result.answer == null) && (!Number.isInteger(result.answer) || result.answer < 0 || result.answer > maximum)) ||
       (!(result.excluded === true && result.confidence == null) && !['sure','unsure','unknown'].includes(result.confidence));
     if ((session.label != null && typeof session.label !== 'string') ||
         (!session.batch && (session.results.length < session.index || session.results.length > session.index + 1)) ||
         session.results.some(invalidResult) ||
-        (session.selected != null && (!Number.isInteger(session.selected) || session.selected < 0 || session.selected > 3)) ||
+        (session.selected != null && (!Number.isInteger(session.selected) || session.selected < 0 || session.selected > maximum)) ||
         (session.confidence != null && !['sure','unsure','unknown'].includes(session.confidence))) throw new Error('학습 세션 형식이 손상되었습니다.');
+  }
+  validateSession(raw.session);
+  if(raw.studySpaces&&(typeof raw.studySpaces!=='object'||Array.isArray(raw.studySpaces)))throw Error('시험별 기록 형식이 손상되었습니다.');
+  for(const [id,space]of Object.entries(raw.studySpaces||{})){
+    const saved=restored.studySpaces[id];
+    if(!saved||(space.session&&!saved.session)||(space.mock&&!saved.mock))throw Error('시험별 이어 풀기 기록이 손상되었습니다.');
+    validateSession(space.session);
   }
   return restored;
 }

@@ -1,3 +1,4 @@
+import{programOfTrack,trackForProgram}from'./exam-engine.js';
 import {examRules} from './curriculum.js';
 import {accepts} from './answer-key.js';
 import { unionRanges } from './focus.js';
@@ -12,7 +13,7 @@ export function addDays(key, days) {
   return dayKey(date);
 }
 export function initialState() {
-  return { version: 1, settings: { name: '수험생', includeOther:false, historyPractice:false, trackId: 'general-admin-9', year: examRules.defaultStudyYear, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], mock: null, session: null, handoff:null, handoffAt:0 };
+  return { version: 1, settings: { name: '수험생', programId:'civil-service', programPreferences:{}, includeOther:false, historyPractice:false, trackId: 'general-admin-9', year: examRules.defaultStudyYear, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], studySpaces:{}, mock: null, session: null, handoff:null, handoffAt:0 };
 }
 function readSession(s){
   if(!s || !Array.isArray(s.ids) || !s.ids.length || !s.ids.every(id=>typeof id==='string')
@@ -22,6 +23,10 @@ function readSession(s){
     || (s.batch && !Array.isArray(s.drafts))
     || (s.crossed && !Object.values(s.crossed).every(Array.isArray))) return null;
   return s;
+}
+function readMock(m){
+  const profile=examRules.profiles[m?.profileId||'civil-choice'];
+  return m&&profile&&Array.isArray(m.ids)&&profile.subjectCounts.some(n=>n*profile.questionsPerSubject===m.ids.length)&&new Set(m.ids).size===m.ids.length&&m.ids.every(id=>typeof id==='string')&&Number.isFinite(m.deadline)&&Number.isInteger(m.index)&&m.index>=0&&m.index<m.ids.length&&(!m.paused||Number.isFinite(m.remaining))&&Array.isArray(m.answers)&&m.answers.length===m.ids.length&&m.answers.every(n=>n===null||Number.isInteger(n)&&n>=0&&n<profile.optionCount)&&(!m.finished||(m.scores&&Array.isArray(m.missed)))?m:null;
 }
 export function loadState(storage) {
   try {
@@ -40,21 +45,21 @@ export function loadState(storage) {
     const session = readSession(raw.session);
     const handoff = readSession(raw.handoff);
     const handoffAt = Number.isSafeInteger(raw.handoffAt) && raw.handoffAt>0 ? raw.handoffAt : 0;
-    const m = raw.mock;
-    const mock = m && Array.isArray(m.ids) && [80,100].includes(m.ids.length) && new Set(m.ids).size === m.ids.length &&
-      Number.isFinite(m.deadline) && Number.isInteger(m.index) && m.index >= 0 && m.index < m.ids.length && (!m.paused || Number.isFinite(m.remaining)) &&
-      Array.isArray(m.answers) && m.answers.length === m.ids.length && m.answers.every(n => n === null || (Number.isInteger(n) && n >= 0 && n < 4)) &&
-      (!m.finished || (m.scores && Array.isArray(m.missed))) ? m : null;
+    const mock = readMock(raw.mock);
+    const inferred=programOfTrack(trackForProgram(settings.programId,settings.trackId));
+    settings.programId=inferred;
+    settings.programPreferences=settings.programPreferences&&typeof settings.programPreferences==='object'&&!Array.isArray(settings.programPreferences)?settings.programPreferences:{};
+    const studySpaces=Object.fromEntries(Object.entries(raw.studySpaces||{}).filter(([id,v])=>examRules.programs.some(p=>p.id===id)&&v&&Number.isSafeInteger(v.updatedAt)).map(([id,v])=>[id,{session:readSession(v.session),mock:readMock(v.mock),updatedAt:v.updatedAt}]));
     const edits = Object.fromEntries(Object.entries(raw.edits || {}).filter(([k,v])=>
       /^(setting|star):[가-힣a-zA-Z0-9-]+$/.test(k) && Number.isSafeInteger(v) && v>0));
     const focus = Array.isArray(raw.focus) ? unionRanges(raw.focus) : [];
-    return { ...fresh, settings, edits, focus, progress, attempts, session, handoff, handoffAt, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
+    return { ...fresh, settings, studySpaces, edits, focus, progress, attempts, session, handoff, handoffAt, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
   } catch { return initialState(); }
 }
 export function activeSubjects(state, tracks, subjects) {
   const track = tracks.find(t => t.id === state.settings.trackId && t.available) || tracks[0];
   const ids = [...track.subjectIds];
-  if(!track.source && (examRules.historyQuestionYears.includes(state.settings.year)||state.settings.historyPractice)) ids.push(examRules.historySubjectId);
+  if(programOfTrack(track)==='civil-service'&&!track.source && (examRules.historyQuestionYears.includes(state.settings.year)||state.settings.historyPractice)) ids.push(examRules.historySubjectId);
   return subjects.filter(s => ids.includes(s.id));
 }
 export function dueQuestions(state, questions, today = dayKey()) {

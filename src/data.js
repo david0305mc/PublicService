@@ -1,3 +1,4 @@
+import{hannBank}from'./hann-bank.js';
 import {legacyHistorySamples} from './legacy-samples.js';
 import {civilBank} from './civil-bank.js';
 import {earlierQuestions} from './earlier.js';
@@ -49,4 +50,4 @@ export const SAMPLE_QUESTIONS = [
   ...legacyHistorySamples,
 ];
 
-export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank, ...historyEarlier, ...earlierQuestions, ...civilBank];
+export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank, ...historyEarlier, ...earlierQuestions, ...civilBank,...hannBank];

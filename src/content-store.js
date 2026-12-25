@@ -1,3 +1,4 @@
+import{optionCount}from'./exam-engine.js';
 // Validate whole immutable chunks before mutating any live question object.
 export function createContentStore(manifest,questions,notes,{read=defaultRead}={}){
   const bank=new Map(questions.map(q=>[q.id,q])),chunks=new Map(manifest.chunks.map(c=>[c.key,c]));
@@ -5,7 +6,7 @@ export function createContentStore(manifest,questions,notes,{read=defaultRead}={
   function install(rows,key){
     const expected=questions.filter(q=>q.chunk===key);const ids=new Set(rows.map(q=>q.id));
     if(rows.length!==expected.length||ids.size!==rows.length||expected.some(q=>!ids.has(q.id)))throw Error('학습 자료의 문항 구성이 일치하지 않습니다. 새로고침해 주세요.');
-    for(const row of rows){const meta=bank.get(row.id);if(row.subjectId!==meta.subjectId||row.contentRevision!==meta.contentRevision||row.gradingRevision!==meta.gradingRevision||!Array.isArray(row.options)||row.options.length!==4)throw Error('학습 자료의 버전 또는 과목이 일치하지 않습니다.');}
+    for(const row of rows){const meta=bank.get(row.id);if(row.subjectId!==meta.subjectId||row.contentRevision!==meta.contentRevision||row.gradingRevision!==meta.gradingRevision||!Array.isArray(row.options)||row.options.length!==optionCount(meta))throw Error('학습 자료의 버전 또는 과목이 일치하지 않습니다.');}
     for(const row of rows){
       const q=bank.get(row.id),overlay=overlays.get(row.id);Object.assign(q,row);
       if(overlay){if(q.solution&&(q.explanation!==overlay.explanation||JSON.stringify(q.choiceNotes)!==JSON.stringify(overlay.choiceNotes)))delete q.solution;Object.assign(q,overlay);}
@@ -39,7 +40,7 @@ async function defaultRead(path){
   return response.text();
 }
 export function pinContent(session,bank,version){
-  return {...session,contentVersion:version,gradingRevisions:Object.fromEntries(session.ids.map(id=>[id,bank.get(id)?.gradingRevision||1]))};
+  const first=bank.get(session.ids[0]);return {...session,profileId:first?.profileId||'civil-choice',programId:first?.programId||'civil-service',contentVersion:version,gradingRevisions:Object.fromEntries(session.ids.map(id=>[id,bank.get(id)?.gradingRevision||1]))};
 }
 export function incompatibleContent(session,bank){
   return (session?.ids||[]).filter(id=>(bank.get(id)?.gradingRevision||1)!==(session.gradingRevisions?.[id]||1));
