@@ -9,7 +9,7 @@ export function addDays(key, days) {
   return dayKey(date);
 }
 export function initialState() {
-  return { version: 1, settings: { name: '수험생', trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, historyCertified: false }, progress: {}, attempts: [], bookmarks: [], session: null };
+  return { version: 1, settings: { name: '수험생', trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], bookmarks: [], mock: null, session: null };
 }
 export function loadState(storage) {
   try {
@@ -21,11 +21,17 @@ export function loadState(storage) {
     settings.name = typeof settings.name === 'string' ? settings.name.slice(0, 20) : '수험생';
     settings.year = [2026, 2027, 2028].includes(Number(settings.year)) ? Number(settings.year) : 2027;
     settings.dailyGoal = [5, 10, 20, 30].includes(Number(settings.dailyGoal)) ? Number(settings.dailyGoal) : 10;
+    settings.targetScore = Number.isInteger(settings.targetScore) && settings.targetScore >= 0 && settings.targetScore <= 100 ? settings.targetScore : 85;
     settings.trackId = typeof settings.trackId === 'string' ? settings.trackId : fresh.settings.trackId;
     settings.targetDate = typeof settings.targetDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(settings.targetDate) ? settings.targetDate : '';
     const attempts = Array.isArray(raw.attempts) ? raw.attempts.filter(a => a && typeof a.questionId === 'string' && typeof a.correct === 'boolean' && /^\d{4}-\d{2}-\d{2}$/.test(a.day) && ['sure','unsure','unknown'].includes(a.confidence)) : [];
     const session = raw.session && Array.isArray(raw.session.ids) && raw.session.ids.every(id => typeof id === 'string') && Number.isInteger(raw.session.index) && raw.session.index >= 0 && raw.session.index <= raw.session.ids.length && Array.isArray(raw.session.results) ? raw.session : null;
-    return { ...fresh, settings, progress, attempts, session, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
+    const m = raw.mock;
+    const mock = m && Array.isArray(m.ids) && m.ids.length === 80 && new Set(m.ids).size === 80 &&
+      Number.isFinite(m.deadline) && Number.isInteger(m.index) && m.index >= 0 && m.index < 80 &&
+      Array.isArray(m.answers) && m.answers.length === 80 && m.answers.every(n => n === null || (Number.isInteger(n) && n >= 0 && n < 4)) &&
+      (!m.finished || (m.scores && Array.isArray(m.missed))) ? m : null;
+    return { ...fresh, settings, progress, attempts, session, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
   } catch { return initialState(); }
 }
 export function activeSubjects(state, tracks, subjects) {
@@ -51,13 +57,13 @@ export function dailyPlan(state, questions, today = dayKey()) {
   while ([...groups.values()].some(group => group.length)) for (const group of groups.values()) if (group.length) fresh.push(group.shift());
   return [...due, ...fresh].slice(0, remaining);
 }
-export function applyAnswer(state, question, answer, confidence, today = dayKey()) {
-  if (!Number.isInteger(answer) || answer < 0 || answer >= question.options.length || !['sure','unsure','unknown'].includes(confidence)) throw new Error('답과 확신도를 선택해 주세요.');
+export function applyAnswer(state, question, answer, confidence, today = dayKey(), mock = false) {
+  if ((!(mock && answer === null) && (!Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) || !['sure','unsure','unknown'].includes(confidence)) throw new Error('답과 확신도를 선택해 주세요.');
   const correct = question.answer === answer;
   const previous = state.progress[question.id];
   const stage = correct && confidence === 'sure' ? (previous ? Math.min(previous.stage + 1, INTERVALS.length - 1) : 0) : 0;
   const due = addDays(today, INTERVALS[stage]);
-  const result = { questionId: question.id, answer, correct, confidence, day: today, due };
+  const result = { ...(mock ? {mock:true} : {}), questionId: question.id, answer, correct, confidence, day: today, due };
   return { ...state, progress: { ...state.progress, [question.id]: { stage, due, correct, confidence, count: (previous?.count || 0) + 1, lastStudied: today } }, attempts: [...state.attempts, result] };
 }
 export function summary(state, questions, today = dayKey()) {

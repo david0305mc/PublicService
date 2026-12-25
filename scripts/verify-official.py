@@ -62,10 +62,10 @@ for exam, table in paper_keys.items():
     for subject_id, name in subjects.items():
         row = table[subject_id]
         page = pages[row['page'] - 1]
-        pattern = rf'\s{name}\s+(?:35\s+)?([가나Ⓑ])((?: +[1-4]){{20}}) *$'
+        pattern = rf'\s{name}\s+(?:35\s+)?([가나ⒷⒹABCD])((?: +[1-4]){{20}}) *$'
         matches = re.findall(pattern, page, re.MULTILINE)
         assert len(matches) == 1, (exam, name)
         booklet, values = matches[0]
-        assert booklet.replace('Ⓑ', 'B') == row['booklet']
+        assert booklet.replace('Ⓑ', 'B').replace('Ⓓ', 'D') == row['booklet']
         assert list(map(int, values.split())) == row['answers'], (exam, name)
     print(f'{exam}: 4과목 최종정답 80개 일치')

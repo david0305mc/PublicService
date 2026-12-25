@@ -34,17 +34,17 @@ PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-
 
 ## 2022~2026년 9급 수집 현황
 
-국가직·지방직 각 5회, 회차별 국어·영어·행정법총론·행정학개론 각 20문항을 목표로 합니다. 한국사는 제외합니다.
+국가직·지방직 각 5회, 회차별 국어·영어·행정법총론·행정학개론 각 20문항을 수록했습니다. 한국사는 제외합니다.
 
 | 회차 | 문제와 정답 대조 완료 | 최종정답만 확보 | 미확보 자료 |
 | --- | --- | --- | --- |
 | 국가직 2025 나책형 | 네 과목 80문항 | — | — |
 | 국가직 2024 가책형 | 네 과목 80문항 | — | — |
 | 지방직 2025 B책형 | 네 과목 80문항 | — | — |
-| 국가직 2022·2023·2026 | 0 | 0 | 네 과목 문제지와 최종정답 |
-| 지방직 2022~2024·2026 | 0 | 0 | 네 과목 문제지와 최종정답 |
+| 국가직 2022·2023·2026 | 각 회차 네 과목 80문항 | — | — |
+| 지방직 2022~2024·2026 | 각 회차 네 과목 80문항 | — | — |
 
-## 이미지로 추가한 200문항
+## 이미지로 추가한 760문항
 
 인사혁신처가 공개한 시험지 PDF에서 문항별 영역을 잘라 WebP로 저장했습니다. 공통 지문과 공통 지시문은 해당 문항에 함께 수록합니다. 수식·도표·밑줄은 이미지와 원본 PDF를 기준으로 확인하세요. 검색용 추출 문자는 그림 속 문구나 특수 글꼴을 온전히 담지 못할 수 있습니다. 해설은 출제 당시 기준으로 자체 작성했습니다.
 
@@ -52,4 +52,4 @@ PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-
 - 국가직 2024년 3월 23일 [문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461) 및 [4월 1일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464)
 - 지방직 2025년 6월 21일 [문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738) 및 [6월 30일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742). 행정학개론은 지방행정을 포함합니다.
 
-`src/papers.js`는 검색용 텍스트와 풀이 자료, `src/scan-questions.js`는 문항 ID와 원본 링크를 관리합니다. `paper-keys.json`에는 세 회차의 공식 정답표에서 뽑은 행을, `exam-hashes.json`에는 PDF 15개와 이미지 200개의 해시를 보관합니다. PDF 검증에는 PyMuPDF와 Poppler의 pdftotext가 필요합니다.
+`src/papers.js`와 `src/archive.js`는 검색용 텍스트와 풀이 자료, `src/scan-questions.js`는 문항 ID와 원본 링크를 관리합니다. `paper-keys.json`에는 열 회차의 공식 정답표에서 뽑은 행을, `exam-hashes.json`에는 PDF 50개와 이미지 760개의 해시를 보관합니다. PDF 검증에는 PyMuPDF와 Poppler의 pdftotext가 필요합니다.

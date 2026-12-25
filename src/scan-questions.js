@@ -1,8 +1,9 @@
+import { archive } from './archive.js';
 import { papers } from './papers.js';
 
 const notice = id => `https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=${id}`;
 
-export const scanQuestions = papers.flatMap(paper => {
+export const scanQuestions = [...papers,...archive].flatMap(paper => {
   const { examDate, examType, subjectId, booklet, answerPublished, answerPage, qid, aid } = paper;
   const year = Number(examDate.slice(0, 4));
   const base = `/exams/${examType}-${year}`;
