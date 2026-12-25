@@ -20,7 +20,9 @@
     "publish:civil": "node scripts/python.mjs scripts/publish-civil.py",
     "collect:portal": "node scripts/python.mjs scripts/portal.py",
     "prepare:civil:series": "node scripts/python.mjs scripts/prepare-civil-series.py",
-    "verify:civil:series": "node scripts/python.mjs scripts/verify-civil-series.py"
+    "verify:civil:series": "node scripts/python.mjs scripts/verify-civil-series.py",
+    "content:generate": "node scripts/generate-content.mjs",
+    "content:check": "node scripts/generate-content.mjs --check"
   },
   "engines": {
     "node": ">=22.13"

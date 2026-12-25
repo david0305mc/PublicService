@@ -1,9 +1,10 @@
 import {createHash} from 'node:crypto';
 import {QUESTIONS} from '../src/data.js';
-import {notes} from '../src/solutions.js';
-import {verifiedReviews} from '../src/law-atlas.js';
+import {contentManifest} from '../src/content-index.js';
+import {runtimeFiles} from './runtime-files.mjs';
+import {execFileSync} from 'node:child_process';
 import {approvedImages} from './assets.mjs';
-import {cp,mkdir,readFile,rm,readdir,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 
@@ -13,11 +14,14 @@ const output=path.join(dist,'client');
 const images=await approvedImages();
 await rm(dist,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
-for(const file of ['index.html','admin.html','favicon.svg','src']) await cp(path.join(root,file),path.join(output,file),{recursive:true});
-// Keep the complete production question bank, while linking excluded originals to their official notices.
-const fallback=`\n// Original PDFs stay in the local source archive.\nfor(const question of QUESTIONS) if(question.kind==='official') {\n  question.questionPdf=question.sourceUrl;\n  question.answerPdf=question.answerSourceUrl;\n}\n`;
-const dataFile=path.join(output,'src/data.js');
-await writeFile(dataFile,await readFile(dataFile,'utf8')+fallback);
+execFileSync(process.execPath,['scripts/generate-content.mjs','--check'],{cwd:root,stdio:'inherit'});
+const modules=await runtimeFiles(new URL('../',import.meta.url));
+for(const file of ['index.html','admin.html','coverage.html','favicon.svg',...modules.map(p=>p.slice(1))]){
+  await mkdir(path.dirname(path.join(output,file)),{recursive:true});await cp(path.join(root,file),path.join(output,file));
+}
+for(const chunk of contentManifest.chunks){
+  const file=chunk.path.slice(1);await mkdir(path.dirname(path.join(output,file)),{recursive:true});await cp(path.join(root,'public',file),path.join(output,file));
+}
 for(const image of images){
   await mkdir(path.dirname(path.join(output,image.path)),{recursive:true});
   await cp(path.join(root,'public',image.path),path.join(output,image.path));
@@ -34,12 +38,10 @@ await cp(path.join(root,'.openai/hosting.json'),path.join(dist,'server/.openai/h
 await mkdir(path.join(output,'vendor'),{recursive:true});
 for(const file of ['pdf.min.mjs','pdf.worker.min.mjs','LICENSE']) await cp(path.join(root,'node_modules/pdfjs-dist',file==='LICENSE'?'':'build',file),path.join(output,'vendor',file));
 const catalog=path.join(output,'catalog');await mkdir(catalog,{recursive:true});
-const records=QUESTIONS.map(q=>({...q,questionPdf:q.kind==='official'?q.sourceUrl:q.questionPdf,answerPdf:q.kind==='official'?q.answerSourceUrl:q.answerPdf,choiceNotes:notes[q.id],review:verifiedReviews[q.id]||null}));
-const chunk=40;
-for(let offset=0;offset<records.length;offset+=chunk) await writeFile(path.join(catalog,offset/chunk+'.json'),JSON.stringify(records.slice(offset,offset+chunk)));
-const version=createHash('sha256').update(JSON.stringify(records)).digest('hex').slice(0,16);
-await writeFile(path.join(catalog,'index.json'),JSON.stringify({version,pages:Math.ceil(records.length/chunk)}));
-const files=['/','/favicon.svg',...(await readdir(path.join(output,'src'))).filter(file=>!file.startsWith('admin')&&file!=='importer.js').map(file=>'/src/'+file),...images.map(image=>'/'+image.path)];
+const records=QUESTIONS;
+for(let page=0;page<contentManifest.chunks.length;page++)await writeFile(path.join(catalog,page+'.json'),JSON.stringify({chunk:contentManifest.chunks[page].path}));
+await writeFile(path.join(catalog,'index.json'),JSON.stringify({version:contentManifest.version,pages:contentManifest.chunks.length}));
+const files=['/','/favicon.svg',...modules.filter(file=>!['/src/admin.js','/src/admin.css','/src/importer.js','/src/coverage.js'].includes(file)),...contentManifest.chunks.map(c=>c.path),...images.map(image=>'/'+image.path)];
 await writeFile(path.join(output,'offline-manifest.json'),JSON.stringify(files));
 const hash=createHash('sha256');for(const file of files)hash.update(await readFile(path.join(output,file==='/'?'index.html':file)));
 const sw=await readFile(path.join(root,'sw.js'),'utf8');

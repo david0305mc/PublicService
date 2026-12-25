@@ -1,4 +1,4 @@
-import { QUESTIONS } from './data.js';
+import { QUESTIONS,repository } from './data-browser.js';
 import { notes } from './solutions.js';
 
 export async function api(path,body) {
@@ -20,7 +20,7 @@ export async function getLibrary() {
   return {items,admin};
 }
 
-export function loadLibrary(items,bank) {
+export function loadLibrary(items,bank,collection=QUESTIONS) {
   for(const item of items) {
     if(!item || typeof item.id!=='string'|| !Array.isArray(item.choiceNotes)) continue;
     const existing=bank.get(item.id);
@@ -32,8 +32,9 @@ export function loadLibrary(items,bank) {
       // A later editorial explanation supersedes the bundled detailed draft.
       if(existing.solution && (existing.explanation!==explanation || JSON.stringify(existing.choiceNotes)!==JSON.stringify(choiceNotes))) delete existing.solution;
       Object.assign(existing,{revision,unit,explanation,choiceNotes,review});
+      if(collection===QUESTIONS)repository.overlay(item);
     }
-    else { QUESTIONS.push(item); bank.set(item.id,item); }
+    else { collection.push(item); bank.set(item.id,item); }
     notes[item.id]=item.choiceNotes;
   }
 }

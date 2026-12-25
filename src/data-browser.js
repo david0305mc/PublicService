@@ -1,0 +1,10 @@
+import{contentManifest}from'./content-index.js';
+import{TRACKS,SUBJECTS,UNITS,curriculum}from'./curriculum.js';
+import{createContentStore}from'./content-store.js';
+import{notes}from'./note-store.js';
+export{TRACKS,SUBJECTS,contentManifest};
+const units=new Map(UNITS.map(u=>[u.id,u]));
+export const QUESTIONS=contentManifest.questions.map(q=>({...q,unit:units.get(q.unitId)?.label||q.unit,options:[],explanation:''}));
+for(const q of QUESTIONS)notes[q.id]=[];
+export const repository=createContentStore(contentManifest,QUESTIONS,notes);
+export const EXAM_NOTICE=curriculum.examNotice;

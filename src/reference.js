@@ -27,6 +27,7 @@ const oldOptions = [
   'technician|equivalent|network|simulation','brush up on|hear out|stick up for|lay off'
 ];
 export function vocabulary(q) {
+  if(q.vocabulary)return q.vocabulary;
   if (q.subjectId!=='english'||q.year<2022||q.kind!=='official'||!q.text||q.id.startsWith('added-')||!['national','local'].includes(q.examType)) return [];
   const key=q.examType[0]+(q.year%10)+q.number;
   const gloss=meanings[key]?.split('|');

@@ -1,6 +1,6 @@
 import {hasTranscript,transcript,paperLink} from './transcript.js';
 import {officialKey,keyLabel,reviewStatus} from './answer-key.js';
-import { QUESTIONS, SUBJECTS } from './data.js';
+import { QUESTIONS, SUBJECTS,repository } from './data-browser.js';
 import { notes } from './solutions.js';
 import { getLibrary,loadLibrary,api } from './catalog.js';
 import { extractRows,readKey,pdfText } from './importer.js';
@@ -146,6 +146,7 @@ async function refresh(){
   loadLibrary(items,bank);find();
 }
 async function init(){
+  await repository.all();
   for(const [id,review] of Object.entries(verifiedReviews)) if(bank.has(id)) bank.get(id).review=review;
   await refresh();
   const {pages,version}=await (await fetch('/catalog/index.json')).json();

@@ -1,10 +1,4 @@
-import {QUESTIONS} from './data.js';
-import korean from './notes-korean.js';
-import english from './notes-english.js';
-import law from './notes-law.js';
-import admin from './notes-admin.js';
-
-export const notes = {...korean, ...english, ...law, ...admin, ...Object.fromEntries(QUESTIONS.filter(q=>q.choiceNotes).map(q=>[q.id,q.choiceNotes]))};
+export {notes} from './note-store.js';
 
 const laws = [
   ['행정기본법', /신뢰보호|제재처분|일반원칙|비례원칙|자기구속|이행강제금|처분재심사|행정효력|취소철회/],

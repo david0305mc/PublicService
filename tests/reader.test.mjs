@@ -84,7 +84,7 @@ test('reader, O/X feedback, references, ink, deferred grades and mock pauses',as
   assert.match($('#mock-paper').selectedOptions[0].textContent,/추가선발/);
   click('mock-start');
   assert.ok($('.ink-area .paper-text'));
-  assert.match($('.paper-link a').href,/local-2017extra-korean\.pdf#page=1$/);
+  assert.match($('.paper-link a').href,/pstId=3315$/);
   assert.equal($('.ink-area img'),null);
   click('mock-pick');click('mock-pause');
   assert.equal(saved().mock.examId,'local-9-2017extra');
@@ -133,7 +133,7 @@ test('reader, O/X feedback, references, ink, deferred grades and mock pauses',as
   assert.ok($('.ink-area .paper-text'));
   assert.equal($('.ink-area img'),null);
   assert.equal(w.document.querySelectorAll('.number-options .answer-option').length,4);
-  assert.ok($('.paper-link a').href.includes('.pdf#page='));
+  assert.match($('.paper-link a').href,/^https:\/\//);
   assert.equal($('.official-source'),null);
   assert.equal(errors.length,0);
   dom.window.close();

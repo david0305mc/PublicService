@@ -55,7 +55,7 @@ test('worker retires only the old study caches and ignores PDF and scan requests
     .replace('__BUILD__','new').replace('__FILES__','["/","/src/data.js"]');
   runInNewContext(script,{URL,self:{location:{origin:'https://example.org'},clients:{claim(){}},
     addEventListener:(key,handler)=>events[key]=handler},
-    caches:{keys:async()=>['gongbu-scans-v1','gongbu-shell-old','gongbu-shell-new','unrelated'],
+    caches:{open:async()=>({match:async()=>null,put:async()=>{}}),keys:async()=>['gongbu-scans-v1','gongbu-shell-old','gongbu-shell-new','unrelated'],
       delete:async name=>removed.push(name)}});
   await events.activate({waitUntil:promise=>promise});
   assert.deepEqual(removed,['gongbu-scans-v1','gongbu-shell-old']);

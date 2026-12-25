@@ -1,3 +1,4 @@
+import {examRules} from './curriculum.js';
 import {accepts} from './answer-key.js';
 import { unionRanges } from './focus.js';
 export const STORAGE_KEY = 'gongbu:v1';
@@ -11,7 +12,7 @@ export function addDays(key, days) {
   return dayKey(date);
 }
 export function initialState() {
-  return { version: 1, settings: { name: '수험생', includeOther:false, historyPractice:false, trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], mock: null, session: null, handoff:null, handoffAt:0 };
+  return { version: 1, settings: { name: '수험생', includeOther:false, historyPractice:false, trackId: 'general-admin-9', year: examRules.defaultStudyYear, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], mock: null, session: null, handoff:null, handoffAt:0 };
 }
 function readSession(s){
   if(!s || !Array.isArray(s.ids) || !s.ids.length || !s.ids.every(id=>typeof id==='string')
@@ -30,7 +31,7 @@ export function loadState(storage) {
     const progress = Object.fromEntries(Object.entries(raw.progress || {}).filter(([, p]) => p && Number.isInteger(p.stage) && p.stage >= 0 && p.stage < INTERVALS.length && /^\d{4}-\d{2}-\d{2}$/.test(p.due) && Number.isInteger(p.count) && typeof p.correct === 'boolean'));
     const settings = { ...fresh.settings, ...raw.settings };
     settings.name = typeof settings.name === 'string' ? settings.name.slice(0, 20) : '수험생';
-    settings.year = [2026, 2027, 2028].includes(Number(settings.year)) ? Number(settings.year) : 2027;
+    settings.year = examRules.studyYears.includes(Number(settings.year)) ? Number(settings.year) : examRules.defaultStudyYear;
     settings.dailyGoal = [5, 10, 20, 30].includes(Number(settings.dailyGoal)) ? Number(settings.dailyGoal) : 10;
     settings.targetScore = Number.isInteger(settings.targetScore) && settings.targetScore >= 0 && settings.targetScore <= 100 ? settings.targetScore : 85;
     settings.trackId = typeof settings.trackId === 'string' ? settings.trackId : fresh.settings.trackId;
@@ -53,7 +54,7 @@ export function loadState(storage) {
 export function activeSubjects(state, tracks, subjects) {
   const track = tracks.find(t => t.id === state.settings.trackId && t.available) || tracks[0];
   const ids = [...track.subjectIds];
-  if(!track.source && (state.settings.year===2026||state.settings.historyPractice)) ids.push('history');
+  if(!track.source && (examRules.historyQuestionYears.includes(state.settings.year)||state.settings.historyPractice)) ids.push(examRules.historySubjectId);
   return subjects.filter(s => ids.includes(s.id));
 }
 export function dueQuestions(state, questions, today = dayKey()) {
@@ -124,6 +125,7 @@ export function applyAnswer(state, question, answer, confidence, today = dayKey(
   const stage = correct && confidence === 'sure' ? (previous ? Math.min(previous.stage + 1, INTERVALS.length - 1) : 0) : 0;
   const due = addDays(today, INTERVALS[stage]);
   const result = { id: crypto.randomUUID(), at: Date.now(), ...(mock ? {mock:true} : {}), questionId: question.id, answer, correct, confidence, day: today, due };
+  if(question.contentRevision)Object.assign(result,{contentRevision:question.contentRevision,gradingRevision:question.gradingRevision||1});
   return { ...state, progress: { ...state.progress, [question.id]: { stage, due, correct, confidence, count: (previous?.count || 0) + 1, lastStudied: today } }, attempts: [...state.attempts, result] };
 }
 export function summary(state, questions, today = dayKey()) {

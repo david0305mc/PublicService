@@ -88,7 +88,15 @@ async function library(request,env,url,owner) {
     if(!Number.isInteger(body.page)||body.page<0||body.page>9999) return response({},400);
     const asset=await env.ASSETS.fetch(new Request(new URL('/catalog/'+body.page+'.json',url)));
     if(!asset.ok) return response({},404);
-    const rows=await asset.json();
+    let rows=await asset.json();
+    // New catalog pages point to the same immutable subject/year files used
+    // by learners. Older array pages remain compatible during rollout.
+    if(!Array.isArray(rows)){
+      if(!rows||!/^\/content\/[a-z-]+\/(?:\d{4}|samples)\/[a-f0-9]{16}\.json$/.test(rows.chunk||''))return response({},400);
+      const chunk=await env.ASSETS.fetch(new Request(new URL(rows.chunk,url)));
+      if(!chunk.ok)return response({},404);rows=await chunk.json();
+    }
+    if(!Array.isArray(rows)||rows.length>100)return response({},400);
     const saved=await db.batch(rows.map(q=>db.prepare(`INSERT OR IGNORE INTO question_versions
       (question_id,revision,subject,exam,year,unit,record,reason) VALUES (?,0,?,?,?,?,?,?)`)
       .bind(q.id,q.subjectId,q.examType||'sample',q.year,q.unit,JSON.stringify(q),'기본 문항 등록')));

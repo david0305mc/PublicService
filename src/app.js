@@ -15,7 +15,9 @@ import { duration, timeOnDay, unionRanges } from './focus.js';
 import { pull, push, readSnapshot, reconcile } from './sync.js';
 import { grammar, cases, vocabulary, dailyWords } from './reference.js';
 import { grade, makeMock, planFor, trends } from './training.js';
-import { TRACKS, SUBJECTS, QUESTIONS, EXAM_NOTICE } from './data.js';
+import { TRACKS, SUBJECTS, QUESTIONS, EXAM_NOTICE,repository } from './data-browser.js';
+import {examRules} from './curriculum.js';
+import {pinContent,incompatibleContent} from './content-store.js';
 import { defaultFilters, filterQuestions } from './library.js';
 import { STORAGE_KEY, dayKey, addDays, loadState, dueQuestions, recommendations, dailyPlan, applyAnswer, summary, subjectStats, unitStats } from './learning.js';
 
@@ -193,7 +195,7 @@ function ownAction(action,button) {
     const el=document.querySelector('#offline-result');
     button.disabled=true;el.textContent='확인 중…';
     checkOffline()
-      .then(()=>el.textContent='기본 기출 본문과 해설은 오프라인에서 볼 수 있어요. 원본 PDF는 인터넷 연결이 필요합니다.')
+      .then(()=>el.textContent='전체 학습 자료의 오프라인 저장을 확인했습니다. 원본 PDF는 인터넷 연결이 필요합니다.')
       .catch(e=>el.textContent=e.message).finally(()=>button.disabled=false);
     return true;
   }
@@ -258,7 +260,7 @@ function ownAction(action,button) {
 function trackOptions(){
   return TRACKS.map(t=>{
     const ids=[...t.subjectIds];
-    if(!t.source && (state.settings.year===2026 || state.settings.historyPractice))ids.push('history');
+    if(!t.source && (examRules.historyQuestionYears.includes(state.settings.year) || state.settings.historyPractice))ids.push(examRules.historySubjectId);
     const count=ids.filter(id=>QUESTIONS.some(q=>q.kind==='official'&&q.subjectId===id&&availableFor({...t,subjectIds:ids},q))).length;
     return `<option value="${t.id}" ${t.id===state.settings.trackId?'selected':''} ${count?'':'disabled'}>${t.grade} ${t.name} · ${count?count+'/'+ids.length+'과목':'자료 준비 중'}</option>`;
   }).join('');
@@ -275,7 +277,7 @@ function questionPool(t,include){
   const items=[...native];
   for (const q of QUESTIONS) {
     if(availableFor(t,q)) continue;
-    const sub=t.source?q.subjectId:({publiclaw:'law',publicadmin:'admin'}[q.subjectId]||q.subjectId);
+    const sub=t.source?q.subjectId:(examRules.subjectAliases[q.subjectId]||q.subjectId);
     const mapped=sub===q.subjectId?q:{...q,subjectId:sub,originalSubject:q.subjectId};
     if(availableFor(t,mapped,true,units))items.push(mapped);
   }
@@ -324,12 +326,13 @@ function examOptions(full) {
     .map(([id,name])=>`<option value="${id}">${esc(name)}</option>`).join('');
 }
 function mockSubjects(full) {
-  const professional=currentTrack().subjectIds.filter(id=>!['korean','english','history'].includes(id));
-  return ['korean','english',...(full?['history']:[]),...professional];
+  const professional=currentTrack().subjectIds.filter(id=>![...examRules.mockCommonSubjects,examRules.mockHistorySubject].includes(id));
+  return [...examRules.mockCommonSubjects,...(full?[examRules.mockHistorySubject]:[]),...professional];
 }
-const supportsMock=()=>['general-admin-9','education-admin-9','civil-9'].includes(currentTrack().id);
+const supportsMock=()=>examRules.mockTrackIds.includes(currentTrack().id);
 function examMinutes(id) {
-  return QUESTIONS.find(q=>q.examId===id)?.year>=2025?110:100;
+  const year=QUESTIONS.find(q=>q.examId===id)?.year;
+  return examRules.mockPaperRules.find(r=>(r.fromYear===undefined||year>=r.fromYear)&&(r.throughYear===undefined||year<=r.throughYear))?.minutes||100;
 }
 function mockPanel() {
   const m=state.mock;
@@ -341,7 +344,7 @@ function mockPanel() {
     <p>5과목 실전은 선택한 직렬의 과목으로 구성한 100문항입니다. 2024년까지는 100분, 2025년부터는 110분입니다. 4과목 연습에서는 한국사를 뺍니다. 공식 정답이 없는 문제는 빼고 과목별 100점으로 환산합니다.</p>
     <div class="tool-row"><select aria-label="모의고사 유형" id="mock-mode"><option value="full">5과목 실전 · 100문항</option><option value="short">4과목 연습 · 80문항</option></select>
     <select aria-label="모의고사 회차" id="mock-paper">${examOptions(true)}</select>
-    <select aria-label="제한 시간" id="mock-duration" disabled>${[80,90,100,110].map(n=>`<option value="${n}" ${n===110?'selected':''}>${n}분</option>`).join('')}</select>
+    <select aria-label="제한 시간" id="mock-duration" disabled>${examRules.allowedMockMinutes.map(n=>`<option value="${n}" ${n===110?'selected':''}>${n}분</option>`).join('')}</select>
     ${actionButton('시험 시작','mock-start')}</div>
     ${m?.finished ? `<hr><h3>최근 결과 · ${examNames.get(m.examId)} · 평균 ${(Object.values(m.scores).reduce((a,b)=>a+b,0)/scoreIds.length).toFixed(1)}점</h3>
       ${scoreIds.map(id=>`<div class="record-row">${badge(subject(id))} <b>${m.scores[id]}점</b><span>${m.times?duration(times[id]||0):'시간 미기록'}</span></div>`).join('')}
@@ -365,7 +368,14 @@ function tick() {
   if (el) el.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
   if (!seconds) finishMock();
 }
+let finishingMock=false;
 function finishMock() {
+  const mock=state.mock;if(!mock||mock.finished)return;
+  if(incompatibleContent(mock,bank).length){mock.remaining=Math.max(0,mock.deadline-Date.now());mock.paused=true;taking=true;save();render();return;}
+  if(repository.missing(mock.ids).length){
+    if(finishingMock)return;finishingMock=true;
+    repository.ensure(mock.ids).then(()=>{finishingMock=false;if(state.mock===mock)finishMock();}).catch(e=>{finishingMock=false;mock.remaining=Math.max(0,mock.deadline-Date.now());mock.paused=true;save();toast(e.message);});return;
+  }
   logMockTime(state.mock);
   state=grade(state,QUESTIONS,dayKey(new Date(Math.min(Date.now(),state.mock.deadline))));
   taking=false; practiceTab='mock'; save(); navigate('practice'); toast('모의고사 채점을 완료했어요.');
@@ -517,8 +527,8 @@ function currentTrack() { return TRACKS.find(t => t.id === state.settings.trackI
 function questions() {
   const t=currentTrack();
   const items=questionPool(t,state.settings.includeOther);
-  if(!t.source && (state.settings.year===2026||state.settings.historyPractice)) {
-    items.push(...QUESTIONS.filter(q=>q.subjectId==='history'&&['national','local'].includes(q.examType)));
+  if(!t.source && (examRules.historyQuestionYears.includes(state.settings.year)||state.settings.historyPractice)) {
+    items.push(...QUESTIONS.filter(q=>q.subjectId==='history'&&examRules.sharedHistorySources.includes(q.examType)));
   }
   return items;
 }
@@ -536,7 +546,27 @@ function badge(s) { return `<span class="subject-badge" style="--subject:${s.col
 function heading(kicker, title, text, right = '') { return `<div class="page-heading"><div><p class="eyebrow">${kicker}</p><h1 tabindex="-1">${title}</h1><p class="subtitle">${text}</p></div>${right}</div>`; }
 function empty(title, text, action = '', glyph = 'leaf') { return `<div class="empty-state"><span class="empty-icon">${icon(glyph)}</span><h3>${title}</h3><p>${text}</p>${action}</div>`; }
 
+let contentError='';
+let contentLoading=false;
+function neededContent(){
+  if(taking&&state.mock)return state.mock.ids;
+  if(view==='session'&&state.session)return state.session.ids;
+  if(view==='practice'&&practiceTab==='mock'&&state.mock?.finished)return state.mock.ids;
+  if(view==='review')return [...new Set([...Object.keys(state.progress),...state.bookmarks])].filter(id=>bank.has(id));
+  return [];
+}
 function render() {
+  const required=neededContent();
+  const active=taking?state.mock:view==='session'?state.session:null;
+  if(active&&incompatibleContent(active,bank).length){
+    app.innerHTML='<main class="panel"><h1>문항 내용이 업데이트되었습니다</h1><p>정답이나 보기가 변경되어 이전 답안으로 채점하지 않습니다. 저장한 답안·오답·북마크는 유지됩니다. 학습 목록에서 새 세트를 시작해 주세요.</p><button data-action="content-back">학습 목록으로</button></main>';return;
+  }
+  if(repository.missing(required).length){
+    app.innerHTML='<main class="panel" aria-busy="'+!contentError+'"><h1>학습 자료 '+(contentError?'확인 필요':'불러오는 중')+'</h1><p role="status">'+esc(contentError||'선택한 과목과 연도의 문제·해설을 준비하고 있습니다.')+'</p>'+(contentError?'<button data-action="content-retry">다시 시도</button>':'')+'<button data-action="content-back">학습 목록으로</button></main>';
+    if(!contentLoading&&!contentError){contentLoading=true;repository.ensure(required).catch(e=>{contentError=e.message;}).finally(()=>{contentLoading=false;render();});}
+    return;
+  }
+  contentError='';
   const focused = document.activeElement;
   const focusAction = focused?.dataset?.action;
   const focusData = focused?.dataset ? { ...focused.dataset } : null;
@@ -804,6 +834,7 @@ function navigate(next, focus = true) {
 function startSession(pool, label) {
   if (!pool.length) { toast('현재 풀 수 있는 문제가 없어요.'); return; }
   state.session = { batch:prefs.batch, current:prefs.current, drafts:[], crossed:{}, ids: pool.map(q => q.id), index: 0, results: [], selected: null, confidence: null, label };
+  state.session=pinContent(state.session,bank,repository.version);
   save(); navigate('session');
 }
 let remote=null;
@@ -927,7 +958,7 @@ async function synchronize(action,button) {
 function openSettings() {
   settingsReturnFocus = document.activeElement;
   const dialog = document.querySelector('#settings-dialog');
-  dialog.innerHTML = `<form id="settings-form"><div class="dialog-header"><div><p class="eyebrow">MY STUDY SETTINGS</p><h2 id="settings-title">나에게 맞는 공부 설정</h2></div><button type="button" class="icon-button" data-action="close-settings" aria-label="설정 닫기">${icon('close')}</button></div><label class="form-label">어떻게 불러드릴까요?<input name="name" maxlength="20" value="${esc(state.settings.name)}" placeholder="수험생" required></label><div class="form-grid"><label class="form-label">목표 시험 연도<select name="year">${[2026,2027,2028].map(y => `<option value="${y}" ${state.settings.year === y ? 'selected' : ''}>${y}년</option>`).join('')}</select></label><label class="form-label">목표 평균 점수<input required type="number" min="0" max="100" name="targetScore" value="${state.settings.targetScore}"></label><label class="form-label">일일 학습 목표<select name="dailyGoal">${[5,10,20,30].map(n => `<option value="${n}" ${state.settings.dailyGoal === n ? 'selected' : ''}>하루 ${n}문항</option>`).join('')}</select></label></div><label class="form-label">준비하는 직렬<select name="trackId">${trackOptions()}</select></label><p class="settings-help">현재 수록한 과목 수입니다. 자료 준비 중인 시험과 직렬은 선택할 수 없습니다.</p>
+  dialog.innerHTML = `<form id="settings-form"><div class="dialog-header"><div><p class="eyebrow">MY STUDY SETTINGS</p><h2 id="settings-title">나에게 맞는 공부 설정</h2></div><button type="button" class="icon-button" data-action="close-settings" aria-label="설정 닫기">${icon('close')}</button></div><label class="form-label">어떻게 불러드릴까요?<input name="name" maxlength="20" value="${esc(state.settings.name)}" placeholder="수험생" required></label><div class="form-grid"><label class="form-label">목표 시험 연도<select name="year">${examRules.studyYears.map(y => `<option value="${y}" ${state.settings.year === y ? 'selected' : ''}>${y}년</option>`).join('')}</select></label><label class="form-label">목표 평균 점수<input required type="number" min="0" max="100" name="targetScore" value="${state.settings.targetScore}"></label><label class="form-label">일일 학습 목표<select name="dailyGoal">${[5,10,20,30].map(n => `<option value="${n}" ${state.settings.dailyGoal === n ? 'selected' : ''}>하루 ${n}문항</option>`).join('')}</select></label></div><label class="form-label">준비하는 직렬<select name="trackId">${trackOptions()}</select></label><p><a href="/coverage.html" target="_blank" rel="noopener">자료 수록·검수 현황</a></p><p class="settings-help">현재 수록한 과목 수입니다. 자료 준비 중인 시험과 직렬은 선택할 수 없습니다.</p>
   <label class="checkbox-label"><input type="checkbox" name="historyPractice" ${state.settings.historyPractice?'checked':''}>2027년 이후에도 9급 한국사 기출 학습</label>
     <label class="checkbox-label"><input type="checkbox" name="includeOther" ${state.settings.includeOther?'checked':''}>다른 시험의 같은 과목 포함 · 7급은 공통 단원만</label><label class="form-label">목표 시험일 <span class="optional">선택 · 직접 정한 날짜로 D-day를 계산해요</span><input type="date" name="targetDate" value="${esc(state.settings.targetDate)}" min="2026-01-01" max="2035-12-31"></label><div class="exam-notice">${icon('info')}<div>2027년부터 9급 공채 한국사는 한능검 3급 이상으로 대체됩니다.<a href="${EXAM_NOTICE}" target="_blank" rel="noopener noreferrer">인사혁신처 안내 확인 ↗</a></div></div><label class="checkbox-label"><input type="checkbox" name="historyCertified" ${state.settings.historyCertified ? 'checked' : ''}>한국사능력검정시험 3급 이상 취득 완료</label><p class="settings-help">이 항목은 나의 준비 상태를 기록하는 용도입니다.</p><div class="dialog-actions"><button type="button" class="btn secondary" data-action="restore-file">JSON 파일 복원</button><input id="backup-file" type="file" accept="application/json,.json" hidden><button type="button" class="btn secondary" data-action="backup">${icon('download')}기록 백업</button><button type="submit" class="btn primary">설정 저장 ${icon('check')}</button></div><p class="storage-note">기본 저장 위치는 이 브라우저입니다. 동기화하지 않은 기록은 브라우저 데이터를 지우면 사라집니다.</p>${admin?'<a class="btn secondary" href="/admin.html">문항 관리 · 소유자</a>':''}<section class="sync">계정 확인 중…</section>${localValue(RESTORE_KEY)?'<button type="button" class="text-link" data-action="restore">교체 전 기기 기록 복원</button>':''}</form>`;
   dialog.showModal();
@@ -935,7 +966,7 @@ function openSettings() {
   checkCloud(dialog);
 }
 
-app.addEventListener('click', event => {
+app.addEventListener('click', async event => {
   const button = event.target.closest('[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
@@ -956,6 +987,24 @@ app.addEventListener('click', event => {
     const close=document.createElement('button');close.textContent='닫기';close.className='btn secondary';close.onclick=()=>dialog.close();controls.append(close);
     viewport.append(image);dialog.append(controls,viewport);document.body.append(dialog);
     dialog.addEventListener('close',()=>{dialog.remove();button.focus();});dialog.showModal();return;
+  }
+  if(action==='content-retry'){contentError='';render();return;}
+  if(action==='content-back'){contentError='';taking=false;navigate('practice');return;}
+  const targetId=button.dataset.id;
+  let preflight=targetId&&bank.has(targetId)&&!['star','ref-star','underline'].includes(action)?[targetId]:[];
+  if(action==='mock-start'){
+    const exam=document.querySelector('#mock-paper').value;
+    const ids=mockSubjects(document.querySelector('#mock-mode')?.value==='full');
+    preflight=QUESTIONS.filter(q=>q.examId===exam&&ids.includes(q.subjectId)).map(q=>q.id);
+  }else if(action==='mock-resume'){
+    if(incompatibleContent(state.mock,bank).length){taking=true;render();return;}
+    preflight=state.mock?.ids||[];
+  }
+  else if(action==='case-study')preflight=questions().filter(q=>q.subjectId==='law').map(q=>q.id);
+  if(repository.missing(preflight).length){
+    button.disabled=true;
+    try{await repository.ensure(preflight);}catch(e){button.disabled=false;toast(e.message);return;}
+    button.disabled=false;
   }
   if(ownAction(action,button))return;
   if(action==='practice-tab'){
@@ -991,6 +1040,7 @@ app.addEventListener('click', event => {
       .sort((a,b)=>Number(!!state.progress[a.id])-Number(!!state.progress[b.id]))[0];
     if (!next) return toast('같은 단원의 문제가 이미 학습 목록에 있어요.');
     state.session.ids.splice(state.session.index+1,0,next.id);
+    state.session.gradingRevisions??={};state.session.gradingRevisions[next.id]=next.gradingRevision||1;
     save();render();toast('다음 순서에 같은 단원 문제를 추가했어요.');return;
   }
   if (action.startsWith('mock-')) {
@@ -999,6 +1049,7 @@ app.addEventListener('click', event => {
     if (action==='mock-start') {
       const full=document.querySelector('#mock-mode')?.value==='full';
       state.mock=makeMock(QUESTIONS,document.querySelector('#mock-paper').value,full?examMinutes(document.querySelector('#mock-paper').value):Number(document.querySelector('#mock-duration').value),Date.now(),mockSubjects(full));
+      state.mock=pinContent(state.mock,bank,repository.version);
       taking=true;
     } else if (action==='mock-retry') {
       return startSession(state.mock.missed.map(id=>bank.get(id)), '모의고사 오답');
@@ -1111,11 +1162,16 @@ app.addEventListener('change', async event => {
   else return;
   render();
 });
-app.addEventListener('input', event => {
+app.addEventListener('input', async event => {
   if (event.target.id !== 'question-search') return;
   const position = event.target.selectionStart;
-  filters.search = event.target.value; render();
-  const input = document.querySelector('#question-search'); input.focus();
+  filters.search = event.target.value;
+  const searchValue=filters.search;
+  if(searchValue.trim()){
+    const ids=filterQuestions(questions(),{...filters,search:''},state).map(q=>q.id);
+    if(repository.missing(ids).length){try{await repository.ensure(ids);}catch(e){toast(e.message);return;}if(searchValue!==filters.search)return;}
+  } render();
+  const input = document.querySelector('#question-search'); if(!input)return;input.focus();
   try { input.setSelectionRange(position, position); } catch { /* Search fields may not expose a selection API. */ }
 });
 app.addEventListener('submit', event => {

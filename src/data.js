@@ -6,23 +6,10 @@ import {extraBank} from './extra-bank.js';
 import {educationBank} from './education-bank.js';
 import {historyBank} from './history-bank.js';
 import {sevenBank} from './seven-bank.js';
-import {otherSubjects,otherTracks} from './tracks.js';
 import { scanQuestions } from './scan-questions.js';
 import { OFFICIAL_QUESTIONS } from './official-questions.js';
 
-// Tracks reference shared subjects; adding a track does not require a new UI.
-export const TRACKS = [
-  { id: 'general-admin-9', name: '일반행정', grade: '9급', available: true, subjectIds: ['korean', 'english', 'law', 'admin'] },
-  ...otherTracks
-];
-
-export const SUBJECTS = [
-  { id: 'korean', name: '국어', short: '국', color: '#5a80ba', tint: '#edf3fc', description: '문장 속 정확한 의미 찾기', icon: 'book' },
-  { id: 'english', name: '영어', short: '영', color: '#b48a45', tint: '#fcf5e9', description: '하루하루 쌓이는 언어 감각', icon: 'language' },
-  { id: 'law', name: '행정법총론', short: '법', color: '#8571b1', tint: '#f2eef9', description: '개념에서 사례까지 차근차근', icon: 'scale' },
-  { id: 'admin', name: '행정학개론', short: '행', color: '#438c79', tint: '#eaf5ef', description: '흐름으로 이해하는 행정', icon: 'building' },
-  ...otherSubjects,
-];
+export {TRACKS,SUBJECTS,EXAM_NOTICE} from './curriculum.js';
 
 const q = (id, subjectId, unit, prompt, options, answer, explanation) => ({ id, subjectId, unit, prompt, options, answer, explanation, kind: 'sample', source: '공:부 자체 제작 학습 예제', year: null });
 // Original practice material, never presented as official past examination questions.
@@ -63,5 +50,3 @@ export const SAMPLE_QUESTIONS = [
 ];
 
 export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank, ...historyEarlier, ...earlierQuestions, ...civilBank];
-
-export const EXAM_NOTICE = 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4086&mode=view';

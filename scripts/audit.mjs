@@ -1,9 +1,16 @@
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { QUESTIONS, TRACKS, SUBJECTS } from '../src/data.js';
+import { TRACKS, SUBJECTS } from '../src/curriculum.js';
+import { contentManifest } from '../src/content-index.js';
+import { digest } from './content-lib.mjs';
 import { approvedImages } from './assets.mjs';
 import { validImagePath } from '../src/media.js';
 
 const root = new URL('../', import.meta.url);
+const QUESTIONS = (await Promise.all(contentManifest.chunks.map(async chunk => {
+  const text = await readFile(new URL('public'+chunk.path,root),'utf8');
+  if (digest(text)!==chunk.sha256 || Buffer.byteLength(text)!==chunk.bytes) throw Error('학습 자료 무결성 오류: '+chunk.path);
+  return JSON.parse(text);
+}))).flat();
 const keys = JSON.parse(await readFile(new URL('data/paper-keys.json', root)));
 const civilKeys = JSON.parse(await readFile(new URL('data/civil-answer-keys.json', root)));
 const civilSeries = JSON.parse(await readFile(new URL('data/civil-papers.json', root))).papers;
@@ -70,6 +77,7 @@ try {
 const report = {
   generatedAt:new Date().toISOString(), official:QUESTIONS.filter(q => q.kind === 'official').length, samples:QUESTIONS.filter(q => q.kind === 'sample').length,
   issues, warnings, subjects, intake,
+  content:{version:contentManifest.version,chunks:contentManifest.chunks.length,dataBytes:contentManifest.dataBytes,coverage:contentManifest.coverage},
   civilSeries:civilSeries.map(p=>({id:p.id,year:p.year,examType:p.examType,subjectId:p.subjectId,official:QUESTIONS.filter(q=>q.year===p.year&&q.examType===p.examType&&q.subjectId===p.subjectId&&q.kind==='official').length,expertReviewed:false,currentStandardReviewed:false})),
   tracks:TRACKS.map(track => ({ id:track.id, name:track.name, available:track.available, subjectIds:track.subjectIds, official:QUESTIONS.filter(q => q.kind === 'official' && track.subjectIds.includes(q.subjectId)).length })),
   images:{ count:images.length, bytes:images.reduce((sum,image) => sum+image.bytes,0), over100KB:images.filter(image => image.bytes > 102400).map(image => image.path), unreferenced:images.filter(image => !QUESTIONS.some(q => q.media?.some(item => item.path === image.path))).map(image => image.path) },

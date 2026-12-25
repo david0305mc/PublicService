@@ -1,14 +1,15 @@
+import {TRACKS,examRules} from './curriculum.js';
 import {accepts} from './answer-key.js';
 import { addDays, applyAnswer, dayKey } from './learning.js';
 
-export const subjectOrder = ['korean','english','law','admin'];
+export const subjectOrder = [...TRACKS[0].subjectIds];
 export function makeMock(pool, examId, minutes, now = Date.now(), order=subjectOrder) {
   const ids = order.flatMap(subject => {
     const paper=pool.filter(q => q.examId === examId && q.subjectId === subject).sort((a,b) => a.number - b.number);
     if(paper.length!==20||paper.some((q,i)=>q.number!==i+1)) throw new Error('시험 구성을 확인해 주세요.');
     return paper.map(q=>q.id);
   });
-  if (![4,5].includes(order.length) || new Set(order).size!==order.length || ids.length!==order.length*20 || ![80,90,100,110].includes(minutes)) throw new Error('시험 구성을 확인해 주세요.');
+  if (![4,5].includes(order.length) || new Set(order).size!==order.length || ids.length!==order.length*20 || !examRules.allowedMockMinutes.includes(minutes)) throw new Error('시험 구성을 확인해 주세요.');
   return { ids, examId, index:0, since:now, times:Array(ids.length).fill(0), deadline:now + minutes * 60000, answers:Array(ids.length).fill(null) };
 }
 
