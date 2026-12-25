@@ -1,4 +1,5 @@
 import {renderQuestionText} from './media.js';
+import {detailedSolution} from './detailed-solution.js';
 import {parseBackup} from './backup.js';
 import {officialKey,scoringKey,accepts,keyLabel,reviewStatus} from './answer-key.js';
 import {articles,precedents,verifiedReviews} from './law-atlas.js';
@@ -615,7 +616,7 @@ function choiceNotes(q,selected,allowExtra=true) {
       ${words[i]?`<b>${esc(words[i].word)} · ${esc(words[i].meaning)}</b><br>`:''}${esc(reason)}</div></li>`;
   });
   const related=allowExtra&&!state.session.batch && questions().some(v=>!state.session.ids.includes(v.id)&&v.unit===q.unit&&v.subjectId===q.subjectId);
-  return `${rows.length?`<h3>선지별 해설</h3><ol class="reasons">${rows.join('')}</ol>`:''}
+  return `${detailedSolution(q)}${rows.length?`<h3>선지별 해설</h3><ol class="reasons">${rows.join('')}</ol>`:''}
     ${context?`<div class="law-check"><b>관련 법령 확인</b>
       ${context.updated?'<p>2026년 지방직 행정학 20번에서는 국가결산보고서를 재정경제부장관이 기획예산처장관과 감사원에 제출합니다. 옛 기획재정부장관의 업무별 이관을 구분하세요. <a href="/exams/local-2026-admin.pdf#page=2" target="_blank" rel="noopener">2026년 원문</a></p>':''}
       <p>해설은 출제 당시 기준입니다. 국가법령정보센터에서 현행 조문과 연혁을 비교하세요.</p>

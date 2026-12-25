@@ -65,7 +65,7 @@ test('file backups retain D1-compatible history, focus and deferred grading resu
   assert.throws(()=>parseBackup(JSON.stringify({...state,handoff:{ids:[],results:[],index:0}})));
 });
 
-test('staged civil answers match the preserved official source hash and remain unpublished', () => {
+test('civil learning answers match the preserved official source hash', () => {
   const key=JSON.parse(readFileSync(new URL('../data/civil-answer-keys.json',import.meta.url),'utf8'));
   const original=readFileSync(new URL('../'+key.sourceFile,import.meta.url));
   assert.equal(createHash('sha256').update(original).digest('hex'),key.sourceSha256);
@@ -73,5 +73,7 @@ test('staged civil answers match the preserved official source hash and remain u
   for(const row of Object.values(key.answers)) {
     assert.equal(row.booklet,'가');assert.equal(row.answers.length,20);assert.ok(row.answers.every(answer=>Number.isInteger(answer)&&answer>=1&&answer<=4));
   }
-  assert.ok(!QUESTIONS.some(q=>q.year===2026&&['civil-mechanics','civil-design','mechanics','civil'].includes(q.subjectId)));
+  const rows=QUESTIONS.filter(q=>q.year===2026&&['mechanics','civil'].includes(q.subjectId));
+  assert.equal(rows.length,40);
+  for(const [subject,id] of [['mechanics','civil-mechanics'],['civil','civil-design']]) assert.deepEqual(rows.filter(q=>q.subjectId===subject).map(q=>q.answer+1),key.answers[id].answers);
 });

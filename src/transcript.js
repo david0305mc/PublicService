@@ -1,4 +1,5 @@
 import {underlines} from './text-marks.js';
+import {renderQuestionText} from './media.js';
 
 // q.prompt is a shortened index entry on transcribed papers. The full passage,
 // shared directions and choices (including in-sentence choices) live in q.text.
@@ -7,6 +8,8 @@ export const hasTranscript = q => q.kind==='official' && Boolean(q.text);
 const escapeText = text => text.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 export function transcript(q, crossed=[]) {
+  if (q.content) return '<div class="paper-text structured-paper">' + renderQuestionText(q) +
+    '<ol class="paper-choices">' + q.options.map((_, i) => '<li' + (crossed.includes(i) ? ' class="removed"' : '') + '><span>' + '①②③④'[i] + '</span><div>' + renderQuestionText(q, 'option', i) + '</div></li>').join('') + '</ol></div>';
   const t=q.text;
   const ranges=underlines[q.id]||[];
   function section(from,to) {
@@ -45,6 +48,7 @@ export function transcript(q, crossed=[]) {
 }
 
 export function paperLink(q) {
+  if (q.content) return '';
   if(hasTranscript(q) && /^https:\/\//.test(q.questionPdf)) {
     try {const url=new URL(q.questionPdf);return '<div class="paper-link">도표·그림·기호 확인 <a href="'+escapeText(url.href)+'" target="_blank" rel="noopener noreferrer">공식 문제 공개 공고 · 원본 '+q.page+'쪽</a></div>';}catch{return '';}
   }

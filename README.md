@@ -1,6 +1,6 @@
 # 공:부 — 나의 합격 루틴
 
-공무원 시험의 기출 풀이·복습·모의고사·학습 기록을 관리하는 웹앱입니다. 기존 운영 소스와 PC 수집 도구를 통합했습니다. 공식 기출 3,490문항과 예제 36문항을 유지하며, 새 일반토목 40문항은 검수 대기로 분리했습니다.
+공무원 시험의 기출 풀이·복습·모의고사·학습 기록을 관리하는 웹앱입니다. 기존 운영 소스와 PC 수집 도구를 통합했습니다. 공식 기출 3,530문항과 예제 36문항을 제공합니다. 2026 국가직 일반토목 전문과목 40문항에 수식·도면과 자체 상세 해설을 연결했습니다.
 
 ## PC 실행
 
@@ -31,11 +31,12 @@ npm run collect -- --from-year 2013 --to-year 2026
 npm run pipeline -- download data/pipeline/national-2026-download.json
 npm run pipeline -- unpack data/originals/downloads/national-2026-data-portal.zip
 npm run prepare:civil
+npm run publish:civil
 npm run verify:civil
 npm run review:civil
 ```
 
-인사혁신처가 공공데이터포털에 배포한 2026 국가직 9급 원본 HWPX 51과목을 보관합니다. 일반토목 40문항은 원문·도면·공식 최종정답 대조를 마쳤지만 수식 표시·상세 해설 검수가 남아 있습니다. 검수 시트·미검수 후보는 서비스에 제공하지 않습니다. 다운로드 완료 파일은 해시 확인 후 재사용합니다. 직접 넣은 PDF/HWPX는 `data/inbox/`에 보관하고 `npm run pipeline -- watch`로 감시할 수 있습니다.
+인사혁신처가 공공데이터포털에 배포한 2026 국가직 9급 원본 HWPX 51과목을 보관합니다. 일반토목 40문항은 원문·도면·공식 최종정답을 대조하고 수식 89개를 오프라인 MathML로 변환했습니다. 전 문항에 자체 상세 해설과 네 선지의 설명을 제공합니다. 자체 검산과 전문 감수는 구분하며 전문 감수·현행 설계기준 개정 전체 대조는 미완료입니다. 검수 시트·미검수 후보는 서비스에 제공하지 않습니다. 다운로드 완료 파일은 해시 확인 후 재사용합니다. 직접 넣은 PDF/HWPX는 `data/inbox/`에 보관하고 `npm run pipeline -- watch`로 감시할 수 있습니다.
 
 이미지 후보는 원본을 다시 그리지 않고 추출·경량화합니다. `data/assets.json`에서 승인된 필수 WebP만 개발 서버·빌드·오프라인 캐시에 포함합니다. 자세한 형식은 [가공 도구 안내](data/pipeline/README.md)에 있습니다.
 

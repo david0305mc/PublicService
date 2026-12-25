@@ -1,4 +1,5 @@
 import {legacyHistorySamples} from './legacy-samples.js';
+import {civilBank} from './civil-bank.js';
 import {earlierQuestions} from './earlier.js';
 import {historyEarlier} from './history-earlier.js';
 import {extraBank} from './extra-bank.js';
@@ -61,6 +62,6 @@ export const SAMPLE_QUESTIONS = [
   ...legacyHistorySamples,
 ];
 
-export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank, ...historyEarlier, ...earlierQuestions];
+export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank, ...historyEarlier, ...earlierQuestions, ...civilBank];
 
 export const EXAM_NOTICE = 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4086&mode=view';

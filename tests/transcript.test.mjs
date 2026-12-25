@@ -10,7 +10,7 @@ import {notes} from '../src/solutions.js';
 import {loadLibrary} from '../src/catalog.js';
 
 test('all transcribed questions keep their complete text and an on-demand source PDF',()=>{
-  const items=QUESTIONS.filter(hasTranscript);
+  const items=QUESTIONS.filter(q=>hasTranscript(q)&&!q.content);
   assert.equal(items.length,3450);
   const plain=t=>t.replace(/\s/g,'');
   for(const item of items){

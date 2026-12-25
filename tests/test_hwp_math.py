@@ -1,0 +1,27 @@
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from hwp_math import convert, plain
+
+
+class HwpMathTests(unittest.TestCase):
+    def test_relation_does_not_become_fraction_numerator(self):
+        actual = convert('phi M _{n} < {4} over {3} M _{u}')
+        self.assertEqual(plain(actual), 'φM_(n)<(4)/(3)M_(u)')
+        self.assertEqual(actual[4][0], 'mfrac')
+
+    def test_nested_subscripts_and_product_exponents(self):
+        self.assertEqual(convert('rm I it _{x _{2}} - rm 3Ad ^{2} it'),
+            ['mrow', ['msub', ['mi','I'], ['mrow', ['msub', ['mi','x'], ['mrow',['mn','2']]]]],
+             ['mo','-'], ['mn','3'], ['mi','A'], ['msup',['mi','d'],['mrow',['mn','2']]]])
+
+    def test_greek_root_and_braced_fraction(self):
+        self.assertEqual(plain(convert('{varepsilon _{cu}} over {varepsilon _{cu}+varepsilon _{y}}')),
+                         '(ε_(cu))/(ε_(cu)+ε_(y))')
+        self.assertEqual(plain(convert('f _{t} LEQ 0.63 sqrt {f _{ck}}')), 'f_(t)≤0.63√(f_(ck))')
+
+    def test_unsupported_and_incomplete_input_is_rejected(self):
+        for source in ('', '{x', 'x}', 'over {3}', 'x ^', 'matrix {x}', '<script>'):
+            with self.assertRaises(ValueError, msg=source):
+                convert(source)

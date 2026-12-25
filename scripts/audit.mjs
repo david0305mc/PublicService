@@ -21,7 +21,8 @@ for (const q of QUESTIONS) {
   if (stems.has(stem)) warnings.push({ id:q.id, type:'duplicate-text', other:stems.get(stem) });
   stems.set(stem,q.id);
   if(q.kind==='official') {
-    const row=keys[`${q.examType}-${q.edition||q.year}`]?.[q.subjectId];
+    const civilSubject=q.year===2026&&q.examType==='national'?{'mechanics':'civil-mechanics','civil':'civil-design'}[q.subjectId]:null;
+    const row=civilSubject?civilKeys.answers[civilSubject]:keys[`${q.examType}-${q.edition||q.year}`]?.[q.subjectId];
     const actual=q.voided?null:q.acceptedAnswers?.map(answer=>answer+1)??q.answer+1;
     if(!row || row.booklet!==q.booklet || JSON.stringify(row.answers[q.number-1])!==JSON.stringify(actual))issues.push({id:q.id,type:'final-answer-mismatch'});
   }
@@ -44,7 +45,7 @@ async function sizeTree(dir, skip = new Set()) {
 const subjects = SUBJECTS.map(subject => {
   const rows = QUESTIONS.filter(q => q.subjectId === subject.id);
   const official = rows.filter(q => q.kind === 'official');
-  return { id:subject.id, name:subject.name, official:official.length, samples:rows.length-official.length, years:[...new Set(official.map(q => q.year))], explanationsPresent:official.filter(q => q.explanation?.trim()).length, detailedExplanationReviewed:0, currentLawReviewed:0 };
+  return { id:subject.id, name:subject.name, official:official.length, samples:rows.length-official.length, years:[...new Set(official.map(q => q.year))], explanationsPresent:official.filter(q => q.explanation?.trim()).length, detailedExplanationsSelfChecked:official.filter(q=>q.solution?.reviewStatus==='self-checked').length, detailedExplanationReviewed:0, currentLawReviewed:0 };
 });
 let intake = null;
 try {
@@ -61,8 +62,8 @@ try {
     figureCandidates:imported.civilStaging.reduce((sum,paper) => sum+paper.figureCount,0),
     candidateFigureBytes:imported.civilStaging.reduce((sum,paper) => sum+paper.figureBytes,0),
     equationScripts:imported.civilStaging.reduce((sum,paper) => sum+paper.equationCount,0),
-    explanationDrafts:drafts.questions.length, officialAnswersVerified:imported.civilStaging.every(paper=>paper.officialAnswersVerified), learningPublished:false,
-    notes:'검수 대기 자료는 위 학습용 공식 문항·이미지 수에 포함하지 않음. 원본은 Git에서 제외되므로 다른 PC에서는 별도 복사 또는 다운로드 필요.' };
+    explanationDrafts:drafts.questions.length, officialAnswersVerified:imported.civilStaging.every(paper=>paper.officialAnswersVerified), learningPublished:QUESTIONS.filter(q=>q.content&&['mechanics','civil'].includes(q.subjectId)).length===40,
+    notes:'토목 40문항은 학습용 수에 포함. 자체검산·전문감수·현행기준 검토 상태 구분. 원본은 다른 PC에서 별도 복사 또는 다운로드 필요.' };
 } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const report = {
   generatedAt:new Date().toISOString(), official:QUESTIONS.filter(q => q.kind === 'official').length, samples:QUESTIONS.filter(q => q.kind === 'sample').length,
@@ -70,10 +71,10 @@ const report = {
   tracks:TRACKS.map(track => ({ id:track.id, name:track.name, available:track.available, subjectIds:track.subjectIds, official:QUESTIONS.filter(q => q.kind === 'official' && track.subjectIds.includes(q.subjectId)).length })),
   images:{ count:images.length, bytes:images.reduce((sum,image) => sum+image.bytes,0), over100KB:images.filter(image => image.bytes > 102400).map(image => image.path), unreferenced:images.filter(image => !QUESTIONS.some(q => q.media?.some(item => item.path === image.path))).map(image => image.path) },
   sizes:{ projectBytes:await sizeTree(root,new Set(['.git','.deployment','.venv','node_modules','dist'])), buildBytes:await sizeTree(new URL('dist/',root)) },
-  limitations:['이미지·밑줄·서식의 육안 대조는 별도', '최종정답 JSON 대조: 기존 운영 174과목 회차 3,490문항. 일반토목 40문항은 별도 검수 대기', '상세 해설 및 현행 법령 검수는 미완료', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist 제외; 빌드 크기는 마지막 빌드 기준'],
+  limitations:['기존 전 문항의 서식 육안 대조는 미완료', '최종정답 JSON 대조: 기존 3,490문항 및 토목 40문항', '토목 상세해설 자체검산·전문감수 전·현행기준 전체 대조 전', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist 제외; 빌드 크기는 마지막 빌드 기준'],
 };
 await writeFile(new URL('data/quality-report.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(`공식 ${report.official} · 예제 ${report.samples} · 오류 ${issues.length} · 중복 경고 ${warnings.length} · 이미지 ${images.length}개/${report.images.bytes}B`);
-if (intake) console.log(`별도 검수 대기: 원본 ${intake.originalsAvailable}/${intake.rawSubjectsRecorded}과목 · 후보 ${intake.questionCandidates}문항 · 도면 ${intake.figureCandidates}개/${intake.candidateFigureBytes}B · 공식정답 ${intake.officialAnswersVerified?'대조 완료':'미검증'}`);
+if (intake) console.log(`PC 원본 ${intake.originalsAvailable}/${intake.rawSubjectsRecorded}과목 · 토목 ${intake.questionCandidates}문항 · 도면 ${intake.figureCandidates}개/${intake.candidateFigureBytes}B · 학습 등록 ${intake.learningPublished?'완료':'대기'} · 전문감수 전`);
 console.log('상세 결과: data/quality-report.json (육안 검수·법령 검토 완료를 의미하지 않음)');
 if (issues.length) process.exitCode = 1;

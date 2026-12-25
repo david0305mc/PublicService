@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from zipfile import ZipFile
 from xml.etree import ElementTree as ET
@@ -90,8 +91,44 @@ def verify():
     ic, area, distance = 10, 2, 3
     ix2, ix1 = ic + area * (2 * distance)**2, ic + area * distance**2
     assert ix2 - 3 * area * distance**2 == ix1 and proposed[3] == 3
-    print('자체 계산 해설 초안 4개 검산·공식정답 번호 일치 (상세 해설 검수 대기)')
-    result = {'papers': summary, 'draftSolutionsRecomputed': 4, 'status': 'transcription-and-image-check-only', 'officialAnswerStatus': 'final-key-verified', 'readyForLearning': False}
+    print('기존 자체 계산 초안 4개 재검산·공식정답 번호 일치')
+    bank = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
+        "import {civilBank} from './src/civil-bank.js';console.log(JSON.stringify(civilBank))"], cwd=ROOT))
+    assert len(bank) == 40
+    equations, figures = 0, 0
+    for paper in imported['civilStaging']:
+        subject = {'civil-mechanics':'mechanics', 'civil-design':'civil'}[paper['subjectId']]
+        staged = json.loads((ROOT / paper['stagingFile']).read_text(encoding='utf-8'))
+        for original in staged['questions']:
+            q, = [q for q in bank if q['subjectId'] == subject and q['number'] == original['number']]
+            assert q['answer'] + 1 == original['officialAnswer'] == q['solution']['answer']
+            assert len(q['choiceNotes']) == 4 and len(q['solution']['steps']) >= 2
+            for position, (raw, converted) in enumerate(zip(
+                    [original['promptBlocks']] + [o['blocks'] for o in original['options']],
+                    [q['content']['prompt']] + q['content']['options'])):
+                assert len(raw) == len(converted)
+                def source_text(blocks):
+                    return ''.join(t.get('text',t.get('sourceScript',t.get('sourceMember',''))) for block in blocks for t in block)
+                before = re.sub(r'^\s*(?:\d+\.|[①②③④])\s*', '', source_text(raw), count=1)
+                assert before.lstrip() == source_text(converted).lstrip(), '학습용 원문 변환 손실'
+                for block in converted:
+                    for token in block:
+                        if token['type'] == 'equation':
+                            equations += 1
+                            assert token['math'] and token['label'] and token['sourceScript']
+                        if token['type'] == 'image':
+                            figures += 1
+                            asset = ROOT / 'public' / token['path']
+                            assert asset.is_file()
+                            candidate, = [f for f in staged['imageCandidates'] if f['sourceMember'] == token['sourceMember']]
+                            assert hashlib.sha256(asset.read_bytes()).hexdigest() == candidate['sha256']
+            assert not q['verification']['expertReviewed'] and not q['verification']['currentStandardReviewed']
+    assert equations == 89 and figures == 20
+    for paper in summary:
+        paper.update(readyForLearning=True, expertReviewed=False, currentStandardReviewed=False)
+    print('학습용 40문항 원문 토큰·정답·수식 89개·도면 20개 경로/해시 대조 완료 (전문 감수 전)')
+    result = {'papers': summary, 'draftSolutionsRecomputed': 4, 'status': 'learning-bundle-source-matched', 'officialAnswerStatus': 'final-key-verified',
+              'learningQuestions':40, 'equationsConverted':equations, 'figuresPublished':figures, 'readyForLearning':True, 'expertReviewed':False, 'currentStandardReviewed':False}
     output = ROOT / 'data/staging/civil-verification.json'
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return result

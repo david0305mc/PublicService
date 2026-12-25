@@ -29,6 +29,8 @@ export function loadLibrary(items,bank) {
     // extracted text. Only merge editable fields into bundled exam content.
     if(existing) {
       const {revision,unit,explanation,choiceNotes,review}=item;
+      // A later editorial explanation supersedes the bundled detailed draft.
+      if(existing.solution && (existing.explanation!==explanation || JSON.stringify(existing.choiceNotes)!==JSON.stringify(choiceNotes))) delete existing.solution;
       Object.assign(existing,{revision,unit,explanation,choiceNotes,review});
     }
     else { QUESTIONS.push(item); bank.set(item.id,item); }

@@ -14,7 +14,9 @@ export async function approvedImages() {
     imagePath(entry.path);
     if (seen.has(entry.path)) throw new Error(`중복 이미지 경로: ${entry.path}`);
     seen.add(entry.path);
-    if (!entry.sourceFile || !entry.sourceSha256 || !entry.reviewedBy || !entry.reviewedAt || !Array.isArray(entry.crop) || entry.crop.length !== 4 || !Number.isInteger(entry.page) || entry.page < 1) throw new Error(`이미지 출처·검수 누락: ${entry.path}`);
+    const embedded = entry.sourceType === 'hwpx-embedded-image' && /^BinData\/[a-zA-Z0-9_.-]+$/.test(entry.sourceMember || '') && /^[a-f0-9]{64}$/.test(entry.sourceMemberSha256 || '') && Array.isArray(entry.placements) && entry.placements.length > 0;
+    const pdf = Number.isInteger(entry.page) && entry.page >= 1;
+    if (!entry.sourceFile || !/^[a-f0-9]{64}$/.test(entry.sourceSha256 || '') || !entry.reviewedBy || !entry.reviewedAt || !Array.isArray(entry.crop) || entry.crop.length !== 4 || !entry.crop.every(Number.isFinite) || !(embedded || pdf)) throw new Error(`이미지 출처·검수 누락: ${entry.path}`);
     const filename = new URL(`public/${entry.path}`, root);
     const actual = await realpath(filename);
     const base = await realpath(new URL('public', root));

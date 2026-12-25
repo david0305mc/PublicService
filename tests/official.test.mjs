@@ -44,7 +44,7 @@ test('source, year, exam, subject, unit and response filters compose', () => {
   const q=OFFICIAL_QUESTIONS[0];
   state=applyAnswer(state,q,0,'unsure',today);
   state.bookmarks=[q.id];
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,3490);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,3530);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',year:'2025',examType:'national'}),state).length,20);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',unit:q.unit,status:'wrong'}),state)[0].id,q.id);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({status:'bookmarked'}),state)[0].id,q.id);
@@ -59,7 +59,7 @@ test('today plan prioritizes real questions while retaining due sample reviews',
   const plan=dailyPlan(state,QUESTIONS,today);
   assert.equal(plan.length,10);
   assert.ok(plan.every(q => q.kind==='official'));
-  assert.equal(new Set(plan.map(q => q.subjectId)).size,8);
+  assert.equal(new Set(plan.map(q => q.subjectId)).size,10);
   state=applyAnswer(state,SAMPLE_QUESTIONS[0],0,'unknown','2026-12-20');
   assert.equal(dailyPlan(state,QUESTIONS,today)[0].id,SAMPLE_QUESTIONS[0].id);
 });
@@ -86,7 +86,7 @@ test('all 174 papers match final keys and include all source files', () => {
   const keys = JSON.parse(readFileSync(new URL('../data/paper-keys.json', import.meta.url)));
   const hashes = JSON.parse(readFileSync(new URL('../data/exam-hashes.json', import.meta.url)));
   const files = new Set();
-  const pool = QUESTIONS.filter(q => q.kind === 'official');
+  const pool = QUESTIONS.filter(q => q.kind === 'official' && !q.content);
   assert.equal(pool.length, 3490);
   assert.equal(Object.keys(keys).length,31);
   assert.equal(Object.values(keys).flatMap(Object.keys).length,174);

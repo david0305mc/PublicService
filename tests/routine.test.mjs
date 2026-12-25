@@ -45,7 +45,7 @@ test('adaptive plan uses exam pace, missed units, confidence, daily goal and exc
     assert.ok(!r.plan.includes(item));
     assert.equal(r.plan.length,9);
     assert.equal(new Set(r.plan).size,9);
-    assert.equal(new Set(r.plan.map(v=>v.subjectId)).size,8);
+    assert.equal(new Set(r.plan.map(v=>v.subjectId)).size,9);
     assert.equal(summary(s,bank,day).todayCount,1);
   }
   let s=initialState();

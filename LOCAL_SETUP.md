@@ -78,6 +78,7 @@ npm run pipeline -- unpack data/originals/downloads/national-2026-data-portal.zi
 
 ```sh
 npm run prepare:civil
+npm run publish:civil
 npm run verify:civil
 npm run review:civil
 ```
@@ -90,8 +91,21 @@ npm run review:civil
 
 ## 운영 소스 통합 후 실행·배포
 
-현재는 기존 운영 Worker·D1 `DB`를 보존한 구조다. `npm run build` 결과는 `dist/client`와 `dist/server/index.js`이며 원본 PDF/전체 문항 WebP는 기본 제외된다. 운영 D1 기록·관리자 기능은 유지하고 로컬 기본 서버는 계정 동기화 없이 기기 저장으로 학습한다. `node scripts/verify-build.mjs`로 전체 3,526개 ID, Worker/마이그레이션, 비공개 파일 제외를 검사한다.
+현재는 기존 운영 Worker·D1 `DB`를 보존한 구조다. `npm run build` 결과는 `dist/client`와 `dist/server/index.js`이며 원본 PDF/전체 문항 WebP는 기본 제외된다. 운영 D1 기록·관리자 기능은 유지하고 로컬 기본 서버는 계정 동기화 없이 기기 저장으로 학습한다. `node scripts/verify-build.mjs`로 전체 3,566개 ID, Worker/마이그레이션, 비공개 파일 제외를 검사한다.
 
-운영 소스/원격 work에서 2026 국가직 공식 최종정답 PDF를 복구했다. 일반토목 40개 키는 `data/civil-answer-keys.json`에 별도 보관하고 `prepare:civil`에서 연결한다. 이제 최종정답 PDF를 사용자에게 따로 받을 필요가 없다. 수식 표시와 해설 검수 전이므로 아직 학습용 등록은 하지 않는다.
+운영 소스/원격 work에서 2026 국가직 공식 최종정답 PDF를 복구했다. 일반토목 40개 키는 `data/civil-answer-keys.json`에 별도 보관하고 `prepare:civil`에서 연결한다. 이제 최종정답 PDF를 사용자에게 따로 받을 필요가 없다. 2026 국가직 일반토목 40문항은 학습용으로 연결했다. 공식 최종정답·원문 토큰·원본 도면 픽셀을 대조했고, 상세 해설은 자체 검산 상태이다. 전문 감수·현행 설계기준 개정 전체 대조는 미완료다.
 
 `verify:official`의 174개 과목 회차 PDF 행 직접 대조는 Poppler `pdftotext`가 필요하다. PATH에 등록하거나 `PDFTOTEXT` 환경 변수로 지정한다. 앱 실행에는 Poppler가 필요 없다. 프로젝트 소스에는 특정 PC의 실행 파일 경로를 하드코딩하지 않았다.
+
+
+## 일반토목 학습 자료 재생성
+
+앱에서 학습 설정 → 일반토목 → 2026년을 고르면 국어·영어·한국사·응용역학개론·토목설계를 이용할 수 있다. 기출문제 화면에서 전문 과목을 선택하면 각 20문항이 나온다. 모의고사에서 2026 국가직 회차를 선택하면 공통과목을 공유한 100문항 구성이다.
+
+`publish:civil`은 사이트 배포 명령이 아니다. 원본 추출 결과와 `data/civil-explanations.json`의 자체 해설을 조합해 `src/civil-bank.js`, `public/images/national/2026/`, `data/assets.json`을 재생성한다. 이 세 산출물은 Git에 포함되어 새 PC에서는 Python 없이도 `npm ci`·`npm run dev`로 학습할 수 있다. 원본에서 재생성할 때만 위 다운로드·압축해제·prepare 절차가 필요하다.
+
+수식은 외부 CDN이나 별도 폰트 다운로드 없이 브라우저의 MathML을 사용한다. 지원하지 않는 HWP 수식 명령은 변환 단계에서 중단한다. 원문 수식 스크립트와 위·아래첨자 서식도 함께 보존한다. 분수·그리스문자·중첩 아래첨자·제곱근은 이 두 시험지의 89개 수식 범위에서 지원한다. 새로운 시험지에 바로 적용되는 범용 변환기라고 간주하지 않는다.
+
+무손실 WebP 20개는 합계 71,226바이트이며 원본 TIFF에서 여백만 제거했다. 전체 문항 WebP와 원본 HWPX·PDF는 일반 빌드에서 계속 제외된다. 온라인 접속 후 새 서비스 워커 설치가 끝나면 수식·도면도 오프라인 캐시에 들어간다. `node scripts/verify-build.mjs`와 실행 중인 개발 서버의 `node scripts/smoke.mjs`로 캐시 목록·이미지 해시·경로를 검사한다.
+
+기존 `review:civil` HTML은 초기 추출 진단용으로 원본 수식 스크립트와 4개 초안만 보여 준다. 현재 학습용 해설은 `data/civil-explanations.json`, 실제 렌더링은 앱에서 확인한다. 전문 감수와 현행 기준 검토를 마친 것으로 표시하지 않는다.

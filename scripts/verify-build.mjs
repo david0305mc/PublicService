@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {QUESTIONS} from '../src/data.js';
+import {approvedImages} from './assets.mjs';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url);
 const client=new URL('dist/client/',root);
@@ -21,6 +22,11 @@ assert.ok(!files.some(file=>/\.(pdf|hwpx|zip)$/i.test(file)||/^(data|backups|\.d
 const cache=JSON.parse(await readFile(new URL('offline-manifest.json',client),'utf8'));
 assert.ok(!cache.some(file=>file.startsWith('/api/')||file.startsWith('/admin')||/\.pdf$/.test(file)));
 for(const file of cache)await readFile(new URL(file==='/'?'index.html':file.slice(1),client));
+for(const image of await approvedImages()) {
+  assert.ok(cache.includes('/'+image.path),'필수 이미지 오프라인 누락: '+image.path);
+  assert.deepEqual(await readFile(new URL(image.path,client)),await readFile(new URL('public/'+image.path,root)));
+}
+assert.ok(cache.includes('/src/math.js')&&cache.includes('/src/civil-bank.js'));
 assert.equal(await readFile(new URL('worker.js',root),'utf8'),await readFile(new URL('dist/server/index.js',root),'utf8'));
 for(const file of await readdir(new URL('drizzle/',root)))assert.equal(await readFile(new URL('drizzle/'+file,root),'utf8'),await readFile(new URL('dist/server/drizzle/'+file,root),'utf8'));
 const hosting=JSON.parse(await readFile(new URL('.openai/hosting.json',root),'utf8'));

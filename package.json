@@ -16,7 +16,8 @@
     "collect": "node scripts/python.mjs scripts/official.py",
     "verify:civil": "node scripts/python.mjs scripts/verify-civil.py",
     "review:civil": "node scripts/python.mjs scripts/review-civil.py",
-    "prepare:civil": "node scripts/python.mjs scripts/prepare-civil.py"
+    "prepare:civil": "node scripts/python.mjs scripts/prepare-civil.py",
+    "publish:civil": "node scripts/python.mjs scripts/publish-civil.py"
   },
   "engines": {
     "node": ">=22.13"
