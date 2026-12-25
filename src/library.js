@@ -10,7 +10,7 @@ export function filterQuestions(pool, filters, state) {
     (filters.source === 'all' || q.kind === filters.source) &&
     (filters.year === 'all' || String(q.year) === filters.year) &&
     (filters.examType === 'all' || q.examType === filters.examType) &&
-    (!search || `${q.prompt} ${q.unit} ${q.examName || ''} ${q.year || ''} ${q.options.join(' ')}`.toLocaleLowerCase().includes(search)) &&
+    (!search || `${q.prompt} ${q.text || ''} ${q.unit} ${q.examName || ''} ${q.year || ''} ${q.options.join(' ')}`.toLocaleLowerCase().includes(search)) &&
     (filters.status === 'all' ||
       filters.status === 'new' && !state.progress[q.id] ||
       filters.status === 'wrong' && state.progress[q.id]?.correct === false ||

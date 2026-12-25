@@ -1,3 +1,4 @@
+import { scanQuestions } from './scan-questions.js';
 import { OFFICIAL_QUESTIONS } from './official-questions.js';
 
 // Tracks reference shared subjects; adding a track does not require a new UI.
@@ -51,6 +52,6 @@ export const SAMPLE_QUESTIONS = [
   q('ad-08','admin','행정학의 기초','행정의 책임성을 높이는 방안으로 가장 적절한 것은?', ['정책 결정 과정의 일괄 비공개','외부 감시의 전면 차단','성과 정보의 의도적 누락','정보 공개와 시민의 감시·참여 확대'],3,'정보 공개와 시민의 감시·참여는 행정의 투명성을 높이고 행정기관이 자신의 결정과 결과를 설명하도록 하여 책임성을 강화할 수 있습니다.'),
 ];
 
-export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS];
+export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions];
 
 export const EXAM_NOTICE = 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4086&mode=view';

@@ -18,3 +18,13 @@ dialog{border:1px solid #e2e9df;border-radius:18px;box-shadow:0 25px 90px #213b2
 .question-prompt{font-size:22px}.answer-option{font-size:15px}.passage{font-size:15px}.answer-feedback p{font-size:13px}.confidence-panel>p{font-size:12px}.subject-description small{font-size:10px;color:#7e8c80}.subtitle{color:#738178}.section-heading p{color:#7d8b7c}.sample-notice{color:#7d8b76}.question-meta{color:#7b8b72}.question-unit{color:#7c8d74}.question-source{color:#84937b}
 @media(max-width:760px){.question-prompt{font-size:20px}.answer-option,.passage{font-size:15px}.answer-feedback p{font-size:13px}.subject-description small{font-size:9px}.question-source{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.paper-list {margin-bottom:20px}
+.paper-list summary {font-weight:700;cursor:pointer;color:var(--green);padding:10px 0}
+.paper-list[open] summary {margin-bottom:8px}
+.exam-scan {display:block;margin:15px auto;color:var(--green);text-align:right}
+.exam-scan img {display:block;width:100%;max-width:660px;margin:0 auto 8px}
+.visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.answer-options.scan-options {display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scan-options .answer-option {display:flex;justify-content:center;padding:12px 3px;gap:3px}
+.scan-options .answer-option svg {margin:0;width:14px}

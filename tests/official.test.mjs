@@ -44,12 +44,12 @@ test('source, year, exam, subject, unit and response filters compose', () => {
   const q=OFFICIAL_QUESTIONS[0];
   state=applyAnswer(state,q,0,'unsure',today);
   state.bookmarks=[q.id];
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,40);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,240);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',year:'2025',examType:'national'}),state).length,20);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',unit:q.unit,status:'wrong'}),state)[0].id,q.id);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({status:'bookmarked'}),state)[0].id,q.id);
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters({year:'2024'}),state).length,0);
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'korean'}),state).length,0);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters({year:'2024'}),state).length,80);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'korean'}),state).length,60);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({source:'sample'}),state).length,SAMPLE_QUESTIONS.length);
   assert.ok(filterQuestions(QUESTIONS,defaultFilters({search:q.options[0].slice(0,15)}),state).some(row => row.id===q.id));
 });
@@ -59,7 +59,7 @@ test('today plan prioritizes real questions while retaining due sample reviews',
   const plan=dailyPlan(state,QUESTIONS,today);
   assert.equal(plan.length,10);
   assert.ok(plan.every(q => q.kind==='official'));
-  assert.equal(new Set(plan.map(q => q.subjectId)).size,2);
+  assert.equal(new Set(plan.map(q => q.subjectId)).size,4);
   state=applyAnswer(state,SAMPLE_QUESTIONS[0],0,'unknown','2026-12-20');
   assert.equal(dailyPlan(state,QUESTIONS,today)[0].id,SAMPLE_QUESTIONS[0].id);
 });
@@ -80,4 +80,49 @@ test('2025 national final key has 20 answers for each target subject', () => {
     assert.equal(answers.length, 20);
     assert.ok(answers.every(n => [1,2,3,4].includes(n)));
   }
+});
+
+test('all twelve papers match final keys and include all source files', () => {
+  const keys = JSON.parse(readFileSync(new URL('../data/paper-keys.json', import.meta.url)));
+  const hashes = JSON.parse(readFileSync(new URL('../data/exam-hashes.json', import.meta.url)));
+  const files = new Set();
+  const pool = QUESTIONS.filter(q => q.kind === 'official');
+  assert.equal(pool.length, 240);
+  for (const [exam, subjects] of Object.entries(keys)) {
+    for (const [id, row] of Object.entries(subjects)) {
+      const paper = pool.filter(q => q.subjectId === id && `${q.examType}-${q.year}` === exam);
+      assert.equal(paper.length, 20);
+      assert.deepEqual(paper.map(q => q.answer + 1), row.answers);
+      paper.forEach((q, i) => {
+        assert.equal(q.number, i + 1);
+        assert.equal(q.booklet, row.booklet);
+        assert.equal(q.answerPdf, `/exams/${exam}-answers.pdf#page=${row.page}`);
+        assert.equal(q.questionPdf, `/exams/${exam}-${id}.pdf`);
+        assert.ok(q.answerSourceUrl && q.sourceUrl && q.explanation && q.page > 0);
+        if (q.image) {
+          assert.equal(q.image, `/exams/${exam}-${id}-${i+1}.webp`);
+          assert.ok(q.text.includes('④'));
+        }
+        for (const url of [q.questionPdf, q.answerPdf, q.image].filter(Boolean)) {
+          files.add(url.split('#')[0].split('/').pop());
+        }
+      });
+    }
+  }
+  assert.equal(files.size, 215);
+  for (const file of files) {
+    const bytes = readFileSync(new URL(`../public/exams/${file}`, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hashes[file]);
+  }
+});
+
+test('local scan text is searchable and incorrect answers return for review', () => {
+  const state = initialState();
+  const filters = defaultFilters({examType:'local',year:'2025',subject:'english'});
+  const paper = filterQuestions(QUESTIONS, filters, state);
+  assert.equal(paper.length,20);
+  const q = paper[0];
+  assert.ok(filterQuestions(QUESTIONS, {...filters, search:'eradicate'}, state).includes(q));
+  const progress = applyAnswer(state, q, (q.answer+1)%4, 'sure', today);
+  assert.equal(dueQuestions(progress,QUESTIONS,'2026-12-25')[0].id,q.id);
 });

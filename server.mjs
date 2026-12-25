@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.pdf':'application/pdf' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.pdf':'application/pdf', '.webp':'image/webp' };
 const port = Number(process.env.PORT || 5173);
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     // Only serve the application, never workspace files or Git metadata.
-    const examFile = /^\/exams\/national-2025-(law|admin|answers)\.pdf$/.test(pathname);
+    const examFile = /^\/exams\/(national|local)-202[45]-(law|admin|korean|english|answers)(\.pdf|-\d+\.webp)$/.test(pathname);
     const allowed = examFile || pathname === '/' || pathname === '/index.html' || pathname === '/favicon.svg' || /^\/src\/[a-z-]+\.(js|css)$/.test(pathname);
     if (!allowed) { res.writeHead(404); res.end('Not found'); return; }
     const filename = path.join(root, examFile ? 'public' : '', pathname === '/' ? 'index.html' : pathname);

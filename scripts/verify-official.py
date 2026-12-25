@@ -27,7 +27,7 @@ for subject_id, name in subjects.items():
     answers = list(map(int, matches[0]))
     assert answers == key['answers'][subject_id], name
     if subject_id in ('korean', 'english'):
-        print(f'{name}: 최종정답 20개 일치 (문제지 미확보)')
+        print(f'{name}: 최종정답 20개 일치')
         continue
     doc = fitz.open(ROOT / f'public/exams/national-2025-{subject_id}.pdf')
     columns = []
@@ -49,4 +49,23 @@ for subject_id, name in subjects.items():
             assert normalize(actual) == normalize(expected), q['id']
         assert q['answer'] + 1 == answers[i], q['id']
     print(f'{name}: 20문항 원문·보기·최종정답 일치')
-print('공식 PDF 대조 완료: 40문항')
+print('텍스트 원문 대조 완료: 40문항')
+
+# Independently locate the subject row in each final key, including the
+# split heading for local public administration (지방행정 포함).
+import subprocess
+
+paper_keys = json.loads((ROOT / 'data/paper-keys.json').read_text())
+for exam, table in paper_keys.items():
+    pdf = ROOT / f'public/exams/{exam}-answers.pdf'
+    pages = subprocess.check_output(['pdftotext', '-layout', str(pdf), '-']).decode().split('\f')
+    for subject_id, name in subjects.items():
+        row = table[subject_id]
+        page = pages[row['page'] - 1]
+        pattern = rf'\s{name}\s+(?:35\s+)?([가나Ⓑ])((?: +[1-4]){{20}}) *$'
+        matches = re.findall(pattern, page, re.MULTILINE)
+        assert len(matches) == 1, (exam, name)
+        booklet, values = matches[0]
+        assert booklet.replace('Ⓑ', 'B') == row['booklet']
+        assert list(map(int, values.split())) == row['answers'], (exam, name)
+    print(f'{exam}: 4과목 최종정답 80개 일치')
