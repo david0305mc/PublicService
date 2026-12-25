@@ -1,0 +1,1345 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:flutter_html_table/flutter_html_table.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'study.dart';
+
+const pine = Color(0xFF236451);
+const paper = Color(0xFFF8F7F3);
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const GongbuApp());
+}
+
+class GongbuApp extends StatelessWidget {
+  const GongbuApp({super.key, this.controller});
+  final StudyController? controller;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: '공:부',
+    debugShowCheckedModeBanner: false,
+    locale: const Locale('ko'),
+    supportedLocales: const [Locale('ko')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    theme: ThemeData(
+      useMaterial3: true,
+      scaffoldBackgroundColor: paper,
+      colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: paper,
+        surfaceTintColor: Colors.transparent,
+      ),
+      cardTheme: CardThemeData(
+        color: Colors.white,
+        elevation: 0,
+        margin: const EdgeInsets.only(bottom: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 52),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Colors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+      ),
+    ),
+    home: controller == null
+        ? const Bootstrap()
+        : Home(controller: controller!),
+  );
+}
+
+class Bootstrap extends StatefulWidget {
+  const Bootstrap({super.key});
+  @override
+  State<Bootstrap> createState() => _BootstrapState();
+}
+
+class _BootstrapState extends State<Bootstrap> {
+  late Future<StudyController> loading = load();
+  Future<StudyController> load() async => StudyController.load(
+    await SqliteStudyStorage.open(),
+    await QuestionBank.load(),
+  );
+  @override
+  Widget build(BuildContext context) => FutureBuilder<StudyController>(
+    future: loading,
+    builder: (context, result) {
+      if (result.hasData) return Home(controller: result.data!);
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  '공:부',
+                  style: TextStyle(
+                    fontSize: 40,
+                    fontWeight: FontWeight.w800,
+                    color: pine,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                if (result.hasError) ...[
+                  const Text(
+                    '학습 자료나 기록을 열지 못했습니다.\n기존 기록은 초기화하지 않았습니다.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: () => setState(() => loading = load()),
+                    child: const Text('다시 시도'),
+                  ),
+                ] else
+                  const CircularProgressIndicator(),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class Home extends StatefulWidget {
+  const Home({super.key, required this.controller});
+  final StudyController controller;
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  StudyController get c => widget.controller;
+  int tab = 0;
+  String? subject;
+  int? year;
+  String? exam;
+  String query = '';
+  bool includeSamples = false;
+  bool starsOnly = false;
+  String reviewFilter = 'wrong';
+  Future<void> perform(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('저장하지 못했습니다. 다시 시도해 주세요.')),
+        );
+      }
+    }
+  }
+
+  void openReader() {
+    if (!c.canResume) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('문항 자료가 변경되었습니다. 새 학습을 시작해 주세요.')),
+      );
+      return;
+    }
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => Reader(controller: c)));
+  }
+
+  Future<void> begin(List<Question> questions) async {
+    if (c.busy) return;
+    if (questions.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('선택한 범위에 문제가 없습니다.')));
+      return;
+    }
+    if (c.session != null) {
+      final replace = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('새 학습을 시작할까요?'),
+          content: const Text('앱의 이어 풀기 목록이 바뀝니다. 이미 저장한 풀이 기록은 유지됩니다.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('취소'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('새로 시작'),
+            ),
+          ],
+        ),
+      );
+      if (replace != true) return;
+    }
+    await perform(() async {
+      await c.start(questions);
+      if (mounted) openReader();
+    });
+  }
+
+  List<Question> get filtered =>
+      c.bank.questions
+          .where(
+            (q) =>
+                (subject == null || q.subject == subject) &&
+                (year == null || q.year == year) &&
+                (exam == null || q.data['examType'] == exam) &&
+                (includeSamples || q.official) &&
+                (!starsOnly || c.bookmarks.contains(q.id)) &&
+                (query.isEmpty ||
+                    '${q.data['text'] ?? q.prompt} ${q.data['unit']}'
+                        .toLowerCase()
+                        .contains(query.toLowerCase())),
+          )
+          .toList()
+        ..sort(
+          (a, b) => b.year.compareTo(a.year) != 0
+              ? b.year.compareTo(a.year)
+              : a.id.compareTo(b.id),
+        );
+  List<Question> get due => c.bank.questions
+      .where(
+        (q) =>
+            q.key.isNotEmpty &&
+            c.progress[q.id] != null &&
+            (c.progress[q.id]['due'] as String).compareTo(
+                  dayKey(DateTime.now()),
+                ) <=
+                0,
+      )
+      .toList();
+  List<Question> get wrong => c.bank.questions
+      .where((q) => c.progress[q.id]?['correct'] == false)
+      .toList();
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: c,
+    builder: (context, _) => Scaffold(
+      appBar: AppBar(
+        title: const Row(
+          children: [
+            Icon(Icons.menu_book_rounded, color: pine),
+            SizedBox(width: 10),
+            Text(
+              '공:부',
+              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -1),
+            ),
+          ],
+        ),
+        actions: [
+          const Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: Chip(
+              avatar: Icon(Icons.offline_bolt_outlined, size: 17, color: pine),
+              label: Text('오프라인 학습'),
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: IndexedStack(
+              index: tab,
+              children: [
+                dashboard(),
+                practice(),
+                review(),
+                stats(),
+                settings(),
+              ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: tab,
+        onDestinationSelected: (value) => setState(() => tab = value),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.wb_sunny_outlined),
+            selectedIcon: Icon(Icons.wb_sunny),
+            label: '오늘',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book),
+            label: '문제 풀이',
+          ),
+          NavigationDestination(icon: Icon(Icons.history_rounded), label: '복습'),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_rounded),
+            label: '기록',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            label: '설정',
+          ),
+        ],
+      ),
+    ),
+  );
+  Widget heading(String eyebrow, String title, String description) => Padding(
+    padding: const EdgeInsets.only(bottom: 24),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          eyebrow,
+          style: const TextStyle(
+            color: pine,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.5,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 29,
+            fontWeight: FontWeight.w800,
+            height: 1.3,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          description,
+          style: TextStyle(color: Colors.grey.shade700, height: 1.6),
+        ),
+      ],
+    ),
+  );
+  Widget panel(Widget child) => Card(
+    child: Padding(padding: const EdgeInsets.all(20), child: child),
+  );
+  Widget dashboard() {
+    final today = c.attempts
+        .where((a) => a['day'] == dayKey(DateTime.now()))
+        .map((a) => a['questionId'])
+        .toSet()
+        .length;
+    final goal = (c.state['settings']['dailyGoal'] as int?) ?? 10;
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        heading(
+          'MY STUDY ROUTINE',
+          '조금씩, 꾸준히.\n합격에 가까워지는 매일',
+          '${c.state['settings']['name']}님, 오늘도 나만의 속도로 시작해요.',
+        ),
+        Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: pine,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('오늘의 학습', style: TextStyle(color: Colors.white70)),
+              const SizedBox(height: 12),
+              Text(
+                '$today / $goal 문항',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 32,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 16),
+              LinearProgressIndicator(
+                value: (today / (goal > 0 ? goal : 10)).clamp(0, 1),
+                color: const Color(0xFFB9DCC4),
+                backgroundColor: Colors.white24,
+                minHeight: 7,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                '매일 쌓이는 합격의 가능성',
+                style: TextStyle(color: Colors.white70),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        if (c.session != null)
+          panel(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  '지난 학습을 이어서',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  c.canResume
+                      ? '${c.session!['index'] + 1} / ${c.session!['ids'].length}번 문항에서 기다리고 있어요.'
+                      : '문항이 변경되어 새 학습이 필요합니다.',
+                ),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  onPressed: c.canResume ? openReader : null,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: const Text('이어 풀기'),
+                ),
+              ],
+            ),
+          ),
+        panel(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                '오늘의 작은 시작',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                '과목과 출제 연도를 선택해 기출을 풀어보세요.',
+                style: TextStyle(height: 1.6),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => setState(() => tab = 1),
+                child: const Text('문제 고르기'),
+              ),
+              TextButton(
+                onPressed: due.isEmpty
+                    ? null
+                    : () => begin(due.take(20).toList()),
+                child: Text('오늘 복습할 ${due.length}문항'),
+              ),
+            ],
+          ),
+        ),
+        Text(
+          '기출 ${c.bank.questions.where((q) => q.official).length} · 예제 ${c.bank.questions.where((q) => !q.official).length}문항\n문제·해설·포함된 도면은 인터넷 없이 열 수 있어요.\n공식 원본 링크 열기에는 인터넷이 필요해요.',
+          style: TextStyle(
+            color: Colors.grey.shade600,
+            fontSize: 12,
+            height: 1.8,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget practice() {
+    final pool = filtered;
+    final years =
+        c.bank.questions.map((q) => q.year).where((y) => y > 0).toSet().toList()
+          ..sort((a, b) => b.compareTo(a));
+    final exams =
+        c.bank.questions
+            .map((q) => q.data['examType'] as String?)
+            .whereType<String>()
+            .toSet()
+            .toList()
+          ..sort();
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        heading('PRACTICE', '한 문제씩, 확실하게', '공식 최종정답을 기준으로 채점합니다.'),
+        DropdownButtonFormField<String>(
+          initialValue: subject ?? '',
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: '과목'),
+          items: [
+            const DropdownMenuItem(value: '', child: Text('전체 과목')),
+            ...c.bank.subjects.map(
+              (s) => DropdownMenuItem(
+                value: s['id'] as String,
+                child: Text(s['name'] as String),
+              ),
+            ),
+          ],
+          onChanged: (v) => setState(() => subject = v == '' ? null : v),
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<int>(
+          initialValue: year ?? 0,
+          decoration: const InputDecoration(labelText: '출제 연도'),
+          items: [
+            const DropdownMenuItem(value: 0, child: Text('전체 연도')),
+            ...years.map((y) => DropdownMenuItem(value: y, child: Text('$y년'))),
+          ],
+          onChanged: (v) => setState(() => year = v == 0 ? null : v),
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          initialValue: exam ?? '',
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: '시행처'),
+          items: [
+            const DropdownMenuItem(value: '', child: Text('전체 시행처')),
+            ...exams.map(
+              (id) => DropdownMenuItem(
+                value: id,
+                child: Text(
+                  c.bank.questions
+                              .firstWhere((q) => q.data['examType'] == id)
+                              .data['examName']
+                          as String? ??
+                      id,
+                ),
+              ),
+            ),
+          ],
+          onChanged: (v) => setState(() => exam = v == '' ? null : v),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          decoration: const InputDecoration(
+            hintText: '지문·단원 검색',
+            prefixIcon: Icon(Icons.search),
+          ),
+          onChanged: (v) => setState(() => query = v),
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            FilterChip(
+              label: const Text('예제 포함'),
+              selected: includeSamples,
+              onSelected: (v) => setState(() => includeSamples = v),
+            ),
+            FilterChip(
+              label: const Text('즐겨찾기만'),
+              selected: starsOnly,
+              onSelected: (v) => setState(() => starsOnly = v),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          onPressed: c.busy || pool.isEmpty
+              ? null
+              : () => begin(pool.take(20).toList()),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(
+            '${pool.length}문항 중 ${pool.length < 20 ? pool.length : 20}문항 풀기',
+          ),
+        ),
+        const SizedBox(height: 20),
+        if (pool.isEmpty) const Text('조건에 맞는 문제가 없습니다.'),
+        ...pool.take(40).map(questionTile),
+        if (pool.length > 40)
+          const Text('미리보기는 40문항까지 표시합니다. 과목·연도·시행처로 범위를 좁혀 주세요.'),
+      ],
+    );
+  }
+
+  Widget questionTile(Question q) => Card(
+    child: ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      title: Text(q.prompt, maxLines: 2, overflow: TextOverflow.ellipsis),
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(
+          '${q.official ? '기출' : '자체 예제'} · ${c.bank.subjectName(q.subject)}\n${q.label}',
+        ),
+      ),
+      trailing: IconButton(
+        tooltip: '즐겨찾기',
+        onPressed: c.busy ? null : () => perform(() => c.star(q.id)),
+        icon: Icon(
+          c.bookmarks.contains(q.id) ? Icons.bookmark : Icons.bookmark_border,
+          color: pine,
+        ),
+      ),
+      onTap: c.busy ? null : () => begin([q]),
+    ),
+  );
+  Widget review() {
+    final pool = reviewFilter == 'due'
+        ? due
+        : reviewFilter == 'star'
+        ? c.bank.questions.where((q) => c.bookmarks.contains(q.id)).toList()
+        : wrong;
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        heading('REVIEW', '다시 보면, 내 것이 돼요', '오답과 복습할 문제를 모았어요.'),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final entry in {
+              'wrong': '오답 ${wrong.length}',
+              'due': '오늘 복습 ${due.length}',
+              'star': '즐겨찾기 ${c.bookmarks.length}',
+            }.entries)
+              ChoiceChip(
+                label: Text(entry.value),
+                selected: reviewFilter == entry.key,
+                onSelected: (_) => setState(() => reviewFilter = entry.key),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: pool.isEmpty || c.busy
+              ? null
+              : () => begin(pool.take(20).toList()),
+          child: const Text('복습 시작하기'),
+        ),
+        const SizedBox(height: 20),
+        if (pool.isEmpty)
+          panel(
+            const Text(
+              '아직 모인 문제가 없어요.\n문제를 풀면 복습할 내용이 여기에 쌓입니다.',
+              style: TextStyle(height: 1.7),
+            ),
+          ),
+        ...pool.map(questionTile),
+      ],
+    );
+  }
+
+  Widget stats() {
+    final attempts = c.attempts;
+    final correct = attempts.where((a) => a['correct'] == true).length;
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        heading('MY PROGRESS', '쌓인 노력은 사라지지 않아요', '이 기기에 저장된 학습 기록입니다.'),
+        panel(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${attempts.length}번의 연습',
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '학습한 문제 ${c.progress.length}개 · 정답률 ${attempts.isEmpty ? '—' : '${(100 * correct / attempts.length).round()}%'}',
+              ),
+            ],
+          ),
+        ),
+        ...c.bank.subjects.map((s) {
+          final ids = c.bank.questions
+              .where((q) => q.subject == s['id'])
+              .map((q) => q.id)
+              .toSet();
+          final done = ids.where(c.progress.containsKey).length;
+          return panel(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      s['name'] as String,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    Text('$done / ${ids.length}'),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                LinearProgressIndicator(
+                  value: ids.isEmpty ? 0 : done / ids.length,
+                  borderRadius: BorderRadius.circular(5),
+                  minHeight: 6,
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Future<void> backup(BuildContext anchorContext) async {
+    try {
+      final directory = await getTemporaryDirectory();
+      final file = File(
+        '${directory.path}/gongbu-${dayKey(DateTime.now())}.json',
+      );
+      await file.writeAsString(c.export(), flush: true);
+      if (!anchorContext.mounted) return;
+      final box = anchorContext.findRenderObject() as RenderBox;
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'application/json')],
+          subject: '공:부 학습 기록 백업',
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('백업 파일을 공유하지 못했습니다.')));
+      }
+    }
+  }
+
+  Future<void> restore() async {
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: [
+          const XTypeGroup(
+            label: '공:부 백업 JSON',
+            extensions: ['json'],
+            uniformTypeIdentifiers: ['public.json'],
+          ),
+        ],
+      );
+      if (file == null) return;
+      if (await file.length() > 20 * 1024 * 1024) {
+        throw const FormatException('20MB 이하의 백업을 선택해 주세요.');
+      }
+      final text = await file.readAsString();
+      final incoming = parseState(text);
+      if (!mounted) return;
+      final replace = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('기록을 가져올까요?'),
+          content: Text(
+            '선택한 백업의 풀이 ${(incoming['attempts'] as List).length}건으로 현재 앱 기록을 교체합니다. 교체 전 기록은 앱 내부에 별도로 보관합니다.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('취소'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('가져오기'),
+            ),
+          ],
+        ),
+      );
+      if (replace != true) return;
+      await c.change((s) {
+        final previous = Map<String, dynamic>.from(s)
+          ..remove('mobileBeforeRestore');
+        s.clear();
+        s.addAll(incoming);
+        s['mobileBeforeRestore'] = previous;
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('학습 기록을 가져왔습니다.')));
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is FormatException
+                  ? error.message.toString()
+                  : '기록을 가져오지 못했습니다. 기존 기록을 유지합니다.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  Widget settings() => ListView(
+    padding: const EdgeInsets.all(20),
+    children: [
+      heading('SETTINGS', '나만의 학습 공간', '기록은 이 기기의 데이터베이스에 보관됩니다.'),
+      panel(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              '하루 목표',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final value in [5, 10, 20, 30])
+                  ChoiceChip(
+                    label: Text('$value문항'),
+                    selected: c.state['settings']['dailyGoal'] == value,
+                    onSelected: c.busy
+                        ? null
+                        : (_) => perform(
+                            () => c.change((s) {
+                              s['settings']['dailyGoal'] = value;
+                              s['edits']['setting:dailyGoal'] =
+                                  DateTime.now().millisecondsSinceEpoch;
+                            }),
+                          ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      panel(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              '학습 기록 백업',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              '웹사이트의 JSON 백업을 가져올 수 있어요. 앱 삭제나 기기 변경 전에는 백업을 보관해 주세요.',
+              style: TextStyle(height: 1.7),
+            ),
+            const SizedBox(height: 12),
+            Builder(
+              builder: (context) => OutlinedButton.icon(
+                onPressed: c.busy ? null : () => backup(context),
+                icon: const Icon(Icons.ios_share),
+                label: const Text('백업 파일 내보내기'),
+              ),
+            ),
+            OutlinedButton.icon(
+              onPressed: c.busy ? null : restore,
+              icon: const Icon(Icons.file_open_outlined),
+              label: const Text('백업 가져오기'),
+            ),
+            if (c.state['mobileBeforeRestore'] != null)
+              TextButton(
+                onPressed: c.busy
+                    ? null
+                    : () async {
+                        final confirmed = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('가져오기 전 기록으로 돌아갈까요?'),
+                            content: const Text(
+                              '현재 기록을 교체합니다. 필요한 경우 먼저 백업을 내보내 주세요.',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: const Text('취소'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(context, true),
+                                child: const Text('되돌리기'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (confirmed == true) {
+                          await perform(
+                            () => c.restore(
+                              jsonEncode(c.state['mobileBeforeRestore']),
+                            ),
+                          );
+                        }
+                      },
+                child: const Text('가져오기 전 기록으로 되돌리기'),
+              ),
+          ],
+        ),
+      ),
+      panel(
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '계정 동기화',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            SizedBox(height: 8),
+            Text(
+              '현재 앱은 기기 내 저장을 지원합니다. 웹사이트의 계정 동기화와는 아직 연결되지 않았습니다. 기록 이동은 백업 파일을 이용해 주세요.',
+              style: TextStyle(height: 1.7),
+            ),
+          ],
+        ),
+      ),
+      panel(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              '자료 안내',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              '공:부는 정부 기관의 공식 앱이 아닙니다.\n기출 원문·공식 최종정답과 자체 해설을 구분합니다. 자체 해설은 전문 감수 완료를 뜻하지 않습니다.\n일부 문자 전사 문항은 표·그림 확인에 공식 원본이 필요합니다. 원본 링크는 온라인에서 열립니다.\n한능검 자료의 상업 이용 권한 확인은 미완료입니다.',
+              style: TextStyle(height: 1.8),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '앱 0.1.0 · 자료 ${c.bank.version}',
+              style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+Future<void> openSource(String? value) async {
+  final uri = Uri.tryParse(value ?? '');
+  if (uri == null || uri.scheme != 'https') {
+    throw const FormatException('열 수 없는 주소입니다.');
+  }
+  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    throw StateError('주소를 열지 못했습니다.');
+  }
+}
+
+class PaperHtml extends StatelessWidget {
+  const PaperHtml(this.html, {super.key});
+  final String html;
+  @override
+  Widget build(BuildContext context) => Html(
+    data: html,
+    extensions: [
+      TagExtension(
+        tagsToExtend: {'math'},
+        builder: (extension) => Semantics(
+          label: extension.attributes['aria-label'],
+          child: Math.tex(
+            extension.attributes['data-tex'] ?? '',
+            mathStyle: MathStyle.text,
+            textStyle: const TextStyle(fontSize: 17),
+            onErrorFallback: (_) =>
+                Text(extension.attributes['aria-label'] ?? '수식 표시 오류'),
+          ),
+        ),
+      ),
+      const TableHtmlExtension(),
+      TagExtension(
+        tagsToExtend: {'img'},
+        builder: (extension) {
+          final src = (extension.attributes['src'] ?? '').replaceFirst(
+            RegExp(r'^/'),
+            '',
+          );
+          if (!RegExp(r'^images/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.webp$')
+              .hasMatch(src)) {
+            return const Text('이미지를 표시할 수 없습니다.');
+          }
+          final alt = extension.attributes['alt'] ?? '원본 도면';
+          final inline = RegExp(r'height:([0-9.]+)em')
+              .firstMatch(extension.attributes['style'] ?? '');
+          final inlineHeight = inline == null
+              ? null
+              : (double.parse(inline.group(1)!).clamp(0.7, 5) *
+                    MediaQuery.textScalerOf(context).scale(17));
+          return Semantics(
+            label: '$alt, 눌러서 확대',
+            button: true,
+            child: InkWell(
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (context) => Dialog.fullscreen(
+                  child: Scaffold(
+                    appBar: AppBar(title: Text(alt)),
+                    body: InteractiveViewer(
+                      minScale: 0.5,
+                      maxScale: 6,
+                      child: Center(
+                        child: Image.asset(
+                          'assets/bank/$src',
+                          semanticLabel: alt,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: (MediaQuery.sizeOf(context).width - 80).clamp(
+                    80,
+                    720,
+                  ),
+                ),
+                child: Image.asset(
+                  'assets/bank/$src',
+                  semanticLabel: alt,
+                  height: inlineHeight,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => Text('$alt · 이미지를 열지 못했습니다.'),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    ],
+    style: {
+      'body': Style(
+        margin: Margins.zero,
+        fontSize: FontSize(17),
+        lineHeight: const LineHeight(1.65),
+      ),
+      'h1': Style(fontSize: FontSize(19), fontWeight: FontWeight.w700),
+      'button': Style(padding: HtmlPaddings.zero, margin: Margins.zero),
+      'figcaption': Style(fontSize: FontSize(12), color: Colors.grey.shade600),
+      'u': Style(textDecoration: TextDecoration.underline),
+      'li': Style(padding: HtmlPaddings.only(bottom: 8)),
+    },
+  );
+}
+
+class Reader extends StatefulWidget {
+  const Reader({super.key, required this.controller});
+  final StudyController controller;
+  @override
+  State<Reader> createState() => _ReaderState();
+}
+
+class _ReaderState extends State<Reader> {
+  StudyController get c => widget.controller;
+  int? selected;
+  String confidence = 'sure';
+  final scroll = ScrollController();
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> perform(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('처리하지 못했습니다. 기록을 확인한 뒤 다시 시도해 주세요.')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: c,
+    builder: (context, _) {
+      if (c.session == null) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('학습 완료')),
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.task_alt, size: 64, color: pine),
+                  const SizedBox(height: 20),
+                  const Text(
+                    '오늘도 한 걸음 더!',
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('풀이 기록과 오답을 이 기기에 저장했어요.'),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('학습 공간으로'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+      if (!c.canResume) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('자료 확인 필요')),
+          body: const Center(child: Text('문항이 변경되었습니다. 새 학습을 시작해 주세요.')),
+        );
+      }
+      final current = c.session!;
+      final index = current['index'] as int;
+      final q = c.bank.byId[current['ids'][index]]!;
+      final saved = current['answers'][q.id];
+      final graded = saved != null;
+      final answer = graded ? saved['answer'] as int : selected;
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(
+            '${c.bank.subjectName(q.subject)} · ${index + 1}/${current['ids'].length}',
+            style: const TextStyle(fontSize: 17),
+          ),
+          actions: [
+            IconButton(
+              tooltip: '즐겨찾기',
+              onPressed: c.busy ? null : () => perform(() => c.star(q.id)),
+              icon: Icon(
+                c.bookmarks.contains(q.id)
+                    ? Icons.bookmark
+                    : Icons.bookmark_border,
+              ),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 800),
+              child: ListView(
+                controller: scroll,
+                padding: const EdgeInsets.all(20),
+                children: [
+                  LinearProgressIndicator(
+                    value: (index + 1) / current['ids'].length,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    q.official
+                        ? '공식 기출 · ${q.label}'
+                        : '공:부 자체 예제 · 실제 기출이 아닙니다',
+                    style: const TextStyle(
+                      color: pine,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '책형 ${q.data['booklet'] ?? '—'} · ${q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
+                    style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
+                  ),
+                  const SizedBox(height: 20),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: PaperHtml(q.body),
+                    ),
+                  ),
+                  if (q.official && q.data['content'] == null)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        '표·그림·기호가 필요한 경우 아래 공식 원본에서 확인해 주세요.',
+                        style: TextStyle(fontSize: 12, color: Colors.black54),
+                      ),
+                    ),
+                  for (var i = 0; i < q.options.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: OutlinedButton(
+                        onPressed: graded || q.key.isEmpty || c.busy
+                            ? null
+                            : () => setState(() => selected = i),
+                        style: OutlinedButton.styleFrom(
+                          alignment: Alignment.centerLeft,
+                          padding: const EdgeInsets.all(14),
+                          backgroundColor: graded && q.key.contains(i)
+                              ? const Color(0xFFE5F1E9)
+                              : answer == i
+                              ? const Color(0xFFEEECE5)
+                              : Colors.white,
+                          side: BorderSide(
+                            color: answer == i ? pine : const Color(0xFFDDDCD6),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: pine,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: q.data['answerLabelsOnly'] == true
+                                  ? Text(
+                                      '${i + 1}번 선택',
+                                      style: const TextStyle(
+                                        color: Colors.black87,
+                                      ),
+                                    )
+                                  : PaperHtml(q.options[i]),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  if (!graded && q.key.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    const Text('얼마나 확신하나요?'),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final entry in {
+                          'sure': '확실해요',
+                          'unsure': '헷갈려요',
+                          'unknown': '모르겠어요',
+                        }.entries)
+                          ChoiceChip(
+                            label: Text(entry.value),
+                            selected: confidence == entry.key,
+                            onSelected: c.busy
+                                ? null
+                                : (_) => setState(() => confidence = entry.key),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: selected == null || c.busy
+                          ? null
+                          : () => perform(
+                              () => c.answer(q, selected!, confidence),
+                            ),
+                      child: Text(c.busy ? '기록 저장 중…' : '채점하기'),
+                    ),
+                  ],
+                  if (graded || q.key.isEmpty) ...[
+                    const SizedBox(height: 16),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              q.key.isEmpty
+                                  ? '정답 없음 · 채점 제외'
+                                  : saved['correct'] == true
+                                  ? '정답이에요!'
+                                  : '다시 익혀볼까요?',
+                              style: const TextStyle(
+                                fontSize: 23,
+                                fontWeight: FontWeight.w800,
+                                color: pine,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
+                            ),
+                            const Divider(height: 30),
+                            const Text(
+                              '공:부 자체 해설',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              q.data['explanation'] as String? ?? '해설 준비 중',
+                              style: const TextStyle(fontSize: 16, height: 1.7),
+                            ),
+                            if ((q.data['solutionHtml'] as String? ?? '')
+                                .isNotEmpty)
+                              PaperHtml(q.data['solutionHtml'] as String),
+                            for (final entry
+                                in ((q.data['choiceNotes'] as List?) ?? [])
+                                    .asMap()
+                                    .entries)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Text(
+                                  '${entry.key + 1}번 · ${entry.value}',
+                                  style: const TextStyle(height: 1.6),
+                                ),
+                              ),
+                            if (q.data['review'] != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 12),
+                                child: Text(
+                                  '법령 검토 메모: ${q.data['review']}\n이 학습은 출제 당시 공식 정답 기준입니다.',
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                              ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              '자체 해설은 공식 해설이 아니며 전문 감수 완료를 뜻하지 않습니다.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.black54,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    FilledButton(
+                      onPressed: c.busy
+                          ? null
+                          : () => perform(() async {
+                              await c.next();
+                              if (mounted) {
+                                setState(() {
+                                  selected = null;
+                                  confidence = 'sure';
+                                });
+                                if (scroll.hasClients) scroll.jumpTo(0);
+                              }
+                            }),
+                      child: Text(
+                        index + 1 == current['ids'].length ? '학습 마치기' : '다음 문제',
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 20),
+                  Text(
+                    '출처: ${q.data['source'] ?? '공:부'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      TextButton.icon(
+                        onPressed: () => perform(
+                          () => openSource(q.data['sourceUrl'] as String?),
+                        ),
+                        icon: const Icon(Icons.open_in_new, size: 16),
+                        label: const Text('문제 원본'),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => perform(
+                          () =>
+                              openSource(q.data['answerSourceUrl'] as String?),
+                        ),
+                        icon: const Icon(Icons.open_in_new, size: 16),
+                        label: const Text('공식 최종정답'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

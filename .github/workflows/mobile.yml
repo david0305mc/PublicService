@@ -1,0 +1,81 @@
+name: Flutter mobile
+on:
+  workflow_dispatch:
+  push:
+    paths: ['mobile/**', 'scripts/**', 'src/**', 'public/**', 'data/curriculum.json', 'data/exam-rules.json', 'data/assets.json', 'package*.json', '.github/workflows/mobile.yml']
+  pull_request:
+    paths: ['mobile/**', 'scripts/**', 'src/**', 'public/**', 'data/curriculum.json', 'data/exam-rules.json', 'data/assets.json', 'package*.json', '.github/workflows/mobile.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run mobile:content
+      - run: npm run mobile:content:check
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+        working-directory: mobile
+      - run: flutter analyze
+        working-directory: mobile
+      - run: flutter test
+        working-directory: mobile
+  android:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: npm ci
+      - run: npm run mobile:content
+      - run: flutter pub get --enforce-lockfile
+        working-directory: mobile
+      - run: flutter build apk --debug
+        working-directory: mobile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gongbu-android-debug
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+  ios:
+    needs: verify
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: npm ci
+      - run: npm run mobile:content
+      - run: flutter pub get --enforce-lockfile
+        working-directory: mobile
+      - run: flutter build ios --simulator --debug --no-codesign
+        working-directory: mobile

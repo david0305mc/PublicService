@@ -24,7 +24,9 @@
     "content:generate": "node scripts/generate-content.mjs",
     "content:check": "node scripts/generate-content.mjs --check",
     "prepare:hann": "node scripts/python.mjs scripts/prepare-hann.py",
-    "verify:hann": "node scripts/python.mjs scripts/verify-hann.py"
+    "verify:hann": "node scripts/python.mjs scripts/verify-hann.py",
+    "mobile:content": "node scripts/export-mobile.mjs",
+    "mobile:content:check": "node scripts/export-mobile.mjs --check"
   },
   "engines": {
     "node": ">=22.13"

@@ -1,0 +1,52 @@
+name: gongbu_mobile
+description: 공무원·자격시험 오프라인 기출 학습 앱 공:부
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  # flutter_html 3 uses query_selector.matches, removed in html 0.15.8.
+  html: 0.15.6
+  flutter_html: ^3.0.0
+  flutter_math_fork: ^0.7.4
+  flutter_html_table: ^3.0.0
+  sqflite: ^2.4.2
+  path_provider: ^2.1.5
+  file_selector: ^1.0.4
+  share_plus: ^12.0.1
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.6
+
+flutter:
+  uses-material-design: true
+  assets:
+    # BEGIN GENERATED BANK ASSETS
+    - assets/bank/
+    - assets/bank/images/hann/2026/advanced-80/
+    - assets/bank/images/hann/2026/advanced-81/
+    - assets/bank/images/local/2024/civil/
+    - assets/bank/images/local/2024/mechanics/
+    - assets/bank/images/local/2025/civil/
+    - assets/bank/images/local/2025/mechanics/
+    - assets/bank/images/local/2026/civil/
+    - assets/bank/images/local/2026/mechanics/
+    - assets/bank/images/national/2024/civil/
+    - assets/bank/images/national/2024/mechanics/
+    - assets/bank/images/national/2025/civil/
+    - assets/bank/images/national/2025/mechanics/
+    - assets/bank/images/national/2026/civil/
+    - assets/bank/images/national/2026/mechanics/
+    # END GENERATED BANK ASSETS

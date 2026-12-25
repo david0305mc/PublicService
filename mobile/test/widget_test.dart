@@ -1,0 +1,135 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:html/parser.dart' as html;
+import 'package:gongbu_mobile/main.dart';
+import 'package:gongbu_mobile/study.dart';
+
+import 'study_test.dart' show MemoryStorage;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late QuestionBank bank;
+  setUpAll(() async {
+    bank = await QuestionBank.load();
+  });
+
+  testWidgets(
+    'all bundled formulae render with fractions, roots and underlines',
+    (tester) async {
+      final formulas = <String>{};
+      for (final q in bank.questions) {
+        for (final source in [q.body, ...q.options]) {
+          for (final element in html.parse(source).querySelectorAll('math')) {
+            expect(element.attributes['data-tex'], isNotEmpty, reason: q.id);
+            formulas.add(element.attributes['data-tex']!);
+          }
+        }
+      }
+      expect(formulas.length, greaterThan(200));
+      final errors = <String>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Column(
+                  children: [
+                    for (final tex in formulas)
+                      Math.tex(
+                        tex,
+                        onErrorFallback: (error) {
+                          errors.add('$tex: $error');
+                          return const Text('error');
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(errors, isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'phone opens practice, renders civil diagram, grades and resumes',
+    (tester) async {
+      tester.view.physicalSize = const Size(430, 932);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await tester.pumpWidget(GongbuApp(controller: c));
+      await tester.pumpAndSettle();
+      expect(find.text('공:부'), findsOneWidget);
+      await tester.tap(find.text('문제 고르기'));
+      await tester.pumpAndSettle();
+      expect(find.text('한 문제씩, 확실하게'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      final q = bank.questions.firstWhere((q) => q.subject == 'mechanics');
+      await c.start([q]);
+      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+      nav.push(MaterialPageRoute<void>(builder: (_) => Reader(controller: c)));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('공식 기출'), findsWidgets);
+      expect(find.byType(Image), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await c.answer(q, q.key.first, 'sure');
+      await tester.pumpAndSettle();
+      expect(c.attempts, hasLength(1));
+      expect(tester.takeException(), isNull);
+      nav.pop();
+      await tester.pumpAndSettle();
+      nav.push(MaterialPageRoute<void>(builder: (_) => Reader(controller: c)));
+      await tester.pumpAndSettle();
+      expect(c.session!['answers'][q.id]['correct'], isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('five-choice Hann paper and images render on a small phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final c = await StudyController.load(MemoryStorage(), bank);
+    final q = bank.questions.firstWhere((q) => q.subject == 'hann-history');
+    await c.start([q]);
+    await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+    await tester.pumpAndSettle();
+    expect(q.options, hasLength(5));
+    expect(find.byType(Image), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets(
+    'source equation crops preserve inline height on a narrow screen',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final source = bank.questions
+          .expand((q) => [q.body, ...q.options])
+          .firstWhere((s) => s.contains('height:'));
+      final image = html
+          .parse(source)
+          .querySelectorAll('img')
+          .firstWhere((e) => (e.attributes['style'] ?? '').contains('height:'));
+      await tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: PaperHtml(image.outerHtml))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsOneWidget);
+      final size = tester.getSize(find.byType(Image));
+      expect(size.width, lessThanOrEqualTo(280));
+      expect(size.height, lessThanOrEqualTo(85));
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

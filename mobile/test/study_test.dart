@@ -1,0 +1,159 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gongbu_mobile/study.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+class MemoryStorage implements StudyStorage {
+  String? value;
+  bool fail = false;
+  @override
+  Future<String?> read() async => value;
+  @override
+  Future<void> write(String value) async {
+    if (fail) throw StateError('Disk full');
+    this.value = value;
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late QuestionBank bank;
+  setUpAll(() async {
+    bank = await QuestionBank.load();
+  });
+  test('bundled questions retain full source, options and scoring keys', () {
+    expect(bank.questions.length, greaterThan(3800));
+    expect(
+      bank.questions.map((q) => q.id).toSet().length,
+      bank.questions.length,
+    );
+    for (final q in bank.questions) {
+      expect(q.body, isNotEmpty, reason: q.id);
+      expect(q.options.length, q.data['options'].length, reason: q.id);
+      expect(
+        q.key.every((k) => k >= 0 && k < q.options.length),
+        isTrue,
+        reason: q.id,
+      );
+      if (q.official) {
+        expect(q.data['sourceUrl'], startsWith('https:'), reason: q.id);
+        expect(q.data['answerSourceUrl'], startsWith('https:'), reason: q.id);
+        expect(q.year, greaterThan(2000));
+      }
+    }
+    final civil = bank.questions.firstWhere((q) => q.subject == 'mechanics');
+    expect(civil.body, contains('<img'));
+    expect(civil.data['optionsHtml'].join(), contains('<math'));
+    expect(
+      bank.questions.firstWhere((q) => q.subject == 'korean').body,
+      contains('①'),
+    );
+  });
+  test(
+    'offline answers, stars and checkpoint survive restart; no double grading',
+    () async {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      final q = bank.questions.first;
+      await c.start([q, bank.questions[1]]);
+      await c.answer(q, q.key.first, 'sure', now: DateTime(2026, 12, 25));
+      await c.star(q.id);
+      final resumed = await StudyController.load(storage, bank);
+      expect(resumed.canResume, isTrue);
+      expect(resumed.session!['answers'][q.id]['correct'], isTrue);
+      expect(resumed.progress[q.id]['due'], '2026-12-26');
+      expect(resumed.bookmarks, contains(q.id));
+      await expectLater(resumed.answer(q, 0, 'sure'), throwsStateError);
+      expect(resumed.attempts, hasLength(1));
+      await resumed.next();
+      expect(resumed.session!['index'], 1);
+    },
+  );
+  test(
+    'multiple official answers accepted; void questions never graded',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final multi = bank.questions.firstWhere((q) => q.key.length > 1);
+      await c.start([multi]);
+      await c.answer(multi, multi.key.last, 'unsure');
+      expect(c.attempts.last['correct'], isTrue);
+      final excluded = bank.questions.firstWhere((q) => q.key.isEmpty);
+      await c.start([excluded]);
+      await expectLater(c.answer(excluded, 0, 'sure'), throwsStateError);
+      expect(c.attempts, hasLength(1));
+    },
+  );
+  test('failed disk write leaves state and checkpoint unchanged', () async {
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    final q = bank.questions.first;
+    await c.start([q]);
+    final before = c.export();
+    storage.fail = true;
+    await expectLater(c.answer(q, q.key.first, 'sure'), throwsStateError);
+    expect(c.export(), before);
+    expect(c.busy, isFalse);
+  });
+  test(
+    'web backup round trip preserves unknown fields and web checkpoints',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final web = initialState();
+      web['session'] = {'web': 'checkpoint'};
+      web['mock'] = {'web': 'mock'};
+      web['futureField'] = {'keep': true};
+      await c.restore(jsonEncode(web));
+      await c.star(bank.questions.first.id);
+      final result = parseState(c.export());
+      expect(result['session'], web['session']);
+      expect(result['mock'], web['mock']);
+      expect(result['futureField'], web['futureField']);
+      expect(result['bookmarks'], hasLength(1));
+    },
+  );
+  test('malformed backup cannot replace existing records', () async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.star(bank.questions.first.id);
+    final before = c.export();
+    final invalid = initialState();
+    invalid['progress'] = {
+      'bad': {'stage': 9, 'due': 'invalid'},
+    };
+    await expectLater(c.restore(jsonEncode(invalid)), throwsFormatException);
+    expect(c.export(), before);
+  });
+  test(
+    'changed grading revision blocks continuation without deleting history',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final q = bank.questions.first;
+      await c.start([q]);
+      await c.answer(q, q.key.first, 'sure');
+      await c.change(
+        (s) => s['mobileSession']['revisions'][q.id] = q.revision - 1,
+      );
+      expect(c.canResume, isFalse);
+      expect(c.attempts, hasLength(1));
+    },
+  );
+  test('SQLite commits persist for a fresh controller', () async {
+    sqfliteFfiInit();
+    final db = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
+    await db.execute(
+      'CREATE TABLE state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)',
+    );
+    final storage = SqliteStudyStorage(db);
+    final c = await StudyController.load(storage, bank);
+    await c.start([bank.questions.first]);
+    await c.answer(
+      bank.questions.first,
+      bank.questions.first.key.first,
+      'sure',
+    );
+    final loaded = await StudyController.load(storage, bank);
+    expect(loaded.attempts, hasLength(1));
+    expect(loaded.session!['answers'], isNotEmpty);
+    await db.close();
+  });
+}
