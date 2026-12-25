@@ -14,7 +14,14 @@ await mkdir(output, { recursive:true });
 for (const file of ['index.html','admin.html','favicon.svg','src']) {
   await cp(path.join(root,file),path.join(output,file),{recursive:true});
 }
-await cp(path.join(root,'public/exams'),path.join(output,'exams'),{recursive:true});
+// Ship only referenced PDFs. Archived per-question scans stay in the source checkout.
+const pdfs=new Set(QUESTIONS.flatMap(q=>[q.questionPdf,q.answerPdf])
+  .filter(Boolean).map(url=>url.split('#')[0]));
+await mkdir(path.join(output,'exams'),{recursive:true});
+for (const file of pdfs) {
+  if(!/^\/exams\/[a-z0-9-]+\.pdf$/.test(file))throw Error('잘못된 기출 PDF 경로 '+file);
+  await cp(path.join(root,'public',file),path.join(output,file));
+}
 // Verify every local module, stylesheet and PDF referenced by the shipped UI exists.
 const html = await readFile(path.join(output,'index.html'),'utf8');
 for (const match of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) {

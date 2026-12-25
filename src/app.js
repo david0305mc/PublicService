@@ -5,7 +5,8 @@ import {api,getLibrary,loadLibrary} from './catalog.js';
 import {exams,availableFor} from './tracks.js';
 import {inkBar,setupInk} from './ink.js';
 import {resolveQuestion,gradePractice,overview,sample,countBySubject,logMockTime} from './study.js';
-import {saveOffline} from './offline.js';
+import {checkOffline} from './offline.js';
+import {hasTranscript,transcript,paperLink} from './transcript.js';
 import { notes, legalContext } from './solutions.js';
 import { duration, timeOnDay, unionRanges } from './focus.js';
 import { pull, push, readSnapshot, reconcile } from './sync.js';
@@ -79,7 +80,7 @@ function utilityPanel() {
   return `<div class="reader-options">
     <button type="button" data-action="switch-batch" aria-pressed="${prefs.batch}">채점 · ${prefs.batch?'모아서':'즉시'}</button>
     <button type="button" data-action="switch-current" aria-pressed="${prefs.current}">${prefs.current?'검토된 현행 기준 우선':'출제 당시 기준'}</button>
-    <button type="button" data-action="offline">선택 범위 오프라인 저장</button>
+    <button type="button" data-action="offline">오프라인 준비 확인</button>
     <span id="offline-result" role="status"></span>
     </div>
     <p class="grade-note">${reviewed.length?`<b>내 직렬 현행 검토 ${reviewed.length}문항</b> · 유지 ${count('same')} · 변경 ${count('new')} · 채점 제외 ${count('skip')}<br>`:''}${prefs.current?'현행 검토일과 변경 근거가 있는 문제에만 반영합니다. 미검토 문제와 모의고사는 출제 당시 기준입니다.':'일반 학습을 시작하기 전에 채점 방식을 선택하세요. 모의고사는 공식 정답으로 일괄 채점합니다.'}</p>`;
@@ -187,10 +188,9 @@ function ownAction(action,button) {
   }
   if(action==='offline'){
     const el=document.querySelector('#offline-result');
-    const pool=filteredQuestions();
-    button.disabled=true;el.textContent='저장 준비 중…';
-    saveOffline(pool,(d,n,f)=>el.textContent=`이미지 ${d}/${n}개 · 실패 ${f}개`)
-      .then(r=>el.textContent=r.failed?'누락된 이미지 '+r.failed+'개 · 다시 시도하세요.':pool.length+'문항과 해설 저장 완료')
+    button.disabled=true;el.textContent='확인 중…';
+    checkOffline()
+      .then(()=>el.textContent='기본 기출 본문과 해설은 오프라인에서 볼 수 있어요. 원본 PDF는 인터넷 연결이 필요합니다.')
       .catch(e=>el.textContent=e.message).finally(()=>button.disabled=false);
     return true;
   }
@@ -305,7 +305,7 @@ function mockAnswer(id,i) {
   return `<details class="result-item"><summary class="key-row">${i+1}. ${subject(q.subjectId).name} · 내 답 ${picked===null?'미응답':picked+1} / 정답 ${q.voided?'없음 · 제외':keyLabel(officialKey(q))} ${q.voided?'':accepts(q,picked)?'✓':'✕'}</summary>
     <div class="answer-feedback">
       <b>${sourceLabel(q)} · ${esc(q.unit)}</b>
-      ${q.image?`<img class="answer-scan" loading="lazy" src="${q.image}" alt="${esc(q.text)}">`:`<p>${esc(q.prompt)}</p><ol>${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`}
+      ${hasTranscript(q)?paperLink(q)+transcript(q):`<p>${esc(q.prompt)}</p><ol>${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`}
       <p class="explanation-label">공:부 자체 ${notes[q.id].length?'학습':'핵심'} 해설 · 출제 당시 기준</p><p>${esc(q.explanation)}</p>
       ${reviewNotice(q)}${choiceNotes(q,picked,false)}
       <button class="btn secondary" data-action="single" data-id="${id}">이 문제 다시 풀기</button>
@@ -347,8 +347,8 @@ function examView() {
   const m=state.mock, q=bank.get(m.ids[m.index]);
   return `<div class="mock-bar"><strong id="clock"></strong><span>${m.index+1} / ${m.ids.length} · 미응답 ${m.answers.filter(a=>a===null).length}</span><button data-action="mock-pause" class="text-link">일시정지</button>${actionButton('제출','mock-submit')}</div>
     <section class="panel study-tool"><h2>${subject(q.subjectId).name} · ${sourceLabel(q)}</h2>
-    ${inkBar(q.id)}<div class="ink-area" data-id="${q.id}">${questionBody(q)}<canvas></canvas></div>
-    <div class="answer-options ${q.image?'scan-options':''}">${q.options.map((o,i)=>`<button data-action="mock-pick" data-i="${i}" class="answer-option ${m.answers[m.index]===i?'selected':''}" aria-pressed="${m.answers[m.index]===i}"><span class="option-number">${i+1}</span>${q.image?'':esc(o)}</button>`).join('')}</div>
+    ${inkBar(q.id)}${paperLink(q)}<div class="ink-area" data-id="${q.id}">${questionBody(q)}<canvas></canvas></div>
+    <div class="answer-options ${hasTranscript(q)?'number-options':''}">${q.options.map((o,i)=>`<button data-action="mock-pick" data-i="${i}" class="answer-option ${m.answers[m.index]===i?'selected':''}" aria-pressed="${m.answers[m.index]===i}"><span class="option-number">${i+1}</span>${hasTranscript(q)?'':esc(o)}</button>`).join('')}</div>
     <div class="tool-row">${actionButton('이전','mock-move',m.index===0?'disabled':`data-i="${m.index-1}"`,'secondary')}${m.index<m.ids.length-1?actionButton('다음','mock-move',`data-i="${m.index+1}"`):actionButton('시험 제출','mock-submit')}</div>
     <details><summary>답안지 · 번호를 눌러 이동</summary><div class="omr">${m.answers.map((a,i)=>`<button class="${a===null?'':'filled'}" data-action="mock-move" data-i="${i}">${i+1}<br>${a===null?'–':'①②③④'[a]}</button>`).join('')}</div></details></section>`;
 }
@@ -615,7 +615,7 @@ function choiceNotes(q,selected,allowExtra=true) {
   const related=allowExtra&&!state.session.batch && questions().some(v=>!state.session.ids.includes(v.id)&&v.unit===q.unit&&v.subjectId===q.subjectId);
   return `${rows.length?`<h3>선지별 해설</h3><ol class="reasons">${rows.join('')}</ol>`:''}
     ${context?`<div class="law-check"><b>관련 법령 확인</b>
-      ${context.updated?'<p>2026년 지방직 행정학 20번에서는 국가결산보고서를 재정경제부장관이 기획예산처장관과 감사원에 제출합니다. 옛 기획재정부장관의 업무별 이관을 구분하세요. <a href="/exams/local-2026-admin-20.webp" target="_blank" rel="noopener">2026년 원문</a></p>':''}
+      ${context.updated?'<p>2026년 지방직 행정학 20번에서는 국가결산보고서를 재정경제부장관이 기획예산처장관과 감사원에 제출합니다. 옛 기획재정부장관의 업무별 이관을 구분하세요. <a href="/exams/local-2026-admin.pdf#page=2" target="_blank" rel="noopener">2026년 원문</a></p>':''}
       <p>해설은 출제 당시 기준입니다. 국가법령정보센터에서 현행 조문과 연혁을 비교하세요.</p>
       ${context.links.map(name=>`<a target="_blank" rel="noopener noreferrer" href="https://www.law.go.kr/법령/${encodeURIComponent(name)}">${esc(name)}</a>`).join(' ')}</div>`:''}
     ${citation(q)}
@@ -729,11 +729,11 @@ function sessionView() {
     <div class="question-layout split"><section class="panel question-card">
     <div class="question-card-heading"><div>${badge(s)}<span class="question-unit">${esc(q.unit)}</span></div>
     <button class="icon-button bookmark-button ${state.bookmarks.includes(q.id)?'marked':''}" data-action="bookmark" data-id="${q.id}" aria-label="즐겨찾기" aria-pressed="${state.bookmarks.includes(q.id)}">${icon('bookmark')}</button></div>
-    <span class="question-number">${sourceLabel(q)} · ${label}</span>${inkBar(q.id)}
-    <div class="ink-area" data-id="${q.id}">${questionBody(q)}<canvas aria-label="문제 위 필기"></canvas></div>
-    <div class="answer-options${q.image?' scan-options':''}" role="group" aria-label="답 선택">${q.options.map((option,i)=>`
+    <span class="question-number">${sourceLabel(q)} · ${label}</span>${inkBar(q.id)}${paperLink(q)}
+    <div class="ink-area" data-id="${q.id}">${questionBody(q,marked)}<canvas aria-label="문제 위 필기"></canvas></div>
+    <div class="answer-options${hasTranscript(q)?' number-options':''}" role="group" aria-label="답 선택">${q.options.map((option,i)=>`
       <button class="answer-option ${selected===i?'selected':''} ${result&&accepts(q,i)?'correct-option':''} ${result&&selected===i&&!result.correct?'wrong-option':''} ${marked.includes(i)?'crossed':''}" data-action="answer-option" data-index="${i}" aria-pressed="${selected===i}" ${result||excluded?'disabled':''}>
-      <span class="option-number">${i+1}</span>${q.image?'':`<span>${esc(option)}</span>`}${result&&accepts(q,i)?icon('check'):''}</button>`).join('')}</div>
+      <span class="option-number">${i+1}</span>${hasTranscript(q)?'':`<span>${esc(option)}</span>`}${result&&accepts(q,i)?icon('check'):''}</button>`).join('')}</div>
     ${!result&&!excluded?`<div class="cross-tools">선지 지우기 ${q.options.map((_,i)=>`<button data-action="cross" data-i="${i}" aria-label="${i+1}번 지우기" aria-pressed="${marked.includes(i)}">${i+1}</button>`).join('')}</div>`:''}
     ${hidden||!result?'':sourceBlock(q)}</section>
     <aside class="panel confidence-panel">
@@ -752,8 +752,8 @@ function sessionView() {
     <span class="confidence-help">${hidden?'모든 답을 제출한 뒤에 해설을 보여 드려요.':'채점 후 해설과 복습 일정을 확인하세요.'}</span>`}
     </aside></div>`;
 }
-function questionBody(q) {
-  return q.image?`<h1 class="visually-hidden">${esc(q.prompt)}</h1><a class="exam-scan" href="${q.image}" target="_blank" rel="noopener"><img src="${q.image}" alt="${esc(q.text)}"><small>원문 크게 보기</small></a>`:
+function questionBody(q,crossed) {
+  return hasTranscript(q)?transcript(q,crossed):
     `<h1 class="question-prompt">${esc(q.prompt).replace(/\n/g,'<br>')}</h1>`;
 }
 function submitPractice() {

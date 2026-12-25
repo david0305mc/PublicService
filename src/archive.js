@@ -14,7 +14,7 @@ export const archive = [
         "answer": 2,
         "unit": "어휘",
         "prompt": "밑줄 친 말의 쓰임이 옳지 않은 것은?",
-        "text": "문 1. 밑줄 친 말의 쓰임이 옳지 않은 것은? 그는 아까운 능력을 썩히고있다. 음식물 쓰레기를 썩혀서거름으로 만들었다. 나는 이제까지 부모님 속을 썩혀본 적이 없다. 그들은 새로 구입한 기계를 창고에서 썩히고있다.",
+        "text": "문 1. 밑줄 친 말의 쓰임이 옳지 않은 것은? ①그는 아까운 능력을 썩히고 있다. ②음식물 쓰레기를 썩혀서 거름으로 만들었다. ③나는 이제까지 부모님 속을 썩혀 본 적이 없다. ④그들은 새로 구입한 기계를 창고에서 썩히고 있다.",
         "explanation": "남에게 걱정을 끼칠 때에는 속을 썩이다라고 씁니다. 썩히다는 재능 등을 활용하지 못할 때 씁니다."
       },
       {
@@ -22,7 +22,7 @@ export const archive = [
         "answer": 1,
         "unit": "맞춤법",
         "prompt": "(가) (라를) 고쳐 쓴 것으로 옳지 않은 것은?",
-        "text": "문 2. (가) (라를) 고쳐 쓴 것으로 옳지 않은 것은? (가) 오빠는 생김새가 나하고는 많이 틀려. (나) 좋은 결실이 맺어졌으면 하는 바람입니다. (다) 내가 오직 바라는 것은 네가 잘됐으면 좋겠어. (라) 신은 인간을 사랑하기도 하지만 시련을 주기도 한다. (가): 오빠는 생김새가 나하고는 많이 달라. (나): 좋은 결실을 맺었으면 하는 바램입니다. (다): 내가 오직 바라는 것은 네가 잘됐으면 좋겠다는 거야. (라): 신은 인간을 사랑하기도 하지만 인간에게 시련을 주기도 한다.",
+        "text": "문 2. (가) ～(라)를 고쳐 쓴 것으로 옳지 않은 것은? (가) 오빠는 생김새가 나하고는 많이 틀려. (나) 좋은 결실이 맺어졌으면 하는 바람입니다. (다) 내가 오직 바라는 것은 네가 잘됐으면 좋겠어. (라) 신은 인간을 사랑하기도 하지만 시련을 주기도 한다. ①(가): 오빠는 생김새가 나하고는 많이 달라. ②(나): 좋은 결실을 맺었으면 하는 바램입니다. ③(다): 내가 오직 바라는 것은 네가 잘됐으면 좋겠다는 거야. ④(라): 신은 인간을 사랑하기도 하지만 인간에게 시련을 주기도 한다.",
         "explanation": "바라다의 명사형은 바람입니다. 소망을 나타내는 말로 바램을 쓸 수 없습니다."
       },
       {
@@ -30,7 +30,7 @@ export const archive = [
         "answer": 3,
         "unit": "사자성어",
         "prompt": "사자성어의 쓰임이 적절하지 않은 것은?",
-        "text": "문 3. 사자성어의 쓰임이 적절하지 않은 것은? 그는 구곡간장(九曲肝腸)이 끊어지는 듯한 슬픔에 빠졌다. 학문의 정도를 걷지 않고 곡학아세(曲學阿世)하는 이가 있다. 이유 없이 친절한 사람은 구밀복검(口蜜腹劍)일 수 있으니 조심해야 한다. 신중한 태도로 문제의 본질에 접근하는 당랑거철(螳螂拒轍)의 자세가 필요하다.",
+        "text": "문 3. 사자성어의 쓰임이 적절하지 않은 것은? ①그는 구곡간장(九曲肝腸)이 끊어지는 듯한 슬픔에 빠졌다. ②학문의 정도를 걷지 않고 곡학아세(曲學阿世)하는 이가 있다. ③이유 없이 친절한 사람은 구밀복검(口蜜腹劍)일 수 있으니 조심해야 한다. ④신중한 태도로 문제의 본질에 접근하는 당랑거철(螳螂拒轍)의 자세가 필요하다.",
         "explanation": "당랑거철은 사마귀가 수레를 막듯 제 힘을 모르고 무모하게 덤비는 일을 뜻합니다."
       },
       {
@@ -38,7 +38,7 @@ export const archive = [
         "answer": 2,
         "unit": "말하기",
         "prompt": "다음 대화에서 나타난 ‘지민의’ 의사소통 방식으로 가장 적절한 것은?",
-        "text": "문 4. 다음 대화에서 나타난 ‘지민의’ 의사소통 방식으로 가장 적절한 것은? 정수: 지난번에 너랑 같이 들었던 면접 전략 강의가 정말 유익했어. 지민: 그랬어? 나도 그랬는데. 정수: 특히 아이스크림 회사의 면접 내용이 도움이 많이 됐어. 지민: 맞아. 그중에서도 두괄식으로 답변하라는 첫 번째 내용이 정말 인상적이더라핵심. 내용을 먼저 말하는 전략이 면접에서 그렇게 효과적일 줄 몰랐어. 정수: 어그래나는! ? 두 번째 내용이 훨씬 더 인상적이었는데. 지민: 그랬구나. 하긴 아이스크림 매출 증가에 관한 통계 자료를 인용해서 답변한 전략도 설득력이 있었어. 하지만 초두 효과의 효용성도 크지 않을까 해. 정수: 그렇긴 해. 자신의 면접 경험을 예로 들어 상대방을 설득하고 있다. 상대방의 약점을 공략하며 상대방의 이견을 반박하고 있다. 상대방의 견해를 존중하면서 자신의 의견을 제시하고 있다. 상대방과의 갈등 해소를 위해 자신의 감정을 표현하고 있다.",
+        "text": "문 4. 다음 대화에서 나타난 ‘지민’의 의사소통 방식으로 가장 적절한 것은? 정수: 지난번에 너랑 같이 들었던 면접 전략 강의가 정말 유익했어. 지민: 그랬어? 나도 그랬는데. 정수: 특히 아이스크림 회사의 면접 내용이 도움이 많이 됐어. 지민: 맞아. 그중에서도 두괄식으로 답변하라는 첫 번째 내용이 정말 인상적이더라. 핵심 내용을 먼저 말하는 전략이 면접에서 그렇게 효과적일 줄 몰랐어. 정수: 어! 그래? 나는 두 번째 내용이 훨씬 더 인상적이었는데. 지민: 그랬구나. 하긴 아이스크림 매출 증가에 관한 통계 자료를 인용해서 답변한 전략도 설득력이 있었어. 하지만 초두 효과의 효용성도 크지 않을까 해. 정수: 그렇긴 해. ①자신의 면접 경험을 예로 들어 상대방을 설득하고 있다. ②상대방의 약점을 공략하며 상대방의 이견을 반박하고 있다. ③상대방의 견해를 존중하면서 자신의 의견을 제시하고 있다. ④상대방과의 갈등 해소를 위해 자신의 감정을 표현하고 있다.",
         "explanation": "상대의 면접 전략에 설득력이 있다고 인정한 뒤 초두 효과에 관한 자기 견해를 덧붙입니다."
       },
       {
@@ -46,7 +46,7 @@ export const archive = [
         "answer": 1,
         "unit": "고전소설",
         "prompt": "다음 글에 대한 이해로 적절하지 않은 것은?",
-        "text": "문 5. 다음 글에 대한 이해로 적절하지 않은 것은? 승상이 말을 마치기도 전에 구름이 걷히더니 노승은 간 곳이 없고 좌우를 돌아보니 팔낭자도 간 곳이 없었다. 승상이 놀라 어찌할 바를 모르는 중에 높은 대와 많은 집들이 한순간에 사라지고 자기의 몸은 작은 암자의 포단 위에 앉아 있었는데향로의, 불은 이미 꺼져 있었고 지는 달이 창가에 비치고 있었다. 자신의 몸을 보니 백팔염주가 걸려 있고 머리를 손으로 만져보니 갓 깎은 머리털이 까칠까칠하더라완연한. 소화상의 몸이요전혀, 대승상의 위의가 아니었으니이에, 제 몸이 인간 세상의 승상 양소유가 아니라 연화도량의 행자 성진임을 비로소 깨달았다. 그리고 생각하기를 , ‘ 처음에 스승에게 책망을 듣고 풍도옥으로 가서 인간 세상에 환도하여 양가의 아들이 되었지. 그리고 장원급제를 하여 한림학사가 된 후 출장입상하고 공명신퇴하여 두 공주와 여섯 낭자로 더불어 즐기던 것이 다 하룻밤 꿈이었구나. 이는 필시 사부가 나의 생각이 그릇됨을 알고 나로 하여금 이런 꿈을 꾸게 하시어 인간 부귀와 남녀 정욕이 다 허무한 일임을 알게 하신 것이로다.’ 김만중, 구운몽에서 ‘양소유는’ 장원급제를 하여 한림학사가 되었다. ‘양소유는’ 인간 세상에 환멸을 느껴 스스로 ‘성진의’ 모습으로 되돌아왔다. ‘성진이’ 있는 곳은 인간 세상이 아니다. ‘성진은’ 자신의 외양을 통해 꿈에서 돌아왔음을 인식한다.",
+        "text": "문 5. 다음 글에 대한 이해로 적절하지 않은 것은? 승상이 말을 마치기도 전에 구름이 걷히더니 노승은 간 곳이 없고 좌우를 돌아보니 팔낭자도 간 곳이 없었다. 승상이 놀라 어찌할 바를 모르는 중에 높은 대와 많은 집들이 한순간에 사라지고 자기의 몸은 작은 암자의 포단 위에 앉아 있었는데, 향로의 불은 이미 꺼져 있었고 지는 달이 창가에 비치고 있었다. 자신의 몸을 보니 백팔염주가 걸려 있고 머리를 손으로 만져보니 갓 깎은 머리털이 까칠까칠하더라. 완연한 소화상의 몸이요, 전혀 대승상의 위의가 아니었으니, 이에 제 몸이 인간 세상의 승상 양소유가 아니라 연화도량의 행자 성진임을 비로소 깨달았다. 그리고 생각하기를, ‘처음에 스승에게 책망을 듣고 풍도옥으로 가서 인간 세상에 환도하여 양가의 아들이 되었지. 그리고 장원급제를 하여 한림학사가 된 후 출장입상하고 공명신퇴하여 두 공주와 여섯 낭자로 더불어 즐기던 것이 다 하룻밤 꿈이었구나. 이는 필시 사부가 나의 생각이 그릇됨을 알고 나로 하여금 이런 꿈을 꾸게 하시어 인간 부귀와 남녀 정욕이 다 허무한 일임을 알게 하신 것이로다.’ －김만중, 「구운몽」에서－ ①‘양소유’는 장원급제를 하여 한림학사가 되었다. ②‘양소유’는 인간 세상에 환멸을 느껴 스스로 ‘성진’의 모습으로 되돌아왔다. ③‘성진’이 있는 곳은 인간 세상이 아니다. ④‘성진’은 자신의 외양을 통해 꿈에서 돌아왔음을 인식한다.",
         "explanation": "성진은 스승이 꾸게 한 꿈에서 깨어납니다. 양소유가 자발적으로 환멸을 느껴 복귀한 것이 아닙니다."
       },
       {
@@ -54,7 +54,7 @@ export const archive = [
         "answer": 3,
         "unit": "고전시가",
         "prompt": "(가) (라의) 에 대한 설명으로 적절하지 않은 것은?",
-        "text": "문 6. (가) (라의) 에 대한 설명으로 적절하지 않은 것은? (가) 간밤의 부던 람에 눈서리 치단 말가 낙락장송(落落長松이) 다 기우러 가노라 믈며 못다 픤 곳이야 닐러 무슴 리오. (나) 철령 노픈 봉에 쉬여 넘 져 구룸아 고신원루(孤臣寃淚) 비 사마 여다가 님계신 구중심처(九重深處)에 려 본들 엇리. (다) 이화우(梨花雨) 흣릴 제 울며 잡고 이별 님 추풍낙엽(秋風落葉)에 저도 날 각가 천리(千里)에 외로온 만 오락가락 노매. (라) 삼동(三冬)의 뵈옷 닙고 암혈(巖穴)의 눈비 마자 구롬  볏뉘도  적이 업건마 서산의 디다 니 그 셜워 노라. 은 억울하게 해를 입은 충신을 가리킨다. 은 궁궐에 계신 임금을 가리킨다. 은 헤어진 연인을 가리킨다. 은 오랜 세월을 함께한 벗을 가리킨다.",
+        "text": "문 6. (가) ～(라)의 ㉠～㉣에 대한 설명으로 적절하지 않은 것은? (가) 간밤의 부던 ᄇᆞ람에 눈서리 치단 말가 ㉠낙락장송(落落長松)이 다 기우러 가노ᄆᆡ라 ᄒᆞ믈며 못다 픤 곳이야 닐러 무슴 ᄒᆞ리오. (나) 철령 노픈 봉에 쉬여 넘ᄂᆞᆫ 져 구룸아 고신원루(孤臣寃淚)ᄅᆞᆯ 비 사마 ᄯᅴ여다가 ㉡님 계신 구중심처(九重深處)에 ᄲᅮ려 본들 엇ᄃᆞ리. (다) 이화우(梨花雨) 흣ᄲᅮ릴 제 울며 잡고 이별ᄒᆞᆫ 님 추풍낙엽(秋風落葉)에 ㉢저도 날 ᄉᆡᆼ각ᄂᆞᆫ가 천리(千里)에 외로온 ᄭᅮᆷ만 오락가락 ᄒᆞ노매. (라) 삼동(三冬)의 뵈옷 닙고 암혈(巖穴)의 눈비 마자 구롬 ᄭᅵᆫ 볏뉘도 ᄶᅬᆫ 적이 업건마ᄂᆞᆫ 서산의 ㉣ᄒᆡ 디다 ᄒᆞ니 그ᄅᆞᆯ 셜워 ᄒᆞ노라. ①㉠은 억울하게 해를 입은 충신을 가리킨다. ②㉡은 궁궐에 계신 임금을 가리킨다. ③㉢은 헤어진 연인을 가리킨다. ④㉣은 오랜 세월을 함께한 벗을 가리킨다.",
         "explanation": "서산에 지는 해는 임금의 죽음과 관련된 상징입니다. 오랜 친구로 해석하기 어렵습니다."
       },
       {
@@ -62,7 +62,7 @@ export const archive = [
         "answer": 0,
         "unit": "어휘",
         "prompt": "에 들어갈 말로 가장 적절한 것은?",
-        "text": "문 7. 에 들어갈 말로 가장 적절한 것은? 그들의 끈기가 이 경기의 승패를 했다. 올해 영화제 시상식은 11개 으로 나뉜다. 그 형제는 너무 닮아서 누가 동생이고 누가 형인지 할 수 없다. 가름 부문 구별 가름 부분 구분 갈음 부문 구별 갈음 부분 구분",
+        "text": "문 7. ㉠～㉢에 들어갈 말로 가장 적절한 것은? ○그들의 끈기가 이 경기의 승패를 ㉠ 했다. ○올해 영화제 시상식은 11개 ㉡ 으로 나뉜다. ○그 형제는 너무 닮아서 누가 동생이고 누가 형인지 ㉢ 할 수 없다. ㉠ ㉡ ㉢ ①가름 부문 구별 ②가름 부분 구분 ③갈음 부문 구별 ④갈음 부분 구분",
         "explanation": "승패는 가름하고 시상 분야는 부문이며 닮은 두 사람의 차이를 알아보는 것은 구별입니다."
       },
       {
@@ -70,7 +70,7 @@ export const archive = [
         "answer": 1,
         "unit": "말하기",
         "prompt": "다음 글의 ‘동기화 단계 조직에’ 따라 (가) (마를) 배열한 것으로 가장 적절한 것은?",
-        "text": "문 8. 다음 글의 ‘동기화 단계 조직에’ 따라 (가) (마를) 배열한 것으로 가장 적절한 것은? 설득하는 말하기의 메시지를 조직하는 방법으로 ‘동기화 단계 조직이’ 있다이. 방법의 세부 단계는 다음과 같다. 1단계: 주제에 대한 청자의 주의나 관심을 환기한다. 2단계: 특정 문제를 청자와 관련지어 설명함으로써 청자의 요구나 기대를 자극한다. 3단계: 해결 방안을 제시하여 청자의 이해와 만족을 유도한다. 4단계: 해결 방안이 청자에게 어떤 도움이 되는지 구체화한다. 5단계: 구체적인 행동의 내용과 방법을 제시하여 특정 행동을 요구한다. (가) 지난주 제 친구는 일을 마친 후 자전거를 타고 집으로 돌아오다가 사고를 당해 머리를 다쳤습니다. (나) 여러분이 자전거를 탈 때 헬멧을 착용하면 머리를 보호할 수 있습니다. (다) 아마 여러분도 가끔 자전거를 타는 경우가 있을 것입니다. 그런데 매년 2천여 명이 자전거를 타다가 머리를 다쳐 고생한다고 합니다. (라) 만약 자전거를 타는 모든 사람이 헬멧을 착용한다면 자전거 사고를 당해도 뇌손상을 비롯한 신체 피해를 75 % 줄일 수 있습니다또. 자전거 타기가 주는 즐거움과 편리함을 안전하게 누릴 수 있습니다. (마) 자전거를 탈 때는 안전을 위해서 반드시 헬멧을 착용 하시기 바랍니다. (가) (나) (다) (라) (마) (가) (다) (나) (라) (마) (가) (다) (라) (나) (마) (가) (라) (다) (나) (마)",
+        "text": "문 8. 다음 글의 ‘동기화 단계 조직’에 따라 (가) ～(마)를 배열한 것으로 가장 적절한 것은? 설득하는 말하기의 메시지를 조직하는 방법으로 ‘동기화 단계 조직’이 있다. 이 방법의 세부 단계는 다음과 같다. 1단계: 주제에 대한 청자의 주의나 관심을 환기한다. 2단계: 특정 문제를 청자와 관련지어 설명함으로써 청자의 요구나 기대를 자극한다. 3단계: 해결 방안을 제시하여 청자의 이해와 만족을 유도한다. 4단계: 해결 방안이 청자에게 어떤 도움이 되는지 구체화한다. 5단계: 구체적인 행동의 내용과 방법을 제시하여 특정 행동을 요구한다. (가) 지난주 제 친구는 일을 마친 후 자전거를 타고 집으로 돌아오다가 사고를 당해 머리를 다쳤습니다. (나) 여러분이 자전거를 탈 때 헬멧을 착용하면 머리를 보호할 수 있습니다. (다) 아마 여러분도 가끔 자전거를 타는 경우가 있을 것입니다. 그런데 매년 2천여 명이 자전거를 타다가 머리를 다쳐 고생한다고 합니다. (라) 만약 자전거를 타는 모든 사람이 헬멧을 착용한다면 자전거 사고를 당해도 뇌손상을 비롯한 신체 피해를 75% 줄일 수 있습니다. 또 자전거 타기가 주는 즐거움과 편리함을 안전하게 누릴 수 있습니다. (마) 자전거를 탈 때는 안전을 위해서 반드시 헬멧을 착용 하시기 바랍니다. ①(가) －(나) －(다) －(라) －(마) ②(가) －(다) －(나) －(라) －(마) ③(가) －(다) －(라) －(나) －(마) ④(가) －(라) －(다) －(나) －(마)",
         "explanation": "주의 환기 뒤 필요를 설명하고 대안을 제시한 다음 효과를 보여 주고 헬멧 착용을 촉구합니다."
       },
       {
@@ -78,7 +78,7 @@ export const archive = [
         "answer": 3,
         "unit": "자료해석",
         "prompt": "다음 글에 대한 이해로 적절하지 않은 것은?",
-        "text": "문 9. 다음 글에 대한 이해로 적절하지 않은 것은? 국가정보자원관리원과 시는 빅데이터 기반의 맞춤형 복지 서비스 분석 사업을 수행했다국가정보자원관리원은. 자체 확보한 공공 데이터와 시로부터 받은 복지 사업 관련 데이터를 활용하여 ‘복지 공감 지도를’ 제작하고복지, 기관 접근성 분석을 통해 취약 지역 지원 방안을 제시했다. 복지 공감 지도는 공간 분석 시스템을 활용하여 시에 소재한 복지 기관들의 다양한 지원 항목과 이를 필요로 하는 복지 대상자독거노인장애인, , 등의 수급자 현황을 한눈에 확인할 수 있도록 구현한 것이다이. 지도를 활용하면 복지 혜택이 필요한 지역과 수급자를 빨리 찾아낼 수 있으며, 생필품 지원이나 방문 상담 등 복지 기관의 맞춤형 대응이 가능하고최적의, 복지 기관 설립 위치를 선정할 수 있다. 이 사업을 통해 시는 그동안 복지 기관으로부터 도보로 약 15분 내 위치한 수급자에게 복지 혜택이 집중되고 있는 것도 확인했다이에. 교통이나 건강 등의 문제로 복지 기관 방문이 어려운 수급자를 위해 맞춤형 복지 서비스가 절실하게 필요한 상황임을 발견하고복지, 셔틀버스 노선을 4개 증설할 계획을 수립했다. 빅데이터를 활용하여 복지 사각지대를 줄이는 방안을 마련할 수 있다. 복지 기관과 수급자 거주지 사이의 거리는 복지 혜택의 정도에 영향을 준다. 복지 기관 접근성 분석 결과는 복지 셔틀버스 노선 증설의 근거가 된다. 복지 공감 지도로 복지 혜택에 대한 수급자들의 개별 만족도를 파악할 수 있다.",
+        "text": "문 9. 다음 글에 대한 이해로 적절하지 않은 것은? 국가정보자원관리원과 ○○시는 빅데이터 기반의 맞춤형 복지 서비스 분석 사업을 수행했다. 국가정보자원관리원은 자체 확보한 공공 데이터와 ○○시로부터 받은 복지 사업 관련 데이터를 활용하여 ‘복지 공감 지도’를 제작하고, 복지 기관 접근성 분석을 통해 취약 지역 지원 방안을 제시했다. 복지 공감 지도는 공간 분석 시스템을 활용하여 ○○시에 소재한 복지 기관들의 다양한 지원 항목과 이를 필요로 하는 복지 대상자, 독거노인, 장애인 등의 수급자 현황을 한눈에 확인할 수 있도록 구현한 것이다. 이 지도를 활용하면 복지 혜택이 필요한 지역과 수급자를 빨리 찾아낼 수 있으며, 생필품 지원이나 방문 상담 등 복지 기관의 맞춤형 대응이 가능하고, 최적의 복지 기관 설립 위치를 선정할 수 있다. 이 사업을 통해 ○○시는 그동안 복지 기관으로부터 도보로 약 15분 내 위치한 수급자에게 복지 혜택이 집중되고 있는 것도 확인했다. 이에 교통이나 건강 등의 문제로 복지 기관 방문이 어려운 수급자를 위해 맞춤형 복지 서비스가 절실하게 필요한 상황임을 발견하고, 복지 셔틀버스 노선을 4개 증설할 계획을 수립했다. ①빅데이터를 활용하여 복지 사각지대를 줄이는 방안을 마련할 수 있다. ②복지 기관과 수급자 거주지 사이의 거리는 복지 혜택의 정도에 영향을 준다. ③복지 기관 접근성 분석 결과는 복지 셔틀버스 노선 증설의 근거가 된다. ④복지 공감 지도로 복지 혜택에 대한 수급자들의 개별 만족도를 파악할 수 있다.",
         "explanation": "복지 수급 현황을 분석한 자료만으로 개인별 주관적 만족도까지 알 수는 없습니다."
       },
       {
@@ -86,7 +86,7 @@ export const archive = [
         "answer": 2,
         "unit": "의미변화",
         "prompt": "의 사례로 적절하지 않은 것은?",
-        "text": "문 10. 의 사례로 적절하지 않은 것은? 단어의 의미가 변화하는 양상은 다양하다. 첫째, “아침 먹고 또 공부하자에서.” ‘아침은’ 본래의 의미인 ‘하루 중의 이른 시간을’ 가리키지 않고 ‘아침에 먹는 밥이라는’ 의미로 쓰인다. ‘밥의’ 의미가 ‘아침에’ 포함되어서 ‘아침만으로도’ ‘아침밥의’ 의미를 표현하게 된 것으로, 두 개의 단어가 긴밀한 관계여서 한쪽이 다른 한쪽의 의미까지 포함하는 의미로 변화하게 된 경우이다둘째. , ‘바가지는’ 원래 박의 껍데기를 반으로 갈라 썼던 물건을 가리켰는데오늘날에는, 흔히플라스틱 바가지를 가리킨다이것은. 언어 표현은 그대로인데 시대의 변화에 따라 지시 대상 자체가 바뀌어서 의미 변화가 발생한 경우이다셋째. , ‘묘수는’ 본래 바둑에서 만들어진 용어이지만 일상적인 언어생활에서도 ‘쉽게 생각해 내기 어려운 좋은 방안이라는’ 의미로 사용된다. 이는 특수한 영역에서 사용되던 말이 일반화되면서 단어의 의미가 변화한 경우에 해당한다넷째호랑이를. , 두려워하던 시절에 사람들은 ‘호랑이라는’ 이름을 직접 부르기 꺼려서 ‘산신령이라고’ 부르기도 했는데이는, 심리적인 이유로 특정 표현을 피하려다 보니 그것을 대신하는 단어의 의미에 변화가 생긴 경우이다. : ‘아이들의 코 묻은 돈에서’ ‘코는’ ‘콧물의’ 의미로 쓰인다. : ‘수세미는’ 원래 식물의 이름이었지만 오늘날에는 ‘그릇을 씻는 데 쓰는 물건이라는’ 의미로 쓰인다. : ‘배꼽은’ 일반적으로 ‘탯줄이 떨어지면서 배의 한가운데에 생긴 자리를’ 가리키지만 바둑에서는 ‘바둑판의 한가운데’ 라는 의미로 쓰인다. : 무서운 전염병인 ‘천연두를’ 꺼려서 ‘손님이라고’ 불렀다.",
+        "text": "문 10. ㉠～㉣의 사례로 적절하지 않은 것은? 단어의 의미가 변화하는 양상은 다양하다. 첫째, “아침 먹고 또 공부하자.”에서 ‘아침’은 본래의 의미인 ‘하루 중의 이른 시간’을 가리키지 않고 ‘아침에 먹는 밥’이라는 의미로 쓰인다. ‘밥’의 의미가 ‘아침’에 포함되어서 ‘아침’만으로도 ‘아침밥’의 의미를 표현하게 된 것으로, ㉠두 개의 단어가 긴밀한 관계여서 한쪽이 다른 한쪽의 의미까지 포함하는 의미로 변화하게 된 경우이다. 둘째, ‘바가지’는 원래 박의 껍데기를 반으로 갈라 썼던 물건을 가리켰는데, 오늘날에는 흔히 플라스틱 바가지를 가리킨다. 이것은 ㉡언어 표현은 그대로인데 시대의 변화에 따라 지시 대상 자체가 바뀌어서 의미 변화가 발생한 경우이다. 셋째, ‘묘수’는 본래 바둑에서 만들어진 용어이지만 일상적인 언어생활에서도 ‘쉽게 생각해 내기 어려운 좋은 방안’이라는 의미로 사용된다. 이는 ㉢특수한 영역에서 사용되던 말이 일반화되면서 단어의 의미가 변화한 경우에 해당한다. 넷째, 호랑이를 두려워하던 시절에 사람들은 ‘호랑이’라는 이름을 직접 부르기 꺼려서 ‘산신령’이라고 부르기도 했는데, 이는 ㉣심리적인 이유로 특정 표현을 피하려다 보니 그것을 대신하는 단어의 의미에 변화가 생긴 경우이다. ①㉠: ‘아이들의 코 묻은 돈’에서 ‘코’는 ‘콧물’의 의미로 쓰인다. ②㉡: ‘수세미’는 원래 식물의 이름이었지만 오늘날에는 ‘그릇을 씻는 데 쓰는 물건’이라는 의미로 쓰인다. ③㉢: ‘배꼽’은 일반적으로 ‘탯줄이 떨어지면서 배의 한가운데에 생긴 자리’를 가리키지만 바둑에서는 ‘바둑판의 한가운데’ 라는 의미로 쓰인다. ④㉣: 무서운 전염병인 ‘천연두’를 꺼려서 ‘손님’이라고 불렀다.",
         "explanation": "배꼽은 일상어가 바둑 전문 용어로 쓰이게 된 사례로, 전문어가 일반화되는 변화와 방향이 반대입니다."
       },
       {
@@ -94,7 +94,7 @@ export const archive = [
         "answer": 1,
         "unit": "글쓰기",
         "prompt": "다음 글에 대한 이해로 적절하지 않은 것은?",
-        "text": "문 11. 다음 글에 대한 이해로 적절하지 않은 것은? 시 시장님께 안녕하십니까? 저는 시에서 농장을 운영하는 입니다이렇게. 글을 쓰게 된 것은 우리 농장 근처에 신축된 골프장의 빛 공해 문제에 대해 말씀드리기 위함입니다빛이. 공해가 될 수 있다는 말이 다소 생소하실 수도 있습니다. 하지만 지나친 야간 조명이 식물의 성장에 부정적인 영향을 끼쳐 작물 수확량을 감소시킬 수 있음은 이미 여러 연구를 통해 입증된 바 있습니다. 좀 늦었지만 시에서도 이 문제에 대해 경각심을 가질 필요가 있습니다실제로. 골프장이 야간 운영을 시작했을 때를 기점으로 우리 농장의 수확률이 현저히 낮아졌음을 제가 확인했습니다물론이윤을. , 추구하는 골프장의 야간 운영을 무조건 막는다면 골프장 측에서 반발할 것입니다그래서. 계절에 따라 야간 운영 시간을 조정하거나 운영 제한에 따른 손실금을 보전해 주는 등의 보완책도 필요합니다또한. 군에서도 빛 공해 문제를 해결하기 위해 야간 조명의 조도를 조정하는 프로젝트를 진행한 바 있으니 참고해 보시기 바랍니다모쪼록. 시장님께서 이 문제에 관심을 가지고 농장과 골프장이 상생할 수 있는 정책을 펼쳐 주시기를 부탁드립니다. 시장에게 빛 공해로 농장이 겪는 어려움에 대해 관심을 촉구하고 있다. 건의에 대한 신뢰성을 높이기 위해 인용한 자료의 출처를 밝히고 있다. 다른 지역에서 야간 조명으로 인한 폐해를 해결하기 위해 노력한 사례를 언급하고 있다. 골프장의 야간 운영을 제한할 때 예상되는 문제점과 그 해결 방안에 대해 제시하고 있다.",
+        "text": "문 11. 다음 글에 대한 이해로 적절하지 않은 것은? △△시 시장님께 안녕하십니까? 저는 △△시에서 농장을 운영하는 □□□ 입니다. 이렇게 글을 쓰게 된 것은 우리 농장 근처에 신축된 골프장의 빛 공해 문제에 대해 말씀드리기 위함입니다. 빛이 공해가 될 수 있다는 말이 다소 생소하실 수도 있습니다. 하지만 지나친 야간 조명이 식물의 성장에 부정적인 영향을 끼쳐 작물 수확량을 감소시킬 수 있음은 이미 여러 연구를 통해 입증된 바 있습니다. 좀 늦었지만 △△시에서도 이 문제에 대해 경각심을 가질 필요가 있습니다. 실제로 골프장이 야간 운영을 시작했을 때를 기점으로 우리 농장의 수확률이 현저히 낮아졌음을 제가 확인했습니다. 물론, 이윤을 추구하는 골프장의 야간 운영을 무조건 막는다면 골프장 측에서 반발할 것입니다. 그래서 계절에 따라 야간 운영 시간을 조정하거나 운영 제한에 따른 손실금을 보전해 주는 등의 보완책도 필요합니다. 또한 ○○군에서도 빛 공해 문제를 해결하기 위해 야간 조명의 조도를 조정하는 프로젝트를 진행한 바 있으니 참고해 보시기 바랍니다. 모쪼록 시장님께서 이 문제에 관심을 가지고 농장과 골프장이 상생할 수 있는 정책을 펼쳐 주시기를 부탁드립니다. ①시장에게 빛 공해로 농장이 겪는 어려움에 대해 관심을 촉구하고 있다. ②건의에 대한 신뢰성을 높이기 위해 인용한 자료의 출처를 밝히고 있다. ③다른 지역에서 야간 조명으로 인한 폐해를 해결하기 위해 노력한 사례를 언급하고 있다. ④골프장의 야간 운영을 제한할 때 예상되는 문제점과 그 해결 방안에 대해 제시하고 있다.",
         "explanation": "통계나 사례를 언급하는 것과 자료 출처를 명시하는 것은 다릅니다. 이 건의문에는 후자가 없습니다."
       },
       {
@@ -102,7 +102,7 @@ export const archive = [
         "answer": 1,
         "unit": "지시어",
         "prompt": "다음 대화의 에 대한 설명으로 적절하지 않은 것은?",
-        "text": "문 12. 다음 대화의 에 대한 설명으로 적절하지 않은 것은? 이진: 태민아, 이 책읽어 봤니? 태민: 아니, 그 책은 아직 읽어 보지 못했어. 이진: 그렇구나이. 책은 작가의 문체가 독특해서 읽어 볼 만해. 태민: 응꼭, 읽어 볼게한. 권 더 추천해 줄래? 이진: 그럼 저 책은 어때? 한국 대중문화를 다양한 시각에서 다룬 재미있는 책이야. 태민: 그래, 그 책도 함께 읽어 볼게. 이진: (두 책을 들고 계산대로 간다.) 읽어 보겠다고 하니, 생일 선물로 이 책두 권 사 줄게. 태민: 고마워잘. 읽을게. 은 청자보다 화자에게, 은 화자보다 청자에게 가까이 있는 대상을 가리킨다. 은 화자보다 청자에게 멀리 있는 대상을 가리킨다. 과 은 같은 대상을 가리킨다. 은 과 모두를 가리킨다.",
+        "text": "문 12. 다음 대화의 ㉠～㉤에 대한 설명으로 적절하지 않은 것은? 이진: 태민아, ㉠이 책 읽어 봤니? 태민: 아니, ㉡그 책은 아직 읽어 보지 못했어. 이진: 그렇구나. 이 책은 작가의 문체가 독특해서 읽어 볼 만해. 태민: 응, 꼭 읽어 볼게. 한 권 더 추천해 줄래? 이진: 그럼 ㉢저 책은 어때? 한국 대중문화를 다양한 시각에서 다룬 재미있는 책이야. 태민: 그래, ㉣그 책도 함께 읽어 볼게. 이진: (두 책을 들고 계산대로 간다.) 읽어 보겠다고 하니, 생일 선물로 ㉤이 책 두 권 사 줄게. 태민: 고마워. 잘 읽을게. ①㉠은 청자보다 화자에게, ㉡은 화자보다 청자에게 가까이 있는 대상을 가리킨다. ②㉢은 화자보다 청자에게 멀리 있는 대상을 가리킨다. ③㉢과 ㉣은 같은 대상을 가리킨다. ④㉤은 ㉡과 ㉢모두를 가리킨다.",
         "explanation": "책을 든 사람이 누구인지와 대화 상대와의 거리를 기준으로 이·그·저의 지시 범위를 확인합니다."
       },
       {
@@ -110,7 +110,7 @@ export const archive = [
         "answer": 3,
         "unit": "내용일치",
         "prompt": "다음 글에 대한 이해로 적절하지 않은 것은?",
-        "text": "문 13. 다음 글에 대한 이해로 적절하지 않은 것은? 아동이 부모의 소유물 또는 종족의 유지나 국가의 방위를 위한 수단으로 간주되었던 전근대사회에서는 아동의 권리에 대한 인식이 존재하지 않았다. 산업혁명으로 봉건제도가 붕괴되고 자본주의가 탄생한 근대사회에 이르러 구빈법에 따른 국가 개입과 민간단체의 자발적인 참여로 아동보호가 시작되었다. 1922년 잽 여사는 아동권리사상을 담아 아동권리에 대한 내용을 성문화하였다이를. 기초로 1924년 국제연맹에서는 전문과 5개의 조항으로 된 아동권리에 관한 제네바 선언을 채택하였다. 여기에는 “아동은 물질적으로나 정신적으로 정상적인 발달을 위해 필요한 조건이 충족되어야 한다.” 라든지 “아동의 재능은 인류를 위해 쓰인다는 자각 속에서 양육되어야 한다.” 등의 내용이 포함되었다. 그러나 여기에서도 아동은 보호의 객체로만 인식되었을 뿐 생존보호발달을, , 위한 적극적인 권리의 주체로 인식되지는 않았다최근에. 와서야 국제사회의 노력에 힘입어 아동은 보호되어야 할 수동적인 존재에서 자신의 권리를 주장할 수 있는 능동적인 존재로 자리매김할 수 있게 되었다. 1989년 유엔총회에서 채택된 아동권리협약이 그것이다. 우리나라는 이를 토대로 2016년 아동권리헌장 9개 항을 만들었다이. 헌장은 ‘생존과 발달의 권리’, ‘아동이 최선의 이익을 보장 받을 권리’, ‘차별 받지 않을 권리’, ‘자신의 의견이 존중될 권리등’ 유엔의 아동권리협약의 네 가지 기본 원칙을 포함하고 있다또한. 전문에는 아동의 권리와 더불어 “부모와 사회국가와, 지방자치단체는 아동의 이익을 최우선으로 고려해야 하며, 다음과 같은 아동의 권리를 확인하고 실현할 책임이 있다라고.” 명시하여 아동을 둘러싼 사회적 주체들의 책임을 명확히 하였다. 아동의 권리에 대한 인식은 근대 이후에 형성되었다. 아동권리헌장은 아동권리협약을 토대로 만들어졌다. 아동권리에 관한 제네바 선언 , 아동권리협약 , 아동권리 헌장에는 모두 아동의 발달에 대한 내용이 들어가 있다. 아동권리에 관한 제네바 선언은 아동을 적극적인 권리의 주체로 인식함으로써 아동의 권리에 대한 진전된 성과를 이루었다.",
+        "text": "문 13. 다음 글에 대한 이해로 적절하지 않은 것은? 아동이 부모의 소유물 또는 종족의 유지나 국가의 방위를 위한 수단으로 간주되었던 전근대사회에서는 아동의 권리에 대한 인식이 존재하지 않았다. 산업혁명으로 봉건제도가 붕괴되고 자본주의가 탄생한 근대사회에 이르러 구빈법에 따른 국가 개입과 민간단체의 자발적인 참여로 아동보호가 시작되었다. 1922년 잽 여사는 아동권리사상을 담아 아동권리에 대한 내용을 성문화하였다. 이를 기초로 1924년 국제연맹에서는 전문과 5개의 조항으로 된 「아동권리에 관한 제네바 선언」을 채택하였다. 여기에는 “아동은 물질적으로나 정신적으로 정상적인 발달을 위해 필요한 조건이 충족되어야 한다.” 라든지 “아동의 재능은 인류를 위해 쓰인다는 자각 속에서 양육되어야 한다.” 등의 내용이 포함되었다. 그러나 여기에서도 아동은 보호의 객체로만 인식되었을 뿐 생존, 보호, 발달을 위한 적극적인 권리의 주체로 인식되지는 않았다. 최근에 와서야 국제사회의 노력에 힘입어 아동은 보호되어야 할 수동적인 존재에서 자신의 권리를 주장할 수 있는 능동적인 존재로 자리매김할 수 있게 되었다. 1989년 유엔총회에서 채택된 「아동권리협약」이 그것이다. 우리나라는 이를 토대로 2016년 「아동권리헌장」9개 항을 만들었다. 이 헌장은 ‘생존과 발달의 권리’, ‘아동이 최선의 이익을 보장 받을 권리’, ‘차별 받지 않을 권리’, ‘자신의 의견이 존중될 권리’ 등 유엔의 「아동권리협약」의 네 가지 기본 원칙을 포함하고 있다. 또한 전문에는 아동의 권리와 더불어 “부모와 사회, 국가와 지방자치단체는 아동의 이익을 최우선으로 고려해야 하며, 다음과 같은 아동의 권리를 확인하고 실현할 책임이 있다.”라고 명시하여 아동을 둘러싼 사회적 주체들의 책임을 명확히 하였다. ①아동의 권리에 대한 인식은 근대 이후에 형성되었다. ②「아동권리헌장」은 「아동권리협약」을 토대로 만들어졌다. ③「아동권리에 관한 제네바 선언」, 「아동권리협약」, 「아동권리 헌장」에는 모두 아동의 발달에 대한 내용이 들어가 있다. ④「아동권리에 관한 제네바 선언」은 아동을 적극적인 권리의 주체로 인식함으로써 아동의 권리에 대한 진전된 성과를 이루었다.",
         "explanation": "제네바 선언은 아동 보호에 초점을 두었습니다. 아동을 능동적 권리 주체로 보는 후대 관점을 소급할 수 없습니다."
       },
       {
@@ -118,7 +118,7 @@ export const archive = [
         "answer": 0,
         "unit": "현대시",
         "prompt": "다음 시에 대한 이해로 적절하지 않은 것은?",
-        "text": "문 14. 다음 시에 대한 이해로 적절하지 않은 것은? 봄은 남해에서도 북녘에서도 오지 않는다. 너그럽고 빛나는 봄의 그 눈짓은, 제주에서 두만까지 우리가 디딘 아름다운 논밭에서 움튼다. 겨울은, 바다와 대륙 밖에서 그 매운 눈보라 몰고 왔지만 이제 올 너그러운 봄은삼천리, 마을마다 우리들 가슴속에서 움트리라. 움터서, 강산을 덮은 그 미움의 쇠붙이들 눈 녹이듯 흐물흐물 녹여버리겠지. 신동엽, 봄은 현실을 초월한 순수 자연의 세계를 노래하고 있다. 희망과 신념을 드러내는 단정적 어조로 표현하고 있다. 시어들의 상징적인 의미를 통해 주제를 형성하고 있다. ‘봄과’ ‘겨울의’ 이원적 대립으로 시상을 전개하고 있다.",
+        "text": "문 14. 다음 시에 대한 이해로 적절하지 않은 것은? 봄은 남해에서도 북녘에서도 오지 않는다. 너그럽고 빛나는 봄의 그 눈짓은, 제주에서 두만까지 우리가 디딘 아름다운 논밭에서 움튼다. 겨울은, 바다와 대륙 밖에서 그 매운 눈보라 몰고 왔지만 이제 올 너그러운 봄은, 삼천리 마을마다 우리들 가슴속에서 움트리라. 움터서, 강산을 덮은 그 미움의 쇠붙이들 눈 녹이듯 흐물흐물 녹여버리겠지. －신동엽, 「봄은」－ ①현실을 초월한 순수 자연의 세계를 노래하고 있다. ②희망과 신념을 드러내는 단정적 어조로 표현하고 있다. ③시어들의 상징적인 의미를 통해 주제를 형성하고 있다. ④‘봄’과 ‘겨울’의 이원적 대립으로 시상을 전개하고 있다.",
         "explanation": "봄은 분단 현실을 극복하는 희망을 상징하므로 자연 자체만을 노래한 시가 아닙니다."
       },
       {
@@ -126,7 +126,7 @@ export const archive = [
         "answer": 3,
         "unit": "문단배열",
         "prompt": "다음 글의 전개 순서로 가장 자연스러운 것은?",
-        "text": "문 15. 다음 글의 전개 순서로 가장 자연스러운 것은? (가) 이 기관을 잘 수리하여 정련하면 그 작동도 원활하게 될 것이요수리하지, 아니하여 노둔해지면 그 작동도 막혀 버릴 것이니 이런 기관을 다스리지 아니하고야 어찌 그 사회를 고취하여 발달케 하리오. (나) 이러므로 말과 글은 한 사회가 조직되는 근본이요사회, 경영의 목표와 지향을 발표하여 그 인민을 통합시키고 작동하게 하는 기관과 같다. (다) 말과 글이 없으면 어찌 그 뜻을 서로 통할 수 있으며, 그 뜻을 서로 통하지 못하면 어찌 그 인민들이 서로 이어져 번듯한 사회의 모습을 갖출 수 있으리오. (라) 그뿐 아니라 그 기관은 점점 녹슬고 상하여 필경은 쓸 수 없는 지경에 이를 것이니 그 사회가 어찌 유지될 수 있으리오반드시. 패망을 면하지 못할지라. (마) 사회는 여러 사람이 그 뜻을 서로 통하고 그 힘을 서로 이어서 개인의 생활을 경영하고 보존하는 데에 서로 의지하는 인연의 한 단체라. 주시경, 대한국어문법 발문에서 (마) (가) (다) (나) (라) (마) (가) (라) (다) (나) (마) (다) (가) (라) (나) (마) (다) (나) (가) (라)",
+        "text": "문 15. 다음 글의 전개 순서로 가장 자연스러운 것은? (가) 이 기관을 잘 수리하여 정련하면 그 작동도 원활하게 될 것이요, 수리하지 아니하여 노둔해지면 그 작동도 막혀 버릴 것이니 이런 기관을 다스리지 아니하고야 어찌 그 사회를 고취하여 발달케 하리오. (나) 이러므로 말과 글은 한 사회가 조직되는 근본이요, 사회 경영의 목표와 지향을 발표하여 그 인민을 통합시키고 작동하게 하는 기관과 같다. (다) 말과 글이 없으면 어찌 그 뜻을 서로 통할 수 있으며, 그 뜻을 서로 통하지 못하면 어찌 그 인민들이 서로 이어져 번듯한 사회의 모습을 갖출 수 있으리오. (라) 그뿐 아니라 그 기관은 점점 녹슬고 상하여 필경은 쓸 수 없는 지경에 이를 것이니 그 사회가 어찌 유지될 수 있으리오. 반드시 패망을 면하지 못할지라. (마) 사회는 여러 사람이 그 뜻을 서로 통하고 그 힘을 서로 이어서 개인의 생활을 경영하고 보존하는 데에 서로 의지하는 인연의 한 단체라. －주시경, 「대한국어문법 발문」에서－ ①(마) －(가) －(다) －(나) －(라) ②(마) －(가) －(라) －(다) －(나) ③(마) －(다) －(가) －(라) －(나) ④(마) －(다) －(나) －(가) －(라)",
         "explanation": "사회의 정의를 먼저 제시하고 소통의 필요성과 수단을 밝힌 뒤 이 기관이라는 지시 표현을 잇습니다."
       },
       {
@@ -134,7 +134,7 @@ export const archive = [
         "answer": 2,
         "unit": "한자어",
         "prompt": "한자 표기가 옳지 않은 것은?",
-        "text": "문 16. 한자 표기가 옳지 않은 것은? 오늘 협상에서 만족(滿足)할 만한 성과를 거두었다. 김 위원의 주장을 듣고 그 의견에 동의하여 재청(再請)했다. 우리 지자체의 해묵은 문제를 해결(解結)할 방안이 생각났다. 다수가 그 의견에 동의하지 않았기에 재론(再論)이 필요하다.",
+        "text": "문 16. 한자 표기가 옳지 않은 것은? ①오늘 협상에서 만족(滿足)할 만한 성과를 거두었다. ②김 위원의 주장을 듣고 그 의견에 동의하여 재청(再請)했다. ③우리 지자체의 해묵은 문제를 해결(解結)할 방안이 생각났다. ④다수가 그 의견에 동의하지 않았기에 재론(再論)이 필요하다.",
         "explanation": "문제를 해결한다는 解決입니다. 둘째 글자는 맺을 結이 아닙니다."
       },
       {
@@ -142,7 +142,7 @@ export const archive = [
         "answer": 3,
         "unit": "문장삽입",
         "prompt": "다음 문장이 들어가기에 가장 적절한 곳을 에서 고르면?",
-        "text": "문 17. 다음 문장이 들어가기에 가장 적절한 곳을 에서 고르면? 신분에 따라 문체를 고착화하는 것을 인정하지 않았던 것이다. 유럽이 교회로부터 정신적으로 해방된 것은 그리스와 로마의 고대 작가들에 대한 재발견을 통해서였다. 그 이후 고대 작가들의 문체는 귀족 중심의 유럽 문화에서 모범으로 여겨졌다. 이러한 상황은 대략 1770년대에 시작되는 낭만주의에서부터 변화하기 시작했다. 이 낭만주의 시기에 평등과 민주주의를 꿈꿨던 신흥 시민계급은 문학에서 운문과 영웅적 운명을 귀족에게만 전속시키고 하층민에게는 산문과 우스꽝스러운 상황을 배정하는 전통 시학을 거부했다. 고전 문학은 더 이상 문학의 규범이 아니었으며, 문학을 현실의 모방으로 인식하는 태도도 포기되었다.",
+        "text": "문 17. 다음 문장이 들어가기에 가장 적절한 곳을 ㉠～㉣에서 고르면? 신분에 따라 문체를 고착화하는 것을 인정하지 않았던 것이다. 유럽이 교회로부터 정신적으로 해방된 것은 그리스와 로마의 고대 작가들에 대한 재발견을 통해서였다. ㉠ 그 이후 고대 작가들의 문체는 귀족 중심의 유럽 문화에서 모범으로 여겨졌다. ㉡ 이러한 상황은 대략 1770년대에 시작되는 낭만주의에서부터 변화하기 시작했다. ㉢ 이 낭만주의 시기에 평등과 민주주의를 꿈꿨던 신흥 시민계급은 문학에서 운문과 영웅적 운명을 귀족에게만 전속시키고 하층민에게는 산문과 우스꽝스러운 상황을 배정하는 전통 시학을 거부했다. ㉣ 고전 문학은 더 이상 문학의 규범이 아니었으며, 문학을 현실의 모방으로 인식하는 태도도 포기되었다. ①㉠ ②㉡ ③㉢ ④㉣",
         "explanation": "신분에 따른 문체 구분이 사라지는 변화는 문학관의 전환을 정리하는 마지막 부분과 이어집니다."
       },
       {
@@ -150,7 +150,7 @@ export const archive = [
         "answer": 0,
         "unit": "소설",
         "prompt": "다음 글에 대한 이해로 적절하지 않은 것은?",
-        "text": "문 18. 다음 글에 대한 이해로 적절하지 않은 것은? 정거장에 나온 박은 수염도 깎은 지 오래어 터부룩한 데다 버릇처럼 자주 찡그려지는 비웃는 웃음은 전에 못 보던 표정이었다. 그 다니는 학교에서만 지싯지싯 붙어 있는 것이 아니라 이 시대 전체에서 긴치 않게 여기는지싯지싯, 붙어 있는 존재 같았다현은. 박의 그런 지싯지싯함에서 선뜻 자기를 느끼고 또 자기의 작품들을 느끼고 그만 더 울고 싶게 괴로워졌다. 한참이나 붙들고 섰던 손목을 놓고그들은, 우선 대합실로 들어왔다할. 말은 많은 듯하면서도 지껄여 보고 싶은 말은 골라낼 수가 없었다이내. 다시 일어나 현은, “나 좀 혼자 걸어 보구 싶네.” 하였다그래서. 박은 저녁에 김을 만나 가지고 대동강가에 있는 동일관이란 요정으로 나오기로 하고 현만이 모란봉으로 온 것이다. 오면서 자동차에서 시가도 가끔 내다보았다전에. 본 기억이 없는 새 빌딩들이 꽤 많이 늘어섰다그중에. 한 가지 인상이 깊은 것은 어느 큰 거리 한 뿌다귀에 벽돌 공장도 아닐 테요 감옥도 아닐 터인데 시뻘건 벽돌만으로무슨, 큰 분묘와 같이 된 건축이 웅크리고 있는 것이다. 현은 운전사에게 물어보니경찰서라고, 했다. 이태준, 패강랭에서 ‘현은’ 예전과 달라진 ‘박의’ 태도가 자신의 작품 때문이라고 생각하고 있다. ‘현은’ 자신과 비슷한 처지에 있는 ‘박을’ 통해 자신을 연민하고 있다. ‘현은’ 새 빌딩들을 보고 도시가 많이 변화하고 있음을 인지하고 있다. ‘현은’ 시뻘건 벽돌로 만든 경찰서를 보고 암울한 분위기를 느끼고 있다.",
+        "text": "문 18. 다음 글에 대한 이해로 적절하지 않은 것은? 정거장에 나온 박은 수염도 깎은 지 오래어 터부룩한 데다 버릇처럼 자주 찡그려지는 비웃는 웃음은 전에 못 보던 표정이었다. 그 다니는 학교에서만 지싯지싯※붙어 있는 것이 아니라 이 시대 전체에서 긴치 않게 여기는, 지싯지싯 붙어 있는 존재 같았다. 현은 박의 그런 지싯지싯함에서 선뜻 자기를 느끼고 또 자기의 작품들을 느끼고 그만 더 울고 싶게 괴로워졌다. 한참이나 붙들고 섰던 손목을 놓고, 그들은 우선 대합실로 들어왔다. 할 말은 많은 듯하면서도 지껄여 보고 싶은 말은 골라낼 수가 없었다. 이내 다시 일어나 현은, “나 좀 혼자 걸어 보구 싶네.” 하였다. 그래서 박은 저녁에 김을 만나 가지고 대동강가에 있는 동일관이란 요정으로 나오기로 하고 현만이 모란봉으로 온 것이다. 오면서 자동차에서 시가도 가끔 내다보았다. 전에 본 기억이 없는 새 빌딩들이 꽤 많이 늘어섰다. 그중에 한 가지 인상이 깊은 것은 어느 큰 거리 한 뿌다귀※에 벽돌 공장도 아닐 테요 감옥도 아닐 터인데 시뻘건 벽돌만으로, 무슨 큰 분묘와 같이 된 건축이 웅크리고 있는 것이다. 현은 운전사에게 물어보니, 경찰서라고 했다. －이태준, 「패강랭」에서－ ※ 지싯지싯: 남이 싫어하는지는 아랑곳하지 아니하고 제가 좋아하는 것만 짓궂게 자꾸 요구하는 모양. ※ 뿌다귀: ‘뿌다구니’의 준말로, 쑥 내밀어 구부러지거나 꺾어져 돌아간 자리. ①‘현’은 예전과 달라진 ‘박’의 태도가 자신의 작품 때문이라고 생각하고 있다. ②‘현’은 자신과 비슷한 처지에 있는 ‘박’을 통해 자신을 연민하고 있다. ③‘현’은 새 빌딩들을 보고 도시가 많이 변화하고 있음을 인지하고 있다. ④‘현’은 시뻘건 벽돌로 만든 경찰서를 보고 암울한 분위기를 느끼고 있다.",
         "explanation": "박의 달라진 모습을 관찰하는 장면이 있지만 이를 자신의 작품 탓으로 돌렸다는 근거는 없습니다."
       },
       {
@@ -158,7 +158,7 @@ export const archive = [
         "answer": 2,
         "unit": "맞춤법",
         "prompt": "다음 규정에 근거할 때 옳지 않은 것은?",
-        "text": "문 19. 다음 규정에 근거할 때 옳지 않은 것은? 한글 맞춤법 제30항 사이시옷은 다음과 같은 경우에 받치어 적는다. (가) 순우리말로 된 합성어로서 앞말이 모음으로 끝나면서 뒷말의 첫소리가 된소리로 나는 것 (나) 순우리말과 한자어로 된 합성어로서 앞말이 모음으로 끝나면서 뒷말의 첫소리가 된소리로 나는 것 (가에) 따라 ‘아래 집은’ ‘아랫집으로’ 적는다. (가에) 따라 ‘쇠 조각은’ ‘쇳조각으로’ 적는다. (나에) 따라 ‘전세 방은’ ‘전셋방으로’ 적는다. (나에) 따라 ‘자리 세는’ ‘자릿세로’ 적는다.",
+        "text": "문 19. 다음 규정에 근거할 때 옳지 않은 것은? 한글 맞춤법 제30항 사이시옷은 다음과 같은 경우에 받치어 적는다. (가) 순우리말로 된 합성어로서 앞말이 모음으로 끝나면서 뒷말의 첫소리가 된소리로 나는 것 (나) 순우리말과 한자어로 된 합성어로서 앞말이 모음으로 끝나면서 뒷말의 첫소리가 된소리로 나는 것 ①(가)에 따라 ‘아래＋집’은 ‘아랫집’으로 적는다. ②(가)에 따라 ‘쇠＋조각’은 ‘쇳조각’으로 적는다. ③(나)에 따라 ‘전세＋방’은 ‘전셋방’으로 적는다. ④(나)에 따라 ‘자리＋세’는 ‘자릿세’로 적는다.",
         "explanation": "전세와 방은 둘 다 한자어입니다. 전셋방은 예외 표기로 순우리말과 한자어의 결합 규정에 속하지 않습니다."
       },
       {
@@ -166,7 +166,7 @@ export const archive = [
         "answer": 0,
         "unit": "중심내용",
         "prompt": "글쓴이의 견해에 부합하는 것은?",
-        "text": "문 20. 글쓴이의 견해에 부합하는 것은? 문화란 공동체의 구성원들이 공유하는 생각과 행동 양식의 총체라고 할 수 있다. 문화를 연구하는 사람들의 주된 관심사는 특정 생각과 행동 양식이 하나의 공동체 안에서 전파되는 기제이다. 이에 대한 견해 중 하나는 문화를 생각의 전염이라는 각도에서 바라보는 것이다 . 예컨대 , 리처드 도킨스는 ‘밈(meme)’이라는 개념을 통해 생각의 전염 과정을 설명 하고자 했다그에. 따르면 문화는 복수의 밈으로 이루어져 있는데유전자에, 저장된 생명체의 주요 정보가 번식을 통해 복제되어 개체군 내에서 확산되듯이, 밈 역시 유전자와 마찬가지로 공동체 내에서 복제를 통해 확산된다. 그러나 문화 전파의 기제를 설명하는 이론으로는 밈 이론보다 의사소통 이론이 더 적절해 보인다일례로요크셔. , 지역에 내려오는 독특한 푸딩 요리법은 누군가가 푸딩 만드는 것을 지켜본 후 그것을 그대로 따라 하는 방식으로 전파 되었다기보다는 요크셔 푸딩 요리법에 대한 부모와 친척, 친구들의 설명을 통해 입에서 입으로 전파되고 공유되었을 가능성이 크다. 생명체의 경우와 달리 문화는 완벽하게 동일한 형태로 전파되지 않는다전파된. 문화와 그것을 수용한 결과는 큰 틀에서는 비슷하더라도 세부적으로는 다를 수밖에 없다. 다시 말해 요크셔 지방의 푸딩 요리법은 다른 지방의 푸딩 요리법과 변별되는 특색을 지니는 동시에 요크셔 지방 내부에서도 가정이나 개인에 따라 약간씩의 차이를 보인다. 이는 푸딩 요리법의 수신자가 발신자가 전해 준 정보에다 자신의 생각을 덧붙였기 때문인데복제의, 관점에서 문화의 전파를 설명하는 이론으로는 이와 같은 현상을 설명하기 어렵다. 반면, 의사소통 이론으로는 설명 가능하다. 이에 따르면 사람들은 자신이 들은 이야기를 남에게 전달할 때 들은 이야기에다 자신의 생각을 더해서 그 이야기를 전달하기 때문이다. 문화의 전파 기제는 밈 이론보다는 의사소통 이론으로 설명하는 것이 적절하다. 의사소통 이론에 따르면 문화의 수용 과정에는 수용 주체의 주관이 개입하지 않는다. 의사소통 이론에 따르면 특정 공동체의 문화는 다른 공동체로 복제를 통해 전파될 수 있다. 요크셔 푸딩 요리법이 요크셔 지방의 가정이나 개인에 따라 세부적인 차이를 보이는 현상은 밈 이론에 의해 설명할 수 있다.",
+        "text": "문 20. 글쓴이의 견해에 부합하는 것은? 문화란 공동체의 구성원들이 공유하는 생각과 행동 양식의 총체라고 할 수 있다. 문화를 연구하는 사람들의 주된 관심사는 특정 생각과 행동 양식이 하나의 공동체 안에서 전파되는 기제이다. 이에 대한 견해 중 하나는 문화를 생각의 전염이라는 각도에서 바라보는 것이다. 예컨대, 리처드 도킨스는 ‘밈(meme)’이라는 개념을 통해 생각의 전염 과정을 설명 하고자 했다. 그에 따르면 문화는 복수의 밈으로 이루어져 있는데, 유전자에 저장된 생명체의 주요 정보가 번식을 통해 복제되어 개체군 내에서 확산되듯이, 밈 역시 유전자와 마찬가지로 공동체 내에서 복제를 통해 확산된다. 그러나 문화 전파의 기제를 설명하는 이론으로는 밈 이론보다 의사소통 이론이 더 적절해 보인다. 일례로, 요크셔 지역에 내려오는 독특한 푸딩 요리법은 누군가가 푸딩 만드는 것을 지켜본 후 그것을 그대로 따라 하는 방식으로 전파 되었다기보다는 요크셔 푸딩 요리법에 대한 부모와 친척, 친구들의 설명을 통해 입에서 입으로 전파되고 공유되었을 가능성이 크다. 생명체의 경우와 달리 문화는 완벽하게 동일한 형태로 전파되지 않는다. 전파된 문화와 그것을 수용한 결과는 큰 틀에서는 비슷하더라도 세부적으로는 다를 수밖에 없다. 다시 말해 요크셔 지방의 푸딩 요리법은 다른 지방의 푸딩 요리법과 변별되는 특색을 지니는 동시에 요크셔 지방 내부에서도 가정이나 개인에 따라 약간씩의 차이를 보인다. 이는 푸딩 요리법의 수신자가 발신자가 전해 준 정보에다 자신의 생각을 덧붙였기 때문인데, 복제의 관점에서 문화의 전파를 설명하는 이론으로는 이와 같은 현상을 설명하기 어렵다. 반면, 의사소통 이론으로는 설명 가능하다. 이에 따르면 사람들은 자신이 들은 이야기를 남에게 전달할 때 들은 이야기에다 자신의 생각을 더해서 그 이야기를 전달하기 때문이다. ①문화의 전파 기제는 밈 이론보다는 의사소통 이론으로 설명하는 것이 적절하다. ②의사소통 이론에 따르면 문화의 수용 과정에는 수용 주체의 주관이 개입하지 않는다. ③의사소통 이론에 따르면 특정 공동체의 문화는 다른 공동체로 복제를 통해 전파될 수 있다. ④요크셔 푸딩 요리법이 요크셔 지방의 가정이나 개인에 따라 세부적인 차이를 보이는 현상은 밈 이론에 의해 설명할 수 있다.",
         "explanation": "전달자가 생각을 덧붙이는 문화 변형은 단순 복제보다 의사소통 이론으로 설명하기 쉽습니다."
       }
     ]
@@ -186,7 +186,7 @@ export const archive = [
         "answer": 0,
         "unit": "어휘",
         "prompt": "For years, detectives have been trying to unravel the mystery of…",
-        "text": "밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1. 문 3.]\n문 1. For years, detectives have been trying to unravel the mystery of the sudden disappearance of the twin brothers. solve create imitate publicize",
+        "text": "밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1 ～ 문 3.]\n문 1. For years, detectives have been trying to unravel the mystery of the sudden disappearance of the twin brothers. ①solve ②create ③imitate ④publicize",
         "explanation": "unravel a mystery는 복잡하게 얽힌 수수께끼를 풀다는 뜻으로 solve와 같습니다."
       },
       {
@@ -194,7 +194,7 @@ export const archive = [
         "answer": 1,
         "unit": "어휘",
         "prompt": "Before the couple experienced parenthood, their four-bedroom hou…",
-        "text": "밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1. 문 3.]\n문 2. Before the couple experienced parenthood, their four-bedroom house seemed unnecessarily opulent. hidden luxurious empty solid",
+        "text": "밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1 ～ 문 3.]\n문 2. Before the couple experienced parenthood, their four-bedroom house seemed unnecessarily opulent. ①hidden ②luxurious ③empty ④solid",
         "explanation": "opulent는 호화롭고 풍족하다는 뜻으로 luxurious에 대응합니다."
       },
       {
@@ -202,7 +202,7 @@ export const archive = [
         "answer": 3,
         "unit": "숙어",
         "prompt": "The boss hit the roof when he saw that we had already spent the …",
-        "text": "밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1. 문 3.]\n문 3. The boss hit the roof when he saw that we had already spent the entire budget in such a short period of time. was very satisfied was very surprised became extremely calm became extremely angry",
+        "text": "밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1 ～ 문 3.]\n문 3. The boss hit the roof when he saw that we had already spent the entire budget in such a short period of time. ①was very satisfied ②was very surprised ③became extremely calm ④became extremely angry",
         "explanation": "hit the roof는 몹시 화가 났다는 관용구입니다."
       },
       {
@@ -210,7 +210,7 @@ export const archive = [
         "answer": 1,
         "unit": "어휘",
         "prompt": "A mouse potato is the computer ____________ of television’s couc…",
-        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 4. 문 5.]\n문 4. A mouse potato is the computer ____________ of television’s couch potato: someone who tends to spend a great deal of leisure time in front of the computer in much the same way the couch potato does in front of the television. technician equivalent network simulation",
+        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 4 ～ 문 5.]\n문 4. A mouse potato is the computer ____________ of television’s couch potato: someone who tends to spend a great deal of leisure time in front of the computer in much the same way the couch potato does in front of the television. ①technician ②equivalent ③network ④simulation",
         "explanation": "한 대상에 상응하는 다른 대상은 equivalent로 나타냅니다."
       },
       {
@@ -218,7 +218,7 @@ export const archive = [
         "answer": 0,
         "unit": "숙어",
         "prompt": "Mary decided to __________ her Spanish before going to South Ame…",
-        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 4. 문 5.]\n문 5. Mary decided to __________ her Spanish before going to South America. brush up on hear out stick up for lay off",
+        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 4 ～ 문 5.]\n문 5. Mary decided to __________ her Spanish before going to South America. ①brush up on ②hear out ③stick up for ④lay off",
         "explanation": "전에 배운 스페인어를 다시 익히려는 상황이므로 brush up on이 맞습니다."
       },
       {
@@ -226,7 +226,7 @@ export const archive = [
         "answer": 0,
         "unit": "수동태",
         "prompt": "어법상 옳은 것은?",
-        "text": "문 6. 어법상 옳은 것은? A horse should be fed according to its individual needs and the nature of its work. My hat was blown off by the wind while walking down a narrow street. She has known primarily as a political cartoonist throughout her career. Even young children like to be complimented for a job done good.",
+        "text": "문 6. 어법상 옳은 것은? ①A horse should be fed according to its individual needs and the nature of its work. ②My hat was blown off by the wind while walking down a narrow street. ③She has known primarily as a political cartoonist throughout her career. ④Even young children like to be complimented for a job done good.",
         "explanation": "말이 먹이를 받는 대상이므로 should be fed가 맞고 its도 단수 주어와 일치합니다."
       },
       {
@@ -234,7 +234,7 @@ export const archive = [
         "answer": 3,
         "unit": "내용일치",
         "prompt": "다음 글의 내용과 일치하지 않는 것은?",
-        "text": "문 7. 다음 글의 내용과 일치하지 않는 것은? Umberto Eco was an Italian novelist, cultural critic and philosopher. He is widely known for his 1980 novel The Name of the Rose, a historical mystery combining semiotics in fiction with biblical analysis, medieval studies and literary theory. He later wrote other novels, including Foucault’s Pendulum and The Island of the Day Before. Eco was also a translator: he translated Raymond Queneau’s book Exercices de style into Italian. He was the founder of the Department of Media Studies at the University of the Republic of San Marino. He died at his Milanese home of pancreatic cancer, from which he had been suffering for two years, on the night of February 19, 2016. The Name of the Rose is a historical novel. Eco translated a book into Italian. Eco founded a university department. Eco died in a hospital of cancer.",
+        "text": "문 7. 다음 글의 내용과 일치하지 않는 것은? Umberto Eco was an Italian novelist, cultural critic and philosopher. He is widely known for his 1980 novel The Name of the Rose, a historical mystery combining semiotics in fiction with biblical analysis, medieval studies and literary theory. He later wrote other novels, including Foucault’s Pendulum and The Island of the Day Before. Eco was also a translator: he translated Raymond Queneau’s book Exercices de style into Italian. He was the founder of the Department of Media Studies at the University of the Republic of San Marino. He died at his Milanese home of pancreatic cancer, from which he had been suffering for two years, on the night of February 19, 2016. ①The Name of the Rose is a historical novel. ②Eco translated a book into Italian. ③Eco founded a university department. ④Eco died in a hospital of cancer.",
         "explanation": "에코의 사망 장소를 병원으로 특정한 보기는 본문과 일치하지 않습니다."
       },
       {
@@ -242,7 +242,7 @@ export const archive = [
         "answer": 1,
         "unit": "수일치",
         "prompt": "밑줄 친 부분 중 어법상 옳지 않은 것은?",
-        "text": "문 8. 밑줄 친 부분 중 어법상 옳지 않은 것은? To find a good starting point, one must return to the year 1800 during which the first modern electric battery was developed. Italian Alessandro Volta found that a combination of silver, copper, and zinc were ideal for producing an electrical current. The enhanced design, called a Voltaic pile, was made by stacking some discs made from these metals between discs made of cardboard soaked in sea water. There was such talk about Volta’s work that he was requested to conduct a demonstration before the Emperor Napoleon himself.",
+        "text": "문 8. 밑줄 친 부분 중 어법상 옳지 않은 것은? To find a good starting point, one must return to the year 1800 during ①which the first modern electric battery was developed. Italian Alessandro Volta found that a combination of silver, copper, and zinc ②were ideal for producing an electrical current. The enhanced design ③called a Voltaic pile, was made by stacking some discs made from these metals between discs made of cardboard soaked in sea water. There was ④such talk about Volta’s work that he was requested to conduct a demonstration before the Emperor Napoleon himself.",
         "explanation": "은·구리·아연의 결합을 가리키는 a combination이 주어이므로 were를 was로 바꿉니다."
       },
       {
@@ -250,7 +250,7 @@ export const archive = [
         "answer": 0,
         "unit": "제목",
         "prompt": "다음 글의 제목으로 가장 적절한 것은?",
-        "text": "문 9. 다음 글의 제목으로 가장 적절한 것은? Lasers are possible because of the way light interacts with electrons. Electrons exist at specific energy levels or states characteristic of that particular atom or molecule. The energy levels can be imagined as rings or orbits around a nucleus. Electrons in outer rings are at higher energy levels than those in inner rings. Electrons can be bumped up to higher energy levels by the injection of energy for example, by a flash of light. When an electron drops from an outer to an inner level, “excess” energy is given off as light. The wavelength or color of the emitted light is precisely related to the amount of energy released. Depending on the particular lasing material being used, specific wavelengths of light are absorbed (to energize or excite the electrons) and specific wavelengths are emitted (when the electrons fall back to their initial level). How Is Laser Produced? When Was Laser Invented? What Electrons Does Laser Emit? Why Do Electrons Reflect Light?",
+        "text": "문 9. 다음 글의 제목으로 가장 적절한 것은? Lasers are possible because of the way light interacts with electrons. Electrons exist at specific energy levels or states characteristic of that particular atom or molecule. The energy levels can be imagined as rings or orbits around a nucleus. Electrons in outer rings are at higher energy levels than those in inner rings. Electrons can be bumped up to higher energy levels by the injection of energy－for example, by a flash of light. When an electron drops from an outer to an inner level, “excess” energy is given off as light. The wavelength or color of the emitted light is precisely related to the amount of energy released. Depending on the particular lasing material being used, specific wavelengths of light are absorbed (to energize or excite the electrons) and specific wavelengths are emitted (when the electrons fall back to their initial level). ①How Is Laser Produced? ②When Was Laser Invented? ③What Electrons Does Laser Emit? ④Why Do Electrons Reflect Light?",
         "explanation": "전자가 에너지를 받아 방출하는 과정을 통해 레이저가 만들어지는 원리를 설명합니다."
       },
       {
@@ -258,7 +258,7 @@ export const archive = [
         "answer": 2,
         "unit": "문장제거",
         "prompt": "다음 글의 흐름상 가장 어색한 문장은?",
-        "text": "문 10. 다음 글의 흐름상 가장 어색한 문장은? Markets in water rights are likely to evolve as a rising population leads to shortages and climate change causes drought and famine. But they will be based on regional and ethical trading practices and will differ from the bulk of commodity trade. Detractors argue trading water is unethical or even a breach of human rights, but already water rights are bought and sold in arid areas of the globe from Oman to Australia. Drinking distilled water can be beneficial, but may not be the best choice for everyone, especially if the minerals are not supplemented by another source. “We strongly believe that water is in fact turning into the new gold for this decade and beyond,” said Ziad Abdelnour. “No wonder smart money is aggressively moving in this direction.”",
+        "text": "문 10. 다음 글의 흐름상 가장 어색한 문장은? Markets in water rights are likely to evolve as a rising population leads to shortages and climate change causes drought and famine. ①But they will be based on regional and ethical trading practices and will differ from the bulk of commodity trade. ②Detractors argue trading water is unethical or even a breach of human rights, but already water rights are bought and sold in arid areas of the globe from Oman to Australia. ③Drinking distilled water can be beneficial, but may not be the best choice for everyone, especially if the minerals are not supplemented by another source. ④“We strongly believe that water is in fact turning into the new gold for this decade and beyond,” said Ziad Abdelnour. “No wonder smart money is aggressively moving in this direction.”",
         "explanation": "물 거래와 투자 가치를 논하는 중에 미네랄 보충을 설명하면 흐름이 끊깁니다."
       },
       {
@@ -266,7 +266,7 @@ export const archive = [
         "answer": 3,
         "unit": "생활영어",
         "prompt": "A: I heard that the university cafeteria changed their menu. B: …",
-        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 11. 문 12.]\n문 11. A: I heard that the university cafeteria changed their menu. B: Yeah, I just checked it out. A: And they got a new caterer. B: Yes. Sam’s Catering. A: ______________________________________? B: There are more dessert choices. Also, some sandwich choices were removed. What is your favorite dessert Do you know where their office is Do you need my help with the menu What’s the difference from the last menu",
+        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 11 ～ 문 12.]\n문 11. A: I heard that the university cafeteria changed their menu. B: Yeah, I just checked it out. A: And they got a new caterer. B: Yes. Sam’s Catering. A: ______________________________________? B: There are more dessert choices. Also, some sandwich choices were removed. ①What is your favorite dessert ②Do you know where their office is ③Do you need my help with the menu ④What’s the difference from the last menu",
         "explanation": "디저트가 늘고 샌드위치가 줄었다는 답은 이전 메뉴와의 차이를 묻는 질문에 어울립니다."
       },
       {
@@ -274,7 +274,7 @@ export const archive = [
         "answer": 2,
         "unit": "생활영어",
         "prompt": "A: Hi there. May I help you?",
-        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 11. 문 12.]\n문 12. A: Hi there. May I help you? B: Yes, I’m looking for a sweater. A: Well, this one is the latest style from the fall collection. What do you think? B: It’s gorgeous. How much is it? A: Let me check the price for you. It’s $120. B: _________________________________. A: Then how about this sweater? It’s from the last season, but it’s on sale for $50. B: Perfect! Let me try it on. I also need a pair of pants to go with it That jacket is the perfect gift for me It’s a little out of my price range We are open until 7 p.m. on Saturdays",
+        "text": "밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 11 ～ 문 12.]\n문 12. A: Hi there. May I help you? B: Yes, I’m looking for a sweater. A: Well, this one is the latest style from the fall collection. What do you think? B: It’s gorgeous. How much is it? A: Let me check the price for you. It’s $120. B: _________________________________. A: Then how about this sweater? It’s from the last season, but it’s on sale for $50. B: Perfect! Let me try it on. ①I also need a pair of pants to go with it ②That jacket is the perfect gift for me ③It’s a little out of my price range ④We are open until 7 p.m. on Saturdays",
         "explanation": "가격이 예산을 넘는다고 하자 할인 중인 스웨터를 추천하는 상황입니다."
       },
       {
@@ -282,7 +282,7 @@ export const archive = [
         "answer": 1,
         "unit": "비교구문",
         "prompt": "우리가 영어를 단시간에 배우는 것은 결코 쉬운 일이 아니다. It is by no means easy for us …",
-        "text": "우리말을 영어로 잘못 옮긴 것을 고르시오. [문 13. 문 14.]\n문 13. 우리가 영어를 단시간에 배우는 것은 결코 쉬운 일이 아니다. It is by no means easy for us to learn English in a short time. 우리 인생에서 시간보다 더 소중한 것은 없다. Nothing is more precious as time in our life. 아이들은 길을 건널 때 아무리 조심해도 지나치지 않다. Children cannot be too careful when crossing the street. 그녀는 남들이 말하는 것을 쉽게 믿는다. She easily believes what others say.",
+        "text": "우리말을 영어로 잘못 옮긴 것을 고르시오. [문 13 ～ 문 14.]\n문 13. ①우리가 영어를 단시간에 배우는 것은 결코 쉬운 일이 아니다. →It is by no means easy for us to learn English in a short time. ②우리 인생에서 시간보다 더 소중한 것은 없다. →Nothing is more precious as time in our life. ③아이들은 길을 건널 때 아무리 조심해도 지나치지 않다. →Children cannot be too careful when crossing the street. ④그녀는 남들이 말하는 것을 쉽게 믿는다. →She easily believes what others say.",
         "explanation": "비교급 more precious에 맞춰 as 대신 than을 써야 합니다."
       },
       {
@@ -290,7 +290,7 @@ export const archive = [
         "answer": 3,
         "unit": "분사",
         "prompt": "커피 세 잔을 마셨기 때문에그녀는, 잠을 이룰 수 없다. Having drunk three cups of coffe…",
-        "text": "우리말을 영어로 잘못 옮긴 것을 고르시오. [문 13. 문 14.]\n문 14. 커피 세 잔을 마셨기 때문에그녀는, 잠을 이룰 수 없다. Having drunk three cups of coffee, she can’t fall asleep. 친절한 사람이어서그녀는, 모든 이에게 사랑받는다. Being a kind person, she is loved by everyone. 모든 점이 고려된다면그녀가, 그 직위에 가장 적임인 사람이다. All things considered, she is the best-qualified person for the position. 다리를 꼰 채로 오랫동안 앉아 있는 것은 혈압을 상승시킬 수 있다. Sitting with the legs crossing for a long period can raise blood pressure.",
+        "text": "우리말을 영어로 잘못 옮긴 것을 고르시오. [문 13 ～ 문 14.]\n문 14. ①커피 세 잔을 마셨기 때문에, 그녀는 잠을 이룰 수 없다. →Having drunk three cups of coffee, she can’t fall asleep. ②친절한 사람이어서, 그녀는 모든 이에게 사랑받는다. →Being a kind person, she is loved by everyone. ③모든 점이 고려된다면, 그녀가 그 직위에 가장 적임인 사람이다. →All things considered, she is the best-qualified person for the position. ④다리를 꼰 채로 오랫동안 앉아 있는 것은 혈압을 상승시킬 수 있다. →Sitting with the legs crossing for a long period can raise blood pressure.",
         "explanation": "다리가 포개진 상태를 나타내므로 with the legs crossed가 맞습니다."
       },
       {
@@ -298,7 +298,7 @@ export const archive = [
         "answer": 1,
         "unit": "연결어",
         "prompt": "밑줄 친 (A), (B)에 들어갈 말로 가장 적절한 것은?",
-        "text": "문 15. 밑줄 친 (A), (B)에 들어갈 말로 가장 적절한 것은? Beliefs about maintaining ties with those who have died vary from culture to culture. For example, maintaining ties with the deceased is accepted and sustained in the religious rituals of Japan. Yet among the Hopi Indians of Arizona, the deceased are forgotten as quickly as possible and life goes on as usual. (A) , the Hopi funeral ritual concludes with a break-off between mortals and spirits. The diversity of grieving is nowhere clearer than in two Muslim societies one in Egypt, the other in Bali. Among Muslims in Egypt, the bereaved are encouraged to dwell at length on their grief, surrounded by others who relate to similarly tragic accounts and express their sorrow. (B) , in Bali, bereaved Muslims are encouraged to laugh and be joyful rather than be sad. (A) (B) However Similarly In fact By contrast Therefore For example Likewise Consequently",
+        "text": "문 15. 밑줄 친 (A), (B)에 들어갈 말로 가장 적절한 것은? Beliefs about maintaining ties with those who have died vary from culture to culture. For example, maintaining ties with the deceased is accepted and sustained in the religious rituals of Japan. Yet among the Hopi Indians of Arizona, the deceased are forgotten as quickly as possible and life goes on as usual. (A), the Hopi funeral ritual concludes with a break-off between mortals and spirits. The diversity of grieving is nowhere clearer than in two Muslim societies－one in Egypt, the other in Bali. Among Muslims in Egypt, the bereaved are encouraged to dwell at length on their grief, surrounded by others who relate to similarly tragic accounts and express their sorrow. (B), in Bali, bereaved Muslims are encouraged to laugh and be joyful rather than be sad. (A) (B) ①However Similarly ②In fact By contrast ③Therefore For example ④Likewise Consequently",
         "explanation": "사실을 부연하는 In fact에 이어 서로 다른 애도 관습을 대조하는 By contrast가 옵니다."
       },
       {
@@ -306,7 +306,7 @@ export const archive = [
         "answer": 3,
         "unit": "어휘",
         "prompt": "밑줄 친 부분에 들어갈 말로 가장 적절한 것은?",
-        "text": "문 16. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은? Scientists have long known that higher air temperatures are contributing to the surface melting on Greenland’s ice sheet. But a new study has found another threat that has begun attacking the ice from below: Warm ocean water moving underneath the vast glaciers is causing them to melt even more quickly. The findings were published in the journal Nature Geoscience by researchers who studied one of the many “ice tongues” of the Nioghalvfjerdsfjorden Glacier in northeast Greenland. An ice tongue is a strip of ice that floats on the water without breaking off from the ice on land. The massive one these scientists studied is nearly 50 miles long. The survey revealed an underwater current more than a mile wide where warm water from the Atlantic Ocean is able to flow directly towards the glacier, bringing large amounts of heat into contact with the ice and ___________ the glacier’s melting. separating delaying preventing accelerating",
+        "text": "문 16. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은? Scientists have long known that higher air temperatures are contributing to the surface melting on Greenland’s ice sheet. But a new study has found another threat that has begun attacking the ice from below: Warm ocean water moving underneath the vast glaciers is causing them to melt even more quickly. The findings were published in the journal Nature Geoscience by researchers who studied one of the many “ice tongues” of the Nioghalvfjerdsfjorden Glacier in northeast Greenland. An ice tongue is a strip of ice that floats on the water without breaking off from the ice on land. The massive one these scientists studied is nearly 50 miles long. The survey revealed an underwater current more than a mile wide where warm water from the Atlantic Ocean is able to flow directly towards the glacier, bringing large amounts of heat into contact with the ice and ___________ the glacier’s melting. ①separating ②delaying ③preventing ④accelerating",
         "explanation": "속도를 높여 진행을 빠르게 한다는 의미를 나타내는 말은 accelerating입니다."
       },
       {
@@ -314,7 +314,7 @@ export const archive = [
         "answer": 2,
         "unit": "제목",
         "prompt": "다음 글의 제목으로 가장 적절한 것은?",
-        "text": "문 17. 다음 글의 제목으로 가장 적절한 것은? Do people from different cultures view the world differently? A psychologist presented realistic animated scenes of fish and other underwater objects to Japanese and American students and asked them to report what they had seen. Americans and Japanese made about an equal number of references to the focal fish, but the Japanese made more than 60 percent more references to background elements, including the water, rocks, bubbles, and inert plants and animals. In addition, whereas Japanese and American participants made about equal numbers of references to movement involving active animals, the Japanese participants made almost twice as many references to relationships involving inert, background objects. Perhaps most tellingly, the very first sentence from the Japanese participants was likely to be one referring to the environment, whereas the first sentence from Americans was three times as likely to be one referring to the focal fish. Language Barrier Between Japanese and Americans Associations of Objects and Backgrounds in the Brain Cultural Differences in Perception Superiority of Detail-oriented People",
+        "text": "문 17. 다음 글의 제목으로 가장 적절한 것은? Do people from different cultures view the world differently? A psychologist presented realistic animated scenes of fish and other underwater objects to Japanese and American students and asked them to report what they had seen. Americans and Japanese made about an equal number of references to the focal fish, but the Japanese made more than 60 percent more references to background elements, including the water, rocks, bubbles, and inert plants and animals. In addition, whereas Japanese and American participants made about equal numbers of references to movement involving active animals, the Japanese participants made almost twice as many references to relationships involving inert, background objects. Perhaps most tellingly, the very first sentence from the Japanese participants was likely to be one referring to the environment, whereas the first sentence from Americans was three times as likely to be one referring to the focal fish. ①Language Barrier Between Japanese and Americans ②Associations of Objects and Backgrounds in the Brain ③Cultural Differences in Perception ④Superiority of Detail-oriented People",
         "explanation": "일본인과 미국인이 같은 장면에서 주목하는 대상이 달랐다는 문화별 지각 차이를 다룹니다."
       },
       {
@@ -322,7 +322,7 @@ export const archive = [
         "answer": 3,
         "unit": "문장삽입",
         "prompt": "주어진 문장이 들어갈 위치로 가장 적절한 곳은?",
-        "text": "문 18. 주어진 문장이 들어갈 위치로 가장 적절한 곳은? Thus, blood, and life-giving oxygen, are easier for the heart to circulate to the brain. People can be exposed to gravitational force, or g-force, in different ways. It can be localized, affecting only a portion of the body, as in getting slapped on the back. It can also be momentary, such as hard forces endured in a car crash. A third type of g-force is sustained, or lasting for at least several seconds. ( ) Sustained, body- wide g-forces are the most dangerous to people. ( ) The body usually withstands localized or momentary g-force better than sustained g-force, which can be deadly because blood is forced into the legs, depriving the rest of the body of oxygen. ( ) Sustained g-force applied while the body is horizontal, or lying down, instead of sitting or standing tends to be more tolerable to people, because blood pools in the back and not the legs. ( ) Some people, such as astronauts and fighter jet pilots, undergo special training exercises to increase their bodies’ resistance to g-force.",
+        "text": "문 18. 주어진 문장이 들어갈 위치로 가장 적절한 곳은? Thus, blood, and life-giving oxygen, are easier for the heart to circulate to the brain. People can be exposed to gravitational force, or g-force, in different ways. It can be localized, affecting only a portion of the body, as in getting slapped on the back. It can also be momentary, such as hard forces endured in a car crash. A third type of g-force is sustained, or lasting for at least several seconds. ( ①) Sustained, body- wide g-forces are the most dangerous to people. ( ②) The body usually withstands localized or momentary g-force better than sustained g-force, which can be deadly because blood is forced into the legs, depriving the rest of the body of oxygen. ( ③) Sustained g-force applied while the body is horizontal, or lying down, instead of sitting or standing tends to be more tolerable to people, because blood pools in the back and not the legs. ( ④) Some people, such as astronauts and fighter jet pilots, undergo special training exercises to increase their bodies’ resistance to g-force.",
         "explanation": "가속도가 혈액에 미치는 결과를 설명할 전제가 나온 뒤 Thus로 결론을 잇습니다."
       },
       {
@@ -330,7 +330,7 @@ export const archive = [
         "answer": 0,
         "unit": "요지",
         "prompt": "다음 글의 요지로 가장 적절한 것은?",
-        "text": "문 19. 다음 글의 요지로 가장 적절한 것은? If someone makes you an offer and you’re legitimately concerned about parts of it, you’re usually better off proposing all your changes at once. Don’t say, “The salary is a bit low. Could you do something about it?” and then, once she’s worked on it, come back with “Thanks. Now here are two other things I’d like...” If you ask for only one thing initially, she may assume that getting it will make you ready to accept the offer (or at least to make a decision). If you keep saying “and one more thing...,” she is unlikely to remain in a generous or understanding mood. Furthermore, if you have more than one request, don’t simply mention all the things you want A, B, C, and D; also signal the relative importance of each to you. Otherwise, she may pick the two things you value least, because they’re pretty easy to give you, and feel she’s met you halfway. Negotiate multiple issues simultaneously, not serially. Avoid sensitive topics for a successful negotiation. Choose the right time for your negotiation. Don’t be too direct when negotiating salary.",
+        "text": "문 19. 다음 글의 요지로 가장 적절한 것은? If someone makes you an offer and you’re legitimately concerned about parts of it, you’re usually better off proposing all your changes at once. Don’t say, “The salary is a bit low. Could you do something about it?” and then, once she’s worked on it, come back with “Thanks. Now here are two other things I’d like...” If you ask for only one thing initially, she may assume that getting it will make you ready to accept the offer (or at least to make a decision). If you keep saying “and one more thing...,” she is unlikely to remain in a generous or understanding mood. Furthermore, if you have more than one request, don’t simply mention all the things you want－A, B, C, and D; also signal the relative importance of each to you. Otherwise, she may pick the two things you value least, because they’re pretty easy to give you, and feel she’s met you halfway. ①Negotiate multiple issues simultaneously, not serially. ②Avoid sensitive topics for a successful negotiation. ③Choose the right time for your negotiation. ④Don’t be too direct when negotiating salary.",
         "explanation": "여러 쟁점을 하나씩 나누기보다 한꺼번에 제시해야 협상의 여지가 커집니다."
       },
       {
@@ -338,7 +338,7 @@ export const archive = [
         "answer": 2,
         "unit": "글의순서",
         "prompt": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
-        "text": "문 20. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은? Today, Lamarck is unfairly remembered in large part for his mistaken explanation of how adaptations evolve. He proposed that by using or not using certain body parts, an organism develops certain characteristics. (A) There is no evidence that this happens. Still, it is important to note that Lamarck proposed that evolution occurs when organisms adapt to their environments. This idea helped set the stage for Darwin. (B) Lamarck thought that these characteristics would be passed on to the offspring. Lamarck called this idea inheritance of acquired characteristics. (C) For example, Lamarck might explain that a kangaroo’s powerful hind legs were the result of ancestors strengthening their legs by jumping and then passing that acquired leg strength on to the offspring. However, an acquired characteristic would have to somehow modify the DNA of specific genes in order to be inherited. (A) (C) (B) (B) (A) (C) (B) (C) (A) (C) (A) (B)",
+        "text": "문 20. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은? Today, Lamarck is unfairly remembered in large part for his mistaken explanation of how adaptations evolve. He proposed that by using or not using certain body parts, an organism develops certain characteristics. (A) There is no evidence that this happens. Still, it is important to note that Lamarck proposed that evolution occurs when organisms adapt to their environments. This idea helped set the stage for Darwin. (B) Lamarck thought that these characteristics would be passed on to the offspring. Lamarck called this idea inheritance of acquired characteristics. (C) For example, Lamarck might explain that a kangaroo’s powerful hind legs were the result of ancestors strengthening their legs by jumping and then passing that acquired leg strength on to the offspring. However, an acquired characteristic would have to somehow modify the DNA of specific genes in order to be inherited. ①(A) －(C) －(B) ②(B) －(A) －(C) ③(B) －(C) －(A) ④(C) －(A) －(B)",
         "explanation": "B에서 획득형질의 유전 주장을 소개하고 C에서 사례와 유전 조건을 설명한 뒤 A로 이어집니다."
       }
     ]
@@ -358,7 +358,7 @@ export const archive = [
         "answer": 3,
         "unit": "신뢰보호",
         "prompt": "신뢰보호의 원칙에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 1. 신뢰보호의 원칙에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 건축주와 그로부터 건축설계를 위임받은 건축사가 관계 법령에서 정하고 있는 건축한계선의 제한이 있다는 사실을 간과한 채 건축설계를 하고 이를 토대로 건축물의 신축 및 증축허가를 받은 경우그, 신축 및 증축허가가 정당하다고 신뢰한 데에는 귀책사유가 있다. 행정청이 상대방에게 장차 어떤 처분을 하겠다고 공적 견해 표명을 하였더라도 그 후에 그 전제로 된 사실적 법률적 상태가 변경되었다면, 그와 같은 공적 견해표명은 효력을 잃게 된다. 수강신청 후에 징계요건을 완화하는 학칙개정이 이루어지고 이어 시험이 실시되어 그 개정학칙에 따라 대학이 성적 불량을 이유로 학생에 대하여 징계처분을 한 경우라면 이는 이른바 부진정소급효에 관한 것으로서 특별한 사정이 없는 한 위법 이라고 할 수 없다. 병무청 담당부서의 담당공무원에게 공적 견해의 표명을 구하지 아니한 채 민원봉사 담당공무원이 상담에 응하여 안내한 것을 신뢰한 경우에도 신뢰보호의 원칙이 적용된다.",
+        "text": "문 1. 신뢰보호의 원칙에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①건축주와 그로부터 건축설계를 위임받은 건축사가 관계 법령에서 정하고 있는 건축한계선의 제한이 있다는 사실을 간과한 채 건축설계를 하고 이를 토대로 건축물의 신축 및 증축허가를 받은 경우, 그 신축 및 증축허가가 정당하다고 신뢰한 데에는 귀책사유가 있다. ②행정청이 상대방에게 장차 어떤 처분을 하겠다고 공적 견해 표명을 하였더라도 그 후에 그 전제로 된 사실적·법률적 상태가 변경되었다면, 그와 같은 공적 견해표명은 효력을 잃게 된다. ③수강신청 후에 징계요건을 완화하는 학칙개정이 이루어지고 이어 시험이 실시되어 그 개정학칙에 따라 대학이 성적 불량을 이유로 학생에 대하여 징계처분을 한 경우라면 이는 이른바 부진정소급효에 관한 것으로서 특별한 사정이 없는 한 위법 이라고 할 수 없다. ④병무청 담당부서의 담당공무원에게 공적 견해의 표명을 구하지 아니한 채 민원봉사 담당공무원이 상담에 응하여 안내한 것을 신뢰한 경우에도 신뢰보호의 원칙이 적용된다.",
         "explanation": "상담 과정의 일반적 안내만으로 행정청이 책임지는 공적 견해표명이라고 단정할 수 없습니다."
       },
       {
@@ -366,7 +366,7 @@ export const archive = [
         "answer": 0,
         "unit": "행정효력",
         "prompt": "행정행위의 효력에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 2. 행정행위의 효력에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 영업허가취소처분이 나중에 행정쟁송절차에 의하여 취소 되었더라도그, 영업허가취소처분 이후의 영업행위는 무허가 영업이다. 연령미달 결격자가 다른 사람 이름으로 교부받은 운전면허는 당연무효가 아니고 취소되지 않는 한 유효하므로 그 연령미달 결격자의 운전행위는 무면허운전에 해당하지 아니한다. 구도시계획법상 원상회복 등의 조치명령을 받고도 이를 따르지 않은 자에 대해 형사처벌을 하기 위해서는 적법한 조치명령이 전제되어야 하며이때, 형사법원은 그 적법여부를 심사할 수 있다. 조세부과처분을 취소하는 행정판결이 확정된 경우 부과처분의 효력은 처분 시에 소급하여 효력을 잃게 되므로 확정된 행정 판결은 조세포탈에 대한 무죄를 인정할 명백한 증거에 해당한다.",
+        "text": "문 2. 행정행위의 효력에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①영업허가취소처분이 나중에 행정쟁송절차에 의하여 취소 되었더라도, 그 영업허가취소처분 이후의 영업행위는 무허가 영업이다. ②연령미달 결격자가 다른 사람 이름으로 교부받은 운전면허는 당연무효가 아니고 취소되지 않는 한 유효하므로 그 연령미달 결격자의 운전행위는 무면허운전에 해당하지 아니한다. ③구「도시계획법」상 원상회복 등의 조치명령을 받고도 이를 따르지 않은 자에 대해 형사처벌을 하기 위해서는 적법한 조치명령이 전제되어야 하며, 이때 형사법원은 그 적법여부를 심사할 수 있다. ④조세부과처분을 취소하는 행정판결이 확정된 경우 부과처분의 효력은 처분 시에 소급하여 효력을 잃게 되므로 확정된 행정 판결은 조세포탈에 대한 무죄를 인정할 명백한 증거에 해당한다.",
         "explanation": "영업허가 취소처분이 쟁송으로 취소되면 소급해 허가가 회복되므로 그 기간의 영업도 무허가가 아닙니다."
       },
       {
@@ -374,7 +374,7 @@ export const archive = [
         "answer": 0,
         "unit": "처분성",
         "prompt": "다단계행정결정에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 3. 다단계행정결정에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 공유재산 및 물품 관리법에 근거하여 공모제안을 받아 이루어지는 민간투자사업 ‘우선협상대상자 선정행위나’ ‘우선 협상대상자 지위배제행위에서’ ‘우선협상대상자 지위배제 행위만이’ 항고소송의 대상인 처분에 해당한다. 구원자력법상 원자로 및 관계 시설의 부지사전승인처분 후 건설허가처분까지 내려진 경우, 선행처분은 후행처분에 흡수되어 건설허가처분만이 행정쟁송의 대상이 된다. 공정거래위원회가 부당한 공동행위를 한 사업자에게 과징금 부과처분을 한 뒤 다시 자진신고 등을 이유로 과징금 감면처분을 한 경우선행처분은, 후행처분에 흡수되어 소멸하므로 선행 처분의 취소를 구하는 소는 부적법하다. 자동차운송사업 양도양수인가신청에 대하여 행정청이 내인가를 한 후 그 본인가신청이 있음에도 내인가를 취소한 경우다시, 본인가에 대하여 별도로 인가여부의 처분을 한다는 사정이 보이지 않는다면 내인가취소는 행정처분에 해당한다.",
+        "text": "문 3. 다단계행정결정에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①「공유재산 및 물품 관리법」에 근거하여 공모제안을 받아 이루어지는 민간투자사업 ‘우선협상대상자 선정행위’나 ‘우선 협상대상자 지위배제행위’에서 ‘우선협상대상자 지위배제 행위’만이 항고소송의 대상인 처분에 해당한다. ②구「원자력법」상 원자로 및 관계 시설의 부지사전승인처분 후 건설허가처분까지 내려진 경우, 선행처분은 후행처분에 흡수되어 건설허가처분만이 행정쟁송의 대상이 된다. ③공정거래위원회가 부당한 공동행위를 한 사업자에게 과징금 부과처분을 한 뒤 다시 자진신고 등을 이유로 과징금 감면처분을 한 경우, 선행처분은 후행처분에 흡수되어 소멸하므로 선행 처분의 취소를 구하는 소는 부적법하다. ④자동차운송사업 양도·양수인가신청에 대하여 행정청이 내인가를 한 후 그 본인가신청이 있음에도 내인가를 취소한 경우, 다시 본인가에 대하여 별도로 인가여부의 처분을 한다는 사정이 보이지 않는다면 내인가취소는 행정처분에 해당한다.",
         "explanation": "우선협상대상자의 지위를 부여하는 선정과 그 지위를 박탈하는 배제 모두 처분입니다."
       },
       {
@@ -382,7 +382,7 @@ export const archive = [
         "answer": 3,
         "unit": "하자승계",
         "prompt": "행정행위의 하자에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 4. 행정행위의 하자에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 이미 불가쟁력이 발생한 보충역편입처분에 하자가 있다고 하더라도 그것이 당연무효의 사유가 아닌 한 공익근무요원 소집처분에 승계되는 것은 아니다. 건물철거명령이 당연무효가 아니고 불가쟁력이 발생하였다면 건물철거명령의 하자를 이유로 후행 대집행계고처분의 효력을 다툴 수 없다. 도시계획시설사업 시행자 지정 처분이 처분 요건을 충족하지 못하여 당연무효인 경우도시계획시설사업의, 시행자가 작성한 실시계획을 인가하는 처분도 무효이다. 선행처분인 공무원직위해제처분과 후행 직권면직처분 사이에는 하자의 승계가 인정된다.",
+        "text": "문 4. 행정행위의 하자에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①이미 불가쟁력이 발생한 보충역편입처분에 하자가 있다고 하더라도 그것이 당연무효의 사유가 아닌 한 공익근무요원 소집처분에 승계되는 것은 아니다. ②건물철거명령이 당연무효가 아니고 불가쟁력이 발생하였다면 건물철거명령의 하자를 이유로 후행 대집행계고처분의 효력을 다툴 수 없다. ③도시계획시설사업 시행자 지정 처분이 처분 요건을 충족하지 못하여 당연무효인 경우, 도시계획시설사업의 시행자가 작성한 실시계획을 인가하는 처분도 무효이다. ④선행처분인 공무원직위해제처분과 후행 직권면직처분 사이에는 하자의 승계가 인정된다.",
         "explanation": "직위해제와 직권면직은 각각 독립한 효과를 내므로 원칙적으로 하자가 승계되지 않습니다."
       },
       {
@@ -390,7 +390,7 @@ export const archive = [
         "answer": 0,
         "unit": "정보공개",
         "prompt": "다음 사례에 대한 설명으로 옳은 것은?",
-        "text": "문 5. 다음 사례에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) 민간시민단체 A는 관할 행정청 B에게 개발사업의 승인과 관련한 정보공개를 청구하였으나 B는 현재 재판 진행 중인 사안이 포함되어 있다는 이유로 공공기관의 정보공개에 관한 법률 제조제항제호의9 1 4 사유를 들어 A의 정보공개 청구를 거부하였다. A는 공개청구한 정보에 대해 개별 구체적 이익이 없는 경우에도 B의 정보공개거부에 대해 취소소송으로 다툴 수 있다. A가 공개청구한 정보에 대해 직접적인 이해관계가 있는 경우에는 B의 정보공개거부에 대해 정보공개의 이행을 구하는 당사자소송을 제기하여 다툴 수 있다. A가 공개청구한 정보의 일부가 공공기관의 정보공개에 관한 법률상 비공개사유에 해당하는 때에는 그 나머지 정보만을 공개하는 것이 가능한 경우라 하더라도 법원은 공개가능한 정보에 관한 부분만의 일부취소를 명할 수는 없다. B의 비공개사유가 정당화되기 위해서는 A가 공개청구한 정보가 진행 중인 재판의 소송기록 자체에 포함된 내용이어야 한다.",
+        "text": "문 5. 다음 사례에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) 민간시민단체 A는 관할 행정청 B에게 개발사업의 승인과 관련한 정보공개를 청구하였으나 B는 현재 재판 진행 중인 사안이 포함되어 있다는 이유로 「공공기관의 정보공개에 관한 법률」제9조제1항제4호의 사유를 들어 A의 정보공개 청구를 거부하였다. ①A는 공개청구한 정보에 대해 개별·구체적 이익이 없는 경우에도 B의 정보공개거부에 대해 취소소송으로 다툴 수 있다. ②A가 공개청구한 정보에 대해 직접적인 이해관계가 있는 경우에는 B의 정보공개거부에 대해 정보공개의 이행을 구하는 당사자소송을 제기하여 다툴 수 있다. ③A가 공개청구한 정보의 일부가 「공공기관의 정보공개에 관한 법률」상 비공개사유에 해당하는 때에는 그 나머지 정보만을 공개하는 것이 가능한 경우라 하더라도 법원은 공개가능한 정보에 관한 부분만의 일부취소를 명할 수는 없다. ④B의 비공개사유가 정당화되기 위해서는 A가 공개청구한 정보가 진행 중인 재판의 소송기록 자체에 포함된 내용이어야 한다.",
         "explanation": "공개청구권 자체가 법률상 권리여서 정보에 별도의 개별 이해관계가 없어도 거부를 다툴 수 있습니다."
       },
       {
@@ -398,7 +398,7 @@ export const archive = [
         "answer": 2,
         "unit": "재판관할",
         "prompt": "항고소송에서 수소법원의 판결에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 6. 항고소송에서 수소법원의 판결에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 행정처분의 취소를 구하는 소에서비록, 행정처분의 위법을 이유로 취소판결을 받더라도 처분에 의하여 발생한 위법상태를 원상회복시키는 것이 불가능한 경우에는 원칙적으로 취소를 구할 법률상 이익이 없으므로수소법원은, 소를 각하하여야 한다. 해임처분 취소소송 계속 중 임기가 만료되어 해임처분의 취소로 지위를 회복할 수는 없다고 할지라도그, 취소로 해임처분일 부터 임기만료일까지 기간에 대한 보수 지급을 구할 수 있는 경우에는 해임처분의 취소를 구할 법률상 이익이 있으므로, 수소법원은 본안에 대하여 판단하여야 한다. 관할청이 농지법상의 이행강제금 부과처분을 하면서 재결청에 행정심판을 청구하거나 관할 행정법원에 행정소송을 할 수 있다고 잘못 안내한 경우 행정법원의 항고소송 재판관할이 생긴다. 행정소송법제19조에서 말하는 ‘재결 자체에 고유한 위법이란’ 원처분에는 없고 재결에만 있는 재결청의 권한 또는 구성의 위법재결의, 절차나 형식의 위법내용의, 위법 등을 뜻한다.",
+        "text": "문 6. 항고소송에서 수소법원의 판결에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①행정처분의 취소를 구하는 소에서, 비록 행정처분의 위법을 이유로 취소판결을 받더라도 처분에 의하여 발생한 위법상태를 원상회복시키는 것이 불가능한 경우에는 원칙적으로 취소를 구할 법률상 이익이 없으므로, 수소법원은 소를 각하하여야 한다. ②해임처분 취소소송 계속 중 임기가 만료되어 해임처분의 취소로 지위를 회복할 수는 없다고 할지라도, 그 취소로 해임처분일 부터 임기만료일까지 기간에 대한 보수 지급을 구할 수 있는 경우에는 해임처분의 취소를 구할 법률상 이익이 있으므로, 수소법원은 본안에 대하여 판단하여야 한다. ③관할청이 「농지법」상의 이행강제금 부과처분을 하면서 재결청에 행정심판을 청구하거나 관할 행정법원에 행정소송을 할 수 있다고 잘못 안내한 경우 행정법원의 항고소송 재판관할이 생긴다. ④「행정소송법」제19조에서 말하는 ‘재결 자체에 고유한 위법’이란 원처분에는 없고 재결에만 있는 재결청의 권한 또는 구성의 위법, 재결의 절차나 형식의 위법, 내용의 위법 등을 뜻한다.",
         "explanation": "행정청이 행정소송을 안내해도 법률이 정한 재판관할이 달라지지 않습니다."
       },
       {
@@ -406,7 +406,7 @@ export const archive = [
         "answer": 0,
         "unit": "공법관계",
         "prompt": "행정법관계에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 7. 행정법관계에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 군인연금법령상 급여를 받으려고 하는 사람이 국방부장관에게 급여지급을 청구하였으나 거부된 경우곧바로, 국가를 상대로 한 당사자소송으로 급여의 지급을 청구할 수 있다. 법무사가 사무원을 채용할 때 소속 지방법무사회로부터 승인을 받아야 할 의무는 공법상 의무이다. 사무처리의 긴급성으로 인하여 해양경찰의 직접적인 지휘를 받아 보조로 방제작업을 한 경우사인은, 그 사무를 처리하며 지출한 필요비 내지 유익비의 상환을 국가에 대하여 민사 소송으로 청구할 수 있다. 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률상 환매권의 존부에 관한 확인을 구하는 소송 및 환매금액의 증감을 구하는 소송은 민사소송이다.",
+        "text": "문 7. 행정법관계에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①군인연금법령상 급여를 받으려고 하는 사람이 국방부장관에게 급여지급을 청구하였으나 거부된 경우, 곧바로 국가를 상대로 한 당사자소송으로 급여의 지급을 청구할 수 있다. ②법무사가 사무원을 채용할 때 소속 지방법무사회로부터 승인을 받아야 할 의무는 공법상 의무이다. ③사무처리의 긴급성으로 인하여 해양경찰의 직접적인 지휘를 받아 보조로 방제작업을 한 경우, 사인은 그 사무를 처리하며 지출한 필요비 내지 유익비의 상환을 국가에 대하여 민사 소송으로 청구할 수 있다. ④「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」상 환매권의 존부에 관한 확인을 구하는 소송 및 환매금액의 증감을 구하는 소송은 민사소송이다.",
         "explanation": "군인연금 급여 거부결정은 항고소송으로 먼저 다투어야 합니다."
       },
       {
@@ -414,7 +414,7 @@ export const archive = [
         "answer": 3,
         "unit": "양벌규정",
         "prompt": "행정법규의 양벌규정에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 8. 행정법규의 양벌규정에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 양벌규정은 행위자에 대한 처벌규정임과 동시에 그 위반행위의 이익귀속주체인 영업주에 대한 처벌규정이다. 종업원의 범죄성립이나 처벌이 영업주 처벌의 전제조건이 되는 것은 아니다. 법인 대표자의 법규위반행위에 대한 법인의 책임은 법인 자신의 법규위반행위로 평가될 수 있는 행위에 대한 법인의 직접책임이다. 양벌규정에 의한 법인의 처벌은 어디까지나 행정적 제재 처분일 뿐 형벌과는 성격을 달리한다.",
+        "text": "문 8. 행정법규의 양벌규정에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①양벌규정은 행위자에 대한 처벌규정임과 동시에 그 위반행위의 이익귀속주체인 영업주에 대한 처벌규정이다. ②종업원의 범죄성립이나 처벌이 영업주 처벌의 전제조건이 되는 것은 아니다. ③법인 대표자의 법규위반행위에 대한 법인의 책임은 법인 자신의 법규위반행위로 평가될 수 있는 행위에 대한 법인의 직접책임이다. ④양벌규정에 의한 법인의 처벌은 어디까지나 행정적 제재 처분일 뿐 형벌과는 성격을 달리한다.",
         "explanation": "양벌규정에 따른 법인에 대한 벌금도 형벌입니다. 행정질서벌인 과태료와 구분합니다."
       },
       {
@@ -422,7 +422,7 @@ export const archive = [
         "answer": 3,
         "unit": "과징금",
         "prompt": "과징금 부과처분에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 9. 과징금 부과처분에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 독점규제 및 공정거래에 관한 법률상의 과징금은 법이 규정한 범위 내에서 그 부과처분 당시까지 부과관청이 확인한 사실을 기초로 일의적으로 확정되어야 할 것이지추후에, 부과금 산정 기준이 되는 새로운 자료가 나왔다고 하여 새로운 부과처분을 할 수 있는 것은 아니다. 영업정지에 갈음하여 부과되는 이른바 변형된 과징금의 부과 여부는 통상 행정청의 재량행위이다. 과징금은 행정상 제재금이고 범죄에 대한 국가 형벌권의 실행이 아니므로 행정법규 위반에 대해 벌금 이외에 과징금을 부과하는 것은 이중처벌금지의 원칙에 위반되지 않는다. 부동산 실권리자명의 등기에 관한 법률상 명의신탁자에 대한 과징금의 부과 여부는 행정청의 재량행위이다.",
+        "text": "문 9. 과징금 부과처분에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①「독점규제 및 공정거래에 관한 법률」상의 과징금은 법이 규정한 범위 내에서 그 부과처분 당시까지 부과관청이 확인한 사실을 기초로 일의적으로 확정되어야 할 것이지, 추후에 부과금 산정 기준이 되는 새로운 자료가 나왔다고 하여 새로운 부과처분을 할 수 있는 것은 아니다. ②영업정지에 갈음하여 부과되는 이른바 변형된 과징금의 부과 여부는 통상 행정청의 재량행위이다. ③과징금은 행정상 제재금이고 범죄에 대한 국가 형벌권의 실행이 아니므로 행정법규 위반에 대해 벌금 이외에 과징금을 부과하는 것은 이중처벌금지의 원칙에 위반되지 않는다. ④「부동산 실권리자명의 등기에 관한 법률」상 명의신탁자에 대한 과징금의 부과 여부는 행정청의 재량행위이다.",
         "explanation": "부동산 실명법상 명의신탁자에게 과징금을 부과할지 자체는 기속사항입니다."
       },
       {
@@ -430,7 +430,7 @@ export const archive = [
         "answer": 0,
         "unit": "국가배상",
         "prompt": "행정상 손해배상에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 10. 행정상 손해배상에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 국가배상청구권의 소멸시효 기간은 지났으나 국가가 소멸시효 완성을 주장하는 것이 신의성실의 원칙에 반하는 권리남용으로 허용될 수 없어 배상책임을 이행한 경우국가는, 원칙적으로 해당 공무원에 대해 구상권을 행사할 수 있다. 공무원이 관계 법령의 해석이 확립되기 전에 어느 한 설을 취하여 업무를 처리한 것이 결과적으로 위법하더라도 처분 당시 그 이상의 업무처리를 성실한 평균적 공무원에게 기대하기 어려웠던 경우라면 원칙적으로 공무원의 과실을 인정할 수 없다. 공무원이 직무를 수행하면서 그 근거가 되는 법령의 규정에 따라 구체적으로 의무를 부여받았어도 그것이 국민의 이익과 관계없이 순전히 행정기관 내부의 질서를 유지하기 위한 것이라면 그 의무에 위반하여 국민에게 손해를 가하여도 국가 등은 배상책임을 부담하지 않는다. 행정처분이 후에 항고소송에서 취소되었다고 할지라도 그 기판력에 의하여 당해 행정처분이 곧바로 공무원의 고의 또는 과실로 인한 것으로서 불법행위를 구성한다고 단정할 수는 없다.",
+        "text": "문 10. 행정상 손해배상에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①국가배상청구권의 소멸시효 기간은 지났으나 국가가 소멸시효 완성을 주장하는 것이 신의성실의 원칙에 반하는 권리남용으로 허용될 수 없어 배상책임을 이행한 경우, 국가는 원칙적으로 해당 공무원에 대해 구상권을 행사할 수 있다. ②공무원이 관계 법령의 해석이 확립되기 전에 어느 한 설을 취하여 업무를 처리한 것이 결과적으로 위법하더라도 처분 당시 그 이상의 업무처리를 성실한 평균적 공무원에게 기대하기 어려웠던 경우라면 원칙적으로 공무원의 과실을 인정할 수 없다. ③공무원이 직무를 수행하면서 그 근거가 되는 법령의 규정에 따라 구체적으로 의무를 부여받았어도 그것이 국민의 이익과 관계없이 순전히 행정기관 내부의 질서를 유지하기 위한 것이라면 그 의무에 위반하여 국민에게 손해를 가하여도 국가 등은 배상책임을 부담하지 않는다. ④행정처분이 후에 항고소송에서 취소되었다고 할지라도 그 기판력에 의하여 당해 행정처분이 곧바로 공무원의 고의 또는 과실로 인한 것으로서 불법행위를 구성한다고 단정할 수는 없다.",
         "explanation": "국가의 시효 항변이 권리남용으로 제한된 사정을 그대로 공무원에게 전가해 구상할 수 없습니다."
       },
       {
@@ -438,7 +438,7 @@ export const archive = [
         "answer": 2,
         "unit": "철회",
         "prompt": "건축주 甲은 토지소유자 乙과 매매계약을 체결하고 乙로부터 토지사용승낙서를 받아 乙의 토지 위에 건축물을 건축하는 건…",
-        "text": "[문 11. 문 12.] 다음 사례에 대한 설명으로 옳지 않은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n(다툼이있는경우판례에의함) 문 11. 건축주 甲은 토지소유자 乙과 매매계약을 체결하고 乙로부터 토지사용승낙서를 받아 乙의 토지 위에 건축물을 건축하는 건축허가를 관할 행정청인 A시장으로부터 받았다. 매매 계약서에 의하면 甲이 잔금을 기일 내에 지급하지 못하면 즉시 매매계약이 해제될 수 있고 이 경우 토지사용승낙서는 효력을 잃으며 甲은 건축허가를 포기철회하기로 甲과 乙이 약정하였다. 乙은 甲이 잔금을 기일 내에 지급하지 않자 甲과의 매매계약을 해제하였다. 착공에 앞서 甲의 귀책사유로 해당 토지를 사용할 권리를 상실한 경우, 乙은 A시장에 대하여 건축허가의 철회를 신청할 수 있다. 건축허가는 대물적 성질을 갖는 것이어서 행정청으로서는 그 허가를 할 때에 건축주 또는 토지소유자가 누구인지 등 인적 요소에 관하여는 형식적 심사만 한다. A시장은 건축허가 당시 별다른 하자가 없었고 철회의 법적 근거가 없으므로 건축허가를 철회할 수 없다. 철회권의 행사는 기득권의 침해를 정당화할 만한 중대한 공익상의 필요 또는 제자의3 이익을 보호할 필요가 있고, 공익상의 필요 등이 상대방이 입을 불이익을 정당화할 만큼 강한 경우에 한해 허용될 수 있다.",
+        "text": "[문 11 ～ 문 12.] 다음 사례에 대한 설명으로 옳지 않은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 11. 건축주 甲은 토지소유자 乙과 매매계약을 체결하고 乙로부터 토지사용승낙서를 받아 乙의 토지 위에 건축물을 건축하는 건축허가를 관할 행정청인 A시장으로부터 받았다. 매매 계약서에 의하면 甲이 잔금을 기일 내에 지급하지 못하면 즉시 매매계약이 해제될 수 있고 이 경우 토지사용승낙서는 효력을 잃으며 甲은 건축허가를 포기·철회하기로 甲과 乙이 약정하였다. 乙은 甲이 잔금을 기일 내에 지급하지 않자 甲과의 매매계약을 해제하였다. ①착공에 앞서 甲의 귀책사유로 해당 토지를 사용할 권리를 상실한 경우, 乙은 A시장에 대하여 건축허가의 철회를 신청할 수 있다. ②건축허가는 대물적 성질을 갖는 것이어서 행정청으로서는 그 허가를 할 때에 건축주 또는 토지소유자가 누구인지 등 인적 요소에 관하여는 형식적 심사만 한다. ③A시장은 건축허가 당시 별다른 하자가 없었고 철회의 법적 근거가 없으므로 건축허가를 철회할 수 없다. ④철회권의 행사는 기득권의 침해를 정당화할 만한 중대한 공익상의 필요 또는 제3자의 이익을 보호할 필요가 있고, 공익상의 필요 등이 상대방이 입을 불이익을 정당화할 만큼 강한 경우에 한해 허용될 수 있다.",
         "explanation": "적법하게 성립한 허가도 중대한 공익 등 사후 사유가 있으면 이익형량을 거쳐 철회할 수 있습니다."
       },
       {
@@ -446,7 +446,7 @@ export const archive = [
         "answer": 1,
         "unit": "위헌결정",
         "prompt": "A시 시장은 학교용지 확보 등에 관한 특례법 관계 조항에 따라 공동주택을 분양받은 甲乙丙丁, , , 등에게 각각 다…",
-        "text": "[문 11. 문 12.] 다음 사례에 대한 설명으로 옳지 않은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 12. A시 시장은 학교용지 확보 등에 관한 특례법 관계 조항에 따라 공동주택을 분양받은 甲乙丙丁, , , 등에게 각각 다른 시기에 학교용지 부담금을 부과하였다이후. 해당 조항에 대하여 법원의 위헌법률심판제청에 따라 헌법재판소가 위헌결정을 하였다. (단, 甲乙丙丁, , , 은 모두 위헌법률 심판제청신청을 하지 않은 것으로 가정함) 甲이 부담금을 납부하였고 부담금부과처분에 불가쟁력이 발생한 상태라면해당, 조항이 위헌으로 결정되더라도 이미 납부한 부담금을 반환받을 수 없다. 乙은 부담금을 납부한 후 부담금부과처분에 대해 행정소송을 제기 하였고 현재 소가 계속 중인 경우에도, 乙이 위헌법률심판 제청신청을 하지 않았으므로 乙에게 위헌결정의 소급효는 미치지 않는다. 丙이 부담금부과처분에 대한 행정심판청구를 하여 기각재결서를 송달받았으나재결서, 송달일로부터 90일 이내에 취소소송을 제기하였다면 丙의 청구는 인용될 수 있다. 부담금부과처분에 대한 제소기간이 경과하여 丁의 부담금 납부의무가 확정되었고 위헌결정 전에 丁의 재산에 대한 압류가 이루어진 상태라도, 丁에 대해 부담금 징수를 위한 체납처분을 속행할 수는 없다.",
+        "text": "[문 11 ～ 문 12.] 다음 사례에 대한 설명으로 옳지 않은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 12. A시 시장은 「학교용지 확보 등에 관한 특례법」관계 조항에 따라 공동주택을 분양받은 甲, 乙, 丙, 丁 등에게 각각 다른 시기에 학교용지 부담금을 부과하였다. 이후 해당 조항에 대하여 법원의 위헌법률심판제청에 따라 헌법재판소가 위헌결정을 하였다. (단, 甲, 乙, 丙, 丁은 모두 위헌법률 심판제청신청을 하지 않은 것으로 가정함) ①甲이 부담금을 납부하였고 부담금부과처분에 불가쟁력이 발생한 상태라면, 해당 조항이 위헌으로 결정되더라도 이미 납부한 부담금을 반환받을 수 없다. ②乙은 부담금을 납부한 후 부담금부과처분에 대해 행정소송을 제기 하였고 현재 소가 계속 중인 경우에도, 乙이 위헌법률심판 제청신청을 하지 않았으므로 乙에게 위헌결정의 소급효는 미치지 않는다. ③丙이 부담금부과처분에 대한 행정심판청구를 하여 기각재결서를 송달받았으나, 재결서 송달일로부터 90일 이내에 취소소송을 제기하였다면 丙의 청구는 인용될 수 있다. ④부담금부과처분에 대한 제소기간이 경과하여 丁의 부담금 납부의무가 확정되었고 위헌결정 전에 丁의 재산에 대한 압류가 이루어진 상태라도, 丁에 대해 부담금 징수를 위한 체납처분을 속행할 수는 없다.",
         "explanation": "근거 법률이 위헌으로 결정돼도 이미 납부한 부담금이 언제나 자동 반환되는 것은 아닙니다."
       },
       {
@@ -454,7 +454,7 @@ export const archive = [
         "answer": 2,
         "unit": "행정입법",
         "prompt": "행정입법에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 13. 행정입법에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 부령의 형식으로 정해진 제재적 행정처분의 기준은 그 규정의 성질과 내용이 행정청 내부의 사무처리준칙을 정한 것에 불과하므로 대외적으로 국민이나 법원을 구속하는 것은 아니다. 항정신병 치료제의 요양급여 인정기준에 관한 보건복지부 고시가 다른 집행행위의 매개 없이 그 자체로서 직접 국민의 구체적인 권리의무와 법률관계를 규율하는 성격을 가질 때에는 항고소송의 대상이 되는 행정처분에 해당한다. 법률의 위임에 의하여 효력을 갖는 법규명령이 법개정으로 위임의 근거가 없어지게 되더라도 효력을 상실하지 않는다. 한국수력원자력 주식회사가 조달하는 기자재용역, 및 정비공사, 기기수리의 공급자에 대한 관리업무 절차를 규정함을 목적으로 제정운용하고 있는 ‘공급자관리지침중’ 등록취소 및 그에 따른 일정 기간의 거래제한조치에 관한 규정들은 상위 법령의 구체적 위임 없이 정한 것이어서 대외적 구속력이 없는 행정규칙이다.",
+        "text": "문 13. 행정입법에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①부령의 형식으로 정해진 제재적 행정처분의 기준은 그 규정의 성질과 내용이 행정청 내부의 사무처리준칙을 정한 것에 불과하므로 대외적으로 국민이나 법원을 구속하는 것은 아니다. ②항정신병 치료제의 요양급여 인정기준에 관한 보건복지부 고시가 다른 집행행위의 매개 없이 그 자체로서 직접 국민의 구체적인 권리의무와 법률관계를 규율하는 성격을 가질 때에는 항고소송의 대상이 되는 행정처분에 해당한다. ③법률의 위임에 의하여 효력을 갖는 법규명령이 법개정으로 위임의 근거가 없어지게 되더라도 효력을 상실하지 않는다. ④한국수력원자력 주식회사가 조달하는 기자재, 용역 및 정비공사, 기기수리의 공급자에 대한 관리업무 절차를 규정함을 목적으로 제정·운용하고 있는 ‘공급자관리지침’ 중 등록취소 및 그에 따른 일정 기간의 거래제한조치에 관한 규정들은 상위 법령의 구체적 위임 없이 정한 것이어서 대외적 구속력이 없는 행정규칙이다.",
         "explanation": "위임에 의존하는 법규명령은 근거 법률의 위임이 사라지면 효력을 잃습니다."
       },
       {
@@ -462,7 +462,7 @@ export const archive = [
         "answer": 0,
         "unit": "행정계획",
         "prompt": "행정작용에 대한 설명으로 옳은 것은?",
-        "text": "문 14. 행정작용에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) 구체적인 계획을 입안함에 있어 지침이 되거나 특정 사업의 기본방향을 제시하는 내용의 행정계획은 항고소송의 대상인 행정처분에 해당하지 않는다. 공법상 계약이 법령 위반 등의 내용상 하자가 있는 경우에도 그 하자가 중대명백한 것이 아니면 취소할 수 있는 하자에 불과하고 이에 대한 다툼은 당사자소송에 의하여야 한다. 지도, 권고, 조언 등의 행정지도는 법령의 근거를 요하고 항고소송의 대상이 된다. 국가를 당사자로 하는 계약에 관한 법률에 따라 국가가 당사자가 되는 이른바 공공계약에 관한 법적 분쟁은 원칙적으로 행정법원의 관할 사항이다.",
+        "text": "문 14. 행정작용에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ①구체적인 계획을 입안함에 있어 지침이 되거나 특정 사업의 기본방향을 제시하는 내용의 행정계획은 항고소송의 대상인 행정처분에 해당하지 않는다. ②공법상 계약이 법령 위반 등의 내용상 하자가 있는 경우에도 그 하자가 중대명백한 것이 아니면 취소할 수 있는 하자에 불과하고 이에 대한 다툼은 당사자소송에 의하여야 한다. ③지도, 권고, 조언 등의 행정지도는 법령의 근거를 요하고 항고소송의 대상이 된다. ④「국가를 당사자로 하는 계약에 관한 법률」에 따라 국가가 당사자가 되는 이른바 공공계약에 관한 법적 분쟁은 원칙적으로 행정법원의 관할 사항이다.",
         "explanation": "기본방향을 제시하는 지침은 그 자체로 개인의 권리·의무를 직접 변경하지 않습니다."
       },
       {
@@ -470,7 +470,7 @@ export const archive = [
         "answer": 2,
         "unit": "행정절차",
         "prompt": "행정절차법상 처분의 사전통지 및 의견제출 절차에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 15. 행정절차법상 처분의 사전통지 및 의견제출 절차에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 법령등에서 요구된 자격이 없거나 없어지게 되면 반드시 일정한 처분을 하여야 하는 경우에 그 자격이 없거나 없어지게 된 사실이 법원의 재판에 의하여 객관적으로 증명된 경우에는 사전통지를 생략할 수 있다. 행정청의 처분으로 의무가 부과되거나 권익이 제한되는 경우라도 당사자가 의견진술의 기회를 포기한다는 뜻을 명백히 표시한 경우에는 의견청취를 생략할 수 있다. 별정직 공무원인 대통령기록관장에 대한 직권면직 처분에는 처분의 사전통지 및 의견청취 등에 관한 행정절차법 규정이 적용되지 않는다. 대통령이 한국방송공사 사장을 해임하면서 사전통지절차를 거치지 않은 경우에는 그 해임처분은 위법하다.",
+        "text": "문 15. 「행정절차법」상 처분의 사전통지 및 의견제출 절차에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①법령등에서 요구된 자격이 없거나 없어지게 되면 반드시 일정한 처분을 하여야 하는 경우에 그 자격이 없거나 없어지게 된 사실이 법원의 재판에 의하여 객관적으로 증명된 경우에는 사전통지를 생략할 수 있다. ②행정청의 처분으로 의무가 부과되거나 권익이 제한되는 경우라도 당사자가 의견진술의 기회를 포기한다는 뜻을 명백히 표시한 경우에는 의견청취를 생략할 수 있다. ③별정직 공무원인 대통령기록관장에 대한 직권면직 처분에는 처분의 사전통지 및 의견청취 등에 관한 「행정절차법」규정이 적용되지 않는다. ④대통령이 한국방송공사 사장을 해임하면서 사전통지절차를 거치지 않은 경우에는 그 해임처분은 위법하다.",
         "explanation": "별정직 인사처분이라는 이유만으로 사전통지와 의견청취를 일률적으로 제외할 수 없습니다."
       },
       {
@@ -478,7 +478,7 @@ export const archive = [
         "answer": 1,
         "unit": "원고적격",
         "prompt": "행정소송법상 취소소송에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 16. 행정소송법상 취소소송에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) 대한민국에서 출생하여 오랜 기간 대한민국 국적을 보유하면서 거주한 재외동포는 사증발급 거부처분의 취소를 구할 법률상 이익이 있다. 국민권익위원회가 소방청장에게 일정한 의무를 부과하는 내용의 조치요구를 한 경우 소방청장은 조치요구의 취소를 구할 당사자능력 및 원고적격이 인정되지 않는다. 임용지원자가 특별채용 대상자로서 자격을 갖추고 있고 유사한 지위에 있는 자에 대하여 정규교사로 특별채용한 전례가 있다 하더라도교사로의, 특별채용을 요구할 법규상 또는 조리상의 권리가 있다고 할 수 없다. 피해자의 의사와 무관하게 주민등록번호가 유출된 경우조리상, 주민등록번호의 변경을 요구할 신청권을 인정함이 타당하다.",
+        "text": "문 16. 「행정소송법」상 취소소송에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ①대한민국에서 출생하여 오랜 기간 대한민국 국적을 보유하면서 거주한 재외동포는 사증발급 거부처분의 취소를 구할 법률상 이익이 있다. ②국민권익위원회가 소방청장에게 일정한 의무를 부과하는 내용의 조치요구를 한 경우 소방청장은 조치요구의 취소를 구할 당사자능력 및 원고적격이 인정되지 않는다. ③임용지원자가 특별채용 대상자로서 자격을 갖추고 있고 유사한 지위에 있는 자에 대하여 정규교사로 특별채용한 전례가 있다 하더라도, 교사로의 특별채용을 요구할 법규상 또는 조리상의 권리가 있다고 할 수 없다. ④피해자의 의사와 무관하게 주민등록번호가 유출된 경우, 조리상 주민등록번호의 변경을 요구할 신청권을 인정함이 타당하다.",
         "explanation": "법적 의무를 직접 부과받은 소방청장은 해당 조치요구를 다툴 당사자능력과 원고적격이 인정됩니다."
       },
       {
@@ -486,7 +486,7 @@ export const archive = [
         "answer": 2,
         "unit": "즉시강제",
         "prompt": "행정상 즉시강제에 대한 설명으로 옳은 것만을 모두 고르면?",
-        "text": "문 17. 행정상 즉시강제에 대한 설명으로 옳은 것만을 모두 고르면? . 항고소송의 대상이 되는 처분의 성질을 갖는다. . 과거의 의무위반에 대하여 가해지는 제재이다. . 목전에 급박한 장해를 예방하기 위한 경우에는 예외적으로 법률의 근거가 없이도 발동될 수 있다는 것이 일반적인 견해이다. . 강제 건강진단과 예방접종은 대인적 강제수단에 해당한다. . 위법한 즉시강제작용으로 손해를 입은 자는 국가나 지방자치단체를 상대로 국가배상법이 정한 바에 따라 손해배상을 청구할 수 있다. , , , , , , ,",
+        "text": "문 17. 행정상 즉시강제에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 항고소송의 대상이 되는 처분의 성질을 갖는다. ㄴ. 과거의 의무위반에 대하여 가해지는 제재이다. ㄷ. 목전에 급박한 장해를 예방하기 위한 경우에는 예외적으로 법률의 근거가 없이도 발동될 수 있다는 것이 일반적인 견해이다. ㄹ. 강제 건강진단과 예방접종은 대인적 강제수단에 해당한다. ㅁ. 위법한 즉시강제작용으로 손해를 입은 자는 국가나 지방자치단체를 상대로 「국가배상법」이 정한 바에 따라 손해배상을 청구할 수 있다. ①ㄴ, ㄷ ②ㄱ, ㄴ, ㅁ ③ㄱ, ㄹ, ㅁ ④ㄷ, ㄹ, ㅁ",
         "explanation": "즉시강제도 위법하게 집행해 손해를 발생시키면 국가배상 요건을 갖춰 구제를 청구할 수 있습니다."
       },
       {
@@ -494,7 +494,7 @@ export const archive = [
         "answer": 2,
         "unit": "행정심판",
         "prompt": "다음 중 행정심판법에 따른 행정심판을 제기할 수 없는 경우만을 모두 고르면?",
-        "text": "문 18. 다음 중 행정심판법에 따른 행정심판을 제기할 수 없는 경우만을 모두 고르면? (다툼이 있는 경우 판례에 의함) . 공공기관의 정보공개에 관한 법률상 정보공개와 관련한 공공기관의 비공개결정에 대하여 이의신청을 한 경우 . 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률상 토지수용위원회의 수용재결에 이의가 있어 중앙토지수용위원회에 이의를 신청한 경우 . 난민법상 난민불인정결정에 대해 법무부장관에게 이의신청을 한 경우 . 민원 처리에 관한 법률상 법정민원에 대한 행정기관의 장의 거부처분에 대해 그 행정기관의 장에게 이의신청을 한 경우 , , , ,",
+        "text": "문 18. 다음 중 「행정심판법」에 따른 행정심판을 제기할 수 없는 경우만을 모두 고르면? (다툼이 있는 경우 판례에 의함) ㄱ. 「공공기관의 정보공개에 관한 법률」상 정보공개와 관련한 공공기관의 비공개결정에 대하여 이의신청을 한 경우 ㄴ. 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」상 토지수용위원회의 수용재결에 이의가 있어 중앙토지수용위원회에 이의를 신청한 경우 ㄷ. 「난민법」상 난민불인정결정에 대해 법무부장관에게 이의신청을 한 경우 ㄹ. 「민원 처리에 관한 법률」상 법정민원에 대한 행정기관의 장의 거부처분에 대해 그 행정기관의 장에게 이의신청을 한 경우 ①ㄱ, ㄴ ②ㄱ, ㄹ ③ㄴ, ㄷ ④ㄷ, ㄹ",
         "explanation": "수용재결과 난민불인정에 대한 특별한 이의절차는 일반 행정심판과 중복할 수 없습니다."
       },
       {
@@ -502,7 +502,7 @@ export const archive = [
         "answer": 1,
         "unit": "토지수용",
         "prompt": "건설회사 A는 택지개발사업을 위해 관련 법령에 따른 절차를 거쳐 甲 소유의 토지 등을 취득하고자 甲과 보상에 관한 …",
-        "text": "[문 19. 문 20.] 다음 사례에 대한 설명으로 옳은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 19. 건설회사 A는 택지개발사업을 위해 관련 법령에 따른 절차를 거쳐 甲 소유의 토지 등을 취득하고자 甲과 보상에 관한 협의를 하였으나 협의가 성립되지 않았다이에. 관할 지방 토지수용위원회에 재결을 신청하여 토지의 수용 및 보상금에 대한 수용재결을 받았다. 甲이 수용재결에 대하여 이의신청을 제기하면 사업의 진행 및 토지의 수용 또는 사용을 정지시키는 효력이 있다. 甲이 수용 자체를 다투는 경우 관할 지방토지수용위원회를 상대로 수용재결에 대하여 취소소송을 제기할 수 있다. 甲은 보상금 증액을 위해 A를 상대로 손실보상을 구하는 민사소송을 제기할 수 있다. 甲이 계속 거주하고 있는 건물과 토지의 인도를 거부할 경우 행정대집행의 대상이 될 수 있다.",
+        "text": "[문 19 ～ 문 20.] 다음 사례에 대한 설명으로 옳은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 19. 건설회사 A는 택지개발사업을 위해 관련 법령에 따른 절차를 거쳐 甲 소유의 토지 등을 취득하고자 甲과 보상에 관한 협의를 하였으나 협의가 성립되지 않았다. 이에 관할 지방 토지수용위원회에 재결을 신청하여 토지의 수용 및 보상금에 대한 수용재결을 받았다. ①甲이 수용재결에 대하여 이의신청을 제기하면 사업의 진행 및 토지의 수용 또는 사용을 정지시키는 효력이 있다. ②甲이 수용 자체를 다투는 경우 관할 지방토지수용위원회를 상대로 수용재결에 대하여 취소소송을 제기할 수 있다. ③甲은 보상금 증액을 위해 A를 상대로 손실보상을 구하는 민사소송을 제기할 수 있다. ④甲이 계속 거주하고 있는 건물과 토지의 인도를 거부할 경우 행정대집행의 대상이 될 수 있다.",
         "explanation": "수용 자체를 다투면 수용위원회를 상대로 취소소송을, 보상액을 다투면 사업시행자를 상대로 증액소송을 냅니다."
       },
       {
@@ -510,7 +510,7 @@ export const archive = [
         "answer": 2,
         "unit": "행정입법",
         "prompt": "A시 시장은 식품접객업주 甲에게 청소년고용금지업소에 청소년을 고용하였다는 사유로 식품위생법령에 근거하여 영업정지 2…",
-        "text": "[문 19. 문 20.] 다음 사례에 대한 설명으로 옳은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 20. A시 시장은 식품접객업주 甲에게 청소년고용금지업소에 청소년을 고용하였다는 사유로 식품위생법령에 근거하여 영업정지 2개월 처분에 갈음하는 과징금부과처분을 하였고, 甲은 부과된 과징금을 납부하였다그러나. 甲은 이후 과징금 부과처분에 하자가 있음을 알게 되었다. 甲 은 납부한 과징금을 돌려받기 위해 관할 행정법원에 과징금반환을 구하는 당사자소송을 제기할 수 있다. A시 시장이 과징금부과처분을 함에 있어 과징금부과통지서의 일부 기재가 누락되어 이를 이유로 甲이 관할 행정법원에 과징금부과처분의 취소를 구하는 소를 제기한 경우, A시 시장은 취소소송 절차가 종결되기 전까지 보정된 과징금부과처분 통지서를 송달하면 일부 기재 누락의 하자는 치유된다. 식품위생법이 청소년을 고용한 행위에 대하여 영업허가를 취소하거나 6개월 이내의 기간을 정하여 그 영업의 전부 또는 일부를 정지하거나 영업소 폐쇄를 명할 수 있다고 하면서 행정처분의 세부기준은 총리령으로 위임한다고 정하고 있는 경우에총리령에서, 정하고 있는 행정처분의 기준은 재판규범이 되지 못한다. 甲이 자신은 청소년을 고용한 적이 없다고 주장하면서 제기한 과징금부과처분의 취소소송 계속 중에 A시 시장은 甲이 유통기한이 경과한 식품을 판매한 사실을 처분사유로 추가 변경할 수 있다.",
+        "text": "[문 19 ～ 문 20.] 다음 사례에 대한 설명으로 옳은 것을 고르시오. (다툼이 있는 경우 판례에 의함)\n문 20. A시 시장은 식품접객업주 甲에게 청소년고용금지업소에 청소년을 고용하였다는 사유로 식품위생법령에 근거하여 영업정지 2개월 처분에 갈음하는 과징금부과처분을 하였고, 甲은 부과된 과징금을 납부하였다. 그러나 甲은 이후 과징금 부과처분에 하자가 있음을 알게 되었다. ①甲은 납부한 과징금을 돌려받기 위해 관할 행정법원에 과징금반환을 구하는 당사자소송을 제기할 수 있다. ②A시 시장이 과징금부과처분을 함에 있어 과징금부과통지서의 일부 기재가 누락되어 이를 이유로 甲이 관할 행정법원에 과징금부과처분의 취소를 구하는 소를 제기한 경우, A시 시장은 취소소송 절차가 종결되기 전까지 보정된 과징금부과처분 통지서를 송달하면 일부 기재 누락의 하자는 치유된다. ③「식품위생법」이 청소년을 고용한 행위에 대하여 영업허가를 취소하거나 6개월 이내의 기간을 정하여 그 영업의 전부 또는 일부를 정지하거나 영업소 폐쇄를 명할 수 있다고 하면서 행정처분의 세부기준은 총리령으로 위임한다고 정하고 있는 경우에, 총리령에서 정하고 있는 행정처분의 기준은 재판규범이 되지 못한다. ④甲이 자신은 청소년을 고용한 적이 없다고 주장하면서 제기한 과징금부과처분의 취소소송 계속 중에 A시 시장은 甲이 유통기한이 경과한 식품을 판매한 사실을 처분사유로 추가· 변경할 수 있다.",
         "explanation": "총리령으로 정한 제재처분 세부기준은 통상 내부 재량준칙으로 법원의 재판규범이 되지 않습니다."
       }
     ]
@@ -530,7 +530,7 @@ export const archive = [
         "answer": 0,
         "unit": "직업공무원제",
         "prompt": "직업공무원제의 특징으로 옳지 않은 것은?",
-        "text": "문 1. 직업공무원제의 특징으로 옳지 않은 것은? 직무급 중심 보수체계 능력발전의 기회 부여 폐쇄형 충원방식 신분의 보장",
+        "text": "문 1. 직업공무원제의 특징으로 옳지 않은 것은? ①직무급 중심 보수체계 ②능력발전의 기회 부여 ③폐쇄형 충원방식 ④신분의 보장",
         "explanation": "직업공무원제는 장기근속과 신분보장에 기반해 연공급과 친화적입니다."
       },
       {
@@ -538,7 +538,7 @@ export const archive = [
         "answer": 0,
         "unit": "정책유형",
         "prompt": "정책의 유형 중에서 정책목표에 의해 일반 국민에게 인적 물적 자원을 부담시키는 정책은?",
-        "text": "문 2. 정책의 유형 중에서 정책목표에 의해 일반 국민에게 인적 물적 자원을 부담시키는 정책은? 추출정책 구성정책 분배정책 상징정책",
+        "text": "문 2. 정책의 유형 중에서 정책목표에 의해 일반 국민에게 인적·물적 자원을 부담시키는 정책은? ①추출정책 ②구성정책 ③분배정책 ④상징정책",
         "explanation": "조세나 병역처럼 국민에게서 자원을 거두는 것은 추출정책입니다."
       },
       {
@@ -546,7 +546,7 @@ export const archive = [
         "answer": 1,
         "unit": "직위분류제",
         "prompt": "직위분류제의 주요 개념에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 3. 직위분류제의 주요 개념에 대한 설명으로 옳지 않은 것은? ‘직위는’ 한 사람의 공무원에게 부여할 수 있는 직무와 책임을 의미한다. ‘직급은’ 직무의 종류가 유사하고 곤란도 책임도가 서로 다른 군(群)을 의미한다. ‘직류는’ 동일 직렬 내에서 담당분야가 동일한 직무의 군(群)을 의미한다. ‘직무등급은’ 직무의 곤란도 책임도가 유사해 동일 보수를 줄 수 있는 직위의 군(群)을 의미한다.",
+        "text": "문 3. 직위분류제의 주요 개념에 대한 설명으로 옳지 않은 것은? ①‘직위’는 한 사람의 공무원에게 부여할 수 있는 직무와 책임을 의미한다. ②‘직급’은 직무의 종류가 유사하고 곤란도·책임도가 서로 다른 군(群)을 의미한다. ③‘직류’는 동일 직렬 내에서 담당분야가 동일한 직무의 군(群)을 의미한다. ④‘직무등급’은 직무의 곤란도·책임도가 유사해 동일 보수를 줄 수 있는 직위의 군(群)을 의미한다.",
         "explanation": "직무 종류가 유사하고 난이도·책임이 다른 직급의 군은 직렬입니다."
       },
       {
@@ -554,7 +554,7 @@ export const archive = [
         "answer": 1,
         "unit": "규제정치",
         "prompt": "윌슨(Wilson)의 규제정치 유형 중 다음 설명에 해당하는 것은?",
-        "text": "문 4. 윌슨(Wilson)의 규제정치 유형 중 다음 설명에 해당하는 것은? 정부규제로 발생하게 될 비용은 상대적으로 작고 이질적인 불특정 다수에게 부담된다그러나. 편익은 크고 동질적인 소수에 귀속된다. 이런 상황에서 상당한 이익을 얻을 수 있는 소수집단은 정치조직화하여 편익이 자신들에게 제도적으로 보장될 수 있도록 정치적 압력을 행사한다. 대중정치 고객정치 기업가정치 이익집단정치",
+        "text": "문 4. 윌슨(Wilson)의 규제정치 유형 중 다음 설명에 해당하는 것은? 정부규제로 발생하게 될 비용은 상대적으로 작고 이질적인 불특정 다수에게 부담된다. 그러나 편익은 크고 동질적인 소수에 귀속된다. 이런 상황에서 상당한 이익을 얻을 수 있는 소수집단은 정치조직화하여 편익이 자신들에게 제도적으로 보장될 수 있도록 정치적 압력을 행사한다. ①대중정치 ②고객정치 ③기업가정치 ④이익집단정치",
         "explanation": "편익은 소수에게 집중되고 부담이 널리 퍼지면 고객정치입니다."
       },
       {
@@ -562,7 +562,7 @@ export const archive = [
         "answer": 0,
         "unit": "동기이론",
         "prompt": "동기유발의 과정을 설명하는 ‘과정이론에’ 해당하는 것만을 모두 고르면?",
-        "text": "문 5. 동기유발의 과정을 설명하는 ‘과정이론에’ 해당하는 것만을 모두 고르면? . 브룸(Vroom)의 기대이론 . 애덤스(Adams)의 공정성이론 . 로크(Locke)의 목표설정이론 . 앨더퍼(Alderfer)의 ERG이론 . 맥그리거(McGregor)의 X이론 Y이론 , , , , , , , ,",
+        "text": "문 5. 동기유발의 과정을 설명하는 ‘과정이론’에 해당하는 것만을 모두 고르면? ㄱ. 브룸(Vroom)의 기대이론 ㄴ. 애덤스(Adams)의 공정성이론 ㄷ. 로크(Locke)의 목표설정이론 ㄹ. 앨더퍼(Alderfer)의 ERG이론 ㅁ. 맥그리거(McGregor)의 X이론·Y이론 ①ㄱ, ㄴ, ㄷ ②ㄱ, ㄴ, ㄹ ③ㄱ, ㄷ, ㅁ ④ㄷ, ㄹ, ㅁ",
         "explanation": "과정이론은 욕구의 종류보다 동기가 생기는 원리를 설명합니다. X·Y이론은 내용이론입니다."
       },
       {
@@ -570,7 +570,7 @@ export const archive = [
         "answer": 3,
         "unit": "지방자치",
         "prompt": "특별지방자치단체에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 6. 특별지방자치단체에 대한 설명으로 옳지 않은 것은? 2개 이상의 지방자치단체가 공동으로 특정한 목적을 위하여 광역적으로 사무를 처리할 필요가 있을 때에는 특별지방자치단체를 설치할 수 있다. 보통의 지방자치단체와 같이 법인격을 갖는다. 특별지방자치단체의 의회는 규약으로 정하는 바에 따라 구성 지방자치단체의 의회 의원으로 구성한다. 구성 지방자치단체의 장은 지방자치법상 겸임 제한 규정에 의해 특별지방자치단체의 장을 겸할 수 없다.",
+        "text": "문 6. 특별지방자치단체에 대한 설명으로 옳지 않은 것은? ①2개 이상의 지방자치단체가 공동으로 특정한 목적을 위하여 광역적으로 사무를 처리할 필요가 있을 때에는 특별지방자치단체를 설치할 수 있다. ②보통의 지방자치단체와 같이 법인격을 갖는다. ③특별지방자치단체의 의회는 규약으로 정하는 바에 따라 구성 지방자치단체의 의회 의원으로 구성한다. ④구성 지방자치단체의 장은 「지방자치법」상 겸임 제한 규정에 의해 특별지방자치단체의 장을 겸할 수 없다.",
         "explanation": "구성 지방자치단체장은 특별지방자치단체장을 겸할 수 있습니다."
       },
       {
@@ -578,7 +578,7 @@ export const archive = [
         "answer": 3,
         "unit": "정책집행",
         "prompt": "나카무라(Nakamura)와 스몰우드(Smallwood)의 정책결정자와 정책집행자의 관계에 따른 정책집행의 유형에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 7. 나카무라(Nakamura)와 스몰우드(Smallwood)의 정책결정자와 정책집행자의 관계에 따른 정책집행의 유형에 대한 설명으로 옳지 않은 것은? ‘고전적 기술자형은’ 정책결정자가 구체적인 목표를 설정하면, 정책집행자는 그 목표를 지지하고 목표달성을 위한 기술적인 수단을 강구하는 역할을 담당한다고 본다. ‘재량적 실험형은’ 정책결정자가 추상적인 목표를 설정하면, 정책집행자는 정책결정자를 위해 목표와 수단을 명확하게 하는 역할을 담당한다고 본다. ‘관료적 기업가형은’ 정책집행자가 목표와 수단을 강구한 다음 정책결정자를 설득하고, 정책결정자는 정책집행자가 수립한 목표와 수단을 기술하는 역할을 담당한다고 본다. ‘지시적 위임형은’ 정책결정자가 구체적인 목표와 수단을 설정하면, 정책집행자는 정책결정자의 지시와 위임을 받아 정책대상집단과 협상하는 역할을 담당한다고 본다.",
+        "text": "문 7. 나카무라(Nakamura)와 스몰우드(Smallwood)의 정책결정자와 정책집행자의 관계에 따른 정책집행의 유형에 대한 설명으로 옳지 않은 것은? ①‘고전적 기술자형’은 정책결정자가 구체적인 목표를 설정하면, 정책집행자는 그 목표를 지지하고 목표달성을 위한 기술적인 수단을 강구하는 역할을 담당한다고 본다. ②‘재량적 실험형’은 정책결정자가 추상적인 목표를 설정하면, 정책집행자는 정책결정자를 위해 목표와 수단을 명확하게 하는 역할을 담당한다고 본다. ③‘관료적 기업가형’은 정책집행자가 목표와 수단을 강구한 다음 정책결정자를 설득하고, 정책결정자는 정책집행자가 수립한 목표와 수단을 기술하는 역할을 담당한다고 본다. ④‘지시적 위임형’은 정책결정자가 구체적인 목표와 수단을 설정하면, 정책집행자는 정책결정자의 지시와 위임을 받아 정책대상집단과 협상하는 역할을 담당한다고 본다.",
         "explanation": "지시적 위임형에서는 결정자가 협상과 집행에 관한 권한을 위임하며 모든 수단을 미리 확정하지 않습니다."
       },
       {
@@ -586,7 +586,7 @@ export const archive = [
         "answer": 1,
         "unit": "목표관리",
         "prompt": "목표관리제(MBO)에 대한 설명으로 옳은 것만을 모두 고르면?",
-        "text": "문 8. 목표관리제(MBO)에 대한 설명으로 옳은 것만을 모두 고르면? . 부하와 상사의 참여를 통해 목표를 설정한다. . 중 장기목표를 단기목표보다 강조한다. . 조직 내 외의 상황이 안정적이고 예측가능한 조직에서 성공확률이 높다. . 개별 구성원의 직무 특수성을 반영하기 위하여 목표의 정성적주관적, 성격이 강조된다. , , , ,",
+        "text": "문 8. 목표관리제(MBO)에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 부하와 상사의 참여를 통해 목표를 설정한다. ㄴ. 중·장기목표를 단기목표보다 강조한다. ㄷ. 조직 내·외의 상황이 안정적이고 예측가능한 조직에서 성공확률이 높다. ㄹ. 개별 구성원의 직무 특수성을 반영하기 위하여 목표의 정성적, 주관적 성격이 강조된다. ①ㄱ, ㄴ ②ㄱ, ㄹ ③ㄴ, ㄹ ④ㄷ, ㄹ",
         "explanation": "상하가 목표를 함께 정하고 측정 가능한 성과로 달성도를 평가합니다."
       },
       {
@@ -594,7 +594,7 @@ export const archive = [
         "answer": 2,
         "unit": "예산과정",
         "prompt": "동일 회계연도 예산의 성립을 기준으로 볼 때 시기적으로 빠른 것부터 순서대로 바르게 나열한 것은?",
-        "text": "문 9. 동일 회계연도 예산의 성립을 기준으로 볼 때 시기적으로 빠른 것부터 순서대로 바르게 나열한 것은? 본예산수정예산준예산, , 준예산추가경정예산본예산, , 수정예산본예산추가경정예산, , 잠정예산본예산준예산, ,",
+        "text": "문 9. 동일 회계연도 예산의 성립을 기준으로 볼 때 시기적으로 빠른 것부터 순서대로 바르게 나열한 것은? ①본예산, 수정예산, 준예산 ②준예산, 추가경정예산, 본예산 ③수정예산, 본예산, 추가경정예산 ④잠정예산, 본예산, 준예산",
         "explanation": "본예산 성립 전에 수정안을 내고 성립한 뒤에는 추가경정예산을 편성합니다."
       },
       {
@@ -602,7 +602,7 @@ export const archive = [
         "answer": 1,
         "unit": "행정이론",
         "prompt": "(가) (라의) 행정이론이 등장한 시기를 순서대로 바르게 나열한 것은?",
-        "text": "문 10. (가) (라의) 행정이론이 등장한 시기를 순서대로 바르게 나열한 것은? (가) 정부와 공공부문에 참여하는 다양한 참여자들의 네트워크를 중시하고정부는, 전체 네트워크를 관리하는 조정자의 입장에 있다고 하였다. (나) 미국 행정학의 ‘지적 위기를’ 지적하면서 인간을 이기적 합리적 존재로 전제하고, 공공재의 공급이 서비스 기관 간 경쟁과 고객의 선택에 의해 이루어지는 시스템을 제안하였다. (다) 정치는 국가의 의지를 표명하고 정책을 구현하는 것이며, 행정은 이를 실천하는 관리활동으로서 정치와 행정의 차이를 분명히 하였다. (라) 왈도(Waldo)를 중심으로 가치와 형평성을 중시하면서 사회의 문제해결에 대한 현실 적합성을 갖는 새로운 행정학의 정립을 시도하였다. (다) (라) (가) (나) (다) (라) (나) (가) (라) (다) (가) (나) (라) (다) (나) (가)",
+        "text": "문 10. (가) ～(라)의 행정이론이 등장한 시기를 순서대로 바르게 나열한 것은? (가) 정부와 공공부문에 참여하는 다양한 참여자들의 네트워크를 중시하고, 정부는 전체 네트워크를 관리하는 조정자의 입장에 있다고 하였다. (나) 미국 행정학의 ‘지적 위기’를 지적하면서 인간을 이기적· 합리적 존재로 전제하고, 공공재의 공급이 서비스 기관 간 경쟁과 고객의 선택에 의해 이루어지는 시스템을 제안하였다. (다) 정치는 국가의 의지를 표명하고 정책을 구현하는 것이며, 행정은 이를 실천하는 관리활동으로서 정치와 행정의 차이를 분명히 하였다. (라) 왈도(Waldo)를 중심으로 가치와 형평성을 중시하면서 사회의 문제해결에 대한 현실 적합성을 갖는 새로운 행정학의 정립을 시도하였다. ①(다) →(라) →(가) →(나) ②(다) →(라) →(나) →(가) ③(라) →(다) →(가) →(나) ④(라) →(다) →(나) →(가)",
         "explanation": "정치행정이원론이 먼저이며 공공선택론은 네트워크 중심 거버넌스보다 앞섭니다."
       },
       {
@@ -610,7 +610,7 @@ export const archive = [
         "answer": 2,
         "unit": "예산집행",
         "prompt": "예산집행의 신축성을 유지하기 위한 제도로 옳지 않은 것은?",
-        "text": "문 11. 예산집행의 신축성을 유지하기 위한 제도로 옳지 않은 것은? 계속비 수입대체경비 예산의 재배정 예산의 이체",
+        "text": "문 11. 예산집행의 신축성을 유지하기 위한 제도로 옳지 않은 것은? ①계속비 ②수입대체경비 ③예산의 재배정 ④예산의 이체",
         "explanation": "재배정은 예산 집행 권한을 하급기관에 나누는 절차입니다."
       },
       {
@@ -618,7 +618,7 @@ export const archive = [
         "answer": 3,
         "unit": "정부관",
         "prompt": "정부관의 변천에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 12. 정부관의 변천에 대한 설명으로 옳지 않은 것은? 19세기 근대 자유주의 국가는 ‘야경국가를’ 지향하였다. 대공황 이후 케인스주의루스벨트, 대통령의 뉴딜정책은 큰 정부관을 강조하였다. 영국의 대처리즘 , 미국의 레이거노믹스는 작은 정부를 지향하였다. 하이에크(Hayek)는 노예의 길에서 시장실패를 비판하고 큰 정부를 강조하였다.",
+        "text": "문 12. 정부관의 변천에 대한 설명으로 옳지 않은 것은? ①19세기 근대 자유주의 국가는 ‘야경국가’를 지향하였다. ②대공황 이후 케인스주의, 루스벨트 대통령의 뉴딜정책은 큰 정부관을 강조하였다. ③영국의 대처리즘, 미국의 레이거노믹스는 작은 정부를 지향하였다. ④하이에크(Hayek)는 노예의 길 에서 시장실패를 비판하고 큰 정부를 강조하였다.",
         "explanation": "하이에크는 국가의 계획경제를 경계하며 자유시장과 제한된 정부를 강조했습니다."
       },
       {
@@ -626,7 +626,7 @@ export const archive = [
         "answer": 1,
         "unit": "징계",
         "prompt": "공무원 신분의 변경과 소멸에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 13. 공무원 신분의 변경과 소멸에 대한 설명으로 옳지 않은 것은? 직권면직은 법률상 징계의 종류로 규정되어 있지 않다. 정직은 징계처분의 일종으로정직, 기간 중에는 보수의 1/2을 감하도록 되어 있다. 임용권자는 사정에 따라서는 공무원 본인의 의사에도 불구하고 휴직을 명해야 한다. 임용권자는 직무수행 능력 부족을 이유로 직위해제를 받은 공무원이 직위해제 기간에 능력의 향상을 기대하기 어렵다고 인정된 때에 직권면직을 통해 공무원의 신분을 박탈할 수 있다.",
+        "text": "문 13. 공무원 신분의 변경과 소멸에 대한 설명으로 옳지 않은 것은? ①직권면직은 법률상 징계의 종류로 규정되어 있지 않다. ②정직은 징계처분의 일종으로, 정직 기간 중에는 보수의 1/2을 감하도록 되어 있다. ③임용권자는 사정에 따라서는 공무원 본인의 의사에도 불구하고 휴직을 명해야 한다. ④임용권자는 직무수행 능력 부족을 이유로 직위해제를 받은 공무원이 직위해제 기간에 능력의 향상을 기대하기 어렵다고 인정된 때에 직권면직을 통해 공무원의 신분을 박탈할 수 있다.",
         "explanation": "정직 기간의 보수는 전액 감액되므로 절반 감액이라는 설명이 틀립니다."
       },
       {
@@ -634,7 +634,7 @@ export const archive = [
         "answer": 3,
         "unit": "일선관료",
         "prompt": "립스키(Lipsky)의 ‘일선관료제에서’ 일선관료들이 처하는 업무환경의 특징으로 옳지 않은 것은?",
-        "text": "문 14. 립스키(Lipsky)의 ‘일선관료제에서’ 일선관료들이 처하는 업무환경의 특징으로 옳지 않은 것은? 자원의 부족 일선관료 권위에 대한 도전 모호하고 대립되는 기대 단순하고 정형화된 정책대상집단",
+        "text": "문 14. 립스키(Lipsky)의 ‘일선관료제’에서 일선관료들이 처하는 업무환경의 특징으로 옳지 않은 것은? ①자원의 부족 ②일선관료 권위에 대한 도전 ③모호하고 대립되는 기대 ④단순하고 정형화된 정책대상집단",
         "explanation": "일선 집행자는 자원 부족과 모호한 목표 아래 다양한 대상자를 상대합니다."
       },
       {
@@ -642,7 +642,7 @@ export const archive = [
         "answer": 3,
         "unit": "정책모형",
         "prompt": "의사결정 모형에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 15. 의사결정 모형에 대한 설명으로 옳지 않은 것은? ‘최적모형은’ 정책결정자의 합리성뿐 아니라 직관 판단 통찰 등과 같은 초합리성을 아울러 고려한다. ‘쓰레기통 모형은’ 대학조직과 같이 조직구성원 사이의 응집력이 아주 약한 상태즉, 조직화된 무정부상태(organized anarchy)에서 의사결정이 이루어지는 과정을 설명하려고 시도한다. ‘점증모형은’ 실제 정책의 결정이 점증적인 방식으로 이루어질 뿐 아니라 정책을 점증적으로 결정하는 것이 바람직하다는 입장을 견지한다. ‘회사모형은’ 조직의 불확실한 환경을 회피하고 조직 내 갈등을 극복하기 위하여 장기적인 전략과 기획의 중요성을 강조한다.",
+        "text": "문 15. 의사결정 모형에 대한 설명으로 옳지 않은 것은? ①‘최적모형’은 정책결정자의 합리성뿐 아니라 직관·판단 통찰 등과 같은 초합리성을 아울러 고려한다. ②‘쓰레기통 모형’은 대학조직과 같이 조직구성원 사이의 응집력이 아주 약한 상태, 즉 조직화된 무정부상태(organized anarchy)에서 의사결정이 이루어지는 과정을 설명하려고 시도한다. ③‘점증모형’은 실제 정책의 결정이 점증적인 방식으로 이루어질 뿐 아니라 정책을 점증적으로 결정하는 것이 바람직하다는 입장을 견지한다. ④‘회사모형’은 조직의 불확실한 환경을 회피하고 조직 내 갈등을 극복하기 위하여 장기적인 전략과 기획의 중요성을 강조한다.",
         "explanation": "회사모형은 불확실성을 피하고 단기적인 문제 해결을 추구합니다."
       },
       {
@@ -650,7 +650,7 @@ export const archive = [
         "answer": 2,
         "unit": "정치적중립",
         "prompt": "공무원의 정치적 중립의 정당화 근거로 옳지 않은 것은?",
-        "text": "문 16. 공무원의 정치적 중립의 정당화 근거로 옳지 않은 것은? 엽관주의의 폐해를 극복하여 행정의 안정성과 전문성을 제고 할 수 있다. 공무원은 국민 전체의 이익을 위해 공평무사하게 봉사해야 하는 신분이다. 공무원의 정치적 기본권을 강화하여 공직의 계속성을 제고할 수 있다. 공명선거를 통해 민주적 기본질서를 제고할 수 있다.",
+        "text": "문 16. 공무원의 정치적 중립의 정당화 근거로 옳지 않은 것은? ①엽관주의의 폐해를 극복하여 행정의 안정성과 전문성을 제고 할 수 있다. ②공무원은 국민 전체의 이익을 위해 공평무사하게 봉사해야 하는 신분이다. ③공무원의 정치적 기본권을 강화하여 공직의 계속성을 제고할 수 있다. ④공명선거를 통해 민주적 기본질서를 제고할 수 있다.",
         "explanation": "중립 의무는 정치활동을 제한해 공평성을 지킵니다. 정치적 기본권 강화와 구별됩니다."
       },
       {
@@ -658,7 +658,7 @@ export const archive = [
         "answer": 2,
         "unit": "지방재정",
         "prompt": "지방교부세에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 17. 지방교부세에 대한 설명으로 옳지 않은 것은? 지역 간 재정력 격차를 완화시키는 재정 균등화 기능을 수행한다. 보통교부세, 특별교부세, 부동산교부세, 소방안전교부세로 구분한다. 신청주의를 원칙으로 하며 각 중앙관서의 예산에 반영되어야 한다. 부동산교부세는 종합부동산세를 재원으로 하며 전액을 지방자치단체에 교부한다.",
+        "text": "문 17. 지방교부세에 대한 설명으로 옳지 않은 것은? ①지역 간 재정력 격차를 완화시키는 재정 균등화 기능을 수행한다. ②보통교부세, 특별교부세, 부동산교부세, 소방안전교부세로 구분한다. ③신청주의를 원칙으로 하며 각 중앙관서의 예산에 반영되어야 한다. ④부동산교부세는 종합부동산세를 재원으로 하며 전액을 지방자치단체에 교부한다.",
         "explanation": "신청주의와 중앙관서별 예산 반영은 국고보조금의 특징입니다."
       },
       {
@@ -666,7 +666,7 @@ export const archive = [
         "answer": 0,
         "unit": "정부평가",
         "prompt": "정부업무평가 기본법상 우리나라 정부업무평가제도에 대한 설명으로 옳지 않은 것은?",
-        "text": "문 18. 정부업무평가 기본법상 우리나라 정부업무평가제도에 대한 설명으로 옳지 않은 것은? 특정평가는 국무총리가 중앙행정기관과 공공기관을 대상으로 국정을 통합적으로 관리하기 위한 목적을 갖는다. 국무총리 소속하에 심의 의결기구로서 정부업무평가위원회를 둔다. 지방자치단체의 자체평가에 있어서 행정안전부장관은 평가 관련 사항에 대하여 지방자치단체를 지원할 수 있다. 자체평가는 중앙행정기관 또는 지방자치단체가 소관 정책 등을 스스로 평가하는 것을 말한다.",
+        "text": "문 18. 「정부업무평가 기본법」상 우리나라 정부업무평가제도에 대한 설명으로 옳지 않은 것은? ①특정평가는 국무총리가 중앙행정기관과 공공기관을 대상으로 국정을 통합적으로 관리하기 위한 목적을 갖는다. ②국무총리 소속하에 심의·의결기구로서 정부업무평가위원회를 둔다. ③지방자치단체의 자체평가에 있어서 행정안전부장관은 평가 관련 사항에 대하여 지방자치단체를 지원할 수 있다. ④자체평가는 중앙행정기관 또는 지방자치단체가 소관 정책 등을 스스로 평가하는 것을 말한다.",
         "explanation": "총리의 특정평가는 중앙행정기관이 대상입니다. 공공기관까지 포함한 진술이 틀립니다."
       },
       {
@@ -674,7 +674,7 @@ export const archive = [
         "answer": 2,
         "unit": "정부회계",
         "prompt": "중앙정부 결산보고서상의 재무제표로 옳은 것은?",
-        "text": "문 19. 중앙정부 결산보고서상의 재무제표로 옳은 것은? 손익계산서순자산변동표현금흐름표, , 대차대조표재정운영보고서이익잉여금처분계산서, , 재정상태표재정운영표순자산변동표, , 재정상태보고서순자산변동표현금흐름보고서, ,",
+        "text": "문 19. 중앙정부 결산보고서상의 재무제표로 옳은 것은? ①손익계산서, 순자산변동표, 현금흐름표 ②대차대조표, 재정운영보고서, 이익잉여금처분계산서 ③재정상태표, 재정운영표, 순자산변동표 ④재정상태보고서, 순자산변동표, 현금흐름보고서",
         "explanation": "국가 재무제표의 핵심은 재정상태표·재정운영표·순자산변동표입니다."
       },
       {
@@ -682,7 +682,7 @@ export const archive = [
         "answer": 1,
         "unit": "전자정부",
         "prompt": "전자정부법에서 정의하고 있는 다음의 개념은?",
-        "text": "문 20. 전자정부법에서 정의하고 있는 다음의 개념은? 일정한 기준과 절차에 따라 업무, 응용, 데이터, 기술, 보안 등 조직 전체의 구성요소들을 통합적으로 분석한 뒤 이들 간의 관계를 구조적으로 정리한 체제 및 이를 바탕으로 정보화 등을 통하여 구성요소들을 최적화하기 위한 방법 전자문서 정보기술아키텍처 정보시스템 정보자원",
+        "text": "문 20. 「전자정부법」에서 정의하고 있는 다음의 개념은? 일정한 기준과 절차에 따라 업무, 응용, 데이터, 기술, 보안 등 조직 전체의 구성요소들을 통합적으로 분석한 뒤 이들 간의 관계를 구조적으로 정리한 체제 및 이를 바탕으로 정보화 등을 통하여 구성요소들을 최적화하기 위한 방법 ①전자문서 ②정보기술아키텍처 ③정보시스템 ④정보자원",
         "explanation": "업무와 정보기술의 구성 및 관계를 체계화하는 틀이 정보기술아키텍처입니다."
       }
     ]
@@ -774,7 +774,7 @@ export const archive = [
         "answer": 3,
         "unit": "단어형성",
         "prompt": "단어에 대한 설명으로 적절하지 않은 것은?",
-        "text": "문 10. 단어에 대한 설명으로 적절하지 않은 것은? ①가난: 한자어 ‘간난’에서 ‘ㄴ’이 탈락하면서 된 말이다. ②어리다: ‘어리석다’는 뜻에서 ‘나이가 적다’는 뜻으로 바뀐 말이다. ③수탉: ‘ㅎ’을 종성으로 갖고 있던 ‘숳’에 ‘’이 합쳐져 이루어진 말이다. ④점잖다: ‘의젓함’을 나타내는 ‘점잖이’에 ‘하다’가 붙어 형성된 말이다.",
+        "text": "문 10. 단어에 대한 설명으로 적절하지 않은 것은? ①가난: 한자어 ‘간난’에서 ‘ㄴ’이 탈락하면서 된 말이다. ②어리다: ‘어리석다’는 뜻에서 ‘나이가 적다’는 뜻으로 바뀐 말이다. ③수탉: ‘ㅎ’을 종성으로 갖고 있던 ‘숳’에 ‘ᄃᆞᆰ’이 합쳐져 이루어진 말이다. ④점잖다: ‘의젓함’을 나타내는 ‘점잖이’에 ‘하다’가 붙어 형성된 말이다.",
         "explanation": "점잖이는 점잖다에서 파생된 부사입니다. 부사에 하다가 붙어 형용사가 되었다는 방향이 틀립니다."
       },
       {
@@ -1438,7 +1438,7 @@ export const archive = [
         "answer": 0,
         "unit": "현대시",
         "prompt": "다음 글을 감상한 내용으로 가장 적절한 것은?",
-        "text": "7. 다음 글을 감상한 내용으로 가장 적절한 것은? 어이 못 오던가 무일로 못 오던가 너 오 길 위에 무쇠로 성(城)을 고 성안에 담 고 담 안에란 집을 짓고 집 안에란 뒤주 노코 뒤주 안에 궤를 노코 궤 안에 너를 결박(結縛)여 너코 쌍(雙)목 외걸쇠에 용(龍)거북 믈쇠로 수기수기 갓더냐 네 어이 그리 아니 오던가  이 서른 날이여니 날 보라 올 하루 업스랴 －작자 미상, 어이 못 오던가－ ①동일 구절을 반복하여 ‘너’에 대한 섭섭한 감정을 표출하고 있다. ②날짜 수를 대조하여 헤어진 기간이 길다는 것을 강조하고 있다. ③동일한 어휘를 연쇄적으로 나열하여 감정의 기복을 표현하고 있다. ④단계적으로 공간을 축소하여 ‘너’를 만날 수 있다는 희망을 표현하고 있다.",
+        "text": "7. 다음 글을 감상한 내용으로 가장 적절한 것은? 어이 못 오던가 무ᄉᆞᆷ일로 못 오던가 너 오ᄂᆞᆫ 길 위에 무쇠로 성(城)을 ᄊᆞ고 성안에 담 ᄊᆞ고 담 안에란 집을 짓고 집 안에란 뒤주 노코 뒤주 안에 궤를 노코 궤 안에 너를 결박(結縛)ᄒᆞ여 너코 쌍(雙)ᄇᆡ목 외걸쇠에 용(龍)거북 ᄌᆞ믈쇠로 수기수기 ᄌᆞᆷ갓더냐 네 어이 그리 아니 오던가 ᄒᆞᆫ ᄃᆞᆯ이 서른 날이여니 날 보라 올 하루 업스랴 －작자 미상, 어이 못 오던가－ ①동일 구절을 반복하여 ‘너’에 대한 섭섭한 감정을 표출하고 있다. ②날짜 수를 대조하여 헤어진 기간이 길다는 것을 강조하고 있다. ③동일한 어휘를 연쇄적으로 나열하여 감정의 기복을 표현하고 있다. ④단계적으로 공간을 축소하여 ‘너’를 만날 수 있다는 희망을 표현하고 있다.",
         "explanation": "같은 표현의 반복이 상대를 향한 서운함을 누적해 보여 줍니다."
       },
       {
@@ -1526,7 +1526,7 @@ export const archive = [
         "answer": 3,
         "unit": "문학",
         "prompt": "다음 글을 이해한 내용으로 가장 적절한 것은?",
-        "text": "18. 다음 글을 이해한 내용으로 가장 적절한 것은? 루카치는 그리스 세계를 신과 인간의 결합 정도를 가리키는 ‘총체성’ 개념을 기준으로 세 시대로 구분하였다. 첫 번째 시대에서 후대로 갈수록 총체성의 정도는 낮아진다. 첫째는 총체성이 완전히 구현되어 있는 ‘서사시의 시대’이다. 호메로스의 일리아드와 오디세이아에서는 신과 인간의 세계가 하나로 얽혀 있다. 인간들이 그리스와 트로이 두 패로 나뉘어 전쟁을 벌일 때 신들도 인간의 모습을 하고 두 패로 나뉘어 전쟁에 참여했다. 둘째는 ‘비극의 시대’이다. 소포클레스나 에우리피데스의 비극에서는 총체성이 흔들려 신과 인간의 세계가 분리된다. 하지만 두 세계가 완전히 분리되지는 않고 신탁이라는 약한 통로로 이어져 있다. 비극에서 신은 인간의 행위에 직접 개입하지 않고 신탁을 통해서 자신의 뜻을 그저 전달하는 존재로 바뀐다. 셋째는 플라톤으로 대표되는 ‘철학의 시대’이다. 이 시대는 이미 계몽된 세계여서 신탁 같은 것은 신뢰할 수 없게 되었다. 신과 인간의 세계가 완전히 분리됨으로써 신의 세계는 인격적 성격을 상실하여 ‘이데아’라는 추상성의 세계로 바뀐다. 신의 세계와 인간의 세계는 그 사이에 어떤 통로도 존재할 수 없는, 절대적으로 분리된 세계가 되었다. ①계몽사상은 서사시의 시대에서 철학의 시대로의 전환을 이끌었다. ②플라톤의 이데아는 신탁이 사라진 시대의 비극적 세계를 표현한다. ③루카치는 각기 다른 기준에 따라 그리스 세계를 세 시대로 구분 하였다. ④에우리피데스의 비극에 비해 오디세이아에서는 신과 인간의 결합 정도가 높다.",
+        "text": "18. 다음 글을 이해한 내용으로 가장 적절한 것은? 루카치는 그리스 세계를 신과 인간의 결합 정도를 가리키는 ‘총체성’ 개념을 기준으로 세 시대로 구분하였다. 첫 번째 시대에서 후대로 갈수록 총체성의 정도는 낮아진다. 첫째는 총체성이 완전히 구현되어 있는 ‘서사시의 시대’이다. 호메로스의 『일리아드』와 『오디세이아』에서는 신과 인간의 세계가 하나로 얽혀 있다. 인간들이 그리스와 트로이 두 패로 나뉘어 전쟁을 벌일 때 신들도 인간의 모습을 하고 두 패로 나뉘어 전쟁에 참여했다. 둘째는 ‘비극의 시대’이다. 소포클레스나 에우리피데스의 비극에서는 총체성이 흔들려 신과 인간의 세계가 분리된다. 하지만 두 세계가 완전히 분리되지는 않고 신탁이라는 약한 통로로 이어져 있다. 비극에서 신은 인간의 행위에 직접 개입하지 않고 신탁을 통해서 자신의 뜻을 그저 전달하는 존재로 바뀐다. 셋째는 플라톤으로 대표되는 ‘철학의 시대’이다. 이 시대는 이미 계몽된 세계여서 신탁 같은 것은 신뢰할 수 없게 되었다. 신과 인간의 세계가 완전히 분리됨으로써 신의 세계는 인격적 성격을 상실하여 ‘이데아’라는 추상성의 세계로 바뀐다. 신의 세계와 인간의 세계는 그 사이에 어떤 통로도 존재할 수 없는, 절대적으로 분리된 세계가 되었다. ①계몽사상은 서사시의 시대에서 철학의 시대로의 전환을 이끌었다. ②플라톤의 이데아는 신탁이 사라진 시대의 비극적 세계를 표현한다. ③루카치는 각기 다른 기준에 따라 그리스 세계를 세 시대로 구분 하였다. ④에우리피데스의 비극에 비해 『오디세이아』에서는 신과 인간의 결합 정도가 높다.",
         "explanation": "신이 인간의 삶에 직접 개입하는 정도를 비교하면 오디세이아에서 결합이 더 강합니다."
       },
       {
@@ -2110,7 +2110,7 @@ export const archive = [
         "answer": 1,
         "unit": "문학",
         "prompt": "(가)와 (나)를 이해한 내용으로 적절하지 않은 것은?",
-        "text": "5. (가)와 (나)를 이해한 내용으로 적절하지 않은 것은? (가) 청산(靑山)은 내 이오 녹수(綠水)님의 정(情)이 녹수(綠水)ㅣ흘너간들 청산(靑山)이야 변(變)손가 녹수(綠水)도 청산(靑山)을 못 니저 우러 녜여 가고. (나) 청산(靑山)엇뎨야 만고(萬古)애 프르르며 유수(流水)엇뎨야 주야(晝夜)애 긋디 아니고 우리도 그치디 마라 만고상청(萬古常靑)호리라. ①(가)는 ‘청산’과 ‘녹수’의 대조를 활용하여 화자가 처한 상황을 제시하고 있다. ②(나)는 시각적 심상과 청각적 심상을 활용하여 주제를 강조하고 있다. ③(가)와 (나) 모두 대구를 활용하여 시상을 전개하고 있다. ④(가)와 (나) 모두 설의적 표현을 활용하여 화자의 정서를 드러내고 있다.",
+        "text": "5. (가)와 (나)를 이해한 내용으로 적절하지 않은 것은? (가) 청산(靑山)은 내 ᄠᅳᆺ이오 녹수(綠水)ᄂᆞᆫ님의 정(情)이 녹수(綠水)ㅣ흘너간들 청산(靑山)이야 변(變)ᄒᆞᆯ손가 녹수(綠水)도 청산(靑山)을 못 니저 우러 녜여 가ᄂᆞᆫ고. (나) 청산(靑山)ᄂᆞᆫ엇뎨ᄒᆞ야 만고(萬古)애 프르르며 유수(流水)ᄂᆞᆫ엇뎨ᄒᆞ야 주야(晝夜)애 긋디 아니ᄂᆞᆫ고 우리도 그치디 마라 만고상청(萬古常靑)호리라. ①(가)는 ‘청산’과 ‘녹수’의 대조를 활용하여 화자가 처한 상황을 제시하고 있다. ②(나)는 시각적 심상과 청각적 심상을 활용하여 주제를 강조하고 있다. ③(가)와 (나) 모두 대구를 활용하여 시상을 전개하고 있다. ④(가)와 (나) 모두 설의적 표현을 활용하여 화자의 정서를 드러내고 있다.",
         "explanation": "두 감각이 모두 활용돼 주제를 강조했다는 판단은 작품의 구체적인 감각 표현과 맞지 않습니다."
       },
       {
@@ -2214,7 +2214,7 @@ export const archive = [
         "answer": 1,
         "unit": "고전독해",
         "prompt": "다음 글을 이해한 내용으로 가장 적절한 것은?",
-        "text": "18. 다음 글을 이해한 내용으로 가장 적절한 것은? 삼국사기는 본기 28권, 지 9권, 표 3권, 열전 10권의 체제로 되어 있다. 이 중 열전은 전체 분량의 5분의 1을 차지하며, 수록된 인물은 86명으로, 신라인이 가장 많고, 백제인이 가장 적다. 수록 인물의 배치에는 원칙이 있는데, 앞부분에는 명장, 명신, 학자 등을 수록했고, 다음으로 관직에 있지는 않았으나 기릴 만한 사람을 실었다. 반신(叛臣)의 경우 열전의 끝부분에 배치되어 있다. 이들을 수록한 까닭은 왕을 죽인 부정적 행적을 드러내어 반면교사로 삼는 데에 있었으나, 그 목적에 부합하지 않는 내용이 있어 흥미롭다. 가령 고구려의 연개소문은 반신이지만, 당나라에 당당히 대적한 민족적 영웅의 모습도 포함되어 있다. 흔히 삼국사기에 대해, 신라 정통론에 기반해 있으며, 유교적 사관에 따라 당시의 지배 질서를 공고히 하고자 했다고 평가한다. 하지만 연개소문의 사례에서 볼 수 있듯 삼국사기는 기존 평가와 달리 다면적이고 중층적인 역사 텍스트라고 할 수 있다. ①삼국사기열전에 고구려인과 백제인도 수록되었다는 점은 이 책이 신라 정통론을 계승하지 않았다는 것을 보여준다. ②삼국사기열전에 수록된 반신 중에는 이 책에 대한 기존 평가를 다르게 할 수 있는 사례가 있다. ③삼국사기열전에는 기릴 만한 업적이 있더라도 관직에 오르지 못한 사람은 수록되지 않았다. ④삼국사기의 체제 중에서 열전이 가장 많은 권수를 차지한다.",
+        "text": "18. 다음 글을 이해한 내용으로 가장 적절한 것은? 『삼국사기』는 본기 28권, 지 9권, 표 3권, 열전 10권의 체제로 되어 있다. 이 중 열전은 전체 분량의 5분의 1을 차지하며, 수록된 인물은 86명으로, 신라인이 가장 많고, 백제인이 가장 적다. 수록 인물의 배치에는 원칙이 있는데, 앞부분에는 명장, 명신, 학자 등을 수록했고, 다음으로 관직에 있지는 않았으나 기릴 만한 사람을 실었다. 반신(叛臣)의 경우 열전의 끝부분에 배치되어 있다. 이들을 수록한 까닭은 왕을 죽인 부정적 행적을 드러내어 반면교사로 삼는 데에 있었으나, 그 목적에 부합하지 않는 내용이 있어 흥미롭다. 가령 고구려의 연개소문은 반신이지만, 당나라에 당당히 대적한 민족적 영웅의 모습도 포함되어 있다. 흔히 『삼국사기』에 대해, 신라 정통론에 기반해 있으며, 유교적 사관에 따라 당시의 지배 질서를 공고히 하고자 했다고 평가한다. 하지만 연개소문의 사례에서 볼 수 있듯 『삼국사기』는 기존 평가와 달리 다면적이고 중층적인 역사 텍스트라고 할 수 있다. ①『삼국사기』열전에 고구려인과 백제인도 수록되었다는 점은 이 책이 신라 정통론을 계승하지 않았다는 것을 보여준다. ②『삼국사기』열전에 수록된 반신 중에는 이 책에 대한 기존 평가를 다르게 할 수 있는 사례가 있다. ③『삼국사기』열전에는 기릴 만한 업적이 있더라도 관직에 오르지 못한 사람은 수록되지 않았다. ④『삼국사기』의 체제 중에서 열전이 가장 많은 권수를 차지한다.",
         "explanation": "반신 열전의 구체적 사례가 삼국사기에 관한 기존 평가를 재검토하는 근거가 됩니다."
       },
       {
@@ -2798,7 +2798,7 @@ export const archive = [
         "answer": 1,
         "unit": "고전시가",
         "prompt": "㉠～㉣에 대한 이해로 적절하지 않은 것은?",
-        "text": "5. ㉠～㉣에 대한 이해로 적절하지 않은 것은? (가) 추강(秋江)에 밤이 드니 물결이 노라 낙시 드리치니 고기 아니 무노라 무심(無心)빗만 싯고 ㉠뷘  저어 오노라. (나) 이런엇더며 뎌런엇더료 ㉡초야우생(草野愚生)이 이러타 엇더료 며 천석고황(泉石膏肓)을 고텨 므슴료. (다) 십 년을 경영여 초려삼간 지여 내니 나 간 간에 청풍 간 맛져 두고 ㉢강산은 들일 듸 업스니 둘러 두고 보리라. (라) 말 업슨 청산이오 태 업슨 유수로다 갑 업슨 청풍이오 님업슨 명월이로다 이 즁에 병 업슨 ㉣이 몸이 분별 업시 늘그리라. ①㉠에서 욕심 없는 화자의 모습을 볼 수 있다. ②㉡에서 속세를 그리워하는 화자의 모습을 볼 수 있다. ③㉢에서 자연의 일부가 되어 살아가는 화자의 모습을 볼 수 있다. ④㉣에서 현실의 근심으로부터 초탈한 화자의 모습을 볼 수 있다.",
+        "text": "5. ㉠～㉣에 대한 이해로 적절하지 않은 것은? (가) 추강(秋江)에 밤이 드니 물결이 ᄎᆞ노ᄆᆡ라 낙시 드리치니 고기 아니 무노ᄆᆡ라 무심(無心)ᄒᆞᆫᄃᆞᆯ빗만 싯고 ㉠뷘 ᄇᆡ 저어 오노라. (나) 이런ᄃᆞᆯ엇더ᄒᆞ며 뎌런ᄃᆞᆯ엇더ᄒᆞ료 ㉡초야우생(草野愚生)이 이러타 엇더ᄒᆞ료 ᄒᆞᄆᆞᆯ며 천석고황(泉石膏肓)을 고텨 므슴ᄒᆞ료. (다) 십 년을 경영ᄒᆞ여 초려삼간 지여 내니 나 ᄒᆞᆫ간 ᄃᆞᆯᄒᆞᆫ간에 청풍 ᄒᆞᆫ간 맛져 두고 ㉢강산은 들일 듸 업스니 둘러 두고 보리라. (라) 말 업슨 청산이오 태 업슨 유수로다 갑 업슨 청풍이오 님ᄌᆞ업슨 명월이로다 이 즁에 병 업슨 ㉣이 몸이 분별 업시 늘그리라. ①㉠에서 욕심 없는 화자의 모습을 볼 수 있다. ②㉡에서 속세를 그리워하는 화자의 모습을 볼 수 있다. ③㉢에서 자연의 일부가 되어 살아가는 화자의 모습을 볼 수 있다. ④㉣에서 현실의 근심으로부터 초탈한 화자의 모습을 볼 수 있다.",
         "explanation": "자연 속에서 느끼는 정취를 속세로 돌아가고 싶은 마음으로 해석하기 어렵습니다."
       },
       {
@@ -3298,7 +3298,7 @@ export const archive = [
         "answer": 1,
         "unit": "정부개혁",
         "prompt": "피터스(Peters)가 미래의 국정관리(The Future of Governing)에서 제시한 정부개혁 모형에 해당하지 않는 것은?",
-        "text": "3. 피터스(Peters)가 미래의 국정관리(The Future of Governing)에서 제시한 정부개혁 모형에 해당하지 않는 것은? ①시장 모형 ②자유민주주의 모형 ③참여 모형 ④탈규제 모형",
+        "text": "3. 피터스(Peters)가 『미래의 국정관리(The Future of Governing)』에서 제시한 정부개혁 모형에 해당하지 않는 것은? ①시장 모형 ②자유민주주의 모형 ③참여 모형 ④탈규제 모형",
         "explanation": "피터스의 네 모형은 시장·참여·신축·탈규제 정부입니다."
       },
       {
@@ -3322,7 +3322,7 @@ export const archive = [
         "answer": 2,
         "unit": "행정가치",
         "prompt": "사회적 형평성(social equity)에 대한 설명으로 옳지 않은 것은?",
-        "text": "6. 사회적 형평성(social equity)에 대한 설명으로 옳지 않은 것은? ①1968년 개최된 미노부룩 회의(Minnowbrook Conference)에서 태동한 신행정론에서 강조하였다. ②롤스(Rawls)의 정의론은 사회적 형평성 논의에 영향을 주었다. ③수직적 형평성(vertical equity)은 ‘동등한 여건에 있지 않은 사람을 동등하게 취급’함을 의미하며, 누진세가 그 예이다. ④수평적 형평성(horizontal equity)은 ‘동등한 여건에 있는 사람을 동등하게 취급’함을 의미하며, 동일노동 동일임금이 그 예이다.",
+        "text": "6. 사회적 형평성(social equity)에 대한 설명으로 옳지 않은 것은? ①1968년 개최된 미노부룩 회의(Minnowbrook Conference)에서 태동한 신행정론에서 강조하였다. ②롤스(Rawls)의 『정의론』은 사회적 형평성 논의에 영향을 주었다. ③수직적 형평성(vertical equity)은 ‘동등한 여건에 있지 않은 사람을 동등하게 취급’함을 의미하며, 누진세가 그 예이다. ④수평적 형평성(horizontal equity)은 ‘동등한 여건에 있는 사람을 동등하게 취급’함을 의미하며, 동일노동 동일임금이 그 예이다.",
         "explanation": "수직적 형평은 서로 다른 여건을 차등 대우하는 것으로 누진세가 대표적입니다."
       },
       {
@@ -3426,7 +3426,7 @@ export const archive = [
         "answer": 1,
         "unit": "정책학",
         "prompt": "정책학의 발달에 대한 설명으로 옳지 않은 것은?",
-        "text": "19. 정책학의 발달에 대한 설명으로 옳지 않은 것은? ①1951년 정책지향(Policy Orientation) 이라는 논문은 정책학의 정체성 확립에 기여하였다. ②라스웰(Lasswell)은 1971년 정책학 소개(A Pre-View of Policy Sciences)에서 맥락지향성, 이론지향성, 연합학문지향성을 제시 하였다. ③1980년대 정책학의 연구는 정책형성, 집행, 평가, 변동 등 다양한 분야로 확대되었다. ④드로(Dror)는 정책결정 단계를 상위정책결정(meta-policymaking), 정책결정(policymaking), 정책결정 이후(post-policymaking)로 나누는 최적모형을 제시하였다.",
+        "text": "19. 정책학의 발달에 대한 설명으로 옳지 않은 것은? ①1951년 정책지향(Policy Orientation) 이라는 논문은 정책학의 정체성 확립에 기여하였다. ②라스웰(Lasswell)은 1971년 『정책학 소개(A Pre-View of Policy Sciences)』에서 맥락지향성, 이론지향성, 연합학문지향성을 제시 하였다. ③1980년대 정책학의 연구는 정책형성, 집행, 평가, 변동 등 다양한 분야로 확대되었다. ④드로(Dror)는 정책결정 단계를 상위정책결정(meta-policymaking), 정책결정(policymaking), 정책결정 이후(post-policymaking)로 나누는 최적모형을 제시하였다.",
         "explanation": "라스웰의 지향점은 맥락·문제·연합학문입니다. 이론지향성으로 바꾼 부분이 틀립니다."
       },
       {
@@ -4190,7 +4190,7 @@ export const archive = [
         "answer": 0,
         "unit": "문학",
         "prompt": "윗글에서 추론한 내용으로 가장 적절한 것은?",
-        "text": "[7 ～8] 다음 글을 읽고 물음에 답하시오. 우리의 고전 서사문학에는, 지하세계에 살고 있는 괴물을 물리치는 이야기가 많다. 홍길동전, 김원전과 같은 소설뿐 아니라, 흔히 ‘지하국 대적 퇴치 설화’로 불리는 많은 설화들이 있다. 여기에서 지하국은 단순한 공간적 배경이 아니라, 인간이 살아가며 만나게 되는 위협과 혼란의 세계를 상징한다. 전통적인 세계관에서 지상은 인간이 질서를 이루며 살아가는 현실의 공간이고, 천상은 이상적이고 완성된 세계로 인식된다. 이에 비해 지하세계는 어둡고 음험한 존재들이 머무는 장소로 설정된다. ‘지하국’에 ‘대적’이라는 개념이 합해지면, 그 괴물은 단순한 외부의 적이 아니라 인간이 살면서 마주하는 악, 부정, 부조리 등을 상징한다고 볼 수 있다. 지하국에서의 전투는 한 개인의 문제가 아니라, 인간 모두가 겪어야 할 보편적 과제를 나타낸 것이다. 이 서사에서 중요한 점은, 괴물을 물리치는 행위가 타인을 위한 정의 실현에 앞서 주인공 자신의 성장과 변화를 이룬다는 데 있다. 그렇다면 주인공의 승리의 원인, 성장의 원동력은 무엇인가? 이야기 속 해답은 의외로 소박하다. 주인공은 특별한 물건이나 외부의 도움이 아니라, 자신이 이미 지니고 있던 것으로 괴물을 제압한다. 예컨대 항상 몸에 지녔던 칼집의 가죽이나, 하찮은 풀로 만든 약이 결정적인 역할을 한다. 이는 문제 해결의 열쇠가 외부에 있지 않으며, 자신이 가진 것을 정확히 인식하고 활용할 때 비로소 위기를 극복할 수 있음을 말한다. 또한 괴물을 피하거나 외면하지 않고 정면으로 마주할 때, 그 실체가 드러나고 문제 해결의 실마리가 드러난다는 점을 강조한다. 결국 지하국의 대적을 퇴치하는 서사는 영웅이 막강한 괴물을 처치하는 특별한 서사가 아니라, 인간이 삶의 문제를 어떻게 직면하고 극복해 나갈 것인가에 대한 보편적 서사라 할 수 있다. 이 서사를 통해, 우리는 지하국이 두려운 공간이지만, 동시에 성장이 가능한 시험의 장소이며, 그 시험의 해답은 언제나 인간 자신에게 있다는 것을 ㉠알 수 있다.\n7. 윗글에서 추론한 내용으로 가장 적절한 것은? ①지하국 대적 퇴치 서사의 주된 관심사는 사회의 정의 구현이 아니라 인간 자신의 성장에 있다. ②고전 서사에서 주인공은 천상적 존재의 도움이 아니라 현실적 인물의 도움으로 싸움에서 승리한다. ③지하국 대적 퇴치 서사에서 주인공은 괴물을 직접 마주하지 않고 우회적인 방법으로 문제를 해결한다. ④전통적인 세계관은 인간이 사는 현실 세계와 비인간적 존재가 사는 천상 세계의 이원적 구조로 구성된다.",
+        "text": "[7 ～8] 다음 글을 읽고 물음에 답하시오. 우리의 고전 서사문학에는, 지하세계에 살고 있는 괴물을 물리치는 이야기가 많다. 『홍길동전』, 『김원전』과 같은 소설뿐 아니라, 흔히 ‘지하국 대적 퇴치 설화’로 불리는 많은 설화들이 있다. 여기에서 지하국은 단순한 공간적 배경이 아니라, 인간이 살아가며 만나게 되는 위협과 혼란의 세계를 상징한다. 전통적인 세계관에서 지상은 인간이 질서를 이루며 살아가는 현실의 공간이고, 천상은 이상적이고 완성된 세계로 인식된다. 이에 비해 지하세계는 어둡고 음험한 존재들이 머무는 장소로 설정된다. ‘지하국’에 ‘대적’이라는 개념이 합해지면, 그 괴물은 단순한 외부의 적이 아니라 인간이 살면서 마주하는 악, 부정, 부조리 등을 상징한다고 볼 수 있다. 지하국에서의 전투는 한 개인의 문제가 아니라, 인간 모두가 겪어야 할 보편적 과제를 나타낸 것이다. 이 서사에서 중요한 점은, 괴물을 물리치는 행위가 타인을 위한 정의 실현에 앞서 주인공 자신의 성장과 변화를 이룬다는 데 있다. 그렇다면 주인공의 승리의 원인, 성장의 원동력은 무엇인가? 이야기 속 해답은 의외로 소박하다. 주인공은 특별한 물건이나 외부의 도움이 아니라, 자신이 이미 지니고 있던 것으로 괴물을 제압한다. 예컨대 항상 몸에 지녔던 칼집의 가죽이나, 하찮은 풀로 만든 약이 결정적인 역할을 한다. 이는 문제 해결의 열쇠가 외부에 있지 않으며, 자신이 가진 것을 정확히 인식하고 활용할 때 비로소 위기를 극복할 수 있음을 말한다. 또한 괴물을 피하거나 외면하지 않고 정면으로 마주할 때, 그 실체가 드러나고 문제 해결의 실마리가 드러난다는 점을 강조한다. 결국 지하국의 대적을 퇴치하는 서사는 영웅이 막강한 괴물을 처치하는 특별한 서사가 아니라, 인간이 삶의 문제를 어떻게 직면하고 극복해 나갈 것인가에 대한 보편적 서사라 할 수 있다. 이 서사를 통해, 우리는 지하국이 두려운 공간이지만, 동시에 성장이 가능한 시험의 장소이며, 그 시험의 해답은 언제나 인간 자신에게 있다는 것을 ㉠알 수 있다.\n7. 윗글에서 추론한 내용으로 가장 적절한 것은? ①지하국 대적 퇴치 서사의 주된 관심사는 사회의 정의 구현이 아니라 인간 자신의 성장에 있다. ②고전 서사에서 주인공은 천상적 존재의 도움이 아니라 현실적 인물의 도움으로 싸움에서 승리한다. ③지하국 대적 퇴치 서사에서 주인공은 괴물을 직접 마주하지 않고 우회적인 방법으로 문제를 해결한다. ④전통적인 세계관은 인간이 사는 현실 세계와 비인간적 존재가 사는 천상 세계의 이원적 구조로 구성된다.",
         "explanation": "주인공이 시련을 겪으며 성장하는 과정에 초점이 있으므로 사회 정의만으로 주제를 설명하기 어렵습니다."
       },
       {
@@ -4198,7 +4198,7 @@ export const archive = [
         "answer": 3,
         "unit": "문맥의미",
         "prompt": "윗글의 문맥상 ㉠의 의미와 가장 가까운 것은?",
-        "text": "[7 ～8] 다음 글을 읽고 물음에 답하시오. 우리의 고전 서사문학에는, 지하세계에 살고 있는 괴물을 물리치는 이야기가 많다. 홍길동전, 김원전과 같은 소설뿐 아니라, 흔히 ‘지하국 대적 퇴치 설화’로 불리는 많은 설화들이 있다. 여기에서 지하국은 단순한 공간적 배경이 아니라, 인간이 살아가며 만나게 되는 위협과 혼란의 세계를 상징한다. 전통적인 세계관에서 지상은 인간이 질서를 이루며 살아가는 현실의 공간이고, 천상은 이상적이고 완성된 세계로 인식된다. 이에 비해 지하세계는 어둡고 음험한 존재들이 머무는 장소로 설정된다. ‘지하국’에 ‘대적’이라는 개념이 합해지면, 그 괴물은 단순한 외부의 적이 아니라 인간이 살면서 마주하는 악, 부정, 부조리 등을 상징한다고 볼 수 있다. 지하국에서의 전투는 한 개인의 문제가 아니라, 인간 모두가 겪어야 할 보편적 과제를 나타낸 것이다. 이 서사에서 중요한 점은, 괴물을 물리치는 행위가 타인을 위한 정의 실현에 앞서 주인공 자신의 성장과 변화를 이룬다는 데 있다. 그렇다면 주인공의 승리의 원인, 성장의 원동력은 무엇인가? 이야기 속 해답은 의외로 소박하다. 주인공은 특별한 물건이나 외부의 도움이 아니라, 자신이 이미 지니고 있던 것으로 괴물을 제압한다. 예컨대 항상 몸에 지녔던 칼집의 가죽이나, 하찮은 풀로 만든 약이 결정적인 역할을 한다. 이는 문제 해결의 열쇠가 외부에 있지 않으며, 자신이 가진 것을 정확히 인식하고 활용할 때 비로소 위기를 극복할 수 있음을 말한다. 또한 괴물을 피하거나 외면하지 않고 정면으로 마주할 때, 그 실체가 드러나고 문제 해결의 실마리가 드러난다는 점을 강조한다. 결국 지하국의 대적을 퇴치하는 서사는 영웅이 막강한 괴물을 처치하는 특별한 서사가 아니라, 인간이 삶의 문제를 어떻게 직면하고 극복해 나갈 것인가에 대한 보편적 서사라 할 수 있다. 이 서사를 통해, 우리는 지하국이 두려운 공간이지만, 동시에 성장이 가능한 시험의 장소이며, 그 시험의 해답은 언제나 인간 자신에게 있다는 것을 ㉠알 수 있다.\n8. 윗글의 문맥상 ㉠의 의미와 가장 가까운 것은? ①자신의 방은 자기가 알아서 청소해야 한다. ②나는 감기에 걸려서 음식 맛을 알 수가 없었다. ③어떤 부모는 자식을 전부로 알아 모든 것을 다 해 준다. ④앞으로 무엇을 해야 하는가를 알기 위해서는 책을 읽어야 한다.",
+        "text": "[7 ～8] 다음 글을 읽고 물음에 답하시오. 우리의 고전 서사문학에는, 지하세계에 살고 있는 괴물을 물리치는 이야기가 많다. 『홍길동전』, 『김원전』과 같은 소설뿐 아니라, 흔히 ‘지하국 대적 퇴치 설화’로 불리는 많은 설화들이 있다. 여기에서 지하국은 단순한 공간적 배경이 아니라, 인간이 살아가며 만나게 되는 위협과 혼란의 세계를 상징한다. 전통적인 세계관에서 지상은 인간이 질서를 이루며 살아가는 현실의 공간이고, 천상은 이상적이고 완성된 세계로 인식된다. 이에 비해 지하세계는 어둡고 음험한 존재들이 머무는 장소로 설정된다. ‘지하국’에 ‘대적’이라는 개념이 합해지면, 그 괴물은 단순한 외부의 적이 아니라 인간이 살면서 마주하는 악, 부정, 부조리 등을 상징한다고 볼 수 있다. 지하국에서의 전투는 한 개인의 문제가 아니라, 인간 모두가 겪어야 할 보편적 과제를 나타낸 것이다. 이 서사에서 중요한 점은, 괴물을 물리치는 행위가 타인을 위한 정의 실현에 앞서 주인공 자신의 성장과 변화를 이룬다는 데 있다. 그렇다면 주인공의 승리의 원인, 성장의 원동력은 무엇인가? 이야기 속 해답은 의외로 소박하다. 주인공은 특별한 물건이나 외부의 도움이 아니라, 자신이 이미 지니고 있던 것으로 괴물을 제압한다. 예컨대 항상 몸에 지녔던 칼집의 가죽이나, 하찮은 풀로 만든 약이 결정적인 역할을 한다. 이는 문제 해결의 열쇠가 외부에 있지 않으며, 자신이 가진 것을 정확히 인식하고 활용할 때 비로소 위기를 극복할 수 있음을 말한다. 또한 괴물을 피하거나 외면하지 않고 정면으로 마주할 때, 그 실체가 드러나고 문제 해결의 실마리가 드러난다는 점을 강조한다. 결국 지하국의 대적을 퇴치하는 서사는 영웅이 막강한 괴물을 처치하는 특별한 서사가 아니라, 인간이 삶의 문제를 어떻게 직면하고 극복해 나갈 것인가에 대한 보편적 서사라 할 수 있다. 이 서사를 통해, 우리는 지하국이 두려운 공간이지만, 동시에 성장이 가능한 시험의 장소이며, 그 시험의 해답은 언제나 인간 자신에게 있다는 것을 ㉠알 수 있다.\n8. 윗글의 문맥상 ㉠의 의미와 가장 가까운 것은? ①자신의 방은 자기가 알아서 청소해야 한다. ②나는 감기에 걸려서 음식 맛을 알 수가 없었다. ③어떤 부모는 자식을 전부로 알아 모든 것을 다 해 준다. ④앞으로 무엇을 해야 하는가를 알기 위해서는 책을 읽어야 한다.",
         "explanation": "앞으로 취할 행동을 파악한다는 뜻에서 책을 읽어 무엇을 해야 하는지 아는 용례와 통합니다."
       },
       {

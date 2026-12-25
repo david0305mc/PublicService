@@ -1,24 +1,12 @@
-const bucket='gongbu-scans-v1';
-export async function saveOffline(pool,onProgress) {
+// The app installs all bundled text at once. Never prefetch the source PDFs.
+export async function checkOffline() {
   if(!navigator.serviceWorker || !window.caches) throw Error('이 브라우저에서는 오프라인 저장을 지원하지 않습니다.');
   const ready=await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(()=>resolve(null),9000))]);
   if(!ready)throw Error('오프라인 준비에 실패했습니다. 온라인에서 새로고침 후 다시 시도하세요.');
-  const cache=await caches.open(bucket);
-  const queue=[...new Set(pool.map(q=>q.image).filter(Boolean))];
-  let done=0,failed=0,total=queue.length;
-  await Promise.all(Array.from({length:4},async()=>{
-    while(queue.length){
-      const url=queue.shift();
-      try{
-        if(!await cache.match(url)){
-          const r=await fetch(url);
-          if(!r.ok||!r.headers.get('content-type')?.startsWith('image/'))throw Error();
-          await cache.put(url,r);
-        }
-        done++;
-      }catch{failed++;}
-      onProgress(done,total,failed);
-    }
-  }));
-  return {done,total,failed};
+  const keys=(await caches.keys()).filter(k=>k.startsWith('gongbu-shell-'));
+  const name=keys.at(-1);
+  const cache=name&&await caches.open(name);
+  if(!cache || !await cache.match('/src/transcript.js') || !await cache.match('/src/data.js')){
+    throw Error('기출 자료를 준비하고 있습니다. 새로고침 후 다시 확인하세요.');
+  }
 }

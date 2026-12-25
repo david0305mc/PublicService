@@ -25,7 +25,12 @@ export function loadLibrary(items,bank) {
     if(!item || typeof item.id!=='string'|| !Array.isArray(item.choiceNotes)) continue;
     const existing=bank.get(item.id);
     if(existing && (existing.revision||0)>=item.revision) continue;
-    if(existing) Object.assign(existing,item);
+    // An older server revision may contain stale scan links and incomplete
+    // extracted text. Only merge editable fields into bundled exam content.
+    if(existing) {
+      const {revision,unit,explanation,choiceNotes,review}=item;
+      Object.assign(existing,{revision,unit,explanation,choiceNotes,review});
+    }
     else { QUESTIONS.push(item); bank.set(item.id,item); }
     notes[item.id]=item.choiceNotes;
   }

@@ -16,7 +16,6 @@ export const scanQuestions = [...papers,...archive].flatMap(paper => {
     number: index + 1,
     options: ['①', '②', '③', '④'],
     questionPdf: `${base}-${subjectId}.pdf`,
-    image: `${base}-${subjectId}-${index + 1}.webp`,
     answerPdf: `${base}-answers.pdf#page=${answerPage}`,
     sourceUrl: notice(qid), answerSourceUrl: notice(aid),
     explanationSource: '공:부 자체 학습 해설 · 출제 당시 기준'

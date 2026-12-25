@@ -1,4 +1,4 @@
-// Strokes are normalized to the problem bounds. Redraw when a scan loads,
+// Strokes are normalized to the problem bounds. Redraw when text reflows,
 // the tablet rotates, or the reader changes the split-screen width.
 let currentMode='scroll';
 let observer;

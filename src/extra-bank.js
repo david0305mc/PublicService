@@ -35,7 +35,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-1.webp",
     "text": "문 1. 맞춤법에 맞는 것만으로 묶은 것은? ① 돌나물, 꼭지점, 페트병, 낚시꾼 ② 흡입량, 구름양, 정답란, 칼럼난 ③ 오뚝이, 싸라기, 법석, 딱다구리 ④ 찻간(車間), 홧병(火病), 셋방(貰房), 곳간(庫間)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -74,7 +73,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-2.webp",
     "text": "문 2. ㉠의 단어와 의미가 같은 것은? 친구에게 줄 선물을 예쁜 포장지에 ㉠싼다. ① 사람들이 안채를 겹겹이 싸고 있다. ② 사람들은 봇짐을 싸고 산길로 향한다. ③ 아이는 몇 권의 책을 싼 보퉁이를 들고 있다. ④ 내일 학교에 가려면 책가방을 미리 싸 두어라.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -113,7 +111,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-3.webp",
     "text": "문 3. 가장 자연스러운 문장은? ① 날씨가 선선해지니 역시 책이 잘 읽힌다. ② 이렇게 어려운 책을 속독으로 읽는 것은 하늘의 별 따기이다. ③ 내가 이 일의 책임자가 되기보다는 직접 찾기로 의견을 모았다. ④ 그는 시화전을 홍보하는 일과 시화전의 진행에 아주 열성적이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -152,7 +149,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-4.webp",
     "text": "문 4. 다음 글의 설명 방식으로 적절하지 않은 것은? 빛 공해란 인공조명의 과도한 빛이나 조명 영역 밖으로 누출되는 빛이 인간의 건강하고 쾌적한 생활을 방해하거나 환경에 피해를 주는 상태를 말한다. 국제 과학 저널인 《사이언스 어드밴스《의 ‘전 세계 빛 공해 지도’에 따르면, 우리나라는 빛 공해가 심각한 국가이다. 빛 공해는 멜라토닌 부족을 초래해 인간에게 수면 부족과 면역력 저하 등의 문제를 유발하고, 농작물의 생산량 저하, 생태계 교란 등의 문제를 일으킨다. ① 빛 공해의 정의를 제시하고 있다. ② 빛 공해의 주요 요인인 인공조명의 누출 원인을 제시하고 있다. ③ 자료를 인용하여 빛 공해가 심각한 국가로 우리나라를 제시하고 있다. ④ 사례를 들어 빛 공해의 악영향을 제시하고 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -191,7 +187,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-5.webp",
     "text": "문 5. ㉠, ㉡의 사례로 옳은 것만을 짝 지은 것은? 용언의 불규칙활용은 크게 ㉠어간만 불규칙하게 바뀌는 부류, ㉡어미만 불규칙하게 바뀌는 부류, 어간과 어미 둘 다 불규칙하게 바뀌는 부류로 나눌 수 있다. ㉠ ㉡ ① 걸음이 빠름 꽃이 노람 ② 잔치를 치름 공부를 함 ③ 라면이 불음 합격을 바람 ④ 우물물을 품 목적지에 이름",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -230,8 +225,7 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-6.webp",
-    "text": "문 6. ㉠〜㉣의 의미로 적절하지 않은 것은? 二月ㅅ 보로매 아으 노피 ㉠현 燈ㅅ블 다호라 萬人 비취실 즈​샷다 아으 動動다리 三月 나며 開​​ 아으 滿春 ​​ 욋고지여 ​​브롤 ㉡즈​​디녀 나샷다 아으 動動다리 四月 아니 ㉢니저 아으 오실셔 곳고리새여 ㉣므슴다 錄事니​​ 녯 나​​ 닛고신뎌 아으 動動다리 －작자 미상, 動動 에서－ ① ㉠은 ‘켠’을 의미한다. ② ㉡은 ‘모습을’을 의미한다. ③ ㉢은 ‘잊어’를 의미한다. ④ ㉣은 ‘무심하구나’를 의미한다.",
+    "text": "문 6. ㉠〜㉣의 의미로 적절하지 않은 것은? 二月ㅅ 보로매 아으 노피 ㉠현 燈ㅅ블 다호라 萬人 비취실 즈ᅀᅵ​샷다 아으 動動다리 三月 나며 開ᄒᆞᆫ​​ 아으 滿春 ᄃᆞᆯ​​ 욋고지여 ᄂᆞ​ᄆᆡ​브롤 ㉡즈ᅀᅳᆯ​​디녀 나샷다 아으 動動다리 四月 아니 ㉢니저 아으 오실셔 곳고리새여 ㉣므슴다 錄事니ᄆᆞᆫ​​ 녯 나ᄅᆞᆯ​​ 닛고신뎌 아으 動動다리 －작자 미상, 動動 에서－ ① ㉠은 ‘켠’을 의미한다. ② ㉡은 ‘모습을’을 의미한다. ③ ㉢은 ‘잊어’를 의미한다. ④ ㉣은 ‘무심하구나’를 의미한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
   {
@@ -269,7 +263,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-7.webp",
     "text": "문 7. 한자 표기가 옳은 것은? ① 그분은 냉혹한 현실(現室)을 잘 견뎌 냈다. ② 첫 손님을 야박(野薄)하게 대해서는 안 된다. ③ 그에게서 타고난 승부 근성(謹性)이 느껴진다. ④ 그는 평소 희망했던 기관에 채용(債用)되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -308,7 +301,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-8.webp",
     "text": "문 8. 다음 토의에 대한 설명으로 적절하지 않은 것은? 사회자: 오늘의 토의 주제는 ‘통일 시대의 남북한 언어가 나아갈 길’입니다. 먼저 최○○ 교수님께서 ‘남북한 언어 차이와 의사소통’이라는 제목으로 발표해 주시겠습니다. 최 교수: 남한과 북한의 말은 비슷하지만 다른 점이 있습니다. 남한과 북한의 어휘 차이가 대표적입니다. 남한과 북한의 어휘 차이를 분석한 결과, …(중략)… 앞으로도 남북한 언어 차이에 대한 연구가 지속 되어야 합니다. 사회자: 이로써 최 교수님의 발표를 마치겠습니다. 다음은 정○○ 박사님의 ‘남북한 언어의 동질성 회복 방안’에 대한 발표가 있겠습니다. 정 박사: 앞으로 통일을 대비해 남북한 언어의 다른 점을 줄여 나가는 노력이 필요합니다. 실제로도 남한과 북한의 학자들로 구성된 ‘겨레말큰사전 편찬위원회’ 에서는 남북한 공통의 사전인 《겨레말큰사전《을 만들며 서로의 차이를 이해하고 받아들이기 위한 노력을 하고 있습니다. …(중략)… 사회자: 그러면 질의응답이 있겠습니다. 시간상 간략하게 질문해 주시기 바랍니다. 청중 A: 두 분의 말씀 잘 들었습니다. 남북한 언어의 차이와 이를 극복하는 방안을 말씀하셨는데요. 그렇다면 통일 시대에 대비한 언어 정책에는 무엇이 있을까요? ① 학술적인 주제에 대해 발표 형식으로 진행되고 있다. ② 사회자는 발표자 간의 이견을 조정하여 의사결정을 유도하고 있다. ③ 발표자는 주제에 대한 자신의 견해를 밝혀 청중에게 정보를 제공하고 있다. ④ 청중 A는 발표자의 발표 내용을 확인하고 주제와 관련된 질문을 하고 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -347,7 +339,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-9.webp",
     "text": "문 9. ㉠～㉣은 ‘공손하게 말하기’에 대한 설명이다. ㉠～㉣을 적용한 B의 대답으로 적절하지 않은 것은? ㉠ 자신을 상대방에게 낮추어 겸손하게 말해야 한다. ㉡ 상대방의 처지를 고려하여 상대방이 부담을 갖지 않도록 말해야 한다. ㉢ 상대방이 관용을 베풀 수 있도록 문제를 자신의 탓으로 돌려 말해야 한다. ㉣ 상대방의 의견에서 동의하는 부분을 찾아 인정해 준 다음에 자신의 의견을 말해야 한다. ① ㉠ A: “이번에 제출한 디자인 시안 정말 멋있었어.” B: “아닙니다. 아직도 여러모로 부족한 부분이 많습니다.” ② ㉡ A: “미안해요. 생각보다 길이 많이 막혀서 늦었어요.” B: “괜찮아요. 쇼핑하면서 기다리니 시간 가는 줄 몰랐어요.” ③ ㉢ A: “혹시 내가 설명한 내용이 이해 가니?” B: “네 목소리가 작아서 내용이 잘 안 들렸는데 다시 한 번 크게 말해 줄래?” ④ ㉣ A: “가원아, 경희 생일 선물로 귀걸이를 사주는 것은 어때?” B: “그거 좋은 생각이네. 하지만 경희의 취향을 우리가 잘 모르니까 귀걸이 대신 책을 선물하는 게 어떨까?”",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -386,7 +377,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-10.webp",
     "text": "문 10. 하버마스의 주장에 부합하는 사례로 가장 적절한 것은? 하버마스는 18세기부터 현대까지 미디어의 등장 배경과 발전 과정을 분석하면서, 공공 영역의 부상과 쇠퇴를 추적했다. 하버마스에게 공공 영역은 일반적 쟁점에 대한 토론과 의견을 형성하는 공공 토론의 민주적 장으로서 역할을 한다. 하버마스는 17세기와 18세기 유럽 도시의 살롱에서 당시의 공공 영역을 찾았다. 비록 소수의 사람들만이 살롱 토론 문화에 참여했으나, 공공 토론을 통해 정치적 문제를 해결 하는 논리를 도입할 수 있었기 때문에 살롱이 초기 민주주의 발전에 중요한 역할을 했다고 그는 주장한다. 적어도 살롱 문화의 원칙에서 공개적 토론을 위한 공공 영역은 각각의 참석자들에게 동등한 자격을 부여했다. 그러나 하버마스에 따르면, 현대 사회에서 민주적 토론은 문화 산업의 발달과 함께 퇴보했다. 대중매체와 대중오락의 보급은 공공 영역이 공허해지는 원인으로 작용했다. 상업적 이해관계는 공공의 이해관계에 우선하게 되었다. 공공 여론은 개방적이고 합리적 토론을 통해서가 아니라 광고에서처럼 조작과 통제를 통해 형성되고 있다. 미디어가 점차 상업화되면서 하버마스가 주장한 대로 공공 영역이 침식당하고 있다. 상업화된 미디어는 광고 수입에 기대어 높은 시청률과 수익을 보장하는 콘텐츠 제작만을 선호하게 되었다. 그 결과 공적 주제에 대한 시민들의 논의와 소통의 장이 줄어들어 결과적으로 공공 영역이 축소되었다. 많은 것을 약속한 미디어는 이제 민주주의 문제의 일부로 변해 버린 것이다. ① 살롱 문화에서 특정 사회 계층에 대한 비판적인 토론은 허용 되지 않았다. ② 인터넷의 발달과 보급은 상업적 광고뿐만 아니라 공익 광고도 증가시켰다. ③ 글로벌 미디어가 발달하더라도 국제 사회의 공공 영역은 공허해지지 않는다. ④ 수익성 위주의 미디어 플랫폼과 콘텐츠가 더 많아지면서 민주적 토론이 감소되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -425,7 +415,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-11.webp",
     "text": "문 11. ㉠〜㉤의 전개 순서로 가장 자연스러운 것은? 폭설, 즉 대설이란 많은 눈이 시간적, 공간적으로 집중되어 내리는 현상을 말한다. ㉠ 그런데 눈은 한 시간 안에 5cm 이상 쌓일 수 있어 순식간에 도심 교통을 마비시키는 위력을 가지고 있다. ㉡ 또한, 경보는 24시간 신적설이 20cm 이상 예상될 때이다. ㉢ 다만, 산지는 24시간 신적설이 30cm 이상 예상될 때 발령된다. ㉣ 이때 대설의 기준으로 주의보는 24시간 새로 쌓인 눈이 5cm 이상이 예상될 때이다. ㉤ 이뿐만 아니라 운송, 유통, 관광, 보험을 비롯한 서비스 업종과 사회 전반에 영향을 미친다. ① ㉠－㉤－㉡－㉢－㉣ ② ㉠－㉣－㉤－㉢－㉡ ③ ㉣－㉡－㉢－㉠－㉤ ④ ㉣－㉠－㉤－㉢－㉡",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -464,7 +453,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-12.webp",
     "text": "문 12. 다음 글의 사례로 적절하지 않은 것은? 인간은 언어를 사용하며 언어는 인간의 사고, 사회, 문화를 반영한다. 인간의 지적 능력이 발달하게 된 것은 바로 언어를 사용하기 때문이다. 언어와 사고는 기본적으로 상호작용을 한다. 둘 중 어느 것이 먼저 발달하고 어떻게 영향을 주는지는 알 수 없다. 그러나 언어와 사고가 서로 깊은 관계를 맺고 있다는 사실은 여러 가지 근거를 통해서 뒷받침된다. ① 영어의 ‘쌀(rice)’에 해당하는 우리말에는 ‘모’, ‘벼’, ‘쌀’, ‘밥’ 등이 있다. ② 어떤 사람은 산도 파랗다고 하고, 물도 파랗다고 하고, 보행 신호의 녹색등도 파랗다고 한다. ③ 일상생활에서 어떠한 사물의 개념은 머릿속에서 맴도는데도 그 명칭을 떠올리지 못할 때가 있다. ④ 우리나라는 수박(watermelon)은 ‘박’의 일종으로 보지만 어떤 나라는 ‘멜론(melon)’에 가까운 것으로 파악한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -503,7 +491,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-13.webp",
     "text": "문 13. 다음 글의 주된 서술 방식은? 변지의가 천 리 길을 마다하지 않고 나를 찾아왔다. 내가 그 뜻을 물었더니, 문장 공부를 하기 위해 나를 찾아왔다고 했다. 때마침 이날 우리 아이들이 나무를 심었기에 그 나무를 가리켜 이렇게 말해 주었다. “사람이 글을 쓰는 것은 나무에 꽃이 피는 것과 같다. 나무를 심는 사람은 가장 먼저 뿌리를 북돋우고 줄기를 바로잡는 일에 힘써야 한다. …(중략)… 나무의 뿌리를 북돋아 주듯 진실한 마음으로 온갖 정성을 쏟고, 줄기를 바로잡듯 부지런히 실천하며 수양하고, 진액이 오르듯 독서에 힘쓰고, 가지와 잎이 돋아나듯 널리 보고 들으며 두루 돌아다녀야 한다. 그렇게 해서 깨달은 것을 헤아려 표현한다면 그것이 바로 좋은 글이요, 사람들이 칭찬을 아끼지 않는 훌륭한 문장이 된다. 이것이야말로 참다운 문장이라고 할 수 있다.” ① 서사 ② 분류 ③ 비유 ④ 대조",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -542,7 +529,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-14.webp",
     "text": "문 14. 다음 글에 대한 이해로 적절하지 않은 것은? 언어마다 고유의 표기 체계가 있는데, 이는 읽기 과정에 영향을 미친다. 알파벳 언어는 표기 체계에 따라 철자 읽기의 명료성 수준이 달라진다. 철자 읽기가 명료하다는 것은 한 글자에 대응되는 소리가 규칙적이어서 글자와 소리의 대응이 거의 일대일이라는 것을 의미한다. 그 예로 이탈리아어와 스페인어가 있다. 이 두 언어의 사용자는 의미를 전혀 모르는 새로운 단어를 발견하더라도 보자마자 정확한 발음을 할 수 있다. 이에 비해 영어는 철자 읽기의 명료성이 낮은 언어이다. 영어는 발음이 아예 나지 않는 묵음과 같은 예외도 많은 편이고 글자에 대응하는 소리도 매우 다양하다. 한편 알파벳 언어를 읽을 때 사용하는 뇌의 부위는 유사 하지만 뇌의 부위에 의존하는 방식에는 차이가 있다. 영어와 이탈리아어를 읽는 사람은 동일하게 좌반구의 읽기 네트워크를 사용한다. 하지만 무의미한 단어를 읽을 때 영어를 읽는 사람은 암기된 단어의 인출과 연관된 뇌 부위에 더 의존하는 반면 이탈리아어를 읽는 사람은 음운 처리에 연관된 뇌 부위에 더 의존한다. 왜냐하면 무의미한 단어를 읽을 때 이탈리아어를 읽는 사람은 규칙적인 음운 처리 규칙을 적용하는 반면에, 영어를 읽는 사람은 암기해 둔 수많은 예외들을 떠올리기 때문이다. ① 알파벳 언어의 철자 읽기는 소리와 표기의 대응과 관련되는데, 각 소리가 지닌 특성은 철자 읽기의 명료성을 판단하는 기준이 된다. ② 영어 사용자는 무의미한 단어를 읽을 때 좌반구의 읽기 네트워크를 활용하면서 암기된 단어의 인출과 연관된 뇌 부위에 더욱 의존한다. ③ 이탈리아어는 소리와 글자의 대응이 규칙적이어서 낯선 단어를 발음할 때 영어에 비해 철자 읽기의 명료성이 높다. ④ 영어는 음운 처리 규칙에 적용되지 않는 예외들이 많아서 스페인어에 비해 소리와 글자의 대응이 덜 규칙적이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -581,8 +567,7 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-15.webp",
-    "text": "문 15. (가) ～(라)에 대한 이해로 적절하지 않은 것은? (가) 반중(盤中) 조홍(早紅)감이 고아도 보이​다 유자 안이라도 품엄즉도 ​다마​​ 품어 가 반기리 업슬새 글노 설워​이​다 (나) 동짓​​ 기나긴 밤을 한 허리를 버혀 내여 춘풍 니불 아래 서리서리 너헛다가 어론 님 오신 날 밤이여든 구뷔구뷔 펴리라 (다) 말 업슨 청산(靑山)이오 태(態) 업슨 유수(流水)로다 갑 업슨 청풍(淸風)이오 님​업슨 명월(明月)이로다 이 중에 병 업슨 이 몸이 분별 업시 늘그리라 (라) 농암(籠巖)에 올라보니 노안(老眼)이 유명(猶明)이로다 인사(人事)이 변​​ 들 산천이​​ 가샐가 암전(巖前)에 모수 모구(某水 某丘)이 어제 본 ​​ ​예라 ① (가)는 고사의 인용을 통해 돌아가신 부모님에 대한 그리움을 표현하고 있다. ② (나)는 의태적 심상을 통해 임에 대한 기다림을 표현하고 있다. ③ (다)는 대구와 반복을 통해 자연에 귀의하려는 의지를 표현하고 있다. ④ (라)는 자연과의 대조를 통해 허약해진 노년의 무력함을 표현하고 있다.",
+    "text": "문 15. (가) ～(라)에 대한 이해로 적절하지 않은 것은? (가) 반중(盤中) 조홍(早紅)감이 고아도 보이ᄂᆞ​다 유자 안이라도 품엄즉도 ᄒᆞ​다마ᄂᆞᆫ​​ 품어 가 반기리 업슬새 글노 설워ᄒᆞ​ᄂᆞ이​다 (나) 동짓ᄃᆞᆯ​​ 기나긴 밤을 한 허리를 버혀 내여 춘풍 니불 아래 서리서리 너헛다가 어론 님 오신 날 밤이여든 구뷔구뷔 펴리라 (다) 말 업슨 청산(靑山)이오 태(態) 업슨 유수(流水)로다 갑 업슨 청풍(淸風)이오 님ᄌᆞ​업슨 명월(明月)이로다 이 중에 병 업슨 이 몸이 분별 업시 늘그리라 (라) 농암(籠巖)에 올라보니 노안(老眼)이 유명(猶明)이로다 인사(人事)이 변ᄒᆞᆫ​​ 들 산천이ᄯᆞᆫ​​ 가샐가 암전(巖前)에 모수 모구(某水 某丘)이 어제 본 ᄃᆞᆺ​​ ᄒᆞ​예라 ① (가)는 고사의 인용을 통해 돌아가신 부모님에 대한 그리움을 표현하고 있다. ② (나)는 의태적 심상을 통해 임에 대한 기다림을 표현하고 있다. ③ (다)는 대구와 반복을 통해 자연에 귀의하려는 의지를 표현하고 있다. ④ (라)는 자연과의 대조를 통해 허약해진 노년의 무력함을 표현하고 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
   {
@@ -620,7 +605,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-16.webp",
     "text": "문 16. 다음 글에 대한 이해로 가장 적절한 것은? 암소의 뿔은 수소의 그것보다도 한층 더 겸허하다. 이 애상적인 뿔이 나를 받을 리 없으니 나는 마음 놓고 그 곁 풀밭에 가 누워도 좋다. 나는 누워서 우선 소를 본다. 소는 잠시 반추를 그치고 나를 응시한다. ‘이 사람의 얼굴이 왜 이리 창백하냐. 아마 병인인가 보다. 내 생명에 위해를 가하려는 거나 아닌지 나는 조심해야 되지.’ 이렇게 소는 속으로 나를 심리하였으리라. 그러나 오 분 후에는 소는 다시 반추를 계속하였다. 소보다도 내가 마음을 놓는다. 소는 식욕의 즐거움조차를 냉대할 수 있는 지상 최대의 권태자다. 얼마나 권태에 지질렸길래 이미 위에 들어간 식물을 다시 게워 그 시큼털털한 반소화물의 미각을 역설적으로 향락하는 체해 보임이리오? 소의 체구가 크면 클수록 그의 권태도 크고 슬프다. 나는 소 앞에 누워 내 세균 같이 사소한 고독을 겸손하면서 나도 사색의 반추는 가능할는지 불가능할는지 몰래 좀 생각해 본다. －이상, 권태 에서－ ① 대상의 행위를 통해 글쓴이의 심리가 투사되고 있다. ② 과거의 삶을 회상하며 글쓴이의 처지를 후회하고 있다. ③ 공간의 이동을 통해 글쓴이의 무료함을 표현하고 있다. ④ 현실에 대한 글쓴이의 불만이 반성적 어조로 표출되고 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -659,7 +643,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-17.webp",
     "text": "문 17. 다음 글에서 ‘황거칠’이 처한 상황에 어울리는 한자 성어로 가장 적절한 것은? 황거칠 씨는 더 참을 수가 없었다. 그는 거의 발작적으로 일어섰다. “이 개 같은 놈들아, 어쩌면 남이 먹는 식수까지 끊으려노?” 그는 미친 듯이 우르르 달려가서 한 인부의 괭이를 억지로 잡아서 저만큼 내동댕이쳤다. …(중략)… 경찰은 발포를－다행히 공포였지만－해서 겨우 군중을 해산시키고, 황거칠 씨와 청년 다섯 명을 연행해 갔다. 물론 강제집행도 일시 중단되었었다. 경찰에 끌려간 사람들은 밤에도 풀려나오지 못했다. 공무집행 방해에다, 산주의 권리행사 방해, 그리고 폭행죄 까지 뒤집어쓰게 되었던 것이다. 그래서 그 이튿날도 풀려 나오질 못했다. 쌍말로 썩어 갔다. 황거칠 씨는 모든 죄를 자기가 안아맡아서 처리하려고 했다. 그러나 그것이 뜻대로 되지 않았다. 면회를 오는 가족들의 걱정스런 얼굴을 보자, 황거칠 씨는 가슴이 아팠다. 그는 만부득이 담당 경사의 타협안에 도장을 찍기로 했다. 석방의 조건으로서, 다시는 강제집행을 방해하지 않겠다는 각서였다. 이리하여 황거칠 씨는 애써 만든 산수도를 포기하게 되고 ‘마삿등’은 한때 도로 물 없는 지대가 되고 말았다. －김정한, 산거족 에서－ ① 同病相憐 ② 束手無策 ③ 自家撞着 ④ 輾轉反側",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -698,7 +681,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-18.webp",
     "text": "문 18. 다음 글의 특징으로 가장 적절한 것은? 살아가노라면 가슴 아픈 일 한두 가지겠는가 깊은 곳에 뿌리를 감추고 흔들리지 않는 자기를 사는 나무처럼 그걸 사는 거다 봄, 여름, 가을, 긴 겨울을 높은 곳으로 보다 높은 곳으로, 쉬임 없이 한결같이 사노라면 가슴 상하는 일 한두 가지겠는가 －조병화, 나무의 철학 － ① 문답법을 통해 과거의 삶을 반추하고 있다. ② 반어적 표현을 활용하여 슬픔의 정서를 나타내고 있다. ③ 사물을 의인화하여 현실을 목가적으로 보여 주고 있다. ④ 설의적 표현을 활용하여 삶의 깨달음을 강조하고 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -737,7 +719,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-19.webp",
     "text": "문 19. ㉠에 들어갈 말로 가장 적절한 것은? 한 민족이 지닌 문화재는 그 민족 역사의 누적일 뿐 아니라 그 누적된 민족사의 정수로서 이루어진 혼의 상징이니, 진실로 살아 있는 민족적 신상(神像)은 이를 두고 달리 없을 것이다. 더구나 국보로 선정된 문화재는 우리 민족의 성력(誠力)과 정혼(精魂)의 결정으로 그 우수한 질과 희귀한 양에서 무비(無比)의 보(寶)가 된 자이다. 그러므로 국보 문화재는 곧 민족 전체의 것이요, 민족을 결속하는 정신적 유대로서 민족의 힘의 원천이라 할 것이다. 로마는 하루아침에 만들어지지 않는다는 말도 그 과거 문화의 존귀함을 말하는 것이요, ( ㉠ )는 말도 국보 문화재가 얼마나 힘 있는가를 밝힌 예증이 된다. ① 구르는 돌에는 이끼가 끼지 않는다 ② 지식은 나눌 수 있지만 지혜는 나눌 수 없다 ③ 사람은 겪어 보아야 알고 물은 건너 보아야 안다 ④ 그 무엇을 내놓는다고 해도 셰익스피어와는 바꾸지 않는다",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -776,7 +757,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-korean-20.webp",
     "text": "문 20. 다음 글에서 추론한 내용으로 적절하지 않은 것은? 과학의 개념은 분류 개념, 비교 개념, 정량 개념으로 구분할 수 있다. 식물학과 동물학의 종, 속, 목처럼 분명한 경계를 가지고 대상들을 분류하는 개념들이 분류 개념이다. 어린이들이 맨 처음에 배우는 단어인 ‘사과’, ‘개’, ‘나무’ 같은 것 역시 분류 개념인데, 하위 개념으로 분류할수록 그 대상에 대한 정보가 더 많이 전달된다. 또한, 현실 세계에 적용 대상이 하나도 없는 분류 개념도 있을 수 있다. 예를 들어 ‘유니콘’이라는 개념은 ‘이마에 뿔이 달린 말의 일종임’ 같은 분명한 정의가 있기에 ‘유니콘’은 분류 개념으로 인정되는 것이다. ‘더 무거움’, ‘더 짧음’ 등과 같은 비교 개념은 분류 개념보다 설명에 있어서 정보 전달에 더 효과적이다. 이것은 분류 개념처럼 자연의 사실에 적용되어야 하지만, 분류 개념과 달리 논리적 관계도 반드시 성립해야 한다. 예를 들면, 대상 A의 무게가 대상 B의 무게보다 더 무겁다면, 대상 B의 무게가 대상 A의 무게보다 더 무겁다고 말할 수 없는 것처럼 ‘더 무거움’ 같은 비교 개념은 논리적 관계를 반드시 따라야 한다. 마지막으로 정량 개념은 비교 개념으로부터 발전된 것인데, 이것은 자연의 사실로부터 파악할 수 있는 물리량을 측정함 으로써 만들어진다. 물리량을 측정하기 위해서는 몇 가지 규칙이 필요한데, 그 규칙에는 두 물리량의 크기를 비교하는 경험적 규칙과 물리량의 측정 단위를 정하는 규칙 등이 포함된다. 이러한 정량 개념은 자연에 의해서 주어지는 것이 아니라 우리가 자연현상에 수를 적용하는 과정에서 생겨나는 것이다. 정량 개념은 과학의 언어를 수많은 비교 개념 대신 수를 사용할 수 있게 하여 과학 발전의 기초가 되었다. ① ‘호랑나비’는 ‘나비’와 동일한 종에 속하지만, 나비에 비해 정보량이 적다. ② ‘용(龍)’은 현실 세계에 적용할 수 있는 지시물이 없더라도 분류 개념으로 인정된다. ③ ‘꽃’이나 ‘고양이’와 같은 개념은 논리적 관계를 따라야 하는 것은 아니기 때문에 비교 개념에 포함되지 않는다. ④ 물리량을 측정할 수 있는 ‘cm’나 ‘kg’과 같은 측정 단위는 자연현상에 수를 적용할 수 있게 해 주었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -815,7 +795,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-1.webp",
     "text": "※ 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1.～문 3.]\n문 1. Privacy as a social practice shapes individual behavior in conjunction with other social practices and is therefore central to social life. ① in combination with ② in comparison with ③ in place of ④ in case of",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -854,7 +833,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-2.webp",
     "text": "※ 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1.～문 3.]\n문 2. The influence of Jazz has been so pervasive that most popular music owes its stylistic roots to jazz. ① deceptive ② ubiquitous ③ persuasive ④ disastrous",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -893,7 +871,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-3.webp",
     "text": "※ 밑줄 친 부분의 의미와 가장 가까운 것을 고르시오. [문 1.～문 3.]\n문 3. This novel is about the vexed parents of an unruly teenager who quits school to start a business. ① callous ② annoyed ③ reputable ④ confident",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -932,7 +909,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-4.webp",
     "text": "문 4. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은? A group of young demonstrators attempted to _________ the police station. ① line up ② give out ③ carry on ④ break into",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -971,7 +947,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-5.webp",
     "text": "문 5. 다음 글의 내용과 일치하는 것은? The most notorious case of imported labor is of course the Atlantic slave trade, which brought as many as ten million enslaved Africans to the New World to work the plantations. But although the Europeans may have practiced slavery on the largest scale, they were by no means the only people to bring slaves into their communities: earlier, the ancient Egyptians used slave labor to build their pyramids, early Arab explorers were often also slave traders, and Arabic slavery continued into the twentieth century and indeed still continues in a few places. In the Americas some native tribes enslaved members of other tribes, and slavery was also an institution in many African nations, especially before the colonial period. ① African laborers voluntarily moved to the New World. ② Europeans were the first people to use slave labor. ③ Arabic slavery no longer exists in any form. ④ Slavery existed even in African countries.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1010,7 +985,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-6.webp",
     "text": "문 6. 어법상 옳은 것은? ① This guide book tells you where should you visit in Hong Kong. ② I was born in Taiwan, but I have lived in Korea since I started work. ③ The novel was so excited that I lost track of time and missed the bus. ④ It’s not surprising that book stores don’t carry newspapers any more, doesn’t it?",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1049,7 +1023,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-7.webp",
     "text": "문 7. 다음 글의 제목으로 가장 적절한 것은? Warming temperatures and loss of oxygen in the sea will shrink hundreds of fish species―from tunas and groupers to salmon, thresher sharks, haddock and cod―even more than previously thought, a new study concludes. Because warmer seas speed up their metabolisms, fish, squid and other water- breathing creatures will need to draw more oxygen from the ocean. At the same time, warming seas are already reducing the availability of oxygen in many parts of the sea. A pair of University of British Columbia scientists argue that since the bodies of fish grow faster than their gills, these animals eventually will reach a point where they can’t get enough oxygen to sustain normal growth. “What we found was that the body size of fish decreases by 20 to 30 percent for every 1 degree Celsius increase in water temperature,” says author William Cheung. ① Fish Now Grow Faster than Ever ② Oxygen’s Impact on Ocean Temperatures ③ Climate Change May Shrink the World’s Fish ④ How Sea Creatures Survive with Low Metabolism",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1088,7 +1061,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-8.webp",
     "text": "문 8. 밑줄 친 부분 중 어법상 옳지 않은 것은? Urban agriculture (UA) has long been dismissed as a fringe activity that has no place in cities; however, its potential is beginning to ①be realized. In fact, UA is about food self-reliance: it involves ②creating work and is a reaction to food insecurity, particularly for the poor. Contrary to ③which many believe, UA is found in every city, where it is sometimes hidden, sometimes obvious. If one looks carefully, few spaces in a major city are unused. Valuable vacant land rarely sits idle and is often taken over―either formally, or informally―and made ④productive.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1127,7 +1099,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-9.webp",
     "text": "문 9. 주어진 문장이 들어갈 위치로 가장 적절한 것은? For example, the state archives of New Jersey hold more than 30,000 cubic feet of paper and 25,000 reels of microfilm. Archives are a treasure trove of material: from audio to video to newspapers, magazines and printed material―which makes them indispensable to any History Detective investigation. While libraries and archives may appear the same, the differences are important. ( ① ) An archive collection is almost always made up of primary sources, while a library contains secondary sources. ( ② ) To learn more about the Korean War, you’d go to a library for a history book. If you wanted to read the government papers, or letters written by Korean War soldiers, you’d go to an archive. ( ③ ) If you’re searching for information, chances are there’s an archive out there for you. Many state and local archives store public records―which are an amazing, diverse resource. ( ④ ) An online search of your state’s archives will quickly show you they contain much more than just the minutes of the legislature―there are detailed land grant information to be found, old town maps, criminal records and oddities such as peddler license applications. ※ treasure trove: 귀중한 발굴물(수집물) ※ land grant: (대학․철도 등을 위해) 정부가 주는 땅",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1166,7 +1137,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-10.webp",
     "text": "문 10. 다음 글의 흐름상 가장 어색한 문장은? The term burnout refers to a “wearing out” from the pressures of work. Burnout is a chronic condition that results as daily work stressors take their toll on employees. ①The most widely adopted conceptualization of burnout has been developed by Maslach and her colleagues in their studies of human service workers. Maslach sees burnout as consisting of three interrelated dimensions. The first dimension―emotional exhaustion―is really the core of the burnout phenomenon. ②Workers suffer from emotional exhaustion when they feel fatigued, frustrated, used up, or unable to face another day on the job. The second dimension of burnout is a lack of personal accomplishment. ③This aspect of the burnout phenomenon refers to workers who see themselves as failures, incapable of effectively accomplishing job requirements. ④Emotional labor workers enter their occupation highly motivated although they are physically exhausted. The third dimension of burnout is depersonalization. This dimension is relevant only to workers who must communicate interpersonally with others (e.g. clients, patients, students) as part of the job.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1205,7 +1175,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-11.webp",
     "text": "※ 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 11.～문 12.]\n문 11. A: Were you here last night? B: Yes. I worked the closing shift. Why? A: The kitchen was a mess this morning. There was food spattered on the stove, and the ice trays were not in the freezer. B: I guess I forgot to go over the cleaning checklist. A: You know how important a clean kitchen is. B: I’m sorry. _________________________ ① I won’t let it happen again. ② Would you like your bill now? ③ That’s why I forgot it yesterday. ④ I’ll make sure you get the right order.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1244,7 +1213,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-12.webp",
     "text": "※ 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 11.～문 12.]\n문 12. A: Have you taken anything for your cold? B: No, I just blow my nose a lot. A: Have you tried nose spray? B: _________________________________ A: It works great. B: No, thanks. I don’t like to put anything in my nose, so I’ve never used it. ① Yes, but it didn’t help. ② No, I don’t like nose spray. ③ No, the pharmacy was closed. ④ Yeah, how much should I use?",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1283,7 +1251,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-13.webp",
     "text": "문 13. 다음 글의 내용과 일치하지 않는 것은? Deserts cover more than one-fifth of the Earth’s land area, and they are found on every continent. A place that receives less than 25 centimeters (10 inches) of rain per year is considered a desert. Deserts are part of a wider class of regions called drylands. These areas exist under a “moisture deficit,” which means they can frequently lose more moisture through evaporation than they receive from annual precipitation. Despite the common conceptions of deserts as hot, there are cold deserts as well. The largest hot desert in the world, northern Africa’s Sahara, reaches temperatures of up to 50 degrees Celsius (122 degrees Fahrenheit) during the day. But some deserts are always cold, like the Gobi Desert in Asia and the polar deserts of the Antarctic and Arctic, which are the world’s largest. Others are mountainous. Only about 20 percent of deserts are covered by sand. The driest deserts, such as Chile’s Atacama Desert, have parts that receive less than two millimeters (0.08 inches) of precipitation a year. Such environments are so harsh and otherworldly that scientists have even studied them for clues about life on Mars. On the other hand, every few years, an unusually rainy period can produce “super blooms,” where even the Atacama becomes blanketed in wildflowers. ① There is at least one desert on each continent. ② The Sahara is the world’s largest hot desert. ③ The Gobi Desert is categorized as a cold desert. ④ The Atacama Desert is one of the rainiest deserts.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1322,7 +1289,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-14.webp",
     "text": "※ 우리말을 영어로 가장 잘 옮긴 것을 고르시오. [문 14. ～문 15.]\n문 14. ① 나는 너의 답장을 가능한 한 빨리 받기를 고대한다. → I look forward to receive your reply as soon as possible. ② 그는 내가 일을 열심히 했기 때문에 월급을 올려 주겠다고 말했다. → He said he would rise my salary because I worked hard. ③ 그의 스마트 도시 계획은 고려할 만했다. → His plan for the smart city was worth considered. ④ Cindy는 피아노 치는 것을 매우 좋아했고 그녀의 아들도 그랬다. → Cindy loved playing the piano, and so did her son.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1361,7 +1327,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-15.webp",
     "text": "※ 우리말을 영어로 가장 잘 옮긴 것을 고르시오. [문 14. ～문 15.]\n문 15. ① 당신이 부자일지라도 당신은 진실한 친구들을 살 수는 없다. → Rich as if you may be, you can’t buy sincere friends. ② 그것은 너무나 아름다운 유성 폭풍이어서 우리는 밤새 그것을 보았다. → It was such a beautiful meteor storm that we watched it all night. ③ 학위가 없는 것이 그녀의 성공을 방해했다. → Her lack of a degree kept her advancing. ④ 그는 사형이 폐지되어야 하는지 아닌지에 대한 에세이를 써야 한다. → He has to write an essay on if or not the death penalty should be abolished.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1400,7 +1365,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-16.webp",
     "text": "※ 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 16.～문 17.]\n문 16. Social media, magazines and shop windows bombard people daily with things to buy, and British consumers are buying more clothes and shoes than ever before. Online shopping means it is easy for customers to buy without thinking, while major brands offer such cheap clothes that they can be treated like disposable items―worn two or three times and then thrown away. In Britain, the average person spends more than ￡1,000 on new clothes a year, which is around four percent of their income. That might not sound like much, but that figure hides two far more worrying trends for society and for the environment. First, a lot of that consumer spending is via credit cards. British people currently owe approximately ￡670 per adult to credit card companies. That’s 66 percent of the average wardrobe budget. Also, not only are people spending money they don’t have, they’re using it to buy things __________________. Britain throws away 300,000 tons of clothing a year, most of which goes into landfill sites. ① they don’t need ② that are daily necessities ③ that will be soon recycled ④ they can hand down to others",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1439,7 +1403,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-17.webp",
     "text": "※ 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오. [문 16.～문 17.]\n문 17. Excellence is the absolute prerequisite in fine dining because the prices charged are necessarily high. An operator may do everything possible to make the restaurant efficient, but the guests still expect careful, personal service: food prepared to order by highly skilled chefs and delivered by expert servers. Because this service is, quite literally, manual labor, only marginal improvements in productivity are possible. For example, a cook, server, or bartender can move only so much faster before she or he reaches the limits of human performance. Thus, only moderate savings are possible through improved efficiency, which makes an escalation of prices _______. (It is an axiom of economics that as prices rise, consumers become more discriminating.) Thus, the clientele of the fine-dining restaurant expects, demands, and is willing to pay for excellence. ① ludicrous ② inevitable ③ preposterous ④ inconceivable",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1478,7 +1441,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-18.webp",
     "text": "문 18. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은? To be sure, human language stands out from the decidedly restricted vocalizations of monkeys and apes. Moreover, it exhibits a degree of sophistication that far exceeds any other form of animal communication. (A) That said, many species, while falling far short of human language, do nevertheless exhibit impressively complex communication systems in natural settings. (B) And they can be taught far more complex systems in artificial contexts, as when raised alongside humans. (C) Even our closest primate cousins seem incapable of acquiring anything more than a rudimentary communicative system, even after intensive training over several years. The complexity that is language is surely a species-specific trait. ① (A)－(B) －(C) ② (B) －(C)－(A) ③ (C) －(A) －(B) ④ (C) －(B)－(A)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1517,7 +1479,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-19.webp",
     "text": "문 19. 다음 글의 주제로 가장 적절한 것은? During the late twentieth century socialism was on the retreat both in the West and in large areas of the developing world. During this new phase in the evolution of market capitalism, global trading patterns became increasingly interlinked, and advances in information technology meant that deregulated financial markets could shift massive flows of capital across national boundaries within seconds. ‘Globalization’ boosted trade, encouraged productivity gains and lowered prices, but critics alleged that it exploited the low-paid, was indifferent to environmental concerns and subjected the Third World to a monopolistic form of capitalism. Many radicals within Western societies who wished to protest against this process joined voluntary bodies, charities and other non-governmental organizations, rather than the marginalized political parties of the left. The environmental movement itself grew out of the recognition that the world was interconnected, and an angry, if diffuse, international coalition of interests emerged. ① The affirmative phenomena of globalization in the developing world in the past ② The decline of socialism and the emergence of capitalism in the twentieth century ③ The conflict between the global capital market and the political organizations of the left ④ The exploitative characteristics of global capitalism and diverse social reactions against it",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1556,7 +1517,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-english-20.webp",
     "text": "문 20. 다음 글에 나타난 Johnbull의 심경으로 가장 적절한 것은? In the blazing midday sun, the yellow egg-shaped rock stood out from a pile of recently unearthed gravel. Out of curiosity, sixteen-year-old miner Komba Johnbull picked it up and fingered its flat, pyramidal planes. Johnbull had never seen a diamond before, but he knew enough to understand that even a big find would be no larger than his thumbnail. Still, the rock was unusual enough to merit a second opinion. Sheepishly, he brought it over to one of the more experienced miners working the muddy gash deep in the jungle. The pit boss’s eyes widened when he saw the stone. “Put it in your pocket,” he whispered. “Keep digging.” The older miner warned that it could be dangerous if anyone thought they had found something big. So Johnbull kept shoveling gravel until nightfall, pausing occasionally to grip the heavy stone in his fist. Could it be? ① thrilled and excited ② painful and distressed ③ arrogant and convinced ④ detached and indifferent",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1595,7 +1555,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-1.webp",
     "text": "문 1. 행정법의 법원(法源)에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 지방자치단체가 제정한 조례가 헌법에 의하여 체결․공포된 조약에 위반되는 경우 그 조례는 효력이 없다. ② 행정소송에 관하여 행정소송법 에 특별한 규정이 없는 사항에 대하여는 법원조직법 과 민사소송법 및 민사집행법 의 규정을 준용한다. ③ 평등원칙은 일체의 차별적 대우를 부정하는 절대적 평등을 의미하는 것이 아니라 입법과 법의 적용에 있어서 합리적인 근거가 없는 차별을 배제하는 상대적 평등을 뜻한다. ④ 개정 법령이 기존의 사실 또는 법률관계를 적용대상으로 하면서 국민의 재산권과 관련하여 종전보다 불리한 법률효과를 규정하고 있는 경우, 그러한 사실 또는 법률관계가 개정 법률이 시행되기 이전에 이미 완성 또는 종결된 것이 아니라면 소급입법금지원칙에 위반된다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1634,7 +1593,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-2.webp",
     "text": "문 2. 행정법의 일반원칙에 관련된 다음의 설명 중 옳은 것은? (다툼이 있는 경우 판례에 의함) ① 국가가 국민의 생명․신체의 안전에 대한 보호의무를 다하지 않았는지 여부를 헌법재판소가 심사할 때에는 국가가 이를 보호하기 위하여 적어도 적절하고 효율적인 최소한의 보호조치를 취하였는가 하는 ‘과소보호 금지원칙’의 위반 여부를 기준으로 삼는다. ② 행정청이 조합설립추진위원회의 설립승인 심사에서 위법한 행정처분을 한 선례가 있는 경우에는, 행정청에 대해 자기구속력을 갖게 되어 이후에도 그러한 기준에 따라야 한다. ③ 공무원 임용신청 당시 잘못 기재된 호적상 출생연월일을 생년월일로 기재하고, 임용 후 36년 동안 이의를 제기하지 않다가, 정년을 1년 3개월 앞두고 정정된 출생연월일을 기준으로 정년연장을 요구하는 것은 신의성실의 원칙에 반한다. ④ 일반적으로 행정청이 폐기물처리업 사업계획에 대한 적정 통보를 한 경우 이는 토지에 대한 형질변경신청을 허가하는 취지의 공적 견해표명까지도 포함한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1673,7 +1631,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-3.webp",
     "text": "문 3. 행정행위의 부관에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ① 행정처분과 부관 사이에 실제적 관련성이 있다고 볼 수 없는 경우, 공무원이 공법상의 제한을 회피할 목적으로 행정처분의 상대방과 사이에 사법상 계약을 체결하는 형식을 취하였더라도 법치행정의 원리에 반하는 것으로서 위법하다고 볼 수 없다. ② 처분 당시 법령을 기준으로 처분에 부가된 부담이 적법 하였더라도, 처분 후 부담의 전제가 된 주된 행정처분의 근거 법령이 개정됨으로써 행정청이 더이상 부관을 붙일 수 없게 되었다면 그때부터 부담의 효력은 소멸한다. ③ 부담의 이행으로서 하게 된 사법상 매매 등의 법률행위는 부담을 붙인 행정처분과는 별개의 법률행위이므로, 그 부담의 불가쟁력의 문제와는 별도로 법률행위가 사회질서 위반이나 강행규정에 위반되는지 여부 등을 따져보아 그 법률행위의 유효 여부를 판단하여야 한다. ④ 허가에 붙은 기한이 그 허가된 사업의 성질상 부당하게 짧아서 이 기한이 허가 자체의 존속기간이 아니라 허가조건의 존속기간 으로 해석되는 경우에는 허가 여부의 재량권을 가진 행정청은 허가조건의 개정만을 고려할 수 있고, 그 후 당초의 기한이 상당 기간 연장되어 그 기한이 부당하게 짧은 경우에 해당하지 않게 된 때라도 더 이상의 기간연장을 불허가할 수는 없다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1712,7 +1669,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-4.webp",
     "text": "문 4. 정보공개에 대한 판례의 입장으로 옳지 않은 것은? ① 국민의 알 권리의 내용에는 일반 국민 누구나 국가에 대하여 보유․관리하고 있는 정보의 공개를 청구할 수 있는 이른바 일반적인 정보공개청구권이 포함된다. ② 정보공개청구권은 법률상 보호되는 구체적인 권리이므로 청구인이 공공기관에 대하여 정보공개를 청구하였다가 거부 처분을 받은 것 자체가 법률상 이익의 침해에 해당한다. ③ 공공기관의 정보공개에 관한 법률 상 공개청구의 대상이 되는 정보란 공공기관이 직무상 작성 또는 취득하여 현재 보유․ 관리하고 있는 원본인 문서만을 의미한다. ④ 정보공개가 신청된 정보를 공공기관이 보유․관리하고 있지 아니한 경우에는 특별한 사정이 없는 한 정보공개거부처분의 취소를 구할 법률상의 이익이 없다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1751,7 +1707,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-5.webp",
     "text": "문 5. 공법상 계약에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 행정청이 자신과 상대방 사이의 법률관계를 일방적인 의사표시로 종료시켰다고 하더라도 곧바로 그 의사표시가 행정청으로서 공권력을 행사하여 행하는 행정처분이라고 단정할 수는 없고, 관계 법령이 상대방의 법률관계에 관하여 구체적으로 어떻게 규정하고 있는지에 따라 개별적으로 판단하여야 한다. ② 채용계약상 특별한 약정이 없는 한, 지방계약직공무원에 대하여 지방공무원법 , 지방공무원 징계 및 소청 규정 에 정한 징계절차에 의하지 않고서는 보수를 삭감할 수 없다. ③ 중소기업 정보화지원사업에 대한 지원금출연협약의 해지 및 환수통보는 공법상 계약에 따른 의사표시가 아니라 행정청이 우월한 지위에서 행하는 공권력의 행사로서 행정처분이다. ④ 계약직공무원 채용계약해지는 국가 또는 지방자치단체가 대등한 지위에서 행하는 의사표시로서 처분이 아니므로 행정 절차법 에 의하여 근거와 이유를 제시하여야 하는 것은 아니다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1790,7 +1745,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-6.webp",
     "text": "문 6. 인․허가 의제에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 주택건설사업계획 승인권자가 구 주택법 에 따라 도시․군관리 계획 결정권자와 협의를 거쳐 관계 주택건설사업계획을 승인하면 도시․군관리계획결정이 이루어진 것으로 의제되고, 이러한 협의 절차와 별도로 국토의 계획 및 이용에 관한 법률 등에서 정한 도시․군관리계획 입안을 위한 주민 의견청취 절차를 거칠 필요는 없다. ② 건축물의 건축이 국토의 계획 및 이용에 관한 법률 상 개발 행위에 해당할 경우 그 건축의 허가권자는 국토계획법령의 개발행위허가기준을 확인하여야 하므로, 국토계획법상 건축물의 건축에 관한 개발행위허가가 의제되는 건축허가신청이 국토 계획법령이 정한 개발행위허가기준에 부합하지 아니하면 허가권자로서는 이를 거부할 수 있다. ③ 건축법 에서 관련 인․허가 의제 제도를 둔 취지는 인․허가 의제사항 관련 법률에 따른 각각의 인․허가 요건에 관한 일체의 심사를 배제하려는 것이 아니다. ④ 주택건설사업계획 승인처분에 따라 의제된 인․허가가 위법함을 다투고자 하는 이해관계인은, 주택건설사업계획 승인처분의 취소를 구해야지 의제된 인․허가의 취소를 구해서는 아니되며, 의제된 인․허가는 주택건설사업계획 승인처분과 별도로 항고소송의 대상이 되는 처분에 해당하지 않는다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1829,7 +1783,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-7.webp",
     "text": "문 7. 행정심판법 상 행정심판위원회가 취소심판의 청구가 이유가 있다고 인정하는 경우에 행할 수 있는 재결에 해당하지 않는 것은? ① 처분을 취소하는 재결 ② 처분을 할 것을 명하는 재결 ③ 처분을 다른 처분으로 변경하는 재결 ④ 처분을 다른 처분으로 변경할 것을 명하는 재결",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1868,7 +1821,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-8.webp",
     "text": "문 8. 국가배상법 상 공무원의 위법한 직무행위로 인한 손해배상에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ① 일반적으로 공무원이 필요한 지식을 갖추지 못하고 법규의 해석을 그르쳐 행정처분을 하였다면 그가 법률전문가가 아닌 행정직공무원이라고 하여 과실이 없다고는 할 수 없다. ② 국가배상의 요건인 ‘공무원의 직무’에는 국가나 지방자치단체의 비권력적 작용과 사경제 주체로서 하는 작용이 포함된다. ③ 손해배상책임을 묻기 위해서는 가해 공무원을 특정하여야 한다. ④ 국가가 가해 공무원에 대하여 구상권을 행사하는 경우 국가가 배상한 배상액 전액에 대하여 구상권을 행사하여야 한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1907,7 +1859,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-9.webp",
     "text": "문 9. 행정행위에 대한 설명으로 옳은 것만을 모두 고르면? (다툼이 있는 경우 판례에 의함) ㄱ. 행정의사가 외부에 표시되어 행정청이 자유롭게 취소․ 철회할 수 없는 구속을 받게 되는 시점에 처분이 성립하고, 그 성립 여부는 행정청이 행정의사를 공식적인 방법으로 외부에 표시하였는지를 기준으로 판단해야 한다. ㄴ. 구 공중위생관리법 상 공중위생영업에 대하여 영업을 정지할 위법사유가 있다면, 관할 행정청은 그 영업이 양도․양수되었다 하더라도 양수인에 대하여 영업정지 처분을 할 수 있다. ㄷ. 도시 및 주거환경정비법 상 주택재건축조합에 대해 조합설립 인가처분이 행하여진 후에는, 조합설립결의의 하자를 이유로 조합설립의 무효를 주장하려면 조합설립 인가처분의 취소 또는 무효확인을 구하는 소송으로 다투어야 하며, 따로 조합설립결의의 하자를 다투는 확인의 소를 제기할 수 없다. ㄹ. 공정거래위원회가 부당한 공동행위를 한 사업자들 중 자진신고자에 대하여 구 독점규제 및 공정거래에 관한 법령에 따라 과징금 부과처분(선행처분)을 한 뒤, 다시 자진신고자에 대한 사건을 분리하여 자진신고를 이유로 과징금 감면처분(후행처분)을 한 경우라도 선행처분의 취소를 구하는 소는 적법하다. ① ㄴ, ㄷ ② ㄱ, ㄴ, ㄷ ③ ㄱ, ㄴ, ㄹ ④ ㄱ, ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1946,7 +1897,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-10.webp",
     "text": "문 10. 행정계획에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 구 도시계획법 상 도시기본계획은 도시의 기본적인 공간구조와 장기발전방향을 제시하는 종합계획으로서 도시계획입안의 지침이 되므로 일반 국민에 대한 직접적인 구속력은 없다. ② 장래 일정한 기간 내에 관계 법령이 규정하는 시설 등을 갖추어 일정한 행정처분을 구하는 신청을 할 수 있는 법률상 지위에 있는 자의 국토이용계획변경신청을 거부하는 것이 실질적으로 당해 행정처분 자체를 거부하는 결과가 되는 경우 라도, 구 국토이용관리법 상 주민이 국토이용계획의 변경에 대하여 신청을 할 수 있다는 규정이 없으므로 그 신청인에게 국토이용계획변경을 신청할 권리가 인정된다고 볼 수 없다. ③ 구속력 없는 행정계획안이나 행정지침이라도 국민의 기본권에 직접적으로 영향을 끼치고 법령의 뒷받침에 의하여 그대로 실시될 것이 틀림없을 것으로 예상되는 때에는 예외적으로 헌법소원의 대상이 된다. ④ 도시계획의 결정․변경 등에 대한 권한행정청은 이미 도시계획이 결정․고시된 지역에 대하여도 다른 내용의 도시계획을 결정․ 고시할 수 있고, 이 때에 후행 도시계획에 선행 도시계획과 양립할 수 없는 내용이 포함되어 있다면 특별한 사정이 없는 한 선행 도시계획은 후행 도시계획과 같은 내용으로 변경된다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1985,7 +1935,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-11.webp",
     "text": "문 11. 행정대집행법 상 대집행과 이행강제금에 대한 甲과 乙의 대화 중 乙의 답변이 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 甲: 행정대집행의 절차가 인정되는 경우에도 행정청이 민사상 강제집행수단을 이용할 수 있나요? 乙: 행정대집행의 절차가 인정되어 실현할 수 있는 경우에는 따로 민사소송의 방법을 이용할 수 없습니다. ② 甲: 대집행의 적용대상은 무엇인가요? 乙: 대집행은 공법상 대체적 작위의무의 불이행이 있는 경우에 행할 수 있습니다. ③ 甲: 행정청은 대집행의 대상이 될 수 있는 것에 대하여 이행 강제금을 부과할 수도 있나요? 乙: 행정청은 개별사건에 있어서 위법건축물에 대하여 대집행과 이행강제금을 선택적으로 활용할 수 있습니다. ④ 甲: 만약 이행강제금을 부과받은 사람이 사망하였다면 이행 강제금의 납부의무는 상속인에게 승계되나요? 乙: 이행강제금의 납부의무는 상속의 대상이 되므로, 상속인이 납부의무를 승계합니다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2024,7 +1973,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-12.webp",
     "text": "문 12. 행정의 실효성 확보수단의 예와 그 법적 성질의 연결이 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 건축법 에 따른 이행강제금의 부과－집행벌 ② 식품위생법 에 따른 영업소 폐쇄－직접강제 ③ 공유재산 및 물품 관리법 에 따른 공유재산 원상복구명령의 강제적 이행－즉시강제 ④ 부동산등기 특별조치법 에 따른 과태료의 부과－행정벌",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2063,7 +2011,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-13.webp",
     "text": "문 13. 행정상 즉시강제에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 행정상 즉시강제는 국민의 권리침해를 필연적으로 수반하므로, 이에 대해서는 항상 영장주의가 적용된다. ② 행정상 즉시강제는 직접강제와는 달리 행정상 강제집행에 해당하지 않는다. ③ 구 음반․비디오물 및 게임물에 관한 법률 상 불법게임물에 대한 수거 및 폐기 조치는 행정상 즉시강제에 해당한다. ④ 다른 수단으로는 행정목적을 달성할 수 없는 경우에만 허용되며, 이 경우에도 최소한으로만 실시하여야 한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2102,7 +2049,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-14.webp",
     "text": "문 14. 개인정보의 보호에 대한 판례의 설명으로 옳은 것만을 모두 고르면? ㄱ. 개인정보자기결정권의 보호대상이 되는 개인정보는 반드시 개인의 내밀한 영역에 속하는 정보에 국한되지 않고 공적 생활에서 형성되었거나 이미 공개된 개인 정보까지 포함한다. ㄴ. 이미 공개된 개인정보를 정보주체의 동의가 있었다고 객관적으로 인정되는 범위 내에서 처리를 할 때는 정보주체의 별도의 동의는 불필요하다고 보아야 하고, 별도의 동의를 받지 아니하였다고 하여 개인정보 보호법 을 위반한 것으로 볼 수 없다. ㄷ. 개인정보 처리위탁에 있어 수탁자는 정보제공자의 관리․ 감독 아래 위탁받은 범위 내에서만 개인정보를 처리하게 되지만, 위탁자로부터 위탁사무 처리에 따른 대가를 지급받는 이상 개인정보 처리에 관하여 독자적인 이익을 가지므로, 그러한 수탁자는 개인정보 보호법 제17조에 의해 개인정보처리자가 정보주체의 개인정보를 제공할 수 있는 ‘제3자’에 해당한다. ㄹ. 인터넷 포털사이트 등의 개인정보 유출사고로 주민등록 번호가 불법 유출 되어 그 피해자가 주민등록번호 변경을 신청했으나 구청장이 거부 통지를 한 사안에서, 피해자의 의사와 무관하게 주민등록번호가 유출된 경우에는 조리상 주민등록번호의 변경요구신청권을 인정함이 타당하다. ① ㄱ, ㄷ ② ㄴ, ㄹ ③ ㄱ, ㄴ, ㄷ ④ ㄱ, ㄴ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2141,7 +2087,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-15.webp",
     "text": "문 15. 취소소송의 제소기간에 대한 설명으로 옳은 것(○)과 옳지 않은 것(×)을 바르게 연결한 것은? (다툼이 있는 경우 판례에 의함) ㄱ. 행정청이 행정심판청구를 할 수 있다고 잘못 알려 행정 심판을 청구한 경우에는 재결서 정본을 송달받은 날이 아닌 처분이 있음을 안 날로부터 제소기간이 기산된다. ㄴ. 행정심판을 청구하였으나 심판청구기간을 도과하여 각하된 후 제기하는 취소소송은 재결서를 송달받은 날부터 90일 이내에 제기하면 된다. ㄷ. ‘처분이 있음을 안 날’은 처분이 있었다는 사실을 현실적 으로 안 날을 의미하므로, 처분서를 송달받기 전 정보공개 청구를 통하여 처분을 하는 내용의 일체의 서류를 교부 받았다면 그 서류를 교부받은 날부터 제소기간이 기산된다. ㄹ. 동일한 처분에 대하여 무효확인의 소를 제기하였다가 그 처분의 취소를 구하는 소를 추가적으로 병합한 경우, 주된 청구인 무효확인의 소가 적법한 제소기간 내에 제기되었다면 추가로 병합된 취소청구의 소도 적법하게 제기된 것으로 볼 수 있다. ㄱ ㄴ ㄷ ㄹ ① × × ○ × ②○ ○ × ○ ③○ × ○ × ④ × × × ○",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2180,7 +2125,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-16.webp",
     "text": "문 16. 위임명령의 한계에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 법률이 공법적 단체 등의 정관에 자치법적 사항을 위임한 경우에는 헌법 제75조가 정하는 포괄적인 위임입법의 금지는 원칙적으로 적용되지 않지만, 그 사항이 국민의 권리․의무에 관련되는 것일 경우에는 적어도 국민의 권리․의무에 관한 기본적이고 본질적인 사항은 국회가 정하여야 한다. ② 헌법에서 채택하고 있는 조세법률주의의 원칙상 과세요건과 징수절차에 관한 사항을 명령․규칙 등 하위법령에 구체적․ 개별적으로 위임하여 규정할 수 없다. ③ 법률에서 위임받은 사항에 관하여 대강을 정하고 그 중의 특정사항을 범위를 정하여 하위법령에 다시 위임하는 경우에는 재위임이 허용된다. 이러한 법리는 조례가 지방자치법 에 따라 주민의 권리제한 또는 의무부과에 관한 사항을 법률로부터 위임받은 후, 이를 다시 지방자치단체장이 정하는 ‘규칙’이나 ‘고시’ 등에 재위임하는 경우에도 마찬가지이다. ④ 법률의 시행령이나 시행규칙의 내용이 모법 조항의 취지에 근거하여 이를 구체화하기 위한 것인 때에는 모법의 규율 범위를 벗어난 것으로 볼 수 없다. 이러한 경우에는 모법에 이에 관하여 직접 위임하는 규정을 두지 않았다고 하여도 이를 무효라고 볼 수 없다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2219,7 +2163,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-17.webp",
     "text": "문 17. 판례상 항고소송의 원고적격이 인정되는 경우만을 모두 고르면? ㄱ. 중국 국적자인 외국인이 사증발급 거부처분의 취소를 구하는 경우 ㄴ. 소방청장이 처분성이 인정되는 국민권익위원회의 조치 요구에 불복하여 조치요구의 취소를 구하는 경우 ㄷ. 지방법무사회가 법무사의 사무원 채용승인 신청을 거부하여 사무원이 될 수 없게 된 자가 지방법무사회를 상대로 거부처분의 취소를 구하는 경우 ㄹ. 개발제한구역 중 일부 취락을 개발제한구역에서 해제하는 내용의 도시관리계획변경결정에 대하여 개발제한구역 해제대상에서 누락된 토지의 소유자가 위 결정의 취소를 구하는 경우 ① ㄱ, ㄴ ② ㄴ, ㄷ ③ ㄷ, ㄹ ④ ㄱ, ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2258,7 +2201,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-18.webp",
     "text": "문 18. 甲 회사는 ‘토석채취허가지 진입도로와 관련 우회도로 개설 등은 인근 주민들과의 충분한 협의를 통해 민원발생에 따른 분쟁이 생기지 않도록 조치 후 사업을 추진할 것’이란 조건으로 토석채취 허가를 받았다. 그러나 甲은 위 조건이 법령에 근거가 없다는 이유로 이행하지 아니하였고, 인근 주민이 민원을 제기하자 관할 행정청은 甲에게 공사중지명령을 하였다. 甲은 공사중지명령의 해제를 신청하였으나 거부되자 거부처분 취소소송을 제기하였다. 이에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 일반적으로 기속행위의 경우 법령의 근거 없이 위와 같은 조건을 부가하는 것은 위법하다. ② 공사중지명령의 원인사유가 해소되었다면 甲은 공사중지명령의 해제를 신청할 수 있고, 이에 대한 거부는 처분성이 인정된다. ③ 甲에게는 공사중지명령 해제신청 거부처분에 대한 집행정지를 구할 이익이 인정되지 아니한다. ④ 甲이 앞서 공사중지명령 취소소송에서 패소하여 그 판결이 확정되었더라도, 甲은 그 후 공사중지명령의 해제를 신청한 후 해제신청 거부처분 취소소송에서 다시 그 공사중지명령의 적법성을 다툴 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2297,7 +2239,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-19.webp",
     "text": "문 19. 다음 사례에 관한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ○ 甲은 자신의 토지에 대한 개별공시지가결정을 통지받은 후 90일이 넘어 과세처분을 받았는데, 과세처분이 위법한 개별공시지가결정에 기초하였다는 이유로 과세처분의 취소를 구하고자 한다. ○ 甲은 토지대장에 전(田)으로 기재되어 있는 지목을 대(垈)로 변경하고자 지목변경신청을 하였다. ○ 乙은 甲의 토지가 사실은 자신 소유라고 주장하면서 토지 대장상의 소유자명의변경을 신청하였으나 거부되었다. ① 甲은 과세처분이 있기 전에는 개별공시지가결정에 대해서 취소소송을 제기할 수 없다. ② 甲은 과세처분의 위법성이 인정되지 않더라도 과세처분 취소 소송에서 개별공시지가결정의 위법을 독립된 위법사유로 주장할 수 있다. ③ 토지대장에 등재된 사항을 변경하는 행위는 행정사무집행의 편의와 사실증명의 자료로 삼기 위한 것이므로, 甲은 지목변경 신청이 거부되더라도 이에 대하여 취소소송으로 다툴 수 없다. ④ 乙에 대한 토지대장상의 소유자명의변경신청 거부는 처분성이 인정된다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2336,7 +2277,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-law-20.webp",
     "text": "문 20. 다음 사례에 관한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) A도(道) B군(郡)에서 식품접객업을 하는 甲은 청소년에게 술을 팔다가 적발되었다. 식품위생법 은 위법하게 청소년에게 주류를 제공한 영업자에게 “6개월 이내의 기간을 정하여 그 영업의 전부 또는 일부를 정지할 수 있다.”라고 규정하고, 식품위생법 시행규칙 [별표 23]은 청소년 주류제공(1차 위반)시 행정처분기준을 ‘영업정지 2개월’로 정하고 있다. B군수는 甲에게 2개월의 영업정지처분을 하였다. ① 甲은 영업정지처분에 불복하여 A도 행정심판위원회에 행정 심판을 청구할 수 있다. ② 甲은 행정심판을 청구하지 않고 영업정지처분에 대한 취소 소송을 제기할 수 있다. ③ 식품위생법 시행규칙 의 행정처분기준은 행정규칙의 형식이나, 식품위생법 의 내용을 보충하면서 식품위생법 의 규정과 결합하여 위임의 범위 내에서 대외적인 구속력을 가진다. ④ 甲이 취소소송을 제기하는 경우 법원은 재량권의 일탈․남용이 인정되면 영업정지처분을 취소할 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2375,7 +2315,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-1.webp",
     "text": "문 1. 정부개입의 근거가 되는 시장실패의 원인으로 옳지 않은 것은? ① 외부효과 발생 ② 시장의 독점 상태 ③ X－비효율성 발생 ④ 시장이 담당하기 어려운 공공재의 존재",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2414,7 +2353,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-2.webp",
     "text": "문 2. 조직목표의 기능에 대한 설명으로 옳지 않은 것은? ① 조직구성원들이 목표로 인해 일체감을 느끼기 때문에 구성원들의 동기를 유발해준다. ② 조직의 구조와 과정을 설계하는 준거를 제공하고 성과를 평가하는 기준이 되기도 한다. ③ 미래의 바람직한 상태를 밝혀 조직활동의 방향을 제시한다. ④ 조직이 존재하는 정당성의 근거가 될 수는 없다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2453,7 +2391,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-3.webp",
     "text": "문 3. 결정과 기획 같은 핵심기능만 수행하는 조직을 중심에 놓고 다수의 독립된 조직들을 협력 관계로 묶어 일을 수행하는 조직형태는? ① 태스크 포스 ② 프로젝트 팀 ③ 네트워크 조직 ④ 매트릭스 조직",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2492,7 +2429,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-4.webp",
     "text": "문 4. 행정부에 대한 외부통제에 해당하는 것만을 모두 고르면? ㄱ. 행정안전부의 각 중앙행정기관 조직과 정원 통제 ㄴ. 국회의 국정조사 ㄷ. 기획재정부의 각 부처 예산안 검토 및 조정 ㄹ. 국민들의 조세부과 처분에 대한 취소소송 ㅁ. 국무총리의 중앙행정기관에 대한 기관평가 ㅂ. 환경운동연합의 정부정책에 대한 반대 ㅅ. 중앙행정기관장의 당해 기관에 대한 자체평가 ㅇ. 언론의 공무원 부패 보도 ① ㄱ, ㄷ, ㅁ, ㅅ ② ㄴ, ㄷ, ㄹ, ㅁ ③ ㄴ, ㄹ, ㅁ, ㅇ ④ ㄴ, ㄹ, ㅂ, ㅇ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2531,7 +2467,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-5.webp",
     "text": "문 5. 우리나라 지방자치단체의 권한(자치권)으로 옳지 않은 것은? ① 지방자치단체는 법률의 위임이 있어야 주민의 권리를 제한하는 조례를 제정할 수 있다. ② 지방자치단체는 주민의 복지증진과 사업의 효율적 수행을 위하여 지방공기업을 설치․운영할 수 있다. ③ 지방자치단체는 조례를 위반한 행위에 대하여 조례로써 1,500만원 이하의 과태료를 정할 수 있다. ④ 지방자치단체조합도 따로 법률로 정하는 바에 따라 지방채를 발행할 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2570,7 +2505,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-6.webp",
     "text": "문 6. 근무성적평정 과정상의 오류와 완화방법에 대한 설명으로 옳지 않은 것은? ① 일관적 오류는 평정자의 기준이 다른 사람보다 높거나 낮은 데서 비롯되며 강제배분법을 완화방법으로 고려할 수 있다. ② 근접효과는 전체 기간의 실적을 같은 비중으로 평가하지 못할 때 발생하며 중요사건기록법을 완화방법으로 고려할 수 있다. ③ 관대화 경향은 비공식집단적 유대 때문에 발생하며 평정결과의 공개를 완화방법으로 고려할 수 있다. ④ 연쇄효과는 도표식 평정척도법에서 자주 발생하며 피평가자별이 아닌 평정요소별 평정을 완화방법으로 고려할 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2609,7 +2543,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-7.webp",
     "text": "문 7. 테일러(Taylor)의 과학적관리론에 대한 설명으로 옳지 않은 것은? ① 관리자는 생산증진을 통해서 노․사 모두를 이롭게 해야 한다. ② 조직 내의 인간은 사회적 욕구에 의해 동기가 유발된다고 전제한다. ③ 업무와 인력의 적정한 결합은 노동자가 아닌 관리자에 의해 결정되어야 한다. ④ 업무수행에 관한 유일 최선의 방법을 찾기 위해 동작연구와 시간연구를 사용한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2648,7 +2581,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-8.webp",
     "text": "문 8. 신공공관리와 뉴거버넌스에 대한 설명으로 옳은 것은? ① 뉴거버넌스가 상정하는 정부의 역할은 방향잡기(steering)이다. ② 신공공관리의 인식론적 기초는 공동체주의이다. ③ 신공공관리가 중시하는 관리 가치는 신뢰(trust)이다. ④ 뉴거버넌스의 관리 기구는 시장(market)이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2687,7 +2619,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-9.webp",
     "text": "문 9. 로위(Lowi)의 정책유형과 그에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 규제정책은 특정 개인이나 집단에 대한 선택의 자유를 제한하는 유형의 정책으로 강제력이 특징이다. ㄴ. 분배정책의 사례에는 FTA협정에 따른 농민피해 지원, 중소기업을 위한 정책자금지원, 사회보장 및 의료보장정책 등이 있다. ㄷ. 재분배정책은 고소득층으로부터 저소득층으로 소득이전을 목적으로 하기 때문에 계급대립적 성격을 지닌다. ㄹ. 재분배정책의 사례로는 저소득층을 위한 근로장려금 제도, 영세민을 위한 임대주택 건설, 대덕 연구개발 특구 지원 등이 있다. ㅁ. 구성정책은 정부기관의 신설과 선거구 조정 등과 같이 정부기구의 구성 및 조정과 관련된 정책이다. ① ㄱ, ㄴ, ㄷ ② ㄱ, ㄷ, ㅁ ③ ㄴ, ㄹ, ㅁ ④ ㄷ, ㄹ, ㅁ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2726,7 +2657,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-10.webp",
     "text": "문 10. 우리나라 예산제도에 대한 설명으로 옳지 않은 것은? ① 국회는 정부의 동의 없이 정부가 제출한 지출예산 각 항의 금액을 증가시킬 수 없다. ② 정부가 예산안 편성 시 감사원의 세출예산요구액을 감액하고자 할 때에는 국무회의에서 감사원장의 의견을 구하여야 한다. ③ 정부는 회계연도 개시 전까지 예산안이 의결되지 못한 때에는 전년도 예산에 준해 모든 예산을 편성해 운영할 수 있다. ④ 국회는 감사원이 검사를 완료한 국가결산보고서를 정기회 개회 전까지 심의․의결을 완료해야 한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2765,7 +2695,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-11.webp",
     "text": "문 11. 국가공무원법 에 명시된 공무원의 의무에 해당하지 않는 것은? ① 부패행위 신고의무 ② 품위 유지의 의무 ③ 복종의 의무 ④ 성실 의무",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2804,7 +2733,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-12.webp",
     "text": "문 12. 예산주기에 비추어 볼 때 2021년도에 볼 수 없는 예산과정은? ① 국방부의 2022년도 예산에 대한 예산요구서 작성 ② 기획재정부의 2021년도 예산에 대한 예산배정 ③ 대통령의 2022년도 예산안에 대한 국회 시정연설 ④ 감사원의 2021년도 예산에 대한 결산검사보고서 작성",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2843,7 +2771,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-13.webp",
     "text": "문 13. 국가재정법 상 추가경정예산안 편성이 가능한 사유에 해당하지 않는 것은? ① 전쟁이나 대규모 재해가 발생한 경우 ② 남북관계의 변화와 같은 중대한 변화가 발생한 경우 ③ 경기침체, 대량실업 같은 중대한 변화가 발생할 우려가 있는 경우 ④ 경제협력, 해외원조를 위한 지출을 예비비로 충당해야 할 우려가 있는 경우",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2882,7 +2809,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-14.webp",
     "text": "문 14. 공기업에 대한 설명으로 옳지 않은 것은? ① 공공수요가 있으나 민간부문의 자본이 부족한 경우 공기업 설립이 정당화된다. ② 시장에서 독점성이 나타나는 경우 공기업 설립이 정당화된다. ③ 전통적인 자본주의적 사기업 질서에 반하여 사회주의적 간섭을 하는 것으로 볼 수 있다. ④ 주식회사형 공기업은 특별법 혹은 상법에 의해 설립되지만 일반행정기관에 적용되는 조직·인사 원칙이 적용된다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2921,7 +2847,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-15.webp",
     "text": "문 15. 동기요인 이론에 대한 설명으로 옳지 않은 것은? ① 아담스(Adams)의 공정성 이론에 따르면 공정하다고 인식할 때 동기가 유발된다. ② 매클리랜드(McClelland)의 성취동기이론에 따르면 개인들의 욕구가 학습을 통해 개발될 수 있다. ③ 브룸(Vroom)의 기대이론에서 기대감은 특정 결과는 특정한 노력으로 인해 나타날 수 있다는 가능성에 대한 개인의 신념으로 통상 주관적 확률로 표시된다. ④ 앨더퍼(Alderfer)의 ERG이론에 따르면 상위욕구 충족이 좌절되면 하위욕구를 충족시키고자 할 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2960,7 +2885,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-16.webp",
     "text": "문 16. 정책평가와 관련하여 실험결과의 외적 타당성을 저해하는 요인으로 옳지 않은 것은? ① 연구자의 측정기준이나 측정도구가 변화되는 경우 ② 표본으로 선택된 집단의 대표성이 약할 경우 ③ 실험집단 구성원 자신이 실험대상임을 인지하고 평소와 다른 특별한 반응을 보일 경우 ④ 실험의 효과가 크게 나타날 것으로 예상되는 집단만을 의도적으로 실험집단에 배정하는 경우",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2999,7 +2923,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-17.webp",
     "text": "문 17. 우리나라의 주민소환제도에 대한 설명으로 옳지 않은 것은? ① 가장 유력한 직접민주주의 제도이다. ② 비례대표 지방의회의원은 주민소환 대상이 아니다. ③ 심리적 통제 효과가 크다. ④ 군수를 소환하려고 할 경우에는 해당 군의 주민소환투표청구권자 총수의 100분의 10이상의 서명을 받아 청구해야 한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3038,7 +2961,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-18.webp",
     "text": "문 18. 신공공서비스론의 특성에 대한 설명으로 옳지 않은 것은? ① 정부의 역할은 시민에 대한 봉사여야 한다. ② 공익은 개인적 이익의 집합체이기 때문에 시민들과 신뢰와 협력의 관계를 확립해야 한다. ③ 책임성이란 단순하지 않기 때문에 관료들은 헌법, 법률, 정치적 규범, 공동체의 가치 등 다양한 측면에 관심을 기울여야 한다. ④ 생산성보다는 사람에게 가치를 부여하기 때문에 공공조직은 공유된 리더십과 협력의 과정을 통해 작동되어야 한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3077,7 +2999,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-19.webp",
     "text": "문 19. 공공사업의 경제성분석에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 할인율이 높을 때는 편익이 장기간에 실현되는 장기투자 사업보다 단기간에 실현되는 단기투자사업이 유리하다. ㄴ. 직접적이고 유형적인 비용과 편익은 반영하고, 간접적이고 무형적인 비용과 편익은 포함하지 않는다. ㄷ. 순현재가치(NPV)는 비용의 총현재가치에서 편익의 총현재가치를 뺀 것이며 0보다 클 경우 사업의 타당성을 인정할 수 있다. ㄹ. 내부수익률은 할인율을 알지 못해도 사업평가가 가능하도록 하는 분석기법이다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄱ, ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3116,7 +3037,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
     "answerPublished": "2021-04-26",
-    "image": "/exams/national-2021-admin-20.webp",
     "text": "문 20. 공공봉사동기이론(public service motivation)에 대한 설명으로 옳지 않은 것은? ① 공사부문 간 업무성격이 다르듯이, 공공부문의 조직원들은 동기구조 자체도 다르다는 입장에 있다. ② 정책에 대한 호감, 공공에 대한 봉사, 동정심(compassion) 등의 개념으로 구성되어 있다. ③ 공공봉사동기가 높은 사람을 공직에 충원해야한다는 주장의 근거가 될 수 있다. ④ 페리와 와이스(Perry&Wise)는 제도적 차원, 금전적 차원, 감성적 차원을 제시하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3155,7 +3075,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-1.webp",
     "text": "문 1. 밑줄 친 부분이 바르게 쓰이지 않은 것은? ① 바쁘다더니 여긴 웬일이야? ② 결혼식이 몇 월 몇 일이야? ③ 굳은살이 박인 오빠 손을 보니 안쓰럽다. ④ 그는 주말이면 으레 친구들과 야구를 한다."
   },
   {
@@ -3193,7 +3112,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-2.webp",
     "text": "문 2. 밑줄 친 조사의 쓰임이 옳은 것은? ① 언니는 아버지의 딸로써 부족함이 없다. ② 대화로서 서로의 갈등을 풀 수 있을까? ③ 드디어 오늘로써 그 일을 끝내고야 말았다. ④ 시험을 치는 것이 이로서 세 번째가 됩니다."
   },
   {
@@ -3231,7 +3149,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-3.webp",
     "text": "문 3. 단어의 뜻풀이가 옳지 않은 것은? ① 반나절: 하루 낮의 반 ② 달포: 한 달이 조금 넘는 기간 ③ 그끄저께: 오늘로부터 사흘 전의 날 ④ 해거리: 한 해를 거른 간격",
     "voided": true
   },
@@ -3270,7 +3187,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-4.webp",
     "text": "문 4. 밑줄 친 부분과 바꿔 쓸 수 있는 관용 표현으로 적절하지 않은 것은? ① 몹시 가난한 형편에 누구를 돕겠느냐?－가랑이가 찢어질 ② 그가 중간에서 연결해 주어 물건을 쉽게 팔았다.－호흡을 맞춰 ③ 그는 상대편을 보고는 속으로 깔보며 비웃었다.－코웃음을 쳤다 ④ 주인의 말에 넘어가 실제보다 비싸게 이 물건을 샀다.－바가지를 쓰고"
   },
   {
@@ -3308,7 +3224,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-5.webp",
     "text": "문 5. ㉠～㉣에 대한 설명으로 옳지 않은 것은? 이때는 오월 단옷날이렷다. 일 년 중 가장 아름다운 시절이라. ㉠이때 월매 딸 춘향이도 또한 시서 음률이 능통하니 천중절을 모를쏘냐. 추천을 하려고 향단이 앞세우고 내려올 제, 난초같이 고운 머리 두 귀를 눌러 곱게 땋아 봉황 새긴 비녀를 단정히 매었구나. …(중략)… 장림 속으로 들어가니 ㉡녹음방초 우거져 금잔디 좌르르 깔린 곳에 황금 같은 꾀꼬리는 쌍쌍이 날아든다. 버드나무 높은 곳에서 그네 타려 할 때, 좋은 비단 초록 장옷, 남색 명주 홑치마 훨훨 벗어 걸어 두고, 자주색 비단 꽃신을 썩썩 벗어 던져두고, 흰 비단 새 속옷 턱밑에 훨씬 추켜올리고, 삼 껍질 그넷줄을 섬섬옥수 넌지시 들어 두 손에 갈라 잡고, 흰 비단 버선 두 발길로 훌쩍 올라 발 구른다. …(중략)… ㉢한 번 굴러 힘을 주며 두 번 굴러 힘을 주니 발밑에 작은 티끌 바람 쫓아 펄펄, 앞뒤 점점 멀어 가니 머리 위의 나뭇잎은 몸을 따라 흔들흔들. 오고갈 제 살펴보니 녹음 속의 붉은 치맛자락 바람결에 내비치니, 높고 넓은 흰 구름 사이에 번갯불이 쏘는 듯 잠깐 사이에 앞뒤가 바뀌는구나. …(중략)… 무수히 진퇴하며 한참 노닐 적에 시냇가 반석 위에 옥비녀 떨어져 쟁쟁하고, ‘비녀, 비녀’ 하는 소리는 산호채를 들어 옥그릇을 깨뜨리는 듯. ㉣그 형용은 세상 인물이 아니로다. －작자 미상, 춘향전 에서－ ① ㉠: 설의적 표현을 통해 춘향이도 천중절을 당연히 알 것이라는 점을 서술하고 있다. ② ㉡: 비유법을 사용하고 음양이 조화를 이룬 아름다운 봄날의 풍경을 서술하고 있다. ③ ㉢: 음성상징어를 사용하여 춘향의 그네 타는 모습을 시각적 으로 서술하고 있다. ④ ㉣: 서술자의 편집자적 논평을 통해 춘향이의 내면적 아름다움을 서술하고 있다."
   },
   {
@@ -3346,7 +3261,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-6.webp",
     "text": "문 6. 다음 대화에 대한 설명으로 적절한 것은? A: 지난번 제안서 프레젠테이션을 마친 후 “검토하고 연락 드리겠습니다.”라고 답변을 받았는데 아직 별다른 연락이 없어서 고민이에요. B: 어떤 연락을 기다리신다는 거예요? A: 해당 사업에 관하여 제 제안서를 승낙했다는 답변이잖아요. 그런데 후속 사업 진행을 위해 지금쯤 연락이 와야 할 텐데 싶어서요. B: 글쎄요. 보통 그런 상황에서는 완곡하게 거절하는 의사 표현이라 볼 수 있어요. 그리고 해당 고객이 제안서 내용은 정리가 잘되었지만, 요즘 같은 코로나 시기에는 이전과 동일한 사업적 효과가 있을지 궁금하다고 말한 것을 보면 알 수 있죠. A: 네, 기억납니다. 하지만 궁금하다고 말한 것이지 사업을 수용하지 않는다는 것은 아니지 않나요? 답변을 할 때도 굉장히 표정도 좋고 박수도 쳤는데 말이죠. 목소리도 부드러웠고요. ① A와 B는 고객의 답변에 대해 제안서 승낙이라는 의미로 동일하게 이해한다. ② A는 동일한 사업적 효과가 있을지 궁금하다는 표현을 제안한 사업에 대한 부정적 평가라고 판단한다. ③ B는 고객이 제안서에 의문을 제기한 내용을 근거로 고객의 답변에 대해 판단한다. ④ A는 비언어적 표현을 바탕으로 하여 고객의 답변을 제안서에 대한 완곡한 거절로 해석한다."
   },
   {
@@ -3384,7 +3298,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-7.webp",
     "text": "문 7. 다음 글의 내용과 부합하지 않는 것은? 무슈 리와 엄마는 재혼한 부부다. 내가 그를 아버지라고 부르기 어려운 것은 거의 그런 말을 발음해 본 적이 없는 습관의 탓이 크다. 나는 그를 좋아할뿐더러 할아버지 같은 이로부터 느끼던 것의 몇 갑절이나 강한 보호 감정―부친다움 같은 것도 느끼고 있다. 그러나 나는 그의 혈족은 아니다. 무슈 리의 아들인 현규와도 마찬가지다. 그와 나는 그런 의미에서는 순전한 타인이다. 스물두 살의 남성이고 열여덟 살의 계집아이라는 것이 진실의 전부이다. 왜 나는 이 일을 그대로 알아서는 안 되는가? 나는 그를 영원히 아무에게도 주기 싫다. 그리고 나 자신을 다른 누구에게 바치고 싶지도 않다. 그리고 우리를 비끄러매는 형식이 결코 ‘오누이’라는 것이어서는 안 될 것을 알고 있다. 나는 또 물론 그도 나와 마찬가지로 같은 일을 생각하고 있기를 바란다. 같은 일을―같은 즐거움일 수는 없으나 같은 이 괴로움을. 이 괴로움과 상관이 있을 듯한 어떤 조그만 기억, 어떤 조그만 표정, 어떤 조그만 암시도 내 뇌리에서 사라지는 일은 없다. 아아, 나는 행복해질 수는 없는 걸까? 행복이란, 사람이 그것을 위하여 태어나는 그 일을 말함이 아닌가? 초저녁의 불투명한 검은 장막에 싸여 짙은 꽃향기가 흘러든다. 침대 위에 엎드려서 나는 마침내 느껴 울고 만다. －강신재, 젊은 느티나무 에서－ ① ‘나’는 ‘현규’도 ‘나’와 같은 감정을 갖고 있기를 기대하고 있다. ② ‘나’와 ‘현규’는 혈연적으로는 아무런 관계가 없는 타인이며, 법률상의 ‘오누이’일 뿐이다. ③ ‘나’는 ‘현규’에 대한 감정 때문에 ‘무슈 리’를 아버지로 부르는 것에 거부감을 갖고 있다. ④ ‘나’는 사회적 인습이나 도덕률보다는 ‘현규’에 대한 ‘나’의 감정에 더 충실해지고 싶어 한다."
   },
   {
@@ -3422,7 +3335,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-8.webp",
     "text": "문 8. 글쓴이의 견해에 부합하는 대응으로 가장 적절한 것은? 정중하고 단호한 태도를 보이는 것과, 수동적이거나 공격적인 반응을 하는 것은 엄청난 차이가 있다. 수동적인 사람들은 마음속에 있는 자신의 생각을 표현하면 분란이 일어날까 봐 두려워한다. 그러나 자신의 의견을 말하지 않는 한 자신이 원하는 것을 얻을 수는 없다. 이와 반대로 공격적인 태도는 자신의 권리를 앞세워 생각해서 남을 희생시켜서라도 자신이 원하는 것을 얻으려는 것이다. 공격적인 사람은 사람들이 싫어하는 행동을 하곤 한다. 그러나 단호한 반응은 공격적인 반응과 다르다. 단호한 반응은 다른 사람의 권리를 침해하지 않으면서 자신의 권리를 존중하고 지키겠다는 것이다. 이것은 상대방을 배려하는 태도를 보여 준다. 상대방을 존중하면서도 얼마든지 자신의 의견을 내세울 수 있다. 단호한 주장은 명쾌하고 직접적이며 요점을 찌른다. 그럼 실제로 연습해 보자. 어느 흡연자가 당신의 차 안에서 담배를 피워도 되는지 묻는다. 당신은 담배 연기를 싫어하고 건강에 해롭다는 것도 잘 알고 있어 달갑지 않다. 어떻게 대응하는 것이 좋을까? ① 좀 그러긴 하지만, 괜찮아요. 창문 열고 피우세요. ② 안 되죠. 흡연이 얼마나 해로운데요. 좀 참아 보시겠어요. ③ 안 피우시면 좋겠어요. 연기가 해롭잖아요. 피우고 싶으시면 차를 세워 드릴게요. ④ 물어봐 줘서 고마워요. 피워도 그렇고 안 피워도 좀 그러네요. 생각해 보시고서 좋은 대로 결정하세요."
   },
   {
@@ -3460,7 +3372,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-9.webp",
     "text": "문 9. (가)에 들어갈 한자성어로 적절한 것은? “집안 내력을 알고 보믄 동기간이나 진배없고, 성환이도 이자는 대학생이 됐으니께 상의도 오빠겉이 그렇게 알아놔라.” 하고 장씨 아저씨는 말하는 것이었다. 그러나 상의는 처음 만났을 때도 그랬지만 두 번째도 거부감을 느꼈다. 사람한테 거부감을 느꼈기보다 제복에 거부감을 느꼈는지 모른다. 학교규칙이나 사회의 눈이 두려웠는지 모른다. 어쨌거나 그들은 청춘남녀였으니까. 호야 할매 입에서도 성환의 이름이 나오기론 이번이 처음이 아니었다. “ (가) , 손주 때문에 눈물로 세월을 보내더니, 이자는 성환이도 대학생이 되었으니 할매가 원풀이 한풀이를 다 했을 긴데 아프기는 와 아프는고, 옛말 하고 살아야 하는 긴데.” －박경리, 토지 에서－ ① 오매불망(寤寐不忘) ② 망운지정(望雲之情) ③ 염화미소(拈華微笑) ④ 백아절현(伯牙絶絃)"
   },
   {
@@ -3498,7 +3409,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-10.webp",
     "text": "문 10. (가)와 (나)에 대한 설명으로 적절하지 않은 것은? (가) 오백년 도읍지를 필마로 돌아드니 산천은 의구하되 인걸은 간 데 없네. 어즈버 태평연월이 꿈이런가 하노라. (나) 벌레먹은 두리기둥 빛 낡은 단청(丹靑) 풍경 소리 날러간 추녀 끝에는 산새도 비둘기도 둥주리를 마구쳤다. 큰 나라 섬기다 거미줄 친 옥좌(玉座) 위엔 여의주(如意珠) 희롱 하는 쌍룡(雙龍) 대신에 두 마리 봉황(鳳凰)새를 틀어 올렸다. 어느 땐들 봉황이 울었으랴만 푸르른 하늘 밑 추석을 밟고 가는 나의 그림자. 패옥(佩玉) 소리도 없었다. 품석(品石) 옆에서 정일품(正一品) 종구품(從九品) 어느 줄에도 나의 몸둘 곳은 바이 없었다. 눈물이 속된 줄을 모를 양이면 봉황새야 구천(九泉)에 호곡(呼哭)하리라. ① (가)는 ‘산천’과 ‘인걸’을 대비함으로써 인생의 무상함을 드러내고 있다. ② (나)는 ‘쌍룡’과 ‘봉황’을 대비함으로써 사대주의적 역사에 대한 비판적 시각을 드러내고 있다. ③ (가)와 (나) 모두 선경후정의 기법을 사용하고 있다. ④ (가)와 (나) 모두 정해진 율격과 음보에 맞춰 시상을 전개하고 있다."
   },
   {
@@ -3536,7 +3446,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-11.webp",
     "text": "문 11. 다음 글의 내용과 부합하는 것은? 미국의 어머니들은 자녀와 함께 놀이를 할 때 특정 사물에 초점을 맞추고 그 사물의 속성을 아이들에게 가르친다. 사물의 속성 자체에 관심을 기울이도록 훈련받은 아이들은 스스로 독립적인 행동을 하도록 교육받는다. 미국에서는 아이들에게 의사소통을 가르칠 때 자신의 생각을 분명하게 표현하고 말하는 사람의 입장에서 대화에 임해야 하며, 대화 과정에서 오해가 발생하면 그것은 말하는 사람의 잘못이라고 강조한다. 반면에 일본의 어머니들은 대상의 ‘감정’에 특별히 신경을 써서 가르친다. 특히 자녀가 말을 안 들을 때에 그러하다. 예를 들어 “네가 밥을 안 먹으면, 고생한 농부 아저씨가 얼마나 슬프겠니?”, “인형을 그렇게 던져 버리다니, 저 인형이 울잖아. 담장도 아파하잖아.” 같은 말들로 꾸중하는 모습을 자주 볼 수 있다. 다른 사람과의 관계에 초점을 맞춘 훈련을 받은 아이들은 자신의 생각을 드러내기보다는 행동에 영향을 받는 다른 사람들의 감정을 미리 예측하도록 교육받는다. 곧 일본에서는 아이들에게 듣는 사람의 입장에서 말할 것을 강조한다. ① 미국의 어머니는 듣는 사람의 입장, 일본의 어머니는 말하는 사람의 입장을 강조한다. ② 일본의 어머니는 사물의 속성을 아는 것이 관계를 아는 것보다 더 중요하다고 생각한다. ③ 미국의 어머니는 어떤 일을 있는 그대로 보지 말고 이면에 있는 감정을 읽어야 한다고 생각한다. ④ 미국의 어머니는 자녀가 독립적인 행동을 하도록 교육하며, 일본의 어머니는 자녀가 타인의 감정을 예측하도록 교육한다."
   },
   {
@@ -3574,7 +3483,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-12.webp",
     "text": "문 12. 다음 글의 결론으로 가장 적절한 것은? 인공지능(AI)은 비즈니스 패러다임을 획기적으로 바꾸고 있다. 인공지능은 생물학 분야에도 광범위하게 영향을 미칠 것이며, 애완동물이 인공지능(AI)으로 대체될 수도 있을 것이다. 인공지능(AI)은 스스로 수학도 풀고 글도 쓰고 바둑을 두며 사람을 이길 수도 있다. 어느 영화에서처럼 실제로 인간관계를 대신할 수도 있다. 인공지능(AI)은 배우면서 성장할 수도 있다. 인공지능(AI)이 사람보다 똑똑해질 수 있을지도 모른다. 인공지능(AI)이 사람보다 똑똑해질 수 있는지는 차치하고, 인공지능(AI)이 사람을 게으르게 만들 수도 있지 않을까? 이 게으름은 우리의 건강과 행복, 그리고 일상생활의 패턴을 바꿔 놓을 수도 있다. 인공지능(AI)이 앱을 통해 좀 더 편리한 삶을 제공하여 사람의 뇌를 어떻게 바꾸는지를 일상에서 보여 주는 대표적 사례가 바로 GPS다. 불과 몇 년 전만 해도 지도를 보고 스스로 거리를 가늠하고 도착 시간을 계산했던 운전자들은 이 내비게이션의 등장으로 어디에서 어떻게 가라는 기계 속 음성에 전적으로 의존하기 시작했다. 예전의 방식으로도 충분히 잘 찾아가던 길에서조차 습관적으로 내비게이션을 켠다. 이것이 없으면 자주 다니던 길도 제대로 찾지 못하고 멀쩡한 어른도 길을 잃는다. 이와 같이 기계에 의존해서 인간이 살아가는 사례는 오늘날 우리의 두뇌가 게을러진 것을 보여 주는 여러 사례 가운데 하나일 뿐이다. 삶을 더 편하게 해 준다며 지름길을 제시하는 도구들이 도리어 우리의 기억력과 창조력을 퇴보시키고 있다. 인간을 태만하고 나태하게 만들어 뇌의 가장 뛰어난 영역인 상상력을 활용하지 않도록 만드는 것이다. ① 인간의 인공지능(AI)에 대한 독립성은 지속적으로 증가하게 될 것이다. ② 인공지능(AI)으로 인해 인간의 두뇌가 게을러지는 부작용이 발생하게 될 것이다. ③ 인공지능(AI)은 인간을 능가하는 사고력을 가질 것이다. ④ 인공지능(AI)은 궁극적으로 상상력을 가지게 될 것이다."
   },
   {
@@ -3612,7 +3520,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-13.webp",
     "text": "문 13. 다음 글에 대한 이해로 적절한 것은? 국제기구인 유엔은 영어, 중국어, 러시아어, 프랑스어, 스페인어, 아랍어 등이 공용어로 사용되나 그곳에 근무하는 모든 외교관들이 이 공용어들을 전부 다 잘해야 하는 것은 아니다. 유럽연합에서의 공용어 개념도 유엔에서의 경우와 마찬가지로 여러 공용어 중 하나만 알아도 공식 업무상 불편이 없게끔 한다는 것이지 모든 유럽연합인들이 열 개가 넘는 공용어를 전부 다 배워야 하는 것은 아니다. 마찬가지 논리로 우리가 만일 한국어와 영어를 공용어로 지정 한다면 이는 한국에서는 한국어와 영어 중 어느 하나를 알기만 하면 공식 업무상 불편이 없게끔 국가에서 보장한다는 뜻이지 모든 한국인들이 영어를 할 줄 알아야 된다는 뜻은 아니다. 따라서 우리가 영어를 한국어와 함께 공용어로 지정하기만 하면 모든 한국인이 영어를 잘할 수 있게 되리라는 믿음은 공용어의 개념을 제대로 이해하지 못한 데서 오는 망상에 불과하다. ① 유엔에서 근무하는 외교관들은 유엔의 공용어를 다 구사하지 않으면 안 된다. ② 유럽연합은 복수의 공용어를 지정하여 공무상 편의를 도모하였다. ③ 한국에서 영어를 공용어로 지정하면 한국인들은 영어를 다 잘할 수 있을 것이다. ④ 한국에서 머지않아 영어가 공용어로 지정될 것이다."
   },
   {
@@ -3650,7 +3557,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-14.webp",
     "text": "문 14. 다음 글의 내용과 부합하지 않는 것은? 인터넷이 있는 곳이면 어디나 악플이 있기 마련이지만, 한국은 정도가 심하다. 악플러들 가운데는 피해의식과 열등감에 시달리는 이들이 많다고 한다. 그들에게 악플의 즐거움은 무엇인가. 자신이 올린 글 한 줄에 다른 사람들이 동요하는 모습을 보면서 자기 효능감(self-efficacy)을 맛볼 수 있다. 아무에게도 영향력을 행사하지 못하고 자신의 삶과 환경을 통제하지도 못하면서 무력감에 시달리는 사람일수록 공격적인 발설로 자기 효능감을 느끼려 한다. 그런데 자기 효능감은 상대방의 반응에 좌우된다. 마구 욕을 퍼부었는데 상대방이 별로 개의치 않는다면, 계속할 마음이 사라질 것이다. 무시당했다는 생각에 오히려 자괴감에 빠질 수도 있다. 개인주의가 안착된 사회에서는 자신을 향한 비판에 대해 ‘그건 너의 생각’이라면서 넘겨 버리는 사람들이 많다. 말도 안 되는 욕설이나 험담이 날아오면 제정신이 아닌 사람의 소행으로 웃어넘기거나 법적인 조치를 취할 것이다. 개인주의는 여러 속성을 지니고 있지만, 자신의 존재 가치를 스스로 매긴다는 긍정적 측면이 있다. 한국에는 그런 의미에서의 개인주의가 뿌리내리지 못했다. 남에 대해 신경을 너무 곤두세운다. 그것은 두 가지 차원으로 나뉘는데, 한편으로 타인에게 필요 이상의 관심을 보이면서 참견하고 타인의 영역을 침범한다. 다른 한편으로 자기에 대한 타인의 평가와 반응에 너무 예민하다. 이 두 가지 특성이 인터넷 공간에서 맞물려 악플을 양산한다. 우선 다른 사람들에게 너무 쉽게 험담을 늘어놓고 당사자에게 악담을 던진다. 그렇게 약을 올리면 상대방이 발끈하거나 움츠러든다. 이따금 일파만파로 사회가 요동을 치기도 한다. 악플러 입장에서는 재미가 쏠쏠하다. 예상했던 피드백을 즉각적으로 받으면서 자기 효능감을 맛볼 수 있기 때문이다. ① 악플러는 자신의 말에 타인이 동요하는 것을 보면서 자기 효능감을 느낀다. ② 개인주의자는 악플에 무반응함으로써 악플러를 자괴감에 빠지게 할 수 있다. ③ 자신의 삶을 잘 통제하는 악플러일수록 타인을 더욱 엄격한 잣대로 비판한다. ④ 한국에서 악플이 양산되는 것은 한국인들이 타인에 대해 신경을 많이 쓰는 것과 관계가 있다."
   },
   {
@@ -3688,7 +3594,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-15.webp",
     "text": "문 15. 다음 글의 밑줄 친 부분이 지시하는 대상이 다른 것은? 수박을 먹는 기쁨은 우선 식칼을 들고 이 검푸른 ㉠구형의 과일을 두 쪽으로 가르는 데 있다. 잘 익은 수박은 터질 듯이 팽팽해서, 식칼을 반쯤만 밀어 넣어도 나머지는 저절로 열린다. 수박은 천지개벽하듯이 갈라진다. 수박이 두 쪽으로 벌어지는 순간, ‘앗!’ 소리를 지를 여유도 없이 초록은 ㉡빨강으로 바뀐다. 한 번의 칼질로 이처럼 선명하게도 세계를 전환시키는 사물은 이 세상에 오직 수박뿐이다. 초록의 껍질 속에서, ㉢새까만 씨앗들이 별처럼 박힌 선홍색의 바다가 펼쳐지고, 이 세상에 처음 퍼져나가는 비린 향기가 마루에 가득 찬다. 지금까지 존재하지 않던, ㉣한바탕의 완연한 아름다움의 세계가 칼 지나간 자리에서 홀연 나타나고, 나타나서 먹히기를 기다리고 있다. 돈과 밥이 나오지 않았다 하더라도, 이것은 필시 흥부의 박이다. －김훈, 수박 에서－ ①㉠ ②㉡ ③㉢ ④㉣"
   },
   {
@@ -3726,7 +3631,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-16.webp",
     "text": "문 16. (가)～(라)에 들어갈 말로 가장 적절한 것은? 정철, 윤선도, 황진이, 이황, 이조년 그리고 무명씨. 우리말로 시조나 가사를 썼던 이들이다. 황진이는 말할 것도 없고 무명씨도 대부분 양반이 아니었겠지만 정철, 윤선도, 이황은 양반 중에 양반이었다. (가) 그들이 우리말로 작품을 썼던 걸 보면 양반들도 한글 쓰는 것을 즐겨 했다는 것을 부정할 수는 없다. (나) 허균이나 김만중은 한글로 소설까지 쓰지 않았던가. (다) 이들이 특별한 취향을 가진 소수의 양반이었다면 이야기는 달라진다. 우리말로 된 문학 작품을 만들겠다는 생각을 가진 특별한 양반들을 제외하고 대다수 양반들은 한문을 썼기 때문에 한글을 모를 수도 있었기 때문이다. 실학자 박지원이 당시 양반 사회를 풍자한 작품 호질 은 한문으로 쓰여 있다. (라) 한 가지 분명한 것은 양반 대부분이 한글을 이해하지 못하는 상황이었다면 정철도 이황도 윤선도도 한글로 작품을 쓰지는 않았을 것이란 사실이다. (가) (나) (다) (라) ① 그런데 게다가 그렇지만 그러나 ② 그런데 그리고 그래서 또는 ③ 그리고 그러나 하지만 즉 ④ 그래서 더구나 따라서 하지만"
   },
   {
@@ -3764,7 +3668,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-17.webp",
     "text": "문 17. (가)～(라)의 고쳐 쓰기 방안으로 적절하지 않은 것은? (가) 현재 우리 구청 조직도에는 기획실, 홍보실, 감사실, 행정국, 복지국, 안전국, 보건소가 있었다. (나) 오늘은 우리 시청이 지양하는 ‘누구나 행복한 ○○시’를 실현하기 위한 추진 방안을 논의합니다. (다) 지난달 수해로 인한 준비 기간이 짧았기 때문에 지역 축제는 예년보다 규모가 줄어들었다. (라) 공과금을 기한 내에 지정 금융 기관에 납부하지 않으면 연체료를 내야 한다. ① (가): ‘있었다’는 문맥상 시제 표현이 적절하지 않으므로 ‘있다’로 고쳐 쓴다. ② (나): ‘지양’은 어떤 목표로 뜻이 쏠리어 향한다는 의미인 ‘지향’으로 고쳐 쓴다. ③ (다): ‘지난달 수해로 인한’은 ‘준비 기간’을 수식하는 절이 아니므로 ‘지난달 수해로 인하여’로 고쳐 쓴다. ④ (라): ‘납부’는 맥락상 금융 기관이 돈이나 물품 따위를 받아 거두어들인다는 ‘수납’으로 고쳐 쓴다."
   },
   {
@@ -3802,7 +3705,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-18.webp",
     "text": "문 18. 다음 글을 잘못 이해한 것은? 서연: 여보게, 동연이. 동연: 왜? 서연: 자네가 본뜨려는 부처님 형상은 누가 언제 그렸는지 몰라도 흔히 있는 것을 베껴 놓은 걸세. 그런데 자네는 그 형상을 또다시 베껴 만들 작정이군. 자넨 의심도 없는가? 심사숙고해 보게. 그런 형상이 진짜 부처님은 아닐세. 동연: 나에겐 전혀 의심이 없네. 서연: 의심이 없다니……? 동연: 무엇 때문에 의심해서 아까운 시간을 낭비해야 하는가? 서연: 음……. 동연: 공부를 하게, 괜히 의심 말고! (허공에 걸려 있는 탱화를 가리키며) 자넨 얼마나 형상 공부를 했는가? 이 십일면관세음보살의 머리 위에는 열한 개의 얼굴들이 있는데, 그 얼굴 하나하나를 살펴나 봤었는가? 귀고리, 목걸이, 손에 든 보병과 기현화란 꽃의 형태를 꼼꼼히 연구했었는가? 자네처럼 게으른 자들은 공부는 안 하고, 아무 의미 없다 의심만 하지! 서연: 자넨 정말 열심히 공부했네. 그렇다면 그 형태 속에 부처님 마음은 어디 있는지 가르쳐 주게. －이강백, 느낌, 극락 같은 에서－ ① 불상 제작에 대한 동연과 서연의 입장은 다르다. ② 서연은 전해지는 부처님 형상을 의심하는 인물이다. ③ 동연은 부처님 형상을 독창적으로 제작하는 인물이다. ④ 동연과 서연의 대화는 예술에 있어서 형식과 내용의 논쟁을 연상시킨다."
   },
   {
@@ -3840,7 +3742,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-19.webp",
     "text": "문 19. 글의 통일성을 고려할 때 (가)에 들어갈 말로 가장 적절한 것은? 혼정신성(昏定晨省)이란 저녁에는 부모님의 잠자리를 봐 드리고 아침에는 문안을 드린다는 뜻으로 자식이 아침저녁으로 부모의 안부를 물어 살핌을 뜻하는 말로 ‘예기(禮記)’의 ‘곡례편(曲禮篇)’에 나오는 말이다. 아랫목 요에 손을 넣어 방 안 온도를 살피면서 부모님께 문안을 드리던 우리의 옛 전통은 온돌을 통한 난방 방식과 관련 깊다. 온돌을 통한 난방 방식은 방바닥에 깔려 있는 돌이 열기로 인해 뜨거워지고, 뜨거워진 돌의 열기로 방바닥이 뜨거워지면 방 전체에 복사열이 전달되는 방법이다. 방바닥 쪽의 차가운 공기는 온돌에 의해 따뜻하게 데워지므로 위로 올라가고, 위로 올라간 공기가 다시 식으면 아래로 내려와 다시 데워져 위로 올라가는 대류 현상으로 인해 결국 방 전체가 따뜻해진다. 벽난로를 통한 서양식의 난방 방식은 복사열을 이용하여 상체와 위쪽 공기를 데우는 방식인데, 대류 현상으로 바닥 바로 위 공기까지는 따뜻해지지 않는다. 그 이유는 (가) . ① 벽난로에 의한 난방은 방바닥의 따뜻한 공기가 위로 올라가 식으면 복사열로 위쪽의 공기만을 따뜻하게 하기 때문이다 ② 벽난로에 의한 난방이 복사열에 의한 난방에서 대류 현상으로 인한 난방이라는 순서로 이루어졌기 때문이다 ③ 대류 현상을 통한 난방 방식은 상체와 위쪽의 공기만 따뜻하게 하기 때문이다 ④ 상체와 위쪽의 따뜻한 공기는 차가운 바닥으로 내려오지 않기 때문이다"
   },
   {
@@ -3878,7 +3779,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-korean-20.webp",
     "text": "문 20. 다음 글에서 추론할 수 있는 것은? 포도주는 유럽 문명을 대표하는 술이자 동시에 음료수다. 우리는 대개 포도주를 취하기 위해 마시는 술로만 생각하기 쉬우나 유럽에서는 물 대신 마시는 ‘음료수’로서의 역할이 크다. 유럽의 많은 지역에서는 물이 워낙 안 좋아서 맨 물을 그냥 마시면 위험하기 때문에 제조 과정에서 안전성이 보장된 포도주나 맥주를 마시는 것이다. 이런 용도로 일상적으로 마시는 식사용 포도주로는 당연히 고급 포도주와는 다른 저렴한 포도주가 쓰이며, 술이 약한 사람들은 여기에 물을 섞어서 마시기도 한다. 소비의 확대와 함께, 포도주의 생산을 다른 지역으로 확산시키려는 노력도 계속되어 왔다. 포도주 생산의 확산에서 가장 큰 문제는 포도 재배가 추운 북쪽 지역으로 확대되기 힘들다는 점이다. 자연 상태에서는 포도가 자라는 북방 한계가 이탈리아 정도에서 멈춰야 했지만, 중세 유럽에서 수도원마다 온갖 노력을 기울인 결과 포도 재배가 상당히 북쪽까지 올라갔다. 대체로 대서양의 루아르강 하구로부터 크림반도와 조지아를 잇는 선이 상업적으로 포도를 재배할 수 있는 북방한계선이다. 적정한 기온은 포도주 생산 가능 여부뿐 아니라 생산된 포도주의 질을 결정하는 중요한 요인이다. 너무 추운 지역이나 너무 더운 지역에서는 포도주의 품질이 떨어질 수밖에 없다. 추운 지역에서는 포도에 당분이 너무 적어서 그것으로 포도주를 담그면 신맛이 강하게 된다. 반면 너무 더운 지역에서는 섬세한 맛이 부족해서 ‘흐물거리는’ 포도주가 생산된다(그 대신 이를 잘 활용하면 포르토나 셰리처럼 도수를 높인 고급 포도주를 만들 수 있다). 그러므로 고급 포도주 주요 생산지는 보르도나 부르고뉴처럼 너무 덥지도 않고 너무 춥지도 않은 곳이다. 다만 달콤한 백포도주의 경우는 샤토 디켐(Château d'Yquem)처럼 뜨거운 여름 날씨가 지속하는 곳에서 명품이 만들어진다. 포도주의 수요는 전 유럽적인 데 비해 생산은 이처럼 지리적으로 제한됐기 때문에 포도주는 일찍부터 원거리 무역 품목이 됐고, 언제나 고가품 취급을 받았다. 그런데 한 가지 기억해야 할 점은 이렇게 수출되는 고급 포도주는 오래된 포도주가 아니라 바로 그해에 만든 술이라는 점이다. 우리는 포도주는 오래될수록 좋아진다고 믿는 경향이 있지만, 대부분의 백포도주 혹은 중급 이하 적포도주는 시간이 지날수록 오히려 품질이 떨어진다. 시간이 흐를수록 품질이 개선되는 것은 일부 고급 적포도주에만 한정된 이야기이며, 그나마 포도주를 병에 담아 코르크 마개를 끼워 보관한 이후의 일이다. ① 고급 포도주는 모두 너무 덥지도 춥지도 않은 곳에서 재배된 포도로 만들어졌다. ② 루아르강 하구로부터 크림반도와 조지아를 잇는 선은 이탈리아 보다 남쪽에 있을 것이다. ③ 유럽에서 일상적으로 마시는 식사용 포도주는 저렴한 포도주거나 고급 포도주에 물을 섞은 것이다. ④ 병에 담겨 코르크 마개를 끼운 고급 백포도주는 보관 기간에 비례하여 품질이 개선되지는 않을 것이다."
   },
   {
@@ -3916,7 +3816,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-1.webp",
     "text": "문 1. 밑줄 친 부분의 의미와 가장 가까운 것은? For many compulsive buyers, the act of purchasing, rather than what they buy, is what leads to gratification. ① liveliness ② confidence ③ tranquility ④ satisfaction"
   },
   {
@@ -3954,7 +3853,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-2.webp",
     "text": "※ [문 2.～문 4.] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n문 2. Globalization leads more countries to open their markets, allowing them to trade goods and services freely at a lower cost with greater ___________. ① extinction ② depression ③ efficiency ④ caution"
   },
   {
@@ -3992,7 +3890,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-3.webp",
     "text": "※ [문 2.～문 4.] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n문 3. We’re familiar with the costs of burnout: Energy, motivation, productivity, engagement, and commitment can all take a hit, at work and at home. And many of the ___________ are fairly intuitive: Regularly unplug. Reduce unnecessary meetings. Exercise. Schedule small breaks during the day. Take vacations even if you think you can’t afford to be away from work, because you can’t afford not to be away now and then. ① fixes ② damages ③ prizes ④ complications"
   },
   {
@@ -4030,7 +3927,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-4.webp",
     "text": "※ [문 2.～문 4.] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n문 4. The government is seeking ways to soothe salaried workers over their increased tax burdens arising from a new tax settlement system. During his meeting with the presidential aides last Monday, the President _____________ those present to open up more communication channels with the public. ① fell on ② called for ③ picked up ④ turned down"
   },
   {
@@ -4068,7 +3964,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-5.webp",
     "text": "문 5. 밑줄 친 부분의 의미와 가장 가까운 것은? In studying Chinese calligraphy, one must learn something of the origins of Chinese language and of how they were originally written. However, except for those brought up in the artistic traditions of the country, its aesthetic significance seems to be very difficult to apprehend. ① encompass ② intrude ③ inspect ④ grasp"
   },
   {
@@ -4106,7 +4001,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-6.webp",
     "text": "※ [문 6. ～문 7.] 우리말을 영어로 잘못 옮긴 것을 고르시오.\n문 6. ① 그의 소설들은 읽기가 어렵다. → His novels are hard to read. ② 학생들을 설득하려고 해 봐야 소용없다. → It is no use trying to persuade the students. ③ 나의 집은 5년마다 페인트칠된다. → My house is painted every five years. ④ 내가 출근할 때 한 가족이 위층에 이사 오는 것을 보았다. → As I went out for work, I saw a family moved in upstairs."
   },
   {
@@ -4144,7 +4038,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-7.webp",
     "text": "※ [문 6. ～문 7.] 우리말을 영어로 잘못 옮긴 것을 고르시오.\n문 7. ① 경찰 당국은 자신의 이웃을 공격했기 때문에 그 여성을 체포하도록 했다. → The police authorities had the woman arrested for attacking her neighbor. ② 네가 내는 소음 때문에 내 집중력을 잃게 하지 말아라. → Don’t let me distracted by the noise you make. ③ 가능한 한 빨리 제가 결과를 알도록 해 주세요. → Please let me know the result as soon as possible. ④ 그는 학생들에게 모르는 사람들에게 전화를 걸어 성금을 기부할 것을 부탁하도록 시켰다. → He had the students phone strangers and ask them to donate money."
   },
   {
@@ -4182,7 +4075,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-8.webp",
     "text": "문 8. 어법상 옳은 것은? ① My sweet-natured daughter suddenly became unpredictably. ② She attempted a new method, and needless to say had different results. ③ Upon arrived, he took full advantage of the new environment. ④ He felt enough comfortable to tell me about something he wanted to do."
   },
   {
@@ -4220,7 +4112,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-9.webp",
     "text": "문 9. 다음 글의 제목으로 가장 적절한 것은? The definition of ‘turn’ casts the digital turn as an analytical strategy which enables us to focus on the role of digitalization within social reality. As an analytical perspective, the digital turn makes it possible to analyze and discuss the societal meaning of digitalization. The term ‘digital turn’ thus signifies an analytical approach which centers on the role of digitalization within a society. If the linguistic turn is defined by the epistemological assumption that reality is constructed through language, the digital turn is based on the assumption that social reality is increasingly defined by digitalization. Social media symbolize the digitalization of social relations. Individuals increasingly engage in identity management on social networking sites(SNS). SNS are polydirectional, meaning that users can connect to each other and share information. ※ epistemological: 인식론의 ① Remaking Identities on SNS ② Linguistic Turn Versus Digital Turn ③ How to Share Information in the Digital Age ④ Digitalization Within the Context of Social Reality"
   },
   {
@@ -4258,7 +4149,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-10.webp",
     "text": "문 10. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은? Growing concern about global climate change has motivated activists to organize not only campaigns against fossil fuel extraction consumption, but also campaigns to support renewable energy. (A) This solar cooperative produces enough energy to power 1,400 homes, making it the first large-scale solar farm cooperative in the country and, in the words of its members, a visible reminder that solar power represents “a new era of sustainable and ‘democratic’ energy supply that enables ordinary people to produce clean power, not only on their rooftops, but also at utility scale.” (B) Similarly, renewable energy enthusiasts from the United States have founded the Clean Energy Collective, a company that has pioneered “the model of delivering clean power-generation through medium-scale facilities that are collectively owned by participating utility customers.” (C) Environmental activists frustrated with the UK government’s inability to rapidly accelerate the growth of renewable energy industries have formed the Westmill Wind Farm Co-operative, a community-owned organization with more than 2,000 members who own an onshore wind farm estimated to produce as much electricity in a year as that used by 2,500 homes. The Westmill Wind Farm Co-operative has inspired local citizens to form the Westmill Solar Co-operative. ① (C) －(A) －(B) ② (A) －(C) －(B) ③ (B) －(C)－(A) ④ (C) －(B)－(A)"
   },
   {
@@ -4296,7 +4186,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-11.webp",
     "text": "문 11. 밑줄 친 부분에 들어갈 말로 가장 적절한 것은? A: Did you have a nice weekend? B: Yes, it was pretty good. We went to the movies. A: Oh! What did you see? B: Interstellar. It was really good. A: Really? ____________________________ B: The special effects. They were fantastic. I wouldn’t mind seeing it again. ① What did you like the most about it? ② What’s your favorite movie genre? ③ Was the film promoted internationally? ④ Was the movie very costly?"
   },
   {
@@ -4334,7 +4223,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-12.webp",
     "text": "문 12. 두 사람의 대화 중 가장 어색한 것은? ① A: I’m so nervous about this speech that I must give today. B: The most important thing is to stay cool. ② A: You know what? Minsu and Yujin are tying the knot! B: Good for them! When are they getting married? ③ A: A two-month vacation just passed like one week. A new semester is around the corner. B: That’s the word. Vacation has dragged on for weeks. ④ A: How do you say ‘water’ in French? B: It is right on the tip of my tongue, but I can’t remember it."
   },
   {
@@ -4372,7 +4260,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-13.webp",
     "text": "문 13. 다음 글의 내용과 일치하지 않는 것은? Women are experts at gossiping, and they always talk about trivial things, or at least that’s what men have always thought. However, some new research suggests that when women talk to women, their conversations are far from frivolous, and cover many more topics (up to 40 subjects) than when men talk to other men. Women’s conversations range from health to their houses, from politics to fashion, from movies to family, from education to relationship problems, but sports are notably absent. Men tend to have a more limited range of subjects, the most popular being work, sports, jokes, cars, and women. According to Professor Petra Boynton, a psychologist who interviewed over 1,000 women, women also tend to move quickly from one subject to another in conversation, while men usually stick to one subject for longer periods of time. At work, this difference can be an advantage for men, as they can put other matters aside and concentrate fully on the topic being discussed. On the other hand, it also means that they sometimes find it hard to concentrate when several things have to be discussed at the same time in a meeting. ① 남성들은 여성들의 대화 주제가 항상 사소한 것들이라고 생각해 왔다. ② 여성들의 대화 주제는 건강에서 스포츠에 이르기까지 매우 다양하다. ③ 여성들은 대화하는 중에 주제의 변환을 빨리한다. ④ 남성들은 회의 중 여러 주제가 논의될 때 집중하기 어렵다."
   },
   {
@@ -4410,7 +4297,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-14.webp",
     "text": "문 14. 다음 글의 흐름상 적절하지 않은 문장은? There was no divide between science, philosophy, and magic in the 15th century. All three came under the general heading of ‘natural philosophy’. ①Central to the development of natural philosophy was the recovery of classical authors, most importantly the work of Aristotle. ②Humanists quickly realized the power of the printing press for spreading their knowledge. ③At the beginning of the 15th century Aristotle remained the basis for all scholastic speculation on philosophy and science. ④Kept alive in the Arabic translations and commentaries of Averroes and Avicenna, Aristotle provided a systematic perspective on mankind’s relationship with the natural world. Surviving texts like his Physics, Metaphysics, and Meteorology provided scholars with the logical tools to understand the forces that created the natural world."
   },
   {
@@ -4448,7 +4334,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-15.webp",
     "text": "문 15. 어법상 옳지 않은 것은? ① Fire following an earthquake is of special interest to the insurance industry. ② Word processors were considered to be the ultimate tool for a typist in the past. ③ Elements of income in a cash forecast will be vary according to the company’s circumstances. ④ The world’s first digital camera was created by Steve Sasson at Eastman Kodak in 1975."
   },
   {
@@ -4486,7 +4371,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-16.webp",
     "text": "※ [문 16.～문 17.] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n문 16. The slowing of China’s economy from historically high rates of growth has long been expected to ___________ growth elsewhere. “The China that had been growing at 10 percent for 30 years was a powerful source of fuel for much of what drove the global economy forward”, said Stephen Roach at Yale. The growth rate has slowed to an official figure of around 7 percent. “That’s a concrete deceleration”, Mr. Roach added. ① speed up ② weigh on ③ lead to ④ result in"
   },
   {
@@ -4524,7 +4408,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-17.webp",
     "text": "※ [문 16.～문 17.] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n문 17. As more and more leaders work remotely or with teams scattered around the nation or the globe, as well as with consultants and freelancers, you’ll have to give them more ___________. The more trust you bestow, the more others trust you. I am convinced that there is a direct correlation between job satisfaction and how empowered people are to fully execute their job without someone shadowing them every step of the way. Giving away responsibility to those you trust can not only make your organization run more smoothly but also free up more of your time so you can focus on larger issues. ① work ② rewards ③ restrictions ④ autonomy"
   },
   {
@@ -4562,7 +4445,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-18.webp",
     "text": "문 18. 다음 글의 요지로 가장 적절한 것은? “In Judaism, we’re largely defined by our actions,” says Lisa Grushcow, the senior rabbi at Temple Emanu-El-Beth Sholom in Montreal. “You can’t really be an armchair do-gooder.” This concept relates to the Jewish notion of tikkun olam, which translates as “to repair the world.” Our job as human beings, she says, “is to mend what’s been broken. It’s incumbent on us to not only take care of ourselves and each other but also to build a better world around us.” This philosophy conceptualizes goodness as something based in service. Instead of asking “Am I a good person?” you may want to ask “What good do I do in the world?” Grushcow’s temple puts these beliefs into action inside and outside their community. For instance, they sponsored two refugee families from Vietnam to come to Canada in the 1970s. ① We should work to heal the world. ② Community should function as a shelter. ③ We should conceptualize goodness as beliefs. ④ Temples should contribute to the community."
   },
   {
@@ -4600,7 +4482,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-19.webp",
     "text": "문 19. (A)와 (B)에 들어갈 말로 가장 적절한 것은? Ancient philosophers and spiritual teachers understood the need to balance the positive with the negative, optimism with pessimism, a striving for success and security with an openness to failure and uncertainty. The Stoics recommended “the premeditation of evils,” or deliberately visualizing the worst-case scenario. This tends to reduce anxiety about the future: when you soberly picture how badly things could go in reality, you usually conclude that you could cope. (A) , they noted, imagining that you might lose the relationships and possessions you currently enjoy increases your gratitude for having them now. Positive thinking, (B) , always leans into the future, ignoring present pleasures. (A) (B) ① Nevertheless in addition ② Furthermore for example ③ Besides by contrast ④ However in conclusion"
   },
   {
@@ -4638,7 +4519,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-english-20.webp",
     "text": "문 20. 주어진 문장이 들어갈 위치로 가장 적절한 것은? And working offers more than financial security. Why do workaholics enjoy their jobs so much? Mostly because working offers some important advantages. ( ① ) It provides people with paychecks―a way to earn a living. ( ② ) It provides people with self-confidence; they have a feeling of satisfaction when they’ve produced a challenging piece of work and are able to say, “I made that”. ( ③ ) Psychologists claim that work also gives people an identity; they work so that they can get a sense of self and individualism. ( ④ ) In addition, most jobs provide people with a socially acceptable way to meet others. It could be said that working is a positive addiction; maybe workaholics are compulsive about their work, but their addiction seems to be a safe―even an advantageous―one."
   },
   {
@@ -4676,7 +4556,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-1.webp",
     "text": "문 1. 행정법의 법원(法源)의 효력에 대한 설명으로 옳지 않은 것은? ① 헌법개정․법률․조약․대통령령․총리령 및 부령의 공포는 관보에 게재함으로써 한다. ② 국회법 에 따라 하는 국회의장의 법률 공포는 서울특별시에서 발행되는 둘 이상의 일간신문에 게재함으로써 한다. ③ 법령의 공포일은 해당 법령을 게재한 관보 또는 신문이 발행된 날로 한다. ④ 관보의 내용 해석 및 적용 시기 등에 대하여 종이관보가 전자관보보다 우선적 효력을 가진다."
   },
   {
@@ -4714,7 +4593,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-2.webp",
     "text": "문 2. 행정행위의 취소와 철회에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 과세관청은 과세처분의 취소를 다시 취소함으로써 이미 효력을 상실한 과세처분을 소생시킬 수 있다. ② 행정청은 적법한 처분이 중대한 공익을 위하여 필요한 경우에는 그 처분을 장래를 향하여 철회할 수 있다. ③ 수익적 행정행위의 철회는 특별한 다른 규정이 없는 한 행정절차법 상의 절차에 따라 행해져야 한다. ④ 처분청은 처분의 성립에 하자가 있는 경우 별도의 법적 근거가 없더라도 직권으로 이를 취소할 수 있다."
   },
   {
@@ -4752,7 +4630,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-3.webp",
     "text": "문 3. 행정행위의 부관에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 행정청은 처분에 재량이 없는 경우에는 법률에 근거가 있는 경우에 부관을 붙일 수 있다. ② 부담이 처분 당시 법령을 기준으로 적법하다면 처분 후 부담의 전제가 된 주된 처분의 근거 법령이 개정됨으로써 행정청이 더 이상 부관을 붙일 수 없게 되었다 하더라도 곧바로 그 효력이 소멸하게 되는 것은 아니다. ③ 처분과 실제적 관련성이 없어 부관으로 붙일 수 없는 부담이라도 사법상 계약의 형식으로 처분의 상대방에게 부과할 수 있다. ④ 행정재산에 대한 사용․수익허가에서 공유재산의 관리청이 정한 사용․수익허가의 기간에 대해서는 독립하여 행정소송을 제기할 수 없다."
   },
   {
@@ -4790,7 +4667,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-4.webp",
     "text": "문 4. 공법상 계약에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 공중보건의사 채용계약 해지의 의사표시에 대하여는 공법상의 당사자소송으로 그 의사표시의 무효확인을 청구할 수 있다. ② 공법상 계약에는 법률우위의 원칙이 적용된다. ③ 계약직공무원 채용계약해지의 의사표시는 항고소송의 대상이 되는 처분 등의 성격을 가진 것으로 행정처분과 같이 행정절차법 에 의하여 근거와 이유를 제시하여야 한다. ④ 행정청은 공법상 계약의 상대방을 선정하고 계약 내용을 정할 때 공법상 계약의 공공성과 제3자의 이해관계를 고려하여야 한다."
   },
   {
@@ -4828,7 +4704,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-5.webp",
     "text": "문 5. 신뢰보호의 원칙에 대한 설명으로 옳은 것(○)과 옳지 않은 것(×)을 바르게 연결한 것은? (다툼이 있는 경우 판례에 의함) (가) 행정청이 공적인 의사표명을 하였다면 이후 사실적․ 법률적 상태의 변경이 있더라도 행정청이 이를 취소하지 않는 한 여전히 공적인 의사표명은 유효하다. (나) 재량권 행사의 준칙인 행정규칙의 공표만으로 상대방은 보호가치 있는 신뢰를 갖게 되었다고 볼 수 있다. (다) 행정청이 공적 견해를 표명하였는지를 판단할 때는 반드시 행정조직상의 형식적인 권한분장에 구애될 것은 아니다. (라) 신뢰보호원칙의 위반은 국가배상법 상의 위법 개념을 충족시킨다. (가) (나) (다) (라) ① × × ○ ○ ② ○ ○ × ○ ③ ○ × ○ × ④ × ○ ○ ×"
   },
   {
@@ -4866,7 +4741,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-6.webp",
     "text": "문 6. 행정행위의 효력에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 행정처분이 아무리 위법하다고 하여도 그 하자가 중대하고 명백하여 당연 무효라고 보아야 할 사유가 있는 경우를 제외 하고는 아무도 그 하자를 이유로 무단히 그 효과를 부정하지 못한다. ② 민사소송에 있어서 어느 행정처분의 당연무효 여부가 선결문제로 되는 때에는 이를 판단하여 당연무효임을 전제로 판결할 수 있고 반드시 행정소송 등의 절차에 의하여 그 취소나 무효확인을 받아야 하는 것은 아니다. ③ 불가쟁력이 발생한 행정행위로 손해를 입은 국민은 국가배상 청구를 할 수 있다. ④ 행정행위의 불가변력은 당해 행정행위에 대해서만 인정되는 것이 아니고, 동종의 행정행위라면 그 대상을 달리하더라도 인정된다."
   },
   {
@@ -4904,7 +4778,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-7.webp",
     "text": "문 7. 행정입법에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ① 법규명령이 위임의 근거가 없어 무효였더라도 나중에 법 개정으로 위임의 근거가 부여되면, 법규명령 제정 당시로 소급하여 유효한 법규명령이 된다. ② 법률의 시행령 내용이 모법 조항의 취지에 근거하여 이를 구체화하기 위한 것인 때에는 모법에 직접 위임하는 규정을 두지 않았더라도 이를 무효라고 볼 수 없다. ③ 대통령령의 입법부작위에 대한 국가배상책임은 인정되지 않는다. ④ 법규명령의 위임근거가 되는 법률에 대하여 위헌결정이 선고 되더라도 그 위임에 근거하여 제정된 법규명령은 별도의 폐지행위가 있어야 효력을 상실한다."
   },
   {
@@ -4942,7 +4815,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-8.webp",
     "text": "문 8. 신고에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ① 구 관광진흥법 에 의한 지위승계신고를 수리하는 허가관청의 행위는 사실적인 행위에 불과하여 항고소송의 대상이 되지 않는다. ② 정보통신매체를 이용하여 학습비를 받고 불특정 다수인에게 원격 평생교육을 실시하기 위해 구 평생교육법 에서 정한 형식적 요건을 모두 갖추어 신고한 경우, 행정청은 신고대상이 된 교육이나 학습이 공익적 기준에 적합하지 않는다는 등의 실체적 사유를 들어 신고 수리를 거부할 수 없다. ③ 건축법 에 의한 인․허가의제 효과를 수반하는 건축신고는 건축을 하고자 하는 자가 적법한 요건을 갖춘 신고만 하면 건축을 할 수 있고, 행정청의 수리 등 별단의 조처를 기다릴 필요가 없다. ④ 주민등록의 신고는 행정청에 도달하기만 하면 신고로서의 효력이 발생한다."
   },
   {
@@ -4980,7 +4852,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-9.webp",
     "text": "문 9. 행정절차에 대한 설명으로 옳은 것은? (다툼이 있는 경우 판례에 의함) ① 국가공무원법 상 직위해제처분은 공무원의 인사상 불이익을 주는 처분이므로 행정절차법 상 사전통지 및 의견청취절차를 거쳐야 한다. ② 처분 당시 당사자가 어떠한 근거와 이유로 처분이 이루어진 것인지를 충분히 알 수 있어서 그에 불복하여 행정구제절차로 나아가는 데에 별다른 지장이 없었던 것으로 인정되는 경우에도 처분서에 처분의 근거와 이유가 구체적으로 명시되어 있지 않았다면 그 처분은 위법하다. ③ 세액산출근거가 기재되지 아니한 납세고지서에 의한 부과처분은 그 후 부과된 세금을 자진납부하였다거나 또는 조세채권의 소멸시효기간이 만료되었다 하여 하자가 치유되는 것이라고는 할 수 없다. ④ 당사자등은 청문조서의 내용을 열람․확인할 수 있을 뿐, 그 청문조서에 이의가 있더라도 정정을 요구할 수는 없다."
   },
   {
@@ -5018,7 +4889,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-10.webp",
     "text": "문 10. 공공기관의 정보공개에 관한 법률 상 정보공개에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 정보의 공개 및 우송 등에 드는 비용은 실비의 범위에서 청구인이 부담한다. ② 공공기관은 공개 청구된 정보가 공공기관이 보유․관리하지 아니하는 정보인 경우로서 민원 처리에 관한 법률 에 따른 민원으로 처리할 수 있는 경우에는 민원으로 처리할 수 있다. ③ 청구인이 공공기관에 대하여 정보공개를 청구하였다가 거부처분을 받은 것 자체가 법률상 이익의 침해에 해당한다. ④ 오로지 공공기관의 담당공무원을 괴롭힐 목적으로 정보공개 청구를 하는 경우에도 정보공개청구권의 행사는 허용되어야 한다."
   },
   {
@@ -5056,7 +4926,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-11.webp",
     "text": "문 11. 이행강제금에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 이행강제금은 대체적 작위의무의 위반에 대하여도 부과될 수 있다. ② 이미 사망한 사람에게 건축법 상의 이행강제금을 부과하는 내용의 처분이나 결정은 당연무효이다. ③ 부동산 실권리자명의 등기에 관한 법률 상 장기미등기자가 이행강제금 부과 전에 등기신청의무를 이행하였더라도 동법에 규정된 기간이 지나서 등기신청의무를 이행하였다면 이행강제금을 부과할 수 있다. ④ 건축법 상 위법건축물에 대한 이행강제수단으로 대집행과 이행강제금이 인정되고 있는데, 행정청은 개별사건에 있어서 위반내용, 위반자의 시정의지 등을 감안하여 대집행과 이행강제금을 선택적으로 활용할 수 있다."
   },
   {
@@ -5094,7 +4963,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-12.webp",
     "text": "문 12. 사정판결에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 사정판결은 본안심리 결과 원고의 청구가 이유 있다고 인정됨에도 불구하고 처분을 취소하는 것이 현저히 공공복리에 적합하지 아니하다고 인정하는 때 원고의 청구를 기각하는 판결을 말한다. ② 사정판결은 항고소송 중 취소소송 및 무효등확인소송에서 인정되는 판결의 종류이다. ③ 법원이 사정판결을 함에 있어서는 미리 원고가 그로 인하여 입게 될 손해의 정도와 배상방법 그 밖의 사정을 조사하여야 한다. ④ 원고는 피고인 행정청이 속하는 국가 또는 공공단체를 상대로 손해배상, 제해시설의 설치 그 밖에 적당한 구제방법의 청구를 당해 취소소송등이 계속된 법원에 병합하여 제기할 수 있다."
   },
   {
@@ -5132,7 +5000,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-13.webp",
     "text": "문 13. 행정벌에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 법률에 따르지 아니하고는 어떤 행위도 질서위반행위로 과태료를 부과하지 아니한다. ② 경찰서장이 범칙행위에 대하여 통고처분을 한 이상, 통고 처분에서 정한 범칙금 납부 기간까지는 원칙적으로 경찰서장은 즉결심판을 청구할 수 없고, 검사도 동일한 범칙행위에 대하여 공소를 제기할 수 없다. ③ 행정청의 과태료 부과에 대해 이의가 제기된 경우에는 행정청의 과태료 부과처분은 그 효력을 상실한다. ④ 신분에 의하여 성립하는 질서위반행위에 신분이 없는 자가 가담한 경우 신분이 없는 자에 대하여는 질서위반행위가 성립하지 않는다."
   },
   {
@@ -5170,7 +5037,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-14.webp",
     "text": "문 14. 행정대집행에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 도시공원시설 점유자의 퇴거 및 명도 의무는 행정대집행법 에 의한 대집행의 대상이 아니다. ② 후행처분인 대집행비용납부명령 취소청구 소송에서 선행처분인 계고처분이 위법하다는 이유로 대집행비용납부명령의 취소를 구할 수 없다. ③ 대집행에 요한 비용을 징수하였을 때에는 그 징수금은 사무비의 소속에 따라 국고 또는 지방자치단체의 수입으로 한다. ④ 대집행에 대하여는 행정심판을 제기할 수 있다."
   },
   {
@@ -5208,7 +5074,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-15.webp",
     "text": "문 15. 국가배상에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 국가나 지방자치단체가 손해를 배상할 책임이 있는 경우에 공무원의 선임․감독 또는 영조물의 설치․관리를 맡은 자와 공무원의 봉급․급여, 그 밖의 비용 또는 영조물의 설치․관리 비용을 부담하는 자가 동일하지 아니하면 그 비용을 부담하는 자도 손해를 배상하여야 한다. ② 국가배상책임에 있어서 국가는 직무상의 의무 위반과 피해자가 입은 손해 사이에 상당인과관계가 인정되는 범위 내에서만 배상책임을 지는 것이고, 이 경우 상당인과관계가 인정되기 위해서는 공무원에게 부과된 직무상 의무의 내용이 전적으로 또는 부수적으로 사회구성원 개인의 안전과 이익을 보호하기 위하여 설정된 것이어야 한다. ③ 국가배상법 상 ‘공공의 영조물’은 지방자치단체가 소유권, 임차권 그밖의 권한에 기하여 관리하고 있는 경우는 포함하지만, 사실상의 관리를 하고 있는 경우는 포함하지 않는다. ④ 공무원 개인이 고의 또는 중과실이 있는 경우에는 불법행위로 인한 손해배상책임을 진다고 할 것이지만, 공무원의 위법행위가 경과실에 기한 경우에는 공무원은 손해배상책임을 부담하지 않는다."
   },
   {
@@ -5246,7 +5111,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-16.webp",
     "text": "문 16. 행정소송법 에 따른 집행정지에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 처분의 효력정지결정을 하려면 그 효력정지를 구하는 당해 행정처분에 대한 본안소송이 법원에 제기되어 계속중임을 요건으로 한다. ② 거부처분의 효력정지는 그 거부처분으로 인하여 신청인에게 생길 손해를 방지하는 데 필요하므로 신청인에게는 그 효력 정지를 구할 이익이 있다. ③ 처분의 효력정지는 처분의 집행 또는 절차의 속행을 정지함 으로써 목적을 달성할 수 있는 경우에는 허용되지 아니한다. ④ 신청인의 본안청구의 이유 없음이 명백할 때는 집행정지가 인정되지 않는다."
   },
   {
@@ -5284,7 +5148,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-17.webp",
     "text": "문 17. 행정심판법 상 행정심판에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함) ① 심판청구기간의 기산점인 ‘처분이 있음을 안 날’이라 함은 당사자가 통지․공고 기타의 방법에 의하여 당해 처분이 있었다는 사실을 현실적으로 안 날을 의미한다. ② 행정청의 부작위에 대한 의무이행심판은 심판청구기간 규정의 적용을 받지 않고, 사정재결이 인정되지 아니한다. ③ 심판청구에 대한 재결이 있으면 그 재결 및 같은 처분 또는 부작위에 대하여 다시 행정심판을 청구할 수 없다. ④ 재결이 확정된 경우에도 처분의 기초가 된 사실관계나 법률적 판단이 확정되고 당사자들이나 법원이 이에 기속되어 모순되는 주장이나 판단을 할 수 없게 되는 것은 아니다."
   },
   {
@@ -5322,7 +5185,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-18.webp",
     "text": "문 18. 행정소송상 협의의 소익에 대한 설명으로 옳은 것만을 모두 고르면? (다툼이 있는 경우 판례에 의함) ㄱ. 월정수당을 받는 지방의회 의원에 대한 제명의결 취소 소송 계속중 의원의 임기가 만료된 경우 지방의회 의원은 그 제명의결의 취소를 구할 법률상 이익이 있다. ㄴ. 파면처분 취소소송의 사실심 변론종결 전에 금고 이상의 형을 선고받아 당연퇴직된 경우에도 해당 공무원은 파면처분의 취소를 구할 이익이 있다. ㄷ. 공익근무요원 소집해제신청을 거부한 후에 원고가 계속하여 공익근무요원으로 복무함에 따라 복무기간 만료를 이유로 소집해제처분을 한 경우, 원고는 거부처분의 취소를 구할 소의 이익이 있다. ①ㄱ ②ㄴ ③ ㄱ, ㄴ ④ ㄴ, ㄷ"
   },
   {
@@ -5360,7 +5222,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-19.webp",
     "text": "문 19. 판례의 입장으로 옳지 않은 것은? ① 개인의 고유성, 동일성을 나타내는 지문은 그 정보주체를 타인으로부터 식별가능하게 하는 개인정보이다. ② 거부처분의 처분성을 인정하기 위한 전제 요건이 되는 신청권은 신청인이 그 신청에 따른 단순한 응답을 받을 권리를 넘어서 신청의 인용이라는 만족적 결과를 얻을 권리를 의미한다. ③ 지적공부 소관청의 지목변경신청 반려행위는 국민의 권리관계에 영향을 미치는 것으로서 항고소송의 대상이 되는 행정처분에 해당한다. ④ 산업단지개발계획상 산업단지 안의 토지 소유자로서 산업 단지개발계획에 적합한 시설을 설치하여 입주하려는 자는 산업단지지정권자 또는 그로부터 권한을 위임받은 기관에 대하여 산업단지개발계획의 변경을 요청할 수 있는 법규상 또는 조리상 신청권이 있다."
   },
   {
@@ -5398,7 +5259,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-law-20.webp",
     "text": "문 20. 재결의 기속력에 대한 설명으로 옳은 것만을 모두 고르면? (다툼이 있는 경우 판례에 의함) ㄱ. 재결에 의하여 취소되거나 무효 또는 부존재로 확인되는 처분이 당사자의 신청을 거부하는 것을 내용으로 하는 경우에는 그 처분을 한 행정청은 재결의 취지에 따라 다시 이전의 신청에 대한 처분을 하여야 한다. ㄴ. 재결의 기속력은 인용재결의 경우에만 인정되고, 기각 재결에서는 인정되지 않는다. ㄷ. 기속력은 재결의 주문에만 미치고, 처분 등의 구체적 위법사유에 관한 판단에는 미치지 않는다. ㄹ. 행정심판 인용재결에 따른 행정청의 재처분 의무에도 불구하고 행정청이 인용재결에 따른 처분을 하지 아니하는 경우에, 행정심판위원회는 청구인의 신청이 없어도 결정으로 일정한 배상을 하도록 명할 수 있다. ① ㄱ, ㄴ ② ㄱ, ㄴ, ㄹ ③ ㄱ, ㄷ, ㄹ ④ ㄴ, ㄷ, ㄹ"
   },
   {
@@ -5436,7 +5296,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-1.webp",
     "text": "문 1. 정치․행정 일원론에 대한 설명으로 옳은 것은? ① 행정국가의 등장과 연관성이 깊다. ② 윌슨(Wilson)의 행정연구 가 공헌하였다. ③ 정치는 의사결정의 영역이고, 행정은 결정된 내용을 집행한다고 보았다. ④ 행정은 경영과 비슷해야 하며, 행정이 지향하는 가치로 절약과 능률을 강조하였다."
   },
   {
@@ -5474,7 +5333,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-2.webp",
     "text": "문 2. 신공공관리론에서 지향하는 ‘기업가적 정부’의 특성에 해당하지 않는 것은? ① 경쟁적 정부 ② 노젓기 정부 ③ 성과 지향적 정부 ④ 미래 대비형 정부"
   },
   {
@@ -5512,7 +5370,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-3.webp",
     "text": "문 3. 공직 분류 체계에 대한 설명으로 옳은 것은? ① 소방 공무원은 특수경력직 공무원에 해당한다. ② 국회 수석전문위원은 일반직 공무원에 해당한다. ③ 차관에서 3급 공무원까지는 특정직 공무원에 해당한다. ④ 경력직 공무원은 실적과 자격에 의해 임용되고 신분이 보장된다."
   },
   {
@@ -5550,7 +5407,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-4.webp",
     "text": "문 4. 예산제도에 대한 설명으로 옳지 않은 것은? ① 품목별 예산제도는 행정부의 재량권을 확대하기 위해 도입되었다. ② 성과주의 예산제도에서는 사업의 단위원가를 기초로 예산을 편성한다. ③ 계획예산제도에서는 장기적인 기획과 단기적인 예산편성을 연계하여 합리적 예산 배분을 시도한다. ④ 영기준 예산제도는 예산을 편성할 때 전년도 예산에 구애받지 않는다."
   },
   {
@@ -5588,7 +5444,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-5.webp",
     "text": "문 5. 특별회계 예산과 기금에 대한 설명으로 옳지 않은 것은? ① 기금은 특정 수입과 지출의 연계가 강하다. ② 특별회계 예산은 세입과 세출이라는 운영 체계를 지닌다. ③ 특별회계 예산은 합목적성 차원에서 기금보다 자율성과 탄력성이 강하다. ④ 특별회계 예산과 기금은 모두 결산서를 국회에 제출하여야 한다."
   },
   {
@@ -5626,7 +5481,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-6.webp",
     "text": "문 6. 지방재정에 대한 설명으로 옳지 않은 것은? ① 재정자립도는 일반회계 세입 중 지방세와 세외수입이 차지하는 비중을 말한다. ② 국고보조금은 지방재정운영의 자율성을 제고한다. ③ 지방교부세는 지역 간의 재정 불균형을 시정하기 위한 제도이다. ④ 지방자치단체는 재해예방 및 복구사업에 경비를 조달하기 위해서 지방채를 발행할 수 있다."
   },
   {
@@ -5664,7 +5518,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-7.webp",
     "text": "문 7. 변혁적(transformational) 리더십에 대한 설명으로 옳은 것은? ① 적응보다 조직의 안정을 강조한다. ② 기계적 조직체계에 적합하며, 개인적 배려는 하지 않는다. ③ 부하에게 새로운 비전을 제시하며, 지적 자극을 통한 동기부여를 강조한다. ④ 리더와 부하의 관계를 경제적 교환관계로 인식하고, 보상에 관심을 둔다."
   },
   {
@@ -5702,7 +5555,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-8.webp",
     "text": "문 8. 조직이론에 대한 설명으로 옳은 것은? ① 인간관계론은 동기 유발 기제로 사회심리적 측면을 강조한다. ② 귤릭(Gulick)은 시간－동작 연구를 통해 과학적 관리론을 주장하였다. ③ 고전적 조직이론은 조직 내 사회적 능률을 강조하고, 조직 속의 인간을 자아실현인으로 간주한다. ④ 상황이론(contingency theory)은 모든 상황에서 적용되는 유일․최선의 조직구조를 찾는다."
   },
   {
@@ -5740,7 +5592,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-9.webp",
     "text": "문 9. 균형성과표(BSC)에 대한 설명으로 옳지 않은 것은? ① 조직의 장기적 전략 목표와 단기적 활동을 연결할 수 있게 한다. ② 재무적 성과지표와 비재무적 성과지표를 통한 균형적인 성과관리 도구라고 할 수 있다. ③ 재무적 정보 외에 고객, 내부 절차, 학습과 성장 등 조직 운영에 필요한 관점을 추가한 것이다. ④ 고객 관점에서의 성과지표는 시민참여, 적법절차, 내부 직원의 만족도, 정책 순응도, 공개 등이 있다."
   },
   {
@@ -5778,7 +5629,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-10.webp",
     "text": "문 10. 정책옹호연합모형(advocacy coalition framework)에 대한 설명으로 옳지 않은 것은? ① 외적인 환경변수를 정책 과정과 연계함으로써 정책변동을 설명한다. ② 정책학습을 통해 행위자들의 기저 핵심 신념(deep core beliefs)을 쉽게 변화시킬 수 있다. ③ 옹호연합 사이에서 정치적 갈등 발생 시 정책중개자가 이를 조정할 수 있다. ④ 옹호연합은 그들의 신념 체계가 정부 정책에 관철되도록 여론, 정보, 인적자원 등을 동원한다."
   },
   {
@@ -5816,7 +5666,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-11.webp",
     "text": "문 11. 엽관주의와 실적주의에 대한 설명으로 옳은 것은? ① 엽관주의는 개인의 능력, 적성, 기술을 공직 임용 기준으로 한다. ② 엽관주의는 정치지도자의 국정 지도력을 약화한다. ③ 실적주의는 국민에 대한 관료의 대응성을 높인다. ④ 실적주의는 공직 임용에 대한 기회의 균등을 보장한다."
   },
   {
@@ -5854,7 +5703,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-12.webp",
     "text": "문 12. 고위공무원단제도에 대한 설명으로 옳지 않은 것은? ① 역량 중심의 인사관리 ② 계급 중심의 인사관리 ③ 성과와 책임 중심의 인사관리 ④ 개방과 경쟁 중심의 인사관리"
   },
   {
@@ -5892,7 +5740,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-13.webp",
     "text": "문 13. 4차 산업혁명에 관한 설명으로 옳지 않은 것은? ① 초연결성, 초지능성 등의 특징이 있다. ② 대량 생산 및 규모의 경제 확산이 핵심이다. ③ 사물인터넷은 스마트 도시 구현에 도움이 된다. ④ 빅데이터를 활용한 맞춤형 공공 서비스 제공이 가능하다."
   },
   {
@@ -5930,7 +5777,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-14.webp",
     "text": "문 14. 행정통제와 행정책임에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 파이너(Finer)는 법적ㆍ제도적 외부통제를 강조한다. ㄴ. 감사원의 직무감찰과 회계감사는 외부통제에 해당한다. ㄷ. 프리드리히(Friedrich)는 내재적 통제보다 객관적ㆍ외재적 책임을 강조한다. ①ㄱ ②ㄴ ③ ㄱ, ㄷ ④ ㄴ, ㄷ"
   },
   {
@@ -5968,7 +5814,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-15.webp",
     "text": "문 15. 자치경찰제도에 대한 설명으로 옳지 않은 것은? ① 지역 실정에 맞는 치안 행정을 펼칠 수 있다. ② 경찰 업무의 통일성과 효율성을 높일 수 있다. ③ 제주자치경찰단은 주민의 생활안전 활동에 관한 사무를 수행한다. ④ 자치경찰 사무를 관장하기 위하여 광역자치단체에 시․도자치 경찰위원회를 둔다."
   },
   {
@@ -6006,7 +5851,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-16.webp",
     "text": "문 16. 지방자치단체의 예비비에 대한 설명으로 옳지 않은 것은? ① 예측할 수 없는 예산 외의 지출에 충당하기 위하여 예산에 계상한다. ② 일반회계의 경우 예산총액의 100분의 1 이내의 금액을 예비비로 계상하여야 한다. ③ 지방의회의 예산안 심의 결과 감액된 지출항목에 대해 예비비를 사용할 수 있다. ④ 재해․재난 관련 목적 예비비는 별도로 예산에 계상할 수 있다."
   },
   {
@@ -6044,7 +5888,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-17.webp",
     "text": "문 17. 앨리슨(Allison)모형 중 다음 내용에 초점을 두고 정책결정을 설명하는 것은? 1960년대 쿠바 미사일 사태에서 미국은 해안봉쇄로 위기를 극복하였다. 정부의 각 부처를 대표하는 사람들은 위기 상황에서 각자가 선호하는 대안을 제시하였다. 대표자들은 여러 대안에 대하여 갈등과 타협의 과정을 거쳤고, 결국 해안봉쇄 결정이 내려졌다. 이는 대통령이 사태 초기에 선호했던 국지적 공습과는 다른 결정이었다. 물론 해안봉쇄가 위기를 해소하는 최선의 대안이라는 보장은 없었고, 부처에 따라서는 불만을 가진 대표자도 있었다. ① 합리적 행위자 모형 ② 쓰레기통 모형 ③ 조직과정 모형 ④ 관료정치 모형"
   },
   {
@@ -6082,7 +5925,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-18.webp",
     "text": "문 18. 신제도주의에 대한 설명으로 옳지 않은 것은? ① 제도는 법률, 규범, 관습 등을 포함한다. ② 역사적 제도주의는 제도가 경로의존성을 따른다고 본다. ③ 사회학적 제도주의는 적절성의 논리보다 결과성의 논리를 중시한다. ④ 합리적 선택 제도주의는 제도가 합리적 행위자의 이기적 행태를 제약한다고 본다."
   },
   {
@@ -6120,7 +5962,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-19.webp",
     "text": "문 19. 정책실험에서 내적 타당성을 위협하는 요인 중 다음 설명에 해당하는 것은? 사전측정을 경험한 실험 대상자들이 측정 내용에 대해 친숙해지거나 학습 효과를 얻음으로써 사후측정 때 실험집단의 측정값에 영향을 주는 효과이며, ‘눈에 띄지 않는 관찰’ 방법 등으로 통제할 수 있다. ① 검사요인 ② 선발요인 ③ 상실요인 ④ 역사요인"
   },
   {
@@ -6158,7 +5999,6 @@ export const extraBank = [
     "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
     "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
     "answerPublished": "2021-06-14",
-    "image": "/exams/local-2021-admin-20.webp",
     "text": "문 20. 지방정부의 기관구성 형태에 대한 설명으로 옳지 않은 것은? ① 강시장－의회(strong mayor-council) 형태에서는 시장이 강력한 정치적 리더십을 행사한다. ② 위원회(commission) 형태에서는 주민 직선으로 선출된 의원들이 집행부서의 장을 맡는다. ③ 약시장－의회(weak mayor-council) 형태에서는 일반적으로 의회가 예산을 편성한다. ④ 의회－시지배인(council-manager) 형태에서는 시지배인이 의례적이고 명목적인 기능을 수행한다."
   }
 ];

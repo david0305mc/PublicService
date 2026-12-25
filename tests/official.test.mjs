@@ -104,11 +104,14 @@ test('all 174 papers match final keys and include all source files', () => {
         assert.ok(q.answerSourceUrl && q.sourceUrl && q.explanation && q.page > 0,q.id);
         assert.ok(q.prompt.trim() && q.unit.trim(),q.id);
         assert.ok(q.examDate.startsWith(String(q.year)) && q.answerPublished >= q.examDate,q.id);
-        if (q.image) {
-          assert.equal(q.image, `/exams/${exam}-${id}-${i+1}.webp`);
+        assert.equal(q.image,undefined);
+        if (q.text) {
           assert.ok(q.text.length > 15);
+          assert.deepEqual(q.text.match(/[①②③④]/g)?.slice(-4),[...'①②③④'],q.id);
+          // The original scans are kept for archival checks only.
+          files.add(`${exam}-${id}-${i+1}.webp`);
         }
-        for (const url of [q.questionPdf, q.answerPdf, q.image].filter(Boolean)) {
+        for (const url of [q.questionPdf, q.answerPdf]) {
           files.add(url.split('#')[0].split('/').pop());
         }
       });

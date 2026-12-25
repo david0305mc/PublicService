@@ -35,7 +35,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-1.webp",
     "text": "문 1. 다음 시가를 지은 왕의 재위 기간에 있었던 사실은? 펄펄 나는 저 꾀꼬리 암수 서로 정답구나 외로울사 이 내 몸은 뉘와 더불어 돌아가랴 ① 진대법을 시행하였다. ② 낙랑군을 축출하였다. ③ 졸본에서 국내성으로 천도하였다. ④ 율령을 반포하여 중앙집권 체제를 강화하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -74,7 +73,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-2.webp",
     "text": "문 2. 밑줄 친 ‘유학자’에 대한 설명으로 옳은 것은? 풍기군수 주세붕은 고려시대 유학자의 고향인 경상도 순흥면 백운동에 회헌사(晦軒祠)를 세우고, 1543년에 교육시설을 더해서 백운동 서원을 건립하였다. ① 해주향약을 보급하였다. ② 원 간섭기에 성리학을 국내로 소개하였다. ③ 『성학십도』를 저술하여 경연에서 강의하였다. ④ 일본의 동정을 담은 『해동제국기』를 저술하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -113,7 +111,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-3.webp",
     "text": "문 3. 밑줄 친 ‘왕’에 대한 설명으로 옳은 것은? 1919년 3월 1일 탑골 공원에서 민족대표 33인이 서명한 독립 선언서가 낭독되었다. 이 공원에 있는 탑은 왕이 세운 것으로 경천사 10층 석탑의 영향을 받았다. ① 우리나라 전쟁사를 정리한 『동국병감』을 편찬하였다. ② 우리나라 역대 문장의 정수를 모은 『동문선』을 편찬하였다. ③ 6조 직계제를 실시하여 국왕 중심의 정치체제를 구축하였다. ④ 한양으로 다시 천도하면서 이궁인 창덕궁을 창건하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -152,7 +149,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-4.webp",
     "text": "문 4. (가)인물에 대한 설명으로 옳은 것은? (가) 이/가 올립니다. “지방의 경우에는 관찰사와 수령, 서울의 경우에는 홍문관과 육경(六卿), 그리고 대간(臺諫)들이 모두 능력 있는 사람을 천거하게 하십시오. 그 후 대궐에 모아 놓고 친히 여러 정책과 관련된 대책 시험을 치르게 한다면 인물을 많이 얻을 수 있을 것입니다. 이는 역대 선왕께서 하지 않으셨던 일이요, 한나라의 현량과와 방정과의 뜻을 이은 것입니다. 덕행은 여러 사람이 천거하는 바이므로 반드시 헛되거나 그릇되는 일이 없을 것입니다.” ① 기묘사화로 탄압받았다. ② 조의제문을 사초에 실었다. ③ 문정왕후의 수렴청정을 지지하였다. ④ 연산군의 생모 윤씨를 폐비하는 데 동조하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -191,7 +187,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-5.webp",
     "text": "문 5. 신석기시대 유적과 유물을 바르게 연결한 것만을 모두 고르면? ㄱ. 양양 오산리 유적－덧무늬토기 ㄴ. 서울 암사동 유적－빗살무늬토기 ㄷ. 공주 석장리 유적－미송리식토기 ㄹ. 부산 동삼동 유적－아슐리안형 주먹도끼 ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -230,7 +225,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-6.webp",
     "text": "문 6. (가) 시기에 신라에서 있었던 사실은? 고구려의 침입으로 한성이 함락되자, 수도를 웅진으로 옮겼다. → (가) → 성왕은 사비로 도읍을 옮겼다. ① 대가야를 정복하였다. ② 황초령순수비를 세웠다. ③ 거칠부가 『국사』를 편찬하였다. ④ 이차돈의 순교를 계기로 불교가 공인되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -269,7 +263,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-7.webp",
     "text": "문 7. 시기별 대외 교류에 관한 설명으로 옳지 않은 것은? ① 백제: 노리사치계가 일본에 불경과 불상을 전하였다. ② 통일신라: 장보고가 청해진을 설치하여 해상권을 장악하였다. ③ 고려: 예성강 하구의 벽란도가 국제항으로 번성하였다. ④ 조선: 명과의 교류에서 중강개시와 책문후시가 전개되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -308,7 +301,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-8.webp",
     "text": "문 8. 우리나라 세계유산과 세계기록유산에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 공주 송산리 고분군에는 전축분인 6호분과 무령왕릉이 있다. ㄴ. 양산 통도사는 금강계단 불사리탑이 있는 삼보 사찰이다. ㄷ. 남한산성은 병자호란 때 인조가 피난했던 산성이다. ㄹ. 『승정원일기』는 역대 왕의 훌륭한 언행을 『실록』에서 뽑아 만든 사서이다. ① ㄱ, ㄴ ② ㄴ, ㄷ ③ ㄱ, ㄴ, ㄷ ④ ㄱ, ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -347,7 +339,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-9.webp",
     "text": "문 9. 다음은 발해 수도에 대한 답사 계획이다. 각 수도에 소재하는 유적에 대한 탐구 내용으로 옳은 것만을 모두 고르면? 발해 유적 답사 계획서. 수도 이동 및 답사 경로 ㉠ 돈화 → ㉡ 화룡 → ㉢ 영안 → ㉣ 훈춘 → ㉢ 영안. 탐구 내용 ㉠ 정효공주 무덤을 찾아 벽화에 그려진 인물들의 복식을 탐구한다. ㉡ 용두산 고분군을 찾아 벽돌무덤의 특징을 탐구한다. ㉢ 오봉루 성문터를 찾아 성의 구조를 당의 장안성과 비교해 본다. ㉣ 정혜공주 무덤을 찾아 고구려 무덤과의 계승성을 탐구한다. ① ㉠, ㉡ ② ㉠, ㉣ ③ ㉡, ㉢ ④ ㉢, ㉣",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -386,7 +377,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-10.webp",
     "text": "문 10. 다음 상소문을 올린 왕대에 있었던 사실은? 석교(釋敎)를 행하는 것은 수신(修身)의 근본이요, 유교를 행하는 것은 이국(理國)의 근원입니다. 수신은 내생의 자(資)요, 이국은 금일의 요무(要務)로서, 금일은 지극히 가깝고 내생은 지극히 먼 것인데도 가까움을 버리고 먼 것을 구함은 또한 잘못이 아니겠습니까. ① 양경과 12목에 상평창을 설치하였다. ② 균여를 귀법사 주지로 삼아 불교를 정비하였다. ③ 국자감에 7재를 두어 관학을 부흥하고자 하였다. ④ 전지(田地)와 시지(柴地)를 지급하는 경정 전시과를 실시하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -425,7 +415,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-11.webp",
     "text": "문 11. 이승만 정부의 경제 정책으로 옳지 않은 것은? ① 한미 원조 협정을 체결하였다. ② 농지개혁에 따른 지가증권을 발행하였다. ③ 제분, 제당, 면방직 등 삼백 산업을 적극 지원하였다. ④ 제1차 경제개발 5개년 계획을 추진하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -464,7 +453,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-12.webp",
     "text": "문 12. 중일전쟁 이후 조선총독부가 시행한 민족 말살 정책이 아닌 것은? ① 아침마다 궁성요배를 강요하였다. ② 일본에 충성하자는 황국 신민 서사를 암송하게 하였다. ③ 공업 자원의 확보를 위하여 남면북양 정책을 시행하였다. ④ 황국 신민 의식을 강화하고자 소학교를 국민학교로 개칭하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -503,7 +491,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-13.webp",
     "text": "문 13. 밑줄 친 ‘조약’에 대한 설명으로 옳지 않은 것은? 1905년 8월 4일 오후 3시, 우리가 앉아있는 곳은 새거모어 힐의 대기실. 루스벨트의 저택이다. 새거모어 힐은 루스벨트의 여름용 대통령 관저로 3층짜리 저택이다. …(중략)… 대통령과 마주하자 나는 말했다. “감사합니다. 각하. 저는 대한제국 황제의 친필 밀서를 품고 지난 2월에 헤이 장관을 만난 사람입니다. 그 밀서에서 우리 황제는 1882년에 맺은 조약의 거중조정 조항에 따른 귀국의 지원을 간곡히 부탁했습니다.” ① 영사재판권이 인정되었다. ② 임오군란을 계기로 체결되었다. ③ 최혜국 대우 조항이 포함되었다. ④ 『조선책략』의 영향을 받았다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -542,7 +529,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-14.webp",
     "text": "문 14. 고려시대 향리에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 부호장 이하의 향리는 사심관의 감독을 받았다. ㄴ. 상층 향리는 과거로 중앙 관직에 진출할 수 있었다. ㄷ. 일부 향리의 자제들은 기인으로 선발되어 개경으로 보내졌다. ㄹ. 속현의 행정 실무는 향리가 담당하였다. ① ㄱ ② ㄱ, ㄴ ③ ㄴ, ㄷ, ㄹ ④ ㄱ, ㄴ, ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -581,7 +567,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-15.webp",
     "text": "문 15. 밑줄 친 ‘이 농법’에 대한 설명으로 옳은 것만을 모두 고르면? 대개 이 농법을 귀중하게 여기는 이유는 다음과 같다. 두 땅의 힘으로 하나의 모를 서로 기르는 것이고, …(중략) … 옛 흙을 떠나 새 흙으로 가서 고갱이를 씻어 내어 더러운 것을 제거하는 것이다. 무릇 벼를 심는 논에는 물을 끌어들일 수 있는 하천이나 물을 댈 수 있는 저수지가 꼭 필요하다. 이러한 것이 없다면 볏논이 아니다. － 『임원경제지』 － ㄱ. 세종 때 편찬된 『농사직설』에도 등장한다. ㄴ. 고랑에 작물을 심도록 하였다. ㄷ. 『경국대전』의 수령칠사 항목에서도 강조되었다. ㄹ. 직파법보다 풀 뽑는 노동력을 절약할 수 있었다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -620,7 +605,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-16.webp",
     "text": "문 16. 밑줄 친 ‘헌법’이 시행 중인 시기에 일어난 사건은? 이 헌법은 한 사람의 집권자가 긴급조치라는 형식적인 법 절차와 권력 남용으로 양보할 수 없는 국민의 기본 인권과 존엄성을 억압하였다. 그리고 이러한 권력 남용에 형식적인 합법성을 부여하고자 …(중략) … 입법, 사법, 행정 3권을 한 사람의 집권자에게 집중시키고 있다. ① 부·마 민주 항쟁이 일어났다. ② 국민교육헌장을 선포하였다. ③ 7·4 남북공동성명이 발표되었다. ④ 한일 협정 체결을 반대하는 6·3 시위가 있었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -659,7 +643,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-17.webp",
     "text": "문 17. 밑줄 친 ‘회의’에서 있었던 사실은? 본 회의는 2천만 민중의 공정한 뜻에 바탕을 둔 국민적 대화합으로 최고의 권위를 가지고 국민의 완전한 통일을 공고하게 하며, 광복 대업의 근본 방침을 수립하여 우리 민족의 자유를 만회하며 독립을 완성하기를 기도하고 이에 선언하노라. …(중략)… 본 대표 등은 국민이 위탁한 사명을 받들어 국민적 대단결에 힘쓰며 독립운동이 나아갈 방향을 확립하여 통일적 기관 아래에서 대업을 완성하고자 하노라. ① 대한민국 건국 강령이 상정되었다. ② 박은식이 임시대통령으로 선출되었다. ③ 민족유일당운동 차원에서 조선혁명당이 참가하였다. ④ 임시정부를 대체할 새로운 조직을 만들자는 주장이 나왔다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -698,7 +681,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-18.webp",
     "text": "문 18. 다음 법령에 따라 시행된 사업에 대한 설명으로 옳은 것은? 제1조 토지의 조사 및 측량은 본령에 따른다. 제4조 토지 소유자는 조선 총독이 정한 기간 내에 주소, 성명 또는 명칭 및 소유지의 소재, 지목, 자 번호, 사표, 등급, 지적, 결수를 임시토지조사국장에게 신고해야 한다. 단 국유지는 보관 관청이 임시토지 조사국장에게 통지해야 한다. ① 농상공부를 주무 기관으로 하였다. ② 역둔토, 궁장토를 총독부 소유로 만들었다. ③ 토지약탈을 위해 동양척식회사를 설립하였다. ④ 춘궁 퇴치, 농가 부채 근절을 목표로 내세웠다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -737,7 +719,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-19.webp",
     "text": "문 19. 개항기 무역에 대한 설명으로 옳지 않은 것은? ① 개항장에서 조선인 객주가 중개 활동을 하였다. ② 조․청 무역장정으로 청국에서의 수입액이 일본을 앞질렀다. ③ 일본 상인은 면제품을 팔고, 쇠가죽․쌀․콩 등을 구입하였다. ④ 조․일 통상장정의 개정으로 곡물 수출이 금지되기도 하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -776,7 +757,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2021-history.pdf",
     "answerPdf": "/exams/national-2021-answers.pdf#page=4",
-    "image": "/exams/national-2021-history-20.webp",
     "text": "문 20. 밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 군역에 뽑힌 장정에게 군포를 거두었는데, 그 폐단이 많아서 백성들이 뼈를 깎는 원한을 가졌다. 그런데 사족들은 한평생 한가하게 놀며 신역(身役)이 없었다. …(중략) … 그러나 유속(流俗)에 끌려 이행되지 못하였으나 갑자년 초에 그가 강력히 나서서 귀천이 동일하게 장정 한 사람마다 세납전 (歲納錢) 2민(緡)을 바치게 하니, 이를 동포전(洞布錢)이라고 하였다. － 『매천야록』 － ① 만동묘 건립을 주도하였다. ② 군국기무처 총재를 역임하였다. ③ 통리기무아문을 폐지하고 5군영을 부활하였다. ④ 탕평 정치를 정리한 『만기요람』을 편찬하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -815,7 +795,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-1.webp",
     "text": "문 1. 다음에 해당하는 나라에 대한 설명으로 옳은 것은? ○ 은력(殷曆) 정월에 지내는 제천행사는 나라에서 여는 대회로 날마다 먹고 마시고 노래하고 춤추는데, 이를 영고라 하였다. 이때 형옥을 중단하고 죄수를 풀어주었다. ○ 국내에 있을 때의 의복은 흰색을 숭상하며, 흰 베로 만든 큰 소매 달린 도포와 바지를 입고 가죽신을 신는다. 외국에 나갈 때는 비단옷․수 놓은 옷․모직옷을 즐겨입는다. － 『삼국지』 위서 동이전－ ① 사람이 죽으면 뼈만 추려 가족 공동 무덤인 목곽에 안치하였다. ② 읍군이나 삼로라고 불린 군장이 자기 영역을 다스렸다. ③ 가축 이름을 딴 마가, 우가, 저가, 구가 등이 있었다. ④ 천신을 섬기는 제사장인 천군이 있었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -854,7 +833,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-2.webp",
     "text": "문 2. (가) 나라에 대한 설명으로 옳은 것은? 북쪽 구지에서 이상한 소리로 부르는 것이 있었다. …(중략)… 구간(九干)들은 이 말을 따라 모두 기뻐하면서 노래하고 춤을 추었다. 자줏빛 줄이 하늘에서 드리워져서 땅에 닿았다. 그 줄이 내려온 곳을 따라가 붉은 보자기에 싸인 금으로 만든 상자를 발견하고 열어보니, 해처럼 둥근 황금알 여섯 개가 있었다. 알 여섯이 모두 변하여 어린아이가 되었다. …(중략) … 가장 큰 알에서 태어난 수로(首露)가 왕위에 올라 (가) 를/을 세웠다. － 『삼국유사』 － ① 해상 교역을 통해 우수한 철을 수출하였다. ② 박, 석, 김씨가 교대로 왕위를 계승하였다. ③ 경당을 설치하여 학문과 무예를 가르쳤다. ④ 정사암 회의를 통해 재상을 선발하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -893,7 +871,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-3.webp",
     "text": "문 3. (가)에 들어갈 기구로 옳은 것은? 고려 시대 중서문하성과 중추원의 고위 관료들은 도병마사와 (가) 에서 국가의 중요한 일을 논의하였다. 도병마사 에서는 국방과 군사 문제를 다루었고, (가) 에서는 제도와 격식을 만들었다. ① 삼사 ② 상서성 ③ 어사대 ④ 식목도감",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -932,7 +909,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-4.webp",
     "text": "문 4. (가)에 대한 설명으로 옳은 것은? 건국 초부터 북진 정책을 추진한 고려는 발해를 멸망시킨 (가) 를/을 견제하고 송과 친선 관계를 맺었다. 이에 송과 대립하던 (가) 는/은 고려를 경계하여 여러 차례 고려에 침입하였다. ① 강조의 정변을 구실로 고려를 침략하였다. ② 고려에 동북 9성을 돌려달라고 요구하였다. ③ 다루가치를 배치하여 고려의 내정을 간섭하였다. ④ 쌍성총관부를 두어 철령 이북의 땅을 지배하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -971,7 +947,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-5.webp",
     "text": "문 5. (가)에 들어갈 기구로 옳은 것은? ○ 무릇 관직을 받은 자의 고신(임명장)은 5품 이하일 때는 (가) 과/와 사간원의 서경(署經)을 고려하여 발급한다. ○ (가) 는/은 시정(時政)을 논하고, 모든 관원을 규찰 하며, 풍속을 바르게 하는 등의 일을 맡는다. － 『경국대전』 － ① 사헌부 ② 교서관 ③ 승문원 ④ 승정원",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1010,7 +985,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-6.webp",
     "text": "문 6. 밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 그가 왕에게 아뢰었다. “삼교는 솥의 발과 같아서 하나라도 없어서는 안 됩니다. 지금 유교와 불교는 모두 흥하는데 도교는 아직 번성하지 않으니, 소위 천하의 도술(道術)을 갖추었다고 할 수 없습니다. 엎드려 청하오니 당에 사신을 보내 도교를 구해 와서 나라 사람들을 가르치게 하소서.” － 『삼국사기』 － ① 당나라와 동맹을 체결하였다. ② 천리장성의 축조를 맡아 수행하였다. ③ 수나라의 군대를 살수에서 격퇴하였다. ④ 남진 정책을 추진하여 한성을 점령하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1049,7 +1023,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-7.webp",
     "text": "문 7. (가) 인물에 대한 설명으로 옳은 것은? (가) 가/이 귀산 등에게 말하기를 “세속에도 5계가 있으니, 첫째는 충성으로써 임금을 섬기는 것, 둘째는 효도로써 어버이를 섬기는 것, 셋째는 신의로써 벗을 사귀는 것, 넷째는 싸움에 임하여 물러서지 않는 것, 다섯째는 생명 있는 것을 죽이되 가려서 한다는 것이다. 그대들은 이를 실행함에 소홀하지 말라.”라고 하였다. － 『삼국사기』 － ① 모든 것이 한마음에서 나온다는 일심 사상을 제시하였다. ② 화엄 사상을 연구하여 『화엄일승법계도』를 작성하였다. ③ 왕에게 수나라에 군사를 청하는 글을 지어 바쳤다. ④ 인도를 여행하여 『왕오천축국전』을 썼다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1088,7 +1061,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-8.webp",
     "text": "문 8. (가), (나)에 들어갈 이름을 바르게 연결한 것은? (가) 는/은 『북학의』를 저술하여 청의 선진 기술을 적극적으로 수용할 것과 상공업 육성 등을 역설하였다. 한편, (나) 는/은 중국 및 일본의 방대한 자료를 참고하여 『해동역사』를 편찬함으로써, 한․중․일 간의 문화 교류를 잘 보여주었다. (가) (나) ① 박지원 한치윤 ② 박지원 안정복 ③ 박제가 한치윤 ④ 박제가 안정복",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1127,7 +1099,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-9.webp",
     "text": "문 9. 다음 사건을 시기순으로 바르게 나열한 것은? (가) 정중부와 이의방이 정변을 일으켰다. (나) 최충헌이 이의민을 제거하고 권력을 잡았다. (다) 충주성에서 천민들이 몽골군에 맞서 싸웠다. (라) 이자겸이 척준경과 더불어 난을 일으켰다. ① (가) → (나) → (라) → (다) ② (가) → (다) → (나) → (라) ③ (라) → (가) → (나) → (다) ④ (라) → (가) → (다) → (나)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1166,7 +1137,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-10.webp",
     "text": "문 10. (가) 지역에 대한 설명으로 옳은 것은? 나는 삼한(三韓) 산천의 음덕을 입어 대업을 이루었다. (가) 는/은 수덕(水德)이 순조로워 우리나라 지맥의 뿌리가 되니 대업을 만대에 전할 땅이다. 왕은 춘하추동 네 계절의 중간달에 그곳에 가 100일 이상 머물러서 나라를 안녕케 하라. － 『고려사』 － ① 이곳에 대장도감을 설치하여 재조대장경을 만들었다. ② 지눌이 이곳에서 수선사 결사 운동을 펼쳤다. ③ 망이․망소이가 이곳에서 봉기하였다. ④ 몽골이 이곳에 동녕부를 두었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1205,7 +1175,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-11.webp",
     "text": "문 11. 다음 내용의 역사서에 대한 설명으로 옳은 것은? 왕께서는 “우리나라 사람들은 유교 경전과 중국 역사에 대해서는 자세히 말하는 사람이 있으나 우리나라의 사실에 이르러서는 잘 알지 못하니 매우 유감이다. 중국 역사서에 우리 삼국의 열전이 있지만 상세하게 실리지 않았다. 또한, 삼국의 고기(古記)는 문체가 거칠고 졸렬하며 빠진 부분이 많으므로, 이런 까닭에 임금의 선과 악, 신하의 충과 사악, 국가의 안위 등에 관한 것을 다 드러내어 그로써 후세에 권계(勸戒)를 보이지 못했다. 마땅히 일관된 역사를 완성하고 만대에 물려주어 해와 별처럼 빛나도록 해야 하겠다.”라고 하셨습니다. ① 불교를 중심으로 신화와 설화를 정리하였다. ② 유교적인 합리주의 사관에 따라 기전체로 서술되었다. ③ 단군조선을 우리 역사의 시작으로 본 통사이다. ④ 진흥왕의 명을 받아 거칠부가 편찬하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1244,7 +1213,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-12.webp",
     "text": "문 12. 밑줄 친 ‘이 왕’에 대한 설명으로 옳은 것은? 문무왕이 왜병을 진압하고자 감은사를 처음 창건하려 했으나, 끝내지 못하고 죽어 바다의 용이 되었다. 뒤이어 즉위한 이 왕이 공사를 마무리하였다. 금당 돌계단 아래에 동쪽을 향하여 구멍을 하나 뚫어 두었으니, 용이 절에 들어와서 돌아다니게 하려고 마련한 것이다. 유언에 따라 유골을 간직해 둔 곳은 대왕암(大王岩)이라고 불렀다. － 『삼국유사』 － ① 건원이라는 독자적인 연호를 사용하였다. ② 국학을 설립하여 유학을 교육하였다. ③ 백성에게 처음으로 정전을 지급하였다. ④ 진골 출신으로서 처음 왕위에 올랐다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1283,7 +1251,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-13.webp",
     "text": "문 13. 밑줄 친 ‘왕’의 재위 기간에 있었던 사실로 옳은 것은? 왕은 노론과 소론, 남인을 두루 등용하였으며 젊은 관료들을 재교육하기 위해 초계문신제를 시행하였다. 또 서얼 출신의 유능한 인사를 규장각 검서관으로 등용하였다. ① 동학이 창시되었다. ② 『대전회통』이 편찬되었다. ③ 신해통공이 시행되었다. ④ 홍경래의 난이 발생하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1322,7 +1289,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-14.webp",
     "text": "문 14. (가) 인물에 대한 설명으로 옳은 것은? 철종이 죽고 고종이 어린 나이로 왕이 되자, 고종의 아버지인 (가) 가/이 실권을 장악하였다. (가) 는/은 임진왜란 때 불탄 후 방치되어 있던 경복궁을 중건하였다. 이때 원납전 이라는 기부금을 징수하는 일이 벌어졌으며 당백전이라는 화폐도 발행되었다. ① 「대한국국제」를 만들어 공포하였다. ② 서원을 대폭 줄이는 정책을 추진하였다. ③ 우정총국 개국 축하연을 이용해 정변을 일으켰다. ④ 황쭌셴의 『조선책략』을 가져와 널리 유포하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1361,7 +1327,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-15.webp",
     "text": "문 15. (가) 단체의 활동에 대한 설명으로 옳은 것은? 탑골공원에 모인 수많은 학생과 시민이 독립 선언식을 거행하고 만세를 부르며 거리를 행진하였다. 이후 만세 시위는 전국으로 확산하였다. 이 운동을 계기로 독립운동가 사이에는 독립운동을 더욱 조직적으로 전개하자는 공감대가 형성되어 (가) 가/이 만들어졌다. (가) 는/은 구미 위원부를 설치하는 등 적극적으로 독립운동을 펼쳐 나갔다. ① 「대동단결선언」을 발표하였다. ② 국내와의 연락을 위해 교통국을 두었다. ③ 독립군을 양성하기 위해 신흥무관학교를 설립하였다. ④ 「조선혁명선언」을 강령으로 삼아 의열투쟁을 전개하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1400,7 +1365,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-16.webp",
     "text": "문 16. (가) 시기에 있었던 사실로 옳은 것은? 평양의 관민이 제너럴 셔먼호를 불태웠다. → (가) → 미군이 광성보를 공격해 점령하였다. ① 고종이 홍범 14조를 발표하였다. ② 일본의 운요호가 초지진을 포격하였다. ③ 오페르트가 남연군의 묘 도굴을 시도하였다. ④ 차별 대우에 불만을 품은 군인이 임오군란을 일으켰다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1439,7 +1403,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-17.webp",
     "text": "문 17. 밑줄 친 ‘이 단체’에 대한 설명으로 옳은 것은? 1920년대 국내에서는 일본과 타협해 실익을 찾자는 자치 운동이 대두하였다. 비타협적인 민족주의자들은 이를 경계 하면서 사회주의 세력과 연대하고자 하였다. 사회주의 세력도 정우회 선언을 발표해 비타협적 민족주의 세력과 제휴를 주장하였다. 그 결과 비타협적 민족주의 세력과 사회주의 세력은 1927년 2월에 이 단체를 창립하고 이상재를 회장으로 추대하였다. ① 조선물산장려회를 조직해 물산장려운동을 펼쳤다. ② 고등 교육 기관을 설립하기 위해 민립대학설립운동을 시작하였다. ③ 문맹 퇴치와 미신 타파를 목적으로 브나로드 운동을 전개하였다. ④ 광주학생항일운동의 진상을 조사하고 이를 알리는 대회를 개최하고자 하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1478,7 +1441,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-18.webp",
     "text": "문 18. 다음과 같은 내용이 담긴 조약에 대한 설명으로 옳은 것은? 일본 정부는 그 대표자로 한국 황제 밑에 1명의 통감을 두되, 통감은 전적으로 외교에 관한 사항을 관리하기 위하여 경성에 주재하고 친히 한국 황제를 만날 수 있는 권리를 가진다. 또한, 일본 정부는 한국의 개항장 및 일본 정부가 필요하다고 인정하는 지역에 이사관을 설치할 권리를 가지며, 이사관은 통감의 지휘하에 종래 재(在)한국 일본 영사에게 속하였던 모든 권리를 집행한다. ① 조선총독부를 설치한다는 조항이 포함되어 있다. ② 헤이그 특사 사건 직후 일제의 강요로 체결되었다. ③ 방곡령 시행 전에 미리 통보해야 한다는 합의가 실려 있다. ④ 일본의 중재 없이 국제적 성격을 가진 조약을 체결할 수 없다는 내용이 담겨 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1517,7 +1479,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-19.webp",
     "text": "문 19. (가)에 대한 설명으로 옳은 것은? 1945년 12월 모스크바에서 미국, 소련, 영국의 외무장관들은 한국 문제를 논의하였다. 이 회의에서 미국, 소련, 영국, 중국이 최장 5년간 신탁통치를 시행한다는 합의가 이루어졌다. 또 미국과 소련이 (가) 를/을 개최해 민주주의 임시정부 수립 문제에 대해 논의하기로 했다. 이 합의에 따라 1946년 3월 서울에서 (가) 가/이 시작되었다. ① 미․소 양측의 의견 차이로 결렬되었다. ② 조선건국준비위원회를 조직하는 성과를 냈다. ③ 민주 공화제를 핵심으로 한 제헌헌법을 만들었다. ④ 유엔 감시하의 총선거로 정부를 수립한다는 결정을 내렸다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1556,7 +1517,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2021-history.pdf",
     "answerPdf": "/exams/local-2021-answers.pdf#page=3",
-    "image": "/exams/local-2021-history-20.webp",
     "text": "문 20. (가) 시기에 있었던 사실로 옳은 것은? 4·19 혁명이 일어나다. → (가) → 유신헌법이 공포되다. ① 「반민족행위처벌법」이 제정되다. ② 7․4 남북 공동 성명이 발표되다. ③ 남북한이 유엔에 동시 가입하다. ④ 5․18 민주화 운동이 일어나다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1595,7 +1555,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-1.webp",
     "text": "문 1. 다음 풍습이 있었던 나라에 대한 설명으로 옳은 것은? 가족이 죽으면 시체를 가매장하였다가 나중에 그 뼈를 추려서 가족 공동 무덤인 커다란 목곽에 안치하였다. 목곽 입구에는 죽은 자가 먹을 양식으로 쌀을 담은 항아리를 매달아 놓기도 하였다. 삼국지 위서 동이전 ① 민며느리제라는 혼인 풍습이 있었다. ② 제가가 별도로 사출도를 다스렸다. ③ 소도라는 신성 구역이 존재하였다. ④ 무천이라는 제천행사를 열었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1634,7 +1593,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-2.webp",
     "text": "문 2. 우리나라 유네스코 세계유산에 대한 설명으로 옳지 않은 것은? ① 미륵사지에는 목탑 양식의 석탑이 있다. ② 정림사지에는 백제의 5층 석탑이 남아 있다. ③ 능산리 고분군에는 계단식 돌무지무덤이 있다. ④ 무령왕릉에는 무덤 주인공을 알려주는 지석이 있었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1673,7 +1631,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-3.webp",
     "text": "문 3. 조선 시대의 관청에 대한 설명으로 옳은 것은? ① 사간원 － 교지를 작성하였다. ② 한성부 － 시정기를 편찬하였다. ③ 춘추관 － 외교문서를 작성하였다. ④ 승정원 － 국왕의 명령을 출납하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1712,7 +1669,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-4.webp",
     "text": "문 4. (가)에 대한 설명으로 옳은 것은? 3·1 운동 직후에 만들어진 (가) 은/는 연통제라는 비밀 행정 조직을 만들었으며, 국내 인사와의 연락과 이동을 위해 교통국을 두었다. 또 외교 선전물을 간행하여 일제 침략의 부당성을 널리 알리고자 하였다. 그러나 이러한 활동은 뚜렷한 성과를 내지 못하였다. 그러한 가운데 (가) 의 활동 방향을 두고 외교 운동 노선과 무장투쟁 노선 사이에서 갈등이 빚어지기도 하였다. ① 외교 운동을 위해 미국에 구미 위원부를 설치하였다. ② 비밀결사 운동을 추진하고자 독립 의군부를 만들었다. ③ 이인영, 허위 등을 중심으로 서울 진공 작전을 추진하였다. ④ 영국인 베델을 발행인으로 한 『대한매일신보』를 창간하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1751,7 +1707,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-5.webp",
     "text": "문 5. 다음 (가), (나) 승려에 대한 설명으로 옳은 것은? (가) 중국 유학에서 돌아와 부석사를 비롯한 여러 사원을 건립하였으며, 문무왕이 경주에 성곽을 쌓으려 할 때 만류한 일화로 유명하다. (나) 진골 귀족 출신으로 대국통을 역임하였으며, 선덕여왕에게 황룡사 9층탑의 건립을 건의하였다. ① (가)는 모든 것이 한마음에서 나온다는 일심사상을 제시하였다. ② (가)는 『화엄일승법계도』를 만들었다. ③ (나)는 『왕오천축국전』이라는 여행기를 남겼다. ④ (나)는 이론과 실천을 같이 강조하는 교관겸수를 제시하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1790,7 +1745,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-6.webp",
     "text": "문 6. (가) 왕에 대한 설명으로 옳은 것은? 당 현종 개원 7년에 대조영이 죽으니, 그 나라에서 사사로이 시호를 올려 고왕(高王)이라 하였다. 아들 (가) 이/가 뒤이어 왕위에 올라 영토를 크게 개척하니, 동북의 모든 오랑캐가 겁을 먹고 그를 섬겼으며, 또 연호를 인안(仁安)으로 고쳤다. 신당서 ① 수도를 상경성으로 옮겼다. ② ‘해동성국’이라고 불릴 만큼 전성기를 이루었다. ③ 장문휴를 시켜 당의 등주(산둥성)를 공격하였다. ④ 고구려 유민과 말갈족을 이끌고 동모산에 도읍을 정하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1829,7 +1783,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-7.webp",
     "text": "문 7. (가) ~ (라) 국왕 대에 있었던 사실로 옳지 않은 것은? 조선 시대 국가를 운영하는 핵심 법전인 『경국대전』은 세조 대에 그 편찬이 시작되어 (가) 대에 완성되었다. 이후 여러 차례의 전쟁으로 혼란에 빠진 국가 체제를 수습하고 새로운 정치·사회적 변화에 대응하기 위해 법전 정비가 필요하게 되었다. 이에 따라 (나) 대에 『속대전』을 편찬하였으며, (다) 대에 『대전통편』을, 그리고 (라) 대에는 『대전회통』을 편찬하였다. ① (가) 홍문관을 두어 집현전을 계승하였다. ② (나) 서원을 붕당의 근거지로 인식하여 대폭 정리하였다. ③ (다) 사도세자의 무덤을 옮기고 화성을 축조하였다. ④ (라) 삼정의 문란을 바로잡기 위해 삼정이정청을 설치했다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1868,7 +1821,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-8.webp",
     "text": "문 8. 밑줄 친 ‘사건’의 명칭은? 중종에 의해 등용된 조광조는 현량과를 통해 사림을 대거 등용하였다. 그는 3사의 언관직을 통해 개혁을 추진해 나갔고, 위훈삭제를 주장하기도 하였다. 이러한 움직임은 반발을 불러일으켰으며, 중종도 급진적인 개혁 조치에 부담을 느껴 조광조 등을 제거하였다. 이 사건으로 사림은 큰 피해를 입었다. ① 갑자사화 ② 기묘사화 ③ 무오사화 ④ 을사사화",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1907,7 +1859,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-9.webp",
     "text": "문 9. (가), (나)에 대한 설명으로 옳은 것은? (가) 역사서의 저자는 다음과 같은 글을 지어 왕에게 바쳤다. “성상 전하께서 옛 사서를 널리 열람하시고, ‘지금의 학사 대부는 모두 오경과 제자의 책과 진한(秦漢) 역대의 사서에는 널리 통하여 상세히 말하는 이는 있으나, 도리어 우리나라의 사실에 대하여서는 망연하고 그 시말(始末)을 알지 못하니 심히 통탄할 일이다. 하물며 신라 고구려 백제가 나라를 세우고 정립하여 능히 예의로써 중국과 통교한 까닭으로 범엽의 『한서』나 송기의 『당서』에는 모두 열전이 있으나 국내는 상세하고 국외는 소략하게 써서 자세히 실리지 않았다. (중략) 일관된 역사를 완성하고 만대에 물려주어 해와 별처럼 빛나게 해야 하겠다.’라고 하셨다.” (나) 역사서에는 다음과 같은 서문이 실려 있다. “부여씨와 고씨가 망한 다음에 김씨의 신라가 남에 있고, 대씨의 발해가 북에 있으니 이것이 남북국이다. 여기에는 마땅히 남북국사가 있어야 할 터인데, 고려가 그것을 편찬하지 않은 것은 잘못이다.” ① (가)는 동명왕의 업적을 칭송한 영웅 서사시이다. ② (가)는 불교를 중심으로 고대 설화를 수록하였다. ③ (나)는 만주 지역까지 우리 역사의 범위를 확장하였다. ④ (나)는 고조선부터 고려에 이르는 역사를 체계적으로 정리하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1946,7 +1897,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-10.webp",
     "text": "문 10. 다음 주장을 한 실학자가 쓴 책은? 토지를 겸병하는 자라고 해서 어찌 진정으로 빈민을 못살게 굴고 나라의 정치를 해치려고 했겠습니까? 근본을 다스리고자 하는 자라면 역시 부호를 심하게 책망할 것이 아니라 관련 법제가 세워지지 않은 것을 걱정해야 할 것입니다. (중략) 진실로 토지의 소유를 제한하는 법령을 세워, “어느 해 어느 달 이후로는 제한된 면적을 초과해 소유한 자는 더는 토지를 점하지 못한다. 이 법령이 시행되기 이전부터 소유한 것에 대해서는 아무리 광대한 면적이라 해도 불문에 부친다. 자손에게 분급해 주는 것은 허락한다. 만약에 사실대로 고하지 않고 숨기거나 법령을 공포한 이후에 제한을 넘어 더 점한 자는 백성이 적발하면 백성에게 주고, 관(官)에서 적발하면 몰수한다.”라고 하면, 수십 년이 못 가서 전국의 토지 소유는 균등하게 될 것입니다. ① 반계수록 ② 성호사설 ③ 열하일기 ④ 목민심서",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1985,7 +1935,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-11.webp",
     "text": "문 11. (가) 시기에 있었던 사실로 옳은 것은? 한국을 식민지로 삼은 일제는 헌병에게 경찰 업무를 부여한 헌병 경찰제를 시행했다. 헌병 경찰은 정식 재판 없이 한국인에게 벌금 등의 처벌을 가하거나 태형에 처할 수도 있었다. 한국인은 이처럼 강압적인 지배에 저항해 3·1 운동을 일으켰으며, 일제는 이를 계기로 지배 정책을 전환했다. 일제가 한국을 병합한 직후부터 3·1 운동이 벌어진 때까지를 (가) 시기라고 부른다. ① 토지 조사령이 공포되었다. ② 창씨개명 조치가 시행되었다. ③ 초등 교육 기관의 명칭이 국민학교로 변경되었다. ④ 전쟁 물자 동원을 내용으로 한 국가총동원법이 적용되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2024,7 +1973,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-12.webp",
     "text": "문 12. 밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 한국 국민당을 이끌던 그는 독립운동 세력을 통합하고자 한국 독립당을 결성해 항일 운동을 주도하였다. 광복 직후 귀국한 그는 정부 수립을 위한 활동을 이어나갔으며, 남한 단독 선거가 결정되자 김규식과 더불어 남북 협상을 위해 평양을 방문하기도 하였다. ① 좌우 합작 위원회를 구성해 좌우 합작 7원칙을 발표하였다. ② 광복 직후 안재홍 등과 함께 조선 건국 준비 위원회를 만들었다. ③ 무장 항일투쟁을 위해 하와이로 건너가 대조선 국민 군단을 결성하였다. ④ 모스크바 3국 외상 회의의 결정 사항이 알려지자 신탁통치 반대 운동을 펼쳤다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2063,7 +2011,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-13.webp",
     "text": "문 13. 제헌 국회에 대한 설명으로 옳은 것은? ① 반민족 행위 특별 조사 위원회를 구성하였다. ② 한·일 기본 조약 체결에 반대하는 성명을 내놓았다. ③ 통일 3대 원칙이 언급된 7·4 남북 공동 성명을 발표하였다. ④ 통일 주체 국민 회의에서 대통령을 뽑는다는 내용의 개헌안을 통과시켰다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2102,7 +2049,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-14.webp",
     "text": "문 14. 밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 고종이 즉위한 직후에 실권을 장악한 그는 러시아를 견제하기 위해 천주교 선교사를 통해 프랑스와 교섭하려 했다. 하지만 천주교를 금지해야 한다는 유생의 주장이 높아지자 다수의 천주교도와 선교사를 잡아들여 처형한 병인박해를 일으켰다. 이후 고종의 친정이 시작됨에 따라 물러난 그는 임오군란이 일어났을 때 잠시 권력을 장악했지만, 청군의 개입으로 곧 물러났다. ① 미국에 보빙사라는 사절단을 파견하였다. ② 전국 여러 곳에 척화비를 세우도록 했다. ③ 국경을 획정하고자 백두산정계비를 세웠다. ④ 통리기무아문을 설치하고 그 아래에 12사를 두었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2141,7 +2087,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-15.webp",
     "text": "문 15. 밑줄 친 ‘이 왕’에 대한 설명으로 옳은 것은? 백제 개로왕은 장기와 바둑을 좋아하였는데, 도림이 고하기를 “제가 젊어서부터 바둑을 배워 꽤 묘한 수를 알게 되었으니 개로왕께 알려드리기를 원합니다.”라고 하였다. (중략) 개로왕이 (도림의 말을 듣고) 나라 사람을 징발하여 흙을 쪄서 성(城)을 쌓고 그 안에는 궁실, 누각, 정자를 지으니 모두가 웅장하고 화려하였다. 이로 말미암아 창고가 비고 백성이 곤궁하니, 나라의 위태로움이 알을 쌓아 놓은 것보다 더 심하게 되었다. 그제야 도림이 도망을 쳐 와서 그 실정을 고하니 이 왕이 기뻐하여 백제를 치려고 장수에게 군사를 나누어 주었다. 삼국사기 ① 평양으로 도읍을 천도하였다. ② 진대법을 처음으로 시행하였다. ③ 낙랑군을 점령하고 한 군현 세력을 몰아내었다. ④ 신라에 침입한 왜군을 낙동강 유역에서 물리쳤다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2180,7 +2125,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-16.webp",
     "text": "문 16. 다음 설명에 해당하는 문화유산은? 이 건물은 주심포 양식에 맞배지붕 건물로 기둥은 배흘림 양식이다. 1972년 보수 공사 중에 공민왕 때 중창하였다는 상량문이 나와 우리나라에서 가장 오래된 목조 건물로 보고 있다. ① 서울 흥인지문 ② 안동 봉정사 극락전 ③ 영주 부석사 무량수전 ④ 합천 해인사 장경판전",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2219,7 +2163,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-17.webp",
     "text": "문 17. (가) 단체에 대한 설명으로 옳은 것은? 아관파천 이후 러시아의 영향력이 강화되고 열강의 이권 침탈이 가속화되었다. 이러한 가운데 서재필 등은 (가) 을/를 만들었다. (가) 은/는 고종에게 자주독립을 굳건히 하고 내정 개혁을 단행하라는 내용이 담긴 상소문을 제출하였으며, 만민공동회를 개최하여 외국의 간섭과 일부 관리의 부정부패를 비판하였다. ① 「교육 입국 조서」를 작성해 공포하였다. ② 영은문이 있던 자리 부근에 독립문을 세웠다. ③ 개혁의 기본 강령인 「홍범 14조」를 발표하였다. ④ 일본에 진 빚을 갚자는 국채 보상 운동을 일으켰다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2258,7 +2201,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-18.webp",
     "text": "문 18. (가) 시기의 사실로 옳지 않은 것은? 무신정권 몰락 → (가) → 공민왕 즉위 ① 만권당이 만들어졌다. ② 정동행성이 설치되었다. ③ 쌍성총관부가 수복되었다. ④ 『제왕운기』가 저술되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2297,7 +2239,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-19.webp",
     "text": "문 19. 밑줄 친 ‘이 나라’의 경제 상황에 대한 설명으로 옳지 않은 것은? 이 나라에는 관리에게 정해진 면적의 토지에서 조세를 거둘 수 있는 권리를 나누어주는 전시과라는 제도가 있었다. 농민은 소를 이용해 깊이갈이를 하기도 했으며, 시비법의 발달로 휴경지가 점차 줄어들었다. 밭농사는 2년 3작의 윤작법이 점차 보급되었다. 이 나라의 말기에는 직파법 대신 이앙법이 남부 지방 일부에 보급될 정도로 논농사에 변화가 나타났다. 또한 이암에 의해 중국 농서인 『농상집요』도 소개되었다. ① 재정을 운영하는 관청으로 삼사를 두었다. ② 공물 부과 기준이 가호에서 토지로 바뀌었다. ③ 생산량의 10분의 1에 해당하는 조세를 거두었다. ④ ‘소’라는 행정구역의 주민이 국가에서 필요로 하는 물품을 생산하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2336,7 +2277,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2022-history.pdf",
     "answerPdf": "/exams/national-2022-answers.pdf#page=3",
-    "image": "/exams/national-2022-history-20.webp",
     "text": "문 20. (가) 시기에 있었던 일로 옳은 것은? 신미양요 → (가) → 갑오개혁 ① 을사늑약 체결 ② 정미 의병 발생 ③ 오페르트 도굴 미수 사건 ④ 조·미 수호 통상 조약 체결",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2375,7 +2315,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-1.webp",
     "text": "문 1. 밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 이날 소정방이 부총관 김인문 등과 함께 기벌포에 도착하여 백제 군사와 마주쳤다. … (중략) … 소정방이 신라군이 늦게 왔다는 이유로 군문에서 신라 독군 김문영의 목을 베고자 하니, 그가 군사들 앞에 나아가 “황산 전투를 보지도 않고 늦게 온 것을 이유로 우리를 죄주려 하는구나. 죄도 없이 치욕을 당할 수는 없으니, 결단코 먼저 당나라 군사와 결전을 한 후에 백제를 쳐야겠다.”라고 말하였다. ① 살수에서 수의 군대를 물리쳤다. ② 김춘추의 신라 왕위 계승을 지원하였다. ③ 청해진을 설치하고 해상 무역을 전개하였다. ④ 대가야를 정벌하여 낙동강 유역을 확보하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2414,7 +2353,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-2.webp",
     "text": "문 2. 다음 사건이 있었던 시기의 신라 국왕에 대한 설명으로 옳은 것은? 이찬 이사부가 하슬라주 군주가 되어, ‘우산국 사람이 우매하고 사나워서 위엄으로 복종시키기는 어려우니 계책을 써서 굴복시키는 것이 좋겠다.’라고 생각하였다. 이에 나무로 사자 모형을 많이 만들어 배에 나누어 싣고 우산국 해안에 이르러, 속임수로 통고하기를 “만약에 너희가 항복하지 않는다면 곧바로 이 맹수들을 풀어 너희를 짓밟아 죽이겠다.” 라고 하였다. 그 나라 사람이 두려워 즉시 항복하였다. ① 독서삼품과를 실시하였다. ② 국호를 ‘신라’로 확정하였다. ③ 관료전을 지급하고 녹읍을 폐지하였다. ④ 장문휴를 보내 당의 등주를 공격하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2453,7 +2391,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-3.webp",
     "text": "문 3. 밑줄 친 ‘이 나라’에 대한 설명으로 옳은 것은? ○ 이 나라에서 귀하게 여기는 것에는 태백산의 토끼, 남해부의 다시마, 책성부의 된장, 부여부의 사슴, 막힐부의 돼지, 솔빈부의 말, 현주의 베, 옥주의 면, 용주의 명주, 위성의 철, 노성의 쌀 등이 있다. － 『신당서』 － ○ 이 나라의 땅은 영주(營州)의 동쪽 2천 리에 있으며, 남으로는 신라와 서로 접한다. 월희말갈에서 동북으로 흑수말갈에 이르는데, 사방 2천 리, 호는 십여 만, 병사는 수만 명이다. － 『구당서』 － ① 중앙에 6좌평의 관제를 마련하였다. ② 9서당 10정의 군사 조직을 갖추었다. ③ 지방을 5경 15부 62주로 편성하였다. ④ 제가회의에서 국가의 중대사를 결정하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2492,7 +2429,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-4.webp",
     "text": "문 4. 밑줄 친 ‘왕’의 업적으로 옳은 것은? 풍토에 따라 곡식을 심고 가꾸는 법이 다르니, 고을의 경험 많은 농부를 각 도의 감사가 방문하여 농사짓는 방법을 알아본 후 아뢰라고 왕께서 명령하셨다. 이어 왕께서 정초와 변효문 등을 시켜 감사가 아뢴 바 중에서 꼭 필요하고 중요한 것만을 뽑아 『농사직설』을 편찬하게 하셨다. ① 공법을 제정하였다. ② 한양으로 도읍을 옮겼다. ③ 『경국대전』을 완성하였다. ④ 조광조를 등용하여 개혁 정치를 실시하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2531,7 +2467,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-5.webp",
     "text": "문 5. 밑줄 친 ‘이들’에 해당하는 것은? 이들의 과거 응시와 벼슬을 제한한 것은 우리나라의 옛 법이 아니다. 그런데 『경국대전』을 편찬한 뒤부터 이들을 금고 (禁錮)하였으니, 아직 백 년이 채 되지 않았다. 또한 다른 나라에 이러한 법이 있다는 말은 듣지 못했다. 경대부 (卿大夫)의 자식인데 오직 어머니가 첩이라는 이유만으로 대대로 이들의 벼슬길을 막아, 비록 훌륭한 재주와 쓸만한 자질이 있어도 이를 발휘할 수 없게 하였으니, 참으로 안타깝다. ① 향리 ② 노비 ③ 서얼 ④ 백정",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2570,7 +2505,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-6.webp",
     "text": "문 6. 밑줄 친 ‘왕’의 재위 기간에 있었던 일로 옳은 것은? ○ 평농서사 권신(權信)이 대상(大相) 준홍(俊弘)과 좌승 (佐丞) 왕동(王同) 등이 반역을 꾀한다고 참소하자 왕이 이들을 내쫓았다. ○ 왕이 쌍기의 건의를 받아 처음으로 과거를 실시하였다. 시(詩)․부(賦)․송(頌) 및 시무책을 시험하여 진사를 뽑았으며, 더불어 명경업․의업․복업 등도 뽑았다. ① 노비안검법을 제정하였다. ② 전민변정도감을 설치하였다. ③ 토지제도로서 전시과를 시행하였다. ④ 12목을 설치하고 지방관을 파견하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2609,7 +2543,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-7.webp",
     "text": "문 7. 다음 글은 어떤 사건이 일어났을 때 발표되었는가? 1. 마산, 서울 기타 각지의 데모는 주권을 빼앗긴 국민의 울분을 대신하여 궐기한 학생들의 순수한 정의감의 발로이며 부정과 불의에는 언제나 항거하는 민족정기의 표현이다. … (중략) … 3. 합법적이고 평화적인 데모 학생에게 총탄과 폭력을 거리낌 없이 남용하여 참극을 빚어낸 경찰은 자유와 민주를 기본으로 한 대한민국의 국립 경찰이 아니라 불법과 폭력으로 권력을 유지하려는 일부 정부 집단의 사병이다. － 대학 교수단 4․25 선언문 － ① 4․19 혁명 ② 5․18 민주화 운동 ③ 6․3 시위 ④ 6․29 민주화 선언",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2648,7 +2581,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-8.webp",
     "text": "문 8. 밑줄 친 ‘이 시기’에 있었던 사실로 옳은 것은? 이 시기의 불교 조각은 지역에 따라 다양하게 제작되었다. 처음에는 하남 하사창동의 철조 석가여래 좌상과 같은 대형 철불이 많이 제작되었다. 또한 덩치가 큰 석불이 유행하였는데, 논산 관촉사 석조 미륵보살 입상이 대표적이다. 이 불상은 큰 규모에 비해 조형미는 다소 떨어지지만, 소박한 지방 문화의 모습을 잘 보여 준다. ① 성골 출신의 국왕이 재위하였다. ② 지방 세력으로 호족이 존재하였다. ③ 풍양 조씨 등 특정 가문이 정권을 장악하였다. ④ 성리학에 투철한 사림 세력이 정국을 주도하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2687,7 +2619,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-9.webp",
     "text": "문 9. 역사서에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 김부식의 『삼국사기』에는 단군 신화가 수록되어 있다. ㄴ. 이규보의 『동명왕편』은 고구려 계승 의식을 강조하였다. ㄷ. 안정복의 『동사강목』은 기사 본말체로 역사를 서술하였다. ㄹ. 유득공의 『발해고』에는 남북국이라는 용어가 사용되었다. ① ㄱ, ㄴ ② ㄱ, ㄷ ③ ㄴ, ㄹ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2726,7 +2657,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-10.webp",
     "text": "문 10. 밑줄 친 ‘나’가 국왕으로 재위하던 기간에 있었던 일은? 팔순 동안 내가 한 일을 만약 나 자신에게 묻는다면 첫째는 탕평책인데, 스스로 ‘탕평’이란 두 글자가 부끄럽다. 둘째는 균역법인데, 그 효과가 승려에게까지 미쳤다. 셋째는 청계천 준설인데, 만세에 이어질 업적이다. … (하략) … － 『어제문업(御製問業)』 － ① 장용영이 창설되었다. ② 나선정벌이 단행되었다. ③ 홍경래의 난이 발생하였다. ④ 『동국문헌비고』가 편찬되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2765,7 +2695,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-11.webp",
     "text": "문 11. (가) 시기에 있었던 사실로 옳은 것은? 을미사변 → (가) → 러일전쟁 ① 독립문이 건립되었다. ② 통감부가 설치되었다. ③ 동양 척식 주식회사가 설립되었다. ④ 임진왜란 때 소실된 경복궁이 중건되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2804,7 +2733,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-12.webp",
     "text": "문 12. 밑줄 친 ‘왕’의 재위 기간에 있었던 일로 옳은 것은? 왕의 어릴 때 이름은 모니노이며, 신돈의 여종 반야의 소생이었다. 어떤 사람은 “반야가 낳은 아이가 죽어서 다른 아이를 훔쳐서 길렀는데, 공민왕이 자신의 아들이라고 칭하였다.”라고 하였다. 왕은 공민왕이 죽은 뒤 이인임의 추대로 왕위에 올랐다. 이후 이인임, 염흥방, 임견미 등이 권력을 잡아 극심하게 횡포를 부렸다. ① 이종무가 왜구의 소굴인 대마도를 정벌하였다. ② 삼별초가 반란을 일으켜 대몽 항쟁을 계속하였다. ③ 쌍성총관부를 공격해 철령 이북 지역을 수복하였다. ④ 요동 정벌을 위해 출병한 이성계가 위화도에서 회군하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2843,7 +2771,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-13.webp",
     "text": "문 13. 다음과 관련된 운동에 대한 설명으로 옳은 것은? 조선물산을 팔고 사자. 먹고 닙고 쓰자. 우리는 만저 물품을 만들자. 우리의 원료 자본 기술로. 남의 만든 상품을 사지 말자. 사면 우리는 점점 못살게 된다. ① 가뭄과 홍수로 인해 중단되었다. ② 조선총독부의 「회사령」에 맞서기 위해 전개되었다. ③ 일부 사회주의자는 자본가 계급을 위한 운동이라고 비판하였다. ④ 조선에 사는 일본인이 일본 자본에 대항하기 위해 일으켰다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2882,7 +2809,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-14.webp",
     "text": "문 14. 다음과 같은 대통령 선출 방식이 포함된 헌법의 내용으로 옳지 않은 것은? 제39조 ⑴ 대통령은 통일주체국민회의에서 토론없이 무기명 투표로 선거한다. ⑵ 통일주체국민회의에서 재적 대의원 과반수의 찬성을 얻은 자를 대통령당선자로 한다. ① 대통령은 국회를 해산할 수 있다. ② 대통령의 임기는 7년으로 하며, 중임할 수 없다. ③ 대법원장은 대통령이 국회의 동의를 얻어 임명한다. ④ 대통령은 국정 전반에 걸쳐 필요한 긴급조치를 할 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2921,7 +2847,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-15.webp",
     "text": "문 15. 다음 사건을 시기순으로 바르게 나열한 것은? (가) 신라의 한강 유역 확보 (나) 관산성 전투 (다) 백제의 웅진 천도 (라) 고구려의 평양 천도 ① (가) → (라) → (나) → (다) ② (나) → (다) → (가) → (라) ③ (다) → (나) → (가) → (라) ④ (라) → (다) → (가) → (나)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2960,7 +2885,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-16.webp",
     "text": "문 16. (가) 인물에 대한 설명으로 옳은 것은? 군대를 이끌고 통주성 남쪽으로 나가 진을 친 (가) 은/는 거란군에게 여러 번 승리를 거두었다. 하지만 자만하게 된 그는 결국 패해 거란군의 포로가 되었다. 거란의 임금이 그의 결박을 풀어 주며 “내 신하가 되겠느냐?”라고 물으니, (가) 은/는 “나는 고려 사람인데 어찌 너의 신하가 되겠느냐?”라고 대답하였다. 재차 물었으나 같은 대답이었으며, 칼로 살을 도려내며 물어도 대답은 같았다. 거란은 마침내 그를 처형하였다. ① 묘청의 난을 진압하였다. ② 별무반의 편성을 건의하였다. ③ 목종을 폐위하고 현종을 옹립하였다. ④ 거란과 협상하여 강동 6주 지역을 고려 영토로 확보하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2999,7 +2923,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-17.webp",
     "text": "문 17. 밑줄 친 ‘저’에 대한 설명으로 옳은 것은? 올해 초가을에 비로소 저는 책을 완성하여 그 이름을 『성학집요』라고 하였습니다. 이 책에는 임금이 공부해야 할 내용과 방법, 정치하는 방법, 덕을 쌓아 실천하는 방법과 백성을 새롭게 하는 방법이 실려 있습니다. 또한 작은 것을 미루어 큰 것을 알게 하고 이것을 미루어 저것을 밝혔으니, 천하의 이치가 여기에서 벗어나지 않을 것입니다. 따라서 이것은 저의 글이 아니라 성현의 글이옵니다. ① 예안향약을 만들었다. ② 『동호문답』을 저술하였다. ③ 백운동서원을 건립하였다. ④ 왕자의 난 때 죽임을 당했다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3038,7 +2961,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-18.webp",
     "text": "문 18. 밑줄 친 ‘나’에 대한 설명으로 옳은 것만을 모두 고르면? 오늘날 사람은 모두 법에 의하여 생활하고 있는데 실제로 사람을 죽인 자가 벌을 받지 않고 생존할 도리는 없는 것이다. … (중략) … 나는 한국의 의병이며 지금 적군의 포로가 되어 와 있으므로 마땅히 만국공법에 의해 처단 되어야 할 것으로 생각한다. ㄱ. 일본에서 순국하였다. ㄴ. 한인 애국단 소속이었다. ㄷ. 『동양평화론』을 집필하였다. ㄹ. 연해주에서 의병 투쟁을 전개하였다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3077,7 +2999,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-19.webp",
     "text": "문 19. 다음 조항을 포함한 법률에 대한 설명으로 옳지 않은 것은? 제1조 일본 정부와 통모하여 한일 합병에 적극 협력한 자, 한국의 주권을 침해하는 조약 또는 문서에 조인한 자와 이를 모의한 자는 사형 또는 무기 징역에 처하고, 그 재산과 유산의 전부 혹은 2분의 1 이상을 몰수한다. ① 이 법률은 제헌국회에서 제정되었다. ② 이 법률은 농지개혁법이 제정된 후 제정되었다. ③ 이 법률에 의해 반민특위와 특별 재판부가 구성되었다. ④ 이 법률에 의해 친일 경력을 지닌 고위 경찰 간부가 체포되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3116,7 +3037,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2022-history.pdf",
     "answerPdf": "/exams/local-2022-answers.pdf#page=3",
-    "image": "/exams/local-2022-history-20.webp",
     "text": "문 20. 다음 글은 (가)의 부탁을 받고 (나)가 지은 것이다. (가)와 (나)에 대한 설명으로 옳은 것은? 우리는 ‘외교’, ‘준비’ 등의 미련한 꿈을 버리고 민중 직접 혁명의 수단을 취함을 선언하노라. 조선 민족의 생존을 유지 하자면 강도 일본을 쫓아내야 하고, 강도 일본을 쫓아내려면 오직 혁명으로써만 가능하니, 혁명이 아니고는 강도 일본을 쫓아낼 방법이 없는 바이다. ① (가)는 조선 의용대를 결성하였고, (나)는 ‘국혼’을 강조하였다. ② (가)는 신흥 무관 학교를 세웠고, (나)는 형평사를 창립하였다. ③ (가)는 조선 건국 동맹을 조직하였고, (나)는 식민 사학의 한국사 정체성론을 반박하였다. ④ (가)는 황포 군관 학교에서 훈련받았고, (나)는 민족주의 역사 서술의 기본 틀을 제시하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3155,7 +3075,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-1.webp",
     "text": "1. 다음 유물이 사용된 시대에 대한 설명으로 옳은 것은? 미송리식 토기, 팽이형 토기, 붉은 간 토기 ① 비파형 동검이 사용되었다. ② 오수전 등의 화폐가 사용되었다. ③ 아슐리안형 주먹도끼가 사용되었다. ④ 철이 많이 생산되어 낙랑과 왜에 수출되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3194,7 +3113,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-2.webp",
     "text": "2. 밑줄 친 ‘왕’에 대한 설명으로 옳은 것은? 16년 겨울 10월, 왕이 질양(質陽)으로 사냥을 갔다가 길에 앉아 우는 자를 보았다. 왕이 말하기를 “아! 내가 백성의 부모가 되어 백성들이 이 지경에 이르게 하였으니 나의 죄로다.” … (중략) … 그리고 관리들에게 명하여 매년 봄 3월부터 가을 7월까지 관청의 곡식을 내어 백성들의 식구 수에 따라 차등 있게 빌려주었다가, 10월에 이르러 상환하게 하는 것을 법규로 정하였다. － 『삼국사기』 － ① 낙랑군을 축출하였다. ② 진대법을 시행하였다. ③ 백제의 침입으로 전사하였다. ④ 영락이라는 독자적인 연호를 사용하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3233,7 +3151,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-3.webp",
     "text": "3. (가)에 대한 설명으로 옳은 것은? 신돈이 (가) 을/를 설치하자고 요청하자, … (중략) … 이제 도감이 설치되었다. … (중략) … 명령이 나가자 권세가 중에 전민을 빼앗은 자들이 그 주인에게 많이 돌려주었으며, 전국에서 기뻐하였다. － 『고려사』 － ① 시전의 물가를 감독하는 임무를 담당하였다. ② 국가재정의 출납과 회계 업무를 총괄하였다. ③ 불법적으로 점유된 토지와 노비를 조사하였다. ④ 부족한 녹봉을 보충하고자 관료에게 녹과전을 지급하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3272,7 +3189,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-4.webp",
     "text": "4. 다음과 같이 말한 인물에 대한 설명으로 옳은 것은? 우리나라가 곧 고구려의 옛 땅이다. 그리고 압록강의 안팎 또한 우리의 지역인데 지금 여진이 그 사이에 몰래 점거하여 저항하고 교활하게 대처하고 있어서 … (중략) … 만일 여진을 내쫓고 우리 옛 땅을 되찾아서 성보(城堡)를 쌓고 도로를 통하도록 하면 우리가 어찌 사신을 보내지 않겠는가? － 『고려사』 － ① 목종을 폐위하였다. ② 귀주에서 거란군을 물리쳤다. ③ 여진을 몰아내고 동북 9성을 쌓았다. ④ 소손녕과 담판하여 강동 6주를 획득하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3311,7 +3227,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-5.webp",
     "text": "5. 밑줄 친 ‘이곳’에 대한 설명으로 옳은 것은? ○ 장수왕은 남진정책의 일환으로 수도를 이곳으로 천도하였다. ○ 묘청은 이곳으로 수도를 옮길 것을 주장하였다. ① 쌍성총관부가 설치되었다. ② 망이ㆍ망소이가 반란을 일으켰다. ③ 제너럴 셔먼호 사건이 발생하였다. ④ 1923년 조선 형평사가 결성되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3350,7 +3265,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-6.webp",
     "text": "6. 다음 전투 이후에 일어난 사건으로 옳은 것만을 모두 고르면? 이근행이 군사 20만 명의 대군을 이끌고 매소성(買肖城)에 머물렀다. 우리 군사가 공격하여 달아나게 하고 전마 30,380필을 얻었는데, 남겨놓은 병장기도 그 정도 되었다. － 『삼국사기』 － ㄱ. 웅진도독부가 설치되었다. ㄴ. 김흠돌이 반란을 일으켰다. ㄷ. 교육 기관인 국학이 설립되었다. ㄹ. 복신과 도침이 부여풍과 함께 백제 부흥 운동을 일으켰다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3389,7 +3303,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-7.webp",
     "text": "7. 다음 사건을 시기순으로 바르게 나열한 것은? (가) 신라의 우산국 복속 (나) 고구려의 서안평 점령 (다) 백제의 대야성 점령 (라) 신라의 금관가야 병합 ① (가) → (나) → (다) → (라) ② (가) → (라) → (나) → (다) ③ (나) → (가) → (라) → (다) ④ (나) → (다) → (가) → (라)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3428,7 +3341,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-8.webp",
     "text": "8. 고려시대 문화유산에 대한 설명으로 옳지 않은 것은? ① 황해도 사리원 성불사 웅진전은 다포 양식의 건물이다. ② 월정사 팔각 9층 석탑은 원의 석탑을 모방하여 제작하였다. ③ 여주 고달사지 승탑은 통일 신라의 팔각원당형 양식을 계승하였다. ④ 『직지심체요절』은 세계기록유산으로 등재된 현존하는 가장 오래된 금속활자본이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do",
     "acceptedAnswers": [
@@ -3471,7 +3383,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-9.webp",
     "text": "9. 조선시대 지도와 천문도에 대한 설명으로 옳지 않은 것은? ① 대동여지도는 거리를 알 수 있도록 10리마다 눈금을 표시하였다. ② 혼일강리역대국도지도는 중국에서 들여온 곤여만국전도를 참고하였다. ③ 천상열차분야지도는 하늘을 여러 구역으로 나누고 별자리를 표시한 그림이다. ④ 동국지도는 정상기가 실제 거리 100리를 1척으로 줄인 백리척을 적용하여 제작하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3510,7 +3421,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-10.webp",
     "text": "10. (가)에 대한 설명으로 옳지 않은 것은? 임진왜란 이후에 우의정 유성룡도 역시 미곡을 거두는 것이 편리하다고 주장하였으나, 일이 성취되지 못하였다. 1608년에 이르러 좌의정 이원익의 건의로 (가) 을/를 비로소 시행하여, 민결(民結)에서 미곡을 거두어 서울로 옮기게 하였다. － 『만기요람』 － ① 장시의 확대에 기여하였다. ② 지주에게 결작을 부과하였다. ③ 공납의 폐단을 막기 위해 실시하였다. ④ 공인에게 비용을 지급하고 필요 물품을 조달하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3549,7 +3459,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-11.webp",
     "text": "11. (가) 인물이 추진한 정책으로 옳지 않은 것은? 선비들 수만 명이 대궐 앞에 모여 만동묘와 서원을 다시 설립할 것을 청하니, (가) 이/가 크게 노하여 한성부의 조례(皂隷)와 병졸로 하여금 한강 밖으로 몰아내게 하고 드디어 천여 곳의 서원을 철폐하고 그 토지를 몰수하여 관에 속하게 하였다. － 『대한계년사』 － ① 사창제를 실시하였다. ② 『대전회통』을 편찬하였다. ③ 비변사의 기능을 강화하였다. ④ 통상 수교 거부 정책을 추진하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3588,7 +3497,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-12.webp",
     "text": "12. 다음과 같은 선포문을 발표하면서 성립한 정부의 정책으로 옳지 않은 것은? 제1조 대한민국은 민주공화제로 함 … (중략) … 민국 원년 3월 1일 우리 대한민족이 독립을 선언한 뒤 … (중략) … 이제 본 정부가 전 국민의 위임을 받아 조직되었으니 전 국민과 더불어 전심(專心)으로 힘을 모아 국토 광복의 대사명을 이룰 것을 선서한다. ① 독립 공채를 발행하였다. ② 기관지로 『독립신문』을 발간하였다. ③ 비밀 행정 조직인 연통부를 설치하였다. ④ 재정 확보를 위하여 전환국을 설립하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3627,7 +3535,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-13.webp",
     "text": "13. 밑줄 친 ‘나’가 집권하여 추진한 사실로 옳은 것은? 나는 우리 국민이 선천적으로 타고난 재질을 최대한으로 활용하여 다각적인 생산 활동을 더욱 활발하게 하고, … (중략) … 공산품 수출을 진흥시키는 데 가일층 노력할 것을 요망합니다. 끝으로 나는 오늘 제1회 수출의 날 기념식에 즈음하여 … (중략) … 이 뜻깊은 날이 자립경제를 앞당기는 또 하나의 계기가 될 것을 기원합니다. ① 대통령 직선제 개헌을 추진하였다. ② 3ㆍ1 민주 구국 선언을 발표하였다. ③ 반민족 행위 특별 조사 위원회를 구성하였다. ④ 베트남 파병에 필요한 조건을 명시한 브라운 각서를 체결하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3666,7 +3573,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-14.webp",
     "text": "14. 다음과 같이 상소한 인물이 속한 붕당에 대한 설명으로 옳은 것만을 모두 고르면? 상소하여 아뢰기를, “신이 좌참찬 송준길이 올린 차자를 보았는데, 상복(喪服) 절차에 대하여 논한 것이 신과는 큰 차이가 있었습니다. 장자를 위하여 3년을 입는 까닭은 위로 ‘정체(正體)’가 되기 때문이고 또 전중(傳重: 조상의 제사나 가문의 법통을 전함)하기 때문입니다. … (중략) … 무엇보다 중요한 것은 할아버지와 아버지의 뒤를 이은 ‘정체’이지, 꼭 첫째이기 때문에 참최 3년복을 입는 것은 아닙니다.”라고 하였다. － 『현종실록』 － ㄱ. 기사환국으로 정권을 장악하였다. ㄴ. 인조반정을 주도하여 집권세력이 되었다. ㄷ. 정조 시기에 탕평정치의 한 축을 이루었다. ㄹ. 이이와 성혼의 문인을 중심으로 형성되었다. ① ㄱ, ㄴ ② ㄱ, ㄷ ③ ㄴ, ㄹ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3705,7 +3611,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-15.webp",
     "text": "15. (나) 시기에 일어난 사실로 옳은 것은? (가) 삼포왜란이 발발하였다. ↓ (나) ↓ (다) 임진왜란이 발발하였다. ① 을사사화가 일어났다. ② 『경국대전』이 반포되었다. ③ 『향약집성방』이 편찬되었다. ④ 금속활자인 갑인자가 주조되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3744,7 +3649,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-16.webp",
     "text": "16. 다음 법령이 시행된 시기에 있었던 사실로 옳은 것은? 제1조 회사의 설립은 조선 총독의 허가를 받아야 한다. 제5조 회사가 본령이나 본령에 따라 나오는 명령과 허가 조건을 위반하거나 공공질서와 선량한 풍속에 반하는 행위를 할 때 조선 총독은 사업의 정지, 지점의 폐쇄, 또는 회사의 해산을 명할 수 있다. ① 산미 증식 계획이 폐지되었다. ② 「국가 총동원법」이 제정되었다. ③ 원료 확보를 위한 남면북양 정책이 추진되었다. ④ 보통학교 수업 연한을 4년으로 정한 「조선교육령」이 공포되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3783,7 +3687,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-17.webp",
     "text": "17. 다음과 같은 결의문에 근거하여 시행된 조치로 옳은 것은? 소총회는 … (중략) … 한국 인민의 대표가 국회를 구성하여 중앙정부를 수립할 수 있도록 선거를 시행함이 긴요하다고 여기며, 총회의 의결에 따라 국제연합 한국 임시위원단이 접근할 수 있는 지역에서 결의문 제2호에 기술된 계획을 시행함이 동 위원단에 부과된 임무임을 결의한다. ① 미 군정청이 설치되었다. ② 5ㆍ10 총선거가 실시되었다. ③ 좌우 합작 위원회가 구성되었다. ④ 미ㆍ소 공동 위원회가 개최되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3822,7 +3725,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-18.webp",
     "text": "18. (가), (나) 조약 사이의 시기에 있었던 사실로 옳은 것은? (가) 제10관 일본국 인민이 조선국 지정의 각 항구에 머무는 동안에 죄를 범한 것이 조선국 인민에 관계되는 사건일 때에는 일본국 관원이 재판한다. (나) 제4관 중국 상인이 조선의 양화진 및 한성에 영업소를 개설할 경우를 제외하고, 각종 화물을 내륙으로 운반하여 상점을 차리고 파는 것을 허가하지 않는다. 단, 내륙행상이 필요한 경우 지방관의 허가서를 받아야 한다. ① 개항장에서는 일본 화폐가 통용되었다. ② 러시아가 압록강 유역의 산림 채벌권을 획득하였다. ③ 황국 중앙 총상회가 조직되어 상권 수호 운동을 전개하였다. ④ 함경도의 방곡령에 불복하여 일본 상인이 손해 배상을 요구하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3861,7 +3763,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-19.webp",
     "text": "19. 밑줄 친 ‘14개 조목’에 해당하는 것만을 모두 고르면? 이제부터는 다른 나라를 의지하지 않으며 융성하도록 나라의 발걸음을 넓히고 백성의 복리를 증진하여 자주독립의 터전을 공고하게 할 것입니다. … (중략) … 이에 저 소자는 14개 조목의 홍범(洪範)을 하늘에 계신 우리 조종의 신령 앞에 맹세하노니, 우러러 조종이 남긴 업적을 잘 이어서 감히 어기지 않을 것입니다. ㄱ. 탁지아문에서 조세 부과 ㄴ. 왕실과 국정 사무의 분리 ㄷ. 지계 발급을 위한 지계아문 설치 ㄹ. 대한 천일 은행 등 금융기관 설립 ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3900,7 +3801,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2023-history.pdf",
     "answerPdf": "/exams/national-2023-answers.pdf#page=3",
-    "image": "/exams/national-2023-history-20.webp",
     "text": "20. (가) 시기에 볼 수 있었던 모습으로 옳지 않은 것은? 만주사변 발생 → (가) → 태평양전쟁 발발 ① 소학교에 등교하는 조선인 학생 ② 황국 신민 서사를 암송하는 청년 ③ 『제국신문』 기사를 작성하는 기자 ④ 쌍성보에서 항전하는 한국독립당 군인",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3939,7 +3839,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-1.webp",
     "text": "1. 밑줄 친 ‘주먹도끼’가 사용된 시대에 대한 설명으로 옳은 것은? 이 유적은 경기도 연천군 한탄강 언저리에 넓게 위치하고 있다. 이곳에서 아슐리안 계통의 주먹도끼가 다량으로 출토되어 더욱 많은 관심이 집중되었다. 이곳에서 발견된 주먹도끼는 그 존재 유무로 유럽과 동아시아 문화가 나뉘어진다고 한 모비우스의 학설을 무너뜨리는 결정적 증거가 되었다. ① 동굴이나 바위 그늘, 강가의 막집 등에서 살았다. ② 내부에 화덕이 있는 움집이 일반적인 주거 형태였다. ③ 토기를 만들어 음식을 조리하거나 식량을 저장하였다. ④ 구릉에 마을을 형성하고 그 주변에 도랑을 파고 목책을 둘렀다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -3978,7 +3877,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-2.webp",
     "text": "2. (가) 군사 조직에 대한 설명으로 옳은 것은? 고려 정부는 몽골과 강화를 맺고 개경으로 환도하였다. 대몽 항전에 적극적이었던 (가) 은/는 개경 환도를 반대하고 반란을 일으켰다. 이어 진도로 근거지를 옮기면서 항쟁을 전개하였다. ① 포수, 사수, 살수의 삼수병으로 편제되었다. ② 윤관의 건의로 편성된 기병 중심의 부대였다. ③ 도적을 잡기 위해 설치한 야별초에서 시작되었다. ④ 양계 지방에서 국경 지역 방어를 맡았던 상비적인 전투부대였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4017,7 +3915,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-3.webp",
     "text": "3. 다음과 같은 주장을 한 인물은? 일단 강화를 맺고 나면 저 적들의 욕심은 물화를 교역하는 데 있습니다. … (중략) … 저들이 비록 왜인이라고 하나 실은 양적(洋賊)입니다. 강화의 일이 한번 이루어지면 사학(邪學)의 서적과 천주의 상(像)이 교역하는 가운데 섞여 들어갈 것입니다. ① 박규수 ② 최익현 ③ 김홍집 ④ 김윤식",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4056,7 +3953,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-4.webp",
     "text": "4. 다음에서 설명하는 신문은? ○ 서재필이 정부 지원을 받아 창간하였다. ○ 한글판을 발행하여 서양의 문물과 제도를 소개하였다. ○ 영문판을 발행하여 국내 사정을 외국인에게도 전달하였다. ① 제국신문 ② 독립신문 ③ 한성순보 ④ 황성신문",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4095,7 +3991,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-5.webp",
     "text": "5. (가), (나)에 들어갈 왕의 업적으로 옳은 것은? 삼국의 역사서로는 고구려에 『유기』가 있었는데, 영양왕 때 이문진이 이를 간추려 『신집』 5권을 편찬하였다. 백제에서는 (가) 시기에 고흥이 『서기』를, 신라에서는 (나) 시기에 거칠부가 『국사』를 편찬하였다. ① (가) － 국호를 남부여로 바꾸었다. ② (가) － 동진으로부터 불교를 받아들여 공인하였다. ③ (나) － 화랑도를 국가적 조직으로 개편하였다. ④ (나) － 병부를 처음으로 설치하여 군권을 장악하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4134,7 +4029,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-6.webp",
     "text": "6. 다음 문화재와 이를 통해 알 수 있는 내용의 연결이 옳지 않은 것은? ① 사택지적비 － 백제가 영산강 유역까지 영역을 확장하였다. ② 임신서기석 － 신라에서 청년들이 유교 경전을 공부하였다. ③ 충주 고구려비 － 고구려가 5세기에 남한강 유역까지 진출하였다. ④ 호우명 그릇 － 5세기 초 고구려와 신라가 밀접한 관계를 맺고 있었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4173,7 +4067,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-7.webp",
     "text": "7. 밑줄 친 ‘곽재우’에 대한 설명으로 옳지 않은 것은? 여러 도에서 의병이 일어났다. … (중략) … 도내의 거족(巨族)으로 명망 있는 사람과 유생 등이 조정의 명을 받들어 의(義)를 부르짖고 일어나니 소문을 들은 자들은 격동하여 원근에서 이에 응모하였다. … (중략) … 호남의 고경명ㆍ김천일, 영남의 곽재우ㆍ정인홍, 호서의 조헌이 가장 먼저 일어났다. － 『선조수정실록』 － ① 홍의장군이라 칭하였다. ② 의령을 거점으로 봉기하였다. ③ 행주산성에서 일본군을 크게 무찔렀다. ④ 익숙한 지리를 활용한 기습 작전으로 일본군에 타격을 주었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4212,7 +4105,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-8.webp",
     "text": "8. 다음과 같은 취지로 전개된 운동에 대한 설명으로 옳은 것은? 지금 우리들은 정신을 새로이 하고 충의를 떨칠 때이니, 국채 1,300만 원은 우리 대한 제국의 존망에 직결된 것입니다. 이것을 갚으면 나라가 보존되고 이것을 갚지 못하면 나라가 망할 것은 필연적인 사실이나, 지금 국고에서는 도저히 갚을 능력이 없으며, 만일 나라에서 갚지 못한다면 그때는 이미 삼천리 강토는 내 나라 내 민족의 소유가 못 될 것입니다. － 『대한매일신보』 － ① 조선 형평사를 조직하였다. ② 조선 물산 장려회를 조직하였다. ③ 신사 참배 거부 운동을 전개하였다. ④ 1907년 대구에서 시작되어 전국으로 확산되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4251,7 +4143,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-9.webp",
     "text": "9. (가), (나)에 들어갈 말을 바르게 연결한 것은? 조선시대 과거 제도에는 문과ㆍ무과ㆍ잡과가 있었는데, 이 가운데 문과를 가장 중시하였다. 『경국대전』에 따르면 문과 시험 업무는 (가) 에서 주관하고, 정기 시험인 식년시는 (나) 마다 실시하는 것이 원칙이었다. (가) (나) ① 이조 2년 ② 이조 3년 ③ 예조 2년 ④ 예조 3년",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4290,7 +4181,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-10.webp",
     "text": "10. 다음 원칙이 발표된 이후에 있었던 사실로 옳지 않은 것은? ○ 조선의 민주 독립을 보장한 삼상 회의 결정에 의하여 남북을 통한 좌우 합작으로 민주주의 임시 정부를 수립할 것 ○ 토지 개혁에 있어서 몰수, 유조건 몰수, 체감매상 등으로 토지를 농민에게 무상으로 나누어 주며, … (중략) … 민주주의 건국 과업 완수에 매진할 것 ○ 입법 기구에 있어서는 일체 그 권능과 구성 방법 운영에 관한 대안을 본 합작 위원회에서 작성하여 적극적으로 실행을 기도할 것 ① 3ㆍ15 부정선거에 대항하여 4ㆍ19 혁명이 일어났다. ② 친일파를 청산하기 위한 「반민족행위처벌법」이 공포되었다. ③ 제헌 국회에서 대통령에 이승만, 부통령에 이시영을 선출하였다. ④ 임시 민주 정부 수립을 논의하기 위해 제1차 미ㆍ소 공동 위원회가 개최되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4329,7 +4219,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-11.webp",
     "text": "11. 밑줄 친 ‘그’에 대한 설명으로 옳은 것은? 그는 화엄종을 중심으로 교종을 통합하고 해동 천태종을 창시하여 선종까지 포섭하려 하였다. 그러나 그의 사후에 교단은 다시 분열되었고, 권력층과 밀착되어 타락하는 양상까지 나타났다. ① 이론적인 교리 공부와 실천적인 수행을 아우를 것을 주장하였다. ② 참선과 독경은 물론 노동에도 힘을 쓰자고 하면서 결사를 제창 하였다. ③ 삼국시대 이래 고승들의 전기를 정리하여 『해동고승전』을 편찬 하였다. ④ 백련사를 결성하여 극락왕생을 기원하는 참회와 염불 수행을 강조하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4368,7 +4257,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-12.webp",
     "text": "12. (가) 시기에 있었던 사실로 옳지 않은 것은? 임진왜란 → (가) → 병자호란 ① 인조반정이 발생하였다. ② 영창 대군이 사망하였다. ③ 강홍립이 후금에 항복하였다. ④ 청에 인질로 끌려갔던 봉림 대군이 귀국하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4407,7 +4295,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-13.webp",
     "text": "13. 여름 휴가를 맞아 강화도로 답사 여행을 떠나고자 한다. 다음 중 유적(지)과 주제의 연결이 옳지 않은 것은? 유적(지) 주제 ① 외규장각 동학 농민 운동 ② 고려궁지 대몽 항쟁 ③ 고인돌 청동기 문화 ④ 광성보 신미양요",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4446,7 +4333,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-14.webp",
     "text": "14. 조선시대 붕당의 상황에 대한 설명으로 옳지 않은 것은? ① 선조 대 － 사림이 동인과 서인으로 분열하였다. ② 광해군 대 － 북인이 집권하였다. ③ 인조 대 － 남인이 정권을 독점하였다. ④ 숙종 대 － 서인이 노론과 소론으로 갈라졌다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4485,7 +4371,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-15.webp",
     "text": "15. 조선 세종 대에 있었던 사실로 옳지 않은 것은? ① 갑인자를 주조하였다. ② 화통도감을 설치하였다. ③ 역법서인 『칠정산』을 편찬하였다. ④ 간의를 만들어 천체를 관측하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4524,7 +4409,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-16.webp",
     "text": "16. 다음과 같은 강령을 발표한 단체의 활동으로 옳은 것은? 一. 우리는 정치적, 경제적 각성을 촉진함 一. 우리는 단결을 공고히 함 一. 우리는 기회주의를 일체 부인함 ① 조선 민립 대학 기성회를 창립하였다. ② 파리 강화 회의에 대표를 파견하였다. ③ 6ㆍ10 만세 운동을 사전에 계획하였다. ④ 광주 학생 항일 운동이 일어나자 조사단을 파견하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4563,7 +4447,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-17.webp",
     "text": "17. 다음 글을 쓴 인물에 대한 설명으로 옳은 것은? 세상에서 동명왕의 신이(神異)한 일을 많이 말한다. … (중략) … 지난 계축년 4월에 『구삼국사』를 얻어 「동명왕 본기」를 보니 그 신기한 사적이 세상에서 얘기하는 것보다 더하였다. 그러나 처음에는 믿지 못하고 귀신이나 환상이라고만 생각하였는데, 두세 번 반복하여 읽어서 점점 그 근원에 들어가니 환상이 아닌 성스러움이며, 귀신이 아닌 신성한 이야기였다. ① 사실의 기록보다 평가를 강조한 강목체 사서를 편찬하였다. ② 단군부터 고려 충렬왕 때까지의 역사를 서사시로 기록하였다. ③ 단군신화와 전설 등 민간에서 전승되는 자료를 광범위하게 수록 하였다. ④ 김부식의 『삼국사기』에 동명왕의 신이한 사적이 생략되어 있다고 평하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4602,7 +4485,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-18.webp",
     "text": "18. 1910년대에 있었던 사실로 옳은 것은? ① 중국 화북 지방에서 조선 독립 동맹이 결성되었다. ② 만주에서 참의부, 정의부, 신민부 등 3부가 조직되었다. ③ 임병찬이 주도한 독립 의군부는 항일 운동을 전개하였다. ④ 조선 혁명군이 양세봉의 지휘 아래 영릉가에서 일본군을 격파 하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4641,7 +4523,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-19.webp",
     "text": "19. 다음 주장을 한 인물에 대한 설명으로 옳은 것은? 우리 조선의 역사적 발전의 전 과정은 가령 지리적 조건, 인종학적 골상, 문화 형태의 외형적 특징 등 다소의 차이는 인정되더라도, 다른 문화 민족의 역사적 발전 법칙과 구별되어야 하는 독자적인 것이 아니다. 세계사적인 일원론적 역사 법칙에 의해 다른 민족과 거의 같은 궤도로 발전 과정을 거쳐왔다. ① 민족정신으로서 조선 국혼을 강조하였다. ② 민족주의 사학을 계승하여 조선의 얼을 강조하였다. ③ 마르크스 유물 사관을 바탕으로 한국사를 연구하였다. ④ 진단 학회를 조직하여 문헌 고증을 중시하는 실증주의 사학을 정립하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4680,7 +4561,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2023-history.pdf",
     "answerPdf": "/exams/local-2023-answers.pdf#page=3",
-    "image": "/exams/local-2023-history-20.webp",
     "text": "20. 6·25 전쟁 중 있었던 사실로 옳지 않은 것은? ① 국군과 유엔군이 인천 상륙 작전을 감행하였다. ② 대통령 직선제를 포함한 발췌 개헌안이 국회에서 통과되었다. ③ 이승만 정부가 북한 송환을 거부하는 반공 포로를 석방하였다. ④ 미국이 한반도를 미국의 태평양 지역 방위선에서 제외한다는 애치슨 선언을 발표하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4719,7 +4599,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-1.webp",
     "text": "1. 밑줄 친 ‘이 나라’에 대한 설명으로 옳은 것은? 5세기 후반 가야의 주도 세력으로 성장한 이 나라는 낙동강 유역이라는 지리적 이점과 풍부한 철을 활용하여 후기 가야 연맹의 맹주가 되었다. ① 진흥왕에 의해 멸망하였다. ② 사비로 천도하고 국호를 남부여로 하였다. ③ 지방 행정 구역을 5경 15부 62주로 나누었다. ④ 평양으로 수도를 옮기고 남진 정책을 추진하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4758,7 +4637,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-2.webp",
     "text": "2. 고려의 경제 상황에 대한 설명으로 옳은 것은? ① 진대법이라는 구휼 제도를 시행하였다. ② 건원중보가 발행되었으나 널리 이용되지 못하였다. ③ 광산 경영 방식에서 덕대제가 유행하기 시작하였다. ④ 전통적 농업 기술을 정리한 『농사직설』이 편찬되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4797,7 +4675,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-3.webp",
     "text": "3. 다음 자료에 대한 설명으로 옳은 것은? 조선이라는 땅덩어리는 실로 아시아의 요충을 차지하고 있어 그 형세가 반드시 다툼을 불러올 것이다. 조선이 위태로우면 중동(中東)의 형세도 위급해진다. 따라서 러시아가 강토를 공략하려 한다면 반드시 조선이 첫 번째 대상이 될 것이다. … (중략) … 러시아를 막을 수 있는 조선의 책략은 무엇인가? 오직 중국과 친하며, 일본과 맺고, 미국과 연합함으로써 자강을 도모하는 길뿐이다. ① 강화도 조약 체결 이전 조선에 널리 퍼졌다. ② 흥선대원군이 척화비를 세우는 계기가 되었다. ③ 이만손 등 영남 유생들의 반발을 불러일으켰다. ④ 청에 영선사로 파견된 김윤식에 의해 소개되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4836,7 +4713,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-4.webp",
     "text": "4. (가)에 들어갈 말로 옳은 것은? 정부의 개화 정책이 추진되면서 구식 군인과 도시 하층민이 반발하였다. 제대로 봉급을 받지 못한 구식 군인들이 난을 일으키고 도시 하층민이 여기에 합세하였으나 청군에 의해 진압되었다. 이후 청은 조선에 군대를 주둔시키고 조선의 내정에 개입하였다. 또 (가) 을 체결하여 조선이 청의 속방임을 명문화 하고 청 상인의 내륙 진출을 인정받았다. ① 한성 조약 ② 톈진 조약 ③ 제물포 조약 ④ 조청상민수륙무역장정",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4875,7 +4751,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-5.webp",
     "text": "5. 위화도 회군 이후에 있었던 사실로 옳지 않은 것은? ① 과전법이 실시되었다. ② 정몽주가 살해되었다. ③ 한양으로 도읍을 이전하였다. ④ 황산 대첩에서 왜구를 토벌하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4914,7 +4789,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-6.webp",
     "text": "6. 다음의 논설을 작성한 인물에 대한 설명으로 옳은 것은? 이 날을 목 놓아 우노라[是日也放聲大哭]. … (중략) … 천하만사가 예측하기 어려운 것도 많지만, 천만 뜻밖에 5개조가 어떻게 제출되었는가. 이 조건은 비단 우리 한국뿐 아니라 동양 삼국이 분열할 조짐을 점차 만들어 낼 것이니 이토[伊藤] 후작의 본의는 어디에 있는가? ① 『한성순보』를 창간하였다. ② 『한국통사』를 저술하였다. ③ 「독사신론」을 발표하였다. ④ 『황성신문』의 주필을 역임하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4953,7 +4827,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-7.webp",
     "text": "7. 밑줄 친 ‘왕’의 재위 기간에 편찬된 서적으로 옳은 것은? ○ 왕은 집현전을 계승한 홍문관을 설치하고 중단되었던 경연을 다시 열었다. ○ 왕은 훈구 세력을 견제하기 위해 사림 세력을 등용하였다. ① 대전통편 ② 동사강목 ③ 동국여지승람 ④ 훈민정음운해",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -4992,7 +4865,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-8.webp",
     "text": "8. 밑줄 친 ‘반란’에 대한 설명으로 옳은 것만을 모두 고르면? 웅천주 도독 헌창이 반란을 일으켜, 무진주ㆍ완산주ㆍ청주ㆍ사벌주 네 주의 도독과 국원경ㆍ서원경ㆍ금관경의 사신 및 여러 군현의 수령들을 위협하여 자신의 아래에 예속시키려 하였다. ㄱ. 천민이 중심이 된 신분 해방 운동 성격을 가졌다. ㄴ. 반란 세력은 국호를 ‘장안’, 연호를 ‘경운’이라 하였다. ㄷ. 주동자의 아버지가 왕이 되지 못한 것에 대한 불만으로 일어났다. ㄹ. 무열왕 직계가 단절되고 내물왕계가 다시 왕위를 차지하는 결과를 가져왔다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5031,7 +4903,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-9.webp",
     "text": "9. 다음 사건 이후에 있었던 사실로 옳은 것은? 홍서봉 등이 한(汗)의 글을 받아 되돌아왔는데, 그 글에, “대청국의 황제는 조선의 관리와 백성들에게 알린다. 짐이 이번에 정벌하러 온 것은 원래 죽이기를 좋아하고 얻기를 탐해서가 아니다. 본래는 늘 서로 화친하려고 했는데, 그대 나라의 군신이 먼저 불화의 단서를 야기시켰다.”라고 하였다. ① 삼전도비가 세워졌다. ② 이괄이 난을 일으켰다. ③ 인조가 강화도로 피난하였다. ④ 정봉수가 용골산성에서 항전하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5070,7 +4941,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-10.webp",
     "text": "10. (가) ～ (라)를 시기순으로 바르게 나열한 것은? (가) 13도 창의군이 결성되었다. (나) 지방군은 10정으로 조직하였다. (다) 친위 부대인 장용영을 설치하였다. (라) 중앙군은 2군 6위제로 운영하였다. ① (나) → (라) → (가) → (다) ② (나) → (라) → (다) → (가) ③ (라) → (나) → (가) → (다) ④ (라) → (나) → (다) → (가)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5109,7 +4979,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-11.webp",
     "text": "11. 밑줄 친 ‘이 회의’ 이후에 있었던 사실로 옳지 않은 것은? 미국, 영국, 소련 3국의 외무 장관이 모인 이 회의에서는 한국의 민주주의적 임시 정부 수립과 이를 위한 미ㆍ소공동위원회의 설치, 최대 5년간의 신탁통치 방안 등이 결정되었다. ① 5ㆍ10 총선거가 실시되었다. ② 좌우 합작 7원칙이 발표되었다. ③ 조선 건국 준비 위원회가 결성되었다. ④ 반민족 행위 특별 조사위원회가 구성되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5148,7 +5017,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-12.webp",
     "text": "12. 밑줄 친 ‘가람’에 대한 설명으로 옳은 것은? 우리 왕후께서는 좌평 사택적덕의 따님으로 지극히 오랜 세월에 선인(善因)을 심어 이번 생에 뛰어난 과보를 받아 만민을 어루만져 기르시고 삼보(三寶)의 동량(棟梁)이 되셨기에 능히 가람을 세우시고, 기해년 정월 29일에 사리를 받들어 맞이하셨다. 원하옵나니, 영원토록 공양하고 다함이 없이 이 선(善)의 근원을 배양하여, 대왕 폐하의 수명은 산악과 같이 견고하고 치세는 천지와 함께 영구하며, 위로는 정법을 넓히고 아래로는 창생을 교화하게 하소서. ① 목탑의 양식을 간직한 석탑이 있다. ② 대리석으로 만든 10층 석탑이 있다. ③ 성주산문을 개창한 낭혜 화상의 탑비가 있다. ④ 돌을 벽돌 모양으로 만들어 쌓은 모전석탑이 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5187,7 +5055,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-13.webp",
     "text": "13. 조선 세조 대에 있었던 사실로 옳은 것만을 모두 고르면? ㄱ. 사병을 혁파하였다. ㄴ. 집현전을 폐지하였다. ㄷ. 『경국대전』을 완성하였다. ㄹ. 6조 직계제를 시행하였다. ① ㄱ, ㄷ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄴ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5226,7 +5093,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-14.webp",
     "text": "14. (가) ～ (라)는 대한민국 임시정부와 관련한 사실이다. 이를 시기순으로 바르게 나열한 것은? (가) 한인애국단 창설 (나) 한국광복군 창설 (다) 국민대표회의 개최 (라) 주석ㆍ부주석제로 개헌 ① (가) → (다) → (나) → (라) ② (가) → (라) → (다) → (나) ③ (다) → (가) → (나) → (라) ④ (다) → (나) → (가) → (라)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5265,7 +5131,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-15.webp",
     "text": "15. (가) 시기에 있었던 사실로 옳은 것은? 제1차 조선교육령 발표 → (가) → 제2차 조선교육령 발표 ① 경성제국대학이 설립되었다. ② 근대 교육기관인 육영공원이 설립되었다. ③ 일본에서 2ㆍ8 독립선언서가 발표되었다. ④ 보안회의 주도로 일본의 황무지 개간권 반대 운동이 일어났다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5304,7 +5169,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-16.webp",
     "text": "16. (가)의 재위 기간에 있었던 사실로 옳은 것은? 강조의 군사들이 궁문으로 마구 들어오자, 목종이 모면할 수 없음을 깨닫고 태후와 함께 목 놓아 울며 법왕사로 옮겼다. 잠시 후 황보유의 등이 (가) 을/를 받들어 왕위에 올렸다. 강조가 목종을 폐위하여 양국공으로 삼고, 군사를 보내 김치양 부자와 유행간 등 7인을 죽였다. ① 윤관이 별무반 편성을 건의하였다. ② 외적이 침입하여 국왕이 복주(안동)로 피난하였다. ③ 서희의 외교 담판으로 강동 6주 지역을 획득하였다. ④ 불교 경전을 집대성한 초조대장경 조판이 시작되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5343,7 +5207,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-17.webp",
     "text": "17. (가)와 (나) 사이의 시기에 있었던 사실로 옳은 것은? (가) 순종의 인산일을 기하여 ‘동양 척식 주식회사를 철폐하라!’, ‘일본인 지주에게 소작료를 바치지 말자!’ 등의 격문을 내건 운동이 일어났다. (나) 광주에서 한국인 학생과 일본인 학생 사이에 일어난 충돌을 계기로 학생들이 총궐기하는 운동이 일어났다. ① 신간회가 창설되었다. ② 진단학회가 설립되었다. ③ 진주에서 조선 형평사가 창립되었다. ④ 대구에서 국채보상운동이 시작되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5382,7 +5245,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-18.webp",
     "text": "18. 1930년대에 있었던 사실로 옳은 것은? ① 비밀결사인 조선건국동맹이 결성되었다. ② 중국 관내에서 조선의용대가 창설되었다. ③ 연해주 지역에 대한광복군 정부가 설립되었다. ④ 서일을 총재로 하는 대한독립군단이 조직되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5421,7 +5283,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-19.webp",
     "text": "19. 밑줄 친 ‘이 나라’의 문화유산으로 옳지 않은 것은? 송나라 사신 서긍은 그의 저술에서 이 나라 자기의 빛깔과 모양에 대해, “도자기의 빛깔이 푸른 것을 사람들은 비색이라고 부른다. 근래에 와서 만드는 솜씨가 교묘하고 빛깔도 더욱 예뻐졌다. 술그릇의 모양은 오이와 같은데, 위에 작은 뚜껑이 있고 연꽃이나 엎드린 오리 모양을 하고 있다. 또, 주발, 접시, 사발, 꽃병 등도 있었다.”라고 하였다. ① 안동 봉정사 극락전 ② 구례 화엄사 각황전 ③ 예산 수덕사 대웅전 ④ 영주 부석사 무량수전",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5460,7 +5321,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/national-2024-history.pdf",
     "answerPdf": "/exams/national-2024-answers.pdf#page=3",
-    "image": "/exams/national-2024-history-20.webp",
     "text": "20. 다음에서 설명하는 단체는? ○ ‘가갸날’을 제정하였다. ○ 기관지인 『한글』을 창간하였다. ① 국문연구소 ② 조선광문회 ③ 대한자강회 ④ 조선어연구회",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5499,7 +5359,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-1.webp",
     "text": "1. 신석기시대에 대한 설명으로 옳지 않은 것은? ① 가락바퀴와 뼈바늘로 옷이나 그물을 만들었다. ② 군장이 죽으면 그의 권력을 상징하는 고인돌을 만들었다. ③ 동물 뼈나 조개껍데기로 된 목걸이나 팔찌를 만들어 착용하였다. ④ 일부 지역에서는 농경이 시작되어 조, 피, 수수 등을 재배하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5538,7 +5397,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-2.webp",
     "text": "2. 다음과 같은 법이 있었던 국가에 대한 설명으로 옳지 않은 것은? ○ 사람을 죽이면 즉시 사형에 처한다. ○ 남에게 상처를 입히면 곡식으로 배상한다. ○ 남의 물건을 훔친 자는 그 집의 노비로 삼는데, 스스로 죄를 면제받고자 하는 자는 50만을 내야 한다. ① 동맹이라는 제천 행사가 있었다. ② 상, 대부, 장군 등의 관직을 두었다. ③ 위만이 준왕을 몰아내고 왕이 되었다. ④ 중국의 한과 한반도 남부 사이에서 중계무역을 하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5577,7 +5435,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-3.webp",
     "text": "3. (가) 국가에 대한 설명으로 옳은 것은? (가) 의 호암사에는 정사암이란 바위가 있다. 나라에서 장차 재상을 의논할 때에 뽑을 후보 서너 명의 이름을 써서 상자에 넣고 봉해서 바위 위에 두었다. 얼마 후에 열어 보고 이름 위에 도장이 찍힌 자국이 있는 사람을 재상으로 삼았다. 이런 까닭에 정사암이라 했다. － 『삼국유사』 － ① 6좌평과 16관등제를 마련하였다. ② 태학이라는 교육기관을 설립하였다. ③ 인안이라는 독자적인 연호를 사용하였다. ④ 골품에 따라 관등이나 관직 승진에 제한이 있었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5616,7 +5473,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-4.webp",
     "text": "4. (가)에 해당하는 인물로 옳은 것은? (가) 은/는 중앙아시아와 인도지역의 다섯 천축국을 순례하고 각국의 지리, 풍속, 산물 등에 관한 기행문을 남겼다. 이 기행문은 중국의 둔황 막고굴에서 발견되었으며 현재 프랑스 국립도서관에 있다. ① 원광 ② 원효 ③ 의상 ④ 혜초",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5655,7 +5511,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-5.webp",
     "text": "5. (가)에 해당하는 기구로 옳은 것은? 비로소 (가) 을 설치했다. 판사 최무선의 말을 따른 것이다. 이때에 원나라의 염초 장인 이원이 최무선과 같은 동네 사람이었다. 최무선이 몰래 그 기술을 물어서 집의 하인들에게 은밀하게 배워서 시험하게 하고 조정에 건의했다. － 『고려사절요』 － ① 교정도감 ② 대장도감 ③ 식목도감 ④ 화통도감",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5694,7 +5549,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-6.webp",
     "text": "6. (가) 문화유산에 대한 설명으로 옳은 것은? (가) 은/는 1377년 청주 흥덕사에서 인쇄한 것이다. 독일 구텐베르크가 인쇄한 책보다 70여 년 앞서 간행된 것으로 밝혀졌다. 현재 유네스코 세계 기록 유산으로 등재되어 있다. ① 최윤의 등이 지은 의례서를 인쇄한 것이다. ② 몽골의 침략을 물리치려는 염원을 담고 있다. ③ 현존하는 금속활자본 중에서 가장 오래된 것이다. ④ 우리나라 풍토에 맞는 처방과 약재 등이 기록되어 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5733,7 +5587,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-7.webp",
     "text": "7. 병인양요에 대한 설명으로 옳지 않은 것은? ① 프랑스 함대가 강화부를 점령하였다. ② 외규장각이 소실되었고 의궤 등을 약탈당했다. ③ 어재연이 강화도 광성보 전투에서 전사하였다. ④ 프랑스 선교사와 천주교도가 처형당한 것이 원인이 되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5772,7 +5625,6 @@ export const historyEarlier = [
     "page": 1,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-8.webp",
     "text": "8. 밑줄 친 ‘이 의거’를 일으킨 단체에 대한 설명으로 옳은 것은? 김구는 상하이 각 신문사에 편지를 보내 자신이 이 의거의 주모자임을 스스로 밝혔다. 이 편지에서 김구는 윤봉길이 휴대한 폭탄 두 개는 자신이 특수 제작하여 직접 건넨 것이며, 일본 민간인을 포함하여 다른 나라 사람이 무고한 피해를 입지 않도록 신중을 기하라고 당부하였음을 강조하였다. ① 이봉창이 단원으로 활동하였다. ② 고종의 밀명을 받아 결성되었다. ③ 「조선 혁명 선언」을 활동 지침으로 삼았다. ④ 일제가 날조한 105인 사건으로 와해되었다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5811,7 +5663,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-9.webp",
     "text": "9. 다음 주장을 내세운 민족 운동은? 1. 오늘날 우리의 이 행동은 정의와 인도 그리고 생존과 존엄함을 지키기 위한 민족적 요구에서 나온 것이니, 오직 자유로운 정신을 발휘할 것이며 결코 배타적 감정으로 치닫지 말라. 1. 마지막 한 사람까지 마지막 한순간까지 민족의 정당한 의사를 마음껏 발표하라. 1. 일체의 행동은 무엇보다 질서를 존중하며, 우리의 주장과 태도를 어디까지나 떳떳하고 정당하게 하라. ① 3.1운동 ② 6.10 만세 운동 ③ 물산 장려 운동 ④ 민립 대학 설립 운동",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5850,7 +5701,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-10.webp",
     "text": "10. 다음 결의 사항을 실현하기 위해 일어난 사건에 대한 설명으로 옳은 것은? 1. 고부성을 격파하고 군수 조병갑의 목을 베어 매달 것 1. 군기창과 화약고를 점령할 것 1. 군수에게 아첨하여 백성을 침탈한 탐욕스러운 아전을 쳐서 징벌할 것 1. 전주 감영을 함락하고 서울로 곧바로 향할 것 ① 혜상공국 폐지 등의 정강을 발표하였다. ② 집강소를 설치하고 폐정개혁을 시도하였다. ③ 별기군에 비해 차별을 받던 구식 군인들이 일으켰다. ④ 13도 창의군을 조직하고 서울 진공 작전을 추진하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5889,7 +5739,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-11.webp",
     "text": "11. 다음 상소문이 올라간 국왕 대에 있었던 사실로 옳은 것은? 불교는 몸을 닦는 근본이며 유교는 나라를 다스리는 근원입니다. 몸을 닦는 것은 내생을 위한 것이며 나라를 다스리는 일은 곧 오늘의 할 일입니다. 오늘은 극히 가깝고 내생은 지극히 먼 것이니, 가까운 것을 버리고 먼 것을 구하는 일이 그릇된 일이 아니겠습니까. ① 개경에 나성을 쌓았다. ② 전시과 제도를 처음 실시하였다. ③ 전국의 주요 지역에 12목을 설치하였다. ④ 노비안검법을 실시하여 호족 세력을 약화시켰다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5928,7 +5777,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-12.webp",
     "text": "12. 밑줄 친 ‘왕’의 재위 기간에 있었던 사실로 옳은 것은? 당초에 강홍립 등이 압록강을 건너게 된 것은 왕이 명 조정의 지원군 요청을 거부하기 어려워 출사시킨 것이었다. 우리나라는 애초부터 그들을 원수로 대하지 않아 싸울 뜻이 없었다. 그래서 왕이 강홍립에게 비밀리에 명령을 내려 오랑캐와 몰래 통하게 하였던 것이다. ① 전국에 대동법을 실시하였다. ② 허준이 『동의보감』을 편찬하였다. ③ 자의 대비의 복상 문제로 예송이 일어났다. ④ 청과 국경을 정하기 위해 백두산정계비를 세웠다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -5967,7 +5815,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-13.webp",
     "text": "13. (가), (나)에 해당하는 건축물을 옳게 짝지은 것은? (가) 은 고려시대 건축물이며 배흘림기둥과 주심포양식으로 단아하면서도 세련된 아름다움을 담고 있다. (나) 은 우리나라에 남아 있는 조선시대 건축물 중 유일한 5층 목탑이다. (가) (나) ① 영주 부석사 무량수전 김제 금산사 미륵전 ② 영주 부석사 무량수전 보은 법주사 팔상전 ③ 합천 해인사 장경판전 김제 금산사 미륵전 ④ 합천 해인사 장경판전 보은 법주사 팔상전",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6006,7 +5853,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-14.webp",
     "text": "14. (가) ～ (라)를 시기 순으로 바르게 나열한 것은? (가) 지주에게 결작이라 하여 토지 1결당 미곡 2두씩을 부담 시켰다. (나) 전세를 풍흉에 관계없이 토지 1결당 미곡 4 ～ 6두로 고정시켰다. (다) 조세는 토지 1결당 수확량 300두의 10분의 1 수취를 원칙으로 삼았다. (라) 조세를 토지 비옥도와 풍흉의 정도에 따라 1결당 최고 20두에서 최하 4두로 하였다. ① (다) → (라) → (가) → (나) ② (다) → (라) → (나) → (가) ③ (라) → (다) → (가) → (나) ④ (라) → (다) → (나) → (가)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6045,7 +5891,6 @@ export const historyEarlier = [
     "page": 2,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-15.webp",
     "text": "15. 다음과 같이 주장한 인물에 대한 설명으로 옳은 것은? 이용할 줄 모르니 생산할 줄 모르고, 생산할 줄 모르니 백성은 나날이 궁핍해지는 것이다. 비유하건대, 대체로 재물은 우물과 같다. 퍼내면 가득 차고, 버려두면 말라 버린다. 그러므로 비단을 입지 않아서 나라에 비단 짜는 사람이 없게 되면, 여공이 쇠퇴한다. 쭈그러진 그릇을 싫어하지 않고 기교를 숭상하지 않아서 공장이 숙련되지 못하면 기예가 망하게 된다. ① 청과의 통상과 수레의 이용을 주장하였다. ② 양명학을 연구하여 강화학파를 형성하였다. ③ 토지의 매매를 제한하는 한전론을 주장하였다. ④ 지전설을 주장하여 중국 중심의 세계관을 비판하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6084,7 +5929,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-16.webp",
     "text": "16. 다음 창립 취지문을 발표한 단체에 대한 설명으로 옳은 것은? 우리 사회에서도 여성운동이 제기된 것은 또한 이미 오래되었다. 그러나 회고하여 보면 여성운동은 거의 분산되어 있었다. 그것에는 통일된 조직이 없었고 통일된 목표와 정신도 없었다. … (중략) … 우리가 실제로 우리 자체를 위해, 우리 사회를 위해 분투하려면 우선 조선 자매 전체의 역량을 공고히 단결하여 운동을 전반적으로 전개하지 않으면 아니 된다. ① 호주제 폐지 운동을 전개하였다. ② 여학교 설립을 주장하는 「여권통문」을 발표하였다. ③ 어린이날을 제정하고 잡지 『어린이』를 창간하였다. ④ 봉건적 인습 타파, 여성 노동자의 임금 차별 철폐 등을 주장했다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6123,7 +5967,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-17.webp",
     "text": "17. 다음 법령이 반포된 시기는? 제1조 대한국은 세계 만국에 공인된 자주 독립한 제국이다. 제2조 대한 제국의 정치는 이전으로부터 500년이 내려왔고 이후로도 만세에 걸쳐 변치 않을 전제정치이다. 제3조 대한국 대황제는 무한한 군권을 향유하니 공법에서 말한바 자립 정체이다. 제4조 대한국 신민이 대황제가 향유하는 군권을 침해할 행위가 있으면 신민의 도리를 잃은 자로 인정할 것이다. 갑신정변 발생 → (가) → 갑오개혁 실시 → (나) → 독립협회 해산 → (다) → 러·일전쟁 발발 → (라) → 을사늑약 체결 ① (가) ② (나) ③ (다) ④ (라)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6162,7 +6005,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-18.webp",
     "text": "18. (가) ～ (라)의 사건을 시기 순으로 바르게 나열한 것은? (가) 남쪽 지방에서 반란군이 봉기하였다. 가장 심한 자들은 운문을 거점으로 한 김사미와 초전의 효심이었다. 이들은 유랑민을 불러 모아 주현을 습격하여 노략질하였다. (나) 진주의 난민들이 소동을 일으킨 것은 오로지 전 우병사 백낙신이 탐욕을 부려 수탈하였기 때문입니다. … (중략) … 이에 민심이 들끓고 노여움이 일제히 폭발해서 전에 듣지 못하던 변란으로 나타난 것입니다. (다) 여러 주ㆍ군에서 공물과 조세를 보내지 않아 나라의 씀씀이가 궁핍하게 되었으므로 왕이 사자를 보내 독촉하였다. 이로 인해 도적들이 곳곳에서 벌떼처럼 일어났다. 원종과 애노 등이 사벌주를 근거지로 반란을 일으켰다. (라) 평서 대원수는 급히 격문을 띄우노라. … (중략) … 조정에서는 서쪽 땅을 더러운 흙처럼 버렸다. 심지어 권세 있는 집의 노비들도 서쪽 사람을 보면 반드시 평안도 놈이라 일컫는다. 서쪽 땅에 있는 자로서 어찌 억울하고 원통하지 않겠는가. ① (가) → (다) → (나) → (라) ② (가) → (다) → (라) → (나) ③ (다) → (가) → (나) → (라) ④ (다) → (가) → (라) → (나)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6201,7 +6043,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-19.webp",
     "text": "19. (가), (나) 사이에 있었던 사실로 옳지 않은 것은? (가) 조선은 오랫동안 제후국으로서 중국에 대해 정해진 전례가 있다는 것은 다시 의논할 여지가 없다. … (중략) … 이번에 제정한 수륙 무역 장정은 중국이 속방을 우대하는 뜻이니만큼, 다른 조약 체결국들이 모두 똑같은 이익을 균점하도록 하는 데 있지 않다. (나) 제1조 청국은 조선국이 완전무결한 독립 자주국임을 확인한다. 아울러 조선의 청에 대한 공물 헌납 등은 장래에 완전히 폐지한다. 제4조 청국은 군비 배상금으로 은 2억 냥을 일본국에 지불할 것을 약정한다. ① 영국이 거문도를 점령하였다. ② 한ㆍ청 통상조약이 체결되었다. ③ 김옥균 등이 갑신정변을 일으켰다. ④ 청과 일본 사이에 전쟁이 발발하였다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -6240,7 +6081,6 @@ export const historyEarlier = [
     "page": 3,
     "questionPdf": "/exams/local-2024-history.pdf",
     "answerPdf": "/exams/local-2024-answers.pdf#page=3",
-    "image": "/exams/local-2024-history-20.webp",
     "text": "20. 다음 법령에 의해 실시된 정책에 대한 설명으로 옳은 것은? 제1조 본법은 헌법에 의거하여 농지를 농민에게 적정히 분배함으로써 … (중략) … 농민 생활의 향상 내지 국민 경제의 균형과 발전을 기함을 목적으로 한다. 제12조 농지의 분배는 농지의 종목, 등급 및 농가의 능력 기타에 기준한 점수제에 의거하되 1가당 총경영면적 3정보를 초과하지 못한다. ① 한국민주당과 지주층의 반발로 중단되었다. ② 주택 개량, 도로 및 전기 확충 등도 추진하였다. ③ 유상 매수, 유상 분배의 방식으로 시행되었다. ④ 자작농이 감소하고 소작농이 증가하는 결과를 낳았다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   }

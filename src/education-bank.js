@@ -35,7 +35,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-1.webp",
     "text": "1. 다음 설명에 해당하는 교육사상가는? ○ 중용의 덕을 강조한다. ○ 교육 목적은 행복을 영위하는 인간의 양성이다. ○ 모든 실체는 형상(form)과 질료(matter)로 구성된다고 주장한다. ① 소크라테스 ② 플라톤 ③ 아리스토텔레스 ④ 아우구스티누스",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -74,7 +73,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-2.webp",
     "text": "2. 다음 설명에 해당하는 교육사조는? ○ 인간의 본성은 변하지 않는다. ○ 교육의 목적은 이성의 계발이다. ○ 시간과 공간을 초월하는 영원한 진리를 학습해야 한다. ○ 오랜 세월에 걸쳐 축적된 고전을 읽어야 한다. ① 진보주의 ② 본질주의 ③ 항존주의 ④ 재건주의",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -113,7 +111,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-3.webp",
     "text": "3. 다음 설명에 해당하는 교육과정 유형은? ○ 잭슨(P. Jackson, 1968)의 저서 《교실에서의 생활(Life in Classrooms)《에서 처음 사용되었으며, 군집ㆍ상찬ㆍ평가 등의 학교 특성이 학생의 삶에 미치는 영향력과 관련된다. ○ 교육과정 운영 단계에서 의도되지는 않았지만, 학생이 은연중에 배우는 가치ㆍ태도ㆍ행동 양식과 같은 경험된 교육과정이다. ① 공식적 교육과정 ② 실제적 교육과정 ③ 영 교육과정 ④ 잠재적 교육과정",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -152,7 +149,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-4.webp",
     "text": "4. 다음 설명에 해당하는 교육방법은? 학생은 교실 수업 전에 온라인 자료를 통해 학습하고, 교실 수업에서는 교실 전 수업에서 해결하지 못한 과제나 문제를 교사와의 심화학습 활동, 동료 학생과의 상호작용 등을 통해 해결하는 교육방법이다. ① 플립러닝(flipped learning) ② 정착수업(anchored instruction) ③ 문제중심학습(problem-based learning) ④ 인지적 도제학습(cognitive apprenticeship)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -191,7 +187,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-5.webp",
     "text": "5. 기능론적 교육관에 대한 설명으로 옳지 않은 것은? ① 교육은 국민이 기존의 정치적 질서에 적절히 참여하도록 함으로써 사회통합을 추구한다. ② 학교는 재능 있는 사람을 선발하여 훈련시킨 뒤, 적재적소에 배치ㆍ충원하는 합리적 기제이다. ③ 학교는 아동에게 필요한 가치, 규범 등을 내면화시켜 사회에 원만하게 적응하도록 도와주는 사회화 기능을 한다. ④ 학교는 지배계급의 이익을 보존ㆍ재생산하기 위한 제도이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -230,7 +225,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-6.webp",
     "text": "6. 고려 시대의 관학만을 모두 고르면? ㄱ. 5부학당 ㄴ. 서원 ㄷ. 서당 ㄹ. 국자감 ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -269,7 +263,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-7.webp",
     "text": "7. 피아제(J. Piaget)의 인지발달 이론에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 조절은 기존의 도식을 수정하는 인지과정이다. ㄴ. 언어는 인지발달에 중요한 역할을 하며, 학습이 발달에 선행한다. ㄷ. 구체적 조작기에서는 하나의 기준에 따라 대상을 순서대로 배열할 수 있는 서열화가 가능하다. ㄹ. 형식적 조작기에서는 추상적 사고와 가설 연역적 추리가 불가능하다. ① ㄱ, ㄴ ② ㄱ, ㄷ ③ ㄴ, ㄹ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -308,7 +301,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-8.webp",
     "text": "8. 에릭슨(E. Erikson)의 심리사회적 발달 단계 중 다음에 해당하는 것은? ○ 인지적ㆍ사회적 기술 습득 ○ 아동이 학교에 들어가면서 사회적 세계 확대 ○ 아동이 성취할 수 있는 기회 제공 ○ 교사와 친구들의 중요성이 커지면서 부모의 영향력은 감소 ① 주도성 대 죄의식(initiative vs. guilt) ② 근면성 대 열등감(industry vs. inferiority) ③ 친밀성 대 고립감(intimacy vs. isolation) ④ 생산성 대 침체감(generativity vs. stagnation)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -347,7 +339,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-9.webp",
     "text": "9. 가네(R. Gagné)의 교수이론에 대한 설명으로 옳은 것은? ① 학습성과는 언어 정보, 인지 전략, 태도, 운동 기능의 네 영역으로 분류된다. ② 학습의 조건에는 내적 조건과 외적 조건이 있다. ③ 교수 활동은 7단계로 구성된다. ④ 모든 수업은 학습목표 제시로부터 시작된다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -386,7 +377,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-10.webp",
     "text": "10. 딕과 캐리(Dick & Carey) 교수 설계 모형에 대한 설명으로 옳지 않은 것은? ① 교수 분석 단계에서는 학습자가 학습해야 하는 하위 기능들을 분석한다. ② 평가도구 개발 단계에서는 문항에서 측정하고 있는 것과 목표에서의 성취 행동을 일치시켜야 한다. ③ 교수전략 개발 단계에서 새로운 자료의 개발 여부는 목표별 학습유형, 기존의 관련 자료의 이용 가능성에 따라 결정된다. ④ 형성평가 설계 및 실행 단계에서는 교수 프로그램 초안이 완성된 후, 질 개선을 위해 필요한 자료를 수집한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -425,7 +415,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-11.webp",
     "text": "11. 다음 설명에 해당하는 것은? ○ 시ㆍ도교육청 또는 교육지원청에 설치된 학생상담지원시설 ○ 단위학교에서 선도 및 치유가 어려워 의뢰한 위기 학생에 대한 전문적인 진단ㆍ상담ㆍ치유 서비스 제공 ○ 임상심리사, 사회복지사, 전문상담사 등의 전문인력 상주 ○ 지역사회 내 관계기관과의 연계를 통한 문제해결 지원 ① 청소년상담복지센터 ② 위(Wee)센터 ③ 청소년쉼터 ④ 위(Wee)클래스",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -464,7 +453,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-12.webp",
     "text": "12. 교육행정의 원리에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 자주성: 일반행정으로부터 분리ㆍ독립되고 정치와 종교로부터 중립성을 유지해야 한다. ㄴ. 효율성: 가장 능률적인 방법으로 최대의 목표를 달성해야 한다. ㄷ. 안정성: 모든 국민은 능력과 적성에 따라 교육받을 권리를 가진다. ㄹ. 전문성: 국민의 의사를 최대한 행정에 반영해야 한다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -503,7 +491,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-13.webp",
     "text": "13. 메이요(G. Mayo)와 뢰슬리스버거(F. Roethlisberger)에 의해 수행된 호손(Hawthorne) 실험이 계기가 되어 등장하였으며, 교육행정의 민주화에 공헌한 이론은? ① 과학적 관리론 ② 인간관계론 ③ 행동과학론 ④ 체제이론",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -542,7 +529,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-14.webp",
     "text": "14. 우리나라 교육비 분류에서 공교육비에 포함되는 것만을 모두 고르면? ㄱ. 학교법인의 교육활동비 ㄴ. 수업료 ㄷ. 교재대, 부교재대 ㄹ. 교통비 ① ㄱ, ㄴ ② ㄱ, ㄷ ③ ㄴ, ㄹ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -581,7 +567,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-15.webp",
     "text": "15. 평생교육법상 용어의 정의로 옳지 않은 것은? ① “평생교육”이란 학교의 정규교육과정을 포함한 학력보완교육, 성인 문해교육, 시민참여교육 등 다양한 형태의 교육활동을 말한다. ② “문해교육”이란 일상생활을 영위하는데 필요한 문자해득능력을 포함한 사회적ㆍ문화적으로 요청되는 기초생활능력 등을 갖출 수 있도록 하는 조직화된 교육프로그램을 말한다. ③ “평생교육사업”이란 국가 및 지방자치단체가 국민과 주민의 평생교육을 위하여 예산 또는 기금으로 조직적인 교육활동을 직ㆍ간접적으로 지원하는 사업을 말한다. ④ “평생교육이용권”이란 평생교육프로그램을 이용할 수 있도록 금액이 기재(전자적 또는 자기적 방법에 따른 기록을 포함한다)된 증표를 말한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -620,7 +605,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-16.webp",
     "text": "16. 초ㆍ중등교육법에서 규정하고 있는 내용이 아닌 것은? ① 학교운영위원회의 설치 및 기능 ② 교원의 자격 및 교직원의 임무 ③ 고등학교 등의 무상교육 및 고교학점제의 지원 등 ④ 초ㆍ중등학교의 유치원 병설",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -659,7 +643,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-17.webp",
     "text": "17. 교원 인사이동에 대한 설명으로 옳지 않은 것은? ① 승진은 동일 직렬 내에서의 직위 상승을 의미한다. ② 전직은 종류와 자격을 달리하는 임용이다. ③ 전보는 같은 직위 및 자격에서 근무기관이나 부서를 달리하는 임용이다. ④ 전직은 수직적 이동이고 전보는 수평적 이동이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -698,7 +681,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-18.webp",
     "text": "18. 학교교육에 대한 인간자본론(human capitalism)의 관점은? ① 학교교육은 자본주의 사회의 불평등 체제를 유지하는 도구적 수단이다. ② 학교교육은 은연중에 자본주의 사회의 지배층의 문화를 강조한다. ③ 학교교육에서 학생은 수동적인 존재가 아니라 불평등한 사회구조를 비판하는 능동적인 존재이다. ④ 학교교육은 개인과 사회의 수익률을 높이는 중요한 요인이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -737,7 +719,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-19.webp",
     "text": "19. 다음 설명에 해당하는 평생교육제도는? ○ 고등학교를 졸업한 자 또는 이와 같은 수준 이상의 학력이 있다고 인정된 학습자는 누구나 수학 연한과 관계없이 원하는 때에 원하는 곳에서 학습할 수 있다. ○ 학교에서뿐만 아니라 학교 밖에서 이루어지는 다양한 형태의 학습경험 및 자격을 인정받아 일정 기준을 충족시키면 학위취득을 가능하게 하는 제도로서 학점인정 등에 관한 법률에 근거하고 있다. ○ 이 제도가 시행되기 이전에는 학교 이외의 비정규 교육기관에서의 학습경험을 학위로 연계할 수 있는 공적인 인정제도가 없었다. ① 평생교육사 ② 학점은행제 ③ 독학학위제 ④ 평생학습계좌제",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -776,7 +757,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2025-education.pdf",
     "answerPdf": "/exams/national-2025-answers.pdf#page=1",
-    "image": "/exams/national-2025-education-20.webp",
     "text": "20. (가) ~ (다)에 들어갈 말을 바르게 연결한 것은? ○ (가) 는 편차를 그 분포의 표준편차로 나눈 값이다. ○ (나) 는 평균을 50, 표준편차를 10으로 표준화한 점수이다. ○ (다) 는 평균을 5, 표준편차를 2로 표준화한 점수이다. (가) (나) (다) ① Z점수 T점수 스테나인점수 ② Z점수 준거점수 NCE점수 ③ 사분편차 T점수 NCE점수 ④ 사분편차 준거점수 스테나인점수",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -815,7 +795,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-1.webp",
     "text": "1. 다음 설명에 해당하는 고려시대 교육기관은? ○ 성종 11년(992년)에 설립되었다. ○ 육학으로 구성되었다. ○ 교과목으로 효경, 논어 등이 있었다. ① 국학 ② 경당 ③ 국자감 ④ 육영공원"
   },
   {
@@ -853,7 +832,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-2.webp",
     "text": "2. 진보주의 교육철학에 대한 설명으로 옳지 않은 것은? ① 교육은 현재의 생활 그 자체이다. ② 학습은 아동의 흥미와 관련되어야 한다. ③ 학교는 협동을 장려하는 곳이어야 한다. ④ 위대한 고전 읽기 교육을 강조한다."
   },
   {
@@ -891,7 +869,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-3.webp",
     "text": "3. 지식의 구조와 나선형 교육과정의 개념을 주장한 학자는? ① 파이나(W. Pinar) ② 아이즈너(E. Eisner) ③ 브루너(J. Bruner) ④ 보빗(F. Bobbitt)"
   },
   {
@@ -929,7 +906,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-4.webp",
     "text": "4. 생활지도를 받은 학생을 진학 혹은 졸업 후에도 계속 체계적으로 지도하는 생활지도 활동은? ① 정치 활동(placement service) ② 추수 활동(follow－up service) ③ 학생조사 활동(inventory service) ④ 정보제공 활동(information service)"
   },
   {
@@ -967,7 +943,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-5.webp",
     "text": "5. 가네(R. Gagnè)의 수업 사태에서 (가) ～(다)에 들어갈 단계를 A ～C와 바르게 연결한 것은? (가) －학습목표 제시－선수학습 재생 자극－자극자료 제시－ (나) －수행 유도－피드백 제공－수행 평가－ (다) A. 학습안내 제공 B. 파지 및 전이 촉진 C. 주의집중 획득 (가) (나) (다) ① A B C ② A C B ③ C A B ④ C B A"
   },
   {
@@ -1005,7 +980,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-6.webp",
     "text": "6. 교육평가 유형에 대한 설명으로 옳지 않은 것은? ① 규준지향평가는 상대적인 서열과 관계없이 판단하는 평가이다. ② 준거지향평가는 학습자가 정해진 목표에 도달하였는지 판단하는 평가이다. ③ 형성평가는 교수ㆍ학습이 진행되는 동안 실시되며, 수업 방법의 개선을 위한 평가이다. ④ 총합평가는 학기말 또는 학년말에 교육목표의 달성 정도를 종합적으로 판정하는 평가이다."
   },
   {
@@ -1043,7 +1017,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-7.webp",
     "text": "7. 갈등론적 관점에서 학교교육을 바라본 학자에 해당하지 않는 사람은? ① 뒤르켐(E. Durkheim) ② 보울즈(S. Bowles)와 진티스(H. Gintis) ③ 부르디외(P. Bourdieu) ④ 애플(M. Apple)"
   },
   {
@@ -1081,7 +1054,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-8.webp",
     "text": "8. 교수매체의 효과적인 선정과 활용을 위한 ASSURE 모형에서 R 단계는? ① 학습자 분석 ② 학습목표 진술 ③ 평가와 수정 ④ 학습자 참여 유도"
   },
   {
@@ -1119,7 +1091,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-9.webp",
     "text": "9. 교육사회학 연구에서 해석적 접근에 대한 설명으로 옳지 않은 것은? ① 질적연구방법을 선호한다. ② 연역적 접근과 사고를 강조한다. ③ 교육의 내적과정에 대한 미시적 분석을 강조한다. ④ 기능론과 갈등론적 접근을 비판하면서 등장한 대안적 접근이다."
   },
   {
@@ -1157,7 +1128,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-10.webp",
     "text": "10. 초ㆍ중등교육법상 교직원의 임무로서 옳지 않은 것은? ① 교사는 법령에서 정하는 바에 따라 학생을 교육한다. ② 수석교사는 교사의 교수ㆍ연구 활동을 지원하며, 학생을 교육한다. ③ 행정직원은 법령에서 정하는 바에 따라 학교의 행정사무를 담당하고, 학생을 교육한다. ④ 교장은 교무를 총괄하고, 민원처리를 책임지며, 소속 교직원을 지도ㆍ감독하고, 학생을 교육한다."
   },
   {
@@ -1195,7 +1165,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-11.webp",
     "text": "11. 수행평가에 대한 설명으로 옳지 않은 것은? ① 실험ㆍ실습은 자연과학 분야에서 많이 사용된다. ② 면접에서는 평가자가 학생과의 대화를 통해 정보를 수집한다. ③ 토론법은 특정 주제에 대한 학생들의 토론을 보고 평가하는 방법이다. ④ 실기시험은 자연스러운 상황이 아니라 잘 통제된 상황에서 실시한다."
   },
   {
@@ -1233,7 +1202,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-12.webp",
     "text": "12. 지능 이론 및 검사에 대한 설명으로 옳은 것은? ① 가드너(H. Gardner)는 세계 최초로 표준화된 지능검사를 개발하였다. ② 카우프만(Kaufman) 아동용 지능검사(K－ABC)는 비언어적 척도를 포함한다. ③ 웩슬러(Wechsler) 지능검사는 언어, 논리ㆍ수학, 공간, 음악 지능으로 구성된다. ④ 스탠포드－비네(Stanford－Binet) 지능검사에서 IQ는 생활연령을 정신연령으로 나눈 값에 10을 곱해 계산한다."
   },
   {
@@ -1271,7 +1239,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-13.webp",
     "text": "13. 다음 설명에 해당하는 강화계획은? ○ 강화물은 일정한 시간 간격이 경과한 후 제공된다. ○ 다음 강화물이 주어질 시간을 예측할 수 있다. ○ 적용 사례로 기말고사에 대한 성적을 제공하는 것을 들 수 있다. ① 고정간격 ② 변동간격 ③ 고정비율 ④ 변동비율"
   },
   {
@@ -1309,7 +1276,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-14.webp",
     "text": "14. 다음 설명에 해당하는 리더십 이론은? ○ 번즈(J. Burns)가 제안하였으며, 바스(B. Bass)가 발전시켰다. ○ 리더십의 핵심요소로 이상적 영향력, 영감적 동기화, 지적인 자극, 개별화된 배려를 제시하였다. ○ 리더는 구성원에게 인센티브를 제공하는 단순한 상호교환적인 차원을 뛰어넘어 조직목적에 헌신하도록 하고, 기대 이상의 성과를 달성하게 한다. ① 분산적 리더십 ② 거래적 리더십 ③ 문화적 리더십 ④ 변혁적 리더십"
   },
   {
@@ -1347,7 +1313,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-15.webp",
     "text": "15. 다음 설명에 해당하는 장학의 유형은? ○ 단위학교에서 일상적으로 빈번하게 수행되기 때문에 일상 장학이라고도 부른다. ○ 교장이나 교감이 간헐적으로 짧은 시간 동안 학급 순시나 수업 참관을 통하여 교사의 수업 및 학급경영 활동을 관찰하고 교사에게 지도ㆍ조언을 제공하는 활동이다. ① 자기장학 ② 약식장학 ③ 임상장학 ④ 동료장학"
   },
   {
@@ -1385,7 +1350,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-16.webp",
     "text": "16. 평생교육에 대한 설명으로 옳지 않은 것은? ① 학교가 교육을 독점하는 것을 인정한다. ② 계획적인 학습과 우발적인 학습을 모두 포함한다. ③ 모든 기관과 모든 장소에서 이루어지는 교육을 수평적으로 통합한 것이다. ④ 한 개인의 생존기간 전체에 걸쳐 이루어지는 교육을 수직적으로 통합한 것이다."
   },
   {
@@ -1423,7 +1387,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-17.webp",
     "text": "17. 평생교육법상 평생교육사에 대한 설명으로 옳지 않은 것은? ① 평생교육사는 평생교육의 기획ㆍ진행ㆍ분석ㆍ평가 및 교수업무를 수행한다. ② 평생교육사 자격증은 다른 사람에게 빌려주거나 빌려서는 아니 되며, 이를 알선하여서도 아니 된다. ③ 평생교육사의 등급, 직무범위, 이수과정, 연수 및 자격증의 교부절차 등에 필요한 사항은 대통령령으로 정한다. ④ 거짓이나 그 밖의 부정한 방법으로 평생교육사 자격을 취득하여 자격이 취소된 경우, 그 자격이 취소된 날부터 1년이 경과하면 다시 평생교육사가 될 수 있다."
   },
   {
@@ -1461,7 +1424,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-18.webp",
     "text": "18. 5ㆍ31 교육개혁 방안이 발표된 1995년 이후 이루어진 조치에 해당하지 않는 것은? ① 교원정년 단축 ② 교원노조 합법화 ③ 고교평준화 정책 도입 ④ 교육복지투자우선지역 사업 시행"
   },
   {
@@ -1499,7 +1461,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-19.webp",
     "text": "19. 플라톤의 사상에 대한 설명으로 옳은 것은? ① 이데아의 세계는 지속적으로 변화한다. ② 귀족주의, 엘리트주의적인 특징을 갖는다. ③ 통치자 계급에게 절제의 덕을 강조하였다. ④ 이상국가에서 인간의 계급은 네 개로 분류된다."
   },
   {
@@ -1537,7 +1498,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2025-education.pdf",
     "answerPdf": "/exams/local-2025-answers.pdf#page=1",
-    "image": "/exams/local-2025-education-20.webp",
     "text": "20. 지방교육자치에 관한 법률상 교육지원청에 대한 내용으로 옳지 않은 것은? ① 교육지원청의 관할구역과 명칭은 대통령령으로 정한다. ② 교육지원청에 교육장을 두되 장학관으로 보하고, 그 임용에 관하여 필요한 사항은 대통령령으로 정한다. ③ 교육지원청은 지방의 교육ㆍ학예에 관한 사무를 담당하기 위해 설치된 하급교육행정기관으로 특별시ㆍ광역시에는 설치할 수 없다. ④ 시ㆍ도의 교육ㆍ학예에 관한 사무를 분장하기 위하여 1개 또는 2개 이상의 시ㆍ군 및 자치구를 관할구역으로 하는 하급교육행정기관으로서 교육지원청을 둔다."
   },
   {
@@ -1575,7 +1535,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-1.webp",
     "text": "1. 다음 설명에 해당하는 조선시대의 교육기관은? ○ 석전제(釋奠祭)와 향사례(鄕射禮)를 시행하였다. ○ 전국 군ㆍ현 단위에 설치된 관학(官學)이다. ① 향교(鄕校) ② 서원(書院) ③ 사학(四學) ④ 성균관(成均館)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1614,7 +1573,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-2.webp",
     "text": "2. 다음 설명에 해당하는 교육과정 유형은? ○ 공식적 교육과정을 배우는 동안 놓치게 되는 ‘기회학습’이다. ○ 의도적으로 특정 지식, 가치, 행동양식을 배제하여 접할 수 없도록 교육과정에서 삭제한 교육내용이다. ① 영 교육과정 ② 실제적 교육과정 ③ 잠재적 교육과정 ④ 표면적 교육과정",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1653,7 +1611,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-3.webp",
     "text": "3. 다음 설명에 해당하는 학습인증제도는? ○ 1990년에 중앙교육평가원 주관하에 처음 실시되었다. ○ 자기주도적으로 학습하고, 학습한 수준을 국가기관에서 시험으로 측정하여 합격한 사람에게 국가가 학사학위를 수여하는 제도이다. ① 사내대학제 ② 독학학위제 ③ 평생학습계좌제 ④ 문하생 학력인정제",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1692,7 +1649,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-4.webp",
     "text": "4. 다음 설명에 해당하는 동기이론은? ○ 자신의 행동 결과나 그 결과가 가져다주는 보상에 대한 기대와 가치를 주관적으로 평가하여 행동을 선택한다. ○ 주요 요소는 유인가(valence), 수단성(instrumentality), 기대(expectancy)이다. ① 브룸(Vroom)의 기대이론 ② 아담스(Adams)의 공정성 이론 ③ 매슬로우(Maslow)의 욕구위계이론 ④ 허즈버그(Herzberg)의 동기－위생이론",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1731,7 +1687,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-5.webp",
     "text": "5. 평생교육법상 다음 설명에 해당하는 용어는? 일상생활을 영위하는데 필요한 문자해득(文字解得)능력을 포함한 사회적ㆍ문화적으로 요청되는 기초생활능력 등을 갖출 수 있도록 하는 조직화된 교육프로그램 ① 문해교육 ② 평생교육사업 ③ 평생교육이용권 ④ 성인 진로개발역량 향상교육",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1770,7 +1725,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-6.webp",
     "text": "6. 다음 설명에 해당하는 학교조직이 갖는 관료제적 특성은? ○ 개인의 감정에 치우치지 않고 원리원칙에 따라 엄정하게 조직을 운영한다. ○ 합리성을 지나치게 강조하면 조직구성원의 사기가 저하된다. ① 경력지향성(career orientation) ② 몰인정성(impersonal orientation) ③ 권위의 계층화(hierarchy of authority) ④ 분업과 전문화(division of labor & specialization)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1809,7 +1763,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-7.webp",
     "text": "7. 학부모가 부담하는 과외 수업비를 우리나라 총교육비 분류 체계별로 모두 옳게 분류한 것은? ① 직접교육비, 공교육비, 사부담 교육비 ② 직접교육비, 사교육비, 사부담 교육비 ③ 간접교육비, 교육기회경비, 공부담 교육비 ④ 간접교육비, 교육기회경비, 사부담 교육비",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1848,7 +1801,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-8.webp",
     "text": "8. 다음 설명에 해당하는 셰플러(Scheffler)가 구분한 교육의 정의 방식은? 의사소통을 원활히 하려는 목적으로, 일정한 약속을 통해 어떤 현상을 무엇이라고 부르게 되는 정의 ① 기술적 정의 ② 강령적 정의 ③ 약정적 정의 ④ 조작적 정의",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1887,7 +1839,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-9.webp",
     "text": "9. 다음 설명에 해당하는 피터스(Peters)의 교육개념 준거는? ○ 우리가 배우는 지식, 정보, 사실 등은 단순히 서로 유리되어 별개의 것으로 존재해서는 안 된다. ○ 잡다한 정보와 사실을 합쳐 놓은 것 이상으로 사물 전체를 볼 수 있고 이해할 수 있는 통합된 안목을 형성해야 한다. ○ 자신이 하는 일을 제한된 일이 아닌 삶의 정연한 패턴 속에서 전체적으로 조망할 수 있어야 한다. ① 규범적 준거 ② 과정적 준거 ③ 기술적 준거 ④ 인지적 준거",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1926,7 +1877,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-10.webp",
     "text": "10. 프레이리(Freire)의 문제제기식 교육의 특징으로 옳지 않은 것은? ① 교수자와 학습자 간의 의사소통 중시 ② 비판적 인식과 사회 변혁 추구 ③ 지식의 수동적 습득 강조 ④ 인간화 교육 강조",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -1965,7 +1915,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-11.webp",
     "text": "11. 정신분석 상담 기법은? ① 체계적 둔감법(systematic desensitization) ② 토큰 경제(token economy) ③ 저항(resistance)의 분석 ④ 노출법(exposure)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2004,7 +1953,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-12.webp",
     "text": "12. 렌줄리(Renzulli)가 제시한 영재성의 세 가지 구성 요소에 해당하지 않는 것은? ① 높은 수준의 과제집착력 ② 높은 수준의 창의성 ③ 높은 수준의 비범성 ④ 평균 이상의 능력",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2043,7 +1991,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-13.webp",
     "text": "13. 정보처리이론에서 제시하는 감각기억에 대한 내용으로 옳지 않은 것은? ① 감각기억에 보관되는 자료는 조직화되지 않아, 사물이나 사건의 복사본과 같은 형태이다. ② 외부 환경에서 들어온 자극들이 최초로 저장되는 곳이다. ③ 정보의 저장기간이 작업기억에 비해 짧다. ④ 시연(rehearsal)을 하는 곳이다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2082,7 +2029,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-14.webp",
     "text": "14. 다음 설명에서 옳은 것만을 모두 고르면? ㄱ. 듀이(Dewey)는 아동의 사회적 활동보다는 과학, 수학, 지리 등의 교과를 중요시하였다. ㄴ. 보비트(Bobbitt)는 교육과정을 구성할 때 성인보다는 아동의 경험과 활동 영역을 잘 분석해야 한다고 보았다. ㄷ. 타일러(Tyler)는 교육과정에서 교육목표의 설정, 교육경험의 선정, 교육경험의 조직, 교육목표 달성의 평가가 중요하다고 보았다. ㄹ. 미국 진보주의교육학회(PEA)가 1930년대 초 시작한 ‘8년 연구’는 진보주의식 중등교육과정의 실효성을 종합적으로 검증하였다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2121,7 +2067,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-15.webp",
     "text": "15. 구인타당도(construct validity)에 대한 설명으로 옳지 않은 것은? ① 구인타당도에서의 구인은 가설적인 구성개념이 아니라 직접 관찰하고 측정할 수 있는 개념이다. ② 측정하려고 하는 구인과 무관한 내용이 검사도구에 포함되는 경우 구인타당도가 낮아진다. ③ 구인타당도의 증거 수집 방법으로 준거타당도를 활용할 수 있다. ④ 상관관계분석과 요인분석을 통해 검증할 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2160,7 +2105,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-16.webp",
     "text": "16. 커크패트릭(Kirkpatrick)의 4수준 평가모형 중 다음 설명에 해당하는 수준은? ○ 교육프로그램의 효과성을 확인하는 과정이다. ○ 교육 참가로 인해 조직에 발생한 성과기여도를 측정하는 것이다. ① 수준 1(반응) ② 수준 2(학습) ③ 수준 3(행동) ④ 수준 4(결과)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2199,7 +2143,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-17.webp",
     "text": "17. 교수설계와 관련된 모형 및 이론에 대한 설명으로 옳지 않은 것은? ① 딕과 캐리(Dick & Carey)의 모형은 10단계로 구성된 모형으로 교수분석 단계, 학습자와 상황(맥락)분석 단계를 포함하고 있다. ② 라이겔루스(Reigeluth)의 정교화이론은 여러 개념보다 단일개념을 가르치기에 적합한 미시적 조직전략이다. ③ 켈러(Keller)의 ARCS이론은 학습동기 유발을 위한 요소로서 주의집중, 관련성, 자신감, 만족감을 제시하고 있다. ④ ADDIE 모형의 단계는 여러 교수체제설계(ISD) 모형에서도 볼 수 있다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2238,7 +2181,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-18.webp",
     "text": "18. 들로르(Delors) 보고서 학습: 내재된 보물(Learning: The Treasure Within)에 제시된 21세기 학습의 네 가지 기둥으로 옳지 않은 것은? ① 행위를 위한 학습(learning to do) ② 존재를 위한 학습(learning to be) ③ 성취를 위한 학습(learning to achieve) ④ 더불어 살기 위한 학습(learning to live together)",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2277,7 +2219,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-19.webp",
     "text": "19. 허용적 교육평등관에 해당하는 것은? ① 교육의 결과가 같지 않으면 평등하지 않다. ② 인간의 타고난 능력은 각기 다르기 때문에 교육의 양은 능력에 비례해야 한다. ③ 학교시설, 교사자질, 교육과정 등에서 학교 간의 차이가 없어야 한다. ④ 저소득층의 취학 전 아동들을 대상으로 기초학습 능력을 기르도록 한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2316,7 +2257,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/national-2026-education.pdf",
     "answerPdf": "/exams/national-2026-answers.pdf#page=1",
-    "image": "/exams/national-2026-education-20.webp",
     "text": "20. 학교컨설팅의 원리와 그에 대한 설명으로 옳지 않은 것은? ① 독립성: 의뢰인과 컨설턴트는 상하관계나 종속관계여서는 안 된다. ② 자발성: 의뢰인이 자신의 필요에 의해 스스로 요청해서 이루어져야 한다. ③ 자문성: 컨설턴트는 의뢰인이 당면한 문제나 과제를 스스로 해결하도록 지도ㆍ조언해야 한다. ④ 전문성: 의뢰인과 컨설턴트 모두 과제해결에 필요한 지식, 기술, 경험을 컨설팅 과정에서 학습한다.",
     "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
   },
@@ -2355,7 +2295,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-1.webp",
     "text": "1. 인간 본성에 대하여 백지설(tabula rasa)을 주장한 교육사상가는? ① 로크(Locke) ② 루소(Rousseau) ③ 몬테소리(Montessori) ④ 페스탈로치(Pestalozzi)"
   },
   {
@@ -2393,7 +2332,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-2.webp",
     "text": "2. 을사늑약 이전에 설립된 교육기관에 해당하지 않는 것은? ① 배재학당 ② 오산학교 ③ 원산학사 ④ 육영공원"
   },
   {
@@ -2431,7 +2369,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-3.webp",
     "text": "3. 규준지향평가에 대한 설명으로 옳은 것만을 모두 고르면? ㄱ. 검사의 신뢰도를 강조한다. ㄴ. 선발적 교육관에 바탕을 둔다. ㄷ. 검사점수의 부적편포를 기대한다. ㄹ. 평가 결과를 상대적인 서열과 관계없이 판단한다. ① ㄱ, ㄴ ② ㄱ, ㄹ ③ ㄴ, ㄷ ④ ㄷ, ㄹ"
   },
   {
@@ -2469,7 +2406,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-4.webp",
     "text": "4. 다음 설명에 해당하는 학교예산 편성 기법은? ○ 예산 편성 시 전년도 예산에 구애받지 않고 모든 사업과 활동을 새롭게 검토하여 우선순위를 설정하고, 이에 따라 자원을 배분하는 방식임 ○ 교직원의 적극적 학교경영 참여를 유도할 수 있으나, 의사결정의 전문성이 부족하면 비용 및 인원 절감에 실패할 수 있음 ① 기획 예산제도 ② 성과주의 예산제도 ③ 영기준 예산제도 ④ 품목별 예산제도"
   },
   {
@@ -2507,7 +2443,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-5.webp",
     "text": "5. 다음 설명에 해당하는 동기 이론은? ○ 인간은 자율성, 유능성, 관계성의 기본심리욕구를 갖고 있다. ○ 내재동기와 외재동기의 이분법적 개념화에서 벗어나, 개인이 갖고 있는 자율성 수준에 따라 세분화된 동기 유형을 제시한다. ① 귀인 이론 ② 기대－가치 이론 ③ 성취목표지향성 이론 ④ 자기결정성 이론"
   },
   {
@@ -2545,7 +2480,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-6.webp",
     "text": "6. 구성주의 학습이론에 대한 설명으로 옳지 않은 것은? ① 의미 있는 학습은 실제적 과제를 해결할 때 일어난다. ② 사회적 상호작용은 지식 구성의 토대가 되고 학습을 촉진한다. ③ 학습자는 지식을 단순히 전달받기보다는 스스로 지식을 만들어낸다. ④ 새로운 학습은 현재 보유하고 있는 지식과 독립적으로 처리될 때 효과적으로 이루어진다."
   },
   {
@@ -2583,7 +2517,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-7.webp",
     "text": "7. 문화자본이 학업 성취에 영향을 미친다는 것을 주장한 학자는? ① 뒤르켐(Durkheim) ② 드리븐(Dreeben) ③ 부르디외(Bourdieu) ④ 블룸(Bloom)"
   },
   {
@@ -2621,7 +2554,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-8.webp",
     "text": "8. 2022년 고시한 초ㆍ중등학교 교육과정 총론에서 제시된 핵심역량에 해당하지 않는 것은? ① 공동체 역량 ② 심미적 감성 역량 ③ 인공지능 활용 역량 ④ 자기관리 역량"
   },
   {
@@ -2659,7 +2591,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-9.webp",
     "text": "9. 문제기반학습(PBL: Problem-Based Learning)에 대한 설명으로 옳지 않은 것은? ① 구조화된 문제를 활용하여 문제해결력을 기른다. ② 활동의 안내자이자 촉진자로서 교수자의 역할이 중요하다. ③ 학습자 스스로가 주도적으로 학습을 수행하는 원리를 강조한다. ④ 학습자 간 협력과 상호작용을 기반으로 하는 협력적 문제해결 과정을 중요시한다."
   },
   {
@@ -2697,7 +2628,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-10.webp",
     "text": "10. 다음 사례에 해당하는 상담 접근법은? 한 내담자가 “나는 가정환경 때문에 항상 실패할 수밖에 없어.” 라는 생각을 가지고 자신의 문제를 외부 상황 탓으로 돌리는 경향을 보였다. 상담자는 이러한 사고가 비합리적임을 지적하고, 현실적이고 논리적인 사고로 바꾸도록 지속적인 상담을 실시하였다. 이후 내담자는 자신의 사고방식이 문제의 원인이었음을 인식하고 행동을 변화시키기 시작하였다. ① 인간중심 상담 ② 인지행동 상담 ③ 정신분석 상담 ④ 행동주의 상담"
   },
   {
@@ -2735,7 +2665,6 @@ export const educationBank = [
     "page": 1,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-11.webp",
     "text": "11. 평생교육법의 내용으로 옳지 않은 것은? ① 일정한 평생교육과정을 이수한 자에게는 그에 상응하는 자격 및 학력인정 등 사회적 대우를 부여하여야 한다. ② 학원의 설립ㆍ운영 및 과외교습에 관한 법률에 따른 학원 중 학교교과교습학원은 평생교육기관에 해당한다. ③ “평생교육이용권”이란 평생교육프로그램을 이용할 수 있도록 금액이 기재(전자적 또는 자기적 방법에 따른 기록을 포함한다)된 증표를 말한다. ④ 평생교육의 교육과정ㆍ방법ㆍ시간 등에 관하여 평생교육법과 다른 법령에 특별한 규정이 있는 경우를 제외하고는 평생교육을 실시하는 자가 정하되, 학습자의 필요와 실용성을 존중하여야 한다."
   },
   {
@@ -2773,7 +2702,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-12.webp",
     "text": "12. 켈러(Keller)의 ARCS 모형에 대한 설명으로 옳지 않은 것은? ① 학습동기 설계 전략을 제시한다. ② 만족감을 높이기 위해 성공기회를 제시한다. ③ 관련성의 하위 전략으로 친밀성, 목적지향성, 필요나 동기와의 부합성을 제시한다. ④ 주의집중의 하위 전략으로 지각적 주의환기, 탐구적 주의환기, 다양성을 제시한다."
   },
   {
@@ -2811,7 +2739,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-13.webp",
     "text": "13. 다음 사례에 해당하는 타당도는? 대학수학능력시험이 타당한지 평가하기 위해 학생의 대학수학능력시험 점수와 입학 후 대학 성적과의 관계를 분석함 ① 공인타당도 ② 구인타당도 ③ 내용타당도 ④ 예측타당도"
   },
   {
@@ -2849,7 +2776,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-14.webp",
     "text": "14. (가), (나)에 들어갈 말을 바르게 연결한 것은? ○ 앨더퍼(Alderfer)는 보수나 근무조건이 (가) 에 해당한다고 하였다. ○ 맥그리거(McGregor)는 인간을 자아실현적인 존재로 보는 (나) 을 바탕으로 조직 구성원의 자율적 동기와 잠재력 계발을 강조하였다. (가) (나) ① 생존 욕구 X 이론 ② 생존 욕구 Y 이론 ③ 성장 욕구 X 이론 ④ 성장 욕구 Y 이론"
   },
   {
@@ -2887,7 +2813,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-15.webp",
     "text": "15. 애플(Apple)의 교육이론에 대한 설명으로 옳지 않은 것은? ① 교사의 탈숙련화(deskilling) 현상을 비판하였다. ② 학교의 교육과정은 중립적이고 객관적이라고 주장하였다. ③ 학교에서 수학, 과학 같은 기술적 지식이 중요하게 간주되는 것을 비판하였다. ④ 학교제도와 교육과정에 대한 경직된 재생산 이론을 극복할 것을 주장하였다."
   },
   {
@@ -2925,7 +2850,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-16.webp",
     "text": "16. 콜버그(Kohlberg)의 도덕성 발달 이론에 근거할 때, 다음 대화에 대한 설명으로 옳은 것은? 수영: 법은 사회 질서를 위해 반드시 지켜져야 한다. 정원: 법은 중요하지만, 인간의 권리를 침해한다면 바뀔 수 있다. ① 수영은 3단계, 정원은 4단계에 해당한다. ② 수영과 정원은 모두 후인습 수준에 해당한다. ③ 정원이 수영보다 높은 수준의 도덕성 발달 단계에 해당한다. ④ 수영과 정원 중 적어도 한 명은 ‘착한 소년, 착한 소녀 지향’의 단계에 해당한다."
   },
   {
@@ -2963,7 +2887,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-17.webp",
     "text": "17. 지방교육자치에 관한 법률상 교육감에 대한 설명으로 옳지 않은 것은? ① 부교육감은 해당 시ㆍ도의 교육감이 추천한 사람을 교육부장관이 임명한다. ② 교육감의 임기는 4년으로 하며, 교육감의 계속 재임은 3기에 한정한다. ③ 후보자등록신청 개시일부터 과거 1년 동안 정당의 당원이었던 사람은 교육감후보자가 될 수 없다. ④ 시ㆍ도의회의 의결에 대해 교육부장관으로부터 재의요구를 하도록 요청받은 경우 교육감은 시ㆍ도의회에 재의를 요구하여야 한다."
   },
   {
@@ -3001,7 +2924,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-18.webp",
     "text": "18. 초ㆍ중등교육법상 공립 초ㆍ중등학교의 학교회계에 대한 설명으로 옳지 않은 것은? ① 학교의 장은 학교회계의 예산안을 편성하는 주체이다. ② 시ㆍ도교육청의 심의를 거쳐 학교장이 학교 예산을 확정한다. ③ 학교발전기금으로부터 받은 전입금은 학교회계 세입에 포함된다. ④ 학교회계의 회계연도는 매년 3월 1일에 시작하여 다음 해 2월 말일에 끝난다."
   },
   {
@@ -3039,7 +2961,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-19.webp",
     "text": "19. 볼스와 진티스(Bowles & Gintis)의 교육이론에 대한 설명으로 옳지 않은 것은? ① 영 교육과정의 기능에 주목하였다. ② 마르크스 관점에서 교육을 연구하였다. ③ 경제적 재생산 관점에서 교육을 분석하였다. ④ 학교교육의 기능을 상응원리(correspondence principle)로 설명하였다."
   },
   {
@@ -3077,7 +2998,6 @@ export const educationBank = [
     "page": 2,
     "questionPdf": "/exams/local-2026-education.pdf",
     "answerPdf": "/exams/local-2026-answers.pdf#page=1",
-    "image": "/exams/local-2026-education-20.webp",
     "text": "20. 학교폭력예방 및 대책에 관한 법률상 학교폭력에 대한 설명으로 옳은 것은? ① 학교폭력의 정의에는 명예훼손이 포함되지 않는다. ② 피해학생에 대한 서면사과는 가해학생에게 부과할 수 있는 법률상 조치에 해당하지 않는다. ③ 학교폭력 중 “따돌림”이란 학교 내에서 2명 이상의 학생들이 특정인이나 특정집단의 학생들을 대상으로 공격을 가하여 고통을 느끼도록 하는 모든 행위를 말한다. ④ 법률상 기준에 따른 경미한 학교폭력에 대하여 피해학생 및 그 보호자가 심의위원회의 개최를 원하지 아니하는 경우 학교의 장은 학교폭력사건을 자체적으로 해결할 수 있다."
   }
 ];

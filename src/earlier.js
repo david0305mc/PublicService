@@ -19,7 +19,7 @@ export const earlierQuestions = earlierPapers.flatMap(paper=>{
       examId:`${examType}-9-${edition}`,examName,examType,examDate,year,subjectId,unit,booklet,number,page,
       edition, kind:'official',source:'인사혁신처',sourceUrl:notice(questionPost),answerSourceUrl:notice(answerPost),answerPublished,
       prompt:stem.slice(0,110)+(stem.length>110?'…':text.includes(stem+'?')?'?':''),text,
-      options:['①','②','③','④'],image:path+'-'+number+'.webp',questionPdf:path+'.pdf',
+      options:['①','②','③','④'],questionPdf:path+'.pdf',
       answerPdf:answerFile+'-answers.pdf#page='+answerPage,
       answer:printed===null?null:accepted?accepted[0]:printed-1,
       ...(accepted?{acceptedAnswers:accepted}:{}),...(printed===null?{voided:true}:{}),

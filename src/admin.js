@@ -1,3 +1,4 @@
+import {hasTranscript,transcript,paperLink} from './transcript.js';
 import {officialKey,keyLabel,reviewStatus} from './answer-key.js';
 import { QUESTIONS, SUBJECTS } from './data.js';
 import { notes } from './solutions.js';
@@ -34,7 +35,7 @@ function select(q) {
   picked=q;
   const r=q.review;
   $('editor').innerHTML=`<h2>${esc(info(q))}</h2>
-    ${q.image?`<img src="${esc(q.image)}" alt="${esc(q.text)}">`:`<pre>${esc(q.prompt)}\n${q.options.map((o,i)=>esc((i+1)+'. '+o)).join('\n')}</pre>`}
+    ${hasTranscript(q)?paperLink(q)+transcript(q):`<pre>${esc(q.prompt)}\n${q.options.map((o,i)=>esc((i+1)+'. '+o)).join('\n')}</pre>`}
     <p>출제 당시 정답 ${keyLabel(officialKey(q))} · 버전 ${q.revision||0}
     ${q.sourceUrl?`<a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">문제</a> · <a href="${esc(q.answerSourceUrl)}" target="_blank" rel="noopener">최종정답</a>`:''}</p>
     <form id="revise">${field('unit','단원',q.unit)}${area('explanation','해설',q.explanation)}
