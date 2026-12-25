@@ -146,10 +146,10 @@ node scripts/verify-build.mjs
 
 ## 한능검 심화 원본과 재생성
 
-기본 시험은 추가하지 않는다. [국사편찬위원회 공식 제81회 심화 자료실](https://www.historyexam.go.kr/web/qbank/res/5283)에서 받은 파일은 프로젝트 안에 다음 이름으로 보관한다.
+기본 시험은 추가하지 않는다. [제80회](https://www.historyexam.go.kr/web/qbank/res/5281)·[제81회](https://www.historyexam.go.kr/web/qbank/res/5283) 공식 심화 자료실에서 받은 파일을 다음 상대경로로 보관한다.
 
-- 문제지: `data/originals/hann/81/questions.pdf`
-- 정답표: `data/originals/hann/81/answers.pdf`
+- 문제지: `data/originals/hann/{회차}/questions.pdf`
+- 정답표: `data/originals/hann/{회차}/answers.pdf`
 
 홈페이지가 2026년 12월 개편되어 이전 `pst/view.do` 주소는 동작하지 않는다. 원본 URL·SHA-256·최종정답 확정 공지·이용 조건은 `data/hann-papers.json`에서 확인한다. 일부 CLI의 인증서 검증이 실패해 이번에는 공식 브라우저 첨부 다운로드로 확보했다. 인증서 검증을 끄지 않는다.
 
@@ -160,6 +160,8 @@ npm run verify:hann
 npm run content:check
 ```
 
-`prepare:hann`은 보관 원본의 해시를 확인하고, 검수한 전사 `data/hann-81-transcription.json`과 자체 해설 `data/hann-81-explanations.json`에서 문제은행·WebP·정답 키를 재생성한다. `verify:hann`은 원본 PDF의 50개 정답·배점·질문·보기, 무손실 크롭 픽셀 또는 손실 압축 품질 및 파일 해시를 검사한다. 이 명령은 네트워크 접속이나 운영 배포를 하지 않는다. 원본은 Git·일반 빌드에서 제외하며, 생성된 학습 자료만으로 학습할 수 있다.
+`prepare:hann`은 보관 원본의 해시를 확인하고, 등록부의 모든 회차에 대해 검수한 전사 `data/hann-{회차}-transcription.json`과 자체 해설 `data/hann-{회차}-explanations.json`에서 문제은행·WebP·정답 키를 재생성한다. `verify:hann`은 원본 PDF의 회차별 50개 정답·배점·질문·보기, 무손실 크롭 픽셀 또는 손실 압축 품질 및 파일 해시를 검사한다. 이 명령은 네트워크 접속이나 운영 배포를 하지 않는다. 원본은 Git·일반 빌드에서 제외하며, 생성된 학습 자료만으로 학습할 수 있다.
 
 시험별 목표와 이어 풀기도 기록 백업 JSON에 포함한다. 새 시험을 고르면 해당 시험의 저장 상태를 복원하며, 진행 중이던 다른 시험의 모의고사는 남은 시간을 보관하고 일시정지한다. 통계·문항 기록은 문항 ID를 유지한다. 기술자격 실기·서술형 채점은 아직 구현하지 않았다.
+
+추가 회차는 먼저 원본·최종정답 이의심사 공지·SHA-256·이용 조건을 `data/hann-papers.json`에 등록하고 전사·자체 해설 파일을 준비한다. 준비 명령은 등록 회차의 원본이 모두 있어야 실행된다. 이미지 좌표는 PDF 기준이며 AI로 재작성하지 않는다. 문화유산 보기의 대조 근거는 `data/hann-80-visual-review.json`, `data/hann-81-visual-review.json`에 기록했다. 제80회 20번 옛한글 원문은 무손실 이미지로 표시하고 45번 노래 가사는 서비스에서 생략한다.
