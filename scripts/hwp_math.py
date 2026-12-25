@@ -1,4 +1,4 @@
-"""Strict converter for the equation subset in the two 2026 civil papers.
+"""Strict converter for the reviewed equation subset in civil papers.
 
 Unknown commands and malformed groups fail closed. Keep the HWP source beside
 the MathML tree; this is deliberately not a general HWP equation interpreter.
@@ -6,16 +6,25 @@ the MathML tree; this is deliberately not a general HWP equation interpreter.
 import re
 
 SYMBOLS = dict(nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
-               beta='β', varepsilon='ε', phi='φ', LEQ='≤')
+               beta='β', varepsilon='ε', phi='φ', LEQ='≤', alpha='α',
+               mu='μ', theta='θ', lambda_='λ', SIMEQ='≃')
+SYMBOLS['lambda'] = SYMBOLS.pop('lambda_')
+# The 2025 national source leaves this denominator group open. Its end-of-
+# expression closing brace is recorded, never a replacement of any value.
+SOURCE_REPAIRS = {'{rm2P} over {rmL': '{rm2P} over {rmL}'}
 
 
 def convert(script):
+    script = SOURCE_REPAIRS.get(script, script)
+    script = re.sub(r'(?<![A-Za-z])(rm|it)(?=[A-Za-z0-9])', r'\1 ', script, flags=re.I)
     words = re.findall(r'[A-Za-z]+|\d+(?:\.\d+)?|[^\s`]', script)
     tokens = []
     for word in words:
-        if word in ('rm', 'it', 'LEFT', 'RIGHT'):
+        if word.lower() in ('rm', 'it', 'left', 'right'):
             continue
-        if word in SYMBOLS or word in ('over', 'sqrt', 'max', 'ck', 'cu'):
+        if word.lower() in ('over','sqrt','under'):
+            tokens.append(word.lower())
+        elif word in SYMBOLS or word in ('max', 'min', 'ck', 'cu', 'xy', 'cr', 'ch', 'nv', 'st', 'pu', 'py', 'yt', 'hb', 'sin', 'tan'):
             tokens.append(word)
         elif re.fullmatch('[A-Za-z]+', word):
             if len(word) > 1 and any(c.islower() for c in word):
@@ -40,10 +49,12 @@ def convert(script):
             value = sequence(True)
         elif t == 'sqrt':
             value = ['msqrt', atom()]
+        elif t == 'under':
+            value = ['munder', atom(), ['mo', '_']]
         elif t in ('}', 'over', '_', '^'):
             raise ValueError('Unexpected operator: ' + script)
         elif t in SYMBOLS:
-            value = ['mo' if t == 'LEQ' else 'mi', SYMBOLS[t]]
+            value = ['mo' if t in ('LEQ','SIMEQ') else 'mi', SYMBOLS[t]]
         elif re.fullmatch(r'\d+(?:\.\d+)?', t):
             value = ['mn', t]
         elif re.fullmatch('[A-Za-z]+', t):
@@ -80,6 +91,11 @@ def convert(script):
                 # These sources explicitly brace every fraction numerator.
                 # A preceding relation/product stays outside that fraction.
                 numerator = children.pop()
+                if numerator[0] != 'mrow':
+                    product = [numerator]
+                    while children and children[-1][0] != 'mo':
+                        product.insert(0, children.pop())
+                    numerator = row(product)
                 children.append(['mfrac', numerator, atom()])
             else:
                 children.append(atom())
@@ -101,6 +117,8 @@ def plain(tree):
         return '(' + plain(children[0]) + ')/(' + plain(children[1]) + ')'
     if tag == 'msqrt':
         return '√(' + plain(children[0]) + ')'
+    if tag == 'munder':
+        return plain(children[0])
     if tag in ('msub', 'msup'):
         return plain(children[0]) + ('_' if tag == 'msub' else '^') + '(' + plain(children[1]) + ')'
     return ''.join(plain(child) for child in children)

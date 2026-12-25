@@ -93,7 +93,7 @@ def verify():
     assert ix2 - 3 * area * distance**2 == ix1 and proposed[3] == 3
     print('기존 자체 계산 초안 4개 재검산·공식정답 번호 일치')
     bank = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-        "import {civilBank} from './src/civil-bank.js';console.log(JSON.stringify(civilBank))"], cwd=ROOT))
+        "import {civilBank} from './src/civil-bank.js';console.log(JSON.stringify(civilBank.filter(q=>q.year===2026)))"], cwd=ROOT))
     assert len(bank) == 40
     equations, figures = 0, 0
     for paper in imported['civilStaging']:

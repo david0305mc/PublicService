@@ -38,7 +38,7 @@ class HWPXTest(unittest.TestCase):
             self.assertEqual(result['equationCount'], 1)
             self.assertEqual(len(result['imageCandidates']), 1)  # Header logo excluded.
             self.assertEqual(result['imageCandidates'][0]['placements'][0]['number'], 1)
-            self.assertIn('option tail text', result['questions'][0]['options'][0]['blocks'][0][0]['text'])
+            self.assertIn('option tail text', ''.join(t.get('text','') for t in result['questions'][0]['options'][0]['blocks'][0]))
             self.assertIsNone(result['questions'][0]['officialAnswer'])
             self.assertEqual(source.read_bytes(), before)
             self.assertEqual(extract_hwpx(source, root)['sourceSha256'], result['sourceSha256'])

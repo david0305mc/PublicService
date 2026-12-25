@@ -324,15 +324,17 @@ function examOptions(full) {
     .map(([id,name])=>`<option value="${id}">${esc(name)}</option>`).join('');
 }
 function mockSubjects(full) {
-  return ['korean','english',...(full?['history']:[]),'law',state.settings.trackId==='education-admin-9'?'education':'admin'];
+  const professional=currentTrack().subjectIds.filter(id=>!['korean','english','history'].includes(id));
+  return ['korean','english',...(full?['history']:[]),...professional];
 }
+const supportsMock=()=>['general-admin-9','education-admin-9','civil-9'].includes(currentTrack().id);
 function examMinutes(id) {
   return QUESTIONS.find(q=>q.examId===id)?.year>=2025?110:100;
 }
 function mockPanel() {
   const m=state.mock;
   if (m && !m.finished) return `<section class="panel study-tool"><h2>${examNames.get(m.examId)} 모의고사 진행 중</h2><p>${m.paused?'일시정지 중 · 남은 시간 '+duration(m.remaining):'화면을 닫아도 제한 시간이 흐릅니다.'}</p>${actionButton('시험 계속하기','mock-resume')}</section>`;
-  if(!['general-admin-9','education-admin-9'].includes(state.settings.trackId))return '<p class="grade-note">지금은 일반행정·교육행정 9급의 모의고사를 지원합니다. 이 직렬은 아래에서 과목별 세트를 풀 수 있어요.</p>';
+  if(!supportsMock())return '<p class="grade-note">현재 직렬의 모의고사 자료를 준비하고 있습니다. 과목별 세트를 이용할 수 있어요.</p>';
   const scoreIds=m?.finished?Object.keys(m.scores):[];
   const times=m?.finished?countBySubject(m,QUESTIONS):{};
   return `<section class="panel study-tool"><h2>실전 모의고사 · ${currentTrack().name}</h2>
@@ -396,7 +398,7 @@ function planPanel(recommended) {
       <span><strong>${name}</strong><small>${esc(note)}</small></span><b>${pool.length}문항</b></button>`).join(''):'<p>지금은 예정된 문제가 없습니다. 원하는 과목을 자유롭게 풀어 보세요.</p>'}
     <p>미학습 기출 ${remaining}문항 · ${days>0?`시험 전날까지 매일 새 기출 ${pace}문항이 필요해요.`:days===0?'오늘은 오답 위주로 점검해 보세요.':'시험일을 정하면 필요한 하루 분량을 알려드려요.'}</p>
     <div class="tool-row">${pace?actionButton('시험일 맞춤 '+pace+'문항','pace','','secondary'):''}
-    ${['general-admin-9','education-admin-9'].includes(currentTrack().id)?`<button class="text-link" data-action="practice-tab" data-tab="mock">모의고사 ${state.mock&&!state.mock.finished?'계속하기':'회차 선택'}</button>`:''}</div>
+    ${supportsMock()?`<button class="text-link" data-action="practice-tab" data-tab="mock">모의고사 ${state.mock&&!state.mock.finished?'계속하기':'회차 선택'}</button>`:''}</div>
     <details class="why daily-words"><summary>오늘의 영어 기출 어휘 · ${words.length}개</summary>
       <p>틀리거나 헷갈린 문항의 어휘부터 보여 드려요. 단어를 눌러 뜻을 확인해 보세요.</p>
       <div class="word-grid">${words.map(v=>`<details><summary>${esc(v.word)}</summary>${esc(v.meaning)}<br><button class="text-link" data-action="single" data-id="${v.id}">기출 풀기</button></details>`).join('')}</div>
@@ -637,7 +639,7 @@ function practiceView() {
   const exam=state.mock&&!state.mock.finished;
   const tabs=[['papers','기출문제',paperPanel]];
   if(oxChoices().length)tabs.push(['ox','선지 O/X',oxPanel]);
-  if(exam||['general-admin-9','education-admin-9'].includes(currentTrack().id)){
+  if(exam||supportsMock()){
     tabs.push(['mock',exam?'모의고사 진행 중':'모의고사',mockPanel]);
   }
   const ids=new Set(questions().map(q=>q.id));

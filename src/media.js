@@ -11,17 +11,22 @@ function figure(image) {
 export function renderQuestionText(question, target = 'prompt', optionIndex = null) {
   if (question.content) {
     const blocks = target === 'prompt' ? question.content.prompt : question.content.options[optionIndex];
-    return blocks.map(block => `<div class="source-paragraph">${block.map(token => {
-      if (token.type === 'equation') return renderMath(token.math, token.label);
-      if (token.type === 'image') return figure(token);
+    return blocks.map(block => {
+      let leading=true;
+      return `<div class="source-paragraph">${block.map(token => {
+      if (token.type === 'equation') {leading=false;return renderMath(token.math, token.label);}
+      if (token.type === 'image') {leading=false;return figure(token);}
       if (token.type !== 'text') throw Error('지원하지 않는 원문 요소');
-      let text = escape(token.text).replace(/\n/g, '<br>');
+      const value=leading?token.text.trimStart():token.text;
+      if(value.trim())leading=false;
+      let text = escape(value).replace(/\n/g, '<br>');
       if (token.sup) text = `<sup>${text}</sup>`;
       if (token.sub) text = `<sub>${text}</sub>`;
       if (token.underline) text = `<u>${text}</u>`;
       if (token.bold) text = `<b>${text}</b>`;
       return text;
-    }).join('')}</div>`).join('');
+    }).join('')}</div>`;
+    }).join('');
   }
   const text = target === 'prompt' ? question.prompt : question.options[optionIndex];
   const paragraphs = String(text).split('\n\n');

@@ -20,6 +20,16 @@ test('civil reader opens graphical choices, zooms, grades and retains progress a
   const $=selector=>w.document.querySelector(selector);
   const click=selector=>{const target=$(selector);assert.ok(target&&!target.disabled,selector);target.click();if(errors.length)throw errors[0];};
   await import('../src/app.js?civil-reader');
+  click('[data-action="practice-tab"][data-tab="mock"]');
+  assert.deepEqual(new Set([...w.document.querySelectorAll('#mock-paper option')].map(o=>o.value)),new Set(['national-9-2026','national-9-2025','local-9-2025']));
+  $('#mock-paper').value='local-9-2025';click('[data-action="mock-start"]');
+  let mock=JSON.parse(w.localStorage.getItem(STORAGE_KEY)).mock;
+  assert.equal(mock.ids.length,100);
+  assert.equal(mock.ids.filter(id=>id.includes('-mechanics-')||id.includes('-civil-')).length,40);
+  assert.ok(mock.ids.every(id=>!id.includes('-law-')&&!id.includes('-admin-')));
+  click('[data-action="mock-pause"]');
+  assert.equal(JSON.parse(w.localStorage.getItem(STORAGE_KEY)).mock.paused,true);
+  click('[data-action="practice-tab"][data-tab="papers"]');
   click('[data-action="filter-subject"][data-subject="mechanics"]');
   click('[data-action="single"][data-id="official-2026-national-mechanics-16"]');
   assert.equal(w.document.querySelectorAll('.paper-choices img').length,4);

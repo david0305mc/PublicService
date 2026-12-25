@@ -25,3 +25,10 @@ class HwpMathTests(unittest.TestCase):
         for source in ('', '{x', 'x}', 'over {3}', 'x ^', 'matrix {x}', '<script>'):
             with self.assertRaises(ValueError, msg=source):
                 convert(source)
+
+    def test_reviewed_hwp_variants_keep_fraction_scope_and_underlined_headers(self):
+        self.assertEqual(plain(convert('rmlambda_e = 4L over D')),'λ_(e)=(4L)/(D)')
+        self.assertEqual(plain(convert('2 OVER 7')),'(2)/(7)')
+        self.assertEqual(convert('under{``rmF``}')[1][0],'munder')
+        self.assertEqual(plain(convert('1 over6 lambda sqrt {f_ck}b_w d')),'(1)/(6)λ√(f_(ck))b_(w)d')
+        self.assertEqual(plain(convert('{rm2P} over {rmL')),'(2P)/(L)')

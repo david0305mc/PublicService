@@ -13,6 +13,7 @@ from xml.etree import ElementTree as ET
 from PIL import Image, ImageChops
 
 VERSION = 1
+PARTITION_VERSION = 2
 MAX_UNPACKED = 200 * 1024 * 1024
 
 
@@ -102,7 +103,29 @@ def split_questions(blocks):
     questions = []
     current = None
     target = None
+    expanded = []
     for block in blocks:
+        # Some official HWPX rows contain two choices on one line. Split only
+        # choice-led paragraphs, keeping every text character and style token.
+        if re.match(r'^\s*[①②③④]', plain(block)):
+            piece = []
+            for token in block:
+                if token['type'] != 'text':
+                    piece.append(token)
+                    continue
+                parts = re.split(r'([①②③④])', token['text'])
+                for part in parts:
+                    if not part:
+                        continue
+                    if part in '①②③④' and any(t['type'] != 'text' or t['text'].strip() for t in piece):
+                        expanded.append(piece)
+                        piece = []
+                    piece.append({**token, 'text': part})
+            if piece:
+                expanded.append(piece)
+        else:
+            expanded.append(block)
+    for block in expanded:
         text = plain(block).strip()
         if not text:
             continue
@@ -136,9 +159,10 @@ def extract_hwpx(source, root):
     fingerprint = sha(source_bytes)
     destination = root / 'data/staging' / fingerprint
     output = destination / 'questions.json'
+    existing = None
     if output.exists():
         existing = json.loads(output.read_text(encoding='utf-8'))
-        if existing.get('extractorVersion') == VERSION and all((root / image['optimizedFile']).is_file() and (root / image['originalFile']).is_file() for image in existing.get('imageCandidates', [])):
+        if existing.get('extractorVersion') == VERSION and existing.get('partitionVersion') == PARTITION_VERSION and all((root / image['optimizedFile']).is_file() and (root / image['originalFile']).is_file() for image in existing.get('imageCandidates', [])):
             current_source = source.relative_to(root).as_posix()
             if existing.get('sourceFile') != current_source:
                 aliases = set(existing.get('sourceAliases', []))
@@ -197,9 +221,14 @@ def extract_hwpx(source, root):
                 x0, y0, x1, y1 = box
                 box = (max(0, x0 - 8), max(0, y0 - 8), min(image.width, x1 + 8), min(image.height, y1 + 8))
                 image = image.crop(box)
-            encoded = io.BytesIO()
-            image.save(encoded, format='WEBP', lossless=True, quality=100, method=6)
-            data = encoded.getvalue()
+            cached = next((entry for entry in (existing or {}).get('imageCandidates', [])
+                           if entry['sourceMemberSha256']==member_sha and entry['cropPixels']==(list(box) if box else None)
+                           and (root / entry['optimizedFile']).is_file()), None)
+            data = (root / cached['optimizedFile']).read_bytes() if cached else None
+            if data is None or sha(data) != cached['sha256']:
+                encoded = io.BytesIO()
+                image.save(encoded, format='WEBP', lossless=True, quality=100, method=6)
+                data = encoded.getvalue()
             optimized = destination / 'images/optimized' / (sha(data) + '.webp')
             optimized.parent.mkdir(parents=True, exist_ok=True)
             if not optimized.exists():
@@ -210,7 +239,7 @@ def extract_hwpx(source, root):
                                'placements': placements, 'status': 'unreviewed'})
         header = xml(archive.read('Contents/header.xml'))
         styles = [ET.tostring(element, encoding='unicode') for element in header.iter() if tag(element) == 'charPr']
-    result = {'extractorVersion': VERSION, 'sourceFile': source.relative_to(root).as_posix(), 'sourceSha256': fingerprint, 'status': 'unreviewed',
+    result = {'extractorVersion': VERSION, 'partitionVersion': PARTITION_VERSION, 'sourceFile': source.relative_to(root).as_posix(), 'sourceSha256': fingerprint, 'status': 'unreviewed',
               'officialAnswerStatus': 'not-verified', 'questionCount': len(questions), 'issues': issues, 'equationCount': equation_count,
               'nativeObjects': source_objects, 'preamble': preamble, 'charStylesXml': styles, 'questions': questions, 'imageCandidates': candidates,
               'notes': ['원본 수식 스크립트 보존, 웹 수식 변환 미검수', '네이티브 도형/표는 sourceXml에 보존, 렌더링 미완료', '최종정답 원본 대조 전 서비스 등록 금지']}
