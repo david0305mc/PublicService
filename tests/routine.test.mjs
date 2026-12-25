@@ -10,7 +10,7 @@ const day='2026-12-24';
 const q=QUESTIONS[0];
 const answer=(s,item=q,verified=true)=>applyAnswer(s,item,verified?item.answer:(item.answer+1)%4,'sure',day);
 test('reasons cover every option including sample items and official scans',()=>{
-  assert.equal(Object.keys(notes).length,832);
+  assert.equal(Object.keys(notes).length,1202);
   for(const item of QUESTIONS) {
     const rows=notes[item.id];
     assert.equal(rows.length,4,item.id);
@@ -40,7 +40,7 @@ test('adaptive plan uses exam pace, missed units, confidence, daily goal and exc
     assert.ok(!r.plan.includes(item));
     assert.equal(r.plan.length,9);
     assert.equal(new Set(r.plan).size,9);
-    assert.equal(new Set(r.plan.map(v=>v.subjectId)).size,4);
+    assert.equal(new Set(r.plan.map(v=>v.subjectId)).size,8);
     assert.equal(summary(s,bank,day).todayCount,1);
   }
   let s=initialState();

@@ -46,6 +46,7 @@ test('home to graded answer, next question, timer persistence and progress dashb
   click('navigate',{view:'insights'});
   assert.match(app.innerHTML,/과목별 성적 변화/);
   click('navigate',{view:'practice'});
+  click('practice-tab',{tab:'mock'});
   assert.match(app.innerHTML,/실전 모의고사/);
   click('mock-start');
   assert.doesNotMatch(app.innerHTML,/선지별 해설/);

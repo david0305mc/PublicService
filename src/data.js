@@ -1,11 +1,15 @@
+import {extraBank} from './extra-bank.js';
+import {educationBank} from './education-bank.js';
+import {historyBank} from './history-bank.js';
+import {sevenBank} from './seven-bank.js';
+import {otherSubjects,otherTracks} from './tracks.js';
 import { scanQuestions } from './scan-questions.js';
 import { OFFICIAL_QUESTIONS } from './official-questions.js';
 
 // Tracks reference shared subjects; adding a track does not require a new UI.
 export const TRACKS = [
   { id: 'general-admin-9', name: '일반행정', grade: '9급', available: true, subjectIds: ['korean', 'english', 'law', 'admin'] },
-  { id: 'education-admin-9', name: '교육행정', grade: '9급', available: false, subjectIds: ['korean', 'english', 'law', 'education'] },
-  { id: 'tax-9', name: '세무', grade: '9급', available: false, subjectIds: ['korean', 'english', 'tax', 'accounting'] },
+  ...otherTracks
 ];
 
 export const SUBJECTS = [
@@ -13,6 +17,7 @@ export const SUBJECTS = [
   { id: 'english', name: '영어', short: '영', color: '#b48a45', tint: '#fcf5e9', description: '하루하루 쌓이는 언어 감각', icon: 'language' },
   { id: 'law', name: '행정법총론', short: '법', color: '#8571b1', tint: '#f2eef9', description: '개념에서 사례까지 차근차근', icon: 'scale' },
   { id: 'admin', name: '행정학개론', short: '행', color: '#438c79', tint: '#eaf5ef', description: '흐름으로 이해하는 행정', icon: 'building' },
+  ...otherSubjects,
 ];
 
 const q = (id, subjectId, unit, prompt, options, answer, explanation) => ({ id, subjectId, unit, prompt, options, answer, explanation, kind: 'sample', source: '공:부 자체 제작 학습 예제', year: null });
@@ -52,6 +57,6 @@ export const SAMPLE_QUESTIONS = [
   q('ad-08','admin','행정학의 기초','행정의 책임성을 높이는 방안으로 가장 적절한 것은?', ['정책 결정 과정의 일괄 비공개','외부 감시의 전면 차단','성과 정보의 의도적 누락','정보 공개와 시민의 감시·참여 확대'],3,'정보 공개와 시민의 감시·참여는 행정의 투명성을 높이고 행정기관이 자신의 결정과 결과를 설명하도록 하여 책임성을 강화할 수 있습니다.'),
 ];
 
-export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions];
+export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank];
 
 export const EXAM_NOTICE = 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4086&mode=view';

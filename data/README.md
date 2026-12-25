@@ -32,19 +32,13 @@
 
 PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-official.py`를 실행합니다. 앱 자체에는 Python 의존성이 없습니다.
 
-## 2022~2026년 9급 수집 현황
+## 전체 시험지
 
-국가직·지방직 각 5회, 회차별 국어·영어·행정법총론·행정학개론 각 20문항을 수록했습니다. 한국사는 제외합니다.
+9급 국가직·지방직 2021~2026년 12회에 국어·영어·행정법총론·행정학개론이 각 20문항씩 있습니다. 2025년과 2026년에는 한국사와 교육학개론 각 20문항도 수록했습니다. 2025년 국가직 7급 제2차는 행정법과 행정학 각 25문항입니다. [7급 문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)와 [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999)을 함께 확인합니다.
 
-| 회차 | 문제와 정답 대조 완료 | 최종정답만 확보 | 미확보 자료 |
-| --- | --- | --- | --- |
-| 국가직 2025 나책형 | 네 과목 80문항 | — | — |
-| 국가직 2024 가책형 | 네 과목 80문항 | — | — |
-| 지방직 2025 B책형 | 네 과목 80문항 | — | — |
-| 국가직 2022·2023·2026 | 각 회차 네 과목 80문항 | — | — |
-| 지방직 2022~2024·2026 | 각 회차 네 과목 80문항 | — | — |
+2021년 지방직 9급 국어 3번과 2025년 국가직 7급 행정법 21번은 공식 정답이 없어 정답을 null로 보존합니다. 현행 기준으로 채점을 제외하는 문항은 별도 검토 이력으로 관리합니다.
 
-## 이미지로 추가한 760문항
+## 이미지로 추가한 1,130문항
 
 인사혁신처가 공개한 시험지 PDF에서 문항별 영역을 잘라 WebP로 저장했습니다. 공통 지문과 공통 지시문은 해당 문항에 함께 수록합니다. 수식·도표·밑줄은 이미지와 원본 PDF를 기준으로 확인하세요. 검색용 추출 문자는 그림 속 문구나 특수 글꼴을 온전히 담지 못할 수 있습니다. 해설은 출제 당시 기준으로 자체 작성했습니다.
 
@@ -52,4 +46,6 @@ PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-
 - 국가직 2024년 3월 23일 [문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461) 및 [4월 1일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464)
 - 지방직 2025년 6월 21일 [문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738) 및 [6월 30일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742). 행정학개론은 지방행정을 포함합니다.
 
-`src/papers.js`와 `src/archive.js`는 검색용 텍스트와 풀이 자료, `src/scan-questions.js`는 문항 ID와 원본 링크를 관리합니다. `paper-keys.json`에는 열 회차의 공식 정답표에서 뽑은 행을, `exam-hashes.json`에는 PDF 50개와 이미지 760개의 해시를 보관합니다. PDF 검증에는 PyMuPDF와 Poppler의 pdftotext가 필요합니다.
+`src/papers.js`, `src/archive.js`, `src/scan-questions.js`와 과목별 은행 파일(`extra-bank.js`, `history-bank.js`, `education-bank.js`, `seven-bank.js`)은 검색용 텍스트와 풀이 자료 및 원본 링크를 관리합니다. 각 공식 문항에 sourceUrl과 answerSourceUrl을 기록합니다.
+
+`paper-keys.json`은 13회차 58개 시험지의 정답 행을, `exam-hashes.json`은 PDF 71개와 이미지 1,130개의 해시를 보관합니다. `npm test`는 수록 문항과 정답 행, 파일 무결성을 대조합니다. `python scripts/verify-official.py`는 PyMuPDF와 Poppler의 pdftotext로 40문항의 텍스트와 1,170개 공식 정답을 PDF에 직접 대조합니다. 이 검증에 자체 해설의 내용 감수는 포함되지 않습니다.

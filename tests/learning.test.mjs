@@ -47,13 +47,13 @@ test('daily completion counts unique questions, accuracy counts attempts, streak
   assert.equal(stats.streak, 2);
   assert.equal(addDays('2026-12-31',1), '2027-01-01');
 });
-test('all exam years offer only the four general administration subjects', () => {
+test('2026 includes history and later years default to the four written subjects', () => {
   const state = initialState();
   for (const year of [2026, 2027, 2028]) {
     state.settings.year = year;
-    assert.deepEqual(activeSubjects(state, TRACKS, SUBJECTS).map(s => s.id), ['korean','english','law','admin']);
+    assert.deepEqual(activeSubjects(state, TRACKS, SUBJECTS).map(s => s.id), ['korean','english','law','admin',...(year===2026?['history']:[])]);
   }
-  assert.equal(QUESTIONS.some(q => q.subjectId === 'history'), false);
+  assert.equal(QUESTIONS.filter(q => q.subjectId === 'history').length, 80);
 });
 test('corrupt storage resets gracefully, persisted records round-trip', () => {
   assert.deepEqual(loadState({ getItem: () => '{bad' }), initialState());
@@ -74,7 +74,10 @@ test('question bank has unique ids, complete answers and valid subject reference
   for (const q of QUESTIONS) {
     assert.ok(SUBJECTS.some(s => s.id === q.subjectId));
     assert.equal(q.options.length,4);
-    assert.ok(q.options[q.answer]);
+    if (q.voided) {
+      assert.ok(q.id==='official-2021-local-korean-03'||(q.subjectId==='publiclaw'&&q.year===2025&&q.number===21));
+      assert.equal(q.answer,null);
+    } else assert.ok(q.options[q.answer]);
     assert.ok(q.explanation.length > 10);
     assert.ok(['sample','official'].includes(q.kind));
   }

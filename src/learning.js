@@ -10,7 +10,16 @@ export function addDays(key, days) {
   return dayKey(date);
 }
 export function initialState() {
-  return { version: 1, settings: { name: '수험생', trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], mock: null, session: null };
+  return { version: 1, settings: { name: '수험생', includeOther:false, historyPractice:false, trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], mock: null, session: null, handoff:null, handoffAt:0 };
+}
+function readSession(s){
+  if(!s || !Array.isArray(s.ids) || !s.ids.length || !s.ids.every(id=>typeof id==='string')
+    || !Number.isInteger(s.index) || s.index<0 || s.index>s.ids.length
+    || !Array.isArray(s.results) || s.results.length>s.ids.length
+    || !s.results.every(r=>r&&typeof r==='object')
+    || (s.batch && !Array.isArray(s.drafts))
+    || (s.crossed && !Object.values(s.crossed).every(Array.isArray))) return null;
+  return s;
 }
 export function loadState(storage) {
   try {
@@ -26,21 +35,24 @@ export function loadState(storage) {
     settings.trackId = typeof settings.trackId === 'string' ? settings.trackId : fresh.settings.trackId;
     settings.targetDate = typeof settings.targetDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(settings.targetDate) ? settings.targetDate : '';
     const attempts = Array.isArray(raw.attempts) ? raw.attempts.filter(a => a && typeof a.questionId === 'string' && typeof a.correct === 'boolean' && /^\d{4}-\d{2}-\d{2}$/.test(a.day) && ['sure','unsure','unknown'].includes(a.confidence)) : [];
-    const session = raw.session && Array.isArray(raw.session.ids) && raw.session.ids.every(id => typeof id === 'string') && Number.isInteger(raw.session.index) && raw.session.index >= 0 && raw.session.index <= raw.session.ids.length && Array.isArray(raw.session.results) ? raw.session : null;
+    const session = readSession(raw.session);
+    const handoff = readSession(raw.handoff);
+    const handoffAt = Number.isSafeInteger(raw.handoffAt) && raw.handoffAt>0 ? raw.handoffAt : 0;
     const m = raw.mock;
-    const mock = m && Array.isArray(m.ids) && m.ids.length === 80 && new Set(m.ids).size === 80 &&
-      Number.isFinite(m.deadline) && Number.isInteger(m.index) && m.index >= 0 && m.index < 80 &&
-      Array.isArray(m.answers) && m.answers.length === 80 && m.answers.every(n => n === null || (Number.isInteger(n) && n >= 0 && n < 4)) &&
+    const mock = m && Array.isArray(m.ids) && [80,100].includes(m.ids.length) && new Set(m.ids).size === m.ids.length &&
+      Number.isFinite(m.deadline) && Number.isInteger(m.index) && m.index >= 0 && m.index < m.ids.length && (!m.paused || Number.isFinite(m.remaining)) &&
+      Array.isArray(m.answers) && m.answers.length === m.ids.length && m.answers.every(n => n === null || (Number.isInteger(n) && n >= 0 && n < 4)) &&
       (!m.finished || (m.scores && Array.isArray(m.missed))) ? m : null;
     const edits = Object.fromEntries(Object.entries(raw.edits || {}).filter(([k,v])=>
-      /^(setting|star):[a-zA-Z0-9-]+$/.test(k) && Number.isSafeInteger(v) && v>0));
+      /^(setting|star):[가-힣a-zA-Z0-9-]+$/.test(k) && Number.isSafeInteger(v) && v>0));
     const focus = Array.isArray(raw.focus) ? unionRanges(raw.focus) : [];
-    return { ...fresh, settings, edits, focus, progress, attempts, session, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
+    return { ...fresh, settings, edits, focus, progress, attempts, session, handoff, handoffAt, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
   } catch { return initialState(); }
 }
 export function activeSubjects(state, tracks, subjects) {
   const track = tracks.find(t => t.id === state.settings.trackId && t.available) || tracks[0];
-  const ids = track.subjectIds;
+  const ids = [...track.subjectIds];
+  if(!track.source && (state.settings.year===2026||state.settings.historyPractice)) ids.push('history');
   return subjects.filter(s => ids.includes(s.id));
 }
 export function dueQuestions(state, questions, today = dayKey()) {
@@ -76,7 +88,7 @@ export function recommendations(state, questions, today = dayKey()) {
   const due = dueQuestions(state,questions,today).filter(q=>!done.has(q.id))
     .sort((a,b)=>state.progress[a.id].due.localeCompare(state.progress[b.id].due) ||
       Number(state.progress[a.id].correct)-Number(state.progress[b.id].correct) || priority(b)-priority(a));
-  const unseen = questions.filter(q=>!state.progress[q.id] && !done.has(q.id));
+  const unseen = questions.filter(q=>!q.voided&&!state.progress[q.id] && !done.has(q.id));
   const fresh = [];
   for (const kind of ['official','sample']) {
     const groups = new Map();
@@ -105,6 +117,7 @@ export function dailyPlan(state, questions, today = dayKey()) {
 }
 export function applyAnswer(state, question, answer, confidence, today = dayKey(), mock = false) {
   if ((!(mock && answer === null) && (!Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) || !['sure','unsure','unknown'].includes(confidence)) throw new Error('답과 확신도를 선택해 주세요.');
+  if(question.answer===null) throw Error('정답 없음 · 채점 제외');
   const correct = question.answer === answer;
   const previous = state.progress[question.id];
   const stage = correct && confidence === 'sure' ? (previous ? Math.min(previous.stage + 1, INTERVALS.length - 1) : 0) : 0;

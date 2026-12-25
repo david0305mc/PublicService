@@ -54,9 +54,11 @@ export function mergeProgress(local,remote) {
     .filter(k=>k.startsWith('star:')).map(k=>k.slice(5))]);
   const bookmarks=[...keys].sort().filter(id=>winner('star:'+id,local.bookmarks.includes(id)?local:remote).bookmarks.includes(id));
   const latest = m=>m?.finished ? m.finishedAt || Date.parse(m.finished) : 0;
+  const recent=remote.handoffAt>local.handoffAt?remote:local;
   const mock=latest(remote.mock)>latest(local.mock) ? remote.mock : local.mock;
   return {...initialState(), settings, edits, ...mergeHistory(local,remote), bookmarks,
     focus:unionRanges(local.focus,remote.focus), session:local.session,
+    handoff:recent.handoff, handoffAt:recent.handoffAt,
     mock:local.mock && !local.mock.finished ? local.mock : mock};
 }
 

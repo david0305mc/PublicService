@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문항 관리 · 공:부</title>
+<link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/admin.css">
+<script type="module" src="/src/admin.js"></script></head>
+<body><main id="admin">
+<header><a href="/#practice">공:부 학습실</a><span>소유자 전용</span></header>
+<h1>문항 관리</h1><p id="notice" role="status">계정 권한을 확인하는 중입니다.</p>
+<div hidden id="desk">
+<nav><button data-tab="edit">문항 검수</button><button data-tab="import">시험지 등록</button><button data-tab="reports">오류 제보</button></nav>
+<section id="edit">
+<div class="catalog">
+<div><label>문항·조문·기관명 검색<input type="search" id="lookup" placeholder="예시 2026 국가직 이행강제금"></label>
+<label>현행 기준<select id="status"><option value="">모두 보기</option><option value="none">법령 검토 전</option><option value="same">정답 유지</option><option value="new">정답 변경</option><option value="skip">채점 제외</option></select></label>
+<p id="count"></p><div id="hits"></div></div>
+<div id="editor">검수할 문항을 선택하세요.</div></div></section>
+<section id="import" hidden><h2>시험지 일괄 등록</h2>
+<p>문제지와 정답표 PDF를 각각 선택하세요. 파일은 브라우저 안에서만 읽습니다. 텍스트가 없는 스캔본, 다단 편집, 공통 지문은 추출 결과를 직접 보완하세요. 한 번에 최대 40문항입니다.</p>
+<div class="cols"><label>문제지 PDF<input type="file" accept="application/pdf" id="paper"></label><label>최종 정답표 PDF<input type="file" accept="application/pdf" id="keys"></label></div>
+<label>원문 · 각 문항은 새 줄에서 1. 형식, 보기는 ①②③④로 구분<textarea id="raw" rows="8"></textarea></label>
+<details open><summary>추출한 정답표</summary><textarea id="answer-text" rows="5"></textarea></details>
+<label>해당 과목·책형의 공식 정답 행만 붙여넣기<input id="answer-key" placeholder="2 3 1 4 …"></label>
+<button id="parse">문항 분리 및 정답 연결</button>
+<form id="register"><div id="meta" class="cols"></div>
+<label>검수용 JSON · 단원, 해설, 선지별 근거를 채우세요. answer는 0부터 3입니다.<textarea id="draft" rows="16" required></textarea></label>
+<button id="audit" type="button">번호와 정답 대조</button><p id="audit-result"></p>
+<label class="verify"><input required type="checkbox">문항과 공식 최종정답, 책형, 해설, 자료 이용 조건을 확인했습니다.</label>
+<button class="publish">검수한 문항 등록</button></form></section>
+<section id="reports" hidden></section>
+</div></main></body></html>
