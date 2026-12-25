@@ -23,7 +23,7 @@
 
 ## 배포
 
-GitHub origin은 유지하고 추적 소스만 .deployment/site에 동기화한다. 기존 Sites 프로젝트와 소유자 접근 범위 유지. 공식 source helper로 동일 소스를 저장·패키징·배포하며 결과 확인 전 성공으로 표시하지 않는다. 최종 결과는 최종 응답과 Git 제외 .deployment/release-result.json 참조.
+GitHub origin은 유지하고 추적 소스만 .deployment/site에 동기화한다. 기존 Sites 프로젝트와 현재 공개 범위 유지. 공식 source helper로 동일 소스를 저장·패키징·배포하며 결과 확인 전 성공으로 표시하지 않는다. 최종 결과는 최종 응답과 Git 제외 .deployment/release-result.json 참조.
 
 ## 다음 작업 / 미해결
 
