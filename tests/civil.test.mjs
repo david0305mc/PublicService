@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {civilBank as allCivilBank} from '../src/civil-bank.js';
-const civilBank=allCivilBank.filter(q=>q.year===2026);
+const civilBank=allCivilBank.filter(q=>q.year===2026&&q.examType==='national');
 import {QUESTIONS,TRACKS,SUBJECTS} from '../src/data.js';
 import {transcript} from '../src/transcript.js';
 import {renderMath} from '../src/math.js';

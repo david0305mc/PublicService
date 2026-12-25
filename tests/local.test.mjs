@@ -73,7 +73,7 @@ test('civil learning answers match the preserved official source hash', () => {
   for(const row of Object.values(key.answers)) {
     assert.equal(row.booklet,'가');assert.equal(row.answers.length,20);assert.ok(row.answers.every(answer=>Number.isInteger(answer)&&answer>=1&&answer<=4));
   }
-  const rows=QUESTIONS.filter(q=>q.year===2026&&['mechanics','civil'].includes(q.subjectId));
+  const rows=QUESTIONS.filter(q=>q.year===2026&&q.examType==='national'&&['mechanics','civil'].includes(q.subjectId));
   assert.equal(rows.length,40);
   for(const [subject,id] of [['mechanics','civil-mechanics'],['civil','civil-design']]) assert.deepEqual(rows.filter(q=>q.subjectId===subject).map(q=>q.answer+1),key.answers[id].answers);
 });

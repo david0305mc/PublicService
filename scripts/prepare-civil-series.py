@@ -8,6 +8,9 @@ from pathlib import Path
 import fitz
 from PIL import Image
 from hwpx import extract_hwpx, split_questions, write_json
+from hwp import extract_hwp
+from pdf_civil import extract_pdf
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -15,13 +18,25 @@ ROOT = Path(__file__).resolve().parent.parent
 def prepare(paper):
     source = ROOT / paper['sourceFile']
     assert hashlib.sha256(source.read_bytes()).hexdigest() == paper['sourceSha256']
-    raw = extract_hwpx(source, ROOT)
+    fmt=paper.get('sourceFormat','hwpx')
+    raw = extract_hwp(source,ROOT) if fmt=='hwp' else extract_pdf(source,ROOT,paper.get('pdfOverrides')) if fmt=='pdf' else extract_hwpx(source,ROOT)
     # Keep cached lossless images: changing paragraph partitioning needs no
     # image recompression. The source tokens remain in their original order.
     blocks = [block for q in raw['questions'] for group in [q['promptBlocks']] + [o['blocks'] for o in q['options']] for block in group]
-    _, questions, issues = split_questions(blocks)
+    if fmt=='pdf':questions,issues=copy.deepcopy(raw['questions']),list(raw['issues'])
+    else:_, questions, issues = split_questions(blocks)
     result = copy.deepcopy(raw)
     result.update(questions=questions, issues=issues)
+    # This reviewed HWPX object is a single-cell box of four text items.
+    # Preserve its paragraphs as text rather than publishing a table bitmap.
+    if paper['id']=='local-2024-civil':
+        for block in questions[19]['promptBlocks']:
+            for token in list(block):
+                if token['type']=='sourceObject' and token['objectType']=='tbl':
+                    node=ET.fromstring(token['sourceXml'])
+                    texts=[''.join(e.itertext()) for e in node.iter() if e.tag.rsplit('}',1)[-1]=='t']
+                    block[block.index(token)]=dict(type='text',text='\n'.join(texts),charStyle='14',sourceXml=token['sourceXml'])
+                    result['nativeObjects']=[]
     previous_file = ROOT / paper['preparedFile']
     previous = json.loads(previous_file.read_text(encoding='utf8')) if previous_file.exists() else {}
     crops = json.loads((ROOT / 'data/civil-crops.json').read_text(encoding='utf8'))['images']
@@ -64,8 +79,8 @@ def prepare(paper):
     assert hashlib.sha256(final.read_bytes()).hexdigest() == paper['answerSha256']
     with fitz.open(final) as doc:
         text = doc[paper['answerPage']-1].get_text(sort=True)
-        line, = [line for line in text.splitlines() if re.search(re.escape(paper['subjectName'])+r'\s+[나ⒷB]\s+',line)]
-        values = list(map(int,re.findall(r'\b[1-4]\b',re.split(r'\s+[나ⒷB]\s+',line)[1])))
+        line, = [line for line in text.splitlines() if re.search(re.escape(paper['subjectName'])+r'\s+[가나ⒷBⒹDC]\s+',line)]
+        values = list(map(int,re.findall(r'\b[1-4]\b',re.split(r'\s+[가나ⒷBⒹDC]\s+',line)[1])))
         assert values == paper['answers']
     for q in result['questions']:
         assert [o['number'] for o in q['options']] == [1,2,3,4]

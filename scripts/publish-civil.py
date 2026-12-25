@@ -49,7 +49,7 @@ def build():
         for xml in staged['charStylesXml']:
             element = ET.fromstring(xml)
             names = {child.tag.rsplit('}', 1)[-1] for child in element}
-            underline = next((c for c in element if c.tag.endswith('}underline')), None)
+            underline = next((c for c in element if c.tag.rsplit('}',1)[-1]=='underline'), None)
             styles[element.get('id')] = dict(sup='supscript' in names, sub='subscript' in names, bold='bold' in names,
                 underline=underline is not None and underline.get('type') != 'NONE')
         figures = {}
@@ -67,9 +67,9 @@ def build():
                 width=image['width'], height=image['height'], sourceFile=paper['sourceFile'],
                 sourceSha256=paper['sourceSha256'], sourceMember=image['sourceMember'],
                 sourceMemberSha256=image['sourceMemberSha256'], crop=image['cropPixels'],
-                sourceType='hwpx-embedded-image', placements=image['placements'],
+                sourceType='pdf-source-crop' if paper.get('sourceFormat')=='pdf' else paper.get('sourceFormat','hwpx')+'-embedded-image', placements=image['placements'],
                 reviewedBy='Codex · 원본 픽셀 대조 및 도면 확인', reviewedAt='2026-12-25',
-                reviewScope='embedded-image-and-placement', lossless=True, resized=False))
+                reviewScope='source-image-and-placement', lossless=True, resized=False, **({k:image[k] for k in ('pdfClip','pdfPage','pdfScale','kind')} if paper.get('sourceFormat')=='pdf' else {})))
         for source in staged['questions']:
             number = source['number']
             solution = explanations[number - 1]
@@ -82,16 +82,18 @@ def build():
                 for index, block in enumerate(result):
                     for token in block:
                         if token['type'] == 'text':
-                            token.update(styles[token.pop('charStyle')])
+                            source_style=styles[token.pop('charStyle')]
+                            token.update({k:token.get(k,False) or v for k,v in source_style.items()})
                         elif token['type'] == 'equation':
                             token['math'] = convert(token['sourceScript'])
                             token['label'] = plain(token['math'])
                             token.pop('status', None)
                             if token['sourceScript'] in SOURCE_REPAIRS:
-                                token['syntaxRepair'] = '원본 끝에서 생략된 분모 그룹 닫기: 수치/기호 변경 없음'
+                                token['syntaxRepair'] = '원문에서 생략된 그룹의 닫는 괄호 보완: 수치/기호 변경 없음'
                         elif token['type'] == 'image':
                             path = figures[token.get('regionKey',token['sourceMember'])]
                             alt = f'{"응용역학개론" if subject == "mechanics" else "토목설계"} {number}번' + (f' {option + 1}번 보기 도면' if option is not None else ' 원본 도면')
+                            if token.get('inline'):alt=alt.replace('원본 도면','원본 수식').replace('보기 도면','보기 원본 수식')
                             token.update(path=path, alt=alt)
                             token.pop('status', None)
                             media.append(dict(path=path, alt=alt, target=target, optionIndex=option, afterParagraph=index))
@@ -99,8 +101,18 @@ def build():
                             raise ValueError('Unsupported source object')
                 # Remove only the leading question/choice marker, retaining all
                 # other source characters and style boundaries.
-                first = next(t for block in result for t in block if t['type'] == 'text' and t['text'].strip())
-                first['text'] = re.sub(r'^\s*' + (str(number) + r'\.' if option is None else '[①②③④]') + r'\s*', '', first['text'], count=1)
+                # PDF may split "13" and "." into adjacent font spans.
+                prefix=[]
+                for token in result[0]:
+                    if token['type']!='text':break
+                    prefix.append(token)
+                value=''.join(t['text'] for t in prefix)
+                match=re.match(r'^\s*'+(str(number)+r'\.' if option is None else '[①②③④]')+r'\s*',value)
+                if match:
+                    remaining=match.end()
+                    for token in prefix:
+                        remove=min(remaining,len(token['text']))
+                        token['text']=token['text'][remove:];remaining-=remove
                 return result
 
             prompt_blocks = blocks(source['promptBlocks'], 'prompt')
@@ -130,9 +142,9 @@ def build():
                 questionPdf=paper['sourceUrl'], sourceUrl=paper['sourceUrl'],
                 answerPdf=f'/exams/{paper["examType"]}-{paper["year"]}-answers.pdf#page=' + str(paper['answerPage']),
                 answerSourceUrl=paper['answerSourceUrl'],
-                original=dict(file=paper['sourceFile'], sha256=paper['sourceSha256'], format='hwpx'),
-                verification=dict(answer='official-final-key-matched', transcription='source-token-matched',
-                    figures='lossless-pixels-matched', equations='supported-subset-converted',
+                original=dict(file=paper['sourceFile'], sha256=paper['sourceSha256'], format=paper.get('sourceFormat','hwpx')),
+                verification=dict(answer='official-final-key-matched', transcription='source-spans-and-crops-matched' if paper.get('sourceFormat')=='pdf' else 'source-token-matched',
+                    figures='pdf-render-216dpi-pixels-matched' if paper.get('sourceFormat')=='pdf' else 'lossless-pixels-matched', equations='original-pdf-crops' if paper.get('sourceFormat')=='pdf' else 'supported-subset-converted',
                     explanation='self-checked', expertReviewed=False, currentStandardReviewed=False,
                     checkedAt='2026-12-25'))
             records.append(q)

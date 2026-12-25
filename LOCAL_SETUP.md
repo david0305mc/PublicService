@@ -87,23 +87,28 @@ npm run review:civil
 
 검수 시트는 `data/staging/civil-review.html`을 PC 브라우저에서 직접 연다. 필요한 도면이 내장되어 오프라인에서도 확인 가능하다. 노란 수식은 HWP 원본 스크립트이며 변환 검수 전이다. 자체 해설 4개는 검산 초안이고 공식 최종정답 번호 일치 확인 후 상세 해설 검수 대기 상태다. 이 파일은 개발 서버·서비스 빌드에서 제공하지 않는다.
 
-`data/inbox/`는 PDF와 HWPX를 모두 지원한다. HWPX 추출 결과는 `questions.json`, PDF는 `pages.json`으로 원본 해시별 검수 대기 폴더에 생성된다. 공식 최종정답은 현재 운영 원본 보관본에서 확보해 대조했다. 다른 신규 자료는 `data/inbox/`에 넣어 검수한다.
+`data/inbox/`는 PDF·HWPX·비보호 HWP를 지원한다. HWPX 추출 결과는 `questions.json`, PDF는 `pages.json`으로 원본 해시별 검수 대기 폴더에 생성된다. 공식 최종정답은 현재 운영 원본 보관본에서 확보해 대조했다. 다른 신규 자료는 `data/inbox/`에 넣어 검수한다.
 
 ## 운영 소스 통합 후 실행·배포
 
-현재는 기존 운영 Worker·D1 `DB`를 보존한 구조다. `npm run build` 결과는 `dist/client`와 `dist/server/index.js`이며 원본 PDF/전체 문항 WebP는 기본 제외된다. 운영 D1 기록·관리자 기능은 유지하고 로컬 기본 서버는 계정 동기화 없이 기기 저장으로 학습한다. `node scripts/verify-build.mjs`로 전체 3,646개 ID, Worker/마이그레이션, 비공개 파일 제외를 검사한다.
+현재는 기존 운영 Worker·D1 `DB`를 보존한 구조다. `npm run build` 결과는 `dist/client`와 `dist/server/index.js`이며 원본 PDF/전체 문항 WebP는 기본 제외된다. 운영 D1 기록·관리자 기능은 유지하고 로컬 기본 서버는 계정 동기화 없이 기기 저장으로 학습한다. `node scripts/verify-build.mjs`로 전체 3,766개 ID, Worker/마이그레이션, 비공개 파일 제외를 검사한다.
 
 운영 소스/원격 work에서 2026 국가직 공식 최종정답 PDF를 복구했다. 일반토목 40개 키는 `data/civil-answer-keys.json`에 별도 보관하고 `prepare:civil`에서 연결한다. 이제 최종정답 PDF를 사용자에게 따로 받을 필요가 없다. 2026 국가직 일반토목 40문항은 학습용으로 연결했다. 공식 최종정답·원문 토큰·원본 도면 픽셀을 대조했고, 상세 해설은 자체 검산 상태이다. 전문 감수·현행 설계기준 개정 전체 대조는 미완료다.
 
 `verify:official`의 174개 과목 회차 PDF 행 직접 대조는 Poppler `pdftotext`가 필요하다. PATH에 등록하거나 `PDFTOTEXT` 환경 변수로 지정한다. 앱 실행에는 Poppler가 필요 없다. 프로젝트 소스에는 특정 PC의 실행 파일 경로를 하드코딩하지 않았다.
 
 
-## 일반토목 다른 연도·지방직 재생성
+## 일반토목 2024~2026 재생성
 
 ```sh
-npm run collect:portal -- --exam all --from-year 2025 --to-year 2026 --download
+npm run collect:portal -- --exam all --from-year 2024 --to-year 2025 --download
+npm run collect:portal -- --exam local --from-year 2026 --to-year 2026 --download
+npm run pipeline -- unpack data/originals/downloads/national-2026-data-portal.zip
+npm run pipeline -- unpack data/originals/downloads/local-2026-data-portal.zip
 npm run pipeline -- unpack data/originals/downloads/national-2025-data-portal.zip
 npm run pipeline -- unpack data/originals/downloads/local-2025-data-portal.zip
+npm run pipeline -- unpack data/originals/downloads/national-2024-data-portal.zip
+npm run pipeline -- unpack data/originals/downloads/local-2024-data-portal.zip
 npm run prepare:civil
 npm run prepare:civil:series
 npm run publish:civil
@@ -111,12 +116,16 @@ npm run verify:civil
 npm run verify:civil:series
 ```
 
-collect:portal은 공식 포털의 현재/과거 묶음 공개 목록과 이용 조건을 확인한다. --download 생략 시 목록만 저장한다. CAPTCHA/접근 확인이 필요하면 중단한다. 해시 영수증이 있는 완료 파일은 재사용하고 다른 기존 원본은 덮어쓰지 않는다. 미완료 전송은 다음 실행에 해당 파일부터 다시 받으며 바이트 단위 이어받기는 아니다. 현재/과거 카탈로그에 없는 연도는 공식 공고 또는 data/inbox 직접 투입으로 보완한다.
+최초 2026 국가직 ZIP에 기존 해시 기반 다운로드 도구를 사용했다면 위 기존 download manifest로 받은 파일도 그대로 재사용할 수 있다. collect:portal --download는 출처/해시 영수증 없는 기존 파일을 덮어쓰지 않는다. 그런 파일은 기존 manifest 방식으로 확인하고, 기존 파일을 삭제하거나 새 영수증을 임의로 만들지 않는다.
 
-2025년 네 전문 시험지 등록부 data/civil-papers.json의 원본 해시와 최종정답 PDF를 검증한다. 명시적 원본 크롭은 data/civil-crops.json, 자체 해설은 data/civil-2025-explanations.json이다. 2026 국가직 자체 해설은 data/civil-explanations.json에 유지한다. publish:civil은 사이트 배포가 아니라 검수된 120문항 모듈·승인 이미지 재생성 명령이다. 원본·중간 결과는 Git 제외이며 새 PC에서 재가공할 때 다운로드/압축해제가 필요하다. 기본 학습은 Git 소스와 npm ci만으로 된다.
+collect:portal은 공식 현재/과거 목록의 이용 조건과 다운로드 제한을 확인한다. --download 생략 시 목록만 저장. CAPTCHA 필요 시 중단. 완료 파일은 해시 영수증으로 재사용하며 미완료 전송 파일은 다음 실행에 다시 받는다(바이트 단위 이어받기 미지원). 포털에 없는 연도는 공식 공고 또는 inbox 직접 투입으로 보완한다. 전체 목록을 유지하려면 --from-year 2013 --to-year 2026으로 다운로드 없이 조회한다.
 
-기출 화면에서 국가직 2025~2026·지방직 2025 전문과목 각 20문항, 모의고사 메뉴에서 각 회차 5과목 100문항을 이용한다. 공통과목은 공유한다. 확보한 2026 지방직 PDF는 아직 등록하지 않았다.
+prepare:civil은 기존 2026 국가직 40개, prepare:civil:series는 등록부 data/civil-papers.json의 다른 200개를 재생성한다. 2024 HWP는 requirements.txt의 pyhwp·olefile·six가 필요하며 암호·배포 보호 문서는 파싱 전에 중단한다. 원본 ZIP은 PDF/HWPX/HWP를 안전한 해시 파일명으로 보관하고 원래 이름 index.json을 유지한다.
 
-원문 수식 277개는 검증한 문법만 네이티브 MathML로 변환한다. 미지원 명령은 중단하며 원문 스크립트를 보존한다. 무손실 WebP 76개 합계 488,000B, 본문/보기 위치와 원본 크롭 좌표 보존, 리사이즈·재그림 없음. 승인 파일만 빌드/오프라인 캐시 포함. verify-build와 실행 중인 서버의 smoke 명령으로 검사한다.
+PDF는 2단 조판의 검토된 시험지에 한정한 위치 기반 추출이다. 범용 OCR 자동 발행기가 아니다. 등록부 pdfOverrides의 복합 수식/보기 좌표와 data/civil-crops.json의 내장 그림 좌표를 보존한다. PDF 수식·도면은 원본 216dpi 렌더 크롭을 무손실 WebP로 저장하고 일반 텍스트는 텍스트로 유지한다. 도면·숫자·기호를 새로 생성하지 않는다.
 
-review:civil HTML은 초기 2026 추출 진단용이며 최신 해설·표시 확인은 앱과 두 해설 JSON을 사용한다. 자체 검산과 전문 감수/현행 기준 검토는 구별한다. 전문 감수와 현행 설계기준 개정 전체 대조는 미완료이다.
+자체 해설은 data/civil-explanations.json·data/civil-2025-explanations.json·data/civil-2024-2026-explanations.json. publish:civil은 사이트 배포가 아니라 240문항 학습 모듈과 승인 이미지 재생성 명령이다. Git 소스에는 검수된 산출물이 포함되어 새 PC의 기본 학습에는 Python이 필요 없다. 원본 재가공에는 originals/staging 복사 또는 위 공식 다운로드·해제가 필요하다.
+
+기출/모의고사에서 국가직·지방직 2024~2026을 선택한다. 전문과목 각 20문항, 공통과목 공유 5과목 100문항 구성이다. MathML 475개와 수식/도면 WebP 238개(1,095,400B)가 오프라인 목록에 들어간다. 이미지 승인 목록이 바뀌면 개발 서버를 재시작하고 온라인에서 새 서비스 워커 설치 후 새로고침한다. 기존 학습 기록은 유지한다.
+
+review:civil HTML은 초기 추출 진단용이다. 현재 학습 표시와 해설은 앱에서 확인한다. 자체 검산·전문 감수·현행 설계기준 검토는 별개이며 전문 감수·현행 개정 전체 대조는 미완료이다. 2024 지방직 공개일 메타데이터 차이는 등록부에 별도 기록했다.

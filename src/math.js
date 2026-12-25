@@ -1,7 +1,7 @@
 // Render data, never executable HTML or HWP commands. Native MathML is offline.
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const leaves = new Set(['mi', 'mn', 'mo']);
-const arity = {mrow:null, mfrac:2, msqrt:1, msub:2, msup:2, munder:2};
+const arity = {mrow:null, mfrac:2, msqrt:1, msub:2, msup:2, munder:2, mroot:2};
 export function renderMath(tree, label = '') {
   let count = 0;
   function node(value, depth = 0) {

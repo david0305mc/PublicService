@@ -1,7 +1,7 @@
 # 로컬 수집·가공 도구
 
 `python scripts/pipeline.py --help` (가상환경 Python 사용).
-`npm run pipeline -- init`으로 폴더 준비 후 `npm run pipeline -- process-inbox`로 직접 투입한 PDF/HWPX를 보관·텍스트 추출할 수 있다. `npm run pipeline -- watch`는 폴더를 10초 간격으로 감시한다(Ctrl+C 종료).
+`npm run pipeline -- init`으로 폴더 준비 후 `npm run pipeline -- process-inbox`로 직접 투입한 PDF/HWPX/비보호 HWP를 보관·텍스트 추출할 수 있다. `npm run pipeline -- watch`는 폴더를 10초 간격으로 감시한다(Ctrl+C 종료).
 
 PDF 원본은 수정·삭제하지 않는다. 검수 대기 자료는 웹·빌드에 제공하지 않는다.
 
@@ -67,11 +67,11 @@ PDF 원본은 수정·삭제하지 않는다. 검수 대기 자료는 웹·빌�
 
 - `npm run collect -- --from-year 2013 --to-year 2026`: 국가직 9급 두 전문 과목의 공개 과목별 목록을 조회. 카탈로그만 조회하며 자동 로그인·CAPTCHA·접근 제한 우회를 하지 않는다.
 - `npm run pipeline -- download data/pipeline/national-2026-download.json`: 공공데이터포털에 인사혁신처가 배포한 2026 국가직 9급 51과목 HWPX ZIP을 확인된 해시로 다운로드. 현재 PC에서는 받은 파일 재사용 확인 완료.
-- `npm run pipeline -- unpack data/originals/downloads/national-2026-data-portal.zip`: 원본 ZIP은 유지하고 PDF/HWPX만 안전한 해시 파일명으로 추출. `index.json`에 원래 ZIP 이름과 CP949 한글 표시 이름을 함께 보존한다. 기존 `unzip`은 PDF만 처리한다.
+- `npm run pipeline -- unpack data/originals/downloads/national-2026-data-portal.zip`: 원본 ZIP은 유지하고 PDF/HWPX/비보호 HWP만 안전한 해시 파일명으로 추출. `index.json`에 원래 ZIP 이름과 CP949 한글 표시 이름을 함께 보존한다. 기존 `unzip`은 PDF만 처리한다.
 - `extract 파일.hwpx`: XML의 본문/선지/수식 스크립트/문자 스타일/이미지 참조를 보존하고 문항 후보로 분리. XML DTD/ENTITY와 ZIP 경로 이탈·과도한 압축 해제 크기를 거부한다. 참조 도면만 무손실 WebP로 변환하고 표제의 책형 마크는 문제 이미지 후보에서 제외한다.
 - HWPX의 수식은 HWP 스크립트를 그대로 보존한다. 임의의 텍스트 수식 변환을 검수 완료로 표시하지 않는다. 네이티브 도형/표가 있으면 원본 XML과 `native-object-rendering-required` 상태를 남긴다.
 - 문항 내 위치는 원문 문단과 토큰 순서, `target`, `optionIndex`, `paragraphIndex`, `tokenIndex`로 보존한다. 서비스용 `media.afterParagraph`와 혼동하지 않는다. 미검수 후보는 `public/images`에 복사하거나 `data/assets.json`에 승인 등록하지 않는다.
-- verify:civil은 2026 국가직 40개, verify:civil:series는 2025 국가직/지방직 80개의 공식 최종정답 PDF·원문 텍스트/수식·원본 도면 픽셀/해시를 대조한다. 상세 해설 자체 검산과 전문 감수는 별개이다.
+- verify:civil은 2026 국가직 40개, verify:civil:series는 2025 국가직/지방직 80개와 2026 지방직·2024 국가직/지방직 120개의 공식 최종정답 PDF·원문 텍스트/수식·원본 도면 픽셀/해시를 대조한다. 상세 해설 자체 검산과 전문 감수는 별개이다.
 
 ## 현재·과거 공식 묶음과 발행
 
@@ -79,6 +79,6 @@ npm run collect:portal -- --exam all --from-year 2025 --to-year 2026 --download
 
 공식 공공데이터포털 국가직/지방직의 현재·과거 공개 목록을 조회한다. --download 없이는 목록만 저장한다. 이용허락범위 제한 없음 확인, 공식 호스트/리디렉션 검증, CAPTCHA 필요 시 중단한다. 다운로드 ZIP SHA-256과 출처 영수증을 원본 옆에 보관한다. 이미 받은 완료 파일은 해시 일치 시 재사용한다. 다른 기존 파일은 덮어쓰지 않는다.
 
-2025 두 시험 ZIP은 pipeline unpack 후 prepare:civil:series로 처리한다. data/civil-papers.json 등록부, data/civil-crops.json 명시적 원본 픽셀 영역, data/civil-2025-explanations.json 자체 해설을 사용한다. publish:civil은 기존 2026 국가직과 합쳐 검수한 120문항 모듈/승인 이미지를 재생성한다. 원문 수식 277개를 MathML로 표시하고 무손실 WebP 76개를 제공한다. 지방직 역학 17번 합성 그림은 본문·보기 영역으로 분리했다. 원본은 재그리지 않는다.
+2025 두 시험 ZIP은 pipeline unpack 후 prepare:civil:series로 처리한다. data/civil-papers.json 등록부, data/civil-crops.json 명시적 원본 픽셀 영역, data/civil-2025-explanations.json 자체 해설을 사용한다. publish:civil은 기존 2026 국가직과 합쳐 검수한 240문항 모듈/승인 이미지를 재생성한다. 원문 수식 475개를 MathML로 표시하고 무손실 WebP 238개를 제공한다. 지방직 역학 17번 합성 그림은 본문·보기 영역으로 분리했다. 원본은 재그리지 않는다.
 
-기존 자동 정답 연결/발행 미구현 설명은 범용 처리의 한계이다. 등록부에 지정한 여섯 토목 시험지의 정답 연결/발행은 구현했으며, 임의 PDF의 문항 경계·OCR·법령 현행화·자체 해설 자동 작성은 구현하지 않았다. 원본 확보를 학습 발행으로 계산하지 않는다. 2026 지방직 PDF 묶음은 원본 확보만 완료했다. 상세 해설은 자체 작성·검산 상태이며 전문 감수와 현행 설계기준 개정 전체 대조는 미완료이다.
+기존 자동 정답 연결/발행 미구현 설명은 범용 처리의 한계이다. 등록부에 지정한 여섯 토목 시험지의 정답 연결/발행은 구현했으며, 임의 PDF의 문항 경계·OCR·법령 현행화·자체 해설 자동 작성은 구현하지 않았다. 원본 확보를 학습 발행으로 계산하지 않는다. 2026 지방직 PDF의 토목 40개를 등록했다. 일반 본문은 텍스트, 수식/도면은 검수한 원본 좌표의 216dpi 렌더 크롭이며 복합 분수의 한글 첨자도 보존한다. 구형 HWP는 로컬 pyhwp로 읽고 보호 플래그가 있으면 파서 실행 전에 중단한다. 상세 해설은 자체 작성·검산 상태이며 전문 감수와 현행 설계기준 개정 전체 대조는 미완료이다.

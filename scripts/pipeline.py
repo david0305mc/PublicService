@@ -104,17 +104,17 @@ def unzip(source, include_hwpx=False):
         members = archive.infolist()
         if len(members) > 1000 or sum(item.file_size for item in members) > MAX_BYTES * 5:
             raise ValueError('압축 해제 크기 제한 초과')
-        # Never use extractall; only PDF bytes, stored by content hash.
+        # Never use extractall; only allowed document bytes, stored by content hash.
         index = []
         for item in members:
             name = PurePosixPath(item.filename.replace('\\', '/'))
             if name.is_absolute() or '..' in name.parts:
                 raise ValueError('안전하지 않은 ZIP 경로')
             suffix = name.suffix.lower()
-            if item.is_dir() or suffix not in ({'.pdf', '.hwpx'} if include_hwpx else {'.pdf'}):
+            if item.is_dir() or suffix not in ({'.pdf', '.hwpx', '.hwp'} if include_hwpx else {'.pdf'}):
                 continue
             data = archive.read(item)
-            if not (data.startswith(b'%PDF-') if suffix == '.pdf' else zipfile.is_zipfile(io.BytesIO(data))):
+            if not (data.startswith(b'%PDF-') if suffix == '.pdf' else data.startswith(bytes.fromhex('d0cf11e0a1b11ae1')) if suffix=='.hwp' else zipfile.is_zipfile(io.BytesIO(data))):
                 raise ValueError('원본 형식 오류: ' + item.filename)
             key = digest(data)
             output = dest / (key + suffix)
@@ -136,10 +136,10 @@ def ingest(folder):
     directory = local(folder)
     if not directory.is_dir():
         raise ValueError('입력 폴더가 없습니다: ' + folder)
-    for source in sorted(path for path in directory.rglob('*') if path.is_file() and path.suffix.lower() in ('.pdf', '.hwpx') and not path.is_symlink()):
+    for source in sorted(path for path in directory.rglob('*') if path.is_file() and path.suffix.lower() in ('.pdf', '.hwpx', '.hwp') and not path.is_symlink()):
         data = source.read_bytes()
         suffix = source.suffix.lower()
-        if not (data.startswith(b'%PDF-') if suffix == '.pdf' else zipfile.is_zipfile(io.BytesIO(data))):
+        if not (data.startswith(b'%PDF-') if suffix == '.pdf' else data.startswith(bytes.fromhex('d0cf11e0a1b11ae1')) if suffix=='.hwp' else zipfile.is_zipfile(io.BytesIO(data))):
             raise ValueError('원본 형식 오류: ' + str(source))
         key = digest(data)
         dest = local('data/originals/imported/' + key + suffix)
@@ -157,6 +157,10 @@ def ingest(folder):
 
 
 def extract(source):
+    if local(source).suffix.lower()=='.hwp':
+        try:from .hwp import extract_hwp
+        except ImportError:from hwp import extract_hwp
+        return extract_hwp(local(source),ROOT)
     if local(source).suffix.lower() == '.hwpx':
         try:
             from .hwpx import extract_hwpx

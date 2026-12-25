@@ -21,7 +21,7 @@ test('civil reader opens graphical choices, zooms, grades and retains progress a
   const click=selector=>{const target=$(selector);assert.ok(target&&!target.disabled,selector);target.click();if(errors.length)throw errors[0];};
   await import('../src/app.js?civil-reader');
   click('[data-action="practice-tab"][data-tab="mock"]');
-  assert.deepEqual(new Set([...w.document.querySelectorAll('#mock-paper option')].map(o=>o.value)),new Set(['national-9-2026','national-9-2025','local-9-2025']));
+  assert.deepEqual(new Set([...w.document.querySelectorAll('#mock-paper option')].map(o=>o.value)),new Set(['national-9-2026','national-9-2025','local-9-2025','local-9-2026','national-9-2024','local-9-2024']));
   $('#mock-paper').value='local-9-2025';click('[data-action="mock-start"]');
   let mock=JSON.parse(w.localStorage.getItem(STORAGE_KEY)).mock;
   assert.equal(mock.ids.length,100);

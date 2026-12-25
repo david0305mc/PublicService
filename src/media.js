@@ -4,6 +4,10 @@ export function validImagePath(value) {
   return typeof value === 'string' && /^images\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.webp$/.test(value);
 }
 function figure(image) {
+  if(image.inline && validImagePath(image.path)){
+    const h=Math.max(.7,Math.min(5,Number(image.displayHeight)||1.2));
+    return `<button type="button" class="equation-source image-expand" data-action="expand-image" data-src="/${escape(image.path)}" data-alt="${escape(image.alt)}" aria-label="${escape(image.alt)} 확대"><img src="/${escape(image.path)}" alt="${escape(image.alt)}" style="height:${h}em" loading="lazy" decoding="async"></button>`;
+  }
   if (!validImagePath(image.path)) return '';
   return `<figure class="question-figure"><button type="button" class="image-expand" data-action="expand-image" data-src="/${escape(image.path)}" data-alt="${escape(image.alt)}" aria-label="${escape(image.alt)} 확대"><img src="/${escape(image.path)}" alt="${escape(image.alt)}" loading="lazy" decoding="async"></button><figcaption>${escape(image.caption || image.alt)} · 눌러서 확대</figcaption></figure>`;
 }
@@ -14,7 +18,7 @@ export function renderQuestionText(question, target = 'prompt', optionIndex = nu
     return blocks.map(block => {
       let leading=true;
       return `<div class="source-paragraph">${block.map(token => {
-      if (token.type === 'equation') {leading=false;return renderMath(token.math, token.label);}
+      if (token.type === 'equation') {leading=false;return (token.layoutSeparatorBefore?escape(token.layoutSeparatorBefore):'')+renderMath(token.math, token.label);}
       if (token.type === 'image') {leading=false;return figure(token);}
       if (token.type !== 'text') throw Error('지원하지 않는 원문 요소');
       const value=leading?token.text.trimStart():token.text;

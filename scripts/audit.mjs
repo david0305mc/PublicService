@@ -74,10 +74,11 @@ const report = {
   tracks:TRACKS.map(track => ({ id:track.id, name:track.name, available:track.available, subjectIds:track.subjectIds, official:QUESTIONS.filter(q => q.kind === 'official' && track.subjectIds.includes(q.subjectId)).length })),
   images:{ count:images.length, bytes:images.reduce((sum,image) => sum+image.bytes,0), over100KB:images.filter(image => image.bytes > 102400).map(image => image.path), unreferenced:images.filter(image => !QUESTIONS.some(q => q.media?.some(item => item.path === image.path))).map(image => image.path) },
   sizes:{ projectBytes:await sizeTree(root,new Set(['.git','.deployment','.venv','node_modules','dist'])), buildBytes:await sizeTree(new URL('dist/',root)) },
-  limitations:['기존 전 문항의 서식 육안 대조는 미완료', '최종정답 JSON 대조: 기존 3,490문항 및 토목 120문항', '토목 상세해설 자체검산·전문감수 전·현행기준 전체 대조 전', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist 제외; 빌드 크기는 마지막 빌드 기준'],
+  limitations:['기존 전 문항의 서식 육안 대조는 미완료', '최종정답 JSON 대조: 기존 3,490문항 및 토목 240문항', '토목 상세해설 자체검산·전문감수 전·현행기준 전체 대조 전', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist 제외; 빌드 크기는 마지막 빌드 기준'],
 };
 await writeFile(new URL('data/quality-report.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(`공식 ${report.official} · 예제 ${report.samples} · 오류 ${issues.length} · 중복 경고 ${warnings.length} · 이미지 ${images.length}개/${report.images.bytes}B`);
-if (intake) console.log(`PC 원본 ${intake.originalsAvailable}/${intake.rawSubjectsRecorded}과목 · 토목 ${intake.questionCandidates}문항 · 도면 ${intake.figureCandidates}개/${intake.candidateFigureBytes}B · 학습 등록 ${intake.learningPublished?'완료':'대기'} · 전문감수 전`);
+if (intake) console.log(`2026 국가직 원본 ${intake.originalsAvailable}/${intake.rawSubjectsRecorded}과목 · 토목 ${intake.questionCandidates}문항 · 도면 ${intake.figureCandidates}개/${intake.candidateFigureBytes}B · 학습 등록 ${intake.learningPublished?'완료':'대기'} · 전문감수 전`);
+console.log(`일반토목 전체 ${QUESTIONS.filter(q=>q.kind==='official'&&['mechanics','civil'].includes(q.subjectId)).length}문항 · 추가 등록부 ${civilSeries.length}개 시험지 + 기존 2026 국가직 2개`);
 console.log('상세 결과: data/quality-report.json (육안 검수·법령 검토 완료를 의미하지 않음)');
 if (issues.length) process.exitCode = 1;

@@ -254,3 +254,7 @@ dialog{border:1px solid #e2e9df;border-radius:18px;box-shadow:0 25px 90px #213b2
 .solution-formula{font-family:ui-monospace,monospace;white-space:pre-wrap;padding:.8rem;border:1px solid currentColor;border-radius:.5rem}
 .question-figure figcaption{font-size:.875rem;color:inherit;opacity:.8}
 @media(max-width:600px){.structured-paper .image-expand{padding:6px}.structured-paper .paper-choices{padding-left:0}.detailed-solution ol{padding-left:1.3rem}}
+
+.equation-source{display:inline-block;padding:0;margin:0 .12em;border:0;background:#fff;vertical-align:middle;max-width:100%;border-radius:2px}.equation-source img{display:block;max-width:100%;width:auto;object-fit:contain}.structured-paper .source-paragraph{overflow-wrap:anywhere}
+
+.structured-paper button.equation-source{width:auto;min-height:0;line-height:1;box-shadow:none}.structured-paper button.equation-source img{width:auto}

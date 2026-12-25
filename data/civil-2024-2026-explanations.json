@@ -1,0 +1,3142 @@
+{
+  "local-2026-mechanics": [
+    {
+      "number": 1,
+      "answer": 2,
+      "unit": "정역학 · 보의 반력",
+      "summary": "하중의 A점 모멘트는 시계방향 24 kN·m이다. R_B=24/3=8 kN으로 위쪽이며 정답은 ②이다.",
+      "formula": "ΣM_A=0: R_B×3=6×4",
+      "symbols": "R_B[kN], 거리[m]",
+      "steps": [
+        "하중의 A점 모멘트는 시계방향 24 kN·m이다.",
+        "R_B=24/3=8 kN으로 위쪽이며 정답은 ②이다."
+      ],
+      "choiceNotes": [
+        "하중값 6을 반력으로 그대로 사용할 수 없다.",
+        "모멘트 평형으로 8 kN이다.",
+        "10 kN이면 모멘트 평형이 성립하지 않는다.",
+        "12 kN은 내민 길이를 중복 반영한 값이다."
+      ],
+      "memory": "반력은 하중 크기보다 커질 수 있다.",
+      "mistake": "지점 간 거리 3 m와 하중 작용점까지 거리 4 m를 구분한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 2,
+      "answer": 1,
+      "unit": "구조물의 판별 · 부정정 차수",
+      "summary": "도면의 외부 반력 성분은 13개이고, 보에 있는 두 내힌지가 각각 독립 평형조건을 더한다. D_s=13−3−2=8차이므로 ①이다.",
+      "formula": "D_s=r−3−h",
+      "symbols": "r: 외부 반력 수, h: 독립 내힌지 해제 수",
+      "steps": [
+        "도면의 외부 반력 성분은 13개이고, 보에 있는 두 내힌지가 각각 독립 평형조건을 더한다.",
+        "D_s=13−3−2=8차이므로 ①이다."
+      ],
+      "choiceNotes": [
+        "외부 반력과 두 내힌지를 모두 반영한 8차이다.",
+        "내힌지 한 개만 반영하면 차수가 하나 커진다.",
+        "내힌지를 모두 누락하면 10차가 된다.",
+        "평면 전체 평형조건을 잘못 빼면 과대 산정한다."
+      ],
+      "memory": "강절점과 내힌지·외부 지점을 분리해 센다.",
+      "mistake": "삼각형 핀 지점과 롤러의 반력 개수가 다르다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 3,
+      "answer": 4,
+      "unit": "단면 성질 · 평행축 정리",
+      "summary": "도심축 I_X=bh³/12이고 하단축은 I_x=bh³/12+bh(h/2)²=bh³/3이다. 따라서 I_X:I_x=1:4로 ④이다.",
+      "formula": "I_x=I_X+A(h/2)²",
+      "symbols": "I[길이⁴], A=bh",
+      "steps": [
+        "도심축 I_X=bh³/12이고 하단축은 I_x=bh³/12+bh(h/2)²=bh³/3이다.",
+        "따라서 I_X:I_x=1:4로 ④이다."
+      ],
+      "choiceNotes": [
+        "하단축 관성모멘트가 더 작다는 비는 틀리다.",
+        "평행축 항을 반영하면 두 배가 아니라 네 배이다.",
+        "평행축 항 자체는 도심 관성모멘트의 세 배이며 전체는 네 배이다.",
+        "도심축과 하단축의 비는 1:4이다."
+      ],
+      "memory": "평행축은 도심축 값에 Ad²를 더한다.",
+      "mistake": "평행축 항만 구한 3을 전체 비로 선택하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 4,
+      "answer": 3,
+      "unit": "축력과 변형 · 축강성",
+      "summary": "문제가 단위 N으로 묻는 축강성은 EA이다. E=200 GPa=200,000 N/mm², A=3×10²/4=75 mm²이다. EA=200,000×75=15×10⁶ N으로 ③이다.",
+      "formula": "EA=Eπd²/4",
+      "symbols": "E[N/mm²], A[mm²], EA[N]",
+      "steps": [
+        "문제가 단위 N으로 묻는 축강성은 EA이다. E=200 GPa=200,000 N/mm², A=3×10²/4=75 mm²이다.",
+        "EA=200,000×75=15×10⁶ N으로 ③이다."
+      ],
+      "choiceNotes": [
+        "단면적을 25 mm²로 잘못 계산한 값이다.",
+        "단면적 또는 탄성계수 환산이 맞지 않는다.",
+        "원형 면적과 탄성계수의 곱이 15×10⁶ N이다.",
+        "면적 100 mm²를 원형 단면적으로 사용하면 안 된다."
+      ],
+      "memory": "EA는 힘 단위, EA/L은 힘/길이 단위이다.",
+      "mistake": "π=3이라는 문제 조건을 사용한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 5,
+      "answer": 3,
+      "unit": "정역학 · 핀 절점",
+      "summary": "AC는 수평부재여서 C점의 수직 평형은 BC의 수직성분이 담당한다. N_BC=4√3/(√3/2)=8 kN이므로 ③이다.",
+      "formula": "N_BC sin60°=4√3",
+      "symbols": "N_BC[kN]",
+      "steps": [
+        "AC는 수평부재여서 C점의 수직 평형은 BC의 수직성분이 담당한다.",
+        "N_BC=4√3/(√3/2)=8 kN이므로 ③이다."
+      ],
+      "choiceNotes": [
+        "수직하중을 4로 읽은 값이다.",
+        "4√3은 수직하중이며 경사부재력 자체가 아니다.",
+        "BC 축력의 수직성분을 취하면 주어진 하중과 같아진다.",
+        "8√3은 sin60°로 나누는 계산과 다르다."
+      ],
+      "memory": "경사부재의 힘은 축방향으로 작용한다.",
+      "mistake": "cos60°와 sin60°를 바꾸지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 6,
+      "answer": 2,
+      "unit": "보의 처짐 · 등분포하중",
+      "summary": "길이 L=2 m인 단순보 전 구간에 w=4 kN/m가 작용한다. 5×4×2⁴/384=5/6이므로 처짐은 (5/6)/EI, 정답 ②이다.",
+      "formula": "δ_max=5wL⁴/(384EI)",
+      "symbols": "w[kN/m], L[m], EI[kN·m²]",
+      "steps": [
+        "길이 L=2 m인 단순보 전 구간에 w=4 kN/m가 작용한다.",
+        "5×4×2⁴/384=5/6이므로 처짐은 (5/6)/EI, 정답 ②이다."
+      ],
+      "choiceNotes": [
+        "단순보 등분포하중의 계수와 다르다.",
+        "5/6 kN·m³/EI이다.",
+        "정확한 처짐의 두 배이다.",
+        "보 길이와 계수를 대입한 값이 아니다."
+      ],
+      "memory": "단순보 전 구간 등분포하중의 최대처짐 위치는 중앙이다.",
+      "mistake": "L⁴을 L³으로 바꾸지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 7,
+      "answer": 2,
+      "unit": "보의 전단력 · 내민보",
+      "summary": "좌우 내민부 하중은 각각 200 kN으로 대칭이므로 R_A=R_B=200 kN이다. C 왼쪽 외력의 합은 200−200=0으로 ②이다.",
+      "formula": "V_C=R_A−50×4",
+      "symbols": "힘[kN], 거리[m]",
+      "steps": [
+        "좌우 내민부 하중은 각각 200 kN으로 대칭이므로 R_A=R_B=200 kN이다.",
+        "C 왼쪽 외력의 합은 200−200=0으로 ②이다."
+      ],
+      "choiceNotes": [
+        "왼쪽 등분포하중만 합한 값이다.",
+        "왼쪽 반력과 내민부 하중이 상쇄된다.",
+        "부분 하중을 임의로 나누면 안 된다.",
+        "지점 반력만 고려한 값이다."
+      ],
+      "memory": "절단면 한쪽에 실제 작용하는 외력을 합한다.",
+      "mistake": "무하중 중앙 구간의 전단력은 일정하다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 8,
+      "answer": 3,
+      "unit": "정역학 · 분포하중의 합력",
+      "summary": "삼각형 분포하중의 합력은 삼각형 도심을 지난다. A에서 2×4/3=8/3 m이므로 ③이다.",
+      "formula": "x̄=2L/3",
+      "symbols": "x̄[m]: 하중이 0인 A점으로부터 거리",
+      "steps": [
+        "삼각형 분포하중의 합력은 삼각형 도심을 지난다.",
+        "A에서 2×4/3=8/3 m이므로 ③이다."
+      ],
+      "choiceNotes": [
+        "4/3 m은 최대하중 쪽 끝에서 잰 거리이다.",
+        "2 m는 직사각형 분포하중의 도심이다.",
+        "하중이 0인 끝에서 2L/3이다.",
+        "도심이 끝점에 위치하지 않는다."
+      ],
+      "memory": "삼각형 도심은 큰 쪽에서 L/3이다.",
+      "mistake": "거리의 기준점을 확인한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 9,
+      "answer": 1,
+      "unit": "트러스 · 영부재",
+      "summary": "H에서 AH와 HG가 일직선이고 외력이 없으므로 BH=0이다. C에서도 BC와 CD가 일직선이고 외력이 없어 CG=0이다. 따라서 ①이다.",
+      "formula": "무외력 절점에서 비공선 부재력=0",
+      "symbols": "BH·CG: 부재 명칭",
+      "steps": [
+        "H에서 AH와 HG가 일직선이고 외력이 없으므로 BH=0이다.",
+        "C에서도 BC와 CD가 일직선이고 외력이 없어 CG=0이다. 따라서 ①이다."
+      ],
+      "choiceNotes": [
+        "BH와 CG가 각각 영부재 조건에 해당한다.",
+        "CD와 DE는 하중 전달에 참여하므로 둘 다 영부재가 아니다.",
+        "AB는 지점 반력을 전달하므로 BH와 함께 묶을 수 없다.",
+        "BC·BG를 무외력 절점 규칙 없이 영부재로 판정할 수 없다."
+      ],
+      "memory": "무외력 3부재 절점에서 두 부재가 일직선이면 나머지는 영부재이다.",
+      "mistake": "G의 10 kN 외력을 누락하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 10,
+      "answer": 2,
+      "unit": "게르버보 · 내힌지",
+      "summary": "내힌지 C 오른쪽 CB 길이는 6 m이며 C에서 2 m 위치에 10 kN, 시계방향 4 kN·m가 작용한다. R_B=24/6=4 kN, C의 수직력은 10−4=6 kN이다. 따라서 ②이다.",
+      "formula": "ΣM_C=0: R_B×6=10×2+4",
+      "symbols": "R_B[kN], 모멘트[kN·m]",
+      "steps": [
+        "내힌지 C 오른쪽 CB 길이는 6 m이며 C에서 2 m 위치에 10 kN, 시계방향 4 kN·m가 작용한다.",
+        "R_B=24/6=4 kN, C의 수직력은 10−4=6 kN이다. 따라서 ②이다."
+      ],
+      "choiceNotes": [
+        "집중모멘트를 빠뜨려 단순 대칭 분담하면 틀린다.",
+        "힌지 오른쪽 자유물체의 평형에서 6 kN이다.",
+        "평형식의 거리와 모멘트를 재확인해야 한다.",
+        "10 kN 하중에서 B 반력 4 kN을 빼야 한다."
+      ],
+      "memory": "내힌지는 휨모멘트가 0이며 힘은 전달한다.",
+      "mistake": "5 m의 왼쪽 고정단 구간은 오른쪽 부분 평형에 넣지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 11,
+      "answer": 4,
+      "unit": "보의 응력 · 휨응력",
+      "summary": "전체 경간은 3+4+3=10 m, 전 구간 하중은 2 kN/m이므로 M_max=25 kN·m이다. Z=200×500²/6=8.333×10⁶ mm³, σ=25×10⁶/Z=3.0 MPa로 ④이다.",
+      "formula": "M_max=wL²/8, Z=bh²/6, σ=M/Z",
+      "symbols": "M[N·mm], Z[mm³], σ[MPa]",
+      "steps": [
+        "전체 경간은 3+4+3=10 m, 전 구간 하중은 2 kN/m이므로 M_max=25 kN·m이다.",
+        "Z=200×500²/6=8.333×10⁶ mm³, σ=25×10⁶/Z=3.0 MPa로 ④이다."
+      ],
+      "choiceNotes": [
+        "최대모멘트를 절반으로 계산한 값이다.",
+        "전체 경간 10 m를 반영한 결과가 아니다.",
+        "단면계수·경간 대입이 맞지 않는다.",
+        "M/Z로 계산하면 3.0 MPa이다."
+      ],
+      "memory": "직사각형 단면계수는 bh²/6이다.",
+      "mistake": "치수선의 중앙 4 m만 하중구간이라고 오해하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 12,
+      "answer": 4,
+      "unit": "전단력선도 · 분포하중",
+      "summary": "집중하중은 전단력의 불연속, 집중모멘트는 휨모멘트의 불연속을 만든다. ④의 삼각형 분포하중에서는 V가 구간별 2차 곡선이어야 하는데 직선으로 그렸으므로 옳지 않다.",
+      "formula": "dV/dx=−w(x)",
+      "symbols": "V: 전단력, w: 분포하중",
+      "steps": [
+        "집중하중은 전단력의 불연속, 집중모멘트는 휨모멘트의 불연속을 만든다.",
+        "④의 삼각형 분포하중에서는 V가 구간별 2차 곡선이어야 하는데 직선으로 그렸으므로 옳지 않다."
+      ],
+      "choiceNotes": [
+        "끝 집중하중과 고정단 사이에서 일정 전단력이 가능하다.",
+        "집중모멘트 자체는 전단력 점프를 만들지 않는다.",
+        "집중하중 위치에서 전단력이 점프하며 무하중 구간은 일정하다.",
+        "변하는 분포하중의 적분을 직선으로 나타낸 점이 잘못이다."
+      ],
+      "memory": "하중 차수가 1차 높아지면 전단력 차수도 1차 높아진다.",
+      "mistake": "④의 대칭 반력만 확인하고 곡선 형태를 놓치지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 13,
+      "answer": 2,
+      "unit": "보의 처짐 · 중첩과 비교",
+      "summary": "(가)는 중앙 집중하중 단순보이고, (나)는 고정단에서 L/2 위치에 하중을 받는 외팔보의 자유단 처짐이다. a=L/2를 대입하면 δ_나=5PL³/(48EI), 비는 5로 ②이다.",
+      "formula": "δ_가=PL³/(48EI), δ_나=Pa²(3L−a)/(6EI)",
+      "symbols": "a=L/2, δ[길이]",
+      "steps": [
+        "(가)는 중앙 집중하중 단순보이고, (나)는 고정단에서 L/2 위치에 하중을 받는 외팔보의 자유단 처짐이다.",
+        "a=L/2를 대입하면 δ_나=5PL³/(48EI), 비는 5로 ②이다."
+      ],
+      "choiceNotes": [
+        "하중 작용점 처짐과 자유단 처짐을 혼동한 값이다.",
+        "두 처짐식을 같은 L·EI 기준으로 비교하면 5이다.",
+        "공통 인자 PL³/EI를 소거한 계수가 다르다.",
+        "단순보와 외팔보의 계수를 그대로 곱하면 안 된다."
+      ],
+      "memory": "하중이 없는 외팔보 연장부도 회전 때문에 추가 처짐이 생긴다.",
+      "mistake": "외팔보의 하중 작용점 처짐 Pa³/3EI를 자유단 처짐으로 쓰지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 14,
+      "answer": 4,
+      "unit": "보의 전단응력 · 단면 비교",
+      "summary": "단면적과 전단력이 동일하므로 최대전단응력 계수만 비교한다. (3/2):(4/3)=9:8로 ④이다.",
+      "formula": "τ_rect=3V/(2A), τ_circle=4V/(3A)",
+      "symbols": "V와 A는 두 단면에서 동일",
+      "steps": [
+        "단면적과 전단력이 동일하므로 최대전단응력 계수만 비교한다.",
+        "(3/2):(4/3)=9:8로 ④이다."
+      ],
+      "choiceNotes": [
+        "두 단면의 계수와 일치하지 않는다.",
+        "최대전단응력 계수를 바꾸어 비교하면 안 된다.",
+        "정확한 비의 역수이다.",
+        "직사각형의 최대전단응력이 원형보다 9/8배 크다."
+      ],
+      "memory": "평균 전단응력 V/A와 최대값은 다르다.",
+      "mistake": "같은 폭·지름이 아니라 같은 단면적 조건이다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 15,
+      "answer": 2,
+      "unit": "정역학 · 내민보 반력",
+      "summary": "등분포하중 합력 2wL의 작용선은 A를 지나고, 집중하중 P의 A점 팔길이는 3L이다. A점 모멘트 평형에서 R_B=3P/2, 두 반력이 같으면 2wL−P/2=3P/2이므로 P=wL, ②이다.",
+      "formula": "R_B=3P/2, R_A=2wL−P/2",
+      "symbols": "P[kN], w[kN/m], L[m]",
+      "steps": [
+        "등분포하중 합력 2wL의 작용선은 A를 지나고, 집중하중 P의 A점 팔길이는 3L이다.",
+        "A점 모멘트 평형에서 R_B=3P/2, 두 반력이 같으면 2wL−P/2=3P/2이므로 P=wL, ②이다."
+      ],
+      "choiceNotes": [
+        "반력 같음 조건을 만족시키려면 두 배가 필요하다.",
+        "P=wL일 때 양쪽 반력이 각각 1.5wL이다.",
+        "반력 같음 조건에서 P가 두 배 과다하다.",
+        "전체 길이 4L를 등분포 구간으로 오해한 값이다."
+      ],
+      "memory": "분포하중 합력이 특정 지점을 지나면 그 점에 대한 모멘트가 0이다.",
+      "mistake": "분포하중은 왼쪽 2L 구간에만 작용한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 16,
+      "answer": 1,
+      "unit": "정역학 · 등가력계",
+      "summary": "힘 P를 오른쪽 끝으로 b만큼 옮기면 원래와 같은 외력 모멘트를 만들기 위한 우력이 필요하다. 그 크기는 Pb이며 ①이다.",
+      "formula": "M=P×b",
+      "symbols": "P: 힘, b: 원래 점과 옮긴 점 사이 거리",
+      "steps": [
+        "힘 P를 오른쪽 끝으로 b만큼 옮기면 원래와 같은 외력 모멘트를 만들기 위한 우력이 필요하다.",
+        "그 크기는 Pb이며 ①이다."
+      ],
+      "choiceNotes": [
+        "이동거리 b에 힘을 곱한 우력이다.",
+        "a는 왼쪽 지점으로부터의 위치이며 이동거리가 아니다.",
+        "전체 경간을 이동거리로 사용할 수 없다.",
+        "힘과 거리 차원의 우력과 단위가 맞지 않는다."
+      ],
+      "memory": "힘의 평행이동에는 이동거리×힘의 우력을 함께 준다.",
+      "mistake": "우력의 방향까지 원래 하중의 모멘트와 대조한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 17,
+      "answer": 3,
+      "unit": "부정정 보 · 연속보",
+      "summary": "동일한 두 경간에 등분포하중이 재하된 대칭 연속보이며 A·B의 모멘트는 0이다. 3연모멘트식에서 M_C=−8×5²/8=−25 kN·m이므로 크기는 25, ③이다.",
+      "formula": "M_C=−wL²/8",
+      "symbols": "각 경간 L=5 m, w=8 kN/m",
+      "steps": [
+        "동일한 두 경간에 등분포하중이 재하된 대칭 연속보이며 A·B의 모멘트는 0이다.",
+        "3연모멘트식에서 M_C=−8×5²/8=−25 kN·m이므로 크기는 25, ③이다."
+      ],
+      "choiceNotes": [
+        "단순보 공식·경간 적용이 맞지 않는다.",
+        "경간 제곱 항과 하중을 다시 확인해야 한다.",
+        "내부 지점의 부모멘트 크기는 25 kN·m이다.",
+        "전체 길이를 한 경간으로 쓰거나 부호를 생략해 잘못 계산하면 안 된다."
+      ],
+      "memory": "대칭 2경간 등분포하중의 내부 지점 모멘트는 −wL²/8이다.",
+      "mistake": "전체 길이 10 m를 식의 L로 대입하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 18,
+      "answer": 4,
+      "unit": "재료역학 · 모아원",
+      "summary": "모아원 중심은 평균 수직응력, 반경은 주응력 차의 절반이며 최대전단응력과 같다. ④는 역탄젠트 안에 불필요한 제곱근이 있어 주각식이 아니다. 정답은 ④이다.",
+      "formula": "tan(2θ_p)=2τ_xy/(σ_x−σ_y)",
+      "symbols": "θ_p: 주평면 각, R: 모아원 반경",
+      "steps": [
+        "모아원 중심은 평균 수직응력, 반경은 주응력 차의 절반이며 최대전단응력과 같다.",
+        "④는 역탄젠트 안에 불필요한 제곱근이 있어 주각식이 아니다. 정답은 ④이다."
+      ],
+      "choiceNotes": [
+        "모아원 중심의 좌표는 평균 수직응력과 0이다.",
+        "주응력은 중심에서 반경만큼 좌우로 떨어진다.",
+        "최대전단응력의 크기는 반경이다.",
+        "주각식의 비율에 제곱근을 씌운 부분이 잘못이다."
+      ],
+      "memory": "모아원 각도는 실제 면의 회전각의 두 배이다.",
+      "mistake": "atan 값의 사분면과 두 주면의 90° 차이를 확인한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 19,
+      "answer": 3,
+      "unit": "축력과 변형 · 온도 및 간극",
+      "summary": "자유 열팽창은 10⁻⁵×40×5,000=2 mm이다. 간극 1 mm를 뺀 1 mm가 탄성 압축변형이다. E=σL/(2−1)=30×5,000=1.5×10⁵ MPa, ③이다.",
+      "formula": "αΔT L−σL/E=gap",
+      "symbols": "L=5,000 mm, gap=1 mm, σ=30 MPa",
+      "steps": [
+        "자유 열팽창은 10⁻⁵×40×5,000=2 mm이다. 간극 1 mm를 뺀 1 mm가 탄성 압축변형이다.",
+        "E=σL/(2−1)=30×5,000=1.5×10⁵ MPa, ③이다."
+      ],
+      "choiceNotes": [
+        "탄성 압축변형을 1.5 mm로 잡은 값이다.",
+        "간극 조건을 반영한 변형률과 다르다.",
+        "압축변형률 0.0002에 대해 30 MPa/0.0002이다.",
+        "온도상승과 간극의 변형 적합조건을 재확인해야 한다."
+      ],
+      "memory": "자유팽창=간극+압축 탄성변형이다.",
+      "mistake": "간극이 닫히기 전에는 압축응력이 생기지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 20,
+      "answer": 3,
+      "unit": "압축재 · 두 방향 좌굴",
+      "summary": "(가)는 고정－힌지로 유효길이계수 약 0.7, (나)는 고정－자유로 2이다. h/b=2/0.7이므로 h=7×2/0.7=20 cm, ③이다.",
+      "formula": "I_y/(0.7L)²=I_x/(2L)²",
+      "symbols": "I_y=hb³/12, I_x=bh³/12, b=7 cm",
+      "steps": [
+        "(가)는 고정－힌지로 유효길이계수 약 0.7, (나)는 고정－자유로 2이다.",
+        "h/b=2/0.7이므로 h=7×2/0.7=20 cm, ③이다."
+      ],
+      "choiceNotes": [
+        "두 평면의 유효길이 조건이 같을 때에만 h=b이다.",
+        "유효길이계수 0.7을 빠뜨린 값이다.",
+        "단면 관성모멘트와 유효길이 제곱을 동시에 반영한다.",
+        "고정－고정 조건을 적용한 값으로 실제 구속조건과 다르다."
+      ],
+      "memory": "직사각형의 두 축 관성모멘트와 각 좌굴 평면을 연결한다.",
+      "mistake": "수평 구속이 있는 상단을 완전 자유단으로 보지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    }
+  ],
+  "local-2026-civil": [
+    {
+      "number": 1,
+      "answer": 2,
+      "unit": "콘크리트 재료 · 강도",
+      "summary": "동일한 재료·양생 등 비교 조건에서 물－시멘트비가 커지면 경화체의 모세관 공극이 증가한다. 압축강도가 증가한다는 ②가 반대로 서술되어 옳지 않다.",
+      "formula": "물－시멘트비 W/C와 강도는 일반적으로 반비례",
+      "symbols": "W: 물, C: 시멘트 질량",
+      "steps": [
+        "동일한 재료·양생 등 비교 조건에서 물－시멘트비가 커지면 경화체의 모세관 공극이 증가한다.",
+        "압축강도가 증가한다는 ②가 반대로 서술되어 옳지 않다."
+      ],
+      "choiceNotes": [
+        "콘크리트는 인장보다 압축에 강하다.",
+        "물－시멘트비 증가는 보통 압축강도 저하 요인이다.",
+        "충분한 수분·적정 온도에서 재령과 함께 강도가 발현된다.",
+        "빠른 재하속도는 측정 강도를 상대적으로 크게 할 수 있다."
+      ],
+      "memory": "물－시멘트비가 크면 공극이 늘어난다.",
+      "mistake": "재령 증가 효과는 적정 양생 조건에서 해석한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 2,
+      "answer": 3,
+      "unit": "설계 원리 · 강도감소계수",
+      "summary": "강도감소계수는 재료강도·해석·시공 편차 등 저항 측 불확실성을 반영한다. 하중 공칭값과 실제값의 편차는 하중계수 측 사항이므로 ③이다.",
+      "formula": "φR_n≥U",
+      "symbols": "φ: 저항의 불확실성, U: 계수하중에 의한 소요강도",
+      "steps": [
+        "강도감소계수는 재료강도·해석·시공 편차 등 저항 측 불확실성을 반영한다.",
+        "하중 공칭값과 실제값의 편차는 하중계수 측 사항이므로 ③이다."
+      ],
+      "choiceNotes": [
+        "재료강도 차이는 저항 측 불확실성이다.",
+        "강도 추정·해석의 편차도 저항 측이다.",
+        "하중의 편차는 주로 하중계수에 반영한다.",
+        "제작·시공 편차는 부재 저항에 영향을 준다."
+      ],
+      "memory": "하중계수는 작용, 강도감소계수는 저항을 다룬다.",
+      "mistake": "안전계수를 모두 같은 용도로 설명하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 3,
+      "answer": 4,
+      "unit": "철근콘크리트 · 복철근보",
+      "summary": "압축철근은 단면 강도·연성에 기여하고 스터럽 조립을 돕는다. 지속하중에 의한 추가 장기처짐을 감소시키므로 증가시킨다는 ④가 옳지 않다.",
+      "formula": "λ_Δ=ξ/(1+50ρ′)",
+      "symbols": "ρ′: 압축철근비, ξ: 시간경과계수",
+      "steps": [
+        "압축철근은 단면 강도·연성에 기여하고 스터럽 조립을 돕는다.",
+        "지속하중에 의한 추가 장기처짐을 감소시키므로 증가시킨다는 ④가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "압축철근은 연성 증진에 기여한다.",
+        "전단철근 조립의 지지점 역할을 한다.",
+        "압축력 분담으로 휨강도를 높일 수 있다.",
+        "압축철근이 증가하면 장기처짐 증폭계수는 작아진다."
+      ],
+      "memory": "압축철근비는 장기처짐 계수의 분모에 있다.",
+      "mistake": "강도 증가와 장기변형 감소를 혼동하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 4,
+      "answer": 3,
+      "unit": "PSC · 프리스트레스 손실",
+      "summary": "정착 활동·마찰·탄성수축은 긴장·정착 과정에서 발생하는 즉시손실로 분류한다. 시간 경과에 따른 긴장재 응력 감소인 릴랙세이션은 시간적 손실이므로 ③이다.",
+      "formula": "시간손실: 크리프·건조수축·긴장재 릴랙세이션",
+      "symbols": "릴랙세이션: 일정 변형률에서 응력이 감소하는 현상",
+      "steps": [
+        "정착 활동·마찰·탄성수축은 긴장·정착 과정에서 발생하는 즉시손실로 분류한다.",
+        "시간 경과에 따른 긴장재 응력 감소인 릴랙세이션은 시간적 손실이므로 ③이다."
+      ],
+      "choiceNotes": [
+        "정착장치 활동은 정착 시 즉시손실이다.",
+        "콘크리트 탄성수축은 즉시변형이다.",
+        "릴랙세이션은 시간에 의존하는 긴장재 응력 감소이다.",
+        "덕트 마찰은 긴장력 도입 때 생기는 손실이다."
+      ],
+      "memory": "즉시손실과 시간손실을 발생 시점으로 구분한다.",
+      "mistake": "릴랙세이션을 콘크리트 크리프와 같은 재료 현상으로 설명하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 5,
+      "answer": 4,
+      "unit": "PSC · 균열등급",
+      "summary": "사용하중에서 미리 압축한 인장연단 응력으로 PSC 휨부재의 균열등급을 구분한다. 주어진 응력은 완전균열등급 범위이므로 ④이다.",
+      "formula": "f_t>1.0√f_ck → 완전균열등급",
+      "symbols": "f_t·f_ck[MPa]",
+      "steps": [
+        "사용하중에서 미리 압축한 인장연단 응력으로 PSC 휨부재의 균열등급을 구분한다.",
+        "주어진 응력은 완전균열등급 범위이므로 ④이다."
+      ],
+      "choiceNotes": [
+        "비균열등급의 허용 인장응력 범위를 넘는다.",
+        "이 문제의 기준은 제시한 세 균열등급 체계를 사용한다.",
+        "부분균열등급의 상한을 넘은 조건이다.",
+        "1.0√f_ck를 초과하여 완전균열등급이다."
+      ],
+      "memory": "경계값의 등호 포함 방향까지 구분한다.",
+      "mistake": "출제 당시 기준으로 분류하며 현행 개정 전체 대조 완료로 보지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 6,
+      "answer": 2,
+      "unit": "철근콘크리트 · 근사해석",
+      "summary": "연속보·1방향 슬래브의 계수법은 정해진 경간과 재하 조건을 전제로 한다. 집중하중이 작용하는 경우를 일반 적용조건으로 서술한 ②가 옳지 않다.",
+      "formula": "근사해법: 2경간 이상·등분포하중·등단면 등",
+      "symbols": "정확한 적용은 출제 당시 설계기준의 조건을 함께 확인",
+      "steps": [
+        "연속보·1방향 슬래브의 계수법은 정해진 경간과 재하 조건을 전제로 한다.",
+        "집중하중이 작용하는 경우를 일반 적용조건으로 서술한 ②가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "2경간 이상은 근사 연속해석의 기본 조건이다.",
+        "이 근사법은 등분포하중을 전제로 하므로 집중하중 조건은 틀리다.",
+        "일정한 단면은 적용 조건에 부합한다.",
+        "활하중/고정하중 제한도 적용 조건이다."
+      ],
+      "memory": "근사계수는 정해진 하중 형태에서만 사용한다.",
+      "mistake": "경간 수만 맞으면 모든 재하에 적용할 수 있다고 생각하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 7,
+      "answer": 1,
+      "unit": "철근콘크리트 · T형보 유효폭",
+      "summary": "l_n/4=10,000/4=2,500, b_w+16t_f=400+1,600=2,000, 중심간격=3,000 mm이다. 최솟값 b=2,000 mm로 ①이다.",
+      "formula": "b=min(l_n/4, b_w+16t_f, 보 중심간격)",
+      "symbols": "모든 길이[mm]",
+      "steps": [
+        "l_n/4=10,000/4=2,500, b_w+16t_f=400+1,600=2,000, 중심간격=3,000 mm이다.",
+        "최솟값 b=2,000 mm로 ①이다."
+      ],
+      "choiceNotes": [
+        "복부폭과 플랜지 두께 제한이 지배한다.",
+        "경간 제한만 검토한 값이다.",
+        "중심간격만 검토한 값이다.",
+        "어느 제한의 최솟값에도 해당하지 않는다."
+      ],
+      "memory": "유효폭은 세 제한 중 가장 작은 값이다.",
+      "mistake": "두께 제한 16t_f에 복부폭 b_w를 더한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 8,
+      "answer": 4,
+      "unit": "정착 · 압축철근",
+      "summary": "출제 당시 압축 이형철근의 기본정착길이 식에서 제곱근 강도 항의 계수는 0.25이다. 따라서 C₁=0.25로 ④이다.",
+      "formula": "l_db=0.25d_b f_y/(λ√f_ck)≥0.043d_b f_y",
+      "symbols": "d_b[mm], 강도[MPa], λ: 경량콘크리트계수",
+      "steps": [
+        "출제 당시 압축 이형철근의 기본정착길이 식에서 제곱근 강도 항의 계수는 0.25이다.",
+        "따라서 C₁=0.25로 ④이다."
+      ],
+      "choiceNotes": [
+        "압축철근 기본식 계수보다 작다.",
+        "인장·압축의 식과 계수를 구분해야 한다.",
+        "해당 기본식의 계수가 아니다.",
+        "기본정착길이 계수는 0.25이다."
+      ],
+      "memory": "기본정착길이와 보정 후 최종 정착길이를 구분한다.",
+      "mistake": "별도 최솟값 항 0.043d_b f_y도 함께 만족해야 한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 9,
+      "answer": 4,
+      "unit": "철근콘크리트 · 변형률 적합",
+      "summary": "평면유지 가정에 의해 중립축 양쪽 변형률은 거리와 비례한다. ε_s=0.001×(560−200)/200=0.0018로 ④이다.",
+      "formula": "ε_s=ε_c(d−c)/c",
+      "symbols": "d=560 mm, c=200 mm",
+      "steps": [
+        "평면유지 가정에 의해 중립축 양쪽 변형률은 거리와 비례한다.",
+        "ε_s=0.001×(560−200)/200=0.0018로 ④이다."
+      ],
+      "choiceNotes": [
+        "인장측 거리 360 mm를 반영하지 않은 값이다.",
+        "단면의 유효깊이와 중립축을 다시 확인해야 한다.",
+        "중립축 아래 실제 거리를 잘못 읽은 값이다.",
+        "인장철근 변형률은 0.0018이다."
+      ],
+      "memory": "변형률 삼각형의 공통 높이는 중립축이다.",
+      "mistake": "560 mm를 전체 높이가 아닌 도면의 유효깊이로 읽는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 10,
+      "answer": 2,
+      "unit": "옹벽 · 부재 거동",
+      "summary": "부벽의 위치에 따라 토압에 대한 인장·압축측이 바뀌므로 유효 단면도 달라진다. 앞부벽·뒷부벽의 해석 단면을 뒤바꾼 ②가 옳지 않다.",
+      "formula": "앞부벽: 직사각형보, 뒷부벽: T형보",
+      "symbols": "T형 단면은 부벽과 전면벽의 압축측 일체 작용으로 판단",
+      "steps": [
+        "부벽의 위치에 따라 토압에 대한 인장·압축측이 바뀌므로 유효 단면도 달라진다.",
+        "앞부벽·뒷부벽의 해석 단면을 뒤바꾼 ②가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "부벽식 전면벽은 경계조건에 따라 3변 지지 2방향 슬래브로 해석할 수 있다.",
+        "앞부벽은 직사각형보, 뒷부벽은 T형보로 본다.",
+        "캔틸레버 옹벽의 저판을 접합부 고정 외팔판으로 볼 수 있다.",
+        "부벽 사이 저판을 고정 또는 연속 부재로 해석하는 설명이다."
+      ],
+      "memory": "부벽의 위치와 전면벽의 압축 플랜지 작용을 함께 본다.",
+      "mistake": "앞·뒤 명칭만 바꾸어 외우지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 11,
+      "answer": 1,
+      "unit": "철근콘크리트 · 균형단면",
+      "summary": "균형파괴에서는 콘크리트 극한변형과 인장철근 항복변형이 동시에 도달한다. c_b=530×0.0033/(0.0033+0.002)=330 mm, ①이다.",
+      "formula": "c_b=d ε_cu/(ε_cu+ε_y)",
+      "symbols": "d[mm], ε: 무차원",
+      "steps": [
+        "균형파괴에서는 콘크리트 극한변형과 인장철근 항복변형이 동시에 도달한다.",
+        "c_b=530×0.0033/(0.0033+0.002)=330 mm, ①이다."
+      ],
+      "choiceNotes": [
+        "변형률 적합으로 구한 중립축 깊이이다.",
+        "분모의 변형률 합을 다르게 적용하면 안 된다.",
+        "d와 변형률의 비를 정확하게 계산해야 한다.",
+        "등가응력블록 깊이 a와 중립축 c를 혼동하면 안 된다."
+      ],
+      "memory": "균형 중립축은 두 변형률의 합으로 나눈 비이다.",
+      "mistake": "이 문제에서 구하는 값은 a가 아니라 c이다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 12,
+      "answer": 2,
+      "unit": "철근콘크리트 · T형보 한계",
+      "summary": "응력블록 깊이 a가 플랜지 두께 h_f 이하이면 직사각형보로 해석할 수 있다. 한계 a=100 mm에서 A_s=0.85×20×1,000×100/400=4,250 mm²로 ②이다.",
+      "formula": "A_s,max=0.85 f_ck b h_f/f_y",
+      "symbols": "b=1,000 mm, h_f=100 mm, f_ck=20 MPa, f_y=400 MPa",
+      "steps": [
+        "응력블록 깊이 a가 플랜지 두께 h_f 이하이면 직사각형보로 해석할 수 있다.",
+        "한계 a=100 mm에서 A_s=0.85×20×1,000×100/400=4,250 mm²로 ②이다."
+      ],
+      "choiceNotes": [
+        "0.85 계수나 플랜지 폭 조건을 정확하게 적용해야 한다.",
+        "응력블록이 플랜지를 막 채울 때의 철근량이다.",
+        "주어진 응력블록 압축력과 맞지 않는다.",
+        "유효깊이 전체를 플랜지 두께로 쓰면 안 된다."
+      ],
+      "memory": "a=h_f가 직사각형 해석의 한계이다.",
+      "mistake": "중립축 c와 응력블록 깊이 a는 같은 값이 아니다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 13,
+      "answer": 1,
+      "unit": "철근콘크리트 · 전단철근 간격",
+      "summary": "강도에서 s≤150×400×400/200,000=120 mm이다. V_s=200 kN은 √25×200×400/3=133.3 kN보다 크다. 따라서 간격 제한 d/4=100 mm가 지배하며 ①이다.",
+      "formula": "s≤A_v f_yt d/V_s, 고전단 시 s≤d/4",
+      "symbols": "힘[N], 길이[mm], 응력[MPa]",
+      "steps": [
+        "강도에서 s≤150×400×400/200,000=120 mm이다. V_s=200 kN은 √25×200×400/3=133.3 kN보다 크다.",
+        "따라서 간격 제한 d/4=100 mm가 지배하며 ①이다."
+      ],
+      "choiceNotes": [
+        "강도 및 고전단 간격 제한의 최솟값이다.",
+        "보통 전단 간격 제한 d/2만 적용하면 안 된다.",
+        "강도식에서도 허용되지 않는 간격이다.",
+        "유효깊이를 간격으로 그대로 쓸 수 없다."
+      ],
+      "memory": "강도식과 상세 간격 제한을 모두 만족한다.",
+      "mistake": "계산된 120 mm만 보고 선택지에서 근사값을 고르지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 14,
+      "answer": 3,
+      "unit": "압축재 · 장주효과",
+      "summary": "좌변은 30이다. 주어진 +30 kN·m의 단부모멘트를 적용하면 30≤34−360/M₂이다. 360/M₂≤4이므로 M₂≥90 kN·m, 최소값은 ③이다.",
+      "formula": "kl_u/r≤34−12(M₁/M₂)",
+      "symbols": "k=1, l_u=3,000 mm, r=100 mm, M[kN·m]",
+      "steps": [
+        "좌변은 30이다. 주어진 +30 kN·m의 단부모멘트를 적용하면 30≤34−360/M₂이다.",
+        "360/M₂≤4이므로 M₂≥90 kN·m, 최소값은 ③이다."
+      ],
+      "choiceNotes": [
+        "34−12×30/50=26.8로 30보다 작다.",
+        "34−360/70≈28.86으로 조건을 만족하지 못한다.",
+        "90에서 우변이 30으로 한계에 해당한다.",
+        "조건은 만족하지만 최솟값이 아니다."
+      ],
+      "memory": "유효길이/회전반경과 모멘트비 조건을 함께 검토한다.",
+      "mistake": "양의 M₁ 조건을 임의로 음수로 바꾸지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 15,
+      "answer": 4,
+      "unit": "압축재 · 나선철근",
+      "summary": "순간격 25~75 mm, 끝단 추가 1.5회전 정착, 현장치기 지름 10 mm 이상을 구별한다. ④의 연장 범위 1.5배가 잘못이므로 정답 ④이다.",
+      "formula": "기둥머리 내 나선철근 연장: 기둥 지름/폭의 2배가 되는 곳까지",
+      "symbols": "나선철근 상세: 출제 당시 기준",
+      "steps": [
+        "순간격 25~75 mm, 끝단 추가 1.5회전 정착, 현장치기 지름 10 mm 이상을 구별한다.",
+        "④의 연장 범위 1.5배가 잘못이므로 정답 ④이다."
+      ],
+      "choiceNotes": [
+        "제시한 순간격 범위는 출제 기준에 부합한다.",
+        "1.5회전은 끝단 정착에 관한 값이다.",
+        "현장치기에서 나선철근 최소 지름 규정이다.",
+        "기둥머리 내 연장 범위를 끝단 정착의 1.5와 혼동했다."
+      ],
+      "memory": "1.5회전과 기둥머리 폭 2배는 서로 다른 상세이다.",
+      "mistake": "숫자 1.5가 등장한다고 두 조건을 같게 외우지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 16,
+      "answer": 3,
+      "unit": "기초 · 지반과 구조 설계",
+      "summary": "허용지지력에 대응하는 기초 밑면적과 말뚝 배치는 사용하중으로 검토하고, 기초판 부재 강도는 계수하중으로 설계한다. 둘을 계수하중으로 통일한 ③이 옳지 않다.",
+      "formula": "기초 면적·말뚝 배열: 사용하중 / 기초판 강도: 계수하중",
+      "symbols": "사용하중과 강도설계 하중 수준을 구별",
+      "steps": [
+        "허용지지력에 대응하는 기초 밑면적과 말뚝 배치는 사용하중으로 검토하고, 기초판 부재 강도는 계수하중으로 설계한다.",
+        "둘을 계수하중으로 통일한 ③이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "2방향 직사각형 기초의 장변방향 철근은 전체 폭에 균등 배치한다.",
+        "콘크리트 기둥의 휨 위험단면은 기둥 외면이다.",
+        "지반의 허용지지력 검토와 기초판 강도설계의 하중 수준을 혼동했다.",
+        "직접기초 150 mm·말뚝기초 300 mm의 최소 깊이 규정이다."
+      ],
+      "memory": "지반 검토와 구조 강도 검토의 하중 수준을 나눈다.",
+      "mistake": "허용지지력에 계수하중을 그대로 대입하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 17,
+      "answer": 2,
+      "unit": "정착·이음 · 압축철근",
+      "summary": "저강도 콘크리트의 압축 겹침이음은 부착 성능 저하를 고려해 길이를 증가시킨다. 증가량은 1/3이며 1/2로 서술한 ②가 옳지 않다.",
+      "formula": "f_ck<21 MPa 시 압축 겹침이음길이 1/3 증가",
+      "symbols": "l_d[mm]: 정착길이",
+      "steps": [
+        "저강도 콘크리트의 압축 겹침이음은 부착 성능 저하를 고려해 길이를 증가시킨다.",
+        "증가량은 1/3이며 1/2로 서술한 ②가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "A급 인장 이음은 1.0l_d 및 300 mm 최솟값을 만족한다.",
+        "저강도 압축 이음의 증가 비율을 잘못 제시했다.",
+        "상이한 철근의 인장 이음은 두 길이 중 큰 값을 적용한다.",
+        "A급의 여유 철근량과 같은 구간 이음 철근량 조건을 제시했다."
+      ],
+      "memory": "기본 이음길이에 증가비를 더해 최종값을 구한다.",
+      "mistake": "1/3 증가를 기본 길이의 1/3만 사용한다는 뜻으로 읽지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 18,
+      "answer": 1,
+      "unit": "강구조 · 블록전단",
+      "summary": "전단 경로 길이는 50+80+80+80=290 mm이다. 끝 구멍은 반 개를 공제한다. A_nv=(290−3.5×22)×10=2,130 mm²로 ①이다.",
+      "formula": "A_nv=[L_v−(n−0.5)d_h]t",
+      "symbols": "L_v=290 mm, n=4, d_h=22 mm, t=10 mm",
+      "steps": [
+        "전단 경로 길이는 50+80+80+80=290 mm이다. 끝 구멍은 반 개를 공제한다.",
+        "A_nv=(290−3.5×22)×10=2,130 mm²로 ①이다."
+      ],
+      "choiceNotes": [
+        "전단 순길이 213 mm에 두께 10 mm를 곱한 값이다.",
+        "구멍 직경 또는 반 개 공제를 잘못 적용한 값이다.",
+        "실제 구멍 직경 22 mm를 사용해야 한다.",
+        "전단 경로와 구멍 공제 개수를 다시 확인해야 한다."
+      ],
+      "memory": "블록전단 경계 끝의 구멍은 경로상 반 개이다.",
+      "mistake": "인장 파단면의 순단면적과 섞지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 19,
+      "answer": 4,
+      "unit": "강구조 · 엇모 볼트 순폭",
+      "summary": "ㄱ형강을 전개한 단면에서 가능한 직선 및 엇모 파단 경로를 비교한다. 엇모 경로의 순폭은 190−2×25+100²/(4×100)=165 mm이며 직선 경로와 비교한 지배값도 165 mm이다. 따라서 ④이다.",
+      "formula": "w_n=w_g−Σd_h+Σs²/(4g)",
+      "symbols": "w_g·s·g·d_h[mm]: 전개 폭·종방향 피치·게이지·구멍지름",
+      "steps": [
+        "ㄱ형강을 전개한 단면에서 가능한 직선 및 엇모 파단 경로를 비교한다.",
+        "엇모 경로의 순폭은 190−2×25+100²/(4×100)=165 mm이며 직선 경로와 비교한 지배값도 165 mm이다. 따라서 ④이다."
+      ],
+      "choiceNotes": [
+        "구멍 공제만 하고 엇모 보정을 빠뜨린 값보다도 작아 실제 경로와 다르다.",
+        "두께와 전개 게이지 반영을 다시 확인해야 한다.",
+        "엇모 보정항은 15가 아니라 25 mm이다.",
+        "구멍 두 개 공제와 엇모 보정항을 반영한 순폭이다."
+      ],
+      "memory": "순폭은 가능한 파단 경로별로 계산한 뒤 최솟값을 고른다.",
+      "mistake": "ㄱ형강 두 면의 게이지를 전개할 때 두께의 중복을 확인한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 20,
+      "answer": 3,
+      "unit": "PSC · 편심 프리스트레스",
+      "summary": "M_p =400×0.3=120 kN·m, ③이다.",
+      "formula": "M_p=Pe",
+      "symbols": "P[kN], e[m]",
+      "steps": [
+        "지간 중앙의 프리스트레스에 의한 휨모멘트는 축력 P의 편심모멘트이다.",
+        "e=300 mm=0.3 m이므로 ",
+        "M_p",
+        "=400×0.3=120 kN·m, ③이다."
+      ],
+      "choiceNotes": [
+        "편심을 실제보다 작게 반영한 값이다.",
+        "P와 e의 곱과 일치하지 않는다.",
+        "편심력의 모멘트 크기 120 kN·m이다.",
+        "힘·거리 곱에 별도 계수를 곱할 근거가 없다."
+      ],
+      "memory": "꺾인 긴장재도 해당 단면의 편심모멘트는 Pe이다.",
+      "mistake": "자중과 손실이 없다는 조건을 유지한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    }
+  ],
+  "national-2024-mechanics": [
+    {
+      "number": 1,
+      "answer": 2,
+      "unit": "정역학 · 케이블 평형",
+      "summary": "케이블의 수직성분이 부양력 120 kN과 평형을 이룬다. T=120/(√3/2)=240/√3 kN으로 ②이다.",
+      "formula": "T sin60°=120",
+      "symbols": "T[kN]",
+      "steps": [
+        "케이블의 수직성분이 부양력 120 kN과 평형을 이룬다.",
+        "T=120/(√3/2)=240/√3 kN으로 ②이다."
+      ],
+      "choiceNotes": [
+        "수직성분을 구하는 대신 √3을 곱하면 안 된다.",
+        "케이블 각도를 반영한 장력이다.",
+        "sin60°의 분자 2를 빠뜨린 값이다.",
+        "장력의 수직성분이 부양력보다 과대해진다."
+      ],
+      "memory": "케이블은 인장 방향으로만 작용한다.",
+      "mistake": "수평풍하중의 크기를 먼저 구할 필요는 없다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 2,
+      "answer": 4,
+      "unit": "압축재 · 오일러 좌굴",
+      "summary": "(a)는 양단 힌지, (b)는 양단 고정으로 유효길이가 절반이 된다. P_b=100×(1/0.5)²=400 kN, ④이다.",
+      "formula": "P_cr=π²EI/(KL)²",
+      "symbols": "K_a=1, K_b=0.5",
+      "steps": [
+        "(a)는 양단 힌지, (b)는 양단 고정으로 유효길이가 절반이 된다.",
+        "P_b=100×(1/0.5)²=400 kN, ④이다."
+      ],
+      "choiceNotes": [
+        "유효길이 변화의 역수를 잘못 취했다.",
+        "유효길이의 제곱이 아니라 길이비만 적용한 값이다.",
+        "유효길이계수 0.5의 제곱비와 다르다.",
+        "고정－고정의 좌굴하중은 같은 핀－핀 기둥의 네 배이다."
+      ],
+      "memory": "좌굴하중은 유효길이 제곱에 반비례한다.",
+      "mistake": "단면·재료·실제 길이가 같다는 조건을 유지한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 3,
+      "answer": 2,
+      "unit": "재료역학 · 주응력",
+      "summary": "평균 수직응력은 10 MPa이고 두 수직응력이 같아 모아원 반경은 전단응력 5 MPa이다. 주응력은 15·5 MPa, 최대전단응력은 5 MPa로 ②이다.",
+      "formula": "σ₁,₂=(σ_x+σ_y)/2±R, R=√[((σ_x−σ_y)/2)²+τ_xy²]",
+      "symbols": "σ_x=σ_y=10 MPa, τ_xy=5 MPa",
+      "steps": [
+        "평균 수직응력은 10 MPa이고 두 수직응력이 같아 모아원 반경은 전단응력 5 MPa이다.",
+        "주응력은 15·5 MPa, 최대전단응력은 5 MPa로 ②이다."
+      ],
+      "choiceNotes": [
+        "주응력은 맞지만 반경에 불필요한 √5가 붙었다.",
+        "평균±반경과 최대전단응력을 모두 맞게 제시했다.",
+        "평균응력을 최대주응력으로 잘못 썼다.",
+        "최대주응력은 10이 아니라 15 MPa이다."
+      ],
+      "memory": "두 수직응력이 같으면 반경은 |τ_xy|이다.",
+      "mistake": "모아원 반경식의 수직응력 차와 합을 바꾸지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 4,
+      "answer": 3,
+      "unit": "게르버보 · 힌지 전달력",
+      "summary": "V_D =0.5P, ③이다.",
+      "formula": "R_BC,left=R_BC,right=P/2",
+      "symbols": "부호가 아닌 전단력의 크기를 묻는다",
+      "steps": [
+        "B·C 두 힌지 사이의 매달린 경간에 하중 P가 중앙 재하된다.",
+        "각 힌지는 P/2를 양쪽 고정부로 전달하므로 ",
+        "V_A",
+        "=",
+        "V_D",
+        "=0.5P, ③이다."
+      ],
+      "choiceNotes": [
+        "가운데 경간 하중이 비대칭 분배된다는 근거가 없다.",
+        "전체 고정단 간 거리로 단순 분배하면 내힌지 조건을 놓친다.",
+        "힌지 사이 경간을 먼저 떼어내면 양쪽 P/2이다.",
+        "힌지 사이 대칭 재하를 반영하지 못한다."
+      ],
+      "memory": "매달린 경간부터 자유물체도로 분리한다.",
+      "mistake": "양쪽 고정단 구간의 길이가 달라도 힌지 전달력은 중앙 재하로 결정된다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 5,
+      "answer": 3,
+      "unit": "보의 처짐 · 외팔보",
+      "summary": "집중하중 외팔보 자유단 처짐은 PL³/3EI, 단부모멘트 외팔보 처짐은 ML²/2EI이다. 두 처짐을 같게 놓으면 P=3M/(2L)로 ③이다.",
+      "formula": "PL³/(3EI)=ML²/(2EI)",
+      "symbols": "P[힘], M[힘·길이]",
+      "steps": [
+        "집중하중 외팔보 자유단 처짐은 PL³/3EI, 단부모멘트 외팔보 처짐은 ML²/2EI이다.",
+        "두 처짐을 같게 놓으면 P=3M/(2L)로 ③이다."
+      ],
+      "choiceNotes": [
+        "두 처짐식의 계수 비가 반대로 적용되었다.",
+        "하중과 모멘트의 단위 관계만 맞고 계수가 다르다.",
+        "두 식의 공통 EI와 L²를 소거한 결과이다.",
+        "정확한 계수 3/2와 다르다."
+      ],
+      "memory": "처짐 비교는 먼저 공통 강성을 소거한다.",
+      "mistake": "단부모멘트에 대한 회전각 ML/EI를 처짐으로 사용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 6,
+      "answer": 2,
+      "unit": "보의 내력 · 모멘트선도",
+      "summary": "2차 곡선 모멘트 구간은 등분포하중에 대응하지만 F~G의 직선 구간에는 분포하중이 없다. A~G 전체에 등분포하중이 작용한다는 ②가 옳지 않다.",
+      "formula": "dM/dx=V, d²M/dx²=−w",
+      "symbols": "M: 휨모멘트, V: 전단력, w: 분포하중",
+      "steps": [
+        "2차 곡선 모멘트 구간은 등분포하중에 대응하지만 F~G의 직선 구간에는 분포하중이 없다.",
+        "A~G 전체에 등분포하중이 작용한다는 ②가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "곡률 부호와 모멘트 부호가 제시한 변곡·처짐 형태를 설명한다.",
+        "구간별 곡선 차수를 구분하지 않고 전 구간에 같은 하중을 가정했다.",
+        "D의 휨모멘트 불연속은 집중 우력에 대응한다.",
+        "G의 전단력 변화를 만드는 끝 집중하중을 해석할 수 있다."
+      ],
+      "memory": "모멘트선도의 1차 미분은 전단력, 2차 미분은 하중이다.",
+      "mistake": "집중모멘트와 집중하중이 만드는 불연속을 구분한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 7,
+      "answer": 3,
+      "unit": "단면 성질 · 회전과 단면계수",
+      "summary": "정사각형 도심의 두 주축 관성모멘트가 같아 45° 회전해도 I가 같다. 회전 단면의 최외단 거리 c가 커져 Z_b가 작아지므로 I_a=I_b, Z_a>Z_b인 ③이다.",
+      "formula": "I_a=I_b=h⁴/12, Z=I/c",
+      "symbols": "c_a=h/2, c_b=h/√2",
+      "steps": [
+        "정사각형 도심의 두 주축 관성모멘트가 같아 45° 회전해도 I가 같다.",
+        "회전 단면의 최외단 거리 c가 커져 Z_b가 작아지므로 I_a=I_b, Z_a>Z_b인 ③이다."
+      ],
+      "choiceNotes": [
+        "I는 같지만 최외단 거리가 달라 Z는 같지 않다.",
+        "정사각형의 도심 관성모멘트 회전 불변성을 놓쳤다.",
+        "I의 불변성과 c의 증가를 모두 반영했다.",
+        "Z는 같지 않으며 I도 작아지지 않는다."
+      ],
+      "memory": "단면계수는 관성모멘트뿐 아니라 최외단 거리로 결정된다.",
+      "mistake": "마름모 형상을 보고 I가 무조건 감소한다고 생각하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 8,
+      "answer": 2,
+      "unit": "축력과 변형 · 강체보와 케이블",
+      "summary": "A점 모멘트 평형에서 케이블 수직성분은 24 kN, 3:4:5 경사이므로 T=40 kN이고 케이블 길이는 5 m이다. ΔL=40×5/(0.1×200,000)=0.01 m=10 mm, ②이다.",
+      "formula": "T=(16×6/4)×5/3, ΔL=TL/(AE)",
+      "symbols": "T[kN], L[m], A[m²], E[kN/m²]",
+      "steps": [
+        "A점 모멘트 평형에서 케이블 수직성분은 24 kN, 3:4:5 경사이므로 T=40 kN이고 케이블 길이는 5 m이다.",
+        "ΔL=40×5/(0.1×200,000)=0.01 m=10 mm, ②이다."
+      ],
+      "choiceNotes": [
+        "경사길이와 축력을 반영한 변형의 절반이다.",
+        "케이블 축방향 길이 변형량이다.",
+        "보 끝 변위와 케이블 변형량을 혼동할 수 있다.",
+        "케이블 수직성분을 다시 기하 변환하면 이 값이 되지 않는다."
+      ],
+      "memory": "강체보 평형으로 케이블력을 먼저 구한다.",
+      "mistake": "kN·m 단위 계산 결과를 mm로 환산한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 9,
+      "answer": 4,
+      "unit": "축력과 변형 · 열변형",
+      "summary": "열변형률은 20×10⁻⁶×(−30)=−600×10⁻⁶이다. 기계적 변형률은 2400×10⁻⁶−(−600×10⁻⁶)=0.003, σ=300 MPa로 ④이다.",
+      "formula": "ε_total=σ/E+αΔT",
+      "symbols": "E=100,000 MPa, α=20×10⁻⁶/°C",
+      "steps": [
+        "열변형률은 20×10⁻⁶×(−30)=−600×10⁻⁶이다.",
+        "기계적 변형률은 2400×10⁻⁶−(−600×10⁻⁶)=0.003, σ=300 MPa로 ④이다."
+      ],
+      "choiceNotes": [
+        "측정변형률과 온도변형의 차를 잘못 구한 값이다.",
+        "온도변형률을 더해 상쇄하는 부호가 잘못되었다.",
+        "온도효과를 무시한 값이다.",
+        "온도수축을 뺀 기계적 인장변형으로 300 MPa이다."
+      ],
+      "memory": "스트레인 게이지의 전체 변형에서 열변형을 제거한다.",
+      "mistake": "온도 감소의 음의 부호를 유지한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 10,
+      "answer": 1,
+      "unit": "정역학 · 마찰과 도르래",
+      "summary": "이상 도르래의 케이블 장력은 P이다. 물체에 수평 0.8P, 위쪽 0.6P가 작용한다. 0.8P=0.5(55−0.6P)이므로 1.1P=27.5, P=25 kN으로 ①이다.",
+      "formula": "(4/5)P=μ[W−(3/5)P]",
+      "symbols": "P·W[kN], μ=0.5",
+      "steps": [
+        "이상 도르래의 케이블 장력은 P이다. 물체에 수평 0.8P, 위쪽 0.6P가 작용한다.",
+        "0.8P=0.5(55−0.6P)이므로 1.1P=27.5, P=25 kN으로 ①이다."
+      ],
+      "choiceNotes": [
+        "수직항력 감소와 수평 평형을 함께 만족한다.",
+        "최대정지마찰 조건을 만족하지 않는다.",
+        "N=55로 고정해 계산하면 실제 평형과 다르다.",
+        "수평성분만 보고 수직 들림 성분을 무시하면 안 된다."
+      ],
+      "memory": "케이블이 위로 당기면 마찰 한계도 감소한다.",
+      "mistake": "도르래와 케이블의 마찰·질량이 없다는 조건을 사용한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 11,
+      "answer": 3,
+      "unit": "재료역학 · 횡변형 구속",
+      "summary": "ε_y =(1−0.2²)×50/200,000=0.00024=0.24×10⁻³, ③이다.",
+      "formula": "ε_x=(σ_x−νσ_y)/E=0, ε_y=−(1−ν²)50/E",
+      "symbols": "E=200,000 MPa, ν=0.2",
+      "steps": [
+        "x방향 구속으로 σ_x=νσ_y가 된다.",
+        "",
+        "ε_y",
+        "=(1−0.2²)×50/200,000=0.00024=0.24×10⁻³, ③이다."
+      ],
+      "choiceNotes": [
+        "구속에 의한 포아송 효과와 다르다.",
+        "ν를 선형으로 보정하는 방식은 맞지 않는다.",
+        "횡방향 구속을 반영한 수축변형률 크기이다.",
+        "수축을 더 증가시키는 보정은 맞지 않는다."
+      ],
+      "memory": "구속 조건은 변형률을 0으로 놓아 응력으로 환산한다.",
+      "mistake": "σ_x=0이 아니라 ε_x=0이다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 12,
+      "answer": 3,
+      "unit": "부정정 구조 · 케이블 적합조건",
+      "summary": "강체보가 A를 중심으로 회전하므로 C변위는 B의 두 배이다. 케이블 길이는 B가 2 m, C가 4 m여서 두 장력은 같다. 5T_B+10T_C=10×10에서 T_B=T_C=20/3 kN, R_A=10−40/3=−10/3 kN이다. 아래 방향 ③이다.",
+      "formula": "δ_C=2δ_B, T_B=(EA/2)δ_B, T_C=(EA/4)δ_C",
+      "symbols": "변형[길이], 힘[kN]",
+      "steps": [
+        "강체보가 A를 중심으로 회전하므로 C변위는 B의 두 배이다. 케이블 길이는 B가 2 m, C가 4 m여서 두 장력은 같다.",
+        "5T_B+10T_C=10×10에서 T_B=T_C=20/3 kN, R_A=10−40/3=−10/3 kN이다. 아래 방향 ③이다."
+      ],
+      "choiceNotes": [
+        "반력 크기는 케이블력 20/3과 다르다.",
+        "크기·방향을 모두 잘못 제시했다.",
+        "수직력 평형에서 아래쪽 10/3 kN이다.",
+        "크기는 맞지만 방향은 아래쪽이다."
+      ],
+      "memory": "길이비와 강체 회전 변위비가 상쇄되어 장력이 같아진다.",
+      "mistake": "반력이 항상 위쪽이라는 가정을 하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 13,
+      "answer": 4,
+      "unit": "영향선 · 바닥틀과 거더",
+      "summary": "거더 D~E 구간의 양쪽에 단위하중이 있을 때의 부호와 지점 A·F에서 0인 조건을 구한다. 바닥틀은 패널점으로 하중을 전달하므로 D~E 사이 영향선은 두 절점값을 직선으로 잇는다. 이 조건을 만족하는 ④이다.",
+      "formula": "V_DE=R_A−ΣP_left",
+      "symbols": "영향선은 단위 이동하중에 대한 전단력",
+      "steps": [
+        "거더 D~E 구간의 양쪽에 단위하중이 있을 때의 부호와 지점 A·F에서 0인 조건을 구한다.",
+        "바닥틀은 패널점으로 하중을 전달하므로 D~E 사이 영향선은 두 절점값을 직선으로 잇는다. 이 조건을 만족하는 ④이다."
+      ],
+      "choiceNotes": [
+        "A~D에서 하중의 반대쪽 반력 효과가 빠져 있다.",
+        "패널 D~E의 하중 전달 보간을 반영하지 못한다.",
+        "전 구간 양의 영향선은 전단력이 아닌 모멘트 영향선 형태이다.",
+        "D 왼쪽 음·E 오른쪽 양의 절점값을 패널 사이 직선으로 연결한다."
+      ],
+      "memory": "바닥틀이 있으면 패널 내부에서는 절점 영향값을 보간한다.",
+      "mistake": "거더에 직접 재하한 단위하중의 수직 점프를 그대로 적용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 14,
+      "answer": 1,
+      "unit": "소성해석 · 붕괴하중",
+      "summary": "단순보는 중앙에 소성힌지 하나가 생기면 기구가 된다. 최대모멘트 w_uL²/8=M_p에서 w_u=8M_p/L², ①이다.",
+      "formula": "w_u L²/8=M_p",
+      "symbols": "M_p[힘·길이], w_u[힘/길이]",
+      "steps": [
+        "단순보는 중앙에 소성힌지 하나가 생기면 기구가 된다.",
+        "최대모멘트 w_uL²/8=M_p에서 w_u=8M_p/L², ①이다."
+      ],
+      "choiceNotes": [
+        "단순보 중앙의 소성모멘트 조건과 일치한다.",
+        "같은 하중에서 최대모멘트가 M_p의 절반뿐이다.",
+        "붕괴에 필요한 최대모멘트보다 작다.",
+        "소성모멘트에 도달하지 못하는 하중이다."
+      ],
+      "memory": "정정 단순보는 최대모멘트 단면의 첫 소성힌지가 붕괴이다.",
+      "mistake": "양단고정보의 추가 소성힌지 개수를 적용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 15,
+      "answer": 4,
+      "unit": "스프링 · 강체보의 평형과 적합",
+      "summary": "A점 모멘트에서 R_B×3=900×1이므로 R_B=300 N, R_A=600 N이다. 수평 유지로 두 스프링 변위가 같아 k_B=(300/600)×5=2.5 kN/m, ④이다.",
+      "formula": "R_A=600 N, R_B=300 N, R_A/k_A=R_B/k_B",
+      "symbols": "k[N/m] 또는 [kN/m]",
+      "steps": [
+        "A점 모멘트에서 R_B×3=900×1이므로 R_B=300 N, R_A=600 N이다.",
+        "수평 유지로 두 스프링 변위가 같아 k_B=(300/600)×5=2.5 kN/m, ④이다."
+      ],
+      "choiceNotes": [
+        "스프링 힘의 비가 도면 거리비와 맞지 않는다.",
+        "수평 유지의 동일 처짐 조건을 만족하지 않는다.",
+        "정확한 반력비 1/2을 적용한 값이 아니다.",
+        "강성이 반력이 작은 쪽에서 절반이다."
+      ],
+      "memory": "수평 유지이면 양 지점의 변위가 같다.",
+      "mistake": "동일 강성이라는 조건이 아니라 A의 강성만 주어졌다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 16,
+      "answer": 1,
+      "unit": "보의 전단응력 · 단면 비교",
+      "summary": "두 단면의 면적은 같지 않으므로 각 면적을 별도로 대입한다. 비는 (3/2)/(16/(3π))=9π/32, ①이다.",
+      "formula": "τ_square=3V/(2a²), τ_circle=16V/(3πa²)",
+      "symbols": "정사각형 한 변=원 지름=a",
+      "steps": [
+        "두 단면의 면적은 같지 않으므로 각 면적을 별도로 대입한다.",
+        "비는 (3/2)/(16/(3π))=9π/32, ①이다."
+      ],
+      "choiceNotes": [
+        "각 단면 면적과 최대전단 계수를 모두 반영한다.",
+        "최대전단 계수 차이를 빠뜨린 값이다.",
+        "정확한 계수 9/32와 다르다.",
+        "동일 지름·변 길이 조건의 결과가 아니다."
+      ],
+      "memory": "같은 a라도 정사각형 면적과 원 면적은 다르다.",
+      "mistake": "평균응력 비만으로 답을 고르지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 17,
+      "answer": 3,
+      "unit": "보의 곡률 · 탄성계수",
+      "summary": "정사각형 단면 I=833.333 mm⁴이다. E=50,000×4,000/833.333=240,000 MPa=240 GPa로 ③이다.",
+      "formula": "1/ρ=M/(EI), E=Mρ/I",
+      "symbols": "M=50,000 N·mm, ρ=4,000 mm, I=10⁴/12 mm⁴",
+      "steps": [
+        "정사각형 단면 I=833.333 mm⁴이다.",
+        "E=50,000×4,000/833.333=240,000 MPa=240 GPa로 ③이다."
+      ],
+      "choiceNotes": [
+        "Mρ/I를 대입한 값보다 작다.",
+        "단위 환산과 관성모멘트를 다시 확인해야 한다.",
+        "정확한 값은 240 GPa이다.",
+        "Mρ/I를 대입한 값보다 크다."
+      ],
+      "memory": "곡률은 반경의 역수이다.",
+      "mistake": "50 N·m를 50 N·mm로 쓰지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 18,
+      "answer": 4,
+      "unit": "트러스 · 절점법",
+      "summary": "전체 평형에서 A와 D의 수직반력은 각각 5 kN이다. A절점에서 AB는 5√2 kN 압축이다. B절점의 AB 수평성분 5 kN을 상쇄하려면 BC 수평성분은 −5 kN이므로 BC=−5√2 kN, ④이다.",
+      "formula": "N_BC=−5√2 kN",
+      "symbols": "인장을 양(+)으로 가정",
+      "steps": [
+        "전체 평형에서 A와 D의 수직반력은 각각 5 kN이다. A절점에서 AB는 5√2 kN 압축이다.",
+        "B절점의 AB 수평성분 5 kN을 상쇄하려면 BC 수평성분은 −5 kN이므로 BC=−5√2 kN, ④이다."
+      ],
+      "choiceNotes": [
+        "경사부재력은 수평성분 5 kN보다 크다.",
+        "압축 방향은 맞지만 √2 계수가 빠졌다.",
+        "크기는 맞지만 부호는 압축이다.",
+        "절점 수평 평형과 경사각 45°를 반영한 압축력이다."
+      ],
+      "memory": "절점법은 전체 지점반력을 먼저 구하면 단순해진다.",
+      "mistake": "삼각형 도형만 보고 하중을 임의로 절반 분배하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 19,
+      "answer": 2,
+      "unit": "보의 처짐 · 중앙 집중하중",
+      "summary": "P=8, L=6, EI=1,200을 대입한다. θ_A=8×36/(16×1,200)=0.015 rad, δ_C=8×216/(48×1,200)=0.03 m로 ②이다.",
+      "formula": "θ_A=PL²/(16EI), δ_C=PL³/(48EI)",
+      "symbols": "P[kN], L[m], EI[kN·m²]",
+      "steps": [
+        "P=8, L=6, EI=1,200을 대입한다.",
+        "θ_A=8×36/(16×1,200)=0.015 rad, δ_C=8×216/(48×1,200)=0.03 m로 ②이다."
+      ],
+      "choiceNotes": [
+        "회전각은 맞지만 중앙 처짐이 작다.",
+        "두 표준식에 정확하게 대입한 값이다.",
+        "중앙 처짐은 맞지만 지점 회전각이 작다.",
+        "두 값 모두 표준식과 다르다."
+      ],
+      "memory": "회전각에는 L², 처짐에는 L³이 들어간다.",
+      "mistake": "표의 열 순서 θ_A·δ_C를 확인한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 20,
+      "answer": 1,
+      "unit": "보의 전단응력 · 접착면",
+      "summary": "대칭 재하로 지점 전단력은 P/2=4,500 N이다. 접착면 바깥 한 판의 도심은 전체 중립축에서 t만큼 떨어져 Q=50t²이다. τ=40/t=5에서 t=8 mm로 ①이다.",
+      "formula": "τ=VQ/(Ib), I=50(3t)³/12, Q=50t²",
+      "symbols": "V=4,500 N, 폭 b=50 mm, τ=5 MPa",
+      "steps": [
+        "대칭 재하로 지점 전단력은 P/2=4,500 N이다. 접착면 바깥 한 판의 도심은 전체 중립축에서 t만큼 떨어져 Q=50t²이다.",
+        "τ=40/t=5에서 t=8 mm로 ①이다."
+      ],
+      "choiceNotes": [
+        "접착면의 정적모멘트와 전체 관성모멘트를 적용한 두께이다.",
+        "전체 하중을 전단력으로 사용하면 두 배가 된다.",
+        "판 세 장의 총깊이와 한 장 두께를 혼동한 값이다.",
+        "전단공식의 폭·관성모멘트를 재확인해야 한다."
+      ],
+      "memory": "접착면 전단은 해당 면 바깥 부분의 Q를 사용한다.",
+      "mistake": "최대전단응력 3V/2A를 접착면에 그대로 쓰지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    }
+  ],
+  "national-2024-civil": [
+    {
+      "number": 1,
+      "answer": 4,
+      "unit": "철근콘크리트 · 인장지배",
+      "summary": "인장지배단면에서는 압축부 콘크리트가 먼저 취성 파괴하기 전에 철근이 항복한다. 철근 항복으로 시작되는 연성 거동을 설명한 ④이다.",
+      "formula": "인장철근 항복 → 압축콘크리트 극한변형",
+      "symbols": "인장지배: 충분한 인장변형률과 연성 확보",
+      "steps": [
+        "인장지배단면에서는 압축부 콘크리트가 먼저 취성 파괴하기 전에 철근이 항복한다.",
+        "철근 항복으로 시작되는 연성 거동을 설명한 ④이다."
+      ],
+      "choiceNotes": [
+        "압축콘크리트 선행 파괴는 압축지배의 취성 거동이다.",
+        "파괴 시작점이 인장지배 정의와 다르다.",
+        "철근 항복은 맞지만 연성 거동을 취성으로 서술했다.",
+        "철근 항복과 연성 거동을 모두 맞게 제시했다."
+      ],
+      "memory": "인장지배 설계는 경고 없는 취성파괴를 피하려는 원리이다.",
+      "mistake": "철근 항복과 단면의 완전 파괴가 동시에 일어난다고 보지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 2,
+      "answer": 1,
+      "unit": "압축재 · 유효길이",
+      "summary": "같은 EI·L에서 고정－자유 기둥의 유효길이는 핀－핀의 두 배이다. 좌굴하중은 20/2²=5 kN으로 ①이다.",
+      "formula": "P_cr=π²EI/(KL)²",
+      "symbols": "힌지－힌지 K=1, 고정－자유 K=2",
+      "steps": [
+        "같은 EI·L에서 고정－자유 기둥의 유효길이는 핀－핀의 두 배이다.",
+        "좌굴하중은 20/2²=5 kN으로 ①이다."
+      ],
+      "choiceNotes": [
+        "유효길이 제곱 반비례를 적용한 값이다.",
+        "유효길이비만 적용하여 제곱을 빠뜨렸다.",
+        "실제 좌굴하중은 증가가 아니라 감소한다.",
+        "유효길이비의 방향을 반대로 적용했다."
+      ],
+      "memory": "외팔기둥 유효길이는 2L이다.",
+      "mistake": "실제 부재 길이와 좌굴 유효길이를 구분한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 3,
+      "answer": 2,
+      "unit": "강구조 · 엇모 볼트 순폭",
+      "summary": "경로 a-b-e-f-g는 세 구멍을 지나고 두 번 엇모로 이동한다. 순폭은 180−66+16=130 mm로 ②이다.",
+      "formula": "w_n=180−3×22+2×40²/(4×50)",
+      "symbols": "모든 길이[mm]",
+      "steps": [
+        "경로 a-b-e-f-g는 세 구멍을 지나고 두 번 엇모로 이동한다.",
+        "순폭은 180−66+16=130 mm로 ②이다."
+      ],
+      "choiceNotes": [
+        "엇모 보정항과 구멍 공제 개수를 다시 확인해야 한다.",
+        "세 구멍 공제와 두 엇모 보정의 합이다.",
+        "도면의 40·50 mm를 정확하게 적용한 값이 아니다.",
+        "구멍 세 개 공제의 효과가 충분히 반영되지 않았다."
+      ],
+      "memory": "엇모 보정은 s²/4g를 경로마다 더한다.",
+      "mistake": "구멍 공제 직경은 볼트지름이 아닌 주어진 22 mm이다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 4,
+      "answer": 2,
+      "unit": "철근콘크리트 · 기둥 철근",
+      "summary": "문제는 나선철근이 아니라 사각형 또는 원형 띠철근으로 둘러싼 기둥이다. 축방향 주철근 최소 배치 개수는 4개이므로 ②이다.",
+      "formula": "띠철근으로 둘러싼 압축부재의 주철근 최소 4개",
+      "symbols": "주철근: 축방향 철근",
+      "steps": [
+        "문제는 나선철근이 아니라 사각형 또는 원형 띠철근으로 둘러싼 기둥이다.",
+        "축방향 주철근 최소 배치 개수는 4개이므로 ②이다."
+      ],
+      "choiceNotes": [
+        "삼각형 띠철근의 별도 조건과 혼동하면 안 된다.",
+        "사각형·원형 띠철근 부재에 해당한다.",
+        "제시한 최소 개수보다 많으므로 최소값이 아니다.",
+        "나선철근 기둥의 최소 개수와 구분한다."
+      ],
+      "memory": "띠철근 종류와 주철근 개수 규정을 연결한다.",
+      "mistake": "원형 단면과 나선철근을 같은 뜻으로 보지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 5,
+      "answer": 3,
+      "unit": "철근콘크리트 · 휨설계 원칙",
+      "summary": "콘크리트의 갑작스러운 압축 파괴를 피하려면 충분한 철근 인장변형을 확보하는 인장지배단면으로 설계한다. 압축지배단면으로 설계한다는 ③이 원리와 반대이다.",
+      "formula": "φM_n≥M_u",
+      "symbols": "강도·연성 조건을 함께 충족",
+      "steps": [
+        "콘크리트의 갑작스러운 압축 파괴를 피하려면 충분한 철근 인장변형을 확보하는 인장지배단면으로 설계한다.",
+        "압축지배단면으로 설계한다는 ③이 원리와 반대이다."
+      ],
+      "choiceNotes": [
+        "설계강도는 소요강도 이상이어야 한다.",
+        "철근 선행 항복을 통한 연성 확보를 설명한다.",
+        "압축지배는 피하려는 취성 파괴를 유발할 수 있다.",
+        "출제 당시 인장지배 휨 강도감소계수 값이다."
+      ],
+      "memory": "강도 만족과 연성 확보는 별도 설계 조건이다.",
+      "mistake": "강도감소계수의 수치를 다른 연도·다른 기준과 섞지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 6,
+      "answer": 2,
+      "unit": "압축재 · 모멘트 확대",
+      "summary": "같은 크기의 단부모멘트가 단일 곡률을 일으키는 경우 C_m=1이다. δ=1/[1−3,000/(0.75×20,000)]=1.25로 ②이다.",
+      "formula": "δ_ns=C_m/[1−P_u/(0.75P_c)]",
+      "symbols": "C_m=1.0, P_u=3,000 kN, P_c=20,000 kN",
+      "steps": [
+        "같은 크기의 단부모멘트가 단일 곡률을 일으키는 경우 C_m=1이다.",
+        "δ=1/[1−3,000/(0.75×20,000)]=1.25로 ②이다."
+      ],
+      "choiceNotes": [
+        "0.75P_c에 대한 축력비가 0.2임을 확인한다.",
+        "분모 0.8의 역수 1.25이다.",
+        "주어진 축력비와 맞지 않는다.",
+        "좌굴하중·축하중을 그대로 대입한 결과가 아니다."
+      ],
+      "memory": "모멘트확대계수의 분모는 1−축력비이다.",
+      "mistake": "P_c에 적용되는 0.75를 빠뜨리지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 7,
+      "answer": 4,
+      "unit": "기초 · 1방향 전단",
+      "summary": "기둥면에서 d 떨어진 1방향 전단 위험단면 밖의 길이는 (3−0.6)/2−0.5=0.7 m이다. V_u=300×3×0.7=630 kN으로 ④이다.",
+      "formula": "V_u=q_u B[(B−c)/2−d]",
+      "symbols": "q_u=2,700/9=300 kN/m², B=3 m, c=0.6 m, d=0.5 m",
+      "steps": [
+        "기둥면에서 d 떨어진 1방향 전단 위험단면 밖의 길이는 (3−0.6)/2−0.5=0.7 m이다.",
+        "V_u=300×3×0.7=630 kN으로 ④이다."
+      ],
+      "choiceNotes": [
+        "위험단면 바깥 길이를 작게 잡은 값이다.",
+        "기둥 치수·유효깊이 적용이 다르다.",
+        "전단 위험단면은 기둥 중심이 아니라 면에서 d 거리이다.",
+        "외측 지반반력의 합 630 kN이다."
+      ],
+      "memory": "1방향 전단은 폭 전체를 가로지르는 단면이다.",
+      "mistake": "2방향 뚫림전단의 d/2 위치와 혼동하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 8,
+      "answer": 3,
+      "unit": "강구조 · 마찰접합",
+      "summary": "고장력볼트 마찰연결은 조임력에 의한 접촉면의 마찰저항을 사용한다. 부재 두께 자체는 공칭마찰강도 기본식의 직접 인자가 아니므로 ③이다.",
+      "formula": "공칭마찰강도 ∝ 미끄럼계수×볼트장력×마찰면수",
+      "symbols": "하중 전달 원리: 접촉면 마찰",
+      "steps": [
+        "고장력볼트 마찰연결은 조임력에 의한 접촉면의 마찰저항을 사용한다.",
+        "부재 두께 자체는 공칭마찰강도 기본식의 직접 인자가 아니므로 ③이다."
+      ],
+      "choiceNotes": [
+        "표면 상태는 미끄럼계수에 영향을 준다.",
+        "마찰 전단면 수는 저항에 직접 비례한다.",
+        "두께는 다른 한계상태에 중요하지만 기본 마찰강도의 직접 인자는 아니다.",
+        "도입한 볼트장력은 접촉압력에 영향을 준다."
+      ],
+      "memory": "마찰접합과 지압접합의 저항식을 구분한다.",
+      "mistake": "부재 두께가 모든 접합 검토에서 무관하다고 확대하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 9,
+      "answer": 3,
+      "unit": "콘크리트 재료 · 장기변형",
+      "summary": "외부 상대습도가 높을수록 수분의 증발 구동력이 감소한다. 따라서 건조수축이 증가한다고 한 ③이 옳지 않다.",
+      "formula": "상대습도 증가 → 건조수축 감소",
+      "symbols": "크리프: 지속응력에 따른 시간변형",
+      "steps": [
+        "외부 상대습도가 높을수록 수분의 증발 구동력이 감소한다.",
+        "따라서 건조수축이 증가한다고 한 ③이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "구속된 건조수축은 부정정 응력을 유발한다.",
+        "동일 조건에서 높은 물－시멘트비는 장기변형을 크게 할 수 있다.",
+        "고습도에서는 건조수축이 감소하는 것이 기본 경향이다.",
+        "표면이 먼저 수축하고 내부가 구속하여 표면 인장응력이 생긴다."
+      ],
+      "memory": "수분이 천천히 빠질수록 건조수축이 작아진다.",
+      "mistake": "수축량과 수축에 의한 구속응력을 별개로 구분한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 10,
+      "answer": 1,
+      "unit": "PSC · 포물선 긴장재 솟음",
+      "summary": "중앙 편심 e_c인 포물선 긴장재는 상향 등분포하중 w_p=8Pe_c/L²와 등가이다. 단순보 처짐식 5w_pL⁴/(384EI)에 대입하면 계수 C₁=5/48, ①이다.",
+      "formula": "δ_p=5Pe_cL²/(48EI)",
+      "symbols": "P[힘], e_c·L[길이], EI[힘·길이²]",
+      "steps": [
+        "중앙 편심 e_c인 포물선 긴장재는 상향 등분포하중 w_p=8Pe_c/L²와 등가이다.",
+        "단순보 처짐식 5w_pL⁴/(384EI)에 대입하면 계수 C₁=5/48, ①이다."
+      ],
+      "choiceNotes": [
+        "등가하중과 단순보 처짐 계수를 조합한 값이다.",
+        "8/384의 약분 결과가 맞지 않는다.",
+        "포물선 긴장재의 등가하중 계수를 잘못 적용했다.",
+        "단순보 등분포 처짐 계수만 남겨서는 안 된다."
+      ],
+      "memory": "포물선 편심은 등가 상향 등분포하중으로 바꿀 수 있다.",
+      "mistake": "직선 편심 긴장재의 PeL²/8EI와 구분한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 11,
+      "answer": 2,
+      "unit": "철근콘크리트 · 응력블록 평형",
+      "summary": "압축력과 인장력은 같으므로 압축면적은 400,000/20=20,000 mm²이다. 전체 응력블록 사각형 24,000에서 빈 부분 100y를 빼면 y=40 mm, ②이다.",
+      "formula": "20(300×80−100y)=400,000",
+      "symbols": "응력[MPa=N/mm²], 면적[mm²]",
+      "steps": [
+        "압축력과 인장력은 같으므로 압축면적은 400,000/20=20,000 mm²이다.",
+        "전체 응력블록 사각형 24,000에서 빈 부분 100y를 빼면 y=40 mm, ②이다."
+      ],
+      "choiceNotes": [
+        "이 값이면 압축면적이 실제보다 크다.",
+        "압축면적·강도·인장력 평형을 만족한다.",
+        "이 값이면 압축면적이 18,000 mm²로 작다.",
+        "전체 응력블록 깊이 80을 y와 같게 보지 않는다."
+      ],
+      "memory": "비직사각형 압축영역은 전체에서 빈 부분을 뺀다.",
+      "mistake": "주어진 압축응력 20 MPa에 0.85를 다시 곱하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 12,
+      "answer": 2,
+      "unit": "PSC · 부분균열등급",
+      "summary": "사용하중에서 인장연단 응력이 비균열 상한을 넘고 완전균열 경계 이하일 때 부분균열등급이다. 정확한 경계와 등호 방향을 제시한 ②이다.",
+      "formula": "0.63√f_ck<f_t≤1.0√f_ck",
+      "symbols": "f_t·f_ck[MPa]",
+      "steps": [
+        "사용하중에서 인장연단 응력이 비균열 상한을 넘고 완전균열 경계 이하일 때 부분균열등급이다.",
+        "정확한 경계와 등호 방향을 제시한 ②이다."
+      ],
+      "choiceNotes": [
+        "비균열등급의 범위이다.",
+        "부분균열등급의 상·하한을 맞게 제시했다.",
+        "완전균열 경계 1.0√f_ck를 초과한다.",
+        "완전균열 범위의 일부이며 부분균열 정의가 아니다."
+      ],
+      "memory": "부분균열은 0.63과 1.0 사이이다.",
+      "mistake": "MPa 기준식의 계수를 임의 단위계로 적용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 13,
+      "answer": 3,
+      "unit": "PSC · 교량 재료강도",
+      "summary": "프리텐션 부재는 긴장재의 부착으로 긴장력을 전달하므로 기준의 최소 콘크리트 강도가 필요하다. 25 MPa 이상으로 완화한 ③이 옳지 않다.",
+      "formula": "프리텐션 f_ck≥30 MPa, 포스트텐션 f_ck≥30 MPa",
+      "symbols": "문제에서 지정한 KDS 24 14 20:2018 기준",
+      "steps": [
+        "프리텐션 부재는 긴장재의 부착으로 긴장력을 전달하므로 기준의 최소 콘크리트 강도가 필요하다.",
+        "25 MPa 이상으로 완화한 ③이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "작은 릴랙세이션은 유효 긴장력 유지에 유리하다.",
+        "충분한 연신율은 연성 확보에 필요하다.",
+        "지정 기준의 프리텐션 최소 강도 30 MPa와 다르다.",
+        "출제에서 지정한 포스트텐션 부재의 최소 강도이다."
+      ],
+      "memory": "문제에 기준 코드·판이 지정되면 그 판을 적용한다.",
+      "mistake": "현행 기준과의 전면 대조 완료로 해석하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 14,
+      "answer": 1,
+      "unit": "철근콘크리트 · 삼각형 단면",
+      "summary": "a=320 mm이고 삼각형 닮음으로 압축블록 하단 폭은 400×320/800=160 mm이다. 압축면적은 160×320/2=25,600 mm², A_s=0.85×20×25,600/400=1,088 mm²로 ①이다.",
+      "formula": "a=0.8c, C=0.85f_ck A_comp=A_sf_y",
+      "symbols": "c=400 mm, f_ck=20 MPa, f_y=400 MPa",
+      "steps": [
+        "a=320 mm이고 삼각형 닮음으로 압축블록 하단 폭은 400×320/800=160 mm이다.",
+        "압축면적은 160×320/2=25,600 mm², A_s=0.85×20×25,600/400=1,088 mm²로 ①이다."
+      ],
+      "choiceNotes": [
+        "삼각형 면적과 a=0.8c를 반영한 철근량이다.",
+        "실제 압축면적과 평형이 맞지 않는다.",
+        "중립축 c 전체를 응력블록 깊이로 사용하면 안 된다.",
+        "폭을 직사각형처럼 일정하게 가정하면 달라진다."
+      ],
+      "memory": "삼각형 단면은 응력블록의 면적도 삼각형이다.",
+      "mistake": "c와 a를 구분하고 삼각형 면적의 1/2을 빠뜨리지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 15,
+      "answer": 2,
+      "unit": "철근콘크리트 · 비대칭 보 간격의 유효폭",
+      "summary": "경간 제한은 3,000 mm, 두께 제한은 2,800 mm이다. 좌우 보 중심 간격은 각각 1,400·1,800 mm이다. 중심거리 반합 (1,400+1,800)/2=1,600 mm가 지배하므로 ②이다.",
+      "formula": "b=min(L/4, b_w+16h_f, 좌우 중심거리의 반합)",
+      "symbols": "L=12,000 mm, b_w=400 mm, h_f=150 mm",
+      "steps": [
+        "경간 제한은 3,000 mm, 두께 제한은 2,800 mm이다. 좌우 보 중심 간격은 각각 1,400·1,800 mm이다.",
+        "중심거리 반합 (1,400+1,800)/2=1,600 mm가 지배하므로 ②이다."
+      ],
+      "choiceNotes": [
+        "슬래브 순경간만 사용하면 보 중심거리 조건을 놓친다.",
+        "좌우 중심거리 제한이 가장 작다.",
+        "두께 제한만 반영한 값이다.",
+        "경간 1/4만 반영한 값이다."
+      ],
+      "memory": "좌우 간격이 다르면 유효 영역을 각각 절반씩 합한다.",
+      "mistake": "순간격에 보 반폭들을 더해 중심거리를 구한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 16,
+      "answer": 4,
+      "unit": "철근콘크리트 · 전단강도",
+      "summary": "전단 설계강도는 계수전단력 이상이어야 한다. V_n,min=75/0.75=100 kN으로 ④이다.",
+      "formula": "φV_n≥V_u, φ=0.75",
+      "symbols": "V_u=75 kN",
+      "steps": [
+        "전단 설계강도는 계수전단력 이상이어야 한다.",
+        "V_n,min=75/0.75=100 kN으로 ④이다."
+      ],
+      "choiceNotes": [
+        "φ를 곱한 설계강도가 75 kN에 못 미친다.",
+        "설계전단강도는 67.5 kN뿐이다.",
+        "설계전단강도는 71.25 kN으로 부족하다.",
+        "0.75×100=75 kN으로 한계조건이다."
+      ],
+      "memory": "소요 공칭강도는 소요강도를 φ로 나눈다.",
+      "mistake": "φ를 다시 곱해 공칭강도를 작게 만들지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 17,
+      "answer": 1,
+      "unit": "콘크리트 앵커 · 강도감소계수",
+      "summary": "문제는 콘크리트 파괴가 아니라 연성강재요소의 인장강도에 의해 지배되는 경우이다. 해당 인장 강도감소계수 0.75인 ①이다.",
+      "formula": "연성강재요소 지배 인장: φ=0.75",
+      "symbols": "파괴 모드와 하중 종류에 따른 계수",
+      "steps": [
+        "문제는 콘크리트 파괴가 아니라 연성강재요소의 인장강도에 의해 지배되는 경우이다.",
+        "해당 인장 강도감소계수 0.75인 ①이다."
+      ],
+      "choiceNotes": [
+        "연성강재 인장 지배 조건에 대응한다.",
+        "다른 하중·파괴 모드의 계수를 섞으면 안 된다.",
+        "주어진 연성 인장 조건의 계수가 아니다.",
+        "강재 연성 인장 지배의 계수보다 작다."
+      ],
+      "memory": "앵커는 강재/콘크리트 파괴와 인장/전단을 먼저 나눈다.",
+      "mistake": "가장 작은 계수를 임의로 고르는 것이 정답 기준은 아니다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 18,
+      "answer": 3,
+      "unit": "콘크리트 재료 · 탄성계수와 크리프",
+      "summary": "단기 응력－변형의 할선탄성계수와 장기변형을 반영하는 유효 탄성계수는 용도가 다르다. 크리프 계산에 단기 탄성계수를 그대로 동일하게 쓴다는 ③이 옳지 않다.",
+      "formula": "E_eff≈E_c/(1+φ_cr)",
+      "symbols": "φ_cr: 크리프계수, E[MPa]",
+      "steps": [
+        "단기 응력－변형의 할선탄성계수와 장기변형을 반영하는 유효 탄성계수는 용도가 다르다.",
+        "크리프 계산에 단기 탄성계수를 그대로 동일하게 쓴다는 ③이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "주어진 단위질량 범위의 콘크리트 탄성계수 식이다.",
+        "보통중량골재 콘크리트의 단순화된 탄성계수 식이다.",
+        "장기변형을 반영하는 별도 크리프 계수 또는 유효 탄성계수가 필요하다.",
+        "철근의 표준 탄성계수 200,000 MPa를 제시했다."
+      ],
+      "memory": "단기 E_c와 장기 유효강성을 구분한다.",
+      "mistake": "세제곱근 f_cm을 제곱근 f_ck와 혼동하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 19,
+      "answer": 2,
+      "unit": "정착·이음 · 용접이음",
+      "summary": "굽힘 시작 부위는 응력집중과 재료의 가공 영향을 고려해야 하므로 용접이음을 바로 시작하는 위치로 삼으면 안 된다. 따라서 ②가 옳지 않다.",
+      "formula": "이음 위치는 최대 인장응력·굽힘 응력집중을 피한다",
+      "symbols": "용접용 철근 및 이음 성능 조건을 별도 확인",
+      "steps": [
+        "굽힘 시작 부위는 응력집중과 재료의 가공 영향을 고려해야 하므로 용접이음을 바로 시작하는 위치로 삼으면 안 된다.",
+        "따라서 ②가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "최대 인장응력점에서 떨어진 이음은 기본 원칙이다.",
+        "굽힘 시작점에서 바로 용접하는 것을 허용한 부분이 틀리다.",
+        "용접용 철근을 사용해야 한다.",
+        "기계적이음은 명시된 최소 성능을 발휘해야 한다."
+      ],
+      "memory": "이음 성능뿐 아니라 이음 위치도 제한된다.",
+      "mistake": "용접 가능 철근이라고 모든 위치에서 용접 가능한 것은 아니다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 20,
+      "answer": 3,
+      "unit": "옹벽 · 구조상세",
+      "summary": "부벽과 일체 거동하는 전면벽·기초슬래브에는 하중 분산과 균열 제어를 위한 최소 배력철근이 필요하다. 20% 미만이라고 한 ③은 최소량 방향을 뒤집었으므로 옳지 않다.",
+      "formula": "배력철근은 인장철근량의 20% 이상",
+      "symbols": "지정 기준 KDS 11 80 05:2020",
+      "steps": [
+        "부벽과 일체 거동하는 전면벽·기초슬래브에는 하중 분산과 균열 제어를 위한 최소 배력철근이 필요하다.",
+        "20% 미만이라고 한 ③은 최소량 방향을 뒤집었으므로 옳지 않다."
+      ],
+      "choiceNotes": [
+        "활동방지벽은 저판과 일체로 작용하도록 한다.",
+        "문제에서 지정한 기준의 신축이음 간격 설명이다.",
+        "최소 배력철근량을 상한처럼 서술한 부분이 잘못이다.",
+        "부벽식의 수평철근과 수축이음에 대한 지정 기준 설명이다."
+      ],
+      "memory": "최소량 문장의 이상/미만을 정확히 읽는다.",
+      "mistake": "신축이음과 수축이음을 같은 것으로 처리하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    }
+  ],
+  "local-2024-mechanics": [
+    {
+      "number": 1,
+      "answer": 1,
+      "unit": "정역학 · 라멘 반력",
+      "summary": "A점 모멘트에서 20 kN 수직력과 높이 10 m의 수평력이 같은 시계방향 모멘트를 만든다. B의 수평반력은 이를 상쇄하는 왼쪽 200/15=40/3 kN으로 ①이다.",
+      "formula": "H_B×15=20×5+10×10",
+      "symbols": "H_B[kN], 거리[m]",
+      "steps": [
+        "A점 모멘트에서 20 kN 수직력과 높이 10 m의 수평력이 같은 시계방향 모멘트를 만든다.",
+        "B의 수평반력은 이를 상쇄하는 왼쪽 200/15=40/3 kN으로 ①이다."
+      ],
+      "choiceNotes": [
+        "두 외력의 모멘트 합과 반력 높이를 적용한 왼쪽 반력이다.",
+        "10 kN 수평력의 모멘트를 빠뜨리면 반력이 작아진다.",
+        "크기는 맞지만 모멘트를 상쇄하는 방향이 반대이다.",
+        "크기와 방향이 모두 평형에 맞지 않는다."
+      ],
+      "memory": "모멘트는 힘의 작용선까지 수직거리를 곱한다.",
+      "mistake": "높이 15 m와 수평길이 10 m를 혼동하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 2,
+      "answer": 3,
+      "unit": "소성해석 · 형상계수",
+      "summary": "탄성 단면계수는 bh²/6, 소성 단면계수는 bh²/4이다. 형상계수는 6/4=1.5로 ③이다.",
+      "formula": "f=Z_p/Z_e=(bh²/4)/(bh²/6)",
+      "symbols": "직사각형 단면, 탄성－완전소성 재료",
+      "steps": [
+        "탄성 단면계수는 bh²/6, 소성 단면계수는 bh²/4이다.",
+        "형상계수는 6/4=1.5로 ③이다."
+      ],
+      "choiceNotes": [
+        "소성모멘트가 항복모멘트보다 작을 수 없다.",
+        "소성 예비강도가 없는 단면의 비와 혼동했다.",
+        "직사각형 단면의 형상계수이다.",
+        "소성·탄성 단면계수 비가 정확하지 않다."
+      ],
+      "memory": "형상계수는 재료 항복응력이 약분되는 단면 고유 비이다.",
+      "mistake": "탄성 단면계수와 단면2차모멘트를 나누지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 3,
+      "answer": 2,
+      "unit": "축력과 변형 · 탄성상수",
+      "summary": "E=300,000×1,000/(1,200×5)=50,000 MPa이다. G=50,000/[2×1.25]=20,000 MPa=20 GPa로 ②이다.",
+      "formula": "E=PL/(AΔL), G=E/[2(1+ν)]",
+      "symbols": "P=300,000 N, L=1,000 mm, A=3×40²/4=1,200 mm²",
+      "steps": [
+        "E=300,000×1,000/(1,200×5)=50,000 MPa이다.",
+        "G=50,000/[2×1.25]=20,000 MPa=20 GPa로 ②이다."
+      ],
+      "choiceNotes": [
+        "E와 G의 관계에 2(1+ν)를 정확하게 대입해야 한다.",
+        "축변형으로 구한 E에서 ν=0.25를 반영한 G이다.",
+        "원형 면적 또는 탄성상수 환산과 다르다.",
+        "E보다 큰 G를 쓰는 것은 주어진 ν에서 맞지 않는다."
+      ],
+      "memory": "인장시험의 길이변형은 E를 구한 뒤 G로 환산한다.",
+      "mistake": "지름 40 mm를 반지름으로 사용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 4,
+      "answer": 4,
+      "unit": "단면 성질 · 단면계수",
+      "summary": "면적이 일정하면 폭 b는 높이에 반비례하므로 Z는 h에 1차 비례한다. 높이비 1:2의 Z비는 1:2이며 1:4라는 ④가 옳지 않다.",
+      "formula": "Z_rect=bh²/6=Ah/6",
+      "symbols": "A=bh를 일정하게 유지",
+      "steps": [
+        "면적이 일정하면 폭 b는 높이에 반비례하므로 Z는 h에 1차 비례한다.",
+        "높이비 1:2의 Z비는 1:2이며 1:4라는 ④가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "원형 Z=πr³/4이므로 r 두 배면 8배이다.",
+        "직사각형 Z는 폭에 1차 비례한다.",
+        "항복모멘트는 f_y Z이다.",
+        "면적 일정 조건에서는 h²가 아니라 h에 비례한다."
+      ],
+      "memory": "고정되는 조건이 폭인지 면적인지 먼저 본다.",
+      "mistake": "높이 변화 때 폭도 바뀐다는 점을 빠뜨리지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 5,
+      "answer": 2,
+      "unit": "트러스 · 절점 평형",
+      "summary": "C에서 상현재의 두 수평부재는 수직성분을 갖지 않고 외력 P가 아래로 작용한다. 수직부재 CD가 위로 P를 밀어야 하므로 크기 P의 압축력, ②이다.",
+      "formula": "ΣF_y(C)=0: N_CD=−P",
+      "symbols": "부재력 인장(+)·압축(−)",
+      "steps": [
+        "C에서 상현재의 두 수평부재는 수직성분을 갖지 않고 외력 P가 아래로 작용한다.",
+        "수직부재 CD가 위로 P를 밀어야 하므로 크기 P의 압축력, ②이다."
+      ],
+      "choiceNotes": [
+        "크기는 맞지만 인장이면 C를 아래로 더 당긴다.",
+        "C절점의 수직 평형을 만족하는 압축력이다.",
+        "주어진 절점 외력은 P로 두 배가 아니다.",
+        "압축 방향은 맞지만 크기가 두 배이다."
+      ],
+      "memory": "절점의 외력과 같은 방향선의 부재부터 본다.",
+      "mistake": "트러스 전체 두 하중을 C절점에 합쳐 적용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 6,
+      "answer": 1,
+      "unit": "정역학 · 합력의 작용점",
+      "summary": "수직력 합에서 P₂=20−2−10=8 kN이다. P₁점을 기준으로 8×5+10(8+x)=20(5+x)이므로 x=2 m, ①이다.",
+      "formula": "ΣF_y=R, ΣM=P 합력의 모멘트",
+      "symbols": "R=20 kN, P₁=2 kN, P₃=10 kN",
+      "steps": [
+        "수직력 합에서 P₂=20−2−10=8 kN이다.",
+        "P₁점을 기준으로 8×5+10(8+x)=20(5+x)이므로 x=2 m, ①이다."
+      ],
+      "choiceNotes": [
+        "모든 하중과 합력의 모멘트가 같은 위치이다.",
+        "모멘트 평형을 만족하지 못한다.",
+        "P₂ 위치와 합력 사이의 거리를 정확히 대입해야 한다.",
+        "P₁~P₂ 사이 5 m를 답의 x로 읽으면 안 된다."
+      ],
+      "memory": "합력은 힘의 합과 모멘트의 합을 모두 보존한다.",
+      "mistake": "합력이 P₂와 P₃ 사이에 있다는 도면 배치를 유지한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 7,
+      "answer": 2,
+      "unit": "축력과 변형 · 다단 하중",
+      "summary": "각 구간 인장축력은 AB 50, BC 40, CD 70 kN이다. Δ=(50,000×1,000+40,000×2,000+70,000×1,000)/(200×200,000)=5 mm, ②이다.",
+      "formula": "Δ_AD=ΣN_i L_i/(AE)",
+      "symbols": "N[N], L[mm], A=200 mm², E=200,000 MPa",
+      "steps": [
+        "각 구간 인장축력은 AB 50, BC 40, CD 70 kN이다.",
+        "Δ=(50,000×1,000+40,000×2,000+70,000×1,000)/(200×200,000)=5 mm, ②이다."
+      ],
+      "choiceNotes": [
+        "중간 구간의 길이·축력을 누락한 값이다.",
+        "각 구간 변형을 합한 총 인장변형이다.",
+        "구간 축력의 점프를 잘못 적용한 값이다.",
+        "외력 크기를 축력으로 직접 더하면 안 된다."
+      ],
+      "memory": "절단면 한쪽 외력 합으로 구간별 축력을 정한다.",
+      "mistake": "BC 길이는 2 m로 양 끝 구간의 두 배이다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 8,
+      "answer": 1,
+      "unit": "재료역학 · 포아송비",
+      "summary": "횡변형률의 크기는 0.001/50=0.00002, 축변형률은 0.1/500=0.0002이다. ν=0.00002/0.0002=0.1로 ①이다.",
+      "formula": "ν=|Δd/d|/|ΔL/L|",
+      "symbols": "Δd=0.001 mm, d=50 mm, ΔL=0.1 mm, L=500 mm",
+      "steps": [
+        "횡변형률의 크기는 0.001/50=0.00002, 축변형률은 0.1/500=0.0002이다.",
+        "ν=0.00002/0.0002=0.1로 ①이다."
+      ],
+      "choiceNotes": [
+        "정규화한 두 변형률의 비이다.",
+        "지름과 길이의 기준값을 다시 확인해야 한다.",
+        "변형량 자체의 비와 다르다.",
+        "주어진 변형량에 대한 비가 아니다."
+      ],
+      "memory": "포아송비는 길이변형량 비가 아니라 변형률 비이다.",
+      "mistake": "인장 시 횡수축의 음의 부호는 정의식에서 상쇄된다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 9,
+      "answer": 4,
+      "unit": "보의 내력 · 전단력선도",
+      "summary": "대칭 등분포하중에서 양단 수직반력은 같고 전단력은 왼쪽 양에서 오른쪽 음으로 선형 감소한다. 중앙에서 0을 지나가는 직선 선도인 ④이다.",
+      "formula": "dV/dx=−w",
+      "symbols": "등분포하중, 양단고정 대칭보",
+      "steps": [
+        "대칭 등분포하중에서 양단 수직반력은 같고 전단력은 왼쪽 양에서 오른쪽 음으로 선형 감소한다.",
+        "중앙에서 0을 지나가는 직선 선도인 ④이다."
+      ],
+      "choiceNotes": [
+        "곡선형은 선형 분포하중 등에 대응한다.",
+        "V자 형태는 일정한 하향 등분포하중과 다르다.",
+        "중앙 점프는 집중하중이 있을 때 나타난다.",
+        "일정한 기울기의 전단력선도이다."
+      ],
+      "memory": "고정단 모멘트가 있어도 dV/dx=−w 관계는 같다.",
+      "mistake": "휨모멘트선도와 전단력선도를 혼동하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 10,
+      "answer": 3,
+      "unit": "정역학 · 힘의 모멘트",
+      "summary": "A·B의 두 힘은 작용선이 O를 지나므로 O점 모멘트가 0이다. C의 힘만 모멘트를 만들며 크기는 2Pr sin30°=Pr로 ③이다.",
+      "formula": "M_O=ΣFr sinθ",
+      "symbols": "P[힘], r[길이]",
+      "steps": [
+        "A·B의 두 힘은 작용선이 O를 지나므로 O점 모멘트가 0이다.",
+        "C의 힘만 모멘트를 만들며 크기는 2Pr sin30°=Pr로 ③이다."
+      ],
+      "choiceNotes": [
+        "60° 각을 모멘트 팔길이에 잘못 적용했다.",
+        "힘의 크기 2P에서 2를 빠뜨린 값이다.",
+        "O를 지나지 않는 C힘의 모멘트 크기이다.",
+        "방사방향 힘까지 모멘트에 더하면 안 된다."
+      ],
+      "memory": "작용선이 기준점을 지나면 모멘트는 0이다.",
+      "mistake": "도면에 표시된 힘의 방향과 반지름 방향의 차이를 사용한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 11,
+      "answer": 4,
+      "unit": "정역학 · 외팔 부분 우력과 중앙 모멘트",
+      "summary": "중앙 2L 구간의 등분포하중과 대칭 지지로 각 반력은 wL이다. C점 모멘트는 wL×L−wL×L/2−PL/2이다. 0 조건에서 P=wL로 ④이다.",
+      "formula": "M_C=wL²/2−PL/2=0",
+      "symbols": "w[힘/길이], P[힘]",
+      "steps": [
+        "중앙 2L 구간의 등분포하중과 대칭 지지로 각 반력은 wL이다.",
+        "C점 모멘트는 wL×L−wL×L/2−PL/2이다. 0 조건에서 P=wL로 ④이다."
+      ],
+      "choiceNotes": [
+        "등분포하중 모멘트를 지나치게 작게 계산했다.",
+        "우력의 팔길이 L/2를 정확하게 사용해야 한다.",
+        "등분포하중의 절반만 반영한 값이다.",
+        "외팔부 수평력의 우력과 중앙 휨모멘트가 상쇄된다."
+      ],
+      "memory": "수평력도 보 축에서 떨어져 작용하면 우력을 만든다.",
+      "mistake": "P를 수직 집중하중으로 대입하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 12,
+      "answer": 3,
+      "unit": "부정정 구조 · 케이블 적합조건",
+      "summary": "보가 수평을 유지하므로 양 끝 케이블 늘음이 같다. T_AB:T_CD=2:3이다. 합력 5P에서 T_AB=2P, T_CD=3P이고 B점 모멘트에서 5Px=3Pa이므로 x=0.6a, ③이다.",
+      "formula": "3L T_AB/(EA)=2L T_CD/(EA)",
+      "symbols": "두 케이블의 재료·단면적 동일",
+      "steps": [
+        "보가 수평을 유지하므로 양 끝 케이블 늘음이 같다. T_AB:T_CD=2:3이다.",
+        "합력 5P에서 T_AB=2P, T_CD=3P이고 B점 모멘트에서 5Px=3Pa이므로 x=0.6a, ③이다."
+      ],
+      "choiceNotes": [
+        "장력이 두 케이블 길이에 비례한다고 오해한 값이다.",
+        "중앙 재하이면 길이가 다른 두 케이블의 늘음은 같지 않다.",
+        "변형 적합과 힘의 평형을 함께 만족한다.",
+        "정확한 장력비와 모멘트 평형에 맞지 않는다."
+      ],
+      "memory": "같은 늘음이면 더 짧은 케이블이 더 큰 장력을 받는다.",
+      "mistake": "동일 재료·단면을 동일 강성으로 읽지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 13,
+      "answer": 2,
+      "unit": "영향선 · 이동하중 최대 반력",
+      "summary": "4 kN이 A에, 8 kN이 A에서 2 m에 있을 때 R_A=4+8×0.8=10.4 kN이다. 8 kN만 A에 놓이고 4 kN이 경간 밖이면 반력은 8 kN이다. 두 임계 배치를 비교하면 최댓값은 ②이다.",
+      "formula": "R_A=ΣP_i(1−x_i/L)",
+      "symbols": "L=10 m, 연행하중 4·8 kN, 간격 2 m",
+      "steps": [
+        "4 kN이 A에, 8 kN이 A에서 2 m에 있을 때 R_A=4+8×0.8=10.4 kN이다.",
+        "8 kN만 A에 놓이고 4 kN이 경간 밖이면 반력은 8 kN이다. 두 임계 배치를 비교하면 최댓값은 ②이다."
+      ],
+      "choiceNotes": [
+        "정확한 영향선 종거의 합보다 작다.",
+        "두 하중을 모두 고려한 임계 배치의 최대값이다.",
+        "두 번째 하중의 종거를 과대하게 잡았다.",
+        "총 하중 12 kN보다 큰 값으로 단순보의 경간 내 하중 조건과도 맞지 않는다."
+      ],
+      "memory": "최대반력은 큰 하중 하나를 지점에 두는 경우만 비교하지 않는다.",
+      "mistake": "이동 방향과 두 하중의 순서를 유지한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 14,
+      "answer": 3,
+      "unit": "보의 전단응력 · 게르버보",
+      "summary": "왼쪽 힌지 경간에서 지점력은 각각 5 kN이며 오른쪽 구간도 전단력의 최대 크기는 5 kN이다. b≥3×5/(2×0.5×300)=0.05 m로 ③이다.",
+      "formula": "τ_max=3V/(2bh)≤τ_allow",
+      "symbols": "V_max=5 kN, h=0.5 m, τ_allow=300 kN/m²",
+      "steps": [
+        "왼쪽 힌지 경간에서 지점력은 각각 5 kN이며 오른쪽 구간도 전단력의 최대 크기는 5 kN이다.",
+        "b≥3×5/(2×0.5×300)=0.05 m로 ③이다."
+      ],
+      "choiceNotes": [
+        "전단응력을 열 배 작게 계산한 값이다.",
+        "허용응력·높이 환산을 다시 확인해야 한다.",
+        "직사각형 최대전단응력식을 만족하는 최소 폭이다.",
+        "필요 폭보다 작아 허용응력을 넘는다."
+      ],
+      "memory": "직사각형 최대전단응력은 평균값의 1.5배이다.",
+      "mistake": "300 kPa=300 kN/m²이며 300 MPa가 아니다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 15,
+      "answer": 4,
+      "unit": "축력과 변형 · 온도 구속",
+      "summary": "양단 고정으로 전체 축변형이 0이므로 열팽창을 탄성 압축변형이 상쇄한다. N=−200,000×5,000×2×10⁻⁵×20=−400,000 N으로 400 kN 압축, ④이다.",
+      "formula": "N=−EAαΔT",
+      "symbols": "A=5,000 mm², E=200,000 MPa, α=2×10⁻⁵/°C",
+      "steps": [
+        "양단 고정으로 전체 축변형이 0이므로 열팽창을 탄성 압축변형이 상쇄한다.",
+        "N=−200,000×5,000×2×10⁻⁵×20=−400,000 N으로 400 kN 압축, ④이다."
+      ],
+      "choiceNotes": [
+        "온도상승 구속은 인장이 아니라 압축을 만든다.",
+        "축력 크기에 계수 2를 빠뜨렸다.",
+        "크기는 맞지만 온도 구속력의 방향이 반대이다.",
+        "열팽창을 막는 400 kN 압축력이다."
+      ],
+      "memory": "완전 구속 열응력은 길이에 무관한 EαΔT이다.",
+      "mistake": "자유팽창과 구속응력을 동시에 더해 중복 계산하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 16,
+      "answer": 1,
+      "unit": "보의 처짐 · 외팔보와 스프링",
+      "summary": "자유단에서 보의 휨강성은 3EI/L³=300/27 kN/m이다. 스프링과 같은 변위를 공유하므로 두 강성을 더한다. δ=1/(100+300/27)=0.009 m=9 mm, ①이다.",
+      "formula": "P=(3EI/L³+k)δ",
+      "symbols": "EI=100 kN·m², L=3 m, k=100 kN/m",
+      "steps": [
+        "자유단에서 보의 휨강성은 3EI/L³=300/27 kN/m이다. 스프링과 같은 변위를 공유하므로 두 강성을 더한다.",
+        "δ=1/(100+300/27)=0.009 m=9 mm, ①이다."
+      ],
+      "choiceNotes": [
+        "보와 스프링의 병렬 강성을 모두 반영한다.",
+        "보의 휨저항을 무시한 스프링 단독 값이다.",
+        "m에서 mm 환산이 열 배 과대하다.",
+        "스프링·보 강성의 조합을 잘못 계산했다."
+      ],
+      "memory": "같은 점에서 같은 변위를 가지는 저항은 강성을 더한다.",
+      "mistake": "보와 스프링을 직렬로 취급하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 17,
+      "answer": 3,
+      "unit": "비틀림 · 양단 구속",
+      "summary": "B의 양쪽 부재는 같은 비틀림각으로 저항하므로 회전강성이 병렬로 작용한다. θ_B=T/[GJ/L+GJ/(2L)]=2TL/(3GJ), ③이다.",
+      "formula": "k_left=GJ/L, k_right=GJ/(2L), θ=T/(k_left+k_right)",
+      "symbols": "T[토크], GJ[토크·길이]",
+      "steps": [
+        "B의 양쪽 부재는 같은 비틀림각으로 저항하므로 회전강성이 병렬로 작용한다.",
+        "θ_B=T/[GJ/L+GJ/(2L)]=2TL/(3GJ), ③이다."
+      ],
+      "choiceNotes": [
+        "오른쪽 부재의 구속 저항을 빠뜨린 값이다.",
+        "좌우 길이가 같다고 가정한 경우와 다르다.",
+        "길이비 1:2인 두 비틀림강성의 합을 적용한다.",
+        "강성 합의 역수를 정확하게 계산한 값이 아니다."
+      ],
+      "memory": "고정단으로 이어진 양쪽 부재의 회전강성을 합한다.",
+      "mistake": "전체 3L를 하나의 단순 축으로만 해석하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 18,
+      "answer": 2,
+      "unit": "압축재 · 중간 횡지지",
+      "summary": "중간 횡지지는 장주가 횡변위할 수 있는 구간 길이를 나눈다. 동일한 단부 조건·EI에서 좌굴하중비는 1:2²:3²=1:4:9로 ②이다.",
+      "formula": "P_cr∝1/L_eff²",
+      "symbols": "각 좌굴 구간 길이 L, L/2, L/3",
+      "steps": [
+        "중간 횡지지는 장주가 횡변위할 수 있는 구간 길이를 나눈다.",
+        "동일한 단부 조건·EI에서 좌굴하중비는 1:2²:3²=1:4:9로 ②이다."
+      ],
+      "choiceNotes": [
+        "길이의 역수만 반영하고 제곱을 빠뜨렸다.",
+        "각 횡지지 간격의 제곱 반비례를 적용했다.",
+        "횡지지가 늘수록 좌굴하중이 커지는 경향과 반대이다.",
+        "지지 효과를 반대로 적용했다."
+      ],
+      "memory": "좌굴은 횡지지 사이 길이로 평가한다.",
+      "mistake": "축방향 지지와 횡방향 지지를 구분한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 19,
+      "answer": 1,
+      "unit": "재료역학 · 탄성과 소성",
+      "summary": "탄성은 하중 제거 후 변형이 회복되는 성질이며 선형성까지 필수로 요구하지 않는다. 비선형 탄성재료도 존재하므로 모든 탄성재료의 선도가 직선이라는 ①이 옳지 않다.",
+      "formula": "탄성: 제하 시 회복 / 선형탄성: 응력∝변형률",
+      "symbols": "E의 단위는 응력과 동일",
+      "steps": [
+        "탄성은 하중 제거 후 변형이 회복되는 성질이며 선형성까지 필수로 요구하지 않는다.",
+        "비선형 탄성재료도 존재하므로 모든 탄성재료의 선도가 직선이라는 ①이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "탄성과 선형탄성을 같은 뜻으로 서술했다.",
+        "변형률이 무차원이므로 E는 응력 단위이다.",
+        "연성재료는 항복 뒤 소성변형 능력이 있다.",
+        "소성변형은 제하 후에도 남는다."
+      ],
+      "memory": "회복 여부와 응력－변형 관계의 선형 여부를 분리한다.",
+      "mistake": "후크 법칙을 모든 탄성재료의 정의로 확대하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 20,
+      "answer": 1,
+      "unit": "보의 처짐 · 하중점 밖 연장부",
+      "summary": "하중점 처짐은 Pa³/3EI, 하중점 회전각은 Pa²/2EI이다. 하중점 밖 무하중 구간의 추가 처짐 θb를 합하면 Pa²(2a+3b)/(6EI)로 ①이다.",
+      "formula": "δ_tip=Pa³/(3EI)+[Pa²/(2EI)]b",
+      "symbols": "a: 고정단~하중점, b: 하중점~자유단",
+      "steps": [
+        "하중점 처짐은 Pa³/3EI, 하중점 회전각은 Pa²/2EI이다.",
+        "하중점 밖 무하중 구간의 추가 처짐 θb를 합하면 Pa²(2a+3b)/(6EI)로 ①이다."
+      ],
+      "choiceNotes": [
+        "하중점 처짐과 강체 회전하는 연장부 처짐을 합한 식이다.",
+        "a·b의 계수를 바꾸었다.",
+        "b항의 계수가 실제 회전각과 다르다.",
+        "처짐과 회전 기여를 정확하게 합한 식이 아니다."
+      ],
+      "memory": "무하중 연장부에서도 회전 때문에 끝단 처짐이 커진다.",
+      "mistake": "전체 길이 a+b에 집중하중이 작용한다고 가정하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    }
+  ],
+  "local-2024-civil": [
+    {
+      "number": 1,
+      "answer": 1,
+      "unit": "슬래브 · 1방향 해석",
+      "summary": "장단변비가 충분히 크면 짧은 방향의 휨 거동이 지배한다. 1.5는 2보다 작아 1방향 해석 조건에 적합하지 않으므로 ①이다.",
+      "formula": "장변/단변≥2 → 1방향 해석 가능",
+      "symbols": "4변 지지 직사각형 슬래브의 거동 구분",
+      "steps": [
+        "장단변비가 충분히 크면 짧은 방향의 휨 거동이 지배한다.",
+        "1.5는 2보다 작아 1방향 해석 조건에 적합하지 않으므로 ①이다."
+      ],
+      "choiceNotes": [
+        "장단변비가 2 미만이다.",
+        "2 이상이므로 1방향 거동으로 해석할 수 있다.",
+        "장변 효과가 상대적으로 작아지는 조건이다.",
+        "장단변비 제한을 충족한다."
+      ],
+      "memory": "장단변비가 크면 짧은 방향이 지배한다.",
+      "mistake": "단변/장변의 역수를 식에 넣지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 2,
+      "answer": 4,
+      "unit": "압축재 · 띠철근 단주",
+      "summary": "콘크리트 면적에서 종방향 철근 면적을 빼고 두 재료의 축강도를 합한다. 띠철근 기둥의 최대 축강도 제한계수 0.80을 추가하는 ④이다.",
+      "formula": "φP_n,max=0.80φ[0.85f_ck(A_g−A_st)+f_yA_st]",
+      "symbols": "A_g·A_st[면적], 강도[응력]",
+      "steps": [
+        "콘크리트 면적에서 종방향 철근 면적을 빼고 두 재료의 축강도를 합한다.",
+        "띠철근 기둥의 최대 축강도 제한계수 0.80을 추가하는 ④이다."
+      ],
+      "choiceNotes": [
+        "콘크리트 면적 공제와 최대축강도 제한계수가 빠졌다.",
+        "콘크리트 면적은 맞지만 0.80 제한이 없다.",
+        "0.85 제한은 이 문제의 띠철근 기둥에 해당하지 않는다.",
+        "띠철근 단주의 최대 공칭축강도 제한을 맞게 반영했다."
+      ],
+      "memory": "0.85f_ck와 최대강도 제한 0.80은 역할이 다르다.",
+      "mistake": "콘크리트·철근 면적을 중복 산정하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 3,
+      "answer": 1,
+      "unit": "철근콘크리트 · 복합재료 원리",
+      "summary": "콘크리트가 압축을 효율적으로 부담하지만 강재보다 압축강도가 더 높기 때문은 아니다. 따라서 ①이 옳지 않다.",
+      "formula": "콘크리트: 압축·보호 / 철근: 인장·연성",
+      "symbols": "두 재료의 부착·온도변형 적합",
+      "steps": [
+        "콘크리트가 압축을 효율적으로 부담하지만 강재보다 압축강도가 더 높기 때문은 아니다.",
+        "따라서 ①이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "콘크리트의 압축강도는 일반적으로 강재보다 낮다.",
+        "부착은 두 재료가 함께 변형하는 데 중요하다.",
+        "유사한 열팽창계수는 온도변화 시 적합성을 높인다.",
+        "충분한 피복은 철근을 부식·화재로부터 보호한다."
+      ],
+      "memory": "압축을 잘 견딘다는 말과 강재보다 강하다는 말을 구분한다.",
+      "mistake": "강도와 경제성·내구성을 같은 개념으로 보지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 4,
+      "answer": 2,
+      "unit": "설계 원리 · 강도감소계수",
+      "summary": "나선철근 기둥은 구속효과 때문에 일반 띠철근 압축지배단면과 계수를 달리한다. 0.65로 제시한 ②가 틀리며 이 조건의 값은 0.70이다.",
+      "formula": "나선철근 압축지배 φ=0.70",
+      "symbols": "출제 당시 콘크리트구조 강도설계 기준",
+      "steps": [
+        "나선철근 기둥은 구속효과 때문에 일반 띠철근 압축지배단면과 계수를 달리한다.",
+        "0.65로 제시한 ②가 틀리며 이 조건의 값은 0.70이다."
+      ],
+      "choiceNotes": [
+        "인장지배단면의 출제 당시 계수이다.",
+        "나선철근 압축지배를 띠철근 계수와 혼동했다.",
+        "전단·비틀림의 계수는 0.75이다.",
+        "포스트텐션 정착구역에 제시된 계수이다."
+      ],
+      "memory": "기둥 구속 방식에 따라 압축지배 계수를 구분한다.",
+      "mistake": "다른 기준 체계의 0.90 등 값을 가져오지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 5,
+      "answer": 1,
+      "unit": "정착 · 기본길이와 최종길이",
+      "summary": "보정계수를 적용하기 전 기본정착길이와 실제 필요한 최종 정착길이는 구분한다. 300 mm 최솟값을 기본정착길이 l_db에 항상 적용한다고 한 ①이 옳지 않다.",
+      "formula": "l_d=보정계수×l_db, 최종 l_d≥300 mm",
+      "symbols": "l_db: 기본정착길이, l_d: 정착길이",
+      "steps": [
+        "보정계수를 적용하기 전 기본정착길이와 실제 필요한 최종 정착길이는 구분한다.",
+        "300 mm 최솟값을 기본정착길이 l_db에 항상 적용한다고 한 ①이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "최소길이의 적용 대상을 잘못 지정했다.",
+        "배근 위치와 도막은 부착·정착 보정에 영향을 준다.",
+        "작은 지름군의 보정계수가 더 작다.",
+        "갈고리를 압축 정착에 유효한 것으로 보지 않는다."
+      ],
+      "memory": "기본식·보정계수·최종 최소길이를 순서대로 적용한다.",
+      "mistake": "기본길이 l_db와 최종 l_d를 바꾸지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 6,
+      "answer": 4,
+      "unit": "사용성 · 균열제어",
+      "summary": "철근을 분산 배치하고 간격을 좁히면 여러 미세 균열로 분산되어 개별 균열폭을 제어한다. 간격을 가능한 넓게 한다는 ④가 옳지 않다.",
+      "formula": "작은 지름 철근을 좁은 간격으로 분산 배치",
+      "symbols": "수밀·미관·온도 및 수축 균열 검토",
+      "steps": [
+        "철근을 분산 배치하고 간격을 좁히면 여러 미세 균열로 분산되어 개별 균열폭을 제어한다.",
+        "간격을 가능한 넓게 한다는 ④가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "수밀성이 필요한 구조는 그 목적에 맞는 허용균열폭을 정한다.",
+        "미관상 균열폭도 별도 검토 목적이 된다.",
+        "온도·건조수축을 제어할 추가 철근이 필요할 수 있다.",
+        "작은 지름은 맞지만 넓은 간격은 균열폭 제어에 불리하다."
+      ],
+      "memory": "균열제어는 균열을 완전히 없애는 것과 다르다.",
+      "mistake": "강도용 총 철근량만 맞으면 배치가 무관하다고 보지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 7,
+      "answer": 4,
+      "unit": "철근콘크리트 · 극한변형률",
+      "summary": "문제의 콘크리트 설계기준압축강도는 40 MPa이다. 출제 기준의 해당 강도 구간 극한변형률 0.0033인 ④이다.",
+      "formula": "f_ck≤40 MPa에서 ε_cu=0.0033",
+      "symbols": "ε_cu: 콘크리트 압축연단 극한변형률",
+      "steps": [
+        "문제의 콘크리트 설계기준압축강도는 40 MPa이다.",
+        "출제 기준의 해당 강도 구간 극한변형률 0.0033인 ④이다."
+      ],
+      "choiceNotes": [
+        "이 문제의 강도 구간에 해당하는 값이 아니다.",
+        "40 MPa 조건의 기준값보다 작다.",
+        "강도 구간별 감소값을 임의 적용하면 안 된다.",
+        "주어진 강도에서 압축연단 극한변형률이다."
+      ],
+      "memory": "40 MPa 경계의 등호 포함 여부를 확인한다.",
+      "mistake": "모든 콘크리트 강도에 동일한 ε_cu를 적용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 8,
+      "answer": 3,
+      "unit": "슬래브 · 수축온도 철근",
+      "summary": "수축·온도철근의 간격 제한은 슬래브 두께 5배 및 500 mm 이하이다. 두께 3배로 제시한 ③이 해당 규정과 다르다.",
+      "formula": "s≤5h 및 s≤500 mm",
+      "symbols": "h: 슬래브 두께, s: 철근 간격",
+      "steps": [
+        "수축·온도철근의 간격 제한은 슬래브 두께 5배 및 500 mm 이하이다.",
+        "두께 3배로 제시한 ③이 해당 규정과 다르다."
+      ],
+      "choiceNotes": [
+        "수축·온도철근비의 분모는 전체 단면적이다.",
+        "철근이 항복강도를 발휘하도록 정착한다.",
+        "3h가 아니라 5h 제한이다.",
+        "400 MPa 이하 이형철근의 문제상 최소 철근비이다."
+      ],
+      "memory": "수축·온도철근 간격과 주 휨철근 간격 규정을 구분한다.",
+      "mistake": "보의 스터럽 간격 제한을 슬래브에 적용하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 9,
+      "answer": 3,
+      "unit": "사용성 · 장기처짐",
+      "summary": "장기 추가처짐 계수는 2/(1+50×0.02)=1이다. 추가처짐 15 mm와 초기 탄성처짐 15 mm를 합하면 30 mm로 ③이다.",
+      "formula": "λ_Δ=ξ/(1+50ρ′), δ_total=(1+λ_Δ)δ_el",
+      "symbols": "ξ=2.0, ρ′=0.02, δ_el=15 mm",
+      "steps": [
+        "장기 추가처짐 계수는 2/(1+50×0.02)=1이다.",
+        "추가처짐 15 mm와 초기 탄성처짐 15 mm를 합하면 30 mm로 ③이다."
+      ],
+      "choiceNotes": [
+        "추가처짐을 누락한 초기값이다.",
+        "압축철근비의 계수 적용이 맞지 않는다.",
+        "초기 및 추가 장기처짐의 합이다.",
+        "압축철근의 장기처짐 저감 효과를 무시한 값이다."
+      ],
+      "memory": "장기 추가처짐과 최종 총처짐은 다르다.",
+      "mistake": "ξ=2를 탄성처짐에 곧바로 더하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 10,
+      "answer": 4,
+      "unit": "전단설계 · 최소전단철근",
+      "summary": "최소전단철근은 일반적으로 계수전단력이 콘크리트 설계전단강도의 절반을 초과하는 구간에서 검토한다. 절반 이하인 모든 휨부재에 의무 배치한다고 한 ④가 옳지 않다.",
+      "formula": "V_u≤0.5φV_c에서는 일반 최소전단철근 의무 조건에 해당하지 않음",
+      "symbols": "특수 부재의 별도 규정은 따로 검토",
+      "steps": [
+        "최소전단철근은 일반적으로 계수전단력이 콘크리트 설계전단강도의 절반을 초과하는 구간에서 검토한다.",
+        "절반 이하인 모든 휨부재에 의무 배치한다고 한 ④가 옳지 않다."
+      ],
+      "choiceNotes": [
+        "설계전단강도는 소요전단력 이상이어야 한다.",
+        "공칭전단강도는 콘크리트와 전단철근 기여의 합이다.",
+        "개구부는 전단저항에 영향을 주므로 고려한다.",
+        "기본 배치 조건의 부등호 방향을 뒤집었다."
+      ],
+      "memory": "V_u와 φV_c/2의 비교를 먼저 한다.",
+      "mistake": "개별 부재의 예외·특수 상세까지 면제된다고 확대 해석하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 11,
+      "answer": 1,
+      "unit": "PSC · 마찰손실",
+      "summary": "길이에 따른 파상마찰과 전체 각 변화에 따른 곡률마찰은 모두 긴장력을 감소시킨다. 따라서 지수 C는 두 양의 손실항을 더한 뒤 음수를 취하는 ①이다.",
+      "formula": "P_px=P_pj exp[−(Kl_px+μ_pα_px)]",
+      "symbols": "K: 파상마찰계수, μ_p: 곡률마찰계수",
+      "steps": [
+        "길이에 따른 파상마찰과 전체 각 변화에 따른 곡률마찰은 모두 긴장력을 감소시킨다.",
+        "따라서 지수 C는 두 양의 손실항을 더한 뒤 음수를 취하는 ①이다."
+      ],
+      "choiceNotes": [
+        "두 손실 성분을 더하고 전체에 음의 부호를 붙인다.",
+        "손실 성분 중 하나를 빼면 긴장력이 증가할 수 있다.",
+        "길이와 각도에 대응하는 계수가 바뀌었다.",
+        "계수 대응과 부호가 모두 부적합하다."
+      ],
+      "memory": "긴장단에서 멀어질수록 마찰로 긴장력이 작아진다.",
+      "mistake": "지수의 각 항이 무차원이 되도록 단위를 맞춘다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 12,
+      "answer": 1,
+      "unit": "전단설계 · 수직스터럽",
+      "summary": "거리 s 내 전단철근 전체단면적이 이미 A_v로 주어졌다. V_s=200×400×500/100=400,000 N=400 kN으로 ①이다.",
+      "formula": "V_s=A_v f_yt d/s",
+      "symbols": "A_v=200 mm², f_yt=400 MPa, d=500 mm, s=100 mm",
+      "steps": [
+        "거리 s 내 전단철근 전체단면적이 이미 A_v로 주어졌다.",
+        "V_s=200×400×500/100=400,000 N=400 kN으로 ①이다."
+      ],
+      "choiceNotes": [
+        "스터럽의 공칭전단강도이다.",
+        "제시한 치수와 철근량에 맞지 않는다.",
+        "주어진 A_v를 임의로 늘리면 안 된다.",
+        "강도·치수 대입 결과보다 과대하다."
+      ],
+      "memory": "A_v는 스터럽 한 가닥 면적이 아닌 해당 간격 내 전체면적이다.",
+      "mistake": "공칭강도를 묻는데 φ를 추가하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 13,
+      "answer": 3,
+      "unit": "강구조 · 인장재 총단면 항복",
+      "summary": "문제는 순단면 파단이 아니라 총단면 항복 한계상태이다. P_n=275×10=2,750 N이므로 ③이다.",
+      "formula": "P_n=F_y A_g",
+      "symbols": "F_y=275 N/mm², A_g=10 mm²",
+      "steps": [
+        "문제는 순단면 파단이 아니라 총단면 항복 한계상태이다.",
+        "P_n=275×10=2,750 N이므로 ③이다."
+      ],
+      "choiceNotes": [
+        "순단면적 8 mm²를 항복식에 잘못 사용한 값이다.",
+        "별도 강도감소계수를 공칭강도에 적용하면 안 된다.",
+        "총단면적과 항복강도를 곱한 공칭강도이다.",
+        "인장강도 F_u를 총단면에 적용한 값이다."
+      ],
+      "memory": "총단면 항복과 순단면 파단의 식을 먼저 구별한다.",
+      "mistake": "공칭강도 P_n과 설계강도 φP_n을 구별한다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 14,
+      "answer": 2,
+      "unit": "PSC · 하연응력 0 조건",
+      "summary": "하중 모멘트는 80×10²/8=1,000 kN·m이다. 편심 프리스트레스는 하연에 균등압축과 휨압축을 준다. P=M/(Z/A+e)=1,000/(0.2+0.3)=2,000 kN으로 ②이다.",
+      "formula": "P/A+Pe/Z=M/Z",
+      "symbols": "A=0.6×1.2=0.72 m², Z=0.6×1.2²/6=0.144 m³",
+      "steps": [
+        "하중 모멘트는 80×10²/8=1,000 kN·m이다. 편심 프리스트레스는 하연에 균등압축과 휨압축을 준다.",
+        "P=M/(Z/A+e)=1,000/(0.2+0.3)=2,000 kN으로 ②이다."
+      ],
+      "choiceNotes": [
+        "하연의 총압축 효과가 하중 인장응력보다 작다.",
+        "축압축과 편심 압축을 더해 하연응력이 0이다.",
+        "편심 또는 단면핵 거리 적용이 다르다.",
+        "균등축압축·편심 압축을 정확하게 합한 값이 아니다."
+      ],
+      "memory": "Z/A는 직사각형에서 h/6이다.",
+      "mistake": "하연에서 프리스트레스 축응력과 편심모멘트 응력의 부호가 같다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 15,
+      "answer": 1,
+      "unit": "옹벽 · 앞부벽과 뒷부벽",
+      "summary": "부벽의 위치에 따라 전면벽이 압축 플랜지로 유효한지가 달라진다. 해석 단면을 뒤바꾼 ①이 옳지 않다.",
+      "formula": "앞부벽: 직사각형보 / 뒷부벽: T형보",
+      "symbols": "부벽과 전면벽의 일체 거동",
+      "steps": [
+        "부벽의 위치에 따라 전면벽이 압축 플랜지로 유효한지가 달라진다.",
+        "해석 단면을 뒤바꾼 ①이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "앞·뒷부벽의 해석 단면이 반대이다.",
+        "무근콘크리트 옹벽은 자중으로 안정성을 확보하는 형태이다.",
+        "부벽식 전면벽의 3변 지지 판 거동을 설명한다.",
+        "최대 지반반력은 허용지지력을 넘으면 안 된다."
+      ],
+      "memory": "뒷부벽의 T형 플랜지 작용을 기억한다.",
+      "mistake": "부벽 단면과 저판·전면벽의 판 해석을 섞지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 16,
+      "answer": 3,
+      "unit": "기초 · 최소 깊이",
+      "summary": "문제의 기초판 최소깊이는 직접기초 150 mm, 말뚝기초 300 mm 기준이다. 100 mm와 400 mm로 제시한 ③이 옳지 않다.",
+      "formula": "직접기초 150 mm 이상, 말뚝기초 300 mm 이상",
+      "symbols": "깊이: 기초판 윗면~하부철근",
+      "steps": [
+        "문제의 기초판 최소깊이는 직접기초 150 mm, 말뚝기초 300 mm 기준이다.",
+        "100 mm와 400 mm로 제시한 ③이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "1방향 및 2방향 정사각형 기초판의 휨철근은 전체 폭에 균등 배치한다.",
+        "말뚝 반력을 중심의 집중력으로 이상화할 수 있다.",
+        "두 기초 종류의 최소깊이를 잘못 제시했다.",
+        "절단면 한쪽 외력의 모멘트 합으로 기초판 모멘트를 계산한다."
+      ],
+      "memory": "부재 두께와 철근까지의 유효 깊이 정의를 확인한다.",
+      "mistake": "최소 깊이를 피복두께와 같은 값으로 읽지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 17,
+      "answer": 1,
+      "unit": "강구조 · 압축재 좌굴",
+      "summary": "유효길이가 커지면 부재가 더 쉽게 횡변형하여 좌굴하중은 감소한다. 좌굴하중이 증가한다고 한 ①이 옳지 않다.",
+      "formula": "P_cr=π²EI/(KL)²",
+      "symbols": "KL: 유효길이, r=√(I/A)",
+      "steps": [
+        "유효길이가 커지면 부재가 더 쉽게 횡변형하여 좌굴하중은 감소한다.",
+        "좌굴하중이 증가한다고 한 ①이 옳지 않다."
+      ],
+      "choiceNotes": [
+        "유효길이와 좌굴하중의 관계를 반대로 서술했다.",
+        "관성모멘트 증가는 휨저항과 좌굴하중을 높인다.",
+        "E 감소는 좌굴하중을 낮춘다.",
+        "같은 면적에서 작은 단면2차반경은 좌굴에 불리하다."
+      ],
+      "memory": "좌굴하중은 강성에 비례하고 유효길이 제곱에 반비례한다.",
+      "mistake": "실제 길이만 보고 단부 조건을 빠뜨리지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 18,
+      "answer": 4,
+      "unit": "철근콘크리트 · 압축인장 평형",
+      "summary": "도면에서 인장철근 변형률이 항복변형률보다 크므로 철근은 항복하였다. 축력 없는 휨단면에서 C=T=1,000×350=350,000 N=350 kN, ④이다.",
+      "formula": "C=T=A_s f_y",
+      "symbols": "A_s=1,000 mm², f_y=350 MPa",
+      "steps": [
+        "도면에서 인장철근 변형률이 항복변형률보다 크므로 철근은 항복하였다.",
+        "축력 없는 휨단면에서 C=T=1,000×350=350,000 N=350 kN, ④이다."
+      ],
+      "choiceNotes": [
+        "콘크리트 강도 수치를 힘으로 그대로 읽을 수 없다.",
+        "N→kN 환산에서 열 배 차이가 난다.",
+        "철근 항복강도 350 MPa를 사용해야 한다.",
+        "단면 힘의 평형에서 콘크리트 압축력은 350 kN이다."
+      ],
+      "memory": "항복이 확인되면 먼저 인장철근 힘을 계산한다.",
+      "mistake": "f_ck에 전체 콘크리트 단면적을 곱하는 문제가 아니다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 19,
+      "answer": 3,
+      "unit": "철근콘크리트 · 철근 도심과 유효깊이",
+      "summary": "유효깊이는 압축연단에서 인장철근군 도심까지 거리이다. d=(2×500+3×600)/5=560 mm로 ③이다.",
+      "formula": "d=ΣA_si d_i/ΣA_si",
+      "symbols": "동일 철근 2개 깊이 500 mm, 3개 깊이 600 mm",
+      "steps": [
+        "유효깊이는 압축연단에서 인장철근군 도심까지 거리이다.",
+        "d=(2×500+3×600)/5=560 mm로 ③이다."
+      ],
+      "choiceNotes": [
+        "상·하단 철근 개수를 반영하지 못한다.",
+        "철근 수가 많은 하단의 영향이 덜 반영되었다.",
+        "같은 면적 철근 다섯 개의 깊이 평균이다.",
+        "하단 철근만 과도하게 반영한 값이다."
+      ],
+      "memory": "동일 철근이면 면적 가중평균이 개수 가중평균이 된다.",
+      "mistake": "500 mm는 전체 높이가 아니라 위 철근열까지 깊이이다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    },
+    {
+      "number": 20,
+      "answer": 2,
+      "unit": "PSC · 프리텐션 시공",
+      "summary": "콘크리트가 굳기 전에 긴장재를 먼저 긴장하고 외부 인장대에 고정한다. 콘크리트가 힘을 전달할 강도를 얻은 뒤 긴장재를 풀고 절단하므로 ㄱ→ㄴ→ㄹ→ㄷ, ②이다.",
+      "formula": "인장대 설치 → 긴장·고정 → 타설·양생 → 이완·절단",
+      "symbols": "ㄱ·ㄴ·ㄷ·ㄹ은 원문 공정 기호",
+      "steps": [
+        "콘크리트가 굳기 전에 긴장재를 먼저 긴장하고 외부 인장대에 고정한다.",
+        "콘크리트가 힘을 전달할 강도를 얻은 뒤 긴장재를 풀고 절단하므로 ㄱ→ㄴ→ㄹ→ㄷ, ②이다."
+      ],
+      "choiceNotes": [
+        "콘크리트 타설·양생 전에 긴장을 풀 수 없다.",
+        "프리텐션의 선긴장·후전달 순서이다.",
+        "타설 전에 긴장재를 먼저 준비·긴장해야 한다.",
+        "인장대를 설치하기 전 타설하는 순서는 프리텐션이 아니다."
+      ],
+      "memory": "프리텐션은 콘크리트 타설보다 긴장이 먼저이다.",
+      "mistake": "콘크리트가 충분한 강도를 얻기 전 긴장력을 전달하지 않는다.",
+      "fast": "",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": []
+    }
+  ]
+}

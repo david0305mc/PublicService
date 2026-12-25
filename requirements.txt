@@ -1,2 +1,7 @@
 PyMuPDF>=1.24,<2
 Pillow>=10,<12
+
+# Optional for reprocessing the preserved unencrypted 2024 HWP originals.
+olefile>=0.47,<1
+pyhwp==0.1b15
+six>=1.17,<2
