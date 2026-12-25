@@ -1,3 +1,4 @@
+import { unionRanges } from './focus.js';
 export const STORAGE_KEY = 'gongbu:v1';
 export const INTERVALS = [1, 3, 7, 14, 30];
 export function dayKey(date = new Date()) {
@@ -9,7 +10,7 @@ export function addDays(key, days) {
   return dayKey(date);
 }
 export function initialState() {
-  return { version: 1, settings: { name: '수험생', trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], bookmarks: [], mock: null, session: null };
+  return { version: 1, settings: { name: '수험생', trackId: 'general-admin-9', year: 2027, targetDate: '', dailyGoal: 10, targetScore: 85, historyCertified: false }, progress: {}, attempts: [], focus: [], edits: {}, bookmarks: [], mock: null, session: null };
 }
 export function loadState(storage) {
   try {
@@ -31,7 +32,10 @@ export function loadState(storage) {
       Number.isFinite(m.deadline) && Number.isInteger(m.index) && m.index >= 0 && m.index < 80 &&
       Array.isArray(m.answers) && m.answers.length === 80 && m.answers.every(n => n === null || (Number.isInteger(n) && n >= 0 && n < 4)) &&
       (!m.finished || (m.scores && Array.isArray(m.missed))) ? m : null;
-    return { ...fresh, settings, progress, attempts, session, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
+    const edits = Object.fromEntries(Object.entries(raw.edits || {}).filter(([k,v])=>
+      /^(setting|star):[a-zA-Z0-9-]+$/.test(k) && Number.isSafeInteger(v) && v>0));
+    const focus = Array.isArray(raw.focus) ? unionRanges(raw.focus) : [];
+    return { ...fresh, settings, edits, focus, progress, attempts, session, mock, bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.filter(id => typeof id === 'string') : [] };
   } catch { return initialState(); }
 }
 export function activeSubjects(state, tracks, subjects) {
@@ -42,20 +46,62 @@ export function activeSubjects(state, tracks, subjects) {
 export function dueQuestions(state, questions, today = dayKey()) {
   return questions.filter(q => state.progress[q.id]?.due <= today).sort((a, b) => state.progress[a.id].due.localeCompare(state.progress[b.id].due));
 }
-export function dailyPlan(state, questions, today = dayKey()) {
-  const ids = new Set(questions.map(q => q.id));
-  const completed = new Set(state.attempts.filter(a => a.day === today && ids.has(a.questionId)).map(a => a.questionId));
-  const remaining = Math.max(0, state.settings.dailyGoal - completed.size);
-  const due = dueQuestions(state, questions, today).filter(q => !completed.has(q.id));
-  // Prioritize genuine past questions; alternate the available subjects.
-  const unstudied = questions.filter(q => !state.progress[q.id] && !completed.has(q.id));
-  const official = unstudied.filter(q => q.kind === 'official');
-  const newPool = official.length ? official : unstudied;
-  const groups = new Map();
-  newPool.forEach(q => { if (!groups.has(q.subjectId)) groups.set(q.subjectId, []); groups.get(q.subjectId).push(q); });
+// Rank fresh questions by the last 12 responses per unit. A guessed correct
+// answer is a weaker signal than a mistake. Keep all subjects in rotation.
+export function recommendations(state, questions, today = dayKey()) {
+  const bank = new Map(questions.map(q=>[q.id,q]));
+  const done = new Set();
+  const units = new Map();
+  const subjects = new Map();
+  const unitKey = q => q.subjectId + ':' + q.unit;
+  for (const a of state.attempts) {
+    const q = bank.get(a.questionId);
+    if (!q) continue;
+    if (a.day === today) done.add(q.id);
+    for (const [map,key] of [[units,unitKey(q)],[subjects,q.subjectId]]) {
+      const list = map.get(key) || [];
+      list.push(a);
+      if (list.length > 12) list.shift();
+      map.set(key,list);
+    }
+  }
+  function need(rows=[]) {
+    if (!rows.length) return 0;
+    const score = rows.reduce((sum,a)=>sum+(a.correct ? (a.confidence==='sure' ? 1 : 0.6) : 0),0);
+    return Math.max(0,state.settings.targetScore/100-score/rows.length);
+  }
+  const scores = new Map(questions.map(q=>[q.id,need(units.get(unitKey(q)))*2 + need(subjects.get(q.subjectId))]));
+  const priority = q => scores.get(q.id);
+  const left = Math.max(0,state.settings.dailyGoal-done.size);
+  const due = dueQuestions(state,questions,today).filter(q=>!done.has(q.id))
+    .sort((a,b)=>state.progress[a.id].due.localeCompare(state.progress[b.id].due) ||
+      Number(state.progress[a.id].correct)-Number(state.progress[b.id].correct) || priority(b)-priority(a));
+  const unseen = questions.filter(q=>!state.progress[q.id] && !done.has(q.id));
   const fresh = [];
-  while ([...groups.values()].some(group => group.length)) for (const group of groups.values()) if (group.length) fresh.push(group.shift());
-  return [...due, ...fresh].slice(0, remaining);
+  for (const kind of ['official','sample']) {
+    const groups = new Map();
+    for (const q of unseen.filter(q=>q.kind===kind)) {
+      if (!groups.has(q.subjectId)) groups.set(q.subjectId,[]);
+      groups.get(q.subjectId).push(q);
+    }
+    const rank = (a,b)=>priority(b)-priority(a) || (b.year||0)-(a.year||0);
+    const queues = [...groups.values()].map(group=>group.sort(rank));
+    while (queues.some(queue=>queue.length)) {
+      queues.filter(queue=>queue.length).sort((a,b)=>rank(a[0],b[0])).forEach(queue=>fresh.push(queue.shift()));
+    }
+  }
+  // Leave room for new material when recurring reviews fill the entire goal.
+  const days = Math.round((Date.parse(state.settings.targetDate)-Date.parse(today))/86400000);
+  const pace = days>0 ? Math.ceil(fresh.filter(q=>q.kind==='official').length/days) : 0;
+  const reserve = Math.min(fresh.length,Math.floor(left/2),Math.max(Math.floor(left/4),pace));
+  const review = due.slice(0,left-reserve);
+  const next = fresh.slice(0,left-review.length);
+  const weak = next.filter(q=>priority(q)>0);
+  const regular = next.filter(q=>priority(q)===0);
+  return { review, weak, regular, fresh, plan:[...review,...next] };
+}
+export function dailyPlan(state, questions, today = dayKey()) {
+  return recommendations(state, questions, today).plan;
 }
 export function applyAnswer(state, question, answer, confidence, today = dayKey(), mock = false) {
   if ((!(mock && answer === null) && (!Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) || !['sure','unsure','unknown'].includes(confidence)) throw new Error('답과 확신도를 선택해 주세요.');
@@ -63,7 +109,7 @@ export function applyAnswer(state, question, answer, confidence, today = dayKey(
   const previous = state.progress[question.id];
   const stage = correct && confidence === 'sure' ? (previous ? Math.min(previous.stage + 1, INTERVALS.length - 1) : 0) : 0;
   const due = addDays(today, INTERVALS[stage]);
-  const result = { ...(mock ? {mock:true} : {}), questionId: question.id, answer, correct, confidence, day: today, due };
+  const result = { id: crypto.randomUUID(), at: Date.now(), ...(mock ? {mock:true} : {}), questionId: question.id, answer, correct, confidence, day: today, due };
   return { ...state, progress: { ...state.progress, [question.id]: { stage, due, correct, confidence, count: (previous?.count || 0) + 1, lastStudied: today } }, attempts: [...state.attempts, result] };
 }
 export function summary(state, questions, today = dayKey()) {
@@ -71,6 +117,10 @@ export function summary(state, questions, today = dayKey()) {
   const attempts = state.attempts.filter(a => ids.has(a.questionId));
   const todayAttempts = attempts.filter(a => a.day === today);
   const studiedDays = new Set(attempts.map(a => a.day));
+  for (const [a,b] of state.focus) {
+    const end = dayKey(new Date(Math.min(Date.now(),b-1)));
+    for (let d = dayKey(new Date(a)); d<=end; d=addDays(d,1)) studiedDays.add(d);
+  }
   let cursor = studiedDays.has(today) ? today : addDays(today, -1);
   let streak = 0;
   while (studiedDays.has(cursor)) { streak++; cursor = addDays(cursor, -1); }

@@ -87,7 +87,7 @@ export const archive = [
         "unit": "의미변화",
         "prompt": "의 사례로 적절하지 않은 것은?",
         "text": "문 10. 의 사례로 적절하지 않은 것은? 단어의 의미가 변화하는 양상은 다양하다. 첫째, “아침 먹고 또 공부하자에서.” ‘아침은’ 본래의 의미인 ‘하루 중의 이른 시간을’ 가리키지 않고 ‘아침에 먹는 밥이라는’ 의미로 쓰인다. ‘밥의’ 의미가 ‘아침에’ 포함되어서 ‘아침만으로도’ ‘아침밥의’ 의미를 표현하게 된 것으로, 두 개의 단어가 긴밀한 관계여서 한쪽이 다른 한쪽의 의미까지 포함하는 의미로 변화하게 된 경우이다둘째. , ‘바가지는’ 원래 박의 껍데기를 반으로 갈라 썼던 물건을 가리켰는데오늘날에는, 흔히플라스틱 바가지를 가리킨다이것은. 언어 표현은 그대로인데 시대의 변화에 따라 지시 대상 자체가 바뀌어서 의미 변화가 발생한 경우이다셋째. , ‘묘수는’ 본래 바둑에서 만들어진 용어이지만 일상적인 언어생활에서도 ‘쉽게 생각해 내기 어려운 좋은 방안이라는’ 의미로 사용된다. 이는 특수한 영역에서 사용되던 말이 일반화되면서 단어의 의미가 변화한 경우에 해당한다넷째호랑이를. , 두려워하던 시절에 사람들은 ‘호랑이라는’ 이름을 직접 부르기 꺼려서 ‘산신령이라고’ 부르기도 했는데이는, 심리적인 이유로 특정 표현을 피하려다 보니 그것을 대신하는 단어의 의미에 변화가 생긴 경우이다. : ‘아이들의 코 묻은 돈에서’ ‘코는’ ‘콧물의’ 의미로 쓰인다. : ‘수세미는’ 원래 식물의 이름이었지만 오늘날에는 ‘그릇을 씻는 데 쓰는 물건이라는’ 의미로 쓰인다. : ‘배꼽은’ 일반적으로 ‘탯줄이 떨어지면서 배의 한가운데에 생긴 자리를’ 가리키지만 바둑에서는 ‘바둑판의 한가운데’ 라는 의미로 쓰인다. : 무서운 전염병인 ‘천연두를’ 꺼려서 ‘손님이라고’ 불렀다.",
-        "explanation": "천연두를 손님으로 부른 것은 두려운 말을 피하려는 완곡한 명명입니다. 다른 변화 원인과 구분합니다."
+        "explanation": "배꼽은 일상어가 바둑 전문 용어로 쓰이게 된 사례로, 전문어가 일반화되는 변화와 방향이 반대입니다."
       },
       {
         "page": 2,
@@ -1399,7 +1399,7 @@ export const archive = [
         "unit": "말하기",
         "prompt": "다음 대화에 나타난 말하기 방식을 설명한 것으로 적절하지 않은 것은?",
         "text": "2. 다음 대화에 나타난 말하기 방식을 설명한 것으로 적절하지 않은 것은? 백팀장: 이번 워크숍 장면을 사내 게시판에 올리는 게 좋겠어요. 워크숍 내용을 공유하면 좋을 것 같아서요. 고대리: 전 반대합니다. 사내 게시판에 영상을 공개하는 것은 부담스러워요. 타 부서와 비교될 것 같기도 하고요. 임대리: 저도 팀장님 말씀대로 정보를 공유한다는 취지는 좋다고 생각해요. 다만 다른 팀원들의 동의도 구해야 할 것 같고, 여러 면에서 우려되긴 하네요. 팀원들 의견을 먼저 들어 보고, 잘된 것만 시범적으로 한두 개 올리는 것이 어떨까요? ①백 팀장은 팀원들에 대한 유대감을 드러내는 표현을 사용하며 자신의 바람을 전달하고 있다. ②고 대리는 백 팀장의 제안에 반대하는 이유를 명시적으로 밝히며 백 팀장의 요청을 거절하고 있다. ③임 대리는 발언 초반에 백 팀장 발언의 취지에 공감하여 백 팀장의 체면을 세워 주고 있다. ④임 대리는 대화 참여자의 의견을 묻는 의문문을 사용하여 자신의 의견을 간접적으로 드러내고 있다.",
-        "explanation": "팀원들과의 유대감을 표현하며 바라는 행동을 제시한 부분이 근거입니다."
+        "explanation": "백 팀장은 워크숍 공유의 목적을 말했지만, 팀원들의 유대감을 드러내는 표현은 쓰지 않았습니다."
       },
       {
         "page": 1,
@@ -1691,7 +1691,7 @@ export const archive = [
         "unit": "문장제거",
         "prompt": "다음 글의 흐름상 어색한 문장은?",
         "text": "17. 다음 글의 흐름상 어색한 문장은? In our monthly surveys of 5,000 American workers and 500 U.S. employers, a huge shift to hybrid work is abundantly clear for office and knowledge workers. ①An emerging norm is three days a week in the office and two at home, cutting days on site by 30 % or more. You might think this cutback would bring a huge drop in the demand for office space. ②But our survey data suggests cuts in office space of 1 % to 2 % on average, implying big reductions in density not space. We can understand why. High density at the office is uncomfortable and many workers dislike crowds around their desks. ③Most employees want to work from home on Mondays and Fridays. Discomfort with density extends to lobbies, kitchens, and especially elevators. ④The only sure-fire way to reduce density is to cut days on site without cutting square footage as much. Discomfort with density is here to stay according to our survey evidence.",
-        "explanation": "직원이 선호하는 건물 설비를 나열하는 문장은 앞뒤 논점과 연결되지 않습니다."
+        "explanation": "③의 재택근무 선호 요일은 사무실의 밀집도와 그에 따른 불편을 설명하는 흐름에서 벗어납니다."
       },
       {
         "page": 3,
@@ -1871,7 +1871,7 @@ export const archive = [
         "unit": "이행강제금",
         "prompt": "행정의 실효성 확보수단에 대한 대법원 판례의 입장으로 옳지 않은 것은?",
         "text": "18. 행정의 실효성 확보수단에 대한 대법원 판례의 입장으로 옳지 않은 것은? ①행정법상의 질서벌인 과태료의 부과처분과 형사처벌은 그 성질이나 목적을 달리하는 별개의 것이므로 행정법상의 질서벌인 과태료를 납부한 후에 형사처벌을 한다고 하여 이를 일사부재리의 원칙에 반하는 것이라고 할 수는 없다. ② 건축법상 시정명령을 받은 의무자가 그 시정명령의 취지에 부합하는 의무를 이행하기 위한 정당한 방법으로 행정청에 신청 또는 신고를 하였으나 행정청이 위법하게 이를 거부 또는 반려함으로써 결국 그 처분이 취소되기에 이르렀더라도, 이행강제금 제도의 취지에 비추어 볼 때 그 시정명령의 불이행을 이유로 이행강제금을 부과할 수 있다. ③건물의 소유자에게 위법건축물을 일정기간까지 철거할 것을 명함과 아울러 불이행할 때에는 대집행한다는 내용의 철거대집행 계고 처분을 고지한 후 이에 불응하자 다시 제2차, 제3차 계고서를 발송하여 일정기간까지의 자진철거를 촉구하고 불이행하면 대집행을 한다는 뜻을 고지한 경우, 제2차, 제3차의 계고처분은 새로운 철거의무를 부과한 것이 아니라 대집행기한을 연기통지한 것에 불과하다. ④관할 행정청이 여객자동차운송사업자가 범한 여러 가지 위반 행위 중 일부만 인지하여 과징금 부과처분을 하였는데 그 후 과징금 부과처분 시점 이전에 이루어진 다른 위반행위를 인지하여 이에 대하여 별도의 과징금 부과처분을 하게 되는 경우, 종전 과징금 부과처분의 대상이 된 위반행위와 추가 과징금 부과처분의 대상이 된 위반행위에 대하여 일괄하여 하나의 과징금 부과처분을 하는 경우와의 형평을 고려하여 추가 과징금 부과처분의 처분양정이 이루어져야 한다.",
-        "explanation": "이행강제금은 장래 이행을 확보하는 수단입니다. 이미 시정한 뒤 지난 불이행만을 이유로 새로 부과할 수 없습니다."
+        "explanation": "시정을 위한 정당한 신고를 행정청이 위법하게 반려했다면, 그로 인한 불이행을 이유로 이행강제금을 부과할 수 없습니다."
       },
       {
         "page": 3,
@@ -2371,7 +2371,7 @@ export const archive = [
         "unit": "문장제거",
         "prompt": "다음 글의 흐름상 어색한 문장은?",
         "text": "16. 다음 글의 흐름상 어색한 문장은? I once took a course in short-story writing and during that course a renowned editor of a leading magazine talked to our class. ①He said he could pick up any one of the dozens of stories that came to his desk every day and after reading a few paragraphs he could feel whether or not the author liked people. ②“If the author doesn’t like people,” he said, “people won’t like his or her stories.” ③The editor kept stressing the importance of being interested in people during his talk on fiction writing. ④Thurston, a great magician, said that every time he went on stage he said to himself, “I am grateful because I’m successful.” At the end of the talk, he concluded, “Let me tell you again. You have to be interested in people if you want to be a successful writer of stories.”",
-        "explanation": "마술사의 작가 관련 인용은 앞뒤가 다루는 사례의 초점에서 벗어납니다."
+        "explanation": "④의 마술사는 무대에서 성공에 감사한다고 말합니다. 사람에 대한 관심을 강조하는 편집자의 강연과 무관합니다."
       },
       {
         "page": 3,
@@ -3027,7 +3027,7 @@ export const archive = [
         "unit": "내용일치",
         "prompt": "다음 이메일의 내용과 일치하지 않는 것은?",
         "text": "12. 다음 이메일의 내용과 일치하지 않는 것은? reserve@metropolitan.com BruceTaylor@westcity.com June 22, 2024 Venue facilities Dear Sir, I am writing to ask for information about Metropolitan Conference Center. We are looking for a venue for a three-day conference in September this year. We need to have enough room for over 200 delegates in your main conference room, and we would also like three small conference rooms for meetings. Each conference room needs wi-fi as well. We need to have coffee available mid-morning and mid-afternoon, and we would also like to book your restaurant for lunch on all three days. In addition, could you please let me know if there are any local hotels with discount rates for Metropolitan clients or large groups? We will need accommodations for over 100 delegates each night. I look forward to hearing from you. Best regards, Bruce Taylor, Event Manager ①주 회의실은 200명 이상의 대표자를 수용할 수 있어야 한다. ②wi-fi가 있는 작은 회의실 3개가 필요하다. ③3일간의 저녁 식사를 위한 식당 예약이 필요하다. ④매일 밤 100명 이상의 대표자를 위한 숙박시설이 필요하다.",
-        "explanation": "전체 일정의 일수와 실제 저녁 예약이 필요한 횟수를 구분해야 합니다."
+        "explanation": "예약 대상은 사흘 모두 점심(lunch)입니다. 저녁 식사는 요청하지 않았습니다."
       },
       {
         "page": 2,
@@ -3175,7 +3175,7 @@ export const archive = [
         "unit": "이유제시",
         "prompt": "행정절차에 대한 설명으로 옳지 않은 것은?",
         "text": "9. 행정절차에 대한 설명으로 옳지 않은 것은? ① 행정절차법상 행정청은 처분을 할 때에 단순ㆍ반복적인 처분 또는 경미한 처분으로서 당사자가 그 이유를 명백히 알 수 있는 경우에는 처분 후 당사자가 요청하더라도 당사자에게 그 근거와 이유를 제시하지 않아도 된다. ②육군3사관학교의 사관생도에 대한 징계절차에서 징계심의대상자가 대리인으로 선임한 변호사가 징계위원회 심의에 출석하여 진술하려고 하였음에도, 징계권자나 그 소속 직원이 변호사가 징계위원회의 심의에 출석하는 것을 막은 후 내린 징계위원회의 징계의결에 따른 징계처분은 특별한 사정이 없는 한 위법하여 원칙적으로 취소되어야 한다. ③공무원 인사관계 법령에 의한 처분에 관한 사항 전부에 대하여 행정절차법의 적용이 배제되는 것이 아니라 성질상 행정절차를 거치기 곤란하거나 불필요하다고 인정되는 처분이나 행정절차에 준하는 절차를 거치도록 하고 있는 처분의 경우에만 행정절차법의 적용이 배제된다. ④군인사법령에 의하여 진급예정자명단에 포함된 자에 대하여 행정절차법상 의견제출의 기회를 부여하지 아니한 채 진급선발을 취소한 처분은 위법하다.",
-        "explanation": "단순·반복적이거나 경미하더라도 당사자가 이유를 명백히 알 수 있어야 생략할 수 있습니다."
+        "explanation": "당사자가 이유를 명백히 알아 처음에 제시를 생략했더라도, 처분 후 요청이 있으면 이유를 알려야 합니다."
       },
       {
         "page": 2,
@@ -3239,7 +3239,7 @@ export const archive = [
         "unit": "행정계획",
         "prompt": "행정계획에 대한 설명으로 옳지 않은 것은?",
         "text": "17. 행정계획에 대한 설명으로 옳지 않은 것은? ①후행 도시계획결정을 하는 행정청이 선행 도시계획의 결정ㆍ변경 등에 관한 권한을 가지고 있지 아니한 경우 선행 도시계획과 양립할 수 없는 내용이 포함된 후행 도시계획결정은 다른 특별한 사정이 없는 한 무효이다. ② 도시 및 주거환경정비법에 따라 인가ㆍ고시된 관리처분계획은 구속적 행정계획으로서 처분성이 인정된다. ③도시계획시설의 지정으로 말미암아 당해 토지의 이용가능성이 배제되거나 또는 토지소유자가 토지를 종래 허용된 용도대로도 사용할 수 없기 때문에 이로 인하여 현저한 재산적 손실이 발생하는 경우에는, 원칙적으로 국가나 지방자치단체는 이에 대한 보상을 해야 한다. ④도시계획시설결정의 장기미집행으로 인해 재산권이 침해된 경우, 도시계획시설결정의 실효를 주장할 수 있고, 이는 헌법상 재산권으로부터 당연히 직접 도출되는 권리이다.",
-        "explanation": "장기미집행 시설에 관한 구체적 매수청구권은 법률이 형성합니다. 헌법에서 바로 나오지 않습니다."
+        "explanation": "장기 미집행에 따른 도시계획시설결정의 실효를 주장할 권리가 헌법상 재산권에서 바로 나오는 것은 아닙니다."
       },
       {
         "page": 3,
@@ -3591,7 +3591,7 @@ export const archive = [
         "unit": "대화분석",
         "prompt": "다음 대화를 분석한 내용으로 적절하지 않은 것은?",
         "text": "18. 다음 대화를 분석한 내용으로 적절하지 않은 것은? 가온: 오늘 아침에 자율주행차로 회사에 가다 사고가 났어. 누가 책임을 져야 할까? 운전자가 시스템에 주행을 맡긴 순간부터 시스템 자체가 운전자를 대신한 것이고, 따라서 사고 주체는 시스템이 되지. 시스템의 판단 착오와 알고리즘 오류로 사고가 발생한 것이니까 그것을 만들어 판매한 기업이 책임을 져야 해. 민준: 자율주행 기술이 완벽하다면 가온의 말이 맞지. 하지만 자율주행 기술이 완벽해지는 것은 불가능해. 이 불완전한 기계를 도로에 끌고 나온 건 운전자이고, 시스템에 오류가 발생할 가능성이 크기 때문에 언제든 오류에 대처할 준비를 하고 있어야 해. 제조사 측에서 운전자에게 전방을 항상 주시하고 비상시에 개입하기를 적극 요청하는 것도 이 때문이야. 사고는 시스템 때문이 아니라 이 요청을 무시해서 발생한 것이니까 사고에 대한 책임은 운전자가 져야 해. 윤호: 실제 사고 상황을 고려하면 민준의 말은 부당해. 시스템이 수만 번의 연산 끝에 저지른 오류를 인간이 찰나의 순간에 바로잡는 것은 아무리 주의를 기울인다 해도 불가능해. 이는 운전자의 부주의가 아니라 제조물 결함의 영역이고, 따라서 사고의 원인이 기계적 메커니즘에 있기 때문에 사고의 책임 역시 기업이 지는 게 타당해. 상현: 윤호는 기술적 한계를 근거로 운전자를 두둔하지만 사고 관련 문제는 법적인 문제이기 때문에 법의 기준에 따라 검토될 수밖에 없어. 우리의 법체계에서 주체는 의사 결정권을 가진 인격체로 제한하고 있어. 그런데 시스템은 도구일 뿐이라서 어떤 종류의 주체도 될 수 없지. 따라서 자율주행차를 소유하고 운행하는 사람이 사고 주체이면서 동시에 책임 주체가 되는 것이 맞아. ①자율주행차의 시스템이 사고 주체라는 점에 대해 가온은 동의하지만 상현은 동의하지 않는다. ②자율주행차 사고의 원인이 운전자에게 있다는 것에 대해 가온은 동의하지 않지만 민준은 동의한다. ③운행 중 발생하는 자율주행차의 오류에 운전자가 대처할 수 있다는 점에 대해 민준은 동의하지만 윤호는 동의하지 않는다. ④자율주행차 사고의 책임을 운전자가 져야 한다는 점에 대해 윤호는 동의하지만 상현은 동의하지 않는다.",
-        "explanation": "자율주행 사고에서 책임을 지는 조건과 범위를 따져야 합니다. 두 사람의 운전자 책임 입장을 단순히 찬반으로 나눌 수 없습니다."
+        "explanation": "윤호는 기업이 책임져야 한다고 하고 상현은 소유·운행자가 책임져야 한다고 합니다. ④는 두 사람의 입장을 뒤바꾸었습니다."
       },
       {
         "page": 5,

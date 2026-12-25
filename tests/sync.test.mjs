@@ -13,18 +13,21 @@ test('sync requires identity and uses isolated, versioned records',async()=>{
     return {bind(...args){return {first:()=>statement.get(...args),run:()=>({meta:statement.run(...args)})}}};
   }}};
   const origin='https://study.example';
+  let account;
   const send=(owner,revision,from=origin)=>worker.fetch(new Request(origin+'/api/progress',{
     headers:{'oai-authenticated-user-id':owner,'content-type':'application/json',origin:from},
     method:revision===undefined?'GET':'PUT',
-    body:revision===undefined?undefined:JSON.stringify({revision,state:initialState()})
+    body:revision===undefined?undefined:JSON.stringify({account,revision,state:initialState()})
   }),env);
   assert.equal((await send('')).status,401);
+  account=(await (await send('a')).json()).account;
+  assert.equal((await send('b',0)).status,403);
   assert.equal((await send('a',0,'https://other.example')).status,403);
   assert.equal((await send('a',0)).status,200);
   assert.equal((await send('a',0)).status,409);
   assert.equal((await send('a',1)).status,200);
   assert.equal((await send('a',1)).status,409);
   assert.equal((await (await send('a')).json()).revision,2);
-  assert.deepEqual(await (await send('b')).json(),{revision:0});
+  assert.equal((await (await send('b')).json()).revision,0);
   db.close();
 });

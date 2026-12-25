@@ -21,7 +21,7 @@ export function grade(state, pool, today = dayKey()) {
     else missed.push(id);
     next = applyAnswer(next, q, answer, answer === null ? 'unknown' : 'unsure', today, true);
   });
-  return {...next, mock:{...mock, scores, missed, finished:today}};
+  return {...next, mock:{...mock, scores, missed, finished:today, finishedAt:Date.now()}};
 }
 
 export function planFor(state, pool, today = dayKey()) {

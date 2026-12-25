@@ -53,3 +53,22 @@ export const cases = [
   ['처분의 하자','하자가 중대해도 객관적 명백성이 없으면 통상 취소사유입니다. 법률 해석상 다툼이 있는 과세가 예입니다.','행정소송법','무효'],
   ['정보공개','공개 거부를 다투기 위해 정보와의 직접적 이해관계까지 증명할 필요는 없습니다.','공공기관의 정보공개에 관한 법률','정보공개']
 ];
+
+// Rotate the bank daily and bring back expressions from wrong answers first.
+export function dailyWords(pool, progress, today) {
+  const words = pool.flatMap(q=>vocabulary(q).map(v=>({...v,id:q.id})));
+  if (!words.length) return [];
+  const offset = Math.floor(Date.parse(today)/86400000)*31 % words.length;
+  const priority = ({id}) => {
+    const p=progress[id];
+    return !p ? 2 : !p.correct ? 0 : p.confidence!=='sure' ? 1 : 3;
+  };
+  const ordered = words.slice(offset).concat(words.slice(0,offset)).sort((a,b)=>priority(a)-priority(b));
+  const seen = new Set();
+  return ordered.filter(({word})=>{
+    const key=word.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0,30);
+}
