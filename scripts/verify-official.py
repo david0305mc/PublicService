@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 import fitz
+from official_rows import read_row
 
 ROOT = Path(__file__).resolve().parent.parent
 source = (ROOT / 'src/official-questions.js').read_text()
@@ -51,23 +52,14 @@ for subject_id, name in subjects.items():
     print(f'{name}: 20문항 원문·보기·최종정답 일치')
 print('텍스트 원문 대조 완료: 40문항')
 
-# Independently locate the subject row in each final key, including the
-# split heading for local public administration (지방행정 포함).
-import subprocess
-
 paper_keys = json.loads((ROOT / 'data/paper-keys.json').read_text())
-subjects.update(history='한국사',education='교육학개론',publiclaw='행정법',publicadmin='행정학')
+total = 0
 for exam, table in paper_keys.items():
-    pdf = ROOT / f'public/exams/{exam}-answers.pdf'
-    pages = subprocess.check_output(['pdftotext', '-layout', str(pdf), '-']).decode().split('\f')
-    count = 25 if exam.startswith('national7') else 20
     for subject_id, row in table.items():
-        name = subjects[subject_id]
-        page = pages[row['page'] - 1]
-        pattern = rf'\s{name}\s+(?:(?:33|35)\s+)?([가나ⒶⒷⒹABCD])((?:\s+(?:[1-4]|없음)){{{count}}}) *$'
-        matches = re.findall(pattern, page, re.MULTILINE)
-        assert len(matches) == 1, (exam, name)
-        booklet, values = matches[0]
-        assert booklet.replace('Ⓐ', 'A').replace('Ⓑ', 'B').replace('Ⓓ', 'D') == row['booklet']
-        assert [None if v=='없음' else int(v) for v in values.split()] == row['answers'], (exam, name)
-    print(f'{exam}: {len(table)}과목 최종정답 {count*len(table)}개 일치')
+        office = subject_id == 'education' and exam in {f'local-{year}' for year in range(2019, 2023)}
+        filename = exam + ('-education' if office else '') + '-answers.pdf'
+        pdf = ROOT / 'public/exams' / filename
+        assert read_row(pdf, subject_id, row['booklet']) == row, (exam, subject_id)
+        total += len(row['answers'])
+    print(f'{exam}: {len(table)}과목 책형·쪽수·최종정답 일치')
+print(f'전체 {total}문항 최종정답 일치')

@@ -34,11 +34,13 @@ PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-
 
 ## 전체 시험지
 
-9급 국가직·지방직 2021~2026년 12회에 국어·영어·행정법총론·행정학개론이 각 20문항씩 있습니다. 2025년과 2026년에는 한국사와 교육학개론 각 20문항도 수록했습니다. 2025년 국가직 7급 제2차는 행정법과 행정학 각 25문항입니다. [7급 문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)와 [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999)을 함께 확인합니다.
+9급 국가직·지방직 2013~2026년 정기 시험 28회와 2017년 추가선발 2회에 국어·영어·한국사·행정법총론·행정학개론이 과목별 20문항씩 있습니다. 교육학개론은 국가직 2013~2026년 및 지방직 2019~2026년 정기 시험 22회분입니다. 지방직 2019~2022년 교육학개론은 교육청용 최종정답표를 별도로 연결합니다. 2025년 국가직 7급 제2차는 행정법과 행정학 각 25문항입니다. [7급 문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)와 [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999)을 함께 확인합니다.
 
-2021년 지방직 9급 국어 3번과 2025년 국가직 7급 행정법 21번은 공식 정답이 없어 정답을 null로 보존합니다. 현행 기준으로 채점을 제외하는 문항은 별도 검토 이력으로 관리합니다.
+2017년 지방직 9급 한국사 13번, 2021년 지방직 9급 국어 3번, 2025년 국가직 7급 행정법 21번은 공식 정답이 없어 정답을 null로 보존합니다. 현행 기준으로 채점을 제외하는 문항은 별도 검토 이력으로 관리합니다.
 
-## 이미지로 추가한 1,130문항
+복수 정답은 정답표의 번호를 배열로 저장합니다. 2014년 국가직 9급 영어 S책형 5번은 ①·③, 2018년 지방직 9급 행정학개론 B책형 18번은 ①·③, 2023년 국가직 9급 한국사 나책형 8번은 ①·②입니다. 앱에서 채점할 때는 0부터 시작하는 `acceptedAnswers`에 선택한 번호가 있는지 확인합니다.
+
+## 이미지로 추가한 3,450문항
 
 인사혁신처가 공개한 시험지 PDF에서 문항별 영역을 잘라 WebP로 저장했습니다. 공통 지문과 공통 지시문은 해당 문항에 함께 수록합니다. 수식·도표·밑줄은 이미지와 원본 PDF를 기준으로 확인하세요. 검색용 추출 문자는 그림 속 문구나 특수 글꼴을 온전히 담지 못할 수 있습니다. 해설은 출제 당시 기준으로 자체 작성했습니다.
 
@@ -46,6 +48,8 @@ PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-
 - 국가직 2024년 3월 23일 [문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461) 및 [4월 1일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464)
 - 지방직 2025년 6월 21일 [문제](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738) 및 [6월 30일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742). 행정학개론은 지방행정을 포함합니다.
 
+`src/earlier-papers.js`에 108개 시험지의 문제 및 최종정답 공고 번호, 책형, 쪽수, 단원, 검색 본문, 핵심 해설을 담고 `src/earlier.js`에서 공고와 원본을 연결합니다. `2017extra`는 추가선발 회차입니다. `src/history-earlier.js`에는 2021~2024년 한국사 160문항의 선지별 근거도 있습니다.
+
 `src/papers.js`, `src/archive.js`, `src/scan-questions.js`와 과목별 은행 파일(`extra-bank.js`, `history-bank.js`, `education-bank.js`, `seven-bank.js`)은 검색용 텍스트와 풀이 자료 및 원본 링크를 관리합니다. 각 공식 문항에 sourceUrl과 answerSourceUrl을 기록합니다.
 
-`paper-keys.json`은 13회차 58개 시험지의 정답 행을, `exam-hashes.json`은 PDF 71개와 이미지 1,130개의 해시를 보관합니다. `npm test`는 수록 문항과 정답 행, 파일 무결성을 대조합니다. `python scripts/verify-official.py`는 PyMuPDF와 Poppler의 pdftotext로 40문항의 텍스트와 1,170개 공식 정답을 PDF에 직접 대조합니다. 이 검증에 자체 해설의 내용 감수는 포함되지 않습니다.
+`paper-keys.json`은 31회차 174개 시험지의 정답 행을, `exam-hashes.json`은 PDF 209개와 이미지 3,450개의 해시를 보관합니다. `npm test`는 수록 문항과 정답 행, 파일 무결성을 대조합니다. `python scripts/verify-official.py`는 PyMuPDF와 Poppler의 pdftotext로 40문항의 텍스트와 3,490개 공식 정답을 PDF에 직접 대조합니다. 이 검증에 자체 해설의 내용 감수는 포함되지 않습니다.

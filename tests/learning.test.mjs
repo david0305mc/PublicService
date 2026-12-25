@@ -53,7 +53,7 @@ test('2026 includes history and later years default to the four written subjects
     state.settings.year = year;
     assert.deepEqual(activeSubjects(state, TRACKS, SUBJECTS).map(s => s.id), ['korean','english','law','admin',...(year===2026?['history']:[])]);
   }
-  assert.equal(QUESTIONS.filter(q => q.subjectId === 'history').length, 80);
+  assert.equal(QUESTIONS.filter(q => q.subjectId === 'history').length, 600);
 });
 test('corrupt storage resets gracefully, persisted records round-trip', () => {
   assert.deepEqual(loadState({ getItem: () => '{bad' }), initialState());
@@ -75,7 +75,7 @@ test('question bank has unique ids, complete answers and valid subject reference
     assert.ok(SUBJECTS.some(s => s.id === q.subjectId));
     assert.equal(q.options.length,4);
     if (q.voided) {
-      assert.ok(q.id==='official-2021-local-korean-03'||(q.subjectId==='publiclaw'&&q.year===2025&&q.number===21));
+      assert.ok(q.id==='official-2017-local-history-13'||q.id==='official-2021-local-korean-03'||(q.subjectId==='publiclaw'&&q.year===2025&&q.number===21));
       assert.equal(q.answer,null);
     } else assert.ok(q.options[q.answer]);
     assert.ok(q.explanation.length > 10);

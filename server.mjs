@@ -11,7 +11,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     // Only serve the application, never workspace files or Git metadata.
-    const examFile = /^\/exams\/(national|local|national7)-20[12][0-9]-(law|admin|korean|english|answers|education|history|publiclaw|publicadmin)(\.pdf|-\d+\.webp)$/.test(pathname);
+    const examFile = /^\/exams\/(national|local|national7)-20[12][0-9](?:extra)?-(law|admin|korean|english|answers|education|education-answers|history|publiclaw|publicadmin)(\.pdf|-\d+\.webp)$/.test(pathname);
     const allowed = examFile || pathname === '/' || pathname === '/admin.html' || pathname === '/index.html' || pathname === '/favicon.svg' || /^\/src\/[a-z-]+\.(js|css)$/.test(pathname);
     if (!allowed) { res.writeHead(404); res.end('Not found'); return; }
     const filename = path.join(root, examFile ? 'public' : '', pathname === '/' ? 'index.html' : pathname);

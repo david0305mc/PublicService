@@ -1,3 +1,4 @@
+import {accepts} from './answer-key.js';
 import { addDays, applyAnswer, dayKey } from './learning.js';
 
 export const subjectOrder = ['korean','english','law','admin'];
@@ -23,7 +24,7 @@ export function grade(state, pool, today = dayKey()) {
     const q = pool.find(item => item.id === id);
     if(q.voided) {voided.push(id);return;}
     const answer = mock.answers[i];
-    if (answer === q.answer) scores[q.subjectId] += 5;
+    if (accepts(q,answer)) scores[q.subjectId] += 5;
     else missed.push(id);
     next = applyAnswer(next, q, answer, answer === null ? 'unknown' : 'unsure', today, true);
   });

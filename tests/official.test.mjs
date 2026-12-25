@@ -44,12 +44,12 @@ test('source, year, exam, subject, unit and response filters compose', () => {
   const q=OFFICIAL_QUESTIONS[0];
   state=applyAnswer(state,q,0,'unsure',today);
   state.bookmarks=[q.id];
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,1170);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,3490);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',year:'2025',examType:'national'}),state).length,20);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',unit:q.unit,status:'wrong'}),state)[0].id,q.id);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({status:'bookmarked'}),state)[0].id,q.id);
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters({year:'2024'}),state).length,160);
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'korean'}),state).length,240);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters({year:'2024'}),state).length,240);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'korean'}),state).length,600);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({source:'sample'}),state).length,SAMPLE_QUESTIONS.length);
   assert.ok(filterQuestions(QUESTIONS,defaultFilters({search:q.options[0].slice(0,15)}),state).some(row => row.id===q.id));
 });
@@ -82,23 +82,28 @@ test('2025 national final key has 20 answers for each target subject', () => {
   }
 });
 
-test('all fifty-eight papers match final keys and include all source files', () => {
+test('all 174 papers match final keys and include all source files', () => {
   const keys = JSON.parse(readFileSync(new URL('../data/paper-keys.json', import.meta.url)));
   const hashes = JSON.parse(readFileSync(new URL('../data/exam-hashes.json', import.meta.url)));
   const files = new Set();
   const pool = QUESTIONS.filter(q => q.kind === 'official');
-  assert.equal(pool.length, 1170);
+  assert.equal(pool.length, 3490);
+  assert.equal(Object.keys(keys).length,31);
+  assert.equal(Object.values(keys).flatMap(Object.keys).length,174);
   for (const [exam, subjects] of Object.entries(keys)) {
     for (const [id, row] of Object.entries(subjects)) {
-      const paper = pool.filter(q => q.subjectId === id && `${q.examType}-${q.year}` === exam);
+      const paper = pool.filter(q => q.subjectId === id && `${q.examType}-${q.edition || q.year}` === exam);
       assert.equal(paper.length, exam.startsWith('national7')?25:20);
-      assert.deepEqual(paper.map(q => q.voided ? null : q.answer + 1), row.answers);
+      assert.deepEqual(paper.map(q => q.voided ? null : q.acceptedAnswers?.map(i=>i+1) ?? q.answer + 1), row.answers);
       paper.forEach((q, i) => {
         assert.equal(q.number, i + 1);
         assert.equal(q.booklet, row.booklet);
-        assert.equal(q.answerPdf, `/exams/${exam}-answers.pdf#page=${row.page}`);
+        const office = id==='education' && q.examType==='local' && q.year>=2019 && q.year<=2022;
+        assert.equal(q.answerPdf, `/exams/${exam}${office?'-education':''}-answers.pdf#page=${row.page}`);
         assert.equal(q.questionPdf, `/exams/${exam}-${id}.pdf`);
-        assert.ok(q.answerSourceUrl && q.sourceUrl && q.explanation && q.page > 0);
+        assert.ok(q.answerSourceUrl && q.sourceUrl && q.explanation && q.page > 0,q.id);
+        assert.ok(q.prompt.trim() && q.unit.trim(),q.id);
+        assert.ok(q.examDate.startsWith(String(q.year)) && q.answerPublished >= q.examDate,q.id);
         if (q.image) {
           assert.equal(q.image, `/exams/${exam}-${id}-${i+1}.webp`);
           assert.ok(q.text.length > 15);
@@ -109,7 +114,7 @@ test('all fifty-eight papers match final keys and include all source files', () 
       });
     }
   }
-  assert.equal(files.size, 1201);
+  assert.equal(files.size, 3659);
   for (const file of files) {
     const bytes = readFileSync(new URL(`../public/exams/${file}`, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), hashes[file]);

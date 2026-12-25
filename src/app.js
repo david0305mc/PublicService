@@ -1,3 +1,4 @@
+import {officialKey,scoringKey,accepts,keyLabel,reviewStatus} from './answer-key.js';
 import {articles,precedents,verifiedReviews} from './law-atlas.js';
 import {oxBank} from './ox-bank.js';
 import {api,getLibrary,loadLibrary} from './catalog.js';
@@ -73,13 +74,15 @@ function theme() {
 }
 theme();
 function utilityPanel() {
+  const reviewed=questions().filter(q=>q.kind==='official' && q.review);
+  const count=status=>reviewed.filter(q=>reviewStatus(q)===status).length;
   return `<div class="reader-options">
     <button type="button" data-action="switch-batch" aria-pressed="${prefs.batch}">채점 · ${prefs.batch?'모아서':'즉시'}</button>
     <button type="button" data-action="switch-current" aria-pressed="${prefs.current}">${prefs.current?'검토된 현행 기준 우선':'출제 당시 기준'}</button>
     <button type="button" data-action="offline">선택 범위 오프라인 저장</button>
     <span id="offline-result" role="status"></span>
     </div>
-    <p class="grade-note">${prefs.current?'현행 검토일과 변경 근거가 있는 문제에만 반영합니다. 미검토 문제와 모의고사는 출제 당시 기준입니다.':'일반 학습을 시작하기 전에 채점 방식을 선택하세요. 모의고사는 공식 정답으로 일괄 채점합니다.'}</p>`;
+    <p class="grade-note">${reviewed.length?`<b>내 직렬 현행 검토 ${reviewed.length}문항</b> · 유지 ${count('same')} · 변경 ${count('new')} · 채점 제외 ${count('skip')}<br>`:''}${prefs.current?'현행 검토일과 변경 근거가 있는 문제에만 반영합니다. 미검토 문제와 모의고사는 출제 당시 기준입니다.':'일반 학습을 시작하기 전에 채점 방식을 선택하세요. 모의고사는 공식 정답으로 일괄 채점합니다.'}</p>`;
 }
 function legalPanel() {
   const all=new Set(questions().filter(q=>q.kind==='official').map(q=>q.id));
@@ -119,8 +122,8 @@ function citation(q) {
 function reviewNotice(q){
   const r=q.review;
   if(q.voided)return '<div class="change-law"><strong>공식 최종정답 없음</strong><p>성적과 오답 통계에 포함하지 않습니다.</p></div>';
-  if(!r)return '';
-  return `<div class="change-law"><strong>출제 당시 ${(q.originalAnswer??q.answer)+1}번 · 현행 검토 ${r.answer===null?'채점 제외':(r.answer+1)+'번'}</strong><p>${esc(r.basis)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.checked)} 검토 · 근거 원문</a></div>`;
+  if(!r)return q.acceptedAnswers?`<div class="change-law"><strong>공식 복수정답 · ${keyLabel(officialKey(q))}</strong><p>이 중 하나를 선택하면 정답입니다.</p></div>`:'';
+  return `<div class="change-law"><strong>출제 당시 ${keyLabel(officialKey(q))} · 현행 검토 ${r.answer===null?'채점 제외':(r.answer+1)+'번'}</strong><p>${esc(r.basis)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.checked)} 검토 · 근거 원문</a></div>`;
 }
 function reportForm(id) {
   const dlg=document.querySelector('#reader-dialog');
@@ -299,11 +302,11 @@ async function startup(){
 function mockAnswer(id,i) {
   const q=bank.get(id);
   const picked=state.mock.answers[i];
-  return `<details class="result-item"><summary class="key-row">${i+1}. ${subject(q.subjectId).name} · 내 답 ${picked===null?'미응답':picked+1} / 정답 ${q.voided?'없음 · 제외':q.answer+1} ${q.voided?'':picked===q.answer?'✓':'✕'}</summary>
+  return `<details class="result-item"><summary class="key-row">${i+1}. ${subject(q.subjectId).name} · 내 답 ${picked===null?'미응답':picked+1} / 정답 ${q.voided?'없음 · 제외':keyLabel(officialKey(q))} ${q.voided?'':accepts(q,picked)?'✓':'✕'}</summary>
     <div class="answer-feedback">
       <b>${sourceLabel(q)} · ${esc(q.unit)}</b>
       ${q.image?`<img class="answer-scan" loading="lazy" src="${q.image}" alt="${esc(q.text)}">`:`<p>${esc(q.prompt)}</p><ol>${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`}
-      <p class="explanation-label">공:부 자체 학습 해설 · 출제 당시 기준</p><p>${esc(q.explanation)}</p>
+      <p class="explanation-label">공:부 자체 ${notes[q.id].length?'학습':'핵심'} 해설 · 출제 당시 기준</p><p>${esc(q.explanation)}</p>
       ${reviewNotice(q)}${choiceNotes(q,picked,false)}
       <button class="btn secondary" data-action="single" data-id="${id}">이 문제 다시 풀기</button>
     </div></details>`;
@@ -320,6 +323,9 @@ function examOptions(full) {
 function mockSubjects(full) {
   return ['korean','english',...(full?['history']:[]),'law',state.settings.trackId==='education-admin-9'?'education':'admin'];
 }
+function examMinutes(id) {
+  return QUESTIONS.find(q=>q.examId===id)?.year>=2025?110:100;
+}
 function mockPanel() {
   const m=state.mock;
   if (m && !m.finished) return `<section class="panel study-tool"><h2>${examNames.get(m.examId)} 모의고사 진행 중</h2><p>${m.paused?'일시정지 중 · 남은 시간 '+duration(m.remaining):'화면을 닫아도 제한 시간이 흐릅니다.'}</p>${actionButton('시험 계속하기','mock-resume')}</section>`;
@@ -327,7 +333,7 @@ function mockPanel() {
   const scoreIds=m?.finished?Object.keys(m.scores):[];
   const times=m?.finished?countBySubject(m,QUESTIONS):{};
   return `<section class="panel study-tool"><h2>실전 모의고사 · ${currentTrack().name}</h2>
-    <p>2025·2026년 실전형은 한국사를 포함한 100문항, 110분입니다. 4과목 연습은 한국사를 제외합니다. 공식 정답이 없는 문제는 빼고 과목별 100점으로 환산합니다.</p>
+    <p>5과목 실전은 선택한 직렬의 과목으로 구성한 100문항입니다. 2024년까지는 100분, 2025년부터는 110분입니다. 4과목 연습에서는 한국사를 뺍니다. 공식 정답이 없는 문제는 빼고 과목별 100점으로 환산합니다.</p>
     <div class="tool-row"><select aria-label="모의고사 유형" id="mock-mode"><option value="full">5과목 실전 · 100문항</option><option value="short">4과목 연습 · 80문항</option></select>
     <select aria-label="모의고사 회차" id="mock-paper">${examOptions(true)}</select>
     <select aria-label="제한 시간" id="mock-duration" disabled>${[80,90,100,110].map(n=>`<option value="${n}" ${n===110?'selected':''}>${n}분</option>`).join('')}</select>
@@ -335,7 +341,7 @@ function mockPanel() {
     ${m?.finished ? `<hr><h3>최근 결과 · ${examNames.get(m.examId)} · 평균 ${(Object.values(m.scores).reduce((a,b)=>a+b,0)/scoreIds.length).toFixed(1)}점</h3>
       ${scoreIds.map(id=>`<div class="record-row">${badge(subject(id))} <b>${m.scores[id]}점</b><span>${m.times?duration(times[id]||0):'시간 미기록'}</span></div>`).join('')}
       <p>목표 ${state.settings.targetScore}점 · 미응답 ${m.answers.filter(a=>a===null).length}개 · 채점 제외 ${m.voided?.length||0}개</p>
-      ${m.missed.length?actionButton('오답·미응답 다시 풀기','mock-retry'):''}<details><summary>내 답과 정답 비교 · 선지 해설</summary>${m.ids.map(mockAnswer).join('')}</details>` : ''}</section>`;
+      ${m.missed.length?actionButton('오답·미응답 다시 풀기','mock-retry'):''}<details><summary>내 답과 정답 비교 · 해설</summary>${m.ids.map(mockAnswer).join('')}</details>` : ''}</section>`;
 }
 function examView() {
   const m=state.mock, q=bank.get(m.ids[m.index]);
@@ -517,7 +523,7 @@ function formatDue(key) { return key <= dayKey() ? '오늘 복습' : key === add
 function sourceLabel(q) { return q.kind === 'official' ? `${q.examType?.endsWith("7")&&!currentTrack().source?.endsWith('7')?"고난도 · ":""}${q.year} ${esc(q.examName)} · ${esc(q.booklet)}책형 ${q.number}번` : '학습 예제'; }
 function sourceBlock(q) {
   if (q.kind !== 'official') return `<div class="question-source">${icon('info')}${esc(q.source)} · 실제 기출 문항이 아닙니다.</div>`;
-  return `<div class="official-source"><div>${icon('check')}${esc(q.source)} 출제 · ${sourceLabel(q)}</div><p>${q.examDate} 시행 · ${q.answerPublished} 공개 최종정답 기준</p><div class="source-links"><a href="${esc(q.questionPdf)}#page=${q.page}" target="_blank" rel="noopener noreferrer">문제 원본 PDF ↗</a><a href="${esc(q.answerPdf)}" target="_blank" rel="noopener noreferrer">최종정답표 ↗</a><a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">공식 공개 공고 ↗</a></div><small>문제는 출제 당시 법령·판례 기준입니다. 해설과 단원 분류는 공:부에서 자체 작성했습니다.</small></div>`;
+  return `<div class="official-source"><div>${icon('check')}${esc(q.source)} 출제 · ${sourceLabel(q)}</div><p>${q.examDate} 시행 · ${q.answerPublished} 공개 최종정답 기준</p><div class="source-links"><a href="${esc(q.questionPdf)}#page=${q.page}" target="_blank" rel="noopener noreferrer">문제 원본 PDF ↗</a><a href="${esc(q.answerPdf)}" target="_blank" rel="noopener noreferrer">최종정답표 ↗</a><a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">문제 공고 ↗</a><a href="${esc(q.answerSourceUrl)}" target="_blank" rel="noopener noreferrer">최종정답 공고 ↗</a></div><small>문제는 출제 당시 법령·판례 기준입니다. 해설과 단원 분류는 공:부에서 자체 작성했습니다.</small></div>`;
 }
 function percent(value) { return value === null ? '—' : `${value}%`; }
 function actionButton(text, action, extra = '', style = 'primary') { return `<button class="btn ${style}" data-action="${action}" ${extra}>${text}${icon('arrow')}</button>`; }
@@ -571,6 +577,10 @@ function dashboard(stats) {
 
 function filteredQuestions() {
   let pool=filterQuestions(questions(),filters,state);
+  if(filters.law==='all-reviewed')pool=pool.filter(q=>q.review);
+  if(filters.law==='new'||filters.law==='skip')pool=pool.filter(q=>reviewStatus(q)===filters.law);
+  if(filters.law==='multiple')pool=pool.filter(q=>q.acceptedAnswers);
+  if(filters.law==='pending')pool=pool.filter(q=>q.kind==='official'&&!q.review&&!q.voided&&['admin','law','publicadmin','publiclaw'].includes(q.subjectId));
   if(filters.latest)pool=pool.filter(q=>q.year>=2025&&['english','korean'].includes(q.subjectId));
   if(filters.first)pool=overview(state,pool).missed;
   return pool;
@@ -580,7 +590,7 @@ function deadlineText() {
   return days===null?'D-day 설정':days===0?'D-day':days>0?'D−'+days:'D+'+Math.abs(days);
 }
 function questionRows(pool, mode = 'practice') {
-  return pool.map(q => { const s = subject(q.subjectId); const p = state.progress[q.id]; return `<article class="question-row"><div class="question-row-main">${badge(s)}<span class="question-unit">${esc(q.unit)}</span><h3>${esc(q.prompt.split('\n')[0])}</h3><div class="question-meta"><span class="${q.kind === 'official' ? 'official-label' : ''}">${sourceLabel(q)}${q.voided?' · 정답 없음':q.review?(q.review.answer===null?' · 현행 채점 제외':q.review.answer===q.answer?' · 현행 확인':' · 정답 변경'):''}</span><span>·</span><span>${mode === 'review' && p ? `다음 복습 ${formatDue(p.due)}` : !p ? '아직 풀지 않은 문제' : p.correct ? p.confidence === 'sure' ? '최근 정답 · 확실함' : '최근 정답 · 복습 필요' : '최근 오답'}</span></div></div><div class="question-row-actions"><button class="icon-button bookmark-button ${state.bookmarks.includes(q.id) ? 'marked' : ''}" data-action="bookmark" data-id="${q.id}" aria-label="${state.bookmarks.includes(q.id) ? '즐겨찾기 해제' : '즐겨찾기 추가'}" aria-pressed="${state.bookmarks.includes(q.id)}">${icon('bookmark')}</button><button class="btn small secondary" data-action="single" data-id="${q.id}">풀기 ${icon('arrow')}</button></div></article>`; }).join('');
+  return pool.map(q => { const s = subject(q.subjectId); const p = state.progress[q.id]; return `<article class="question-row"><div class="question-row-main">${badge(s)}<span class="question-unit">${esc(q.unit)}</span><h3>${esc(q.prompt.split('\n')[0])}</h3><div class="question-meta"><span class="${q.kind === 'official' ? 'official-label' : ''}">${sourceLabel(q)}${q.voided?' · 정답 없음':q.review?(q.review.answer===null?' · 현행 채점 제외':reviewStatus(q)==='same'?' · 현행 확인':' · 정답 변경'):q.acceptedAnswers?' · 복수정답':''}</span><span>·</span><span>${mode === 'review' && p ? `다음 복습 ${formatDue(p.due)}` : !p ? '아직 풀지 않은 문제' : p.correct ? p.confidence === 'sure' ? '최근 정답 · 확실함' : '최근 정답 · 복습 필요' : '최근 오답'}</span></div></div><div class="question-row-actions"><button class="icon-button bookmark-button ${state.bookmarks.includes(q.id) ? 'marked' : ''}" data-action="bookmark" data-id="${q.id}" aria-label="${state.bookmarks.includes(q.id) ? '즐겨찾기 해제' : '즐겨찾기 추가'}" aria-pressed="${state.bookmarks.includes(q.id)}">${icon('bookmark')}</button><button class="btn small secondary" data-action="single" data-id="${q.id}">풀기 ${icon('arrow')}</button></div></article>`; }).join('');
 }
 function references(){
   const words=questions().filter(q=>vocabulary(q).length);
@@ -595,15 +605,15 @@ function references(){
 function choiceNotes(q,selected,allowExtra=true) {
   const context=legalContext(q);
   const words=vocabulary(q);
-  const answer=q.voided?null:q.originalAnswer??q.answer;
+  const official=officialKey(q);
   const rows=notes[q.id].map((reason,i)=>{
-    const status=i===answer?'출제 당시 정답':i===selected?'내 답':'';
-    return `<li class="${i===answer?'key':i===selected?'mine':''}"><span>${i+1}</span>
-      <div>${status?`<strong>${status}${i===selected&&i===answer?' · 내 답':''}</strong> `:''}
+    const status=official.includes(i)?'출제 당시 정답':i===selected?'내 답':'';
+    return `<li class="${official.includes(i)?'key':i===selected?'mine':''}"><span>${i+1}</span>
+      <div>${status?`<strong>${status}${i===selected&&official.includes(i)?' · 내 답':''}</strong> `:''}
       ${words[i]?`<b>${esc(words[i].word)} · ${esc(words[i].meaning)}</b><br>`:''}${esc(reason)}</div></li>`;
   });
   const related=allowExtra&&!state.session.batch && questions().some(v=>!state.session.ids.includes(v.id)&&v.unit===q.unit&&v.subjectId===q.subjectId);
-  return `<h3>선지별 해설</h3><ol class="reasons">${rows.join('')}</ol>
+  return `${rows.length?`<h3>선지별 해설</h3><ol class="reasons">${rows.join('')}</ol>`:''}
     ${context?`<div class="law-check"><b>관련 법령 확인</b>
       ${context.updated?'<p>2026년 지방직 행정학 20번에서는 국가결산보고서를 재정경제부장관이 기획예산처장관과 감사원에 제출합니다. 옛 기획재정부장관의 업무별 이관을 구분하세요. <a href="/exams/local-2026-admin-20.webp" target="_blank" rel="noopener">2026년 원문</a></p>':''}
       <p>해설은 출제 당시 기준입니다. 국가법령정보센터에서 현행 조문과 연혁을 비교하세요.</p>
@@ -640,16 +650,26 @@ function practiceView() {
 }
 function paperPanel(){
   const pool = filteredQuestions();
-  const available = filterQuestions(questions(), { ...filters, unit:'', status:'all', search:'' }, state);
+  const eligible=questions();
+  const available = filterQuestions(eligible, { ...filters, unit:'', status:'all', search:'' }, state);
   const units = [...new Set(available.map(q => q.unit))];
-  const years = [...new Set(questions().filter(q => q.kind === 'official').map(q => q.year))].sort((a,b) => b-a);
-  const papers = [...new Set(questions().filter(q => q.kind === 'official').map(q => `${q.examId}:${q.subjectId}`))].map(key => { const [examId, subjectId] = key.split(':'); const items = questions().filter(q => q.examId === examId && q.subjectId === subjectId); return { ...items[0], count:items.length }; });
+  const years = [...new Set(eligible.filter(q => q.kind === 'official').map(q => q.year))].sort((a,b) => b-a);
+  const grouped = new Map();
+  for (const q of eligible) {
+    if(q.kind!=='official' || (filters.year!=='all'&&String(q.year)!==filters.year) ||
+       (filters.examType!=='all'&&filters.examType!==q.examType) ||
+       (filters.subject!=='all'&&filters.subject!==q.subjectId)) continue;
+    const paperKey=q.examId+':'+q.subjectId;
+    if(!grouped.has(paperKey)) grouped.set(paperKey,{...q,count:0});
+    grouped.get(paperKey).count++;
+  }
+  const papers=[...grouped.values()].sort((a,b)=>b.examDate.localeCompare(a.examDate));
   return `${utilityPanel()}
-  <details class="paper-list"><summary>회차 전체 풀기 · ${papers.length}개 시험지</summary>  <div class="paper-grid">${papers.map(p => { const s = subject(p.subjectId); return `<article class="panel paper-card"><div class="paper-card-top"><span class="subject-icon" style="--subject:${s.color};--tint:${s.tint}">${icon(s.icon)}</span><span class="paper-tag">실제 기출 · 최종정답 확인</span></div><p>${p.year}년 ${p.examName}</p><h2>${s.name}</h2><div class="paper-card-bottom"><span>${p.booklet}책형 · ${p.count}문항</span><button class="text-link" data-action="start-paper" data-label="${p.year} ${p.examName} · ${s.name}" data-exam="${p.examId}" data-subject="${p.subjectId}">회차 전체 풀기 ${icon('arrow')}</button></div></article>`; }).join('')}</div></details>
+  <details class="paper-list"><summary>회차 전체 풀기 · ${papers.length}개 시험지</summary>  <p class="grade-note">과목·연도·시행처를 선택하면 해당 시험지만 표시됩니다.</p><div class="paper-grid">${papers.map(p => { const s = subject(p.subjectId); return `<article class="panel paper-card"><div class="paper-card-top"><span class="subject-icon" style="--subject:${s.color};--tint:${s.tint}">${icon(s.icon)}</span><span class="paper-tag">실제 기출 · 최종정답 확인</span></div><p>${p.year}년 ${p.examName}</p><h2>${s.name}</h2><div class="paper-card-bottom"><span>${p.booklet}책형 · ${p.count}문항</span><button class="text-link" data-action="start-paper" data-label="${p.year} ${p.examName} · ${s.name}" data-exam="${p.examId}" data-subject="${p.subjectId}">회차 전체 풀기 ${icon('arrow')}</button></div></article>`; }).join('')}</div></details>
   ${state.session ? `<div class="resume-banner"><span>${icon('book')}진행 중인 학습이 있어요. (${Math.min(state.session.index + 1, state.session.ids.length)}/${state.session.ids.length})</span><button class="text-link" data-action="resume">이어서 풀기 ${icon('arrow')}</button></div>` : ''}
   <section class="panel practice-panel"><div class="filter-subjects" role="group" aria-label="과목 필터"><button class="filter-chip ${filters.subject === 'all' ? 'selected' : ''}" data-action="filter-subject" data-subject="all" aria-pressed="${filters.subject === 'all'}">전체 과목</button>${subjects().map(s => `<button class="filter-chip ${filters.subject === s.id ? 'selected' : ''}" data-action="filter-subject" data-subject="${s.id}" aria-pressed="${filters.subject === s.id}">${s.name}</button>`).join('')}</div>
-  <div class="filter-toolbar"><label class="search-field">${icon('search')}<input id="question-search" type="search" placeholder="문제·보기·단원 검색" aria-label="문제 또는 단원 검색" value="${esc(filters.search)}"></label><select id="source-filter" aria-label="문항 출처 필터"><option value="all" ${filters.source === 'all' ? 'selected' : ''}>전체 출처</option><option value="official" ${filters.source === 'official' ? 'selected' : ''}>공식 기출</option><option value="sample" ${filters.source === 'sample' ? 'selected' : ''}>학습 예제</option></select><select id="year-filter" aria-label="출제 연도 필터"><option value="all">전체 출제 연도</option>${years.map(y => `<option value="${y}" ${filters.year === String(y) ? 'selected' : ''}>${y}년 기출</option>`).join('')}</select><select id="exam-filter" aria-label="시행처 필터"><option value="all">전체 시행처</option>${Object.entries(exams).filter(([k])=>questions().some(q=>q.examType===k)).map(([k,v])=>`<option value="${k}" ${filters.examType===k?'selected':''}>${v}</option>`).join('')}</select><select id="unit-filter" aria-label="단원 필터"><option value="">전체 단원</option>${units.map(u => `<option ${filters.unit === u ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select><select id="status-filter" aria-label="풀이 상태 필터"><option value="all">모든 문제</option><option value="new" ${filters.status === 'new' ? 'selected' : ''}>안 푼 문제</option><option value="wrong" ${filters.status === 'wrong' ? 'selected' : ''}>최근 틀린 문제</option><option value="bookmarked" ${filters.status === 'bookmarked' ? 'selected' : ''}>즐겨찾기</option></select></div>
-  <div class="set-controls"><label>한 세트 <select id="set-size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===10?'selected':''}>${n?n+'문항':'전체'}</option>`).join('')}</select></label>
+  <div class="filter-toolbar"><label class="search-field">${icon('search')}<input id="question-search" type="search" placeholder="문제·보기·단원 검색" aria-label="문제 또는 단원 검색" value="${esc(filters.search)}"></label><select id="source-filter" aria-label="문항 출처 필터"><option value="all" ${filters.source === 'all' ? 'selected' : ''}>전체 출처</option><option value="official" ${filters.source === 'official' ? 'selected' : ''}>공식 기출</option><option value="sample" ${filters.source === 'sample' ? 'selected' : ''}>학습 예제</option></select><select id="year-filter" aria-label="출제 연도 필터"><option value="all">전체 출제 연도</option>${years.map(y => `<option value="${y}" ${filters.year === String(y) ? 'selected' : ''}>${y}년 기출</option>`).join('')}</select><select id="exam-filter" aria-label="시행처 필터"><option value="all">전체 시행처</option>${Object.entries(exams).filter(([k])=>eligible.some(q=>q.examType===k)).map(([k,v])=>`<option value="${k}" ${filters.examType===k?'selected':''}>${v}</option>`).join('')}</select><select id="unit-filter" aria-label="단원 필터"><option value="">전체 단원</option>${units.map(u => `<option ${filters.unit === u ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select><select id="status-filter" aria-label="풀이 상태 필터"><option value="all">모든 문제</option><option value="new" ${filters.status === 'new' ? 'selected' : ''}>안 푼 문제</option><option value="wrong" ${filters.status === 'wrong' ? 'selected' : ''}>최근 틀린 문제</option><option value="bookmarked" ${filters.status === 'bookmarked' ? 'selected' : ''}>즐겨찾기</option></select></div>
+  <div class="set-controls"><label>정답 기준 <select id="law-filter">${[['','전체 문항'],['all-reviewed','현행 검토 완료'],['new','현행 정답 변경'],['skip','현행 채점 제외'],['pending','법령·판례 검토 전'],['multiple','공식 복수정답']].map(([k,v])=>`<option value="${k}" ${filters.law===k?'selected':''}>${v}</option>`).join('')}</select></label><label>한 세트 <select id="set-size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===10?'selected':''}>${n?n+'문항':'전체'}</option>`).join('')}</select></label>
   <button class="btn secondary" data-action="set-start">순서대로</button><button class="btn secondary" data-action="set-start" data-shuffle="1">무작위</button>
   <button class="text-link" data-action="filter-first">첫 오답만</button><button class="text-link" data-action="filter-latest">신경향 국어·영어</button></div>
   ${filters.first||filters.latest?`<button class="text-link" data-action="reset-filters">${filters.first?'첫 오답':'2025년 이후 국어·영어'} 필터 해제</button>`:''}
@@ -712,14 +732,14 @@ function sessionView() {
     <span class="question-number">${sourceLabel(q)} · ${label}</span>${inkBar(q.id)}
     <div class="ink-area" data-id="${q.id}">${questionBody(q)}<canvas aria-label="문제 위 필기"></canvas></div>
     <div class="answer-options${q.image?' scan-options':''}" role="group" aria-label="답 선택">${q.options.map((option,i)=>`
-      <button class="answer-option ${selected===i?'selected':''} ${result&&i===q.answer?'correct-option':''} ${result&&selected===i&&!result.correct?'wrong-option':''} ${marked.includes(i)?'crossed':''}" data-action="answer-option" data-index="${i}" aria-pressed="${selected===i}" ${result||excluded?'disabled':''}>
-      <span class="option-number">${i+1}</span>${q.image?'':`<span>${esc(option)}</span>`}${result&&i===q.answer?icon('check'):''}</button>`).join('')}</div>
+      <button class="answer-option ${selected===i?'selected':''} ${result&&accepts(q,i)?'correct-option':''} ${result&&selected===i&&!result.correct?'wrong-option':''} ${marked.includes(i)?'crossed':''}" data-action="answer-option" data-index="${i}" aria-pressed="${selected===i}" ${result||excluded?'disabled':''}>
+      <span class="option-number">${i+1}</span>${q.image?'':`<span>${esc(option)}</span>`}${result&&accepts(q,i)?icon('check'):''}</button>`).join('')}</div>
     ${!result&&!excluded?`<div class="cross-tools">선지 지우기 ${q.options.map((_,i)=>`<button data-action="cross" data-i="${i}" aria-label="${i+1}번 지우기" aria-pressed="${marked.includes(i)}">${i+1}</button>`).join('')}</div>`:''}
     ${hidden||!result?'':sourceBlock(q)}</section>
     <aside class="panel confidence-panel">
     ${result?`<div class="answer-feedback ${result.correct?'is-correct':'is-wrong'}" role="status">
-      <h2>${result.excluded?'채점 제외':result.correct?'정답이에요!':'정답은 '+(q.answer+1)+'번이에요.'}</h2>
-      ${reviewNotice(q)}<p class="explanation-label">공:부 자체 학습 해설 · ${q.kind==='official'?'출제 당시 기준':'예제'}</p>
+      <h2>${result.excluded?'채점 제외':result.correct?'정답이에요!':'정답은 '+keyLabel(scoringKey(q))+'이에요.'}</h2>
+      ${reviewNotice(q)}<p class="explanation-label">공:부 자체 ${notes[q.id].length?'학습':'핵심'} 해설 · ${q.kind==='official'?'출제 당시 기준':'예제'}</p>
       <p>${esc(q.explanation)}</p>${choiceNotes(q,selected)}
       ${result.due?`<div class="feedback-due">${icon('calendar')} 다음 복습 · ${dateLabel(result.due)}</div>`:''}</div>
       <div class="tool-row">${session.graded&&index>0?actionButton('이전 해설','previous','','secondary'):''}${actionButton(index===ids.length-1?'학습 결과 보기':'다음 문제','next')}</div>`:
@@ -954,7 +974,7 @@ app.addEventListener('click', event => {
     logMockTime(state.mock);
     if (action==='mock-start') {
       const full=document.querySelector('#mock-mode')?.value==='full';
-      state.mock=makeMock(QUESTIONS,document.querySelector('#mock-paper').value,full?110:Number(document.querySelector('#mock-duration').value),Date.now(),mockSubjects(full));
+      state.mock=makeMock(QUESTIONS,document.querySelector('#mock-paper').value,full?examMinutes(document.querySelector('#mock-paper').value):Number(document.querySelector('#mock-duration').value),Date.now(),mockSubjects(full));
       taking=true;
     } else if (action==='mock-retry') {
       return startSession(state.mock.missed.map(id=>bank.get(id)), '모의고사 오답');
@@ -1027,7 +1047,10 @@ app.addEventListener('change', event => {
     const full=event.target.value==='full';
     document.querySelector('#mock-paper').innerHTML=examOptions(full);
     const duration=document.querySelector('#mock-duration');
-    duration.disabled=full;duration.value=full?'110':'90';return;
+    duration.disabled=full;duration.value=full?String(examMinutes(document.querySelector('#mock-paper').value)):'90';return;
+  }
+  if(event.target.id==='mock-paper' && document.querySelector('#mock-mode').value==='full'){
+    document.querySelector('#mock-duration').value=String(examMinutes(event.target.value));return;
   }
   if(event.target.id==='ox-subject'||event.target.id==='ox-unit'){
     if(event.target.id==='ox-subject'){drillSubject=event.target.value;drillUnit='';}
@@ -1041,7 +1064,8 @@ app.addEventListener('change', event => {
   }
   if (event.target.id==='mistake-subject') {mistakesSubject=event.target.value; mistakesUnit=''; render(); return;}
   if (event.target.id==='mistake-unit') {mistakesUnit=event.target.value; render(); return;}
-  if (event.target.id === 'unit-filter') filters.unit = event.target.value;
+  if (event.target.id === 'law-filter') filters.law=event.target.value;
+  else if (event.target.id === 'unit-filter') filters.unit = event.target.value;
   else if (event.target.id === 'status-filter') filters.status = event.target.value;
   else if (event.target.id === 'source-filter') { filters.source = event.target.value; filters.unit = ''; if (filters.source === 'sample') { filters.year = 'all'; filters.examType = 'all'; } }
   else if (event.target.id === 'year-filter') { filters.year = event.target.value; filters.unit = ''; }

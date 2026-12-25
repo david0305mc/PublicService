@@ -1,3 +1,4 @@
+import {officialKey,keyLabel,reviewStatus} from './answer-key.js';
 import { QUESTIONS, SUBJECTS } from './data.js';
 import { notes } from './solutions.js';
 import { getLibrary,loadLibrary,api } from './catalog.js';
@@ -20,7 +21,7 @@ function find(){
   const filter=$('status').value;
   const hits=QUESTIONS.filter(q=>{
     const r=q.review;
-    const status=!r?'none':r.answer===null?'skip':r.answer===q.answer?'same':'new';
+    const status=reviewStatus(q);
     if(filter && (status!==filter||filter==='none'&&!['law','admin','publiclaw','publicadmin'].includes(q.subjectId)))return false;
     const index=[q.id,info(q),q.text,q.prompt,q.unit,q.explanation,...q.options,...notes[q.id],r?.basis].join(' ').toLowerCase();
     return words.every(w=>index.includes(w));
@@ -34,10 +35,10 @@ function select(q) {
   const r=q.review;
   $('editor').innerHTML=`<h2>${esc(info(q))}</h2>
     ${q.image?`<img src="${esc(q.image)}" alt="${esc(q.text)}">`:`<pre>${esc(q.prompt)}\n${q.options.map((o,i)=>esc((i+1)+'. '+o)).join('\n')}</pre>`}
-    <p>출제 당시 정답 ${q.voided?'없음':(q.answer+1)+'번'} · 버전 ${q.revision||0}
+    <p>출제 당시 정답 ${keyLabel(officialKey(q))} · 버전 ${q.revision||0}
     ${q.sourceUrl?`<a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">문제</a> · <a href="${esc(q.answerSourceUrl)}" target="_blank" rel="noopener">최종정답</a>`:''}</p>
     <form id="revise">${field('unit','단원',q.unit)}${area('explanation','해설',q.explanation)}
-    ${notes[q.id].map((n,i)=>area('note'+i,(i+1)+'번 근거',n)).join('')}
+    ${Array.from({length:4},(_,i)=>area('note'+i,(i+1)+'번 근거',notes[q.id][i]||'',notes[q.id].length>0)).join('')}
     <label>현행 판정<select name="answer">${[['','미검토'],['skip','채점 제외'],...[0,1,2,3].map(i=>[i,(i+1)+'번'])].map(([v,t])=>option(v,t,r?r.answer??'skip':'')).join('')}</select></label>
     ${field('checked','검토일',r?.checked,'date',false)}${field('url','법령·판례 근거 URL',r?.url,'url',false)}
     ${area('basis','변경 전후 비교 및 근거',r?.basis,false)}
@@ -59,6 +60,8 @@ function select(q) {
     try {
       if(review&&(!d.url||!d.checked||!d.basis.trim())) throw Error('현행 판정에는 근거 주소, 검토일, 설명이 필요합니다.');
       const record={id:q.id,revision:q.revision||0,review,unit:d.unit,explanation:d.explanation,choiceNotes:[0,1,2,3].map(i=>d['note'+i])};
+      if(record.choiceNotes.every(n=>!n.trim())) record.choiceNotes=[];
+      else if(record.choiceNotes.some(n=>!n.trim())) throw Error('선지별 근거를 추가할 때는 네 칸을 모두 입력하세요.');
       await api('admin/save',{items:[record],verified:true,reason:d.reason});
       await refresh();select(bank.get(q.id));notice('수정본을 게시했습니다. 학습실을 새로 열면 반영됩니다.');
       $('notice').scrollIntoView();

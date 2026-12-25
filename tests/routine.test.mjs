@@ -9,10 +9,15 @@ import { mergeProgress, reconcile, shareable, readSnapshot } from '../src/sync.j
 const day='2026-12-24';
 const q=QUESTIONS[0];
 const answer=(s,item=q,verified=true)=>applyAnswer(s,item,verified?item.answer:(item.answer+1)%4,'sure',day);
-test('reasons cover every option including sample items and official scans',()=>{
-  assert.equal(Object.keys(notes).length,1202);
+test('full explanations cover all options and earlier papers have core explanations',()=>{
+  assert.equal(Object.keys(notes).length,3522);
   for(const item of QUESTIONS) {
     const rows=notes[item.id];
+    if(item.edition){
+      assert.equal(rows.length,0,item.id);
+      assert.ok(item.explanation.trim().length>10,item.id);
+      continue;
+    }
     assert.equal(rows.length,4,item.id);
     assert.equal(new Set(rows).size,4,item.id);
     for(const reason of rows) assert.ok(typeof reason==='string' && reason.trim().length>2,item.id);

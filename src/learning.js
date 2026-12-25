@@ -1,3 +1,4 @@
+import {accepts} from './answer-key.js';
 import { unionRanges } from './focus.js';
 export const STORAGE_KEY = 'gongbu:v1';
 export const INTERVALS = [1, 3, 7, 14, 30];
@@ -118,7 +119,7 @@ export function dailyPlan(state, questions, today = dayKey()) {
 export function applyAnswer(state, question, answer, confidence, today = dayKey(), mock = false) {
   if ((!(mock && answer === null) && (!Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) || !['sure','unsure','unknown'].includes(confidence)) throw new Error('답과 확신도를 선택해 주세요.');
   if(question.answer===null) throw Error('정답 없음 · 채점 제외');
-  const correct = question.answer === answer;
+  const correct = accepts(question,answer);
   const previous = state.progress[question.id];
   const stage = correct && confidence === 'sure' ? (previous ? Math.min(previous.stage + 1, INTERVALS.length - 1) : 0) : 0;
   const due = addDays(today, INTERVALS[stage]);

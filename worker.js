@@ -13,7 +13,8 @@ const answers=v=>Number.isInteger(v)&&v>=0&&v<4;
 const tags=v=>line(v,70) && !/["<>&]/.test(v);
 function questionData(data,original) {
   const {explanation,choiceNotes,unit,review}=data;
-  if(!tags(unit)||!line(explanation,6000)||!Array.isArray(choiceNotes)||choiceNotes.length!==4||
+  if(!tags(unit)||!line(explanation,6000)||!Array.isArray(choiceNotes)||
+     (choiceNotes.length!==4 && !(original?.choiceNotes?.length===0 && choiceNotes.length===0))||
      !choiceNotes.every(v=>line(v,3000))) throw Error('invalid');
   let q=original;
   if(!q) {

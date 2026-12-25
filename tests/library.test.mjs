@@ -13,10 +13,10 @@ import {articles,precedents,verifiedReviews} from '../src/law-atlas.js';
 import {oxBank} from '../src/ox-bank.js';
 const bank=new Map(QUESTIONS.map(q=>[q.id,q]));
 const seed=QUESTIONS.slice(0,40).map(q=>({...q,choiceNotes:notes[q.id]}));
-function setup(){
+function setup(records=seed){
   const db=new DatabaseSync(':memory:');
   for(const f of ['0000_progress','0001_library'])db.exec(readFileSync(new URL('../drizzle/'+f+'.sql',import.meta.url),'utf8'));
-  const env={STUDY_ADMIN_EMAIL:'test@example.org',ASSETS:{fetch:()=>Response.json(seed)},DB:{
+  const env={STUDY_ADMIN_EMAIL:'test@example.org',ASSETS:{fetch:()=>Response.json(records)},DB:{
     prepare(sql){
       const stmt=db.prepare(sql);
       return {all:()=>({results:stmt.all()}),bind:(...values)=>({
@@ -90,7 +90,12 @@ test('linked resources and OX drills cover the real source bank',()=>{
   assert.ok(articles.length>=160&&precedents.length>=12);
   for(const x of [...articles,...precedents]) assert.ok(x.ids.every(id=>bank.has(id))&&x.url.startsWith('https://www.law.go.kr/'),x.id);
   assert.ok(Object.keys(verifiedReviews).every(id=>bank.has(id)));
-  assert.equal(Object.values(verifiedReviews).filter(v=>v.answer===null).length,4);
+  assert.equal(Object.keys(verifiedReviews).length,312);
+  assert.equal(Object.values(verifiedReviews).filter(v=>v.answer===null).length,5);
+  for (const r of Object.values(verifiedReviews)) {
+    assert.match(r.url,/^https:\/\//);
+    assert.ok(r.checked && r.basis.length>10);
+  }
 });
 test('review exclusions do not count as errors and history stays distinct from a new key',()=>{
   const a=QUESTIONS[0],b=QUESTIONS[1];
@@ -159,4 +164,20 @@ test('admin UI registers a reviewed draft, updates the explanation and retains t
   assert.equal(published.explanation,'수정 테스트');
   assert.equal(published.answer,1);
   db.close();dom.window.close();
+});
+
+test('owner can extend a core explanation without losing the official alternatives',async()=>{
+  const item=QUESTIONS.find(q=>q.edition && q.acceptedAnswers);
+  const {call,db}=setup([item]);
+  await call('admin/seed',{page:0});
+  const change=(revision,choiceNotes)=>call('admin/save',{verified:true,reason:'근거 추가',
+    items:[{...item,revision,choiceNotes,explanation:'수정한 해설',acceptedAnswers:[1]}]});
+  assert.equal((await change(0,[])).status,200);
+  assert.equal((await change(1,['하나'])).status,400);
+  assert.equal((await change(1,['하나','둘','셋','넷'])).status,200);
+  assert.equal((await change(2,[])).status,400);
+  const {rows}=await (await call('library')).json();
+  assert.deepEqual(rows[0].acceptedAnswers,item.acceptedAnswers);
+  assert.equal(rows[0].choiceNotes.length,4);
+  db.close();
 });

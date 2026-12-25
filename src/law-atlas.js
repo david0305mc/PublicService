@@ -1,3 +1,5 @@
+import {adminMore} from './admin-more.js';
+import {lawMore} from './law-more.js';
 // 국가법령정보센터에서 확인한 조문 발췌입니다. 개정 이력 표시는 생략하고, 원문 중간 생략은 …으로 표시했습니다.
 // effective는 대조한 법령 버전의 시행일입니다. 판례 요약과 현행 기준 풀이 메모는 학습용 자체 해설입니다.
 export const articles = [
@@ -204,6 +206,7 @@ export const precedents = [
 
 // answer는 0부터 센 선지 번호입니다. null은 현행 기준으로 원문에서 답을 하나만 고르기 어려운 문항입니다.
 export const verifiedReviews = {
+  ...lawMore, ...adminMore,
   "official-2024-local-admin-08": {
     "answer": null,
     "basis": "①의 제출 기한은 국가재정법 제33조에 따라 120일 전입니다. 제29조제1항에 따라 ②의 예산안편성지침 통보 주체도 현재 기획예산처장관입니다. 당시 기관명을 그대로 읽으면 ①과 ②가 모두 틀립니다.",
