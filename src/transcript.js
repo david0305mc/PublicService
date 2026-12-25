@@ -45,6 +45,9 @@ export function transcript(q, crossed=[]) {
 }
 
 export function paperLink(q) {
+  if(hasTranscript(q) && /^https:\/\//.test(q.questionPdf)) {
+    try {const url=new URL(q.questionPdf);return '<div class="paper-link">도표·그림·기호 확인 <a href="'+escapeText(url.href)+'" target="_blank" rel="noopener noreferrer">공식 문제 공개 공고 · 원본 '+q.page+'쪽</a></div>';}catch{return '';}
+  }
   if(!hasTranscript(q)||!/^\/exams\/[a-z0-9-]+\.pdf$/.test(q.questionPdf)||!Number.isInteger(q.page))return '';
   return '<div class="paper-link">도표·그림·기호 확인 <a href="'+q.questionPdf+'#page='+q.page+
     '" target="_blank" rel="noopener noreferrer">원본 PDF '+q.page+'쪽</a></div>';

@@ -1,3 +1,5 @@
+import {renderQuestionText} from './media.js';
+import {parseBackup} from './backup.js';
 import {officialKey,scoringKey,accepts,keyLabel,reviewStatus} from './answer-key.js';
 import {articles,precedents,verifiedReviews} from './law-atlas.js';
 import {oxBank} from './ox-bank.js';
@@ -285,7 +287,7 @@ function hydrate(items){
   if(!TRACKS.some(t=>t.available&&t.id===state.settings.trackId))state.settings.trackId=TRACKS[0].id;
 }
 async function startup(){
-  if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname)))navigator.serviceWorker.register('/sw.js').catch(()=>{});
   try { hydrate(JSON.parse(localValue('gongbu:library')||'[]')); }catch{hydrate([]);}
   render();scheduleSync(100);
   tick();setInterval(()=>{tick();updateTimer();},1000);
@@ -523,7 +525,7 @@ function formatDue(key) { return key <= dayKey() ? '오늘 복습' : key === add
 function sourceLabel(q) { return q.kind === 'official' ? `${q.examType?.endsWith("7")&&!currentTrack().source?.endsWith('7')?"고난도 · ":""}${q.year} ${esc(q.examName)} · ${esc(q.booklet)}책형 ${q.number}번` : '학습 예제'; }
 function sourceBlock(q) {
   if (q.kind !== 'official') return `<div class="question-source">${icon('info')}${esc(q.source)} · 실제 기출 문항이 아닙니다.</div>`;
-  return `<div class="official-source"><div>${icon('check')}${esc(q.source)} 출제 · ${sourceLabel(q)}</div><p>${q.examDate} 시행 · ${q.answerPublished} 공개 최종정답 기준</p><div class="source-links"><a href="${esc(q.questionPdf)}#page=${q.page}" target="_blank" rel="noopener noreferrer">문제 원본 PDF ↗</a><a href="${esc(q.answerPdf)}" target="_blank" rel="noopener noreferrer">최종정답표 ↗</a><a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">문제 공고 ↗</a><a href="${esc(q.answerSourceUrl)}" target="_blank" rel="noopener noreferrer">최종정답 공고 ↗</a></div><small>문제는 출제 당시 법령·판례 기준입니다. 해설과 단원 분류는 공:부에서 자체 작성했습니다.</small></div>`;
+  return `<div class="official-source"><div>${icon('check')}${esc(q.source)} 출제 · ${sourceLabel(q)}</div><p>${q.examDate} 시행 · ${q.answerPublished} 공개 최종정답 기준</p><div class="source-links"><a href="${esc(q.questionPdf)}${q.questionPdf.startsWith('/exams/')?'#page='+q.page:''}" target="_blank" rel="noopener noreferrer">${q.questionPdf.startsWith('/exams/')?'문제 원본 PDF':'문제 원본 공고'} ↗</a><a href="${esc(q.answerPdf)}" target="_blank" rel="noopener noreferrer">최종정답표 ↗</a><a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">문제 공고 ↗</a><a href="${esc(q.answerSourceUrl)}" target="_blank" rel="noopener noreferrer">최종정답 공고 ↗</a></div><small>문제는 출제 당시 법령·판례 기준입니다. 해설과 단원 분류는 공:부에서 자체 작성했습니다.</small></div>`;
 }
 function percent(value) { return value === null ? '—' : `${value}%`; }
 function actionButton(text, action, extra = '', style = 'primary') { return `<button class="btn ${style}" data-action="${action}" ${extra}>${text}${icon('arrow')}</button>`; }
@@ -753,6 +755,7 @@ function sessionView() {
     </aside></div>`;
 }
 function questionBody(q,crossed) {
+  if(q.media?.length && !hasTranscript(q)) return renderQuestionText(q);
   return hasTranscript(q)?transcript(q,crossed):
     `<h1 class="question-prompt">${esc(q.prompt).replace(/\n/g,'<br>')}</h1>`;
 }
@@ -923,7 +926,7 @@ function openSettings() {
   const dialog = document.querySelector('#settings-dialog');
   dialog.innerHTML = `<form id="settings-form"><div class="dialog-header"><div><p class="eyebrow">MY STUDY SETTINGS</p><h2 id="settings-title">나에게 맞는 공부 설정</h2></div><button type="button" class="icon-button" data-action="close-settings" aria-label="설정 닫기">${icon('close')}</button></div><label class="form-label">어떻게 불러드릴까요?<input name="name" maxlength="20" value="${esc(state.settings.name)}" placeholder="수험생" required></label><div class="form-grid"><label class="form-label">목표 시험 연도<select name="year">${[2026,2027,2028].map(y => `<option value="${y}" ${state.settings.year === y ? 'selected' : ''}>${y}년</option>`).join('')}</select></label><label class="form-label">목표 평균 점수<input required type="number" min="0" max="100" name="targetScore" value="${state.settings.targetScore}"></label><label class="form-label">일일 학습 목표<select name="dailyGoal">${[5,10,20,30].map(n => `<option value="${n}" ${state.settings.dailyGoal === n ? 'selected' : ''}>하루 ${n}문항</option>`).join('')}</select></label></div><label class="form-label">준비하는 직렬<select name="trackId">${trackOptions()}</select></label><p class="settings-help">현재 수록한 과목 수입니다. 자료 준비 중인 시험과 직렬은 선택할 수 없습니다.</p>
   <label class="checkbox-label"><input type="checkbox" name="historyPractice" ${state.settings.historyPractice?'checked':''}>2027년 이후에도 9급 한국사 기출 학습</label>
-    <label class="checkbox-label"><input type="checkbox" name="includeOther" ${state.settings.includeOther?'checked':''}>다른 시험의 같은 과목 포함 · 7급은 공통 단원만</label><label class="form-label">목표 시험일 <span class="optional">선택 · 직접 정한 날짜로 D-day를 계산해요</span><input type="date" name="targetDate" value="${esc(state.settings.targetDate)}" min="2026-01-01" max="2035-12-31"></label><div class="exam-notice">${icon('info')}<div>2027년부터 9급 공채 한국사는 한능검 3급 이상으로 대체됩니다.<a href="${EXAM_NOTICE}" target="_blank" rel="noopener noreferrer">인사혁신처 안내 확인 ↗</a></div></div><label class="checkbox-label"><input type="checkbox" name="historyCertified" ${state.settings.historyCertified ? 'checked' : ''}>한국사능력검정시험 3급 이상 취득 완료</label><p class="settings-help">이 항목은 나의 준비 상태를 기록하는 용도입니다.</p><div class="dialog-actions"><button type="button" class="btn secondary" data-action="backup">${icon('download')}기록 백업</button><button type="submit" class="btn primary">설정 저장 ${icon('check')}</button></div><p class="storage-note">기본 저장 위치는 이 브라우저입니다. 동기화하지 않은 기록은 브라우저 데이터를 지우면 사라집니다.</p>${admin?'<a class="btn secondary" href="/admin.html">문항 관리 · 소유자</a>':''}<section class="sync">계정 확인 중…</section>${localValue(RESTORE_KEY)?'<button type="button" class="text-link" data-action="restore">교체 전 기기 기록 복원</button>':''}</form>`;
+    <label class="checkbox-label"><input type="checkbox" name="includeOther" ${state.settings.includeOther?'checked':''}>다른 시험의 같은 과목 포함 · 7급은 공통 단원만</label><label class="form-label">목표 시험일 <span class="optional">선택 · 직접 정한 날짜로 D-day를 계산해요</span><input type="date" name="targetDate" value="${esc(state.settings.targetDate)}" min="2026-01-01" max="2035-12-31"></label><div class="exam-notice">${icon('info')}<div>2027년부터 9급 공채 한국사는 한능검 3급 이상으로 대체됩니다.<a href="${EXAM_NOTICE}" target="_blank" rel="noopener noreferrer">인사혁신처 안내 확인 ↗</a></div></div><label class="checkbox-label"><input type="checkbox" name="historyCertified" ${state.settings.historyCertified ? 'checked' : ''}>한국사능력검정시험 3급 이상 취득 완료</label><p class="settings-help">이 항목은 나의 준비 상태를 기록하는 용도입니다.</p><div class="dialog-actions"><button type="button" class="btn secondary" data-action="restore-file">JSON 파일 복원</button><input id="backup-file" type="file" accept="application/json,.json" hidden><button type="button" class="btn secondary" data-action="backup">${icon('download')}기록 백업</button><button type="submit" class="btn primary">설정 저장 ${icon('check')}</button></div><p class="storage-note">기본 저장 위치는 이 브라우저입니다. 동기화하지 않은 기록은 브라우저 데이터를 지우면 사라집니다.</p>${admin?'<a class="btn secondary" href="/admin.html">문항 관리 · 소유자</a>':''}<section class="sync">계정 확인 중…</section>${localValue(RESTORE_KEY)?'<button type="button" class="text-link" data-action="restore">교체 전 기기 기록 복원</button>':''}</form>`;
   dialog.showModal();
   dialog.onclose=()=>scheduleSync(100);
   checkCloud(dialog);
@@ -933,6 +936,24 @@ app.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
+  if(action==='restore-file') {
+    if(inFlight || started || (state.mock&&!state.mock.finished)) return toast('동기화·타이머·모의고사를 마친 뒤 복원해 주세요.');
+    if(autoAccount) return toast('자동 동기화를 끈 뒤 파일을 복원해 주세요.');
+    document.querySelector('#backup-file').click();return;
+  }
+  if(action==='expand-image') {
+    const dialog=document.createElement('dialog');dialog.className='image-dialog';
+    const controls=document.createElement('div');controls.className='image-controls';
+    const viewport=document.createElement('div');viewport.className='image-viewport';
+    const image=new Image();image.src=button.dataset.src;image.alt=button.dataset.alt;let zoom=1;
+    for(const [label,step] of [['축소',-.25],['확대',.25]]) {
+      const control=document.createElement('button');control.textContent=label;control.className='btn secondary';
+      control.onclick=()=>{zoom=Math.min(4,Math.max(.5,zoom+step));image.style.width=`${zoom*100}%`;};controls.append(control);
+    }
+    const close=document.createElement('button');close.textContent='닫기';close.className='btn secondary';close.onclick=()=>dialog.close();controls.append(close);
+    viewport.append(image);dialog.append(controls,viewport);document.body.append(dialog);
+    dialog.addEventListener('close',()=>{dialog.remove();button.focus();});dialog.showModal();return;
+  }
   if(ownAction(action,button))return;
   if(action==='practice-tab'){
     practiceTab=button.dataset.tab;
@@ -1042,7 +1063,21 @@ app.addEventListener('click', event => {
     const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `gongbu-${dayKey()}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('학습 기록을 JSON 파일로 백업했어요.');
   }
 });
-app.addEventListener('change', event => {
+app.addEventListener('change', async event => {
+  if(event.target.id==='backup-file') {
+    const file=event.target.files[0];if(!file)return;
+    try {
+      if(file.size>20*1024*1024)throw Error('20MB 이하의 JSON 파일을 선택해 주세요.');
+      const incoming=parseBackup(await file.text());
+      if(!storage || inFlight || started || autoAccount || (state.mock&&!state.mock.finished))throw Error('동기화·타이머·모의고사를 멈춘 뒤 다시 복원해 주세요.');
+      if(!confirm(`현재 기기 기록을 백업의 풀이 ${incoming.attempts.length}회로 교체할까요? 현재 기록은 이 브라우저에 한 번 보관합니다.`))return;
+      storage.setItem(RESTORE_KEY,JSON.stringify(state));
+      storage.setItem(STORAGE_KEY,JSON.stringify(incoming));
+      state=incoming;storageWarning=false;lastSession=JSON.stringify(state.session);validateMock();filters=defaultFilters();
+      document.querySelector('#settings-dialog').close();navigate('today');toast('JSON 학습 기록을 복원했어요.');
+    } catch(error){toast(error.message);} finally {event.target.value='';}
+    return;
+  }
   if(event.target.id==='mock-mode'){
     const full=event.target.value==='full';
     document.querySelector('#mock-paper').innerHTML=examOptions(full);

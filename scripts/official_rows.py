@@ -1,6 +1,7 @@
 """Read printed answer rows, including the older two-booklet tables."""
 import re
 import subprocess
+import os
 from functools import lru_cache
 from unicodedata import normalize
 
@@ -9,7 +10,7 @@ NAMES = dict(korean='국어',english='영어',history='한국사',education='교
 
 @lru_cache(None)
 def tables(path):
-    raw = subprocess.check_output(['pdftotext','-layout',str(path),'-']).decode()
+    raw = subprocess.check_output([os.environ.get('PDFTOTEXT','pdftotext'),'-layout',str(path),'-']).decode()
     return [normalize('NFKC',p).splitlines() for p in raw.split('\f')]
 
 def choices(line, book, count):

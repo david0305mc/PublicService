@@ -1,3 +1,4 @@
+import {legacyHistorySamples} from './legacy-samples.js';
 import {earlierQuestions} from './earlier.js';
 import {historyEarlier} from './history-earlier.js';
 import {extraBank} from './extra-bank.js';
@@ -57,6 +58,7 @@ export const SAMPLE_QUESTIONS = [
   q('ad-06','admin','정책학','정책의제 설정에 관한 설명으로 가장 적절한 것은?', ['정책의 효과만 사후 측정하는 단계이다.','사회문제가 정부의 공식적인 검토 대상으로 채택되는 과정이다.','예산을 집행하는 회계 절차만 뜻한다.','이미 종료된 정책의 기록을 폐기하는 과정이다.'],1,'정책의제 설정은 여러 사회문제 가운데 정부가 해결을 위해 공식적으로 검토할 문제를 선택하는 과정입니다.'),
   q('ad-07','admin','조직론','분권화의 일반적인 장점으로 가장 적절한 것은?', ['모든 의사결정의 최고관리자 독점','현장 정보의 활용 제한','현장 상황에 대한 신속하고 유연한 대응','하위 조직의 자율성 제거'],2,'분권화는 하위 조직에 의사결정 권한을 배분하여 현장 정보의 활용과 신속한 대응, 자율성과 책임성 향상에 기여할 수 있습니다.'),
   q('ad-08','admin','행정학의 기초','행정의 책임성을 높이는 방안으로 가장 적절한 것은?', ['정책 결정 과정의 일괄 비공개','외부 감시의 전면 차단','성과 정보의 의도적 누락','정보 공개와 시민의 감시·참여 확대'],3,'정보 공개와 시민의 감시·참여는 행정의 투명성을 높이고 행정기관이 자신의 결정과 결과를 설명하도록 하여 책임성을 강화할 수 있습니다.'),
+  ...legacyHistorySamples,
 ];
 
 export const QUESTIONS = [...SAMPLE_QUESTIONS, ...OFFICIAL_QUESTIONS, ...scanQuestions, ...extraBank, ...historyBank, ...educationBank, ...sevenBank, ...historyEarlier, ...earlierQuestions];

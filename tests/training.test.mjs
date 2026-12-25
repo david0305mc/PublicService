@@ -51,7 +51,7 @@ test('vocabulary is tied to actual options and includes glosses',()=>{
 });
 
 test('both 9급 tracks provide five complete subjects with per-subject grading',()=>{
-  const exams=new Set(QUESTIONS.filter(q=>q.subjectId==='history').map(q=>q.examId));
+  const exams=new Set(QUESTIONS.filter(q=>q.kind==='official'&&q.subjectId==='history').map(q=>q.examId));
   const bank=new Map(QUESTIONS.map(q=>[q.id,q]));
   const counts={admin:0,education:0};
   for(const id of exams)for(const major of ['education','admin']){

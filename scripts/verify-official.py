@@ -11,13 +11,13 @@ import fitz
 from official_rows import read_row
 
 ROOT = Path(__file__).resolve().parent.parent
-source = (ROOT / 'src/official-questions.js').read_text()
+source = (ROOT / 'src/official-questions.js').read_text(encoding='utf-8')
 rows = json.loads(source.split('export const OFFICIAL_QUESTIONS = ', 1)[1].rstrip().removesuffix(';'))
 normalize = lambda value: re.sub(r'\s+', '', value)
 answer_doc = fitz.open(ROOT / 'public/exams/national-2025-answers.pdf')
 answer_text = '\n'.join(page.get_text(sort=True) for page in answer_doc)
 
-key = json.loads((ROOT / 'data/official-answer-keys.json').read_text())
+key = json.loads((ROOT / 'data/official-answer-keys.json').read_text(encoding='utf-8'))
 subjects = {'law': '행정법총론', 'admin': '행정학개론', 'korean': '국어', 'english': '영어'}
 for subject_id, name in subjects.items():
     matches = [line.split()[3:] for line in answer_text.splitlines()
@@ -52,7 +52,7 @@ for subject_id, name in subjects.items():
     print(f'{name}: 20문항 원문·보기·최종정답 일치')
 print('텍스트 원문 대조 완료: 40문항')
 
-paper_keys = json.loads((ROOT / 'data/paper-keys.json').read_text())
+paper_keys = json.loads((ROOT / 'data/paper-keys.json').read_text(encoding='utf-8'))
 total = 0
 for exam, table in paper_keys.items():
     for subject_id, row in table.items():

@@ -55,3 +55,9 @@ PDF 직접 대조는 `pymupdf`가 설치된 Python으로 `python scripts/verify-
 `src/papers.js`, `src/archive.js`, `src/scan-questions.js`와 과목별 은행 파일(`extra-bank.js`, `history-bank.js`, `education-bank.js`, `seven-bank.js`)은 검색용 텍스트와 풀이 자료 및 원본 링크를 관리합니다. 각 공식 문항에 sourceUrl과 answerSourceUrl을 기록합니다.
 
 `paper-keys.json`은 31회차 174개 시험지의 정답 행을, `exam-hashes.json`은 PDF 209개와 이미지 3,450개의 해시를 보관합니다. `npm test`는 수록 문항과 정답 행, 파일 무결성을 대조합니다. `python scripts/verify-official.py`는 PyMuPDF와 Poppler의 pdftotext로 40문항의 텍스트와 3,490개 공식 정답을 PDF에 직접 대조합니다. 이 검증에 자체 해설의 내용 감수는 포함되지 않습니다.
+
+## PC 가공 자료와 기본 빌드
+
+2026 국가직 9급 HWPX 51과목 수집은 `imports/national-2026.json`, 일반토목 키는 `civil-answer-keys.json`에 별도 기록했습니다. 40문항과 원본 도면 20개는 추출·정답 대조를 했지만 수식 표시/상세 해설 검수 전이므로 기존 학습용 기출 3,490문항에 합치지 않습니다.
+
+기존 원본 PDF·전체 문항 WebP는 소스에 보존하고 일반 빌드에서 제외합니다. 운영 UI의 원본 링크는 공식 공고로 연결하며 로컬 서버에서는 보관 PDF를 열 수 있습니다. 승인 이미지 목록은 `assets.json`, 가공 절차는 `pipeline/README.md`를 확인하세요. 원본 신규 다운로드·검수 시트·사용자 백업은 Git에서 제외합니다.

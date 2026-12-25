@@ -10,7 +10,7 @@ const day='2026-12-24';
 const q=QUESTIONS[0];
 const answer=(s,item=q,verified=true)=>applyAnswer(s,item,verified?item.answer:(item.answer+1)%4,'sure',day);
 test('full explanations cover all options and earlier papers have core explanations',()=>{
-  assert.equal(Object.keys(notes).length,3522);
+  assert.equal(Object.keys(notes).length,QUESTIONS.length);
   for(const item of QUESTIONS) {
     const rows=notes[item.id];
     if(item.edition){

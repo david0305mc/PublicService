@@ -53,7 +53,8 @@ test('2026 includes history and later years default to the four written subjects
     state.settings.year = year;
     assert.deepEqual(activeSubjects(state, TRACKS, SUBJECTS).map(s => s.id), ['korean','english','law','admin',...(year===2026?['history']:[])]);
   }
-  assert.equal(QUESTIONS.filter(q => q.subjectId === 'history').length, 600);
+  assert.equal(QUESTIONS.filter(q => q.subjectId === 'history' && q.kind === 'official').length, 600);
+  assert.equal(SAMPLE_QUESTIONS.filter(q => q.subjectId === 'history').length, 4);
 });
 test('corrupt storage resets gracefully, persisted records round-trip', () => {
   assert.deepEqual(loadState({ getItem: () => '{bad' }), initialState());
@@ -91,7 +92,8 @@ test('daily goal ignores attempts outside the currently selected curriculum', ()
   let state = initialState();
   const history = { ...q, id: 'hi-01', subjectId: 'history', answer: 1 };
   state = applyAnswer(state, history, history.answer, 'sure', today);
-  const pool = QUESTIONS;
+  const active = new Set(activeSubjects(state, TRACKS, SUBJECTS).map(subject => subject.id));
+  const pool = QUESTIONS.filter(question => active.has(question.subjectId));
   assert.equal(dailyPlan(state, pool, today).length, 10);
   assert.equal(summary(state, pool, today).todayCount, 0);
 });

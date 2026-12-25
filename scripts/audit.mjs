@@ -1,0 +1,79 @@
+import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { QUESTIONS, TRACKS, SUBJECTS } from '../src/data.js';
+import { approvedImages } from './assets.mjs';
+import { validImagePath } from '../src/media.js';
+
+const root = new URL('../', import.meta.url);
+const keys = JSON.parse(await readFile(new URL('data/paper-keys.json', root)));
+const civilKeys = JSON.parse(await readFile(new URL('data/civil-answer-keys.json', root)));
+const images = await approvedImages();
+const byPath = new Map(images.map(image => [image.path, image]));
+const issues = [];
+const warnings = [];
+const seen = new Set();
+const stems = new Map();
+for (const q of QUESTIONS) {
+  if (seen.has(q.id)) issues.push({ id:q.id, type:'duplicate-id' });
+  seen.add(q.id);
+  if (!q.prompt?.trim() || q.options?.length !== 4 || q.options.some(option => !option?.trim()) || (!q.voided && (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3))) issues.push({ id:q.id, type:'missing-text-or-answer' });
+  if (/\uFFFD|\u0000/.test([q.text || q.prompt, ...q.options].join(''))) issues.push({ id:q.id, type:'broken-character' });
+  const stem = [q.text || q.prompt, ...q.options].join('').replace(/\s/g, '');
+  if (stems.has(stem)) warnings.push({ id:q.id, type:'duplicate-text', other:stems.get(stem) });
+  stems.set(stem,q.id);
+  if(q.kind==='official') {
+    const row=keys[`${q.examType}-${q.edition||q.year}`]?.[q.subjectId];
+    const actual=q.voided?null:q.acceptedAnswers?.map(answer=>answer+1)??q.answer+1;
+    if(!row || row.booklet!==q.booklet || JSON.stringify(row.answers[q.number-1])!==JSON.stringify(actual))issues.push({id:q.id,type:'final-answer-mismatch'});
+  }
+  for (const item of q.media || []) {
+    const text = item.target === 'prompt' ? q.prompt : item.target === 'option' ? q.options[item.optionIndex] : null;
+    if (!validImagePath(item.path) || !byPath.has(item.path) || !item.alt || !text || !Number.isInteger(item.afterParagraph) || item.afterParagraph < 0 || item.afterParagraph >= text.split('\n\n').length) issues.push({ id:q.id, type:'missing-image-or-invalid-placement', path:item.path });
+  }
+}
+async function sizeTree(dir, skip = new Set()) {
+  let bytes = 0;
+  try {
+    for (const entry of await readdir(dir, { withFileTypes:true })) {
+      if (skip.has(entry.name) || entry.isSymbolicLink()) continue;
+      const target = new URL(entry.name + (entry.isDirectory() ? '/' : ''),dir);
+      bytes += entry.isDirectory() ? await sizeTree(target,skip) : (await stat(target)).size;
+    }
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  return bytes;
+}
+const subjects = SUBJECTS.map(subject => {
+  const rows = QUESTIONS.filter(q => q.subjectId === subject.id);
+  const official = rows.filter(q => q.kind === 'official');
+  return { id:subject.id, name:subject.name, official:official.length, samples:rows.length-official.length, years:[...new Set(official.map(q => q.year))], explanationsPresent:official.filter(q => q.explanation?.trim()).length, detailedExplanationReviewed:0, currentLawReviewed:0 };
+});
+let intake = null;
+try {
+  const imported = JSON.parse(await readFile(new URL('data/imports/national-2026.json',root)));
+  const catalog = JSON.parse(await readFile(new URL('data/pipeline/civil-official-index.json',root)));
+  const drafts = JSON.parse(await readFile(new URL('data/drafts/national-2026-civil-mechanics.explanations.json',root)));
+  let originalsAvailable = 0;
+  for (const file of imported.files) {
+    if (!file.path.startsWith('data/originals/') || file.path.split('/').includes('..')) throw new Error('원본 manifest 경로 오류');
+    try { if ((await stat(new URL(file.path,root))).isFile()) originalsAvailable++; } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+  intake = { rawSubjectsRecorded:imported.rawSubjectCount, originalsAvailable, catalogRecords:catalog.entries.length,
+    questionCandidates:imported.civilStaging.reduce((sum,paper) => sum+paper.questionCount,0),
+    figureCandidates:imported.civilStaging.reduce((sum,paper) => sum+paper.figureCount,0),
+    candidateFigureBytes:imported.civilStaging.reduce((sum,paper) => sum+paper.figureBytes,0),
+    equationScripts:imported.civilStaging.reduce((sum,paper) => sum+paper.equationCount,0),
+    explanationDrafts:drafts.questions.length, officialAnswersVerified:imported.civilStaging.every(paper=>paper.officialAnswersVerified), learningPublished:false,
+    notes:'검수 대기 자료는 위 학습용 공식 문항·이미지 수에 포함하지 않음. 원본은 Git에서 제외되므로 다른 PC에서는 별도 복사 또는 다운로드 필요.' };
+} catch (error) { if (error.code !== 'ENOENT') throw error; }
+const report = {
+  generatedAt:new Date().toISOString(), official:QUESTIONS.filter(q => q.kind === 'official').length, samples:QUESTIONS.filter(q => q.kind === 'sample').length,
+  issues, warnings, subjects, intake,
+  tracks:TRACKS.map(track => ({ id:track.id, name:track.name, available:track.available, subjectIds:track.subjectIds, official:QUESTIONS.filter(q => q.kind === 'official' && track.subjectIds.includes(q.subjectId)).length })),
+  images:{ count:images.length, bytes:images.reduce((sum,image) => sum+image.bytes,0), over100KB:images.filter(image => image.bytes > 102400).map(image => image.path), unreferenced:images.filter(image => !QUESTIONS.some(q => q.media?.some(item => item.path === image.path))).map(image => image.path) },
+  sizes:{ projectBytes:await sizeTree(root,new Set(['.git','.deployment','.venv','node_modules','dist'])), buildBytes:await sizeTree(new URL('dist/',root)) },
+  limitations:['이미지·밑줄·서식의 육안 대조는 별도', '최종정답 JSON 대조: 기존 운영 174과목 회차 3,490문항. 일반토목 40문항은 별도 검수 대기', '상세 해설 및 현행 법령 검수는 미완료', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist 제외; 빌드 크기는 마지막 빌드 기준'],
+};
+await writeFile(new URL('data/quality-report.json',root),JSON.stringify(report,null,2)+'\n');
+console.log(`공식 ${report.official} · 예제 ${report.samples} · 오류 ${issues.length} · 중복 경고 ${warnings.length} · 이미지 ${images.length}개/${report.images.bytes}B`);
+if (intake) console.log(`별도 검수 대기: 원본 ${intake.originalsAvailable}/${intake.rawSubjectsRecorded}과목 · 후보 ${intake.questionCandidates}문항 · 도면 ${intake.figureCandidates}개/${intake.candidateFigureBytes}B · 공식정답 ${intake.officialAnswersVerified?'대조 완료':'미검증'}`);
+console.log('상세 결과: data/quality-report.json (육안 검수·법령 검토 완료를 의미하지 않음)');
+if (issues.length) process.exitCode = 1;

@@ -1,25 +1,41 @@
 import http from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import {createHash} from 'node:crypto';
+import {readFile,readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {QUESTIONS} from './src/data.js';
+import {approvedImages} from './scripts/assets.mjs';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.pdf':'application/pdf' };
-const portArg = process.argv.indexOf('--port');
-const port = Number(portArg >= 0 ? process.argv[portArg + 1] : process.env.PORT || 5173);
-const server = http.createServer(async (req, res) => {
-  try {
-    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    // Only serve the application, never workspace files or Git metadata.
-    const examFile = /^\/exams\/(national|local|national7)-20[12][0-9](?:extra)?-(law|admin|korean|english|answers|education|education-answers|history|publiclaw|publicadmin)\.pdf$/.test(pathname);
-    const allowed = examFile || pathname === '/' || pathname === '/admin.html' || pathname === '/index.html' || pathname === '/favicon.svg' || /^\/src\/[a-z-]+\.(js|css)$/.test(pathname);
-    if (!allowed) { res.writeHead(404); res.end('Not found'); return; }
-    const filename = path.join(root, examFile ? 'public' : '', pathname === '/' ? 'index.html' : pathname);
-    const body = await readFile(filename);
-    res.writeHead(200, { 'Content-Type': types[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-    res.end(body);
-  } catch {
-    res.writeHead(404); res.end('Not found');
-  }
+const root=fileURLToPath(new URL('.',import.meta.url));
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.pdf':'application/pdf','.webp':'image/webp'};
+const portIndex=process.argv.indexOf('--port');
+const port=Number(portIndex>=0?process.argv[portIndex+1]:process.env.PORT||5173);
+if(!Number.isInteger(port)||port<1||port>65535)throw Error('포트는 1~65535 사이 정수여야 합니다.');
+const imageFiles=new Set((await approvedImages()).map(image=>'/'+image.path));
+const pdfFiles=new Set(QUESTIONS.flatMap(q=>[q.questionPdf,q.answerPdf]).filter(Boolean).map(url=>url.split('#')[0]).filter(url=>/^\/exams\/[a-z0-9-]+\.pdf$/.test(url)));
+const modules=(await readdir(path.join(root,'src'))).filter(file=>/^[a-z-]+\.(js|css)$/.test(file)).map(file=>'/src/'+file);
+const appFiles=new Set(['/','/index.html','/admin.html','/favicon.svg',...modules]);
+const files=['/','/favicon.svg',...modules.filter(file=>!file.startsWith('/src/admin')&&file!=='/src/importer.js'),...imageFiles];
+const vendors={'/vendor/pdf.min.mjs':'build/pdf.min.mjs','/vendor/pdf.worker.min.mjs':'build/pdf.worker.min.mjs','/vendor/LICENSE':'LICENSE'};
+const server=http.createServer(async(req,res)=>{
+  try{
+    const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
+    let body,extension=path.extname(pathname);
+    if(pathname==='/offline-manifest.json')body=JSON.stringify(files);
+    else if(pathname==='/sw.js'){
+      const sw=await readFile(path.join(root,'sw.js'),'utf8');const hash=createHash('sha256').update(sw);
+      for(const file of files)hash.update(await readFile(path.join(root,imageFiles.has(file)?'public':'',file==='/'?'index.html':file)));
+      body=sw.replace('__FILES__',JSON.stringify(files)).replace('__BUILD__',hash.digest('hex').slice(0,16));
+    }else if(vendors[pathname])body=await readFile(path.join(root,'node_modules/pdfjs-dist',vendors[pathname]));
+    else{
+      const publicFile=pdfFiles.has(pathname)||imageFiles.has(pathname);
+      if(!publicFile&&!appFiles.has(pathname)){res.writeHead(404);res.end('Not found');return;}
+      const filename=path.join(root,publicFile?'public':'',pathname==='/'?'index.html':pathname);body=await readFile(filename);
+      if(pathname==='/')extension='.html';
+    }
+    res.writeHead(200,{'Content-Type':types[extension]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
+    res.end(req.method==='HEAD'?undefined:body);
+  }catch{res.writeHead(404);res.end('Not found');}
 });
-server.listen(port, '127.0.0.1', () => console.log(`공:부 → http://localhost:${port}`));
+server.listen(port,'127.0.0.1',()=>console.log(`공:부 → http://localhost:${port}`));
