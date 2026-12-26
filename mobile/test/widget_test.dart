@@ -14,6 +14,21 @@ void main() {
     bank = await QuestionBank.load();
   });
 
+  testWidgets('reviewed germination table keeps all cells on a narrow screen', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final q = bank.questions.firstWhere((q) => q.id == 'official-2024-national-crop-10');
+    final table = html.parse(q.body).querySelector('table')!;
+    expect(table.querySelectorAll('tr').length, 2);
+    expect(table.querySelectorAll('td,th').length, 18);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body)))));
+    await tester.pumpAndSettle();
+    expect(find.text('85', findRichText: true), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'all bundled formulae render with fractions, roots and underlines',
     (tester) async {

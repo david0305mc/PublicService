@@ -91,6 +91,8 @@ def inventory(root=ROOT, previous=None, manifest='data/imports/browser-archives.
                          collectionMethod='official-browser', browserManifest=manifest, sourceRole=row.get('role','question-original'), archiveSha256=row['sha256'], **member,
                          subjectId=sid, subjectName=label, status='original-preserved')
             entry.update(state)
+            for field in ('examVariant','booklet'):
+                if row.get(field):entry['source'+field[0].upper()+field[1:]]=row[field]
             if member['path'] in entries and entries[member['path']] != entry:
                 raise ValueError('Conflicting archive provenance')
             entries[member['path']] = entry

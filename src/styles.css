@@ -242,6 +242,8 @@ dialog{border:1px solid #e2e9df;border-radius:18px;box-shadow:0 25px 90px #213b2
 
 /* Source drawings keep their original white background in either theme. */
 .structured-paper .source-paragraph{white-space:pre-wrap;tab-size:4;overflow-wrap:anywhere;line-height:1.95;margin:.5rem 0}
+.content-update{position:fixed;inset:auto 1rem 1rem auto;max-width:calc(100vw - 2rem);display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;z-index:100;background:var(--green-dark,#135b50);color:#fff;padding:1rem;border-radius:12px;box-shadow:0 3px 16px #0003}.content-update button{border:1px solid #ffffff80;border-radius:7px;padding:.4rem .6rem;color:inherit}
+.source-table-scroll{max-width:100%;overflow-x:auto;white-space:normal;margin:.8rem 0}.source-table{border-collapse:collapse;width:100%;font-size:.9em;text-align:center;line-height:1.5}.source-table caption{text-align:left;font-weight:600;padding-bottom:.4rem}.source-table th,.source-table td{border:1px solid var(--border,#d4ded9);padding:.45rem .55rem;min-width:2.3em}.source-table th{font-weight:600;background:rgba(24,119,103,.08)}.source-table th:first-child{min-width:8em}
 .structured-paper .paper-choices>li>div{min-width:0;width:100%}
 .structured-paper .question-figure{width:100%;margin:1rem 0}
 .structured-paper .question-figure img{max-height:34rem;object-fit:contain}

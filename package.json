@@ -31,7 +31,8 @@
     "expansion:report": "node scripts/expansion-report.mjs",
     "prepare:expansion": "node scripts/python.mjs scripts/prepare-expansion.py",
     "review:law": "node scripts/python.mjs scripts/law-review.py",
-    "intake:browser": "node scripts/python.mjs scripts/browser_sources.py"
+    "intake:browser": "node scripts/python.mjs scripts/browser_sources.py",
+    "collect:qnet": "node scripts/python.mjs scripts/qnet_sources.py"
   },
   "engines": {
     "node": ">=22.13"

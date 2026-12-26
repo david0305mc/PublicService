@@ -5,7 +5,7 @@ test('first welfare paper retains all final keys, boxed texts, inline alpha and 
  const p=JSON.parse(await readFile(new URL('../data/expansion/papers.json',import.meta.url))).papers[0];assert.equal(rows.length,20);assert.deepEqual(rows.map(q=>q.answer+1),p.answers);assert.ok(rows.every(q=>q.choiceNotes.length===4&&!q.verification.expertReviewed&&!q.verification.currentStandardReviewed));
  for(const q of rows){const fragment=JSDOM.fragment(transcript(q));assert.equal(fragment.querySelectorAll('.paper-choices>li').length,4);assert.ok(!/원본 객체|sourceObject|conversion-review-required|\uFFFD/.test(fragment.textContent));}
  assert.match(rows[6].prompt,/정책의제 형성/);assert.match(rows[12].text,/α/);assert.match(rows[19].prompt,/청소년활동/);assert.deepEqual(officialKey(rows[19]),[0]);assert.equal(reviewStatus(rows[19]),'skip');assert.equal(rows[19].review.answer,null);assert.match(rows[19].review.basis,/현행.*확정|확정.*현행/);
- assert.equal(contentManifest.coverage.find(r=>r.subjectId==='welfare').official,140);
+ assert.ok(contentManifest.coverage.find(r=>r.subjectId==='welfare').official>=140);
 });
 test('welfare mocks share the existing common papers without cloning questions or changing historical keys',()=>{
  for(const order of [['korean','english','law','welfare'],['korean','english','history','law','welfare']]){
@@ -14,8 +14,8 @@ test('welfare mocks share the existing common papers without cloning questions o
  }
 });
 
-test('all seven welfare papers retain separate keys, source emphasis and honest original scoring',async()=>{
- const papers=JSON.parse(await readFile(new URL('../data/expansion/papers.json',import.meta.url))).papers;assert.equal(papers.length,7);assert.equal(welfare.length,140);
+test('all ten welfare papers retain separate keys, source emphasis and honest original scoring',async()=>{
+ const papers=JSON.parse(await readFile(new URL('../data/expansion/papers.json',import.meta.url))).papers.filter(p=>p.subjectId==='welfare');assert.equal(papers.length,10);assert.equal(welfare.length,200);
  for(const p of papers){const q=welfare.filter(q=>q.year===p.year&&q.examType===p.examType);assert.equal(q.length,20);assert.deepEqual(q.map(q=>q.answer+1),p.answers);assert.ok(q.every(q=>q.options.length===4&&q.choiceNotes.length===4&&!q.verification.expertReviewed&&!q.verification.currentStandardReviewed));}
  const q=welfare.find(q=>q.year===2026&&q.number===11);assert.ok([...JSDOM.fragment(transcript(q)).querySelectorAll('u')].some(node=>node.textContent.includes('법률')));
 });

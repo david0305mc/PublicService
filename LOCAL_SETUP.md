@@ -231,3 +231,27 @@ npm run review:law -- --law "소년법" --article 4 --as-of 2026-04-04
 공식 국가법령정보센터 공개 조문 GET 응답을 `data/staging/law-review/`에 HTML·텍스트·해시 영수증으로 보관한다. `--article 30-2`처럼 가지번호를 지정할 수 있다. 기존 파일은 해시와 전사 일치를 확인해 재사용하며 변조·영수증 누락은 덮어쓰지 않고 중단한다. 네트워크 연결과 공식 사이트 접근이 필요하다. 보호 제한을 우회하지 않는다. 캐시는 Git·서비스 빌드에서 제외한다.
 
 응답 시행일이 기준일 이전이어도 정확한 출제시점 시행판을 보증하지 않는다. 같은 공포번호의 분할시행판·경과규정·판례·후속 개정은 별도 확인한다. 도구는 `versionSelectionVerified:false`, `answerApproved:false`, `currentStandardReviewed:false`를 반환하며 정답·현행화를 자동 승인하지 않는다. 원문 해석과 시행판 확인이 끝나기 전 검토본은 `data/expansion/pending/`에 보류한다.
+
+
+## 공인중개사 Q-Net 원본 수집
+
+```sh
+npm run collect:qnet -- --from-year 2017 --to-year 2026 --download
+npm run collect:qnet -- --analyze
+```
+
+첫 명령은 공식 공개 목록/공고에서 관찰한 정상 첨부 URL만 사용한다. 공고별 공공누리1유형을 확인하고 기존 원본 SHA/크기를 검증해 재사용한다. 로그인·CAPTCHA·보호 파일은 우회하지 않는다. 두 번째 명령은 네트워크 없이 보관된55PDF의 원문 텍스트·단어좌표·희소 텍스트 쪽을 점검한다. 문항/정답/해설을 자동 게시하지 않는다. 원본은 `data/originals/qnet/`, 공식 출처/공고HTML/해시는 `data/imports/realtor-qnet.json`, 분석 현황은 `data/expansion/realtor-intake.json`, 중간본은 `data/staging/realtor/`에 저장한다. Windows에서도 프로젝트 기준 상대경로로 동작한다.
+
+2017~2021 공무원 정상 브라우저 수집본은 다음처럼 등록·검증한다.
+
+```sh
+npm run intake:browser -- --manifest data/imports/browser-2017-2021.json
+npm run expansion -- extract --from-year 2017 --to-year 2021 --subjects mechanics,civil,welfare,education --limit 60
+npm run expansion:report
+```
+
+과목/연도를 선택해도 다른 원본 목록과 기존 처리 상태를 보존한다. 중단 후 같은 명령으로 이어서 실행할 수 있다. 보호HWP는 해제하지 않으며 별도로 공개된 공식PDF를 검토한다. 무결성 실패 ZIP은 `blocked`에 남고 후보로 추출하지 않는다. 책형·정기/추가선발·시도/교육청 메타데이터를 유지한다.
+
+다른 PC로 옮길 때는 Git 소스 외에 `data/originals/` 전체와 필요 시 `data/staging/`을 별도 백업·복원한다. 원본이 없는 PC에서도 생성된 문제은행으로 `npm run build`와 기본 학습이 가능하지만 원문 재전사/정답 대조 명령은 원본 복원이 먼저다. 개인 학습 기록은 기존 ‘기록 백업/JSON 파일 복원’을 사용하고 Git에 넣지 않는다. 어떤 명령도 정기 작업을 예약하지 않는다.
+
+로컬 서버를 실행한 뒤 `node scripts/verify-local.mjs http://127.0.0.1:5173`으로 오프라인 목록 전체·문항/이미지 해시·MIME·비공개경로 차단을 검사할 수 있다. 문항 분리파일이나 새 모듈을 생성한 뒤에는 개발 서버를 다시 시작한다. 서비스 워커가 새 자료를 준비하면 ‘저장하고 적용’을 선택하여 진행 기록을 보존하며 갱신한다.

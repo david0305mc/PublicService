@@ -27,6 +27,13 @@ class BrowserSourcesTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_booklet_and_separate_exam_variant_survive_inventory(self):
+        self.row.update(booklet='마',examVariant='additional-recruitment')
+        self.fixtures()
+        row, = browser_sources.inventory(self.root)
+        self.assertEqual(row['sourceBooklet'],'마')
+        self.assertEqual(row['sourceExamVariant'],'additional-recruitment')
+
     def fixtures(self):
         original = self.root / 'data/originals/archives' / self.sha / 'source.pdf'
         original.parent.mkdir(parents=True)

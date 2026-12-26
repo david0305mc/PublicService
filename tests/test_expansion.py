@@ -50,3 +50,15 @@ class ExpansionTest(unittest.TestCase):
   with patch.object(expansion,'extract_hwp')as parser:
    result=expansion.extract([{'path':'../outside.hwp','sha256':'0'*64}],root=self.root)
    parser.assert_not_called();self.assertEqual(result[0]['status'],'extraction-blocked');self.assertIn('외부',result[0]['error'])
+ def test_interruption_keeps_unprocessed_sources_in_checkpoint(self):
+  rows=[]
+  for n in ['a','b','c']:
+   p=self.root/(n+'.hwpx');p.write_bytes(n.encode());rows.append(dict(path=p.name,sha256=hashlib.sha256(n.encode()).hexdigest()))
+  with patch.object(expansion,'extract_hwpx',side_effect=[dict(questions=[],issues=[]),KeyboardInterrupt()]):
+   with self.assertRaises(KeyboardInterrupt):expansion.extract(rows,root=self.root)
+  kept=json.loads((self.root/'data/expansion/sources.json').read_text())['entries']
+  self.assertEqual(len(kept),3);self.assertEqual(kept[0]['status'],'extracted-review-required');self.assertEqual(kept[1:],rows[1:])
+ def test_subject_and_year_filter_preserves_other_source_states(self):
+  rows=[dict(path='missing.hwpx',sha256='a'*64,subjectId='crop',year=2024,status='keep')]
+  with patch.object(expansion,'extract_hwpx')as parser:
+   self.assertEqual(expansion.extract(rows,root=self.root,subjects={'civil'},years=(2017,2021)),rows);parser.assert_not_called()

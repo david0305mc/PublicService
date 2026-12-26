@@ -1,40 +1,1301 @@
 {
   "schemaVersion": 1,
-  "note": "미수록 과목의 확보된 텍스트형 후보 우선순위. 게시 승인이나 수록 완료가 아니다. 공식 최종키·독립 전사·자체 해설·관련 기준 검토 후 명시 등록한다. 보류 검토본은 같은 확인을 반복하지 않고 차단 사유를 해결한 뒤 재개한다.",
-  "contentVersion": "5d9fd89772c4cfd87b16",
+  "note": "직접 실행용 미완료 작업 목록. 자동 예약·자동 게시 없음. 부분 수록 시험지는 검증된 번호만 발행하며 blocked의 나머지 번호는 원전 검토 전 발행하지 않는다.",
+  "contentVersion": "f40da6d1d0015af40222",
   "tasks": [
     {
-      "subjectId": "welfare",
-      "subjectName": "사회복지학개론",
-      "examType": "national",
-      "year": 2023,
-      "sourceFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/dd3c077843d501d604a9319164bf4fba4f09378648a3bb76a8eb86f1dc6c3e4e.hwp",
-      "sourceSha256": "dd3c077843d501d604a9319164bf4fba4f09378648a3bb76a8eb86f1dc6c3e4e",
-      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
-      "status": "original-preserved-needs-extraction-and-review",
-      "priorityReason": "newly recovered missing welfare year; original/keys/law/explanations require review before publication"
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2021,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299.hwp",
+      "sourceSha256": "fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299.hwp",
+          "sha256": "fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299",
+          "displayName": "1. 2021년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/토목설계-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/73921b08cf2d0fb024421f2b7892ca9ff615dcbeeb21fc5f9b527c239758a055/14a9b19e2888c44a663400ffceb0b1dde2c8668972a91ab97ac4f46d9da1c30c.pdf",
+          "sha256": "14a9b19e2888c44a663400ffceb0b1dde2c8668972a91ab97ac4f46d9da1c30c",
+          "displayName": "2. 2021년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/토목설계-A.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
     },
     {
-      "subjectId": "welfare",
-      "subjectName": "사회복지학개론",
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2021,
+      "examVariant": "education-office",
+      "sourceFile": "data/originals/archives/9a117cef6e28d8ac824a08be86e9e7d4e7c120382b5a0253ceba6517f4dde98b/fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299.hwp",
+      "sourceSha256": "fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/9a117cef6e28d8ac824a08be86e9e7d4e7c120382b5a0253ceba6517f4dde98b/fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299.hwp",
+          "sha256": "fb4675aa1811cd21b2cb51eeead161c2b0a1000d5d1670cd3c479405af592299",
+          "displayName": "3. 2021년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일)/토목설계-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/acdbc9b9568146684583758727062ccd632fb2cc6360ef4373ee60bfa1e20e0f/14a9b19e2888c44a663400ffceb0b1dde2c8668972a91ab97ac4f46d9da1c30c.pdf",
+          "sha256": "14a9b19e2888c44a663400ffceb0b1dde2c8668972a91ab97ac4f46d9da1c30c",
+          "displayName": "4. 2021년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/토목설계-A.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2021,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0.hwp",
+      "sourceSha256": "3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0.hwp",
+          "sha256": "3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0",
+          "displayName": "1. 2021년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/응용역학개론-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/73921b08cf2d0fb024421f2b7892ca9ff615dcbeeb21fc5f9b527c239758a055/0c8e7f042e4dd8be8cec1da7035d984d8728eff347c5dca5dd104f2e20baf4ae.pdf",
+          "sha256": "0c8e7f042e4dd8be8cec1da7035d984d8728eff347c5dca5dd104f2e20baf4ae",
+          "displayName": "2. 2021년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/응용역학개론-A.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2021,
+      "examVariant": "education-office",
+      "sourceFile": "data/originals/archives/9a117cef6e28d8ac824a08be86e9e7d4e7c120382b5a0253ceba6517f4dde98b/3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0.hwp",
+      "sourceSha256": "3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/9a117cef6e28d8ac824a08be86e9e7d4e7c120382b5a0253ceba6517f4dde98b/3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0.hwp",
+          "sha256": "3386c37242e0e87eeb9d4bf3706ce9aff02ff2341bcf618eb5271bb59dfcbcf0",
+          "displayName": "3. 2021년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일)/응용역학개론-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/acdbc9b9568146684583758727062ccd632fb2cc6360ef4373ee60bfa1e20e0f/0c8e7f042e4dd8be8cec1da7035d984d8728eff347c5dca5dd104f2e20baf4ae.pdf",
+          "sha256": "0c8e7f042e4dd8be8cec1da7035d984d8728eff347c5dca5dd104f2e20baf4ae",
+          "displayName": "4. 2021년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/응용역학개론-A.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
       "examType": "national",
-      "year": 2022,
-      "sourceFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/3609eefe04ceae48c68a64c71a158b5b1e27bbebc38be3631015e1225cf1853a.hwp",
-      "sourceSha256": "3609eefe04ceae48c68a64c71a158b5b1e27bbebc38be3631015e1225cf1853a",
-      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
-      "status": "original-preserved-needs-extraction-and-review",
-      "priorityReason": "newly recovered missing welfare year; original/keys/law/explanations require review before publication"
+      "year": 2021,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/049a1b3d1b0c96a651cbdff05030244478d73ba3f801d4e410113281c230d854.hwp",
+      "sourceSha256": "049a1b3d1b0c96a651cbdff05030244478d73ba3f801d4e410113281c230d854",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/049a1b3d1b0c96a651cbdff05030244478d73ba3f801d4e410113281c230d854.hwp",
+          "sha256": "049a1b3d1b0c96a651cbdff05030244478d73ba3f801d4e410113281c230d854",
+          "displayName": "토목설계-나.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f60973f9054785c3cf9c1b06b0bc693fc1919baa2b72f07c521162c885efbe1c/65e58accfa1106ace7562a249650825b6db0685dd6e1b65746b7a67160d7ad4e.pdf",
+          "sha256": "65e58accfa1106ace7562a249650825b6db0685dd6e1b65746b7a67160d7ad4e",
+          "displayName": "토목설계-나.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "national",
+      "year": 2021,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/a38ab82f80926caac390d0c6d4cfd677a8ff723962007392e3ba886d040508d9.hwp",
+      "sourceSha256": "a38ab82f80926caac390d0c6d4cfd677a8ff723962007392e3ba886d040508d9",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/a38ab82f80926caac390d0c6d4cfd677a8ff723962007392e3ba886d040508d9.hwp",
+          "sha256": "a38ab82f80926caac390d0c6d4cfd677a8ff723962007392e3ba886d040508d9",
+          "displayName": "응용역학개론-나.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f60973f9054785c3cf9c1b06b0bc693fc1919baa2b72f07c521162c885efbe1c/e28ce811881fd66cfd4e0c827b5d4f1755091677fa5a934b85f52b41cb60e251.pdf",
+          "sha256": "e28ce811881fd66cfd4e0c827b5d4f1755091677fa5a934b85f52b41cb60e251",
+          "displayName": "응용역학개론-나.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2020,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e.hwp",
+      "sourceSha256": "d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e.hwp",
+          "sha256": "d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e",
+          "displayName": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/B책형/토목설계-B.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/3c177d50dec075e0c9f36e1cd02e1848fff8da427a28bbda3b44caadc568f446.hwp",
+          "sha256": "3c177d50dec075e0c9f36e1cd02e1848fff8da427a28bbda3b44caadc568f446",
+          "displayName": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/D책형/토목설계-D.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/a4052f19243ef53133ba8a93ebaf306962ffdb378f645bc7a29f601d9255aa97/aefb1f5fad303fe82be941c004defbae45477bd8035e052f8bc795718cd84de6.pdf",
+          "sha256": "aefb1f5fad303fe82be941c004defbae45477bd8035e052f8bc795718cd84de6",
+          "displayName": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/B책형/토목설계-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/a4052f19243ef53133ba8a93ebaf306962ffdb378f645bc7a29f601d9255aa97/a7f6d9b1191f6cc7a6362ab9fa731fe76d1a0819801c551d6f252db7a7ee9c1e.pdf",
+          "sha256": "a7f6d9b1191f6cc7a6362ab9fa731fe76d1a0819801c551d6f252db7a7ee9c1e",
+          "displayName": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/D책형/토목설계-D.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2020,
+      "examVariant": "education-office",
+      "sourceFile": "data/originals/archives/86dd3ca59ebe7d18ea3a4debe0f47ed2604a7c3592b8ce41b74ab820d3472026/d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e.hwp",
+      "sourceSha256": "d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/86dd3ca59ebe7d18ea3a4debe0f47ed2604a7c3592b8ce41b74ab820d3472026/d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e.hwp",
+          "sha256": "d96952cc95831cddb7cc37b225a282d41e90a31082b7f6a344527a65e4b6f91e",
+          "displayName": "3. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일)/B책형/토목설계-B.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/86dd3ca59ebe7d18ea3a4debe0f47ed2604a7c3592b8ce41b74ab820d3472026/3c177d50dec075e0c9f36e1cd02e1848fff8da427a28bbda3b44caadc568f446.hwp",
+          "sha256": "3c177d50dec075e0c9f36e1cd02e1848fff8da427a28bbda3b44caadc568f446",
+          "displayName": "3. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일)/D책형/토목설계-D.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/90b39b4d5f7398ed81c98c5f9cf53992d1ccfcb0ef2a2c6af70ad87021c96c1b/aefb1f5fad303fe82be941c004defbae45477bd8035e052f8bc795718cd84de6.pdf",
+          "sha256": "aefb1f5fad303fe82be941c004defbae45477bd8035e052f8bc795718cd84de6",
+          "displayName": "4. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/B책형/토목설계-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/90b39b4d5f7398ed81c98c5f9cf53992d1ccfcb0ef2a2c6af70ad87021c96c1b/a7f6d9b1191f6cc7a6362ab9fa731fe76d1a0819801c551d6f252db7a7ee9c1e.pdf",
+          "sha256": "a7f6d9b1191f6cc7a6362ab9fa731fe76d1a0819801c551d6f252db7a7ee9c1e",
+          "displayName": "4. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/D책형/토목설계-D.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2020,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389.hwp",
+      "sourceSha256": "f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389.hwp",
+          "sha256": "f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389",
+          "displayName": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/B책형/응용역학개론-B.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/014c07edc9996cca2138085135a91a558c151d5a3e3fb3118e8ca77a5f7f03af.hwp",
+          "sha256": "014c07edc9996cca2138085135a91a558c151d5a3e3fb3118e8ca77a5f7f03af",
+          "displayName": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/D책형/응용역학개론-D.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/a4052f19243ef53133ba8a93ebaf306962ffdb378f645bc7a29f601d9255aa97/0c780238631dbf9a4051613ca89bb099166c6b5e2d0e2b7f08b267b95dc3fc62.pdf",
+          "sha256": "0c780238631dbf9a4051613ca89bb099166c6b5e2d0e2b7f08b267b95dc3fc62",
+          "displayName": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/B책형/응용역학개론-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/a4052f19243ef53133ba8a93ebaf306962ffdb378f645bc7a29f601d9255aa97/4d0bfb6b5b982b688ba8a9980d6a1770e19815a801651747d9b64bc21ae3edf5.pdf",
+          "sha256": "4d0bfb6b5b982b688ba8a9980d6a1770e19815a801651747d9b64bc21ae3edf5",
+          "displayName": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/D책형/응용역학개론-D.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2020,
+      "examVariant": "education-office",
+      "sourceFile": "data/originals/archives/86dd3ca59ebe7d18ea3a4debe0f47ed2604a7c3592b8ce41b74ab820d3472026/f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389.hwp",
+      "sourceSha256": "f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/86dd3ca59ebe7d18ea3a4debe0f47ed2604a7c3592b8ce41b74ab820d3472026/f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389.hwp",
+          "sha256": "f7b0a7e31bbac31197ecad399bd64d8f4d585b7509c4d743374ddc14050c3389",
+          "displayName": "3. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일)/B책형/응용역학개론-B.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/86dd3ca59ebe7d18ea3a4debe0f47ed2604a7c3592b8ce41b74ab820d3472026/014c07edc9996cca2138085135a91a558c151d5a3e3fb3118e8ca77a5f7f03af.hwp",
+          "sha256": "014c07edc9996cca2138085135a91a558c151d5a3e3fb3118e8ca77a5f7f03af",
+          "displayName": "3. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일)/D책형/응용역학개론-D.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/90b39b4d5f7398ed81c98c5f9cf53992d1ccfcb0ef2a2c6af70ad87021c96c1b/0c780238631dbf9a4051613ca89bb099166c6b5e2d0e2b7f08b267b95dc3fc62.pdf",
+          "sha256": "0c780238631dbf9a4051613ca89bb099166c6b5e2d0e2b7f08b267b95dc3fc62",
+          "displayName": "4. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/B책형/응용역학개론-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/90b39b4d5f7398ed81c98c5f9cf53992d1ccfcb0ef2a2c6af70ad87021c96c1b/4d0bfb6b5b982b688ba8a9980d6a1770e19815a801651747d9b64bc21ae3edf5.pdf",
+          "sha256": "4d0bfb6b5b982b688ba8a9980d6a1770e19815a801651747d9b64bc21ae3edf5",
+          "displayName": "4. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/D책형/응용역학개론-D.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "national",
+      "year": 2020,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/9f830f3123950eea4fdc0caa5480922f1864dc24fd49bf51b99cb43e6f500dee.hwp",
+      "sourceSha256": "9f830f3123950eea4fdc0caa5480922f1864dc24fd49bf51b99cb43e6f500dee",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/9f830f3123950eea4fdc0caa5480922f1864dc24fd49bf51b99cb43e6f500dee.hwp",
+          "sha256": "9f830f3123950eea4fdc0caa5480922f1864dc24fd49bf51b99cb43e6f500dee",
+          "displayName": "토목설계-가.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/01910224f77e9faa39af24534d3b22a605314f89c1a00e1321883c69e81249a3/934f16cb189f56de2946bed05acbb8a7e7ffa50b4d142d2b8948ce57da24b460.pdf",
+          "sha256": "934f16cb189f56de2946bed05acbb8a7e7ffa50b4d142d2b8948ce57da24b460",
+          "displayName": "토목설계-가.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "national",
+      "year": 2020,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/1172cf65c0ee299e5f2d67c0d4383dac810299baf431b4c629140173d11d74bf.hwp",
+      "sourceSha256": "1172cf65c0ee299e5f2d67c0d4383dac810299baf431b4c629140173d11d74bf",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/1172cf65c0ee299e5f2d67c0d4383dac810299baf431b4c629140173d11d74bf.hwp",
+          "sha256": "1172cf65c0ee299e5f2d67c0d4383dac810299baf431b4c629140173d11d74bf",
+          "displayName": "응용역학개론-가.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/01910224f77e9faa39af24534d3b22a605314f89c1a00e1321883c69e81249a3/ac47c62375fd84a0c7640ee97c01f0fbde102075c03bbb097bef405fbc06e0bf.pdf",
+          "sha256": "ac47c62375fd84a0c7640ee97c01f0fbde102075c03bbb097bef405fbc06e0bf",
+          "displayName": "응용역학개론-가.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2019,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60.hwp",
+      "sourceSha256": "c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3569",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60.hwp",
+          "sha256": "c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60",
+          "displayName": "A책형/토목설계-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/c6cab111d4d5f0ee9f36992b2c212663a22e1517fbc921510462ce0d38dbc8b7.hwp",
+          "sha256": "c6cab111d4d5f0ee9f36992b2c212663a22e1517fbc921510462ce0d38dbc8b7",
+          "displayName": "C책형/토목설계-C.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f82ef868bd09c6f84e69bc702c37c10da08c0dd8e37645d67df7986dd19c6fbb/8d787bba355cf3b698f6fb866747a094dfc3213b2d526eedcc05bb3d57af3c83.pdf",
+          "sha256": "8d787bba355cf3b698f6fb866747a094dfc3213b2d526eedcc05bb3d57af3c83",
+          "displayName": "A책형/토목설계-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/f82ef868bd09c6f84e69bc702c37c10da08c0dd8e37645d67df7986dd19c6fbb/9dc521915d06383269485973dc3a83e7cfe2bd399e88db8882816c469eafcd5d.pdf",
+          "sha256": "9dc521915d06383269485973dc3a83e7cfe2bd399e88db8882816c469eafcd5d",
+          "displayName": "C책형/토목설계-C.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2019,
+      "examVariant": "education-office",
+      "sourceFile": "data/originals/archives/134b244f0d0e804c247bf3d83aef739b67de3ebe4f32294dda95478b2c611691/c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60.hwp",
+      "sourceSha256": "c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3569",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/134b244f0d0e804c247bf3d83aef739b67de3ebe4f32294dda95478b2c611691/c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60.hwp",
+          "sha256": "c992a6696312b6466fce03051168ea729ab17d13165bbcbd95f9af02d540fd60",
+          "displayName": "A책형/토목설계-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/134b244f0d0e804c247bf3d83aef739b67de3ebe4f32294dda95478b2c611691/c6cab111d4d5f0ee9f36992b2c212663a22e1517fbc921510462ce0d38dbc8b7.hwp",
+          "sha256": "c6cab111d4d5f0ee9f36992b2c212663a22e1517fbc921510462ce0d38dbc8b7",
+          "displayName": "C책형/토목설계-C.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/9b320b50722b7668547285776d13316fbb67e8e60789f5c484d1c4b069e11c69/8d787bba355cf3b698f6fb866747a094dfc3213b2d526eedcc05bb3d57af3c83.pdf",
+          "sha256": "8d787bba355cf3b698f6fb866747a094dfc3213b2d526eedcc05bb3d57af3c83",
+          "displayName": "A책형/토목설계-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/9b320b50722b7668547285776d13316fbb67e8e60789f5c484d1c4b069e11c69/9dc521915d06383269485973dc3a83e7cfe2bd399e88db8882816c469eafcd5d.pdf",
+          "sha256": "9dc521915d06383269485973dc3a83e7cfe2bd399e88db8882816c469eafcd5d",
+          "displayName": "C책형/토목설계-C.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2019,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42.hwp",
+      "sourceSha256": "337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3569",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42.hwp",
+          "sha256": "337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42",
+          "displayName": "A책형/응용역학개론-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/e2b6d24f11f9b6b380b72082218502b528510c484772547b65dbdbc4fc8e1f93.hwp",
+          "sha256": "e2b6d24f11f9b6b380b72082218502b528510c484772547b65dbdbc4fc8e1f93",
+          "displayName": "C책형/응용역학개론-C.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f82ef868bd09c6f84e69bc702c37c10da08c0dd8e37645d67df7986dd19c6fbb/4f54313bfd4f8bcaf48b3951b71dfdde4761e9359e1472bdd9268c293165766a.pdf",
+          "sha256": "4f54313bfd4f8bcaf48b3951b71dfdde4761e9359e1472bdd9268c293165766a",
+          "displayName": "A책형/응용역학개론-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/f82ef868bd09c6f84e69bc702c37c10da08c0dd8e37645d67df7986dd19c6fbb/14578b971ea7bde1b8037b70439e85d54f3ea740f9c0c4433966d3289e4f2a26.pdf",
+          "sha256": "14578b971ea7bde1b8037b70439e85d54f3ea740f9c0c4433966d3289e4f2a26",
+          "displayName": "C책형/응용역학개론-C.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2019,
+      "examVariant": "education-office",
+      "sourceFile": "data/originals/archives/134b244f0d0e804c247bf3d83aef739b67de3ebe4f32294dda95478b2c611691/337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42.hwp",
+      "sourceSha256": "337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3569",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/134b244f0d0e804c247bf3d83aef739b67de3ebe4f32294dda95478b2c611691/337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42.hwp",
+          "sha256": "337863f6db319eb2399df47076b5f6d527a4e77657425e753aa8f3a28db47c42",
+          "displayName": "A책형/응용역학개론-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/134b244f0d0e804c247bf3d83aef739b67de3ebe4f32294dda95478b2c611691/e2b6d24f11f9b6b380b72082218502b528510c484772547b65dbdbc4fc8e1f93.hwp",
+          "sha256": "e2b6d24f11f9b6b380b72082218502b528510c484772547b65dbdbc4fc8e1f93",
+          "displayName": "C책형/응용역학개론-C.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/9b320b50722b7668547285776d13316fbb67e8e60789f5c484d1c4b069e11c69/4f54313bfd4f8bcaf48b3951b71dfdde4761e9359e1472bdd9268c293165766a.pdf",
+          "sha256": "4f54313bfd4f8bcaf48b3951b71dfdde4761e9359e1472bdd9268c293165766a",
+          "displayName": "A책형/응용역학개론-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/9b320b50722b7668547285776d13316fbb67e8e60789f5c484d1c4b069e11c69/14578b971ea7bde1b8037b70439e85d54f3ea740f9c0c4433966d3289e4f2a26.pdf",
+          "sha256": "14578b971ea7bde1b8037b70439e85d54f3ea740f9c0c4433966d3289e4f2a26",
+          "displayName": "C책형/응용역학개론-C.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "national",
+      "year": 2019,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/3d163c1a5ecc2baf6a3283204d6171d7e3c4216952d485ea30a0595b978b3333.hwp",
+      "sourceSha256": "3d163c1a5ecc2baf6a3283204d6171d7e3c4216952d485ea30a0595b978b3333",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3527",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/3d163c1a5ecc2baf6a3283204d6171d7e3c4216952d485ea30a0595b978b3333.hwp",
+          "sha256": "3d163c1a5ecc2baf6a3283204d6171d7e3c4216952d485ea30a0595b978b3333",
+          "displayName": "최종문제/나책형/토목설계-나.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/f55a4d1813e7274c17346795aca3381128e4adbee12be4997df781a654be8fbf.hwp",
+          "sha256": "f55a4d1813e7274c17346795aca3381128e4adbee12be4997df781a654be8fbf",
+          "displayName": "최종문제/라책형/토목설계-라.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/72517a0f1ad66765de4e2d57bcd93e588d3bd508e6a35f1fd0d4cf30ff56f3ad.pdf",
+          "sha256": "72517a0f1ad66765de4e2d57bcd93e588d3bd508e6a35f1fd0d4cf30ff56f3ad",
+          "displayName": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일)/나책형/토목설계-나.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/51fe934e287b8735af5f0f0871dc6ce065cac2bc89bf60349b5caa971342d941.pdf",
+          "sha256": "51fe934e287b8735af5f0f0871dc6ce065cac2bc89bf60349b5caa971342d941",
+          "displayName": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일)/라책형/토목설계-라.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "national",
+      "year": 2019,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/f6b767a850b3e1b8a6ed7855368e0e8a206066865fccedccc7b48341c6a33955.hwp",
+      "sourceSha256": "f6b767a850b3e1b8a6ed7855368e0e8a206066865fccedccc7b48341c6a33955",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3527",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/f6b767a850b3e1b8a6ed7855368e0e8a206066865fccedccc7b48341c6a33955.hwp",
+          "sha256": "f6b767a850b3e1b8a6ed7855368e0e8a206066865fccedccc7b48341c6a33955",
+          "displayName": "최종문제/나책형/응용역학개론-나.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/f08b7e8053c7de4a205c53cab293fd7077d2e2da4dbd0e9cf83485db288540a0.hwp",
+          "sha256": "f08b7e8053c7de4a205c53cab293fd7077d2e2da4dbd0e9cf83485db288540a0",
+          "displayName": "최종문제/라책형/응용역학개론-라.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/a48e030e65c2b776b2f73ae56d8cd7ef3c4c4ccd4edf6bec15a026c19b14c438.pdf",
+          "sha256": "a48e030e65c2b776b2f73ae56d8cd7ef3c4c4ccd4edf6bec15a026c19b14c438",
+          "displayName": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일)/나책형/응용역학개론-나.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/c32ae2cb0126bf3c099bfdc507d613be4c79756938979253f3475fe5f40c2e7b.pdf",
+          "sha256": "c32ae2cb0126bf3c099bfdc507d613be4c79756938979253f3475fe5f40c2e7b",
+          "displayName": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일)/라책형/응용역학개론-라.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2018,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/9145c9966da90a7f7759ca21549259cf9aa4c5d0fe169625d6304fe13007d502/b37985399842196bf2a1877922d24cfab8beebef797238266ff7c4ca00974699.pdf",
+      "sourceSha256": "b37985399842196bf2a1877922d24cfab8beebef797238266ff7c4ca00974699",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3393",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/9145c9966da90a7f7759ca21549259cf9aa4c5d0fe169625d6304fe13007d502/b37985399842196bf2a1877922d24cfab8beebef797238266ff7c4ca00974699.pdf",
+          "sha256": "b37985399842196bf2a1877922d24cfab8beebef797238266ff7c4ca00974699",
+          "displayName": "토목설계-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/2d1ef6f0e5e0e4e275f470d2046df713464ce406daf6d3c0a2c16cca495f637d/f05082e7570ac1a6018bbdc600369c8e3b182ac91bbbf2e1c2c172eb85e90253.pdf",
+          "sha256": "f05082e7570ac1a6018bbdc600369c8e3b182ac91bbbf2e1c2c172eb85e90253",
+          "displayName": "토목설계-D.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/c3d39408354d7d12b5a4568046fb4db3a8518c894d32dcf24c77283a00b2d3f7/bf2c7ee3fb4c9c68206a567d8f4e7df63efaf95f2f72a600a0f817fe42e582ae.hwp",
+          "sha256": "bf2c7ee3fb4c9c68206a567d8f4e7df63efaf95f2f72a600a0f817fe42e582ae",
+          "displayName": "토목설계-B.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/9b3a5e51ecf0e11b32369c24180b3de0e4c8bc5ae364e4957d1bcd21a54372af/30a561ec3c53a0bc5db196ed44a008093a59c314773027219e6c0b144cfb60c8.hwp",
+          "sha256": "30a561ec3c53a0bc5db196ed44a008093a59c314773027219e6c0b144cfb60c8",
+          "displayName": "토목설계-D.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2018,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/9145c9966da90a7f7759ca21549259cf9aa4c5d0fe169625d6304fe13007d502/2a38d72392443475acc5734e2ffc82552d7929dbb2b2c6dcda33b5403af272f2.pdf",
+      "sourceSha256": "2a38d72392443475acc5734e2ffc82552d7929dbb2b2c6dcda33b5403af272f2",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3393",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/9145c9966da90a7f7759ca21549259cf9aa4c5d0fe169625d6304fe13007d502/2a38d72392443475acc5734e2ffc82552d7929dbb2b2c6dcda33b5403af272f2.pdf",
+          "sha256": "2a38d72392443475acc5734e2ffc82552d7929dbb2b2c6dcda33b5403af272f2",
+          "displayName": "응용역학개론-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/2d1ef6f0e5e0e4e275f470d2046df713464ce406daf6d3c0a2c16cca495f637d/fbd5fa539474f32b35989fcab66178504889ceaea32add3c21768987c86a1a40.pdf",
+          "sha256": "fbd5fa539474f32b35989fcab66178504889ceaea32add3c21768987c86a1a40",
+          "displayName": "응용역학개론-D.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/c3d39408354d7d12b5a4568046fb4db3a8518c894d32dcf24c77283a00b2d3f7/50b21007544914525db5da87ee57eec560e05ed9a4c3223b5b3086f91f8e3c30.hwp",
+          "sha256": "50b21007544914525db5da87ee57eec560e05ed9a4c3223b5b3086f91f8e3c30",
+          "displayName": "응용역학개론-B.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/9b3a5e51ecf0e11b32369c24180b3de0e4c8bc5ae364e4957d1bcd21a54372af/00b9cd47a4f274a96f6f6ba5f6c9902a7e3f4bc9b7b57737f1afd74dbe979cdc.hwp",
+          "sha256": "00b9cd47a4f274a96f6f6ba5f6c9902a7e3f4bc9b7b57737f1afd74dbe979cdc",
+          "displayName": "응용역학개론-D.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "national",
+      "year": 2018,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/0211681d3248466608a4aaf41128fe554b437074eeda4f426503f5333c7a4785.pdf",
+      "sourceSha256": "0211681d3248466608a4aaf41128fe554b437074eeda4f426503f5333c7a4785",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3369",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/0211681d3248466608a4aaf41128fe554b437074eeda4f426503f5333c7a4785.pdf",
+          "sha256": "0211681d3248466608a4aaf41128fe554b437074eeda4f426503f5333c7a4785",
+          "displayName": "토목설계-가.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/632055efc7b57ae5ba2c3d26fcfbaefa9dcb588082c43e68097bb26bd10750ba/c0ba427c8e100507f5dbdbe1b6a1bd591dc6a13736a967f3e58299dd4bedfb7a.pdf",
+          "sha256": "c0ba427c8e100507f5dbdbe1b6a1bd591dc6a13736a967f3e58299dd4bedfb7a",
+          "displayName": "토목설계-다.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/6c33603f5b53014381cebcfcaaa54289789b983d648d96abeb2592f11a7c16a8/ef7c40b284c0ccc1b1d254032983406a71a163a3f13d31ae4d46170dc6850a7b.hwp",
+          "sha256": "ef7c40b284c0ccc1b1d254032983406a71a163a3f13d31ae4d46170dc6850a7b",
+          "displayName": "토목설계-가.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/896cb5e1abaedc33e7e6df62cb75c42fc380e2c231e21aaf1418f938ab9ff2e3/965130477e5ec6870fa01d5dc29dac0bfaf2a77d497138e093bea1571fbb83f0.hwp",
+          "sha256": "965130477e5ec6870fa01d5dc29dac0bfaf2a77d497138e093bea1571fbb83f0",
+          "displayName": "토목설계-다.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "national",
+      "year": 2018,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/dd100c2767ee850e3729f351aa392f787d6d1806dcf1ca6d4bfe49d167d954fc.pdf",
+      "sourceSha256": "dd100c2767ee850e3729f351aa392f787d6d1806dcf1ca6d4bfe49d167d954fc",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3369",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/dd100c2767ee850e3729f351aa392f787d6d1806dcf1ca6d4bfe49d167d954fc.pdf",
+          "sha256": "dd100c2767ee850e3729f351aa392f787d6d1806dcf1ca6d4bfe49d167d954fc",
+          "displayName": "응용역학개론-가.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/632055efc7b57ae5ba2c3d26fcfbaefa9dcb588082c43e68097bb26bd10750ba/704a88771d9009f279a1e078f623ad1369a30d42c431665ef4dfe12e2b538a37.pdf",
+          "sha256": "704a88771d9009f279a1e078f623ad1369a30d42c431665ef4dfe12e2b538a37",
+          "displayName": "응용역학개론-다.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/6c33603f5b53014381cebcfcaaa54289789b983d648d96abeb2592f11a7c16a8/07992a7a3295da9542a60aa4dfe53e16bd1cb130b13aa76cb3069c1eb0531071.hwp",
+          "sha256": "07992a7a3295da9542a60aa4dfe53e16bd1cb130b13aa76cb3069c1eb0531071",
+          "displayName": "응용역학개론-가.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/896cb5e1abaedc33e7e6df62cb75c42fc380e2c231e21aaf1418f938ab9ff2e3/9a0dd856ab5e1da51b4a2fe411c447eeedeb2109d19ed5f8d4f67e627c0f96ba.hwp",
+          "sha256": "9a0dd856ab5e1da51b4a2fe411c447eeedeb2109d19ed5f8d4f67e627c0f96ba",
+          "displayName": "응용역학개론-다.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2017,
+      "examVariant": "additional-recruitment",
+      "sourceFile": "data/originals/archives/db905e6da1d402d55b324c066a044ecb630353d695b342a6a3c52e8eec0aa532/e50076859a91331d5bb4664319bf1a5d1e728392163deedee409cdb08555ca12.pdf",
+      "sourceSha256": "e50076859a91331d5bb4664319bf1a5d1e728392163deedee409cdb08555ca12",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3315",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/db905e6da1d402d55b324c066a044ecb630353d695b342a6a3c52e8eec0aa532/e50076859a91331d5bb4664319bf1a5d1e728392163deedee409cdb08555ca12.pdf",
+          "sha256": "e50076859a91331d5bb4664319bf1a5d1e728392163deedee409cdb08555ca12",
+          "displayName": "토목설계-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/2b1a306587c6c1ec3ba9614fcf5e88809b7f2300f4b867dc369f7a382e7b9099/9ff628358bc20856c4504b78f9e08f27784408301dddfea49f7b0520636047f9.pdf",
+          "sha256": "9ff628358bc20856c4504b78f9e08f27784408301dddfea49f7b0520636047f9",
+          "displayName": "토목설계-C.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/9954613d9dd3843367895503b03fcff3b94e36c50614d19263d37e36abd949d5/2ed8a60b6e2f4457a978c9dbfb6c7f1e7974d4fdbe6d7cc632c153f13f80c000.hwp",
+          "sha256": "2ed8a60b6e2f4457a978c9dbfb6c7f1e7974d4fdbe6d7cc632c153f13f80c000",
+          "displayName": "토목설계-A.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/40b63e0394edccac680429e5742148a10deb42b9c0848d2bafe00e7f097d1bad/2ab89768889a3e995275fc0062d9166c50d68475e675cbd2f8bcd3b273f71922.hwp",
+          "sha256": "2ab89768889a3e995275fc0062d9166c50d68475e675cbd2f8bcd3b273f71922",
+          "displayName": "토목설계-C.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "local",
+      "year": 2017,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/33599488b739aa0cf5295d0119f9eef1ebf53dfe7900f335c560c055a291e558/87dd3ade5e0326288b6244b7ebd82049de267e71af383ccefd95918975c2e163.pdf",
+      "sourceSha256": "87dd3ade5e0326288b6244b7ebd82049de267e71af383ccefd95918975c2e163",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3206",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/33599488b739aa0cf5295d0119f9eef1ebf53dfe7900f335c560c055a291e558/87dd3ade5e0326288b6244b7ebd82049de267e71af383ccefd95918975c2e163.pdf",
+          "sha256": "87dd3ade5e0326288b6244b7ebd82049de267e71af383ccefd95918975c2e163",
+          "displayName": "토목설계-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/a3e6a467e8bc81d67e75101129b01593617bcb55fc435822501e68587e7941e4/69c1a25a774d3ee0ecc7adbe52e547cefbcc364e47fb7ed3497e75c8c4dcff5a.pdf",
+          "sha256": "69c1a25a774d3ee0ecc7adbe52e547cefbcc364e47fb7ed3497e75c8c4dcff5a",
+          "displayName": "토목설계-D.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/33d28c4bab4db91b79187c739500439c9aa8f7edb03d99b99f00590102412c39/0c0ec3682924c2ab30f55e1a37f0b09c5b13f1665f309b509f76b4e2976d423e.hwp",
+          "sha256": "0c0ec3682924c2ab30f55e1a37f0b09c5b13f1665f309b509f76b4e2976d423e",
+          "displayName": "토목설계-B.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/e9c2048fc1a75483de28d4f4455d1ad9cd66df3acc3c9af0a463a121d2de686c/ff34ed42d1e8c2e76005ee6ddc0f48fa8f07e755a378dde3585482ccc3645f71.hwp",
+          "sha256": "ff34ed42d1e8c2e76005ee6ddc0f48fa8f07e755a378dde3585482ccc3645f71",
+          "displayName": "토목설계-D.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2017,
+      "examVariant": "additional-recruitment",
+      "sourceFile": "data/originals/archives/db905e6da1d402d55b324c066a044ecb630353d695b342a6a3c52e8eec0aa532/f62601f229e45fea1849fa24483866656bd5e0c8c1d8c18b4d0bbaae212de590.pdf",
+      "sourceSha256": "f62601f229e45fea1849fa24483866656bd5e0c8c1d8c18b4d0bbaae212de590",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3315",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/db905e6da1d402d55b324c066a044ecb630353d695b342a6a3c52e8eec0aa532/f62601f229e45fea1849fa24483866656bd5e0c8c1d8c18b4d0bbaae212de590.pdf",
+          "sha256": "f62601f229e45fea1849fa24483866656bd5e0c8c1d8c18b4d0bbaae212de590",
+          "displayName": "응용역학개론-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/2b1a306587c6c1ec3ba9614fcf5e88809b7f2300f4b867dc369f7a382e7b9099/9c6aeecdd402cd4ec04486d0b943c73f279858c9da88d9ab710b9761f972686f.pdf",
+          "sha256": "9c6aeecdd402cd4ec04486d0b943c73f279858c9da88d9ab710b9761f972686f",
+          "displayName": "응용역학개론-C.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/9954613d9dd3843367895503b03fcff3b94e36c50614d19263d37e36abd949d5/23674afe72c14d94eda4c3cfe3594eed948dddca620693b9edc079b2ea106b38.hwp",
+          "sha256": "23674afe72c14d94eda4c3cfe3594eed948dddca620693b9edc079b2ea106b38",
+          "displayName": "응용역학개론-A.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/40b63e0394edccac680429e5742148a10deb42b9c0848d2bafe00e7f097d1bad/7c8cced5a0a3b13fd2226264429dabb5e83993d909ff9f35a4f4ec68afd52488.hwp",
+          "sha256": "7c8cced5a0a3b13fd2226264429dabb5e83993d909ff9f35a4f4ec68afd52488",
+          "displayName": "응용역학개론-C.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "local",
+      "year": 2017,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/33599488b739aa0cf5295d0119f9eef1ebf53dfe7900f335c560c055a291e558/f2ace2d6379cbf04bf6d2c142ec34394bbc92750b6c23db344df9806fcc6bebc.pdf",
+      "sourceSha256": "f2ace2d6379cbf04bf6d2c142ec34394bbc92750b6c23db344df9806fcc6bebc",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3206",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/33599488b739aa0cf5295d0119f9eef1ebf53dfe7900f335c560c055a291e558/f2ace2d6379cbf04bf6d2c142ec34394bbc92750b6c23db344df9806fcc6bebc.pdf",
+          "sha256": "f2ace2d6379cbf04bf6d2c142ec34394bbc92750b6c23db344df9806fcc6bebc",
+          "displayName": "응용역학개론-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/a3e6a467e8bc81d67e75101129b01593617bcb55fc435822501e68587e7941e4/a9502e37c56fa0533d2af56d625bac6fb34232217b4eb4b3c89a69e1a296838b.pdf",
+          "sha256": "a9502e37c56fa0533d2af56d625bac6fb34232217b4eb4b3c89a69e1a296838b",
+          "displayName": "응용역학개론-D.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/33d28c4bab4db91b79187c739500439c9aa8f7edb03d99b99f00590102412c39/6e2a04eebfe1aba5a7d053406d1359c389070d4a1521c77fb3e2238c95102424.hwp",
+          "sha256": "6e2a04eebfe1aba5a7d053406d1359c389070d4a1521c77fb3e2238c95102424",
+          "displayName": "응용역학개론-B.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/e9c2048fc1a75483de28d4f4455d1ad9cd66df3acc3c9af0a463a121d2de686c/4fd328b59c120033a92f54c371cb35ce68cfa3d4856d5504256ccd00993dadea.hwp",
+          "sha256": "4fd328b59c120033a92f54c371cb35ce68cfa3d4856d5504256ccd00993dadea",
+          "displayName": "응용역학개론-D.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "civil",
+      "subjectName": "토목설계",
+      "examType": "national",
+      "year": 2017,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/7dad1770af0b30b4e36922483631b79da9aacf9c090b40a682c2f9c2fc8fff87.pdf",
+      "sourceSha256": "7dad1770af0b30b4e36922483631b79da9aacf9c090b40a682c2f9c2fc8fff87",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3170",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/7dad1770af0b30b4e36922483631b79da9aacf9c090b40a682c2f9c2fc8fff87.pdf",
+          "sha256": "7dad1770af0b30b4e36922483631b79da9aacf9c090b40a682c2f9c2fc8fff87",
+          "displayName": "토목설계-나.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/7790d9690be411ceb05954e68a1f64e0eb75b917b3dfd0172ef997257e42fbd7/8a76d3ce91573dcc3b552853c8dbb32bf0c3c46e92a58e869316ea164f534aa3.pdf",
+          "sha256": "8a76d3ce91573dcc3b552853c8dbb32bf0c3c46e92a58e869316ea164f534aa3",
+          "displayName": "토목설계-마.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/b72f4a0305967430fa117bcffbdaa926fc2d0bc577c0c3189dec0325efed75d5/4d66bdb86b8f4f9da332fb1628fe0685b2acd006df3bfe2b841b0578ae59834f.hwp",
+          "sha256": "4d66bdb86b8f4f9da332fb1628fe0685b2acd006df3bfe2b841b0578ae59834f",
+          "displayName": "토목설계-마.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "mechanics",
+      "subjectName": "응용역학개론",
+      "examType": "national",
+      "year": 2017,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/d66b6890c50ed6256c10062909d5c257ab5d355791202af117f24dc4e93b5e16.pdf",
+      "sourceSha256": "d66b6890c50ed6256c10062909d5c257ab5d355791202af117f24dc4e93b5e16",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3170",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/d66b6890c50ed6256c10062909d5c257ab5d355791202af117f24dc4e93b5e16.pdf",
+          "sha256": "d66b6890c50ed6256c10062909d5c257ab5d355791202af117f24dc4e93b5e16",
+          "displayName": "응용역학개론-나.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/7790d9690be411ceb05954e68a1f64e0eb75b917b3dfd0172ef997257e42fbd7/e3bcc60586704dbb3e136413ae680e2da3a46554fa1e72c4b80a81040bdba396.pdf",
+          "sha256": "e3bcc60586704dbb3e136413ae680e2da3a46554fa1e72c4b80a81040bdba396",
+          "displayName": "응용역학개론-마.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/b72f4a0305967430fa117bcffbdaa926fc2d0bc577c0c3189dec0325efed75d5/4ffadbb14aa8bed2a0ac775e9554b03b4702f0ea7fb5f82a881e818f96620c4f.hwp",
+          "sha256": "4ffadbb14aa8bed2a0ac775e9554b03b4702f0ea7fb5f82a881e818f96620c4f",
+          "displayName": "응용역학개론-마.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
     },
     {
       "subjectId": "welfare",
       "subjectName": "사회복지학개론",
       "examType": "local",
-      "year": 2022,
-      "sourceFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/e90fa0541afe0bd13f6a3f88531e40b15a1baaf38a09e672cc6194ed759f5119.hwp",
-      "sourceSha256": "e90fa0541afe0bd13f6a3f88531e40b15a1baaf38a09e672cc6194ed759f5119",
-      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
-      "status": "original-preserved-needs-extraction-and-review",
-      "priorityReason": "newly recovered missing welfare year; original/keys/law/explanations require review before publication"
+      "year": 2021,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/be9056cc123fa55404be36895e4e08d55f8eb39fc329c4cabf61f5bdf756311f.hwp",
+      "sourceSha256": "be9056cc123fa55404be36895e4e08d55f8eb39fc329c4cabf61f5bdf756311f",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/be9056cc123fa55404be36895e4e08d55f8eb39fc329c4cabf61f5bdf756311f.hwp",
+          "sha256": "be9056cc123fa55404be36895e4e08d55f8eb39fc329c4cabf61f5bdf756311f",
+          "displayName": "1. 2021년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/사회복지학개론-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/73921b08cf2d0fb024421f2b7892ca9ff615dcbeeb21fc5f9b527c239758a055/86fe96ed10a7f6ab53daabde5e38093524dd358c33a0733f68a1d5f8e38b96e8.pdf",
+          "sha256": "86fe96ed10a7f6ab53daabde5e38093524dd358c33a0733f68a1d5f8e38b96e8",
+          "displayName": "2. 2021년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/사회복지학개론-A.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "national",
+      "year": 2021,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/bbec7073a21e521c921f1b6e41199f9f454c028705ee8fe32def4679b614c760.hwp",
+      "sourceSha256": "bbec7073a21e521c921f1b6e41199f9f454c028705ee8fe32def4679b614c760",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/bbec7073a21e521c921f1b6e41199f9f454c028705ee8fe32def4679b614c760.hwp",
+          "sha256": "bbec7073a21e521c921f1b6e41199f9f454c028705ee8fe32def4679b614c760",
+          "displayName": "사회복지학개론-나.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f60973f9054785c3cf9c1b06b0bc693fc1919baa2b72f07c521162c885efbe1c/7ea8690ebd9de5f20bac7f8ad421c76fa765a780032602dead420dcdd10ff820.pdf",
+          "sha256": "7ea8690ebd9de5f20bac7f8ad421c76fa765a780032602dead420dcdd10ff820",
+          "displayName": "사회복지학개론-나.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "local",
+      "year": 2020,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/90737261e459c624afcb8fbebf148f1d8aca3fbff3a2c18b365bf127c0d50f1a.hwp",
+      "sourceSha256": "90737261e459c624afcb8fbebf148f1d8aca3fbff3a2c18b365bf127c0d50f1a",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/90737261e459c624afcb8fbebf148f1d8aca3fbff3a2c18b365bf127c0d50f1a.hwp",
+          "sha256": "90737261e459c624afcb8fbebf148f1d8aca3fbff3a2c18b365bf127c0d50f1a",
+          "displayName": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/B책형/사회복지학개론-B.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/894724e3b8c122407ede05fcbb01a86c9a5d8b685e257bfac702d14b24b36800.hwp",
+          "sha256": "894724e3b8c122407ede05fcbb01a86c9a5d8b685e257bfac702d14b24b36800",
+          "displayName": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일)/D책형/사회복지학개론-D.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/a4052f19243ef53133ba8a93ebaf306962ffdb378f645bc7a29f601d9255aa97/110d8057df445123256ceff78bcf78cdc72c04a1f020cddeff2efd2d6fac075a.pdf",
+          "sha256": "110d8057df445123256ceff78bcf78cdc72c04a1f020cddeff2efd2d6fac075a",
+          "displayName": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/B책형/사회복지학개론-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/a4052f19243ef53133ba8a93ebaf306962ffdb378f645bc7a29f601d9255aa97/4199c0d0918c36f01bf4bf2c99523dc0b4040601a50000dfd0103e9e802943ee.pdf",
+          "sha256": "4199c0d0918c36f01bf4bf2c99523dc0b4040601a50000dfd0103e9e802943ee",
+          "displayName": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일)/D책형/사회복지학개론-D.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "national",
+      "year": 2020,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/860dadba8d7c7242de4fdda4d2952dd7556af3358e3663a6bae79fa6a47e9f9b.hwp",
+      "sourceSha256": "860dadba8d7c7242de4fdda4d2952dd7556af3358e3663a6bae79fa6a47e9f9b",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/860dadba8d7c7242de4fdda4d2952dd7556af3358e3663a6bae79fa6a47e9f9b.hwp",
+          "sha256": "860dadba8d7c7242de4fdda4d2952dd7556af3358e3663a6bae79fa6a47e9f9b",
+          "displayName": "사회복지학개론-가.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/01910224f77e9faa39af24534d3b22a605314f89c1a00e1321883c69e81249a3/b5072bdbaa007d0a0c238948068a53e22b2d9c7f523b3785d2fb9a5a0ba08053.pdf",
+          "sha256": "b5072bdbaa007d0a0c238948068a53e22b2d9c7f523b3785d2fb9a5a0ba08053",
+          "displayName": "사회복지학개론-가.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "local",
+      "year": 2019,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/a91a9c6382f413547242606a6f4e81e4bf8fa34028e54be74c84faf61b8fd2ec.hwp",
+      "sourceSha256": "a91a9c6382f413547242606a6f4e81e4bf8fa34028e54be74c84faf61b8fd2ec",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3569",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/a91a9c6382f413547242606a6f4e81e4bf8fa34028e54be74c84faf61b8fd2ec.hwp",
+          "sha256": "a91a9c6382f413547242606a6f4e81e4bf8fa34028e54be74c84faf61b8fd2ec",
+          "displayName": "A책형/사회복지학개론-A.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/b9d898e13e7350dc30658f38f881ce6be4d664bb52b56dd4cbb4814b58505c3f/f63de3076c4ea79c73f49b3173ece9ab8774e378589b7fb66856a6e812cd4b04.hwp",
+          "sha256": "f63de3076c4ea79c73f49b3173ece9ab8774e378589b7fb66856a6e812cd4b04",
+          "displayName": "C책형/사회복지학개론-C.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f82ef868bd09c6f84e69bc702c37c10da08c0dd8e37645d67df7986dd19c6fbb/6f82657451e0458759a1b8745d99c12cc4a80f19894f3e4c5efbdd26808b7d6e.pdf",
+          "sha256": "6f82657451e0458759a1b8745d99c12cc4a80f19894f3e4c5efbdd26808b7d6e",
+          "displayName": "A책형/사회복지학개론-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/f82ef868bd09c6f84e69bc702c37c10da08c0dd8e37645d67df7986dd19c6fbb/f71e73b5885fad8bf1207be5afd20fd81d437ced2fe7dc21ec011bd9c4dabd76.pdf",
+          "sha256": "f71e73b5885fad8bf1207be5afd20fd81d437ced2fe7dc21ec011bd9c4dabd76",
+          "displayName": "C책형/사회복지학개론-C.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "national",
+      "year": 2019,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/04b538f9820975c334d8b7b3789ab330673afa15bc3949182876ea9a98beab3a.hwp",
+      "sourceSha256": "04b538f9820975c334d8b7b3789ab330673afa15bc3949182876ea9a98beab3a",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3527",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/04b538f9820975c334d8b7b3789ab330673afa15bc3949182876ea9a98beab3a.hwp",
+          "sha256": "04b538f9820975c334d8b7b3789ab330673afa15bc3949182876ea9a98beab3a",
+          "displayName": "최종문제/나책형/사회복지학개론-나.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/ae834d5ccf77cd6d5305d8bebf6dcfc124a9b66456bd5a1ed4de1056162d38fe.hwp",
+          "sha256": "ae834d5ccf77cd6d5305d8bebf6dcfc124a9b66456bd5a1ed4de1056162d38fe",
+          "displayName": "최종문제/라책형/사회복지학개론-라.hwp",
+          "status": "extracted-review-required"
+        },
+        {
+          "path": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/bfe2a23f5188d6a47cef00050422ad48e1c20c1b8789767b28b22d8433da1ee0.pdf",
+          "sha256": "bfe2a23f5188d6a47cef00050422ad48e1c20c1b8789767b28b22d8433da1ee0",
+          "displayName": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일)/나책형/사회복지학개론-나.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/e65c61bf51b7ca35bd1716814c8aaea821e9c6a0b93cf4dab57f1fcf9aa4c8ea.pdf",
+          "sha256": "e65c61bf51b7ca35bd1716814c8aaea821e9c6a0b93cf4dab57f1fcf9aa4c8ea",
+          "displayName": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일)/라책형/사회복지학개론-라.pdf",
+          "status": "companion-original-preserved"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "local",
+      "year": 2018,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/9145c9966da90a7f7759ca21549259cf9aa4c5d0fe169625d6304fe13007d502/7cdd7734bb79cc8a7e030b748173f0fb10c3eac5a191fdbb49891674bfe0c1be.pdf",
+      "sourceSha256": "7cdd7734bb79cc8a7e030b748173f0fb10c3eac5a191fdbb49891674bfe0c1be",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3393",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/9145c9966da90a7f7759ca21549259cf9aa4c5d0fe169625d6304fe13007d502/7cdd7734bb79cc8a7e030b748173f0fb10c3eac5a191fdbb49891674bfe0c1be.pdf",
+          "sha256": "7cdd7734bb79cc8a7e030b748173f0fb10c3eac5a191fdbb49891674bfe0c1be",
+          "displayName": "사회복지학개론-B.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/2d1ef6f0e5e0e4e275f470d2046df713464ce406daf6d3c0a2c16cca495f637d/12bbd697089bea0c34f7245fb00fa2fea83899aee48a166124d9b29b342a3c7c.pdf",
+          "sha256": "12bbd697089bea0c34f7245fb00fa2fea83899aee48a166124d9b29b342a3c7c",
+          "displayName": "사회복지학개론-D.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/c3d39408354d7d12b5a4568046fb4db3a8518c894d32dcf24c77283a00b2d3f7/b84b1ec9f3df99002003c0301f74aa22a548e8e319c7ec4ea7669c26f92ee5ce.hwp",
+          "sha256": "b84b1ec9f3df99002003c0301f74aa22a548e8e319c7ec4ea7669c26f92ee5ce",
+          "displayName": "사회복지학개론-B.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/9b3a5e51ecf0e11b32369c24180b3de0e4c8bc5ae364e4957d1bcd21a54372af/1547a62c77e021d406bbd2552d1533150f44c638d6fb94f82dc145618e203dec.hwp",
+          "sha256": "1547a62c77e021d406bbd2552d1533150f44c638d6fb94f82dc145618e203dec",
+          "displayName": "사회복지학개론-D.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "national",
+      "year": 2018,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/4b1764676d2598f20674c32ff973fa7e0b603b3f4e243a5951eae46387964918.pdf",
+      "sourceSha256": "4b1764676d2598f20674c32ff973fa7e0b603b3f4e243a5951eae46387964918",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3369",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/4b1764676d2598f20674c32ff973fa7e0b603b3f4e243a5951eae46387964918.pdf",
+          "sha256": "4b1764676d2598f20674c32ff973fa7e0b603b3f4e243a5951eae46387964918",
+          "displayName": "사회복지학개론-가.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/632055efc7b57ae5ba2c3d26fcfbaefa9dcb588082c43e68097bb26bd10750ba/5b937a47e853df6091689e21f0ef89c8de3baed05f5723f1aaf28a077a3d4b54.pdf",
+          "sha256": "5b937a47e853df6091689e21f0ef89c8de3baed05f5723f1aaf28a077a3d4b54",
+          "displayName": "사회복지학개론-다.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/6c33603f5b53014381cebcfcaaa54289789b983d648d96abeb2592f11a7c16a8/16c468b8d5bddce28268a559d967a33a4543563263f2e0fcd8b7c314ed420e42.hwp",
+          "sha256": "16c468b8d5bddce28268a559d967a33a4543563263f2e0fcd8b7c314ed420e42",
+          "displayName": "사회복지학개론-가.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/896cb5e1abaedc33e7e6df62cb75c42fc380e2c231e21aaf1418f938ab9ff2e3/e4d2642c282ec41e7b4b175f37b407fc86f0ff5b8d2bcee3b4b504225d97adf1.hwp",
+          "sha256": "e4d2642c282ec41e7b4b175f37b407fc86f0ff5b8d2bcee3b4b504225d97adf1",
+          "displayName": "사회복지학개론-다.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "local",
+      "year": 2017,
+      "examVariant": "additional-recruitment",
+      "sourceFile": "data/originals/archives/db905e6da1d402d55b324c066a044ecb630353d695b342a6a3c52e8eec0aa532/cc9167e5acdcd083c51d2bcf9a4baf4f7a9d4ed81b931afd870dcef78fa14b31.pdf",
+      "sourceSha256": "cc9167e5acdcd083c51d2bcf9a4baf4f7a9d4ed81b931afd870dcef78fa14b31",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3315",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/db905e6da1d402d55b324c066a044ecb630353d695b342a6a3c52e8eec0aa532/cc9167e5acdcd083c51d2bcf9a4baf4f7a9d4ed81b931afd870dcef78fa14b31.pdf",
+          "sha256": "cc9167e5acdcd083c51d2bcf9a4baf4f7a9d4ed81b931afd870dcef78fa14b31",
+          "displayName": "사회복지학개론-A.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/2b1a306587c6c1ec3ba9614fcf5e88809b7f2300f4b867dc369f7a382e7b9099/cd111b7f18add9c2aa10261bc255cc6407aecf6df09b0503c74086fc4c0d9d2d.pdf",
+          "sha256": "cd111b7f18add9c2aa10261bc255cc6407aecf6df09b0503c74086fc4c0d9d2d",
+          "displayName": "사회복지학개론-C.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/9954613d9dd3843367895503b03fcff3b94e36c50614d19263d37e36abd949d5/69460d66ea95f34d8019a809a2097e0a5726b62b0db3008ba43500560df735d6.hwp",
+          "sha256": "69460d66ea95f34d8019a809a2097e0a5726b62b0db3008ba43500560df735d6",
+          "displayName": "사회복지학개론-A.hwp",
+          "status": "extraction-blocked"
+        },
+        {
+          "path": "data/originals/archives/40b63e0394edccac680429e5742148a10deb42b9c0848d2bafe00e7f097d1bad/95f8dadb9159800097f3c0e819c59dcbfbe9a88f6e12a4c2f8b130a6bb7f9ac8.hwp",
+          "sha256": "95f8dadb9159800097f3c0e819c59dcbfbe9a88f6e12a4c2f8b130a6bb7f9ac8",
+          "displayName": "사회복지학개론-C.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
+    },
+    {
+      "subjectId": "welfare",
+      "subjectName": "사회복지학개론",
+      "examType": "national",
+      "year": 2017,
+      "examVariant": "regular",
+      "sourceFile": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/4b31c7cedd1f9ab7a94225d3a775a9f80526fcdd423344f0466d565432789f6c.pdf",
+      "sourceSha256": "4b31c7cedd1f9ab7a94225d3a775a9f80526fcdd423344f0466d565432789f6c",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3170",
+      "status": "recovered-original-needs-key-transcription-explanation-review",
+      "sourceCandidates": [
+        {
+          "path": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/4b31c7cedd1f9ab7a94225d3a775a9f80526fcdd423344f0466d565432789f6c.pdf",
+          "sha256": "4b31c7cedd1f9ab7a94225d3a775a9f80526fcdd423344f0466d565432789f6c",
+          "displayName": "사회복지학개론-나.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/7790d9690be411ceb05954e68a1f64e0eb75b917b3dfd0172ef997257e42fbd7/2b17a92ce77efb5b6cb8d5d3d3355671e79113a242e747cc700523e2ce2348a0.pdf",
+          "sha256": "2b17a92ce77efb5b6cb8d5d3d3355671e79113a242e747cc700523e2ce2348a0",
+          "displayName": "사회복지학개론-마.pdf",
+          "status": "companion-original-preserved"
+        },
+        {
+          "path": "data/originals/archives/b72f4a0305967430fa117bcffbdaa926fc2d0bc577c0c3189dec0325efed75d5/225d9a927e0a5c88b4778669401de4f3982b2534c74e8db7650fbb8e3566a6f8.hwp",
+          "sha256": "225d9a927e0a5c88b4778669401de4f3982b2534c74e8db7650fbb8e3566a6f8",
+          "displayName": "사회복지학개론-마.hwp",
+          "status": "extraction-blocked"
+        }
+      ],
+      "priorityReason": "2017-2021 recovered originals; preserve booklet/variant, use independently public PDF where HWP is protected; no automatic publication"
     },
     {
       "subjectId": "international",
@@ -145,18 +1406,6 @@
       "status": "independent-transcription-key-explanation-review-required"
     },
     {
-      "subjectId": "crop",
-      "subjectName": "재배학개론",
-      "examType": "national",
-      "year": 2024,
-      "sourceFile": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/48ecab9ec94a5a4b9a4c31159877e207d47fd4c793fdc0ceaf5cdad26a5d9e81.hwp",
-      "sourceSha256": "48ecab9ec94a5a4b9a4c31159877e207d47fd4c793fdc0ceaf5cdad26a5d9e81",
-      "sourceUrl": "https://www.data.go.kr/data/15060915/fileData.do",
-      "candidateFile": "data/staging/48ecab9ec94a5a4b9a4c31159877e207d47fd4c793fdc0ceaf5cdad26a5d9e81/questions.json",
-      "equations": 0,
-      "status": "independent-transcription-key-explanation-review-required"
-    },
-    {
       "subjectId": "customs",
       "subjectName": "관세법개론",
       "examType": "national",
@@ -201,18 +1450,6 @@
       "sourceSha256": "e2b647c8f6cba9edeb68ae2b16c15fb9b68d2db2b68bcff4a2a2eda465841958",
       "sourceUrl": "https://www.data.go.kr/data/15060917/fileData.do",
       "candidateFile": "data/staging/e2b647c8f6cba9edeb68ae2b16c15fb9b68d2db2b68bcff4a2a2eda465841958/questions.json",
-      "equations": 0,
-      "status": "independent-transcription-key-explanation-review-required"
-    },
-    {
-      "subjectId": "forest",
-      "subjectName": "조림",
-      "examType": "national",
-      "year": 2024,
-      "sourceFile": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/481b793c04f02880b5f692656131c03090cf45083d932504870bd79298991e52.hwp",
-      "sourceSha256": "481b793c04f02880b5f692656131c03090cf45083d932504870bd79298991e52",
-      "sourceUrl": "https://www.data.go.kr/data/15060915/fileData.do",
-      "candidateFile": "data/staging/481b793c04f02880b5f692656131c03090cf45083d932504870bd79298991e52/questions.json",
       "equations": 0,
       "status": "independent-transcription-key-explanation-review-required"
     },
@@ -409,18 +1646,6 @@
       "status": "independent-transcription-key-explanation-review-required"
     },
     {
-      "subjectId": "libraryorganization",
-      "subjectName": "자료조직개론",
-      "examType": "local",
-      "year": 2023,
-      "sourceFile": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/8ed05415190520d2bfac54f929458db12c673dcef2b3ee0244ad7c93b570c6b5.hwp",
-      "sourceSha256": "8ed05415190520d2bfac54f929458db12c673dcef2b3ee0244ad7c93b570c6b5",
-      "sourceUrl": "https://www.data.go.kr/data/15060917/fileData.do",
-      "candidateFile": "data/staging/8ed05415190520d2bfac54f929458db12c673dcef2b3ee0244ad7c93b570c6b5/questions.json",
-      "equations": 0,
-      "status": "independent-transcription-key-explanation-review-required"
-    },
-    {
       "subjectId": "localtax",
       "subjectName": "지방세법",
       "examType": "local",
@@ -508,6 +1733,79 @@
       "status": "pending-review-blocked",
       "reviewFile": "data/expansion/pending/criminology-national-2026-review.json",
       "reason": "전사/키20개·자체해설 초안 완료; 분할시행판 선택·판례·일부 이론원전 확인 전 등록 보류"
+    },
+    {
+      "subjectId": "crop",
+      "subjectName": "재배학개론",
+      "examType": "national",
+      "year": 2024,
+      "reviewFile": "data/expansion/crop-national-2024-review.json",
+      "status": "partial-paper-pending-primary-reference-review",
+      "publishedQuestions": 18,
+      "pendingQuestions": [
+        {
+          "number": 9,
+          "reason": "연령 증가와 내열성의 일반적 관계를 직접 뒷받침하는 공식 원문 미확보. 공식키④는 확인됐으나 자체 생리 설명 공개 보류."
+        },
+        {
+          "number": 14,
+          "reason": "파생계통육종과1개체1계통법의 개체선발 개시 시점 비교를 직접 확인할 충분한 공식 원문 미확보. 용어 정의·공식키④는 보존, 세부 해설 공개 보류."
+        }
+      ]
+    },
+    {
+      "subjectId": "libraryorganization",
+      "subjectName": "자료조직개론",
+      "examType": "local",
+      "year": 2023,
+      "reviewFile": "data/expansion/libraryorganization-local-2023-review.json",
+      "status": "partial-paper-pending-primary-reference-review",
+      "publishedQuestions": 15,
+      "pendingQuestions": [
+        {
+          "number": 2,
+          "reason": "AACR 초판·한국목록규칙 제3판·한은도서편목법 원전의 적용범위와 표목 규정을 직접 확인하지 못함. 공식 정답 ③은 확인했으나 네 선지 역사 설명을 확정하지 않음."
+        },
+        {
+          "number": 4,
+          "reason": "한국목록규칙 제4판 제2장 단행본 기술 범위의 원전 조문 직접 대조 미완료. 점자자료의 별도 장 구성만으로 포함 범위를 검수 완료로 간주하지 않음."
+        },
+        {
+          "number": 6,
+          "reason": "한국목록규칙 제4판 전자자료 정보원 우선순위 원전 조문 접근 미확보. 공식 정답 ④의 순서는 확인했으나 규정 원문과 대조가 남음."
+        },
+        {
+          "number": 11,
+          "reason": "조선십진분류표 원본 주류표·기호법·조기성 설명 직접 대조 미완료. 국립중앙도서관 발간 도서관(2001)의 생애 자료는 편찬 사실을 확인하지만 네 진술을 모두 검증하지 못함."
+        },
+        {
+          "number": 12,
+          "reason": "앙페르의 학문분류와 콜론분류법 사이의 영향 관계, 스펜서 분류의 원전 및 공인 연구 근거 직접 대조 미완료. 기출 정답 조합만으로 이론사 해설을 검수 완료 처리하지 않음."
+        }
+      ]
+    },
+    {
+      "subjectId": "forest",
+      "subjectName": "조림",
+      "examType": "national",
+      "year": 2024,
+      "reviewFile": "data/expansion/forest-national-2024-review.json",
+      "status": "partial-paper-pending-primary-reference-review",
+      "publishedQuestions": 17,
+      "pendingQuestions": [
+        {
+          "number": 9,
+          "reason": "Fraxinus mandshurica(들메나무)의 조파를 직접 명시한 공식 기술 근거 대조 필요. 물푸레나무로 잘못 바꾸는 해설 금지."
+        },
+        {
+          "number": 11,
+          "reason": "전나무·자작나무 및 다른 선택지 수종의 상대적 삽목 발근 난이도를 직접 비교하는 공식 기술 근거 미확보."
+        },
+        {
+          "number": 12,
+          "reason": "대기오염의 불가시적 수목 피해 원문과 산림 기후대별 온난화 영향 비교의 공식 근거 미확정."
+        }
+      ]
     }
   ]
 }

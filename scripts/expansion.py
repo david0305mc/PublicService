@@ -82,21 +82,25 @@ def inventory(rows,root=ROOT):
             merged.setdefault(row['path'],row)
     return list(merged.values())
 
-def extract(entries,limit=None,root=ROOT):
-    results=[];done=0
-    for row in entries:
+def extract(entries,limit=None,root=ROOT,subjects=None,years=None):
+    # A checkpoint always retains unprocessed rows. An interrupted parser must
+    # not truncate the source inventory to the prefix already visited.
+    results=[dict(row)for row in entries];done=0
+    checkpoint=lambda:write_json(root/'data/expansion/sources.json',dict(schemaVersion=1,entries=results))
+    checkpoint()
+    for index,row in enumerate(entries):
+        if subjects and row.get('subjectId')not in subjects or years and not years[0]<=row.get('year',0)<=years[1]:continue
         r=dict(row)
         try:
             p=safe_source(root,row['path'])
             if sha(p)!=row['sha256']:raise ValueError('원본 해시 불일치')
             if row.get('sourceRole')=='original-pdf-companion':
                 r.update(status='companion-original-preserved')
-                results.append(r)
-                write_json(root/'data/expansion/sources.json',dict(schemaVersion=1,entries=results))
+                results[index]=r;checkpoint()
                 continue
             suffix=p.suffix.lower();cache=root/'data/staging'/row['sha256']/('pages.json'if suffix=='.pdf'else'questions.json')
             had_cache=cache.exists()
-            if limit is not None and done>=limit and not had_cache:r['status']='extraction-queued';results.append(r);continue
+            if limit is not None and done>=limit and not had_cache:r['status']='extraction-queued';results[index]=r;continue
             if suffix=='.hwpx':draft=extract_hwpx(p,root)
             elif suffix=='.hwp':draft=extract_hwp(p,root)
             elif suffix=='.pdf':
@@ -105,21 +109,21 @@ def extract(entries,limit=None,root=ROOT):
             else:raise ValueError('지원하지 않는 원본 형식')
             done+=int(not had_cache);r.update(status='extracted-review-required',candidateFile=cache.relative_to(root).as_posix(),candidateQuestions=len(draft.get('questions',[])),issues=draft.get('issues',[]),images=len(draft.get('imageCandidates',[])),nativeObjects=len(draft.get('nativeObjects',[])))
         except Exception as e:r.update(status='extraction-blocked',errorType=type(e).__name__,error=str(e)[:300])
-        results.append(r)
-        write_json(root/'data/expansion/sources.json',dict(schemaVersion=1,entries=results))
+        results[index]=r;checkpoint()
+    checkpoint()
     return results
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['inventory','download','extract']);parser.add_argument('--from-year',type=int,default=2017);parser.add_argument('--to-year',type=int,default=date.today().year);parser.add_argument('--limit',type=int);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['inventory','download','extract']);parser.add_argument('--from-year',type=int,default=2017);parser.add_argument('--to-year',type=int,default=date.today().year);parser.add_argument('--limit',type=int);parser.add_argument('--subjects',help='Comma-separated subject IDs for extraction only');args=parser.parse_args()
     if not 2017<=args.from_year<=args.to_year<=2100 or args.limit is not None and args.limit<1:parser.error('연도/처리 수 확인 필요')
-    rows=[r for r in read(ROOT/'data/pipeline/civil-portal-all.json')['entries']if args.from_year<=r['year']<=args.to_year]
-    if args.action=='download':collect(rows)
+    rows=read(ROOT/'data/pipeline/civil-portal-all.json')['entries']
+    if args.action=='download':collect([r for r in rows if args.from_year<=r['year']<=args.to_year])
     for row in rows:
         try:registered_original(row)
         except Exception:pass # Inventory excludes unverified files, never overwrites.
     entries=inventory(rows)
-    if args.action=='extract':entries=extract(entries,args.limit)
-    write_json(ROOT/'data/expansion/sources.json',dict(schemaVersion=1,fromYear=args.from_year,toYear=args.to_year,entries=entries,note='원본/후보 수는 학습 수록 수가 아님. 전사·최종정답·시각 자료·해설 검토 후 별도 발행.'))
+    if args.action=='extract':entries=extract(entries,args.limit,subjects=set(args.subjects.split(','))if args.subjects else None,years=(args.from_year,args.to_year))
+    write_json(ROOT/'data/expansion/sources.json',dict(schemaVersion=1,fromYear=2017,toYear=max(date.today().year,max((r.get('year',2017)for r in entries),default=2017)),entries=entries,note='원본/후보 수는 학습 수록 수가 아님. 전사·최종정답·시각 자료·해설 검토 후 별도 발행.'))
     print('공식 원본 문서',len(entries),'개; 학습 자동 발행 없음')
 
 if __name__=='__main__':main()

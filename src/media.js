@@ -11,6 +11,11 @@ function figure(image) {
   if (!validImagePath(image.path)) return '';
   return `<figure class="question-figure"><button type="button" class="image-expand" data-action="expand-image" data-src="/${escape(image.path)}" data-alt="${escape(image.alt)}" aria-label="${escape(image.alt)} 확대"><img src="/${escape(image.path)}" alt="${escape(image.alt)}" loading="lazy" decoding="async"></button><figcaption>${escape(image.caption || image.alt)} · 눌러서 확대</figcaption></figure>`;
 }
+function sourceTable(token){
+  const rows=token.rows;
+  if(!Array.isArray(rows)||rows.length<2||rows.some(row=>!Array.isArray(row)||row.length!==rows[0].length||row.some(cell=>typeof cell!=='string')))throw Error('잘못된 원문 표');
+  return `<div class="source-table-scroll" tabindex="0"><table class="source-table"><caption>${escape(token.caption)}</caption><tbody>${rows.map((row,r)=>'<tr>'+row.map((cell,c)=>{const header=r===0||c===0;const tag=header?'th':'td';return `<${tag}${header?' scope="'+(r===0?'col':'row')+'"':''}>${escape(cell)}</${tag}>`;}).join('')+'</tr>').join('')}</tbody></table></div>`;
+}
 // afterParagraph: zero-based paragraph index in prompt or option; text remains text.
 export function renderQuestionText(question, target = 'prompt', optionIndex = null) {
   if (question.content) {
@@ -20,6 +25,7 @@ export function renderQuestionText(question, target = 'prompt', optionIndex = nu
       return `<div class="source-paragraph">${block.map(token => {
       if (token.type === 'equation') {leading=false;return (token.layoutSeparatorBefore?escape(token.layoutSeparatorBefore):'')+renderMath(token.math, token.label);}
       if (token.type === 'image') {leading=false;return figure(token);}
+      if (token.type === 'table') {leading=false;return sourceTable(token);}
       if (token.type !== 'text') throw Error('지원하지 않는 원문 요소');
       const value=leading?token.text.trimStart():token.text;
       if(value.trim())leading=false;

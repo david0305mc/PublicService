@@ -10,6 +10,7 @@ import {exams,availableFor} from './tracks.js';
 import {inkBar,setupInk} from './ink.js';
 import {resolveQuestion,gradePractice,overview,sample,countBySubject,logMockTime} from './study.js';
 import {checkOffline} from './offline.js';
+import {watchServiceUpdate} from './service-update.js';
 import {hasTranscript,transcript,paperLink} from './transcript.js';
 import { notes, legalContext } from './solutions.js';
 import { duration, timeOnDay, unionRanges } from './focus.js';
@@ -292,7 +293,7 @@ function hydrate(items){
   if(!TRACKS.some(t=>t.available&&t.id===state.settings.trackId))state.settings.trackId=TRACKS[0].id;
 }
 async function startup(){
-  if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname)))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))){watchServiceUpdate(navigator.serviceWorker,document,()=>{save();location.reload();});navigator.serviceWorker.register('/sw.js').catch(()=>{});}
   try { hydrate(JSON.parse(localValue('gongbu:library')||'[]')); }catch{hydrate([]);}
   render();scheduleSync(100);
   tick();setInterval(()=>{tick();updateTimer();},1000);
