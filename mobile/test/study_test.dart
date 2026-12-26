@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/study.dart';
@@ -7,12 +8,21 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 class MemoryStorage implements StudyStorage {
   String? value;
   bool fail = false;
+  String? guestId;
   @override
   Future<String?> read() async => value;
   @override
   Future<void> write(String value) async {
     if (fail) throw StateError('Disk full');
     this.value = value;
+  }
+
+  @override
+  Future<String?> readGuestId() async => guestId;
+  @override
+  Future<void> writeGuestId(String value) async {
+    if (fail) throw StateError('Disk full');
+    guestId = value;
   }
 }
 
@@ -139,11 +149,11 @@ void main() {
   );
   test('SQLite commits persist for a fresh controller', () async {
     sqfliteFfiInit();
-    final db = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
-    await db.execute(
-      'CREATE TABLE state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)',
+    final storage = await SqliteStudyStorage.open(
+      factory: databaseFactoryFfi,
+      path: inMemoryDatabasePath,
     );
-    final storage = SqliteStudyStorage(db);
+    final db = storage.database;
     final c = await StudyController.load(storage, bank);
     await c.start([bank.questions.first]);
     await c.answer(
@@ -155,5 +165,45 @@ void main() {
     expect(loaded.attempts, hasLength(1));
     expect(loaded.session!['answers'], isNotEmpty);
     await db.close();
+  });
+  test('version-1 SQLite upgrades in place and keeps a stable guest outside backups', () async {
+    sqfliteFfiInit();
+    final directory = await Directory.systemTemp.createTemp(
+      'gongbu-guest-test-',
+    );
+    final path = '${directory.path}/study.db';
+    final original = initialState()..['bookmarks'] = [bank.questions.first.id];
+    final old = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: (db, _) async {
+          await db.execute(
+            'CREATE TABLE state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)',
+          );
+        },
+      ),
+    );
+    await old.insert('state', {'id': 1, 'payload': jsonEncode(original)});
+    await old.close();
+    final storage = await SqliteStudyStorage.open(
+      factory: databaseFactoryFfi,
+      path: path,
+    );
+    final c = await StudyController.load(storage, bank);
+    expect(c.bookmarks, original['bookmarks']);
+    expect(c.guestId, startsWith('guest-'));
+    expect(c.export(), isNot(contains(c.guestId)));
+    final identity = c.guestId;
+    await c.restore(jsonEncode(initialState()));
+    await storage.database.close();
+    final reopened = await SqliteStudyStorage.open(
+      factory: databaseFactoryFfi,
+      path: path,
+    );
+    final restored = await StudyController.load(reopened, bank);
+    expect(restored.guestId, identity);
+    await reopened.database.close();
+    await directory.delete(recursive: true);
   });
 }

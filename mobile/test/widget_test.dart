@@ -132,4 +132,34 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets(
+    'guest can study immediately and settings explain local storage without a login gate',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await tester.pumpWidget(GongbuApp(controller: c));
+      await tester.pumpAndSettle();
+      expect(find.text('게스트 · 기기 저장'), findsOneWidget);
+      expect(find.text('문제 고르기'), findsOneWidget);
+      await tester.tap(find.text('설정'));
+      await tester.pumpAndSettle();
+      expect(find.text('게스트로 학습 중'), findsOneWidget);
+      expect(find.textContaining('회원가입 없이 바로 학습'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('나중에 계정으로 기록 이어가기'),
+        350,
+        scrollable: find
+            .descendant(
+              of: find.byType(IndexedStack),
+              matching: find.byType(Scrollable),
+            )
+            .last,
+      );
+      expect(find.textContaining('Google·Apple 로그인은 준비 중'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

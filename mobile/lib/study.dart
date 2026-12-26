@@ -5,6 +5,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:sqflite/sqflite.dart';
 
+import 'study_state.dart';
+import 'study_merge.dart';
+export 'study_state.dart';
+export 'study_merge.dart';
+
 String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 
@@ -56,21 +61,39 @@ class QuestionBank {
 abstract class StudyStorage {
   Future<String?> read();
   Future<void> write(String value);
+  Future<String?> readGuestId();
+  Future<void> writeGuestId(String value);
 }
 
 class SqliteStudyStorage implements StudyStorage {
   SqliteStudyStorage(this.database);
   final Database database;
-  static Future<SqliteStudyStorage> open() async {
-    final folder = await getDatabasesPath();
-    final db = await openDatabase(
-      '$folder/gongbu.db',
-      version: 1,
-      onCreate: (db, _) async {
-        await db.execute(
-          'CREATE TABLE state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)',
-        );
-      },
+  static Future<SqliteStudyStorage> open({
+    DatabaseFactory? factory,
+    String? path,
+  }) async {
+    final selectedFactory = factory ?? databaseFactory;
+    final selectedPath = path ?? '${await getDatabasesPath()}/gongbu.db';
+    final db = await selectedFactory.openDatabase(
+      selectedPath,
+      options: OpenDatabaseOptions(
+        version: 2,
+        onCreate: (db, _) async {
+          await db.execute(
+            'CREATE TABLE state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)',
+          );
+          await db.execute(
+            'CREATE TABLE local_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+          );
+        },
+        onUpgrade: (db, oldVersion, newVersion) async {
+          if (oldVersion < 2) {
+            await db.execute(
+              'CREATE TABLE local_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+            );
+          }
+        },
+      ),
     );
     return SqliteStudyStorage(db);
   }
@@ -88,128 +111,34 @@ class SqliteStudyStorage implements StudyStorage {
       'payload': value,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   });
-}
 
-Map<String, dynamic> initialState() => {
-  'version': 1,
-  'settings': {
-    'name': '수험생',
-    'programId': 'civil-service',
-    'trackId': 'general-admin-9',
-    'year': 2027,
-    'dailyGoal': 10,
-    'targetScore': 85,
-    'targetDate': '',
-    'historyCertified': false,
-  },
-  'progress': <String, dynamic>{},
-  'attempts': <dynamic>[],
-  'bookmarks': <dynamic>[],
-  'focus': <dynamic>[],
-  'edits': <String, dynamic>{},
-  'studySpaces': <String, dynamic>{},
-  'session': null,
-  'mock': null,
-  'handoff': null,
-  'handoffAt': 0,
-};
+  @override
+  Future<String?> readGuestId() async {
+    final rows = await database.query(
+      'local_metadata',
+      where: 'key = ?',
+      whereArgs: ['guest_id'],
+    );
+    return rows.isEmpty ? null : rows.first['value'] as String;
+  }
 
-// Preserve unknown web fields on round trips. Mobile checkpoints have a separate
-// key and never replace web sessions, mocks, annotations or account settings.
-Map<String, dynamic> parseState(String value) {
-  if (value.length > 20 * 1024 * 1024) {
-    throw const FormatException('20MB 이하의 백업을 선택해 주세요.');
-  }
-  final raw = jsonDecode(value);
-  if (raw is! Map<String, dynamic> ||
-      raw['version'] != 1 ||
-      raw['settings'] is! Map ||
-      raw['progress'] is! Map ||
-      raw['attempts'] is! List ||
-      raw['bookmarks'] is! List) {
-    throw const FormatException('공:부 학습 백업 형식이 아닙니다.');
-  }
-  final date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
-  for (final item in (raw['progress'] as Map).entries) {
-    final p = item.value;
-    if (item.key is! String ||
-        p is! Map ||
-        p['stage'] is! int ||
-        p['stage'] < 0 ||
-        p['stage'] > 4 ||
-        p['due'] is! String ||
-        !date.hasMatch(p['due']) ||
-        p['count'] is! int ||
-        p['correct'] is! bool) {
-      throw const FormatException('손상된 복습 기록입니다.');
-    }
-  }
-  for (final a in raw['attempts']) {
-    if (a is! Map ||
-        a['questionId'] is! String ||
-        a['correct'] is! bool ||
-        a['day'] is! String ||
-        !date.hasMatch(a['day']) ||
-        !['sure', 'unsure', 'unknown'].contains(a['confidence'])) {
-      throw const FormatException('손상된 풀이 기록입니다.');
-    }
-  }
-  if (!(raw['bookmarks'] as List).every((id) => id is String)) {
-    throw const FormatException('손상된 즐겨찾기입니다.');
-  }
-  if (raw['edits'] != null && raw['edits'] is! Map) {
-    throw const FormatException('손상된 설정 이력입니다.');
-  }
-  final settings = {
-    ...initialState()['settings'] as Map<String, dynamic>,
-    ...raw['settings'] as Map<String, dynamic>,
-  };
-  if (![5, 10, 20, 30].contains(settings['dailyGoal'])) {
-    settings['dailyGoal'] = 10;
-  }
-  if (settings['name'] is! String) settings['name'] = '수험생';
-  raw['settings'] = settings;
-  raw['edits'] ??= <String, dynamic>{};
-  if (raw['mobileSession'] != null) {
-    final s = raw['mobileSession'];
-    if (s is! Map ||
-        s['ids'] is! List ||
-        !(s['ids'] as List).every((id) => id is String) ||
-        s['index'] is! int ||
-        s['index'] < 0 ||
-        s['index'] >= s['ids'].length ||
-        s['revisions'] is! Map ||
-        s['answers'] is! Map) {
-      throw const FormatException('손상된 앱 이어 풀기 기록입니다.');
-    }
-    if ((s['ids'] as List).toSet().length != s['ids'].length ||
-        !(s['ids'] as List).every(
-          (id) => s['revisions'][id] is int && s['revisions'][id] > 0,
-        )) {
-      throw const FormatException('손상된 앱 문항 버전입니다.');
-    }
-    for (final entry in (s['answers'] as Map).entries) {
-      final a = entry.value;
-      if (!s['ids'].contains(entry.key) ||
-          a is! Map ||
-          a['questionId'] != entry.key ||
-          a['answer'] is! int ||
-          a['answer'] < 0 ||
-          a['answer'] > 4 ||
-          a['correct'] is! bool ||
-          !['sure', 'unsure', 'unknown'].contains(a['confidence'])) {
-        throw const FormatException('손상된 앱 답안입니다.');
-      }
-    }
-  }
-  return {...initialState(), ...raw};
+  @override
+  Future<void> writeGuestId(String value) => database.transaction((txn) async {
+    await txn.insert('local_metadata', {
+      'key': 'guest_id',
+      'value': value,
+    }, conflictAlgorithm: ConflictAlgorithm.abort);
+  });
 }
 
 class StudyController extends ChangeNotifier {
-  StudyController(this.storage, this.bank, this.state);
+  StudyController(this.storage, this.bank, this.state, this.guestId);
   final StudyStorage storage;
   final QuestionBank bank;
   Map<String, dynamic> state;
+  // Device identity is held separately from portable learning data. Importing
+  // another backup must never import its guest or future account credentials.
+  final String guestId;
   bool busy = false;
   List<dynamic> get attempts => state['attempts'] as List;
   Map<String, dynamic> get progress =>
@@ -232,11 +161,14 @@ class StudyController extends ChangeNotifier {
     QuestionBank bank,
   ) async {
     final saved = await storage.read();
-    return StudyController(
-      storage,
-      bank,
-      saved == null ? initialState() : parseState(saved),
-    );
+    final parsed = saved == null ? initialState() : parseState(saved);
+    var guestId = await storage.readGuestId();
+    if (guestId == null) {
+      guestId =
+          'guest-${List.generate(16, (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+      await storage.writeGuestId(guestId);
+    }
+    return StudyController(storage, bank, parsed, guestId);
   }
 
   Future<void> change(void Function(Map<String, dynamic>) update) async {
@@ -337,5 +269,47 @@ class StudyController extends ChangeNotifier {
     });
   }
 
-  String export() => const JsonEncoder.withIndent('  ').convert(state);
+  Future<void> mergeBackup(String text) async {
+    final incoming = parseState(text);
+    await change((s) {
+      final previous = withoutRecovery(s);
+      final merged = mergeStudyRecords(s, incoming);
+      s.clear();
+      s.addAll(merged);
+      s['mobileBeforeMerge'] = previous;
+    });
+  }
+
+  AccountMergePlan prepareAccountMerge({
+    required String account,
+    required int revision,
+    required Map<String, dynamic>? remoteState,
+  }) {
+    if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(account) ||
+        revision < 0 ||
+        (revision == 0) != (remoteState == null)) {
+      throw const FormatException('계정의 학습 기록을 다시 확인해 주세요.');
+    }
+    final merged = remoteState == null
+        ? parseState(jsonEncode(state))
+        : mergeStudyRecords(state, remoteState);
+    final payload = jsonEncode(accountRecords(merged));
+    if (utf8.encode(payload).length > 1048576) {
+      throw const FormatException(
+        '계정에 합칠 수 있는 기록 용량을 초과했습니다. 기기의 원본과 백업을 유지해 주세요.',
+      );
+    }
+    return AccountMergePlan(
+      account: account,
+      revision: revision,
+      guestId: guestId,
+      mutationId:
+          'merge-${List.generate(16, (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0')).join()}',
+      sourceJson: jsonEncode(state),
+      mergedJson: payload,
+    );
+  }
+
+  String export() =>
+      const JsonEncoder.withIndent('  ').convert(withoutRecovery(state));
 }

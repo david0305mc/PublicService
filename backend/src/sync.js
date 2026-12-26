@@ -14,6 +14,8 @@ export function validatePush(body, account) {
       !s.attempts.every(a => object(a) && id(a.questionId) && typeof a.correct === 'boolean' && day(a.day) && ['sure','unsure','unknown'].includes(a.confidence))) throw new ApiError(400, 'INVALID_STATE');
   // Preserve shared backup fields but keep in-progress screens device-local.
   const state = {...s, session: null, mobileSession: null, mock: s.mock?.finished ? s.mock : null};
+  delete state.mobileBeforeRestore;
+  delete state.mobileBeforeMerge;
   const payload = JSON.stringify(state);
   if (new TextEncoder().encode(payload).length > 1048576) throw new ApiError(413, 'STATE_TOO_LARGE');
   return {...body, payload};

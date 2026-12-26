@@ -1,0 +1,282 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'study_state.dart';
+
+Map<String, dynamic> copyRecords(Map<String, dynamic> state) =>
+    jsonDecode(jsonEncode(state)) as Map<String, dynamic>;
+
+// Recovery snapshots are device-local and must never recursively nest or upload.
+Map<String, dynamic> withoutRecovery(Map<String, dynamic> state) =>
+    copyRecords(state)
+      ..remove('mobileBeforeRestore')
+      ..remove('mobileBeforeMerge');
+
+Map<String, dynamic> accountRecords(Map<String, dynamic> state) {
+  final result = withoutRecovery(state);
+  result['session'] = null;
+  result['mobileSession'] = null;
+  if (result['mock'] is! Map || result['mock']['finished'] == null) {
+    result['mock'] = null;
+  }
+  return result;
+}
+
+int _stamp(dynamic value) => value is int && value >= 0 ? value : 0;
+String _signature(Map<String, dynamic> a) => jsonEncode([
+  a['day'],
+  a['questionId'],
+  a['answer'],
+  a['confidence'],
+  a['correct'],
+  a['mock'] == true,
+]);
+
+Map<String, dynamic> _review(
+  Map<String, dynamic> a,
+  Map<String, dynamic>? previous,
+) {
+  final stage =
+      a['correct'] == true && a['confidence'] == 'sure' && previous != null
+      ? min((previous['stage'] as int) + 1, 4)
+      : 0;
+  final date = DateTime.tryParse('${a['day']}T12:00:00');
+  if (date == null) throw const FormatException('손상된 풀이 날짜입니다.');
+  final next = date.add(Duration(days: [1, 3, 7, 14, 30][stage]));
+  final due =
+      '${next.year}-${next.month.toString().padLeft(2, '0')}-${next.day.toString().padLeft(2, '0')}';
+  return {
+    'stage': stage,
+    'due': due,
+    'correct': a['correct'],
+    'confidence': a['confidence'],
+    'count': ((previous?['count'] as int?) ?? 0) + 1,
+    'lastStudied': a['day'],
+  };
+}
+
+/// Input and output use the existing version-1 backup format. Neither input is
+/// mutated. Local active screens stay on the device, never in accountRecords.
+Map<String, dynamic> mergeStudyRecords(
+  Map<String, dynamic> localRaw,
+  Map<String, dynamic> remoteRaw,
+) {
+  final local = parseState(jsonEncode(localRaw));
+  final remote = parseState(jsonEncode(remoteRaw));
+  final editsA = local['edits'] as Map;
+  final editsB = remote['edits'] as Map;
+  final edits = <String, dynamic>{...editsB, ...editsA};
+  for (final key in {...editsA.keys, ...editsB.keys}) {
+    edits[key as String] = max(_stamp(editsA[key]), _stamp(editsB[key]));
+  }
+  final defaults = initialState()['settings'] as Map;
+  final settings = <String, dynamic>{};
+  for (final key in {
+    ...defaults.keys,
+    ...remote['settings'].keys,
+    ...local['settings'].keys,
+  }) {
+    final a = local['settings'][key];
+    final b = remote['settings'][key];
+    final ta = _stamp(editsA['setting:$key']);
+    final tb = _stamp(editsB['setting:$key']);
+    settings[key as String] = ta != 0 || tb != 0
+        ? (ta > tb ? a : b)
+        : (b == null || b == defaults[key] ? a ?? b : b);
+  }
+
+  final starsA = (local['bookmarks'] as List).cast<String>().toSet();
+  final starsB = (remote['bookmarks'] as List).cast<String>().toSet();
+  final starKeys = <String>{...starsA, ...starsB};
+  for (final key in edits.keys.where((k) => k.startsWith('star:'))) {
+    starKeys.add(key.substring(5));
+  }
+  final stars = starKeys.where((id) {
+    final a = _stamp(editsA['star:$id']);
+    final b = _stamp(editsB['star:$id']);
+    if (a == 0 && b == 0) return starsA.contains(id) || starsB.contains(id);
+    return a > b ? starsA.contains(id) : starsB.contains(id);
+  }).toList()..sort();
+
+  final events = <String, Map<String, dynamic>>{};
+  for (final source in [remote, local]) {
+    final occurrences = <String, int>{};
+    for (final row in source['attempts'] as List) {
+      final a = Map<String, dynamic>.from(row as Map);
+      final signature = _signature(a);
+      final count = (occurrences[signature] ?? 0) + 1;
+      occurrences[signature] = count;
+      final id = a['id'] is String && (a['id'] as String).isNotEmpty
+          ? a['id'] as String
+          : 'legacy:${base64Url.encode(utf8.encode(signature))}:$count';
+      final previous = events[id];
+      if (previous != null && _signature(previous) != signature) {
+        throw const FormatException('같은 풀이 ID의 내용이 다릅니다. 기존 기록을 유지합니다.');
+      }
+      events[id] = {...?previous, ...a, 'id': id};
+    }
+  }
+  final attempts = events.values.toList()
+    ..sort((a, b) {
+      final byDay = (a['day'] as String).compareTo(b['day'] as String);
+      if (byDay != 0) return byDay;
+      final byTime = _stamp(a['at']).compareTo(_stamp(b['at']));
+      return byTime != 0
+          ? byTime
+          : (a['id'] as String).compareTo(b['id'] as String);
+    });
+  final progress = <String, dynamic>{};
+  for (final source in [remote, local]) {
+    for (final entry in (source['progress'] as Map).entries) {
+      final previous = progress[entry.key];
+      if (previous == null ||
+          (entry.value['lastStudied'] ?? '').toString().compareTo(
+                (previous['lastStudied'] ?? '').toString(),
+              ) >
+              0 ||
+          (entry.value['lastStudied'] == previous['lastStudied'] &&
+              (entry.value['count'] as int) > (previous['count'] as int))) {
+        progress[entry.key as String] = entry.value;
+      }
+    }
+  }
+  final rebuilt = <String, Map<String, dynamic>>{};
+  for (final a in attempts) {
+    final id = a['questionId'] as String;
+    final previous = rebuilt[id];
+    rebuilt[id] = _review(a, previous);
+  }
+  for (final entry in rebuilt.entries) {
+    final old = progress[entry.key];
+    // Keep summary-only history, but still apply known later answers.
+    if (old == null || (old['count'] as int) <= (entry.value['count'] as int)) {
+      if (old == null ||
+          (old['lastStudied'] ?? '').toString().compareTo(
+                entry.value['lastStudied'] as String,
+              ) <=
+              0) {
+        progress[entry.key] = entry.value;
+      }
+    } else {
+      var summary = Map<String, dynamic>.from(old as Map);
+      final lastKnown = (old['lastStudied'] ?? '').toString();
+      if (lastKnown.isNotEmpty) {
+        for (final a in attempts.where(
+          (a) =>
+              a['questionId'] == entry.key &&
+              (a['day'] as String).compareTo(lastKnown) > 0,
+        )) {
+          summary = _review(a, summary);
+        }
+      }
+      progress[entry.key] = summary;
+    }
+  }
+
+  final focus = <List<int>>[];
+  for (final source in [remote, local]) {
+    for (final row in source['focus'] as List) {
+      if (row is List &&
+          row.length == 2 &&
+          row.every((n) => n is int && n >= 0) &&
+          row[1] > row[0]) {
+        focus.add(row.cast<int>().toList());
+      }
+    }
+  }
+  focus.sort((a, b) => a[0].compareTo(b[0]));
+  final ranges = <List<int>>[];
+  for (final range in focus) {
+    if (ranges.isNotEmpty && range[0] <= ranges.last[1]) {
+      ranges.last[1] = max(ranges.last[1], range[1]);
+    } else {
+      ranges.add(range);
+    }
+  }
+  final spaces = <String, dynamic>{};
+  for (final source in [remote, local]) {
+    for (final entry in (source['studySpaces'] as Map).entries) {
+      if (entry.value is! Map) throw const FormatException('손상된 학습 공간입니다.');
+      final previous = spaces[entry.key];
+      if (previous == null ||
+          _stamp(entry.value['updatedAt']) > _stamp(previous['updatedAt'])) {
+        spaces[entry.key as String] = entry.value;
+      }
+    }
+  }
+  final handoff = _stamp(local['handoffAt']) > _stamp(remote['handoffAt'])
+      ? local
+      : remote;
+  final localMock = local['mock'];
+  final remoteMock = remote['mock'];
+  int finished(dynamic m) => m is Map && m['finished'] != null
+      ? _stamp(m['finishedAt']) != 0
+            ? _stamp(m['finishedAt'])
+            : DateTime.tryParse(m['finished'].toString())
+                      ?.millisecondsSinceEpoch ??
+                  0
+      : 0;
+  final mock = localMock is Map && localMock['finished'] == null
+      ? localMock
+      : finished(localMock) > finished(remoteMock)
+      ? localMock
+      : remoteMock;
+  return parseState(
+    jsonEncode({
+      ...withoutRecovery(local),
+      ...withoutRecovery(remote),
+      'settings': settings,
+      'attempts': attempts,
+      'progress': progress,
+      'bookmarks': stars,
+      'edits': edits,
+      'focus': ranges,
+      'studySpaces': spaces,
+      'session': local['session'],
+      'mobileSession': local['mobileSession'],
+      'mock': mock,
+      'handoff': handoff['handoff'],
+      'handoffAt': handoff['handoffAt'],
+    }),
+  );
+}
+
+/// A preview for a future authenticated login flow. Creating it never uploads,
+/// clears guest data or marks an account as linked. Login SDK integration must
+/// obtain account/revision from the authenticated API, ask for consent, persist
+/// the exact request for retries, and handle server 409 before switching profiles.
+class AccountMergePlan {
+  AccountMergePlan({
+    required this.account,
+    required this.revision,
+    required this.guestId,
+    required this.mutationId,
+    required this.sourceJson,
+    required this.mergedJson,
+  });
+  final String account;
+  final int revision;
+  final String guestId;
+  final String mutationId;
+  final String sourceJson;
+  final String mergedJson;
+
+  Map<String, dynamic> request({
+    required String currentAccount,
+    required String currentGuestId,
+    required String currentStateJson,
+  }) {
+    if (currentAccount != account ||
+        currentGuestId != guestId ||
+        currentStateJson != sourceJson) {
+      throw StateError('계정이나 학습 기록이 바뀌었습니다. 다시 확인해 주세요.');
+    }
+    return {
+      'account': account,
+      'baseRevision': revision,
+      'deviceId': guestId,
+      'mutationId': mutationId,
+      'state': jsonDecode(mergedJson),
+    };
+  }
+}

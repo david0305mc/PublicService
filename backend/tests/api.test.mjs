@@ -66,8 +66,11 @@ test('revisioned snapshots round trip, preserve backup fields and keep active sc
   const {db,binding}=await database();
   assert.deepEqual(await pull(binding,alice),{account:alice.id,revision:0,state:null});
   const first=body(alice);first.state.customField={preserved:true};
+  first.state.mobileBeforeMerge={deviceOnly:'previous-merge'};
+  first.state.mobileBeforeRestore={deviceOnly:'previous-restore'};
   assert.equal((await push(binding,alice,first)).revision,1);
   const received=await pull(binding,alice);assert.equal(received.state.session,null);assert.equal(received.state.mobileSession,null);assert.equal(received.state.customField.preserved,true);
+  assert.equal(received.state.mobileBeforeMerge,undefined);assert.equal(received.state.mobileBeforeRestore,undefined);
   const second=body(alice,{baseRevision:1});second.state.bookmarks=[];
   assert.equal((await push(binding,alice,second)).revision,2);
   assert.deepEqual((await pull(binding,alice)).state.bookmarks,[]);db.close();

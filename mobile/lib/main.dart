@@ -248,7 +248,7 @@ class _HomeState extends State<Home> {
             padding: EdgeInsets.only(right: 16),
             child: Chip(
               avatar: Icon(Icons.offline_bolt_outlined, size: 17, color: pine),
-              label: Text('오프라인 학습'),
+              label: Text('게스트 · 기기 저장'),
             ),
           ),
         ],
@@ -718,36 +718,48 @@ class _HomeState extends State<Home> {
       final text = await file.readAsString();
       final incoming = parseState(text);
       if (!mounted) return;
-      final replace = await showDialog<bool>(
+      final action = await showDialog<String>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('기록을 가져올까요?'),
+          title: const Text('백업 기록을 어떻게 가져올까요?'),
           content: Text(
-            '선택한 백업의 풀이 ${(incoming['attempts'] as List).length}건으로 현재 앱 기록을 교체합니다. 교체 전 기록은 앱 내부에 별도로 보관합니다.',
+            '현재 풀이 ${c.attempts.length}건 · 백업 풀이 ${(incoming['attempts'] as List).length}건\n\n합치기를 선택하면 중복 풀이를 제외하고 기록을 함께 보관합니다. 교체를 선택하면 백업 내용으로 바뀝니다. 작업 전 기록은 기기에 보관합니다.',
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context, false),
+              onPressed: () => Navigator.pop(context),
               child: const Text('취소'),
             ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, 'replace'),
+              child: const Text('백업으로 교체'),
+            ),
             FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('가져오기'),
+              onPressed: () => Navigator.pop(context, 'merge'),
+              child: const Text('현재 기록과 합치기'),
             ),
           ],
         ),
       );
-      if (replace != true) return;
-      await c.change((s) {
-        final previous = Map<String, dynamic>.from(s)
-          ..remove('mobileBeforeRestore');
-        s.clear();
-        s.addAll(incoming);
-        s['mobileBeforeRestore'] = previous;
-      });
+      if (action == null) return;
+      if (action == 'merge') {
+        await c.mergeBackup(text);
+      } else {
+        await c.change((s) {
+          final previous = withoutRecovery(s);
+          s.clear();
+          s.addAll(incoming);
+          s['mobileBeforeRestore'] = previous;
+        });
+      }
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('학습 기록을 가져왔습니다.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              action == 'merge' ? '기존 기록과 백업을 합쳤습니다.' : '학습 기록을 가져왔습니다.',
+            ),
+          ),
+        );
       }
     } catch (error) {
       if (mounted) {
@@ -768,6 +780,33 @@ class _HomeState extends State<Home> {
     padding: const EdgeInsets.all(20),
     children: [
       heading('SETTINGS', '나만의 학습 공간', '기록은 이 기기의 데이터베이스에 보관됩니다.'),
+      panel(
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.person_outline, color: pine),
+                SizedBox(width: 8),
+                Text(
+                  '게스트로 학습 중',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+            SizedBox(height: 8),
+            Text(
+              '회원가입 없이 바로 학습할 수 있어요.\n풀이·복습·즐겨찾기는 이 기기에 저장됩니다.',
+              style: TextStyle(height: 1.7),
+            ),
+            SizedBox(height: 8),
+            Text(
+              '앱 삭제·기기 분실 시 별도 백업이 없으면 기록을 복구하기 어렵습니다. 다른 기기로 자동 동기화되지는 않아요.',
+              style: TextStyle(height: 1.7),
+            ),
+          ],
+        ),
+      ),
       panel(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -858,6 +897,40 @@ class _HomeState extends State<Home> {
                       },
                 child: const Text('가져오기 전 기록으로 되돌리기'),
               ),
+            if (c.state['mobileBeforeMerge'] != null)
+              TextButton(
+                onPressed: c.busy
+                    ? null
+                    : () async {
+                        final confirmed = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('합치기 전 기록으로 돌아갈까요?'),
+                            content: const Text(
+                              '합친 뒤 추가한 기록도 바뀝니다. 필요한 경우 먼저 백업을 내보내 주세요.',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: const Text('취소'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(context, true),
+                                child: const Text('되돌리기'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (confirmed == true) {
+                          await perform(
+                            () => c.restore(
+                              jsonEncode(c.state['mobileBeforeMerge']),
+                            ),
+                          );
+                        }
+                      },
+                child: const Text('합치기 전 기록으로 되돌리기'),
+              ),
           ],
         ),
       ),
@@ -866,12 +939,12 @@ class _HomeState extends State<Home> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '계정 동기화',
+              '나중에 계정으로 기록 이어가기',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 8),
             Text(
-              '현재 앱은 기기 내 저장을 지원합니다. 웹사이트의 계정 동기화와는 아직 연결되지 않았습니다. 기록 이동은 백업 파일을 이용해 주세요.',
+              'Google·Apple 로그인은 준비 중입니다. 로그인 기능이 추가되면 이 기기의 게스트 기록을 확인하고 계정 기록과 합칠 수 있도록 준비하고 있어요. 지금은 서버로 자동 전송되지 않습니다.',
               style: TextStyle(height: 1.7),
             ),
           ],
