@@ -52,7 +52,9 @@ void main() {
         expect(q.year, greaterThan(2000));
       }
     }
-    final civil = bank.questions.firstWhere((q) => q.subject == 'mechanics');
+    final civil = bank.questions.firstWhere(
+      (q) => q.id == 'official-2024-national-mechanics-01',
+    );
     expect(civil.body, contains('<img'));
     expect(civil.data['optionsHtml'].join(), contains('<math'));
     expect(

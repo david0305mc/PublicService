@@ -13,7 +13,7 @@ import {approvedImages} from '../scripts/assets.mjs';
 const registry=JSON.parse(readFileSync(new URL('../data/civil-papers.json',import.meta.url))).papers.filter(p=>p.year===2025);
 const find=(exam,subject,number)=>civilBank.find(q=>q.examType===exam&&q.year===2025&&q.subjectId===subject&&q.number===number);
 test('four 2025 papers retain official final keys, source provenance, all formulas and approved figures',async()=>{
-  assert.equal(civilBank.length,240);
+  assert.equal(civilBank.length,280);
   const paths=new Set((await approvedImages()).map(f=>f.path));
   let equations=0,images=0;
   for(const paper of registry){

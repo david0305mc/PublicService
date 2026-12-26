@@ -44,7 +44,7 @@ test('source, year, exam, subject, unit and response filters compose', () => {
   const q=OFFICIAL_QUESTIONS[0];
   state=applyAnswer(state,q,0,'unsure',today);
   state.bookmarks=[q.id];
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,3970);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,4010);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',year:'2025',examType:'national'}),state).length,20);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',unit:q.unit,status:'wrong'}),state)[0].id,q.id);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({status:'bookmarked'}),state)[0].id,q.id);

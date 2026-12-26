@@ -71,7 +71,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('한 문제씩, 확실하게'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      final q = bank.questions.firstWhere((q) => q.subject == 'mechanics');
+      final q = bank.questions.firstWhere(
+        (q) => q.id == 'official-2024-national-mechanics-01',
+      );
       await c.start([q]);
       final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
       nav.push(MaterialPageRoute<void>(builder: (_) => Reader(controller: c)));

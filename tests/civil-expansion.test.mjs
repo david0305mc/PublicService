@@ -8,7 +8,7 @@ import {transcript} from '../src/transcript.js';
 import {makeMock,grade} from '../src/training.js';
 import {initialState} from '../src/learning.js';
 import {approvedImages} from '../scripts/assets.mjs';
-const registry=JSON.parse(readFileSync(new URL('../data/civil-papers.json',import.meta.url))).papers.filter(p=>p.year!==2025);
+const registry=JSON.parse(readFileSync(new URL('../data/civil-papers.json',import.meta.url))).papers.filter(p=>[2024,2026].includes(p.year));
 const find=(exam,year,subject,n)=>civilBank.find(q=>q.examType===exam&&q.year===year&&q.subjectId===subject&&q.number===n);
 
 test('six added papers retain 120 final keys, text, graphical choices and honest review status',async()=>{

@@ -36,3 +36,21 @@ test('unresolved corrections review stays outside the published bank and paper r
  const papers=JSON.parse(await readFile(new URL('../data/expansion/papers.json',import.meta.url))).papers;
  assert.ok(!papers.some(p=>p.paperId===pending.paperId));assert.ok(!QUESTIONS.some(q=>q.subjectId==='corrections'&&q.year===2026));
 });
+
+test('criminology draft preserves official keys and quarantines incomplete historical law review',async()=>{
+ const pending=JSON.parse(await readFile(new URL('../data/expansion/pending/criminology-national-2026-review.json',import.meta.url)));
+ assert.equal(pending.publishReady,false);assert.equal(pending.questionCount,20);assert.equal(pending.questions.length,20);
+ assert.equal(pending.independentTranscriptionChecks,100);assert.equal(pending.officialAnswersVerified,true);
+ assert.equal(pending.expertReviewed,false);assert.equal(pending.currentStandardReviewed,false);assert.equal(pending.fullPageVisualSelfChecked,false);
+ assert.deepEqual(pending.answers,[1,2,3,1,2,4,3,2,2,4,3,3,2,2,2,3,1,3,1,4]);
+ assert.deepEqual(pending.questions.map(q=>q.answer),pending.answers);
+ assert.ok(pending.questions.every(q=>q.options.length===4&&q.choiceNotes.length===4&&q.choiceNotes.every(Boolean)&&q.sourceLiteralSelfChecked&&!q.expertReviewed&&!q.currentStandardReviewed));
+ const retrieved=pending.legalEvidence.results.filter(r=>r.lookup==='success');assert.ok(retrieved.length>30);
+ assert.ok(retrieved.every(r=>r.versionSelectionVerified===false&&r.answerApproved===false&&r.currentStandardReviewed===false));
+ assert.ok(pending.pendingQuestions.some(q=>q.number===20));assert.match(pending.limits.join(' '),/분할시행/);
+ const papers=JSON.parse(await readFile(new URL('../data/expansion/papers.json',import.meta.url))).papers;
+ assert.ok(!papers.some(p=>p.paperId===pending.paperId));assert.ok(!QUESTIONS.some(q=>q.subjectId==='criminology'));
+ const queue=JSON.parse(await readFile(new URL('../data/expansion/next-tasks.json',import.meta.url)));
+ assert.ok(queue.blocked.some(t=>t.reviewFile==='data/expansion/pending/criminology-national-2026-review.json'));
+ assert.ok(!queue.tasks.some(t=>t.subjectId==='criminology'&&t.year===2026&&t.examType==='national'));
+});

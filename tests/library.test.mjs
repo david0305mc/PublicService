@@ -114,7 +114,7 @@ test('exam pause omits elapsed time during breaks and caps at deadline',()=>{
   assert.deepEqual(m.times,[500,4000]);
 });
 test('track catalog separates native and cross-exam scope',()=>{
-  assert.equal(new Set(SUBJECTS.map(s=>s.id)).size,65);
+  assert.equal(new Set(SUBJECTS.map(s=>s.id)).size,92);
   assert.ok(TRACKS.every(t=>t.subjectIds.every(id=>SUBJECTS.some(s=>s.id===id))));
   const q={examType:'national7',kind:'official',unit:'행정절차',subjectId:'law'};
   assert.equal(availableFor(TRACKS[0],q,true),false);
@@ -139,7 +139,7 @@ test('admin UI registers a reviewed draft, updates the explanation and retains t
   await import('../src/admin.js');
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal($('#desk').hidden,false,$('#notice').textContent);
-  assert.equal($('#register [name=subjectId]').options.length,65);
+  assert.equal($('#register [name=subjectId]').options.length,92);
   $('[data-tab=import]').click();
   $('#raw').value='1. 모의 등록 문항\n① 가 ② 나 ③ 다 ④ 라';
   $('#answer-key').value='2';

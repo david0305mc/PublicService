@@ -6,7 +6,7 @@ the MathML tree; this is deliberately not a general HWP equation interpreter.
 import re
 
 SYMBOLS = dict(nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
-               beta='β', varepsilon='ε', phi='φ', LEQ='≤', alpha='α',
+               beta='β', epsilon='ε', varepsilon='ε', phi='φ', LEQ='≤', alpha='α',
                mu='μ', theta='θ', lambda_='λ', SIMEQ='≃', DELTA='Δ', delta='δ', upsilon='υ', xi='ξ', prime='′', SIM='∼', downarrow='↓', uparrow='↑')
 SYMBOLS['lambda'] = SYMBOLS.pop('lambda_')
 # The 2025 national source leaves this denominator group open. Its end-of-
@@ -16,6 +16,9 @@ SOURCE_REPAIRS = {'{rm2P} over {rmL': '{rm2P} over {rmL}', 'rm{under{``V _{A}``}
 
 def convert(script):
     script = SOURCE_REPAIRS.get(script, script)
+    # HWP equation revision 1.3 p.12: apostrophe is a quarter-space,
+    # not a derivative/prime. Preserve the original script in learning records.
+    script = script.replace("'", ' ')
     script = re.sub(r'(?<![A-Za-z])(rm|it)(?=[A-Za-z0-9])', r'\1 ', script, flags=re.I)
     script = re.sub(r'root\s*\{(\d+)\}\s*of', r'nroot {\1}', script)
     script = re.sub(r'root(?=\s*\d)', 'sqrt ', script)

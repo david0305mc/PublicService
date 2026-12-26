@@ -32,3 +32,8 @@ class HwpMathTests(unittest.TestCase):
         self.assertEqual(convert('under{``rmF``}')[1][0],'munder')
         self.assertEqual(plain(convert('1 over6 lambda sqrt {f_ck}b_w d')),'(1)/(6)λ√(f_(ck))b_(w)d')
         self.assertEqual(plain(convert('{rm2P} over {rmL')),'(2P)/(L)')
+
+    def test_epsilon_and_quarter_space_do_not_invent_prime_symbols(self):
+        self.assertEqual(plain(convert('2 epsilon _b - epsilon _a - epsilon _c')),'2ε_(b)-ε_(a)-ε_(c)')
+        self.assertEqual(plain(convert("rho'")),'ρ')
+        self.assertEqual(plain(convert('rho prime')),'ρ′')
