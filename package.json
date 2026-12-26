@@ -34,7 +34,14 @@
     "intake:browser": "node scripts/python.mjs scripts/browser_sources.py",
     "collect:qnet": "node scripts/python.mjs scripts/qnet_sources.py",
     "prepare:realtor": "node scripts/python.mjs scripts/prepare-realtor.py",
-    "verify:realtor": "node scripts/python.mjs scripts/prepare-realtor.py --check"
+    "verify:realtor": "node scripts/python.mjs scripts/prepare-realtor.py --check",
+    "mobile:realtor": "node scripts/python.mjs scripts/prepare-realtor.py --mobile",
+    "mobile:realtor:check": "node scripts/python.mjs scripts/prepare-realtor.py --mobile --check",
+    "mobile:web:check": "node scripts/verify-web-freeze.mjs",
+    "mobile:validate": "node scripts/validate-mobile.mjs",
+    "mobile:test": "node scripts/flutter.mjs test",
+    "mobile:apk": "node scripts/mobile-apk.mjs",
+    "mobile:apk:check": "node scripts/python.mjs scripts/verify-mobile-apk.py"
   },
   "engines": {
     "node": ">=22.13"

@@ -70,6 +70,7 @@ def existing_key(api):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--initialize-key", action="store_true", help="Create or verify the Keychain entry without building.")
+    parser.add_argument("--require-existing-key", action="store_true", help="Refuse to create a replacement signing identity for an app update.")
     parser.add_argument("--format", choices=["appbundle", "apk"], default="appbundle", help="Build a Play bundle or a directly installable APK.")
     args = parser.parse_args()
     java_home = os.environ.get("JAVA_HOME")
@@ -80,6 +81,8 @@ def main():
         raise RuntimeError("Set JAVA_HOME and put the Flutter SDK bin directory on PATH first.")
     api = keychain_api()
     payload = existing_key(api)
+    if payload is None and args.require_existing_key:
+        raise RuntimeError("Existing upload key is missing; app update stopped without creating a new key.")
     release_dir = ROOT / ".deployment/play"
     release_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="signing-", dir=release_dir) as temporary:

@@ -1,5 +1,38 @@
 # PC 로컬 실행
 
+## 현재 개발 대상: Flutter 앱
+
+웹은 Sites27로 고정한다. 새 앱 콘텐츠를 위해 `content:generate`, 웹 `prepare:*`, `npm run build`나 Sites 배포를 실행하지 않는다. 아래 웹 로컬 실행 설명은 기존 웹 유지/조회용이다. 자동 예약 작업은 없다.
+
+프로젝트 최상위에서:
+
+```sh
+npm ci
+npm run mobile:realtor
+npm run mobile:content
+npm run mobile:realtor:check
+npm run mobile:web:check
+npm run check
+npm test
+npm run test:pipeline
+npm run mobile:validate
+```
+
+Python 환경은 아래 안내대로 준비한다. 공인중개사 재생성/원본 검사에는 Git 제외 `data/originals/`의 원본 PDF가 필요하다. 이미 검토해 커밋한 앱 JSON은 원본 없이도 `mobile:content`로 내보낼 수 있다. 검토 자료/공식 최종키를 확보하지 못했다면 임의로 검증 표시를 추가하지 않는다.
+
+`FLUTTER_ROOT` 또는 프로젝트 `.deployment/flutter-sdk/`를 자동 인식하고 없으면 PATH의 Flutter를 사용한다. `npm run mobile:test`는 Flutter 테스트, `node scripts/flutter.mjs run`은 연결 기기 실행이다. Android는 JDK17 `JAVA_HOME`과 Android SDK의 `ANDROID_HOME`을 설치한 PC에 맞게 환경변수로 설정한다. 소스 코드에 특정 PC의 SDK 절대경로를 저장하지 않는다.
+
+`.gitattributes`는 Windows 체크아웃에서도 텍스트를 LF로 유지하여 웹 고정 해시와 생성 JSON 검증이 줄바꿈 설정에 따라 달라지지 않게 한다. 이미지·PDF·ZIP·HWP는 바이너리 그대로 보존한다.
+
+```sh
+npm run mobile:apk
+npm run mobile:apk:check
+```
+
+APK는 `mobile/build/app/outputs/flutter-apk/app-release.apk`에 생성한다. macOS는 기존 키체인 키를 재사용하고 없으면 새 키를 만들지 않고 중지한다. Windows/Linux는 기존 PKCS12 서명 키 경로/암호를 `mobile/README.md`의 보안 환경변수로 공급한다. 개인 키·암호·APK는 Git에 넣지 않는다. 이 명령은 외부 APK나 스토어·웹을 갱신하지 않는다. 다른 서명 경로의 앱에 덮어 설치하기 전에는 JSON 백업과 서명 일치를 확인한다.
+
+앱 원본·검토·이미지 추가/변환은 `mobile/content/README.md`를 따른다. 앱 백업/복원은 앱 마이페이지에서 수행하며 기존 SQLite 파일을 삭제하지 않는다. 다른 PC로 옮길 때 Git 소스와 별도 보관 원본을 옮기고 Node/Python/Flutter/Android 환경을 재설치한다. 서명 키는 기존 보안 저장소에서 별도로 안전하게 이전한다.
+
 Node.js 22.13 이상, Python 3.9 이상을 사용한다. 모든 명령은 프로젝트 최상위에서 실행한다. 경로는 프로젝트 기준이며 인증 정보를 소스에 넣지 않는다.
 
 ```sh

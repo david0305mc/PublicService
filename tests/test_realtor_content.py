@@ -33,4 +33,22 @@ class RealtorPublicationTest(unittest.TestCase):
     self.write(root,'data/realtor/papers.json',dict(papers=[meta]));self.write(root,meta['reviewFiles'][0],review)
     with self.assertRaises((ValueError,AssertionError)):build(root)
 
+ def test_mobile_outputs_and_new_images_never_rewrite_web(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   root=Path(tmp);meta,review=self.fixture(root);build(root)
+   frozen={p:p.read_bytes()for p in root.rglob('*')if p.is_file()}
+   appmeta=copy.deepcopy(meta);appmeta['reviewFiles']=['mobile/content/reviews/civil.json']
+   self.write(root,'mobile/content/realtor-papers.json',dict(papers=[appmeta]));self.write(root,appmeta['reviewFiles'][0],review)
+   out=build(root,mobile=True);self.assertEqual(out['publishedQuestions'],1);self.assertEqual(build(root,check=True,mobile=True),out)
+   for p,data in frozen.items():self.assertEqual(p.read_bytes(),data)
+   self.assertTrue((root/'mobile/content/realtor-bank.json').exists())
+   # A different reviewed crop belongs only to the app asset tree.
+   review['questions'][0]['figs'][0]['bounds']=[25,25,190,45]
+   self.write(root,appmeta['reviewFiles'][0],review);build(root,mobile=True)
+   asset=json.loads((root/'mobile/content/realtor-assets.json').read_text())['images'][0]
+   self.assertTrue((root/'mobile/content'/asset['path']).exists());self.assertFalse((root/'public'/asset['path']).exists())
+   for p,data in frozen.items():self.assertEqual(p.read_bytes(),data)
+   appmeta['publishedOriginalNumbers']=[2];self.write(root,'mobile/content/realtor-papers.json',dict(papers=[appmeta]))
+   with self.assertRaises(ValueError):build(root,mobile=True)
+
 if __name__=='__main__':unittest.main()

@@ -2,21 +2,20 @@ import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {contentManifest} from '../src/content-index.js';
-import {curriculum, examRules} from '../src/curriculum.js';
+import{mobileContentSource}from'./mobile-content-source.mjs';
+import{verifyWebFreeze}from'./verify-web-freeze.mjs';
 import {transcript, hasTranscript} from '../src/transcript.js';
 import {renderQuestionText} from '../src/media.js';
 import {detailedSolution} from '../src/detailed-solution.js';
 import {renderMath} from '../src/math.js';
-import {approvedImages} from './assets.mjs';
 
-// Derived only from the public, reviewed web bundle; never copy user state,
+// Derived directly from reviewed app authoring sources; never copy user state,
 // original exam files, administrative APIs or deployment credentials.
 const root = new URL('../', import.meta.url);
 const destination = new URL('mobile/assets/bank/', root);
 const check = process.argv.includes('--check');
-const images = await approvedImages();
-const questions = [];
+await verifyWebFreeze();
+const {version,records:questions,curriculum,examRules,images}=await mobileContentSource({check});
 // Web buttons only implement image zoom. Flutter supplies its own zoom gesture;
 // the static HTML renderer intentionally drops interactive button subtrees.
 const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -50,16 +49,12 @@ function nativeHtml(html, question) {
   visit(question.content);
   return html.replace(/<\/?button\b[^>]*>/g, '');
 }
-for (const chunk of contentManifest.chunks) {
-  const bytes = await readFile(new URL(`public${chunk.path}`, root));
-  if (bytes.length !== chunk.bytes || createHash('sha256').update(bytes).digest('hex') !== chunk.sha256) throw Error(`문항 무결성 오류: ${chunk.path}`);
-  questions.push(...JSON.parse(bytes));
-}
 const bank = {
   schemaVersion: 1,
-  contentVersion: contentManifest.version,
+  contentVersion: version,
   subjects: curriculum.subjects.filter(s => questions.some(q => q.subjectId === s.id)),
   programs: examRules.programs,
+  examRules,
   tracks: curriculum.tracks.filter(track => {
     const professional = track.subjectIds.filter(id => !['korean','english','history'].includes(id));
     return questions.some(q => q.kind === 'official' && professional.includes(q.subjectId) &&
@@ -97,7 +92,7 @@ if (check) {
   for (const image of images) {
     const target = new URL(image.path, destination);
     await mkdir(path.dirname(fileURLToPath(target)), {recursive: true});
-    await cp(new URL(`public/${image.path}`, root), target);
+    await cp(new URL(`${image.inputRoot}${image.path}`, root), target);
   }
 }
 console.log(`Flutter 오프라인 자료 ${check ? '검증' : '생성'}: ${questions.length}문항 · 이미지 ${images.length}개 · ${bank.contentVersion}`);

@@ -1,0 +1,28 @@
+import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';
+import{mobileContentSource,approvedMobileAdditions}from'../scripts/mobile-content-source.mjs';import{verifyWebFreeze}from'../scripts/verify-web-freeze.mjs';
+const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
+test('mobile authoring is independent from generated web chunks and retains every old grading revision',async()=>{
+ const f=await verifyWebFreeze(),source=await mobileContentSource({check:true}),old=await read('data/content/ledger.json'),current=await read('mobile/content/ledger.json');
+ assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
+ for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
+ const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
+ const rows=source.records.filter(q=>q.programId==='realtor');const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4356);
+ for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
+ assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
+ const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
+});
+
+test('new app-only official additions cannot silently publish pending or unkeyed drafts',()=>{
+ const q={id:'test',kind:'official',publishReady:true,sourceSha256:'a'.repeat(64),answerSha256:'b'.repeat(64),verification:{officialAnswersVerified:true,transcriptionSelfChecked:true}};
+ const doc=row=>({schemaVersion:1,questions:[row]});assert.deepEqual(approvedMobileAdditions(doc(q)),[q]);
+ for(const change of [{publishReady:false},{sourceSha256:null},{answerSha256:'invalid'},{verification:{officialAnswersVerified:false,transcriptionSelfChecked:true}},{verification:{officialAnswersVerified:true,transcriptionSelfChecked:false}},{kind:'candidate'}])assert.throws(()=>approvedMobileAdditions(doc({...q,...change})));
+});
+
+test('all eighty app realtor originals and keys retain source provenance while new civil explanations remain honestly self reviewed',async()=>{
+ const source=await mobileContentSource({check:true}),meta=(await read('mobile/content/realtor-papers.json')).papers[0],key=await read(meta.keyFile),own=(await Promise.all(meta.reviewFiles.map(read))).flatMap(r=>r.questions),rows=source.records.filter(q=>q.programId==='realtor');
+ assert.deepEqual(rows.map(q=>q.number),Array.from({length:80},(_,i)=>i+1));
+ for(const q of rows){const o=own.find(r=>r.number===q.number);assert.equal(q.prompt,o.prompt.trim());assert.deepEqual(q.options,o.options);assert.equal(q.answer+1,key.answers[q.number-1]);assert.equal(q.sourceSha256,meta.sourceSha256);assert.equal(q.answerSha256,meta.answerSha256);assert.equal(o.publishReady,true);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.currentStandardReviewed,false);}
+ const original=await read('data/realtor/2026-stage1-civil-41-80-review.json'),updated=await read('mobile/content/reviews/2026-stage1-civil-41-80-review.json');
+ assert.equal(original.pendingQuestions.length,24);assert.deepEqual(updated.pendingQuestions,[]);
+ for(const q of updated.questions.filter(q=>!original.questions.find(o=>o.number===q.number).publishReady)){assert.equal(q.legalBasisSelfChecked,true);assert.equal(q.choiceAnalysisSelfChecked,true);assert.ok(q.references.length);for(const r of q.references){assert.equal(new URL(r.url).hostname,'www.law.go.kr');assert.match(r.sourceSha256,/^[a-f0-9]{64}$/);}}
+});

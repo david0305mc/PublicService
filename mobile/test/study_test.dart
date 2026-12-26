@@ -67,7 +67,7 @@ void main() {
     expect(civil.body, contains('<img'));
     expect(civil.data['optionsHtml'].join(), contains('<math'));
     expect(
-      bank.questions.firstWhere((q) => q.subject == 'korean').body,
+      bank.questions.firstWhere((q) => q.subject == 'korean' && q.official).body,
       contains('①'),
     );
   });

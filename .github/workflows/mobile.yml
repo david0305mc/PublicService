@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run mobile:web:check
       - run: npm run mobile:content
       - run: npm run mobile:content:check
       - uses: subosito/flutter-action@v2

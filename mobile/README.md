@@ -1,6 +1,6 @@
 # 스마트 기출 Flutter 앱
 
-기존 웹과 **같은 Git 저장소**의 `mobile/`에서 Android·iOS 앱을 개발합니다. 웹 소스는 루트에 유지하고 앱 화면·저장소는 Dart로 구현합니다. WebView 앱이 아니며 문항의 HTML/MathML은 Flutter 위젯으로 표시합니다.
+웹 Sites27을 고정하고 **앱만 수정**합니다. 기존 웹과 **같은 Git 저장소**의 `mobile/`에서 Android·iOS 앱을 개발합니다. 웹 소스는 루트에 유지하고 앱 화면·저장소는 Dart로 구현합니다. WebView 앱이 아니며 문항의 HTML/MathML은 Flutter 위젯으로 표시합니다.
 
 ## 실행
 
@@ -20,11 +20,11 @@ flutter run
 
 ## 구현한 기능
 
-0.2.0(2)는 홈·학습자료실·내 책장·복습·마이페이지를 제공합니다. 내 시험(직렬·시행처)을 선택하면 실제 수록된 시험지를 먼저 표시합니다. 시험지별 책장 담기·진행률·이어 풀기·다시 풀기를 지원하며 다른 시험지나 복습을 시작해도 개별 풀이 위치를 보관합니다.
+0.3.0(3)은 홈·학습자료실·내 책장·복습·마이페이지를 제공합니다. 내 시험(직렬·시행처)을 선택하면 실제 수록된 시험지를 먼저 표시합니다. 시험지별 책장 담기·진행률·이어 풀기·다시 풀기를 지원하며 다른 시험지나 복습을 시작해도 개별 풀이 위치를 보관합니다.
 
 오늘 복습은 복습일이 지난 문항을 우선하고 5·10·20문항 단위로 시작합니다. 예상 시간은 유효한 실제 풀이 시간 표본이 세 개 이상일 때만 표시합니다. 마지막 백업 파일 생성일은 이 기기에 별도 저장하며 외부 저장 완료로 표현하지 않습니다. 오류 제보는 문항 ID·책형·공식 출처·작성 내용을 복사하거나 사용자가 고른 앱으로 공유합니다. 개발자에게 자동 전송하지 않습니다.
 
-- 전체 공개 기출·예제 4,166문항과 승인 이미지 434개를 설치 번들에 포함
+- 전체 공개 기출·예제 4,356문항(공식4,320+예제36, 공인중개사1차80 포함)과 승인 이미지439개를 설치 번들에 포함
 - 과목·출제 연도·시행처·지문 검색·예제 포함 여부로 학습 범위 선택
 - 공식 최종정답 기준 채점, 복수 정답·채점 제외 문항 처리
 - 자체 해설·선지 해설·원문 밑줄·수식·도면 확대와 공식 출처 링크
@@ -40,8 +40,8 @@ SQLite 저장이 성공한 뒤에 화면 상태를 반영합니다. 앱 삭제·
 ## 공유 데이터와 빌드
 
 ```sh
-# 루트에서: 웹 콘텐츠 수정 후 동일한 공개 자료로 앱 자산 재생성
-npm run content:generate
+# 루트에서: 앱 전용 검토 데이터만 갱신
+npm run mobile:realtor
 npm run mobile:content
 npm run mobile:content:check
 
@@ -52,7 +52,7 @@ flutter build apk --debug
 flutter build ios --simulator --debug --no-codesign
 ```
 
-`scripts/export-mobile.mjs`가 기존 `contentManifest`에 등록된 파일의 SHA-256·크기를 확인하고 공개 문항과 승인된 이미지만 `mobile/assets/bank/`에 생성합니다. 원본 자료, 검수 대기 자료, 관리자 API, 로그인 정보, 사용자 기록은 내보내지 않습니다. 생성 자산은 중복 커밋하지 않으며 CI·새 체크아웃에서는 **먼저 `npm run mobile:content`**를 실행합니다. `pubspec.yaml`의 생성 구역은 이미지 하위 폴더 등록용이므로 직접 편집하지 않습니다.
+`scripts/export-mobile.mjs`가 읽기 전용 기존 저작 데이터와 `mobile/content/` 앱 자료에서 직접 문항을 생성하고 웹 고정파일·승인 이미지의 SHA-256·크기를 확인하여 검토된 문항과 이미지만 `mobile/assets/bank/`에 생성합니다. 원본 자료, 검수 대기 자료, 관리자 API, 로그인 정보, 사용자 기록은 내보내지 않습니다. 생성 자산은 중복 커밋하지 않으며 CI·새 체크아웃에서는 **먼저 `npm run mobile:content`**를 실행합니다. `pubspec.yaml`의 생성 구역은 이미지 하위 폴더 등록용이므로 직접 편집하지 않습니다.
 
 `pubspec.lock`은 앱의 의존성을 고정하므로 커밋합니다. `html` 0.15.6 고정은 `flutter_html` 3의 내부 query selector API 호환성 때문입니다. 패키지 갱신 시 문항·수식·도면 테스트를 함께 실행해야 합니다.
 
@@ -60,7 +60,7 @@ flutter build ios --simulator --debug --no-codesign
 
 앱 전용 API·D1은 저장소의 [`backend/`](../backend/README.md)에 개발·운영으로 분리했습니다. 운영 API는 `https://gongbu-api.cloudflare-control-room.workers.dev`, 개발 API는 `https://gongbu-api-dev.cloudflare-control-room.workers.dev`입니다. Google·Apple Client ID 발급 전에는 개인 API가 잠겨 있으며, 현재 Flutter 앱에 로그인 화면·자동 동기화는 아직 연결하지 않았습니다.
 
-현재 Worker·D1을 웹에서 그대로 유지합니다. 앱의 첫 버전은 **기기 내 저장 방식**이며 계정 로그인·서버 동기화는 아직 구현하지 않았습니다. 앱은 학습 기록을 서버로 자동 전송하지 않습니다.
+현재 Worker·D1을 웹에서 그대로 유지합니다. 앱의 초기 버전은 **기기 내 저장 방식**이며 계정 로그인·서버 동기화는 아직 구현하지 않았습니다. 앱은 학습 기록을 서버로 자동 전송하지 않습니다.
 
 기존 `/api/progress`는 Sites가 주입하는 `oai-authenticated-user-id`와 동일 출처 검증에 의존합니다. Flutter가 임의로 이 헤더를 보내거나 웹 인증 검사를 제거하는 방식으로 연결하면 안 됩니다. 앱 동기화를 추가할 때는 먼저 Sites의 지원 범위를 확인하고, 검증 가능한 모바일 로그인·토큰 수명·철회·사용자 ID 매핑·충돌 처리·계정 삭제를 설계해야 합니다. 기존 사용자 계정에 안전하게 매핑할 수 있는지도 확인합니다. 별도 API가 필요하더라도 기존 데이터베이스에 대한 접근은 검증된 서버 계층을 거쳐야 합니다.
 
@@ -81,7 +81,7 @@ flutter build ios --simulator --debug --no-codesign
 기존 Sites 배포는 웹사이트 배포입니다. Flutter 설치 앱의 업데이트는 별도로 빌드하고 각 스토어에 제출합니다.
 
 
-## Google Play 내부 테스트용 서명 빌드
+## 로컬 서명 APK 및 향후 스토어 제출 참고
 
 무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 현재 버전은 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. 기본 런처 아이콘은 임시이므로 정식 공개 전 별도 확정이 필요합니다.
 
@@ -92,7 +92,7 @@ npm run mobile:content
 python3 scripts/android-release.py
 ```
 
-Cloudflare 직접 다운로드용 APK는 `python3 scripts/android-release.py --format apk`로 빌드합니다. 같은 업로드 키를 사용하고 Android `apksigner`로 서명을 확인합니다. 이 파일은 Play App Signing의 배포 키로 다시 서명된 스토어 버전과 서명이 다르므로 설치 경로를 바꿀 때 기존 앱을 삭제해야 합니다. 학습 기록을 먼저 JSON으로 백업합니다. Play 자동 보호를 변조하거나 해제하지 않으며 앱 원본을 정상 릴리스 빌드합니다.
+현재 로컬 서명 APK는 루트에서 `npm run mobile:apk`로 빌드합니다. 키가 없으면 새로 만들지 않습니다. `npm run mobile:apk:check`로 실제 번들의 문항·이미지 무결성을 검사합니다. 웹 다운로드와 스토어는 갱신하지 않습니다. 같은 업로드 키를 사용하고 Android `apksigner`로 서명을 확인합니다. 이 파일은 Play App Signing의 배포 키로 다시 서명된 스토어 버전과 서명이 다르므로 설치 경로를 바꿀 때 기존 앱을 삭제해야 합니다. 학습 기록을 먼저 JSON으로 백업합니다. Play 자동 보호를 변조하거나 해제하지 않으며 앱 원본을 정상 릴리스 빌드합니다.
 
 이 도구는 macOS 로그인 키체인의 서비스 `Smart Gichul Android upload signing`, 계정 `kr.smartgichul.app`에 업로드 키와 암호를 보관합니다. 기존 항목을 덮어쓰지 않으며, 읽기 오류 시 새 키를 만들지 않습니다. 최초 생성 후 키체인에서 다시 읽어 검증하고, 이후 빌드는 같은 키를 사용합니다. 키체인 접근 권한이 필요하며 이 Mac을 교체하기 전에 키체인의 해당 항목을 안전한 별도 보관소로 이전해야 합니다. 인증 값을 대화·로그·Git에 붙여 넣지 않습니다.
 
