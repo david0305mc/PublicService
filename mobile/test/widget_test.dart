@@ -66,7 +66,7 @@ void main() {
       final c = await StudyController.load(MemoryStorage(), bank);
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
-      expect(find.text('공:부'), findsOneWidget);
+      expect(find.text('스마트 기출'), findsOneWidget);
       await tester.tap(find.text('문제 고르기'));
       await tester.pumpAndSettle();
       expect(find.text('한 문제씩, 확실하게'), findsOneWidget);

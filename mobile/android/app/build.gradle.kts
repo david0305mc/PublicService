@@ -4,8 +4,21 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Passwords are supplied only in the build process environment, never in source.
+val uploadStore = providers.environmentVariable("SMART_GICHUL_UPLOAD_STORE").orNull
+val uploadPassword = providers.environmentVariable("SMART_GICHUL_UPLOAD_PASSWORD").orNull
+val uploadAlias = providers.environmentVariable("SMART_GICHUL_UPLOAD_ALIAS").orElse("upload").get()
+val hasUploadSigning = !uploadStore.isNullOrBlank() && !uploadPassword.isNullOrBlank()
+
+// Debug builds remain usable without store credentials; release builds fail closed.
+gradle.taskGraph.whenReady {
+    if (allTasks.any { it.project == project && it.name.contains("Release") } && !hasUploadSigning) {
+        throw GradleException("Release signing is missing. Use scripts/android-release.py or provide SMART_GICHUL_UPLOAD_STORE and SMART_GICHUL_UPLOAD_PASSWORD.")
+    }
+}
+
 android {
-    namespace = "kr.gongbu.gongbu_mobile"
+    namespace = "kr.smartgichul.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +28,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "kr.gongbu.gongbu_mobile"
+        applicationId = "kr.smartgichul.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -29,11 +41,20 @@ android {
         versionName = flutter.versionName
     }
 
+    if (hasUploadSigning) {
+        signingConfigs {
+            create("upload") {
+                storeFile = file(uploadStore!!)
+                storePassword = uploadPassword
+                keyAlias = uploadAlias
+                keyPassword = uploadPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Configure the owner's upload key before store submission.
-            // Never silently sign a production build with the debug key.
-            signingConfig = null
+            signingConfig = if (hasUploadSigning) signingConfigs.getByName("upload") else null
         }
     }
 }

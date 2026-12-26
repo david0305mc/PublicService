@@ -37,7 +37,7 @@ Map<String, dynamic> parseState(String value) {
       raw['progress'] is! Map ||
       raw['attempts'] is! List ||
       raw['bookmarks'] is! List) {
-    throw const FormatException('공:부 학습 백업 형식이 아닙니다.');
+    throw const FormatException('스마트 기출 학습 백업 형식이 아닙니다.');
   }
   final date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
   for (final item in (raw['progress'] as Map).entries) {

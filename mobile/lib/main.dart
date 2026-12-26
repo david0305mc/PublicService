@@ -25,7 +25,7 @@ class GongbuApp extends StatelessWidget {
   final StudyController? controller;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: '공:부',
+    title: '스마트 기출',
     debugShowCheckedModeBanner: false,
     locale: const Locale('ko'),
     supportedLocales: const [Locale('ko')],
@@ -92,7 +92,7 @@ class _BootstrapState extends State<Bootstrap> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
-                  '공:부',
+                  '스마트 기출',
                   style: TextStyle(
                     fontSize: 40,
                     fontWeight: FontWeight.w800,
@@ -237,9 +237,17 @@ class _HomeState extends State<Home> {
           children: [
             Icon(Icons.menu_book_rounded, color: pine),
             SizedBox(width: 10),
-            Text(
-              '공:부',
-              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -1),
+            Flexible(
+              child: Text(
+                '스마트 기출',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1,
+                ),
+              ),
             ),
           ],
         ),
@@ -688,7 +696,7 @@ class _HomeState extends State<Home> {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path, mimeType: 'application/json')],
-          subject: '공:부 학습 기록 백업',
+          subject: '스마트 기출 학습 기록 백업',
           sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
         ),
       );
@@ -705,7 +713,7 @@ class _HomeState extends State<Home> {
       final file = await openFile(
         acceptedTypeGroups: [
           const XTypeGroup(
-            label: '공:부 백업 JSON',
+            label: '스마트 기출 백업 JSON',
             extensions: ['json'],
             uniformTypeIdentifiers: ['public.json'],
           ),
@@ -960,7 +968,7 @@ class _HomeState extends State<Home> {
             ),
             const SizedBox(height: 8),
             const Text(
-              '공:부는 정부 기관의 공식 앱이 아닙니다.\n기출 원문·공식 최종정답과 자체 해설을 구분합니다. 자체 해설은 전문 감수 완료를 뜻하지 않습니다.\n일부 문자 전사 문항은 표·그림 확인에 공식 원본이 필요합니다. 원본 링크는 온라인에서 열립니다.\n한능검 자료의 상업 이용 권한 확인은 미완료입니다.',
+              '스마트 기출은 정부 기관의 공식 앱이 아닙니다.\n기출 원문·공식 최종정답과 자체 해설을 구분합니다. 자체 해설은 전문 감수 완료를 뜻하지 않습니다.\n일부 문자 전사 문항은 표·그림 확인에 공식 원본이 필요합니다. 원본 링크는 온라인에서 열립니다.\n한능검 자료의 상업 이용 권한 확인은 미완료입니다.',
               style: TextStyle(height: 1.8),
             ),
             const SizedBox(height: 12),
@@ -1191,7 +1199,7 @@ class _ReaderState extends State<Reader> {
                   Text(
                     q.official
                         ? '공식 기출 · ${q.label}'
-                        : '공:부 자체 예제 · 실제 기출이 아닙니다',
+                        : '스마트 기출 자체 예제 · 실제 기출이 아닙니다',
                     style: const TextStyle(
                       color: pine,
                       fontWeight: FontWeight.w700,
@@ -1321,7 +1329,7 @@ class _ReaderState extends State<Reader> {
                             ),
                             const Divider(height: 30),
                             const Text(
-                              '공:부 자체 해설',
+                              '스마트 기출 자체 해설',
                               style: TextStyle(fontWeight: FontWeight.w700),
                             ),
                             const SizedBox(height: 8),
@@ -1383,7 +1391,7 @@ class _ReaderState extends State<Reader> {
                   ],
                   const SizedBox(height: 20),
                   Text(
-                    '출처: ${q.data['source'] ?? '공:부'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
+                    '출처: ${q.data['source'] ?? '스마트 기출'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
                     style: const TextStyle(fontSize: 12),
                   ),
                   Wrap(

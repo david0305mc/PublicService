@@ -1,4 +1,4 @@
-# 공:부 Flutter 앱
+# 스마트 기출 Flutter 앱
 
 기존 웹과 **같은 Git 저장소**의 `mobile/`에서 Android·iOS 앱을 개발합니다. 웹 소스는 루트에 유지하고 앱 화면·저장소는 Dart로 구현합니다. WebView 앱이 아니며 문항의 HTML/MathML은 Flutter 위젯으로 표시합니다.
 
@@ -69,9 +69,33 @@ flutter build ios --simulator --debug --no-codesign
 - 웹의 시간제 모의고사, 필기·형광펜, 순공 타이머 등은 아직 Flutter에 이식하지 않았습니다.
 - Android·iOS 실기기의 비행기 모드·강제 종료·버전 업데이트·백업 파일 선택/공유·접근성 검증이 필요합니다.
 - 전 문항 수식·도면의 모바일 시각 검수와 자체 해설 전문 감수는 별개이며 완료하지 않았습니다.
-- 현재 앱 식별자는 Android `kr.gongbu.gongbu_mobile`, iOS `kr.gongbu.gongbuMobile`입니다. 스토어 등록 전에 소유자가 최종 식별자를 확정합니다.
+- Android 표시 이름은 `스마트 기출`, Application ID·namespace는 소유자가 확정한 `kr.smartgichul.app`입니다. iOS 표시 이름도 같으며 기존 Bundle ID `kr.gongbu.gongbuMobile`은 유지합니다.
 - 정식 아이콘·스플래시·개인정보처리방침·지원 URL·스크린샷·연령 등급·콘텐츠 이용 권한 검토를 준비합니다. 현재 기본 Flutter 런처 아이콘은 출시용이 아닙니다.
 - 한능검 자료의 상업 이용 권한은 미확인 상태입니다. 무료/유료 배포 범위에 대한 확인 없이 상업 이용 가능으로 표시하지 않습니다.
-- Google Play 업로드 키·Apple 개발자 팀·서명·스토어 계정 설정과 심사는 아직 진행하지 않았습니다. 테스트 APK·시뮬레이터 앱은 스토어 제출물이 아닙니다.
+- Google Play 제출용 AAB는 아래 서명 빌드 절차로 준비합니다. Play Console 실제 업로드·출시 상태는 콘솔에서 별도로 확인합니다. Apple 개발자 팀·스토어 서명·심사는 아직 진행하지 않았습니다. 테스트 APK·시뮬레이터 앱은 스토어 제출물이 아닙니다.
 
 기존 Sites 배포는 웹사이트 배포입니다. Flutter 설치 앱의 업데이트는 별도로 빌드하고 각 스토어에 제출합니다.
+
+
+## Google Play 내부 테스트용 서명 빌드
+
+무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 현재 버전은 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. 기본 런처 아이콘은 임시이므로 정식 공개 전 별도 확정이 필요합니다.
+
+macOS에서는 저장소 루트에서 Flutter SDK를 PATH에 넣고 JDK 17의 `JAVA_HOME`, Android SDK 경로를 설정한 뒤 실행합니다.
+
+```sh
+npm run mobile:content
+python3 scripts/android-release.py
+```
+
+이 도구는 macOS 로그인 키체인의 서비스 `Smart Gichul Android upload signing`, 계정 `kr.smartgichul.app`에 업로드 키와 암호를 보관합니다. 기존 항목을 덮어쓰지 않으며, 읽기 오류 시 새 키를 만들지 않습니다. 최초 생성 후 키체인에서 다시 읽어 검증하고, 이후 빌드는 같은 키를 사용합니다. 키체인 접근 권한이 필요하며 이 Mac을 교체하기 전에 키체인의 해당 항목을 안전한 별도 보관소로 이전해야 합니다. 인증 값을 대화·로그·Git에 붙여 넣지 않습니다.
+
+Gradle용 키 파일은 `.deployment/play/signing-*/`에 소유자만 읽는 임시 파일로 만들고 작업 종료 시 정리합니다. 암호는 자식 프로세스 환경으로만 전달하며 `key.properties`에 쓰지 않습니다. 공개 업로드 인증서는 `.deployment/play/upload-certificate.pem`, 결과물은 `mobile/build/app/outputs/bundle/release/app-release.aab`입니다. 빌드 후 JDK `jarsigner`로 AAB 서명을 확인합니다. 사용자 학습 기록은 포함하지 않습니다.
+
+다른 OS·CI에서는 보안 저장소에서 아래 환경변수를 주입한 뒤 `mobile/`에서 `flutter build appbundle --release`를 실행할 수 있습니다.
+
+- `SMART_GICHUL_UPLOAD_STORE`: PKCS12 업로드 키 저장소의 절대 경로
+- `SMART_GICHUL_UPLOAD_PASSWORD`: 키 저장소·개인 키 암호
+- `SMART_GICHUL_UPLOAD_ALIAS`: 선택 사항, 기본값 `upload`
+
+업로드 서명이 없으면 릴리스 빌드는 실패하며 디버그 키로 대체하지 않습니다. Play App Signing의 배포 서명 키와 이 로컬 업로드 키는 별도로 관리합니다. App ID 변경으로 기존 개발용 패키지와 별도로 설치되므로, 기존 개발용 앱의 기록은 JSON 백업으로 옮깁니다.

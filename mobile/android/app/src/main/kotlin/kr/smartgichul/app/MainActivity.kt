@@ -1,4 +1,4 @@
-package kr.gongbu.gongbu_mobile
+package kr.smartgichul.app
 
 import io.flutter.embedding.android.FlutterActivity
 

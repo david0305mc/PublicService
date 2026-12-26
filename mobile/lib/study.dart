@@ -30,7 +30,7 @@ class Question {
   bool get official => data['kind'] == 'official';
   String get label => official
       ? '${data['examName']} · $year년 · ${data['number']}번'
-      : '공:부 자체 예제';
+      : '스마트 기출 자체 예제';
 }
 
 class QuestionBank {
