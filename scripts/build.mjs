@@ -16,7 +16,7 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 execFileSync(process.execPath,['scripts/generate-content.mjs','--check'],{cwd:root,stdio:'inherit'});
 const modules=await runtimeFiles(new URL('../',import.meta.url));
-for(const file of ['index.html','admin.html','coverage.html','favicon.svg',...modules.map(p=>p.slice(1))]){
+for(const file of ['index.html','admin.html','coverage.html','download.html','download-admin.html','favicon.svg',...modules.map(p=>p.slice(1))]){
   await mkdir(path.dirname(path.join(output,file)),{recursive:true});await cp(path.join(root,file),path.join(output,file));
 }
 for(const chunk of contentManifest.chunks){
@@ -32,6 +32,8 @@ for(const page of ['index.html','admin.html']){
 }
 await mkdir(path.join(dist,'server'),{recursive:true});
 await cp(path.join(root,'worker.js'),path.join(dist,'server/index.js'));
+await mkdir(path.join(dist,'server/src'),{recursive:true});
+for(const file of ['android-release.js','download-server.js'])await cp(path.join(root,'src',file),path.join(dist,'server/src',file));
 await cp(path.join(root,'drizzle'),path.join(dist,'server/drizzle'),{recursive:true});
 await mkdir(path.join(dist,'server/.openai'),{recursive:true});
 await cp(path.join(root,'.openai/hosting.json'),path.join(dist,'server/.openai/hosting.json'));
@@ -41,7 +43,7 @@ const catalog=path.join(output,'catalog');await mkdir(catalog,{recursive:true});
 const records=QUESTIONS;
 for(let page=0;page<contentManifest.chunks.length;page++)await writeFile(path.join(catalog,page+'.json'),JSON.stringify({chunk:contentManifest.chunks[page].path}));
 await writeFile(path.join(catalog,'index.json'),JSON.stringify({version:contentManifest.version,pages:contentManifest.chunks.length}));
-const files=['/','/favicon.svg',...modules.filter(file=>!['/src/admin.js','/src/admin.css','/src/importer.js','/src/coverage.js'].includes(file)),...contentManifest.chunks.map(c=>c.path),...images.map(image=>'/'+image.path)];
+const files=['/','/favicon.svg',...modules.filter(file=>!['/src/admin.js','/src/admin.css','/src/importer.js','/src/coverage.js','/src/download-admin.js'].includes(file)),...contentManifest.chunks.map(c=>c.path),...images.map(image=>'/'+image.path)];
 await writeFile(path.join(output,'offline-manifest.json'),JSON.stringify(files));
 const hash=createHash('sha256');for(const file of files)hash.update(await readFile(path.join(output,file==='/'?'index.html':file)));
 const sw=await readFile(path.join(root,'sw.js'),'utf8');

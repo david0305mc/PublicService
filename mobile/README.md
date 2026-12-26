@@ -88,6 +88,8 @@ npm run mobile:content
 python3 scripts/android-release.py
 ```
 
+Cloudflare 직접 다운로드용 APK는 `python3 scripts/android-release.py --format apk`로 빌드합니다. 같은 업로드 키를 사용하고 Android `apksigner`로 서명을 확인합니다. 이 파일은 Play App Signing의 배포 키로 다시 서명된 스토어 버전과 서명이 다르므로 설치 경로를 바꿀 때 기존 앱을 삭제해야 합니다. 학습 기록을 먼저 JSON으로 백업합니다. Play 자동 보호를 변조하거나 해제하지 않으며 앱 원본을 정상 릴리스 빌드합니다.
+
 이 도구는 macOS 로그인 키체인의 서비스 `Smart Gichul Android upload signing`, 계정 `kr.smartgichul.app`에 업로드 키와 암호를 보관합니다. 기존 항목을 덮어쓰지 않으며, 읽기 오류 시 새 키를 만들지 않습니다. 최초 생성 후 키체인에서 다시 읽어 검증하고, 이후 빌드는 같은 키를 사용합니다. 키체인 접근 권한이 필요하며 이 Mac을 교체하기 전에 키체인의 해당 항목을 안전한 별도 보관소로 이전해야 합니다. 인증 값을 대화·로그·Git에 붙여 넣지 않습니다.
 
 Gradle용 키 파일은 `.deployment/play/signing-*/`에 소유자만 읽는 임시 파일로 만들고 작업 종료 시 정리합니다. 암호는 자식 프로세스 환경으로만 전달하며 `key.properties`에 쓰지 않습니다. 공개 업로드 인증서는 `.deployment/play/upload-certificate.pem`, 결과물은 `mobile/build/app/outputs/bundle/release/app-release.aab`입니다. 빌드 후 JDK `jarsigner`로 AAB 서명을 확인합니다. 사용자 학습 기록은 포함하지 않습니다.

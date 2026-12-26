@@ -45,4 +45,9 @@ for(let i=0;i<catalog.pages;i++)assert.equal(JSON.parse(await readFile(new URL('
 assert.equal(await readFile(new URL('worker.js',root),'utf8'),await readFile(new URL('dist/server/index.js',root),'utf8'));
 for(const f of await readdir(new URL('drizzle/',root)))assert.equal(await readFile(new URL('drizzle/'+f,root),'utf8'),await readFile(new URL('dist/server/drizzle/'+f,root),'utf8'));
 const hosting=JSON.parse(await readFile(new URL('.openai/hosting.json',root),'utf8'));assert.equal(hosting.d1,'DB');assert.equal(hosting.static,undefined);
+assert.equal(hosting.r2,'DOWNLOADS');
+for(const f of ['android-release.js','download-server.js'])assert.equal(await readFile(new URL('src/'+f,root),'utf8'),await readFile(new URL('dist/server/src/'+f,root),'utf8'));
+for(const f of ['download.html','download-admin.html'])assert.equal(await readFile(new URL(f,root),'utf8'),await readFile(new URL(f,client),'utf8'));
+assert.ok(!files.includes('src/download-server.js'));
+assert.ok(!cache.includes('/src/download-admin.js'));
 console.log(`배포 검사 완료: ${bank.size}개 ID·본문·보기·정답·도면·해설 보존, ${catalog.pages}개 분리 파일 무결성, 초기 로드 0개, D1·원본 제외 확인`);

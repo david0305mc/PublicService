@@ -70,6 +70,7 @@ def existing_key(api):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--initialize-key", action="store_true", help="Create or verify the Keychain entry without building.")
+    parser.add_argument("--format", choices=["appbundle", "apk"], default="appbundle", help="Build a Play bundle or a directly installable APK.")
     args = parser.parse_args()
     java_home = os.environ.get("JAVA_HOME")
     keytool = str(Path(java_home) / "bin/keytool") if java_home else shutil.which("keytool")
@@ -126,12 +127,21 @@ def main():
         ], env=environment, check=True)
         if args.initialize_key:
             return
-        subprocess.run([flutter, "build", "appbundle", "--release"], cwd=ROOT / "mobile", env=environment, check=True)
-        bundle = ROOT / "mobile/build/app/outputs/bundle/release/app-release.aab"
-        verification = subprocess.run([jarsigner, "-verify", str(bundle)], capture_output=True, text=True, check=True)
-        if "jar verified." not in verification.stdout:
-            raise RuntimeError("The bundle signature was not verified.")
-        print(f"Verified signed app bundle: {bundle}", flush=True)
+        subprocess.run([flutter, "build", args.format, "--release"], cwd=ROOT / "mobile", env=environment, check=True)
+        if args.format == "appbundle":
+            artifact = ROOT / "mobile/build/app/outputs/bundle/release/app-release.aab"
+            verification = subprocess.run([jarsigner, "-verify", str(artifact)], capture_output=True, text=True, check=True)
+            if "jar verified." not in verification.stdout:
+                raise RuntimeError("The bundle signature was not verified.")
+        else:
+            artifact = ROOT / "mobile/build/app/outputs/flutter-apk/app-release.apk"
+            tools = Path(os.environ.get("ANDROID_HOME", os.environ.get("ANDROID_SDK_ROOT", ""))) / "build-tools"
+            signers = sorted(tools.glob("*/apksigner"), key=lambda p: tuple(int(x) for x in p.parent.name.split(".") if x.isdigit()))
+            apksigner = str(signers[-1]) if signers else shutil.which("apksigner")
+            if not apksigner:
+                raise RuntimeError("Set ANDROID_HOME or put apksigner on PATH to verify the APK.")
+            subprocess.run([apksigner, "verify", str(artifact)], env=environment, check=True)
+        print(f"Verified signed Android artifact: {artifact}", flush=True)
 
 
 if __name__ == "__main__":

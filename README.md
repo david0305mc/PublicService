@@ -101,3 +101,18 @@ GitHub `origin`은 PublicService 저장소를 유지합니다. Sites 소스는 �
 일반토목 응용역학개론·토목설계는 국가직/지방직2022~2026 각200문항(합계400)을 수록한다. 2023 국가직·2022 국가/지방직 공식 첨부의 직접 주소404는 정상 브라우저 다운로드로 해결했다. `npm run intake:browser`는 보관한 공식 ZIP의 출처·해시를 확인하고 기존 수집 목록과 합친다. 수집 원본·문항 후보·학습 등록은 별도이며 미검토 자료를 자동 발행하지 않는다.
 
 2017년 이후 누락 회차는 [EXPANSION.md](EXPANSION.md)의 시행처별 수록 범위를 기준으로 보충한다. 공식 원본에서 추가 확인한 27과목의 이름과 정답표 근거는 `data/expansion/observed-subjects.json`에 보관하며, 과목 등록과 문항 학습 등록을 구분한다. 출제 당시 기준 확인이 필요한 자료는 등록 보류로 남긴다. 자동 지속 작업은 사용자 요청으로 삭제했으며, 앞으로는 요청한 작업 단위로 진행한다.
+
+
+## 스마트 기출 Android 다운로드
+
+기존 Cloudflare Sites의 `/download`에서 직접 설치용 Android APK를 공개합니다. 다운로드에는 로그인이 필요하지 않습니다. 파일은 소스나 정적 빌드에 넣지 않고 `.openai/hosting.json`의 `DOWNLOADS` R2 바인딩으로 저장·스트리밍합니다.
+
+- 공개 페이지: `/download`
+- 공개 상태: `GET /api/android-release`
+- 버전 고정 APK: `/downloads/smart-gichul-0.1.0.apk` (GET·HEAD·단일 Range·ETag 지원)
+- 관리자 등록 화면: `/download-admin`
+- 등록 API: `POST /api/admin/android-release` (기존 Sites 관리자 신원·이메일, 동일 출처, APK MIME·정확한 파일 크기 필요)
+
+릴리스 메타데이터는 `src/android-release.js`에 고정합니다. 키·암호·학습 기록은 포함하지 않습니다. `python3 scripts/android-release.py --format apk`로 직접 설치용 APK를 빌드하고 Android 서명을 검증한 뒤 크기·SHA-256·공개 인증서 지문을 확인합니다. 검증된 파일을 관리자 화면에서 선택하면 브라우저 SHA-256과 R2 체크섬으로 검증하며, 이미 등록된 버전은 덮어쓰지 않습니다. 새 버전은 파일명·객체 키·메타데이터를 함께 갱신합니다. 관리자 UI의 접근 제어와 별도로 서버가 모든 업로드를 검증합니다.
+
+직접 배포 APK는 개발자 업로드 키로 서명됩니다. Play App Signing 키와 다르므로 Play 스토어 버전으로 옮길 때 기존 앱을 삭제해야 합니다. 사용자에게 먼저 JSON 학습 기록 백업을 안내합니다. 실제 Android 기기의 설치·실행 확인은 서명·다운로드 검증과 구분합니다.

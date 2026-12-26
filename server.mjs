@@ -17,12 +17,13 @@ const imageFiles=new Set((await approvedImages()).map(image=>'/'+image.path));
 const pdfFiles=new Set(QUESTIONS.flatMap(q=>[q.questionPdf,q.answerPdf]).filter(Boolean).map(url=>url.split('#')[0]).filter(url=>/^\/exams\/[a-z0-9-]+\.pdf$/.test(url)));
 const modules=await runtimeFiles(new URL('./',import.meta.url));
 const chunkFiles=new Set(contentManifest.chunks.map(c=>c.path));
-const appFiles=new Set(['/','/index.html','/admin.html','/coverage.html','/favicon.svg',...modules]);
-const files=['/','/favicon.svg',...modules.filter(file=>!['/src/admin.js','/src/admin.css','/src/importer.js','/src/coverage.js'].includes(file)),...chunkFiles,...imageFiles];
+const appFiles=new Set(['/','/index.html','/admin.html','/coverage.html','/download.html','/download-admin.html','/favicon.svg',...modules]);
+const files=['/','/favicon.svg',...modules.filter(file=>!['/src/admin.js','/src/admin.css','/src/importer.js','/src/coverage.js','/src/download-admin.js'].includes(file)),...chunkFiles,...imageFiles];
 const vendors={'/vendor/pdf.min.mjs':'build/pdf.min.mjs','/vendor/pdf.worker.min.mjs':'build/pdf.worker.min.mjs','/vendor/LICENSE':'LICENSE'};
 const server=http.createServer(async(req,res)=>{
   try{
-    const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const requested=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const pathname=({'/download':'/download.html','/download-admin':'/download-admin.html'})[requested]||requested;
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
     let body,extension=path.extname(pathname);
     if(pathname==='/offline-manifest.json')body=JSON.stringify(files);

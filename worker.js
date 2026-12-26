@@ -1,3 +1,5 @@
+import {androidDownloads} from './src/download-server.js';
+
 function response(body, status = 200) {
   return Response.json(body, {status, headers:{'Cache-Control':'private, no-store'}});
 }
@@ -130,6 +132,9 @@ async function library(request,env,url,owner) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/downloads/') || ['/api/android-release','/api/admin/android-release'].includes(url.pathname)) {
+      return androidDownloads(request, env);
+    }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const owner = request.headers.get('oai-authenticated-user-id');
     if (url.pathname!=='/api/progress') return library(request,env,url,owner);
