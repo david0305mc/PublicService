@@ -92,7 +92,9 @@ def build():
                 sourceMemberSha256=image['sourceMemberSha256'], crop=image['cropPixels'],
                 sourceType='pdf-source-crop' if paper.get('sourceFormat')=='pdf' else paper.get('sourceFormat','hwpx')+'-embedded-image', placements=image['placements'],
                 reviewedBy='Codex · 원본 픽셀 대조 및 도면 확인', reviewedAt=paper.get('checkedAt','2026-12-25'),
-                reviewScope='source-image-and-placement', lossless=True, resized=False, **({k:image[k] for k in ('pdfClip','pdfPage','pdfScale','kind')} if paper.get('sourceFormat')=='pdf' else {})))
+                reviewScope='source-image-and-placement', lossless=True, resized=False,
+                **({k:image[k] for k in ('excludedSourceRegions','exclusionReview')} if image.get('excludedSourceRegions') else {}),
+                **({k:image[k] for k in ('pdfClip','pdfPage','pdfScale','kind')} if paper.get('sourceFormat')=='pdf' else {})))
         for source in staged['questions']:
             number = source['number']
             solution = explanations[number - 1]
@@ -130,7 +132,7 @@ def build():
                     if token['type']!='text':break
                     prefix.append(token)
                 value=''.join(t['text'] for t in prefix)
-                match=re.match(r'^\s*'+(str(number)+r'\.' if option is None else '[①②③④]')+r'\s*',value)
+                match=re.match(r'^\s*'+(r'(?:문\s*)?'+str(number)+r'\.' if option is None else '[①②③④]')+r'\s*',value)
                 if match:
                     remaining=match.end()
                     for token in prefix:

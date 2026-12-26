@@ -1,0 +1,908 @@
+{
+  "local-2022-civil": [
+    {
+      "number": 1,
+      "answer": 4,
+      "unit": "옹벽 · 전도 안정",
+      "summary": "평상시 전도 안전율은 저항모멘트/전도모멘트로 계산하며 기준값은2.0이다. 따라서④이다.",
+      "formula": "FS_OT=ΣM_R/ΣM_O≥2.0",
+      "symbols": "M_R: 전도를 막는 모멘트, M_O: 토압 등이 발생시키는 전도모멘트, 안전율은 무차원",
+      "steps": [
+        "옹벽 앞굽 등을 기준으로 전도 방향 모멘트와 이를 막는 모멘트를 구분한다.",
+        "KDS 14 20 74:2021 4.1.1.2(3)은 저항모멘트가 전도모멘트의2.0배 이상일 것을 요구한다.",
+        "문제는 평상시 전도 기준값을 묻고 있으므로2.0을 고른다."
+      ],
+      "choiceNotes": [
+        "3.5는 이 조항의 평상시 전도 기준값이 아니다.",
+        "3.0을 요구하는 항목으로 바꾸어 외우지 않는다.",
+        "2.5가 아니라2.0이다.",
+        "정답이다. 저항/전도의 기준 비는2.0이다."
+      ],
+      "memory": "전도는 모멘트 비, 활동은 수평력 비이다.",
+      "mistake": "평상시 전도와 활동·지진시 안전율을 혼동하지 않는다.",
+      "fast": "기준의2.0배를 안전율2.0으로 읽는다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 4
+        },
+        {
+          "type": "official-design-standard",
+          "title": "KDS 14 20 74:2021 4.1.1.2(3)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2074:2021-02-18",
+          "edition": "2021-02-18",
+          "clause": "4.1.1.2(3)",
+          "docContSeq": [
+            "1101236"
+          ],
+          "responseSha256": "5db73825ff144d4551fa54b21e8490e1ca6224142ecabedecc17a257625e7ea1",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "answer": 3,
+      "unit": "콘크리트 슬래브 · 하중 전달",
+      "summary": "1방향 슬래브는 주로 짧은 경간 방향으로 하중을 전달하므로 주철근도 단변 방향이다. 장변 방향에만 배근한다는③이 틀리다.",
+      "formula": "주철근 방향=주 휨모멘트/짧은 경간 방향",
+      "symbols": "단변·장변은 지지되는 판의 경간 방향",
+      "steps": [
+        "1방향 판은 주로 한 방향으로 휘며 짧은 경간 쪽으로 하중을 전달한다.",
+        "주철근은 주 휨인장이 생기는 방향에, 배력철근은 이에 직각으로 배치한다.",
+        "2방향 판은 두 방향의 휨저항을 이용한다. 따라서③의 배근 방향이 틀리다."
+      ],
+      "choiceNotes": [
+        "두 방향 주철근으로 하중을 전달하는2방향 슬래브의 설명이다.",
+        "배력철근은 주철근에 직각으로 배치해 응력 분산과 수축·온도 영향 등에 대응한다.",
+        "정답이다. 1방향 슬래브의 주철근은 장변에만 놓는 것이 아니다.",
+        "경간 비는 일방향/이방향 거동을 구별하는 주요 조건이다."
+      ],
+      "memory": "주 휨은 짧은 경간 방향이다.",
+      "mistake": "철근의 길이와 장변 방향을 혼동하지 않는다.",
+      "fast": "장변만이라는 단정이 반대이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "answer": 3,
+      "unit": "콘크리트 보 · 전단 보강",
+      "summary": "폐합 스터럽의 구속은 콘크리트의 연성을 개선하는 작용이 있다. 압축강도와 연성을 감소시킨다고 한③이 틀리다.",
+      "formula": "V_n=V_c+V_s",
+      "symbols": "V_n: 공칭전단강도, V_c: 콘크리트 기여, V_s: 전단철근 기여",
+      "steps": [
+        "경사균열을 가로지르는 전단철근은 균열면에서 인장력을 전달한다.",
+        "스터럽은 주철근과 콘크리트 코어를 구속하고 취성적인 전단파괴의 위험을 줄인다.",
+        "구속으로 강도·연성을 감소시킨다는 설명은 효과의 방향이 반대이다."
+      ],
+      "choiceNotes": [
+        "전단철근이 인장력을 부담하여 전단강도에 기여한다.",
+        "균열을 횡단해 힘을 전달하는 배치가 중요하다.",
+        "정답이다. 폐합 구속의 효과를 감소로 서술한 부분이 틀렸다.",
+        "적절한 전단 보강은 갑작스러운 전단파괴를 억제하고 변형능력을 확보하는 데 기여한다."
+      ],
+      "memory": "스터럽은 균열을 가로질러 묶는다.",
+      "mistake": "단순히 철근량을 늘리기보다 균열을 가로지르는 배치를 떠올린다.",
+      "fast": "구속과 연성 감소의 연결을 점검한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "answer": 1,
+      "unit": "프리스트레스 · 시간적 손실",
+      "summary": "도입 후 시간이 경과하면서 누적되는 콘크리트 크리프가①이다. 정착·탄성수축·마찰은 주로 도입 과정의 즉시 손실로 분류한다.",
+      "formula": "ε_cr(t) 증가 → 긴장재 변형/응력 감소",
+      "symbols": "크리프: 일정 응력 아래 시간 의존 변형",
+      "steps": [
+        "긴장·정착 시점에 생기는 손실과 도입 후 장기간 발생하는 손실을 구분한다.",
+        "콘크리트 크리프·건조수축 및 긴장재 릴랙세이션은 시간의 영향을 받는다.",
+        "보기에서 이 분류에 해당하는 것은 크리프이다."
+      ],
+      "choiceNotes": [
+        "정답이다. 장기간 지속 응력 아래 콘크리트 변형이 증가한다.",
+        "정착장치의 활동은 정착 시 긴장재가 되밀리는 즉시 손실이다.",
+        "문제의 분류에서 탄성수축은 도입 과정의 즉시 손실이다.",
+        "덕트 마찰은 긴장력을 전달하는 과정에서 발생한다."
+      ],
+      "memory": "시간 손실은 크리프·건조수축·릴랙세이션이다.",
+      "mistake": "도입 후에도 영향을 준다는 말과 시간적 손실의 분류를 혼동하지 않는다.",
+      "fast": "크리프의 정의에 시간이 들어간다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "answer": 2,
+      "unit": "프리스트레스 · 해석 개념",
+      "summary": "프리스트레스트 콘크리트의 기본 해석 개념은 균등질보·내력모멘트·하중평형이다. 공액보는 처짐 해석 기법이므로②이다.",
+      "formula": "하중평형: 외력의 일부를 긴장재 등가하중으로 상쇄",
+      "symbols": "공액보: 휨모멘트/EI를 가상 보의 하중으로 쓰는 처짐 해석 도구",
+      "steps": [
+        "균등질보 관점에서는 축압축과 편심에 의한 응력을 조합한다.",
+        "내력모멘트 관점에서는 콘크리트 압축력과 긴장재 인장력이 이루는 내력쌍을 본다.",
+        "하중평형 관점에서는 곡선 긴장재가 주는 등가하중을 이용한다. 공액보법은 별도의 변형 해석법이다."
+      ],
+      "choiceNotes": [
+        "프리스트레스 해석의 기본 관점 중 하나이다.",
+        "정답이다. 공액보법을 기본3개념과 구별한다.",
+        "내력의 우력으로 휨저항을 설명하는 관점이다.",
+        "긴장재의 등가하중으로 외부하중을 평형시키는 관점이다."
+      ],
+      "memory": "균등질·내력모멘트·하중평형을 묶는다.",
+      "mistake": "해석에 사용할 수 있는 방법과 기본 개념의 이름을 구별한다.",
+      "fast": "공액보는 처짐에 연결된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "answer": 3,
+      "unit": "강구조 · 설계압축강도",
+      "summary": "설계강도는 주어진 저항계수를 공칭강도에 곱한 값이다. 0.90×100=90 kN으로③이다.",
+      "formula": "φ_c P_n=0.90×100=90 kN",
+      "symbols": "P_n=100 kN: 공칭압축강도, φ_c=0.90: 문제에 주어진 무차원 계수",
+      "steps": [
+        "하중저항계수 설계에서 설계강도는 공칭강도에 저항계수를 곱한다.",
+        "문제에서 계수를 직접0.90으로 정했으므로 다른 부재의 계수로 바꾸지 않는다.",
+        "0.90×100=90 kN이다."
+      ],
+      "choiceNotes": [
+        "65 kN은 주어진0.90을 곱한 값이 아니다.",
+        "70 kN 역시 문제의 계수와 다르다.",
+        "정답이다. 100의90%이다.",
+        "100 kN은 계수를 적용하기 전 공칭강도이다."
+      ],
+      "memory": "설계강도=계수×공칭강도이다.",
+      "mistake": "문제에 주어진 계수를 임의의 다른 기준값으로 대체하지 않는다.",
+      "fast": "100×0.9.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "answer": 2,
+      "unit": "사용성 · 추가 장기처짐",
+      "summary": "단철근 보에는 압축철근이 없으므로 추가 장기처짐 계수는2.0이다. 7년은5년 이상 구간으로 2×15=30 mm,②이다.",
+      "formula": "Δ_add=λ_Δ Δ_i, λ_Δ=ξ/(1+50ρ′)=2.0",
+      "symbols": "Δ_i=15 mm: 지속하중 순간처짐, ξ=2.0: 5년 이상 시간계수, ρ′=0: 압축철근비",
+      "steps": [
+        "추가 처짐을 묻는지 순간처짐을 포함한 총처짐을 묻는지 확인한다.",
+        "단철근 보의 압축철근비는0이므로 λ_Δ=ξ=2.0이다. 7년은5년 이상 구간이다.",
+        "추가 장기처짐=2.0×15=30 mm이다. 순간처짐15를 더한45 mm는 총처짐이다."
+      ],
+      "choiceNotes": [
+        "15 mm는 주어진 순간처짐이다.",
+        "정답이다. 추가분은30 mm이다.",
+        "40 mm는 계수2.0을 적용한 값이 아니다.",
+        "45 mm는 순간처짐과 추가분의 합으로 질문한 추가분과 다르다."
+      ],
+      "memory": "추가분과 총량을 구별한다.",
+      "mistake": "총처짐45 mm를 선택하지 않는다.",
+      "fast": "추가=2×15.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 2
+        },
+        {
+          "type": "official-design-standard",
+          "title": "KDS 14 20 30:2021 4.2.1(5)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030:2021-02-18",
+          "edition": "2021-02-18",
+          "clause": "4.2.1(5)",
+          "docContSeq": [
+            "1098649",
+            "1098650",
+            "1098652"
+          ],
+          "responseSha256": "1e46056d2e074935b2d0f7f57cb15aca959c8d43e16f38fe26987632e5c66f20",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "answer": 2,
+      "unit": "T형보 · 유효 플랜지 폭",
+      "summary": "유효폭은 세 한계의 최솟값이다. min(12000/4,600+16×100,2000)=2000 mm이므로②이다.",
+      "formula": "b_eff=min(L/4,b_w+16t_f,s)=min(3000,2200,2000)=2000 mm",
+      "symbols": "L=12000 mm, b_w=600 mm, t_f=100 mm, s=2000 mm: 인접 슬래브 중심 간격",
+      "steps": [
+        "모든 길이를mm로 맞춘다.",
+        "경간 한계는3000 mm, 양쪽 돌출플랜지 한계는600+8×100×2=2200 mm이다.",
+        "중심 간격 한계2000 mm가 가장 작으므로 이를 사용한다."
+      ],
+      "choiceNotes": [
+        "1800 mm는 세 제한 중의 최솟값이 아니다.",
+        "정답이다. 중심 간격 제한이 지배한다.",
+        "2200 mm는 두께에 의한 한계이나2000 mm보다 크다.",
+        "3000 mm는 L/4만 고려한 값이다."
+      ],
+      "memory": "유효폭은 세 제한 중 최솟값이다.",
+      "mistake": "양쪽 플랜지의8배씩을 합한16t_f와 bw를 빠뜨리지 않는다.",
+      "fast": "3000·2200·2000 중 최소.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 2
+        },
+        {
+          "type": "official-design-standard",
+          "title": "KDS 14 20 10:2021 4.3.10(1)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010:2021-02-18",
+          "edition": "2021-02-18",
+          "clause": "4.3.10(1)",
+          "docContSeq": [
+            "1097523",
+            "1097525",
+            "1097526",
+            "1097527"
+          ],
+          "responseSha256": "83f89871b690bfb015769a085a24c27e064dda1bb6fc13f4be12857d811df939",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "answer": 1,
+      "unit": "철근콘크리트 · 중립축",
+      "summary": "저보강 단면은 균형 단면보다 인장철근량이 작아 압축력 블록의 깊이도 작다. 중립축이 압축연단 쪽으로 가까워져①이다.",
+      "formula": "C=T, C≈0.85f_ck b a, a=β₁c",
+      "symbols": "c: 압축연단에서 중립축까지 거리, a: 등가압축블록 깊이",
+      "steps": [
+        "재료·단면이 같을 때 인장철근량이 줄면 평형에 필요한 압축력도 작아진다.",
+        "작은 압축력에는 더 작은 압축영역 깊이c가 대응한다.",
+        "따라서 저보강 단면의 중립축은 균형 단면보다 압축연단 쪽에 있다."
+      ],
+      "choiceNotes": [
+        "정답이다. 압축영역이 얕아진다.",
+        "인장연단 쪽이면 c가 커져 저보강의 방향과 반대이다.",
+        "중립축이 같으면 균형 조건과 구별되지 않는다.",
+        "과보강 단면은 더 깊은 압축영역을 필요로 한다."
+      ],
+      "memory": "철근이 적으면 압축블록도 얕다.",
+      "mistake": "중립축이 압축연단에 가깝다는 말과 c가 크다는 말을 혼동하지 않는다.",
+      "fast": "저보강→작은c.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "answer": 1,
+      "unit": "철근콘크리트 · 취성파괴",
+      "summary": "최소철근량보다 적으면 균열 뒤 급격한 인장파괴가 발생할 수 있다. 적으면 취성파괴가 일어나지 않는다는①은 틀리다.",
+      "formula": "A_s,min은 균열 후 급격한 강도 상실을 방지하는 하한이다.",
+      "symbols": "ρ_b: 균형철근비, A_s,min: 최소 인장철근량",
+      "steps": [
+        "철근을 지나치게 많이 넣으면 인장철근 항복보다 콘크리트 압괴가 앞서 취성적인 거동을 보인다.",
+        "반대로 철근량이 최소량보다 적은 경우에도 균열 후 철근이 인장을 감당하지 못해 갑작스러운 파괴가 가능하다.",
+        "따라서 철근이 적으면 취성이 생기지 않는다는 일반화는 틀리다."
+      ],
+      "choiceNotes": [
+        "정답이다. 최소철근량 미달도 급격한 파괴의 원인이 된다.",
+        "과보강보에서는 콘크리트 압괴가 먼저 발생한다.",
+        "인장철근이 충분히 항복하기 전에 압괴되는 설명이다.",
+        "압축영역이 먼저 한계에 이르면 경고 변형이 작아 급작스럽다."
+      ],
+      "memory": "너무 적어도, 너무 많아도 취성 문제가 생긴다.",
+      "mistake": "저보강과 최소철근량 미달을 같은 상태로 취급하지 않는다.",
+      "fast": "①의 일어나지 않는다는 단정을 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "answer": 3,
+      "unit": "콘크리트 · 균열과 내구성",
+      "summary": "균열폭은 수분·염화물 등의 침투와 내구성에 영향을 준다. 폭은 문제가 없고 개수만 중요하다는③이 틀리다.",
+      "formula": "균열 제어는 폭·분포·환경조건을 함께 고려한다.",
+      "symbols": "휨균열·전단균열: 구조적 힘의 작용에 따른 대표 균열",
+      "steps": [
+        "균열 원인은 재료·시공·설계·환경 등 여러 범주로 나뉜다.",
+        "균열폭이 커지면 노출환경에 따라 유해물질 침투가 쉬워질 수 있어 내구성 검토가 필요하다.",
+        "개수만으로 내구성을 판단할 수 없으므로③이 틀리다."
+      ],
+      "choiceNotes": [
+        "여러 원인 범주를 함께 검토하는 설명이다.",
+        "피복이나 정착의 부족은 균열과 손상의 원인이 될 수 있다.",
+        "정답이다. 균열폭을 무시할 수 없다.",
+        "휨과 전단에 의한 균열은 구조적 균열에 속한다."
+      ],
+      "memory": "균열은 개수만이 아니라 폭과 환경을 본다.",
+      "mistake": "원인 분류와 허용 균열폭을 같은 개념으로 섞지 않는다.",
+      "fast": "폭은 문제가 없다는 부분이 틀렸다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "answer": 3,
+      "unit": "철근콘크리트 · 환산단면",
+      "summary": "변형률 적합으로 f_s=n f_c이며 P=f_c A_c+n f_c A_s이다. A_c=A_g−A_s를 대입하면③이다.",
+      "formula": "f_c=P/[A_c+nA_s]=P/[A_g+(n−1)A_s]",
+      "symbols": "n=E_s/E_c, A_g=A_c+A_s, f_c: 콘크리트 압축응력",
+      "steps": [
+        "중심압축이고 탄성 범위이므로 철근과 콘크리트의 축변형률은 같다.",
+        "후크의 법칙으로 f_s/f_c=E_s/E_c=n이다.",
+        "P=f_c A_c+f_s A_s=f_c(A_c+nA_s)로 쓴다.",
+        "A_c=A_g−A_s를 넣어 분모 A_g+(n−1)A_s를 얻는다."
+      ],
+      "choiceNotes": [
+        "2n−1은 철근의 탄성계수 효과를 중복 반영한 잘못된 계수이다.",
+        "보정항에는 콘크리트 면적이 아니라 철근 면적을 써야 한다.",
+        "정답이다. 전체 면적에 이미 포함된 철근 면적을 한 번 차감한다.",
+        "A_g에 철근 면적이 들어 있으므로 nA_s를 더하면 A_s를 중복 계산한다."
+      ],
+      "memory": "전체면적을 쓰면 철근 보정계수는 n−1이다.",
+      "mistake": "Ag와Ac를 혼동하여 철근 면적을 두 번 더하지 않는다.",
+      "fast": "Ac+nAs에 Ac=Ag−As 대입.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "answer": 4,
+      "unit": "단순보 · 계수모멘트",
+      "summary": "계수하중이 이미 주어졌으므로 추가 하중계수 없이 중첩한다. 80×6/4+30×6²/8=120+135=255 kN·m,④이다.",
+      "formula": "M_u=PL/4+wL²/8=255 kN·m",
+      "symbols": "P=80 kN, w=30 kN/m, L=6 m, 모두 계수하중",
+      "steps": [
+        "경간 중앙 집중하중의 중앙모멘트는 PL/4이다.",
+        "전 경간 등분포하중의 중앙모멘트는 wL²/8이다.",
+        "집중하중분120과 등분포하중분135를 더해255 kN·m이다."
+      ],
+      "choiceNotes": [
+        "120은 집중하중만 반영한 값이다.",
+        "135는 등분포하중만 반영한 값이다.",
+        "155는 두 하중의 중앙모멘트를 올바로 합한 값이 아니다.",
+        "정답이다. 120+135=255이다."
+      ],
+      "memory": "같은 단면의 하중효과를 중첩한다.",
+      "mistake": "계수하중에1.2·1.6 등을 다시 곱하지 않는다.",
+      "fast": "120+135.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "answer": 4,
+      "unit": "철근콘크리트 · 변형률 적합",
+      "summary": "평면유지 가정에서 인장철근 변형률은 0.003(d−c)/c이다. 0.003×360/180=0.006이므로④이다.",
+      "formula": "ε_t=ε_cu(d−c)/c=0.003×(540−180)/180=0.006",
+      "symbols": "d=540 mm, c=180 mm, ε_cu=0.003, 변형률은 무차원",
+      "steps": [
+        "압축연단부터 중립축까지 거리180에 압축변형률0.003이 대응한다.",
+        "중립축부터 철근까지 거리는540−180=360 mm이다.",
+        "선형 변형률 삼각형의 닮음비는360/180=2이다. 따라서 인장변형률0.006이다."
+      ],
+      "choiceNotes": [
+        "0.003은 압축연단에 주어진 값이다.",
+        "0.004는 닮음비2를 적용한 값이 아니다.",
+        "0.005는 문제의 거리비와 일치하지 않는다.",
+        "정답이다. 인장측 거리가 두 배이므로 변형률도 두 배이다."
+      ],
+      "memory": "철근까지의 인장측 거리는 d−c이다.",
+      "mistake": "d/c를 바로 곱하여0.009를 만들지 않는다.",
+      "fast": "0.003×2.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "answer": 2,
+      "unit": "철근 정착 · 부착성능",
+      "summary": "충분한 피복은 쪼갬균열을 억제해 부착에 유리하다. 두꺼우면 부착강도가 작아진다는②이 틀리다.",
+      "formula": "정착력은 철근-콘크리트 사이 부착으로 전달된다.",
+      "symbols": "피복: 철근 외면에서 콘크리트 표면까지 거리, 블리딩: 수분의 상승·침하 현상",
+      "steps": [
+        "철근의 부착은 접착·마찰·이형마디의 기계적 맞물림으로 전달된다.",
+        "피복과 횡구속이 충분하면 부착력에 의한 쪼갬균열 억제에 유리하다.",
+        "수평 상부철근은 블리딩·침하의 영향을 받을 수 있다. 따라서②가 반대 방향 설명이다."
+      ],
+      "choiceNotes": [
+        "콘크리트 강도 증가는 일반적으로 부착성능에 유리하다.",
+        "정답이다. 피복 증가가 부착을 감소시킨다는 설명은 반대이다.",
+        "수평철근 아래의 블리딩·침하가 부착에 불리할 수 있다.",
+        "이형마디의 기계적 맞물림이 부착에 기여한다."
+      ],
+      "memory": "피복·구속은 쪼갬을 억제한다.",
+      "mistake": "피복에 의한 부착 증가가 무한히 계속된다는 뜻으로 확대하지 않는다.",
+      "fast": "②의 감소 방향을 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "answer": 4,
+      "unit": "확대기초 · 중심압축 지지력",
+      "summary": "중심압축에서는 지반반력을 균등하게 보아 Q=q_a A이다. 250×3×3=2250 kN으로④이다.",
+      "formula": "Q_max=q_a B L=250×3×3=2250 kN",
+      "symbols": "q_a=250 kN/m², B=L=3 m, A=9 m²",
+      "steps": [
+        "편심이 없는 중앙 압축이므로 문제에서 별도 모멘트를 고려하지 않는다.",
+        "기초 면적은3×3=9 m²이다.",
+        "허용 지반반력에 면적을 곱하면2250 kN이다."
+      ],
+      "choiceNotes": [
+        "250은 허용지지력 수치로 힘이 아니다.",
+        "750은 한 변 길이만 곱한 값이다.",
+        "1250은 주어진 면적9 m²를 적용한 값이 아니다.",
+        "정답이다. 250×9=2250 kN이다."
+      ],
+      "memory": "지지력×면적=허용하중이다.",
+      "mistake": "kN/m²와 kN의 단위를 구별한다.",
+      "fast": "250×9.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "answer": 2,
+      "unit": "강구조 · 엇모배치 순단면",
+      "summary": "A-B 파단경로는 구멍2개와 엇모 연결1개를 지난다. 총단면에서2dt를 빼고 s²t/(4g)를 더하므로②이다.",
+      "formula": "A_n=A_g−2dt+(s²/4g)t",
+      "symbols": "d: 문제의 구멍직경, t: 판 두께, s: 하중방향 볼트 간격, g: 하중직각방향 간격",
+      "steps": [
+        "원본의 A-B 점선을 따라 위·아래 두 볼트 구멍을 통과하는 경로를 확인한다.",
+        "각 구멍의 단면감소는dt이므로2dt를 차감한다.",
+        "엇모 한 구간의 보정 s²t/(4g)를 더해 순단면적을 계산한다. 문제에서d가 구멍직경이므로 임의의 추가 여유를 더하지 않는다."
+      ],
+      "choiceNotes": [
+        "2개 구멍 차감은 맞지만 엇모 보정항이 없다.",
+        "정답이다. 구멍2개와 엇모1구간을 반영한다.",
+        "구멍수와 s,g의 역할이 모두 잘못됐다.",
+        "A-B경로는1개가 아니라2개 구멍을 지난다."
+      ],
+      "memory": "순단면=총단면−구멍+엇모 보정이다.",
+      "mistake": "s는 하중방향, g는 직각방향이며 서로 뒤집지 않는다.",
+      "fast": "그림의 점선을 따라 구멍2개와 대각선1개를 센다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "answer": 1,
+      "unit": "확대기초 · 편심 지반반력",
+      "summary": "기초는5 m×4 m, 편심0.5 m이다. q_max=Q/20×(1+6×0.5/5)=0.08Q≤50이므로 Q_max=625 kN,①이다.",
+      "formula": "q_max=Q/A(1+6e/B), Q_max=50×20/1.6=625 kN",
+      "symbols": "B=5 m: 편심방향 폭, L=4 m, A=20 m², e=0.5 m, q_a=50 kN/m²",
+      "steps": [
+        "평면도에서 폭은2.5+0.5+2.0=5 m, 직각 길이는2+2=4 m이다.",
+        "편심 e=0.5 m는5 m방향이다. e≤B/6=0.833 m여서 전면 압축 조건을 만족한다.",
+        "최대반력=q평균×(1+6e/B)=(Q/20)×1.6=0.08Q이다.",
+        "이를50에 맞추면Q=625 kN이다. 이때 최소반력은Q/20×0.4=12.5 kN/m²로 양수이다."
+      ],
+      "choiceNotes": [
+        "정답이다. 최대 지반반력50을 넘지 않는 경계값이다.",
+        "525 kN은 허용 최대치보다 작다.",
+        "571 kN은 편심방향 폭5 m를 올바르게 적용한 경계값이 아니다.",
+        "671 kN이면 최대 지반반력이53.68 kN/m²로 초과한다."
+      ],
+      "memory": "편심이 있는 방향의 폭을 쓴다.",
+      "mistake": "5 m방향 편심에4 m를 분모로 쓰거나 평균지반반력만 확인하지 않는다.",
+      "fast": "50×20÷1.6.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "answer": 1,
+      "unit": "구조재료 · 강재의 성질",
+      "summary": "강재는 고강도·작은 단면·공기 단축 등의 장점이 있지만 고온에서 강도와 강성이 저하되어 내화피복 등이 필요하다. 내화성이 좋다는①이 틀리다.",
+      "formula": "온도 상승 → 강재 강도·강성 저하",
+      "symbols": "내화성: 화재 조건에서 요구 구조성능을 유지하는 성질",
+      "steps": [
+        "강재는 높은 강도 덕분에 작은 단면과 가벼운 부재 구성이 가능하다.",
+        "공장 제작 및 현장 조립으로 공기를 줄일 수 있다.",
+        "화재 때 성능 저하를 방지하기 위한 내화설계가 필요하므로 내화성 우수는 일반적인 장점이 아니다."
+      ],
+      "choiceNotes": [
+        "정답이다. 강재의 대표적인 약점은 화재 시 성능 저하이다.",
+        "동일 면적에서 큰 힘을 부담할 수 있는 장점이다.",
+        "높은 재료강도가 장점이다.",
+        "제작·조립 시공으로 공기 단축이 가능하다."
+      ],
+      "memory": "강재의 장점과 내화·부식의 약점을 구별한다.",
+      "mistake": "상온 강도가 크다는 이유로 고온에서도 성능이 유지된다고 보지 않는다.",
+      "fast": "내화성 항목을 점검한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "answer": 1,
+      "unit": "프리스트레스 · 포물선 긴장재 등가하중",
+      "summary": "양단 편심0·중앙 편심e인 포물선 긴장재의 등가 상향하중은8Pe/L²이다. 8×2000×0.2/10²=32 kN/m으로①이다.",
+      "formula": "u=8Pe/L²=8×2000×0.2/100=32 kN/m",
+      "symbols": "P=2000 kN, e=200 mm=0.2 m, L=10 m, u: 단위길이당 상향력",
+      "steps": [
+        "원본 도면에서 긴장재 양단은 단면 도심에 있고 중앙에 편심e가 있다.",
+        "포물선 형상 y=4ex(L−x)/L²의 2차 미분 크기는8e/L²로 일정하다. 문제의 미소경사 근사에서 이를 곡률 크기로 사용한다.",
+        "미소각 근사에서 수평긴장력≈P이므로 등가 분포하중 크기는P×8e/L²이다.",
+        "단위를m로 통일해32 kN/m을 얻는다. 중앙에서 긴장재가 아래로 휘므로 콘크리트 보에는 상향력이 작용한다."
+      ],
+      "choiceNotes": [
+        "정답이다. 8Pe/L²에 주어진 수치를 대입한 값이다.",
+        "42는 주어진 곡률과 긴장력을 곱한 값이 아니다.",
+        "52는 편심0.2 m·경간10 m를 적용한 값과 다르다.",
+        "62는 경간 제곱을 반영한 계산값이 아니다."
+      ],
+      "memory": "양단0·중앙e인 포물선은8Pe/L²이다.",
+      "mistake": "200 mm를200 m로 넣거나 L² 대신L을 쓰지 않는다.",
+      "fast": "8×2000×0.2÷100.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 지방직 토목설계 A 공식 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+          "localFile": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec.hwp",
+          "sourceSha256": "13b97703dfaf90a5d5ab09675a6e00740c581fca45f80994e11af78636eee8ec"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 지방직 최종정답 토목설계 A",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+          "localFile": "public/exams/local-2022-answers.pdf",
+          "page1based": 3,
+          "answer1based": 1
+        }
+      ]
+    }
+  ]
+}

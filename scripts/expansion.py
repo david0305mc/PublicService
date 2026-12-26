@@ -10,6 +10,7 @@ import portal
 from hwpx import extract_hwpx, write_json
 from hwp import extract_hwp
 import pipeline
+import browser_sources
 
 ROOT=Path(__file__).resolve().parent.parent
 read=lambda p:json.loads(p.read_text(encoding='utf8'))
@@ -71,7 +72,15 @@ def inventory(rows,root=ROOT):
             old=previous.get(member['path'],{})
             state={k:old[k]for k in ['status','candidateFile','candidateQuestions','issues','images','nativeObjects','errorType','error']if k in old and old.get('sha256')==member['sha256']}
             entries.append(dict(examType=row['examType'],year=row['year'],sourceUrl=row['sourceUrl'],termsNote=row['termsNote'],archiveSha256=fingerprint,**member,subjectId=sid,subjectName=label,**dict({'status':'original-preserved'},**state)))
-    return entries
+    # Normal browser downloads are retained when portal inventory is refreshed.
+    merged={r['path']:r for r in entries}
+    manifests={'data/imports/browser-archives.json'}|{r['browserManifest']for r in previous.values()if r.get('collectionMethod')=='official-browser'and r.get('browserManifest')}
+    for manifest in sorted(manifests):
+        if manifest!='data/imports/browser-archives.json'and not(root/manifest).exists():raise ValueError('등록된 브라우저 원본 목록 누락: '+manifest)
+        for row in browser_sources.inventory(root,previous,manifest):
+            if row['path'] in merged and merged[row['path']]['sha256']!=row['sha256']:raise ValueError('공식 원본 출처 충돌')
+            merged.setdefault(row['path'],row)
+    return list(merged.values())
 
 def extract(entries,limit=None,root=ROOT):
     results=[];done=0
@@ -80,6 +89,11 @@ def extract(entries,limit=None,root=ROOT):
         try:
             p=safe_source(root,row['path'])
             if sha(p)!=row['sha256']:raise ValueError('원본 해시 불일치')
+            if row.get('sourceRole')=='original-pdf-companion':
+                r.update(status='companion-original-preserved')
+                results.append(r)
+                write_json(root/'data/expansion/sources.json',dict(schemaVersion=1,entries=results))
+                continue
             suffix=p.suffix.lower();cache=root/'data/staging'/row['sha256']/('pages.json'if suffix=='.pdf'else'questions.json')
             had_cache=cache.exists()
             if limit is not None and done>=limit and not had_cache:r['status']='extraction-queued';results.append(r);continue

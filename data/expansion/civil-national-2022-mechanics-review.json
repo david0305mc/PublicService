@@ -1,0 +1,5950 @@
+{
+  "schemaVersion": 1,
+  "paperId": "national-2022-mechanics",
+  "examType": "national",
+  "year": 2022,
+  "subjectId": "mechanics",
+  "subjectName": "응용역학개론",
+  "booklet": "가",
+  "checkedAt": "2026-12-26",
+  "sourceFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+  "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6",
+  "sourceCache": "data/staging/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6/questions.json",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+  "answerFile": "public/exams/national-2022-answers.pdf",
+  "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+  "answerPage": 2,
+  "answers": [
+    3,
+    1,
+    1,
+    2,
+    3,
+    3,
+    4,
+    2,
+    1,
+    1,
+    4,
+    2,
+    4,
+    2,
+    4,
+    2,
+    3,
+    3,
+    1,
+    4
+  ],
+  "questionCount": 20,
+  "choiceExplanationCount": 80,
+  "equationCount": 32,
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "fullPageVisualSelfChecked": false,
+  "publishReady": true,
+  "publishReadyScope": "출제 당시 공식키·자체 해설·원문 도면 조건 검산; 전문감수/현행기준 전체검토 완료 아님",
+  "pendingQuestions": [],
+  "unresolvedQuestionNumbers": [],
+  "limits": [
+    "HWP 전체 지면 인쇄 렌더 대조·전문 감수·현행 기준 전체 검토 미완료.",
+    "13번의2kN 하중 위치는 같은 반력 조건 계산상A에서1m이다. 원본 개략그림의 외형상 좌우순서로 추가 제약을 만들지 않고 원본 도면은 그대로 보존함."
+  ],
+  "nativeObjectReview": {
+    "count": 1,
+    "location": "outside-all-question-blocks",
+    "content": "응용역학개론",
+    "role": "decorative-subject-heading",
+    "reviewMethod": "sourceXml text/shape inspection; no sourceObject tokens in any question/choice"
+  },
+  "imageValidation": {
+    "rawImageCount": 18,
+    "allFiguresInspected": true,
+    "sourcePixelPreservationRequired": true
+  },
+  "independentComputerChecks": [
+    {
+      "name": "moment-distance",
+      "value": 4.4,
+      "expected": 4.4
+    },
+    {
+      "name": "buckling-ratio",
+      "value": 5.0,
+      "expected": 5
+    },
+    {
+      "name": "partial-UDL-max-location",
+      "value": 3.2,
+      "expected": 3.2
+    },
+    {
+      "name": "hollow-section-I",
+      "value": 10464.0,
+      "expected": 10464
+    },
+    {
+      "name": "quarter-point-deflection-coefficient",
+      "value": 0.014322916666666666,
+      "expected": 0.014322916666666666
+    },
+    {
+      "name": "triangular-UDL-reaction",
+      "value": 30.0,
+      "expected": 30
+    },
+    {
+      "name": "equal-reactions-position",
+      "value": 5.0,
+      "expected": 5
+    },
+    {
+      "name": "composite-axial-extension",
+      "value": 10.0,
+      "expected": 10
+    },
+    {
+      "name": "propped-cantilever-reaction",
+      "value": 10.0,
+      "expected": 10
+    },
+    {
+      "name": "Gerber-negative-moment",
+      "value": 12.0,
+      "expected": 12
+    },
+    {
+      "name": "cable-horizontal-reaction",
+      "value": 24.0,
+      "expected": 24
+    },
+    {
+      "name": "shear-area-negative-moment",
+      "value": 8.0,
+      "expected": 8
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "answer": 3,
+      "unit": "정역학 · 힘의 모멘트와 수직거리",
+      "summary": "A점에 대한 모멘트 평형은50L−30×4−50×2=0이다. L=4.4m,③이다.",
+      "formula": "ΣMA=50L−30×4−50×2=0",
+      "symbols": "L: 우측50kN 작용선까지 수직거리[m], 4m·2m: 나머지 두 힘의 수직거리",
+      "steps": [
+        "모멘트의 팔길이는 A에서 힘의 작용선까지의 최단 수직거리이다. 도면의 직각표시로4m,2m,L이 수직거리임을 확인한다.",
+        "반시계방향을 양으로 두면 우측50kN은 +50L, 좌측30kN과 아래쪽50kN은 각각−30×4,−50×2의 모멘트를 만든다.",
+        "50L=120+100=220이므로 L=4.4m이다."
+      ],
+      "choiceNotes": [
+        "모멘트 합을0으로 만드는 값4.4m와 다르다.",
+        "힘×수직거리의 부호와 합을 확인해야 한다.",
+        "50×4.4=30×4+50×2로 평형을 만족한다.",
+        "L=5m이면 반시계방향 모멘트가30kN·m 남는다."
+      ],
+      "memory": "힘의 모멘트는 힘×작용선까지 수직거리이다.",
+      "mistake": "비스듬한 그림을 보고 각도를 추가로 추정하지 않는다.",
+      "fast": "두 시계방향 모멘트220을50으로 나눈다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 3,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  1.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 ",
+            "charStyle": "22"
+          },
+          {
+            "type": "text",
+            "text": "A",
+            "charStyle": "22"
+          },
+          {
+            "type": "text",
+            "text": "점에서 3개의 힘이 동일 평면에 작용할 때, ",
+            "charStyle": "22"
+          },
+          {
+            "type": "text",
+            "text": "A",
+            "charStyle": "22"
+          },
+          {
+            "type": "text",
+            "text": "점에 ",
+            "charStyle": "22"
+          },
+          {
+            "type": "text",
+            "text": "대한 힘의 모멘트가 0이 되기 위한 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "L",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "의 길이",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "[m]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는?",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0009.tif",
+            "sourceMember": "BinData/BIN0009.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3.2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3.8",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4.4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "5.0",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 2,
+      "answer": 1,
+      "unit": "재료역학 · 단면 주축",
+      "summary": "주축에서0이 되는 것은 상승모멘트(관성곱) Ixy이며, 주축에 대한 단면2차모멘트 자체가0인 것은 아니다.①이 틀리다.",
+      "formula": "Ixy,p=0; Imax,min=(Ix+Iy)/2±√[((Ix−Iy)/2)²+Ixy²]",
+      "symbols": "Ix,Iy: 각 축의 단면2차모멘트, Ixy: 관성곱, θp: 주축 회전각",
+      "steps": [
+        "주축은 축을 회전시켰을 때 관성곱 Ixy가0이 되는 서로 직교하는 두 축이다.",
+        "해당 두 축에 대한 단면2차모멘트는 각각 최대와 최소이다. 일반적인 면적 단면에서 이 값들이0이라는 뜻은 아니다.",
+        "회전변환식의 관성곱을0으로 놓으면 문제에 제시된 tan2θp 식을 얻는다. 대칭축에서는 관성곱이 상쇄되어 주축이 된다."
+      ],
+      "choiceNotes": [
+        "틀린 설명이다.0이 되는 것은 주축 사이의 관성곱이며 축 자체의 단면2차모멘트가 아니다.",
+        "주축의 단면2차모멘트가 극대와 극소가 된다는 설명은 맞다.",
+        "제시된 축 회전의 부호 규약에서 주축 방향을 정하는 식이다.",
+        "단면 대칭축 및 그에 직교하는 축은 관성곱이0인 주축이다."
+      ],
+      "memory": "주축: 관성곱0, 단면2차모멘트 극대·극소.",
+      "mistake": "관성곱과 단면2차모멘트를 같은 값으로 취급하지 않는다.",
+      "fast": "①의 관성모멘트를 관성곱으로 구분하면 판단된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 1,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  2.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "부재 단면의 주축에 대한 설명으로 옳지 않은 것은?",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "주축에 대한 관성모멘트는 0이다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "16"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "주축에 대한 단면2차 모멘트는 최대 및 최소가 된다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "주축의 방향 ",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "theta_{p}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": "는 ",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm tan2 theta_{itp} `=`- {2I _{it xy rm}} over {I _{it x rm} -I _{it y rm}}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": "로 구할 수 있다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "대칭축은 항상 주축이 되며, 그 축에 직교하는 축도 주축이 ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "된다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "theta_{p}",
+        "rm tan2 theta_{itp} `=`- {2I _{it xy rm}} over {I _{it x rm} -I _{it y rm}}"
+      ]
+    },
+    {
+      "number": 3,
+      "answer": 1,
+      "unit": "구조역학 · 오일러 좌굴하중비",
+      "summary": "(a)는 양단힌지 K=1, (b)는 고정-자유 K=2이다. 좌굴하중이1/4이 되어5kN,①이다.",
+      "formula": "Pcr=π²EI/(KL)²; Pcr,b/Pcr,a=(1/2)²=1/4",
+      "symbols": "K: 유효길이계수, 같은 E,I,L의 장주; (a)20kN",
+      "steps": [
+        "그림(a)는 양단이 회전 가능한 힌지로 유효좌굴길이가L이다.",
+        "그림(b)는 아래 고정, 위 자유인 캔틸레버 기둥으로 유효좌굴길이가2L이다.",
+        "오일러 하중은 유효길이 제곱에 반비례하므로 Pb=20×(L/(2L))²=5kN이다."
+      ],
+      "choiceNotes": [
+        "20/4=5kN으로 일치한다.",
+        "기둥 길이·단면이 같아도 지지조건이 달라 좌굴하중은 같지 않다.",
+        "유효길이가 길어지면 좌굴하중이 커지는 것이 아니라 작아진다.",
+        "고정-자유의 유효길이를L/2로 뒤집으면 안 된다."
+      ],
+      "memory": "유효길이2배면 좌굴하중1/4이다.",
+      "mistake": "고정-자유와 양단고정을 바꾸어 읽지 않는다.",
+      "fast": "그림(b)가 더 쉽게 휘므로20kN보다 작아야 한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 1,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  3.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림 (",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "a) ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "장주의 좌굴하중이 20",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "kN",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "일 때, 그림 (",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "b) ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "장주의 좌굴하중",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "[kN]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "은? (단, 두 기둥의 길이, 재료 및 단면 특성은 모두 같다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN000E.tif",
+            "sourceMember": "BinData/BIN000E.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "20",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "40",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "80",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 4,
+      "answer": 2,
+      "unit": "재료역학 · 직사각형 전단응력 분포",
+      "summary": "순수굽힘 구간은 V=0이므로 보 전단력에 의한 전단응력도0이다.②가 틀리다.",
+      "formula": "τ(y)=3V/(2A)×[1−(2y/h)²]",
+      "symbols": "V: 단면 전단력, A=bh: 직사각형 면적, h: 높이, y: 중립축 거리",
+      "steps": [
+        "직사각형 보 단면에서 전단응력은 단면에 평행한 접선방향으로 작용한다.",
+        "V가0이 아닌 경우 τ는 높이에 따라 포물선으로 변하며 y=±h/2인 상·하연에서0, y=0인 중립축에서 최대이다.",
+        "그러나 순수굽힘은 전단력V=0인 상태이다. 이때 위 식은 단면 전체에서τ=0이므로 유한한 곡선 분포라고 설명한②가 틀리다."
+      ],
+      "choiceNotes": [
+        "전단응력은 해당 면의 접선방향 성분이라는 정의와 일치한다.",
+        "틀렸다. 순수굽힘에서는 전단력이0이어서 해당 전단응력도0이다.",
+        "전단력을 받는 직사각형 단면의 일반적인 전단응력 분포 특성이다.",
+        "직사각형 단면의 전단응력은 중립축 거리의 제곱을 포함한 포물선식이다."
+      ],
+      "memory": "순수굽힘은 M≠0, V=0이다.",
+      "mistake": "직사각형이면 언제나 전단응력이 유한한 포물선이라고 기계적으로 판단하지 않는다.",
+      "fast": "②의 순수굽힘이라는 조건을 먼저 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 2,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  4.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "직사각형 단면의 보에서 전단력에 의한 전단응력에 대한 설명으로 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "옳지 않은 것은?",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "전단응력은 부재의 임의 단면에 평행하게 작용한다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "전단응력은 순수굽힘이 작용하는 단면에서 곡선으로 변화한다.",
+                "charStyle": "19"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "19"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "전단응력은 단면의 상",
+                "charStyle": "18"
+              },
+              {
+                "type": "text",
+                "text": "․",
+                "charStyle": "18"
+              },
+              {
+                "type": "text",
+                "text": "하연에서 0이고, 중립축에서 일반적으로 ",
+                "charStyle": "18"
+              },
+              {
+                "type": "text",
+                "text": "최대이다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "12"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "전단응력은 중립축으로부터의 거리에 따라서 포물선으로 ",
+                "charStyle": "24"
+              },
+              {
+                "type": "text",
+                "text": "변화한다.",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 5,
+      "answer": 3,
+      "unit": "정역학 · 평면력계의 합력 작용선",
+      "summary": "합력은 Rx=−2kN,Ry=−2kN이고 O모멘트는8kN·m이다. 작용선 y−x=4를 만족하는(0,4),③이다.",
+      "formula": "Rx=6−2−6=−2; Ry=−8−2+8=−2; MO=Σ(xFy−yFx)=8; −2x+2y=8",
+      "symbols": "x,y: 합력 작용선 위 점의 좌표[m], 반시계방향 모멘트를 양으로 정의",
+      "steps": [
+        "10kN 사선하중은3-4-5 비로(+6,−8)kN이다. 2√2kN 사선하중은(−2,−2)kN이다. 나머지는(−6,0)와(0,+8)kN이다.",
+        "합력은(−2,−2)kN이다. O모멘트는10kN 성분에서−6×6=−36, 우상단 힘에서8(−2)−10(−2)=+4, 우측6kN에서+24, 하단8kN에서+16으로 합계+8kN·m이다.",
+        "합력 작용선도 같은 모멘트를 가져야 하므로 xRy−yRx=−2x+2y=8이다. 따라서 y−x=4이다.",
+        "네 보기 중(0,4)만 이를 만족한다."
+      ],
+      "choiceNotes": [
+        "(0,0)은 O모멘트0이므로 원래 힘계의8kN·m를 재현하지 못한다.",
+        "(4,0)은 합력 모멘트−8kN·m로 부호가 반대이다.",
+        "(0,4)은 +8kN·m로 원래 힘계와 같다.",
+        "(4,4)은 x와y의 기여가 상쇄되어 모멘트0이다."
+      ],
+      "memory": "등가 합력은 힘의 합과 기준점 모멘트를 동시에 보존한다.",
+      "mistake": "사선하중 성분의 부호와 모멘트 xFy−yFx를 놓치지 않는다.",
+      "fast": "작용선 식 y−x=4에 네 좌표를 대입한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 3,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  5.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 정사각형에 4개의 하중이 작용하는 평면력계에서 ",
+            "charStyle": "13"
+          },
+          {
+            "type": "text",
+            "text": "합력이 작용하는 위치 ",
+            "charStyle": "13"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "x",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": ", ",
+            "charStyle": "13"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "y",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "[m]",
+            "charStyle": "13"
+          },
+          {
+            "type": "text",
+            "text": "로 옳은 것은?",
+            "charStyle": "13"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "13"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "13"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0001.tif",
+            "sourceMember": "BinData/BIN0001.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "13"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "15"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "x",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "15"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "15"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "y",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "15"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "15"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "x",
+        "y",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "number": 6,
+      "answer": 3,
+      "unit": "재료역학 · 직사각형 단면계수와 휨응력비",
+      "summary": "직사각형 단면계수 Z=bh²/6의 비가1:2:4이므로 같은 M에서 최대휨응력 비는4:2:1,③이다.",
+      "formula": "σmax=M/Z; Z=bh²/6; Za:Zb:Zc=1:2:4",
+      "symbols": "b: 폭, h: 휨축에 수직인 높이, M: 동일 휨모멘트",
+      "steps": [
+        "(a)는 b=10cm,h=10cm이므로 단면계수의 기준을10×10²/6으로 둔다.",
+        "(b)는 폭만20cm로2배이므로 단면계수2배이다. (c)는 높이만20cm로2배이므로 단면계수4배이다.",
+        "같은 휨모멘트에서 응력은 단면계수에 반비례한다. 응력비1:1/2:1/4를 정수비로 바꾸면4:2:1이다."
+      ],
+      "choiceNotes": [
+        "단면계수의 비를 응력비로 잘못 사용한 값이다.",
+        "높이2배를 I의8배 효과만으로 판단하면 안 되며 최외단 거리도2배이다.",
+        "단면계수에 반비례하므로4:2:1이다.",
+        "최대응력은 I만이 아니라 I/c=Z로 비교해야 한다."
+      ],
+      "memory": "높이2배는 직사각형 단면계수4배, 최대응력1/4이다.",
+      "mistake": "같은 M에서 응력과 단면계수를 같은 비로 놓지 않는다.",
+      "fast": "Z비1:2:4의 역수를 취한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 3,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  6.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같은 세 개의 단면에 동일한 휨모멘트가 작용할 때, 최대 ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "휨응력의 비율 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "rmsigma  _{(a)}",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": ":",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "rmsigma  _{(b)}",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": ":",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "rmsigma  _{(c)}",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "는?",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0011.tif",
+            "sourceMember": "BinData/BIN0011.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "8",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "8",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": ":",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "rmsigma  _{(a)}",
+        "rmsigma  _{(b)}",
+        "rmsigma  _{(c)}"
+      ]
+    },
+    {
+      "number": 7,
+      "answer": 4,
+      "unit": "구조역학 · 부분재하 보의 최대모멘트 위치",
+      "summary": "지점반력 RA=16kN이며 등분포 구간의 V=16−5x가0인 x=3.2m에서 최대휨모멘트가 생긴다.④이다.",
+      "formula": "RB=(20×2+4×6)/8=8; RA=24−8=16; V=RA−wx=0",
+      "symbols": "x: A에서 거리[m], w=5kN/m의 재하길이4m, 집중하중4kN은 A에서6m",
+      "steps": [
+        "등분포하중은20kN의 합력으로 바꾸며 작용점은 A에서2m이다. 집중하중4kN은 A에서6m에 있다.",
+        "A점 모멘트 평형으로 RB=(20×2+4×6)/8=8kN이다. 총24kN에서 RA=16kN을 얻는다.",
+        "0≤x≤4 구간의 전단력은16−5x이다. V=0인 x=16/5=3.2m는 실제 재하구간 내부이다.",
+        "그 이후 전단력은 음수이므로 이 위치에서 휨모멘트가 최대이다."
+      ],
+      "choiceNotes": [
+        "등분포하중 합력의 위치2m를 최대모멘트 위치로 바로 답하면 안 된다.",
+        "반력16을 하중강도5로 나누면2.2가 아니라3.2이다.",
+        "도면의 거리표시를 눈대중으로 추정하지 않는다.",
+        "V=16−5×3.2=0을 만족한다."
+      ],
+      "memory": "휨모멘트 극값은 전단력0인 지점에서 찾는다.",
+      "mistake": "반력을 구할 때4kN 집중하중의 모멘트를 생략하지 않는다.",
+      "fast": "x=RA/w=16/5이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 4,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  7.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같은 단순보에 등분포하중과 집중하중이 작용할 때, ",
+            "charStyle": "21"
+          },
+          {
+            "type": "text",
+            "text": "지점 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "A",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "로부터 최대 휨모멘트가 발생되는 위치 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "x",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "[m]",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, 보의 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "자중은 무시한다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN000D.tif",
+            "sourceMember": "BinData/BIN000D.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2.2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3.2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "x"
+      ]
+    },
+    {
+      "number": 8,
+      "answer": 2,
+      "unit": "재료역학 · 중공 합성단면의 단면2차모멘트",
+      "summary": "외곽 직사각형의 Ix=12,000에서 안쪽 빈 사각형의 Ix=1,536을 빼면10,464mm⁴,②이다.",
+      "formula": "Ix=18×20³/12−8(8³−(−4)³)/3=10464mm⁴",
+      "symbols": "외곽: x0~18,y−10~10; 구멍: x2~10,y−4~8; 좌표 단위mm",
+      "steps": [
+        "외곽 직사각형은 x축에 대칭이고 폭18mm·높이20mm이므로 Ix,out=18×20³/12=12000mm⁴이다.",
+        "빈 부분의 폭은10−2=8mm, 높이는8−(−4)=12mm, 도심 높이는(8−4)/2=2mm이다.",
+        "구멍의 x축 단면2차모멘트는8×12³/12+(8×12)×2²=1152+384=1536mm⁴이다.",
+        "빗금 친 실제 단면의 Ix=12000−1536=10464mm⁴이다."
+      ],
+      "choiceNotes": [
+        "구멍의 폭·높이·도심 오프셋을 정확히 반영한 값과 다르다.",
+        "외곽12000에서 구멍1536을 뺀 값이다.",
+        "12000은 구멍을 빼지 않은 외곽 전체 값이다.",
+        "빈 공간의 면적 기여는 더하지 않고 빼야 한다."
+      ],
+      "memory": "구멍도 자기 도심축에서 주어진 축으로 옮긴 뒤 뺀다.",
+      "mistake": "안쪽 구멍이 x축에 대칭이라고 가정하지 않는다.",
+      "fast": "Ix=∫y²dA로 바깥과 구멍의 y구간을 따로 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 2,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  8.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 빗금 친 단면의 ",
+            "charStyle": "17"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "x",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "축에 대한 단면2차 모멘트",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "[mm",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "4",
+            "charStyle": "26"
+          },
+          {
+            "type": "text",
+            "text": "]",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "는? ",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "(단, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "x",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "축과 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "y",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "축의 단위는 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "mm",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "이다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0004.tif",
+            "sourceMember": "BinData/BIN0004.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "8,020",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "10,464",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "12,000",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "14,222",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "x",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "number": 9,
+      "answer": 1,
+      "unit": "구조역학 · 모멘트면적법과 최대처짐각",
+      "summary": "M/EI도의 전체 면적은PL²/(4EI)이다. 대칭이므로 지점 처짐각 크기는 그 절반인PL²/(8EI),①이다.",
+      "formula": "θB−θA=∫M/(EI)dx=[(2L)(PL/4)/2]/(EI)=PL²/(4EI)",
+      "symbols": "AB=2L, 중앙 Mmax=PL/4, EI: 일정한 휨강성",
+      "steps": [
+        "문제 도형은 하중도가 아니라 휨모멘트도이다. 삼각형 밑변은2L, 높이는PL/4로 읽는다.",
+        "모멘트면적법에 따라 두 끝 회전각의 차이는M/EI도의 면적이다. 전체 면적은PL²/(4EI)이다.",
+        "모멘트도와 보가 중앙에 대해 대칭이므로 중앙 처짐각은0이고 양 끝 처짐각은 크기가 같고 부호가 반대이다.",
+        "따라서 최대처짐각의 크기는 전체 각 변화의 절반인PL²/(8EI)이다."
+      ],
+      "choiceNotes": [
+        "전체 삼각형 면적의 절반을 취한 지점 회전각이다.",
+        "면적 또는 밑변을 추가로 절반 줄이면 안 된다.",
+        "중앙 집중하중 공식의 경간과 주어진 M도 높이를 혼용하면 안 된다.",
+        "주어진 삼각형 M/EI도의 면적과 대칭조건으로 얻은 값과 다르다."
+      ],
+      "memory": "M/EI도의 면적은 회전각 변화량이다.",
+      "mistake": "전체 경간이L이 아니라2L임을 놓치지 않는다.",
+      "fast": "대칭 삼각형 반쪽의 면적만 구하면 된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 1,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문  9.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같은 휨모멘트도를 나타내는 단순보의 휨 변형에 의한 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "최대처짐각(",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "theta_{max}",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": ")의 크기는? (단, 휨강성 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "EI",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는 일정하다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0006.tif",
+            "sourceMember": "BinData/BIN0006.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{PL ^{2}} over {8EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{PL ^{2}} over {16EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{PL ^{2}} over {24EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{5PL ^{2}} over {48EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "theta_{max}",
+        "rm{PL ^{2}} over {8EI}",
+        "rm{PL ^{2}} over {16EI}",
+        "rm{PL ^{2}} over {24EI}",
+        "rm{5PL ^{2}} over {48EI}"
+      ]
+    },
+    {
+      "number": 10,
+      "answer": 1,
+      "unit": "구조역학 · 단순보 처짐과 대칭",
+      "summary": "중앙하중 보에서 C(3L/4)의 처짐은 대칭점 L/4와 같다. 적분하면 아래로11PL³/(768EI),①이다.",
+      "formula": "v(x)=Px³/(12EI)−PL²x/(16EI), 0≤x≤L/2; |v(L/4)|=11PL³/(768EI)",
+      "symbols": "P: 중앙 집중하중, L: 전체 경간, EI: 일정한 휨강성, v: 상향을 양으로 한 처짐",
+      "steps": [
+        "하중과 지지조건이 대칭이므로 x=3L/4인 C처짐은 x=L/4의 처짐과 같다.",
+        "왼쪽 절반의 휨모멘트는M(x)=Px/2이다. EI v″=M을 적분하면 EI v′=Px²/4+C1, EI v=Px³/12+C1x+C2이다.",
+        "v(0)=0으로 C2=0, 중앙의 v′(L/2)=0으로 C1=−PL²/16이다.",
+        "x=L/4를 넣으면 v=PL³/(768EI)−PL³/(64EI)=−11PL³/(768EI)이다. 음수는 아래 처짐이다."
+      ],
+      "choiceNotes": [
+        "적분과 대칭조건으로 얻는 처짐 크기이다.",
+        "중앙하중 위치와 처짐 관측점을 다르게 읽으면 안 된다.",
+        "전체 경간을3L/4 등으로 바꾸어 적용하지 않는다.",
+        "적분상수와 중앙의 회전각0 조건을 함께 적용해야 한다."
+      ],
+      "memory": "대칭하중의 대칭점 처짐은 같다.",
+      "mistake": "관측점 C에 하중P가 작용한다고 가정하지 않는다.",
+      "fast": "C대신 왼쪽 L/4를 적분식에 대입한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 1,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 10.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 하중 ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "P",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "가 단순보에 작용할 때, ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "C",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "점에서의 처짐은? ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "(단, 보의 자중은 무시하고, 휨강성 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "EI",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는 일정하다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN000C.tif",
+            "sourceMember": "BinData/BIN000C.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{11PL  ^{3}} over {768EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{19PL  ^{3}} over {768EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{29PL  ^{3}} over {768EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm{37PL  ^{3}} over {768EI}",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "rm{11PL  ^{3}} over {768EI}",
+        "rm{19PL  ^{3}} over {768EI}",
+        "rm{29PL  ^{3}} over {768EI}",
+        "rm{37PL  ^{3}} over {768EI}"
+      ]
+    },
+    {
+      "number": 11,
+      "answer": 4,
+      "unit": "정역학 · 힘의 성분과 배각공식",
+      "summary": "힘P와 x축 사이 각도는2θ이다. Py=5sin2θ=10sinθcosθ kN이므로④이다.",
+      "formula": "Py=Psin(2θ)=5×2sinθcosθ=10sinθcosθ",
+      "symbols": "P=5kN, 2θ: 힘과 양의x축 사이 각도, Py: y방향 성분",
+      "steps": [
+        "x축으로부터 잰 각도에 대해 수직 성분은Psin(각도)이다.",
+        "그림의 각도가θ가 아니라2θ이므로 Py=5sin2θ이다.",
+        "배각공식 sin2θ=2sinθcosθ를 쓰면 Py=10sinθcosθ kN이다."
+      ],
+      "choiceNotes": [
+        "y성분에 cos2θ를 사용한 것도, 힘의 크기를10으로 사용한 것도 맞지 않는다.",
+        "5sin2θ가 맞으므로10sin2θ는2배 과대이다.",
+        "배각공식에서 계수2를 빠뜨린 값이다.",
+        "5sin2θ의 정확한 전개이다."
+      ],
+      "memory": "각도가2θ이면 먼저5sin2θ로 쓴다.",
+      "mistake": "문항의 P=5를10으로 혼동하지 않는다.",
+      "fast": "sin2θ를2sinθcosθ로 한 번만 바꾼다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 4,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 11.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 경사방향으로 힘 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "rmP",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "가 작용할 때, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "y",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "축 방향의 분력 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "rmP _{ity}",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "의 크기",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "[kN]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는?",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0008.tif",
+            "sourceMember": "BinData/BIN0008.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10`cos`2 theta ",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10`sin`2 theta ",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "5`sin` theta `cos`theta",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10`sin` theta `cos`theta ",
+                "status": "unreviewed"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "rmP",
+        "y",
+        "rmP _{ity}",
+        "10`cos`2 theta ",
+        "10`sin`2 theta ",
+        "5`sin` theta `cos`theta",
+        "10`sin` theta `cos`theta "
+      ]
+    },
+    {
+      "number": 12,
+      "answer": 2,
+      "unit": "정역학 · 삼각분포하중과 반력",
+      "summary": "삼각분포하중의 합력은B에서2m 오른쪽에 작용한다. VA=0이므로60−2VB=0, VB=30kN으로②이다.",
+      "formula": "W=w×3/2; ΣMB=60−2W=0; VB=W=30kN",
+      "symbols": "W: 삼각분포 총하중[kN], 분포길이3m, B에서 합력까지 거리2m",
+      "steps": [
+        "B에서0, 오른쪽 끝에서w인 삼각분포하중은 합력W=3w/2이다. 작용점은 작은 쪽인B에서2/3×3=2m이다.",
+        "A의 수직반력이0이라는 조건에서 수직평형은VB=W가 된다.",
+        "B점 모멘트를 취하면 A의 반력항이0이고, 반시계 집중모멘트60kN·m와 분포하중 합력의 시계모멘트2W가 평형을 이룬다.",
+        "60−2W=0으로W=VB=30kN이다."
+      ],
+      "choiceNotes": [
+        "삼각분포 합력의 중심위치2m를 적용한 반력30kN과 다르다.",
+        "60kN·m를2m로 나눈30kN이다.",
+        "분포하중의 최대강도w와 총하중W를 혼동하지 않는다.",
+        "집중모멘트60의 수치 자체가 반력60을 뜻하지 않는다."
+      ],
+      "memory": "삼각분포 합력은 작은 쪽에서2/3 지점에 작용한다.",
+      "mistake": "분포하중 합력을 경간 중앙1.5m에 놓지 않는다.",
+      "fast": "VA=0이므로 B모멘트만으로 총하중을 구한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 2,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 12.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 내민보에 집중 모멘트와 선형 분포하중이 작용하여 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "A ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "지점의 수직반력(",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "V",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "A",
+            "charStyle": "25"
+          },
+          {
+            "type": "text",
+            "text": ")의 크기가 0일 때, ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "B ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "지점의 수직반력(",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "V",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "B",
+            "charStyle": "25"
+          },
+          {
+            "type": "text",
+            "text": ")의 ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "크기",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "[kN]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, 보의 자중은 무시하고, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "w",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "는 선형 분포하중의 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "최대 크기이다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN000A.tif",
+            "sourceMember": "BinData/BIN000A.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "15",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "30",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "45",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "60",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "w"
+      ]
+    },
+    {
+      "number": 13,
+      "answer": 4,
+      "unit": "정역학 · 같은 반력과 이동 집중하중",
+      "summary": "같은 반력은 각각3kN이다. A점 모멘트 평형4×4+2(6−x)=3×6에서 x=5m,④이다.",
+      "formula": "RA=RB=(4+2)/2=3; 4×4+2(6−x)=3×6",
+      "symbols": "x: 2kN 하중에서B까지 거리[m], 경간6m, 4kN은A에서4m",
+      "steps": [
+        "전체 수직하중이6kN이고 두 상향 반력이 같으므로 각각3kN이다.",
+        "A에서4kN 하중까지 거리는4m, 2kN 하중까지 거리는6−x이다. A점 모멘트 평형은16+2(6−x)=18이다.",
+        "28−2x=18이므로 x=5m이다. 이때2kN 작용점은A에서1m에 있다.",
+        "원본 개략그림의 하중 배열을 눈대중으로 추가 제약으로 두지 않는다. 주어진 치수와 반력 조건을 만족하도록 위치를 구하며 원본 도면 자체는 변경하지 않는다."
+      ],
+      "choiceNotes": [
+        "x=2m이면 A점 총하중 모멘트24kN·m로 같은 반력을 만족하지 않는다.",
+        "x=3m이면 총하중 모멘트22kN·m이다.",
+        "x=4m이면 총하중 모멘트20kN·m이다.",
+        "x=5m일 때 총하중 모멘트18kN·m로 일치한다."
+      ],
+      "memory": "동일 반력이면 합력은 경간 중앙을 지난다.",
+      "mistake": "개략그림에서2kN이 오른쪽에 그려졌다는 이유로 x에 임의 범위를 추가하지 않는다.",
+      "fast": "4kN의16kN·m를 빼면2kN의 팔길이는1m이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 4,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 13.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 2개의 집중하중이 작용할 때, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "A ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "지점과 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "B ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "지점의 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "수직 반력이 같기 위한 ",
+            "charStyle": "23"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "x",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": "[m]",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, 보의 자중은 무시하고, ",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "지점의 수직반력의 방향은 상향이다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN000B.tif",
+            "sourceMember": "BinData/BIN000B.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "x"
+      ]
+    },
+    {
+      "number": 14,
+      "answer": 2,
+      "unit": "재료역학 · 이종 재료 축부재 신장",
+      "summary": "세 구간 축력은600N,300N,100N이다. 각 신장량6mm,3mm,1mm를 더해10mm,②이다.",
+      "formula": "Δ=ΣNiLi/(EiA)=600×100/(100×100)+300×200/(200×100)+100×150/(150×100)=10mm",
+      "symbols": "E_A=100,E_B=200,E_C=150N/mm²; A=100mm²; L_A=100,L_B=200,L_C=150mm",
+      "steps": [
+        "오른쪽에서 구간별 자유물체도를 그리면 C축력100N, B축력200+100=300N, A축력300+200+100=600N이다.",
+        "A구간 신장은600×100/(100×100)=6mm이다.",
+        "B구간 신장은300×200/(200×100)=3mm, C구간 신장은100×150/(150×100)=1mm이다.",
+        "모든 축력은 인장이므로 총 신장은6+3+1=10mm이다. MPa=N/mm²를 써 단위를 통일한다."
+      ],
+      "choiceNotes": [
+        "구간 일부를 생략한 값이며 총합10mm와 다르다.",
+        "6+3+1=10mm이다.",
+        "총하중600N을 모든 구간에 동일하게 적용하면 안 된다.",
+        "재료별 탄성계수 및 구간축력을 각각 적용해야 한다."
+      ],
+      "memory": "다른 재료는 NiLi/(EiA)를 각 구간별로 계산한다.",
+      "mistake": "점하중300N을 A구간 축력300N으로 곧바로 사용하지 않는다.",
+      "fast": "오른쪽 잔여하중 합으로600→300→100N을 먼저 적는다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 2,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 14.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 세 가지 재료 ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "A, B, C",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "로 합성된 봉에 축하중이 작용할 ",
+            "charStyle": "12"
+          },
+          {
+            "type": "text",
+            "text": "때, 합성봉에 대한 총 신장량(",
+            "charStyle": "11"
+          },
+          {
+            "type": "equation",
+            "sourceScript": "DELTA",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": ")의 크기",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "[mm]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, 각각의 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "탄성계수 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "E",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "A",
+            "charStyle": "14"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "＝",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "100",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "MPa, E",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "B",
+            "charStyle": "14"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "＝",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "200",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "MPa, E",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "C",
+            "charStyle": "14"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "＝",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "150",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "MPa, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "봉의 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "단면적은 모두 100",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "mm",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "2",
+            "charStyle": "26"
+          },
+          {
+            "type": "text",
+            "text": "으로 일정하고, 구조물의 자중은 무시한다)",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "17"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0003.tif",
+            "sourceMember": "BinData/BIN0003.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "15",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "20",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": [
+        "DELTA"
+      ]
+    },
+    {
+      "number": 15,
+      "answer": 4,
+      "unit": "구조역학 · 지지된 캔틸레버의 변형적합",
+      "summary": "B의 처짐0을 적용하면 등분포하중 기여7.5kN과 중앙하중 기여2.5kN이 더해져 RB=10kN,④이다.",
+      "formula": "RB=3wL/8+P a²(3L−a)/(2L³)=7.5+2.5=10kN",
+      "symbols": "L=10m, a=5m, w=2kN/m, P=8kN, 일정 휨강성을 갖는 도면의 등단면 보",
+      "steps": [
+        "B의 롤러를 제거한 캔틸레버를 기본구조로 두고 B에 상향 미지반력RB를 가한다.",
+        "등분포하중으로 생기는 B의 하향 처짐은wL⁴/(8EI), A에서a인 집중하중으로 생기는 처짐은P a²(3L−a)/(6EI)이다.",
+        "상향 반력의 처짐은RB L³/(3EI)이다. B처짐0으로 RB=3wL/8+P a²(3L−a)/(2L³)를 얻는다.",
+        "수치를 넣으면3×2×10/8=7.5kN, 8×5²×(30−5)/(2×10³)=2.5kN이므로 합계10kN이다."
+      ],
+      "choiceNotes": [
+        "부정정 반력은 전체 수직평형만으로 구할 수 없으며 B변위0 조건이 필요하다.",
+        "집중하중과 등분포하중을 모두 고려한10kN과 다르다.",
+        "7.5kN은 등분포하중만의 B반력 기여이다.",
+        "등분포7.5와 중앙하중2.5를 합한10kN이다."
+      ],
+      "memory": "부정정보는 평형식에 처짐 적합조건을 추가한다.",
+      "mistake": "8kN 집중하중이 B가 아닌 경간 중앙에 작용한다는 점을 놓치지 않는다.",
+      "fast": "전경간 등분포는3wL/8, 중앙집중은5P/16의 B반력이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 4,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 15.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 부정정보에 집중하중과 등분포하중이 작용할 때, ",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "B ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "지점에서 반력의 크기",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "[kN]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, 보의 자중은 무시한다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0010.tif",
+            "sourceMember": "BinData/BIN0010.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "6.5",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "7.5",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 16,
+      "answer": 2,
+      "unit": "구조역학 · 트러스 영부재",
+      "summary": "왼쪽 끝 상현재1개와 하중 없는 중간 하부절점 두 곳의 수직재2개가 영부재이므로3개,②이다.",
+      "formula": "무하중 절점에서 두 부재가 일직선이면 비공선 세 번째 부재력=0",
+      "symbols": "영부재: 해당 하중조건에서 부재력이0인 부재; 절점과 지점의 외력을 구별",
+      "steps": [
+        "상단 맨 왼쪽 절점의 외력P는 수직이다. 연결 부재는 수직재와 오른쪽 수평재이므로 수평평형상 왼쪽 끝 상현재가0이다.",
+        "왼쪽에서 두 번째 하부절점은 외력이 없고 좌우 하현재가 같은 직선 위에 있다. 나머지 수직재의 힘이0이다.",
+        "오른쪽에서 두 번째 하부절점도 같은 조건이므로 그 수직재가0이다.",
+        "중앙 상부절점은 하중P가 있고, 오른쪽 끝 상부절점에는 수평P도 있으므로 이들을 무하중 절점으로 처리하면 안 된다. 영부재는 합계3개이다."
+      ],
+      "choiceNotes": [
+        "하중 없는 두 하부절점 수직재 외에 왼쪽 끝 상현재도0이다.",
+        "상현재1개와 수직재2개로 총3개이다.",
+        "하중 또는 반력이 있는 절점에 무하중 영부재 규칙을 적용하면 안 된다.",
+        "오른쪽 끝 수평하중P 때문에 그쪽 상현재는 영부재가 아니다."
+      ],
+      "memory": "영부재 규칙은 해당 절점에 외력이 있는지 먼저 본다.",
+      "mistake": "모든 수직재를 영부재로 묶어 판단하지 않는다.",
+      "fast": "양쪽 무하중 하부절점2개와 맨 왼쪽 상부절점을 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 2,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 16.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같은 트러스에서 부재력이 0인 부재의 개수는? (단, ",
+            "charStyle": "21"
+          },
+          {
+            "type": "text",
+            "text": "구조물의 자중은 무시한다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN000F.tif",
+            "sourceMember": "BinData/BIN000F.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2개",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3개",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "4개",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "5개",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 17,
+      "answer": 3,
+      "unit": "구조역학 · 게르버보와 부모멘트",
+      "summary": "AC의 삼각분포하중에서 C전달력은2kN이다. D왼쪽 외력으로 MD=−(2×4+4×1)=−12kN·m이며 크기는12,③이다.",
+      "formula": "WC=3×4/2=6kN; RC,left=6(4/3)/4=2kN; |MD|=2×4+4×1=12kN·m",
+      "symbols": "AC=4m, CD=4m, D왼쪽4kN 하중의 팔길이1m, C: 내부힌지",
+      "steps": [
+        "왼쪽 AC보의 삼각분포 합력은6kN이며 큰 쪽A에서4/3m 지점에 작용한다.",
+        "A점 모멘트 평형으로 C의 상향반력은6×(4/3)/4=2kN이다. 오른쪽 보에는 작용·반작용으로 C에서2kN 하향력이 전달된다.",
+        "D에서 왼쪽을 절단해 보면 C의2kN은4m, 왼쪽4kN은1m의 팔길이를 갖는다.",
+        "따라서 D에서 부모멘트 MD=−(2×4+4×1)=−12kN·m이다. 요구한 크기는12kN·m이다."
+      ],
+      "choiceNotes": [
+        "8은 C의 전달력에 의한 항2×4만 포함한 값이다.",
+        "힌지 전달력이나 D까지 거리를 정확히 적용해야 한다.",
+        "힌지 전달력8과 왼쪽 집중하중4의 모멘트 합12이다.",
+        "D오른쪽 하중을 왼쪽 절단체에 중복 포함하지 않는다."
+      ],
+      "memory": "게르버보는 힌지에서 전달력을 구한 뒤 대상단면 한쪽을 자른다.",
+      "mistake": "삼각분포의 합력 작용점을 큰 쪽에서2/3로 잡지 않는다.",
+      "fast": "D왼쪽 두 하중의 모멘트2×4+4×1만 구한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 3,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 17.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 게르버보에 집중하중과 선형 분포하중이 작용할 때, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "D",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "점에서 부모멘트(",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "M",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "D",
+            "charStyle": "27"
+          },
+          {
+            "type": "text",
+            "text": ")의 크기",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "[kN",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "․",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "m]",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, 구조물의 자중은 ",
+            "charStyle": "17"
+          },
+          {
+            "type": "text",
+            "text": "무시하고, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "C",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "점은 내부힌지이다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0005.tif",
+            "sourceMember": "BinData/BIN0005.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "8",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "12",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "16",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 18,
+      "answer": 3,
+      "unit": "정역학 · 케이블 장력과 수평반력",
+      "summary": "케이블의 수평방향 비는4/5이다. 허용장력30kN일 때 C수평반력은30×4/5=24kN,③이다.",
+      "formula": "|HC|=Tcosα=T×4/5≤30×4/5=24kN",
+      "symbols": "T: 케이블 AB장력, 경사비 수평4·수직3·길이5, HC: C수평반력",
+      "steps": [
+        "케이블 AB의 기울기는3-4-5 직각삼각형이므로 장력 수평성분은4T/5이다.",
+        "보 BC에는 케이블의 왼쪽 수평성분을 상쇄할 다른 수평외력이 없으므로 C수평반력 크기는4T/5이다.",
+        "T의 허용 최대값30kN에서 수평반력도 최대가 되어4×30/5=24kN이다."
+      ],
+      "choiceNotes": [
+        "케이블 수평성분4/5를 적용한 최대24kN보다 작다.",
+        "18kN은 장력의 수직성분3T/5이다.",
+        "허용장력30의 수평성분24kN이다.",
+        "장력 전체30kN이 그대로 수평반력이 되는 것은 아니다."
+      ],
+      "memory": "수평은4/5, 수직은3/5이다.",
+      "mistake": "케이블 장력과 보에 작용하는 수평성분을 구별한다.",
+      "fast": "30×4/5만 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 3,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 18.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 케이블 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "AB",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "에 의해 지지되고 있는 보 구조물의 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "B",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "점에 ",
+            "charStyle": "19"
+          },
+          {
+            "type": "text",
+            "text": "수직하중 ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "P",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "가 작용하고 있다. 케이블의 최대 허용축력이 30",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "kN",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "일 ",
+            "charStyle": "20"
+          },
+          {
+            "type": "text",
+            "text": "때, ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "C ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "지점에 발생할 수 있는 최대 수평반력의 크기",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "[kN]",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "는? ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "(단, 구조물의 자중은 무시한다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0012.tif",
+            "sourceMember": "BinData/BIN0012.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "12",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "18",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "24",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "30",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 19,
+      "answer": 1,
+      "unit": "구조역학 · 전단력선도 면적과 모멘트",
+      "summary": "A의 모멘트0에서 시작해 B까지 전단력도 면적을 합하면4−12=−8kN·m이다. 부모멘트 크기는8,①이다.",
+      "formula": "MB−MA=∫A^B Vdx=((5−3)/2)×4+(−3)×4=−8kN·m",
+      "symbols": "A~첫4m: V가+5에서−3kN으로 선형변화; 다음4m: V=−3kN; MA=0",
+      "steps": [
+        "휨모멘트의 변화량은 전단력선도의 부호 있는 면적이다. A는 힌지지점이므로 MA=0이다.",
+        "A부터4m 구간은V가+5에서−3으로 변하는 사다리꼴이다. 부호 있는 면적은(5−3)×4/2=+4kN·m이다.",
+        "다음4m 구간은V=−3kN이므로 면적은−12kN·m이다.",
+        "합계MB=0+4−12=−8kN·m이다. 부모멘트의 크기를 물었으므로8을 고른다."
+      ],
+      "choiceNotes": [
+        "부호 있는 전단력도 면적을 합한 부모멘트 크기8이다.",
+        "12는 두 번째 구간의 면적 크기만 취한 값이다.",
+        "B오른쪽4.7kN 구간 면적18.8은 A에서B까지 적분에 들어가지 않는다.",
+        "B오른쪽 끝 음전단구간 면적21.2도 이 적분 범위 밖이다."
+      ],
+      "memory": "전단력도 면적은 휨모멘트 변화량이다.",
+      "mistake": "전단력도의 양·음 면적을 모두 양수로 더하지 않는다.",
+      "fast": "A에서B까지만4−12를 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 1,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 19.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림과 같이 집중하중과 등분포하중을 받는 보의 전단력선도가 ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "주어졌을 때, ",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "B",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "점에서 부모멘트(",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "M",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "B",
+            "charStyle": "28"
+          },
+          {
+            "type": "text",
+            "text": ")의 크기",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "[kN",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "․",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "m]",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "는? (단, ",
+            "charStyle": "23"
+          },
+          {
+            "type": "text",
+            "text": "구조물의 자중은 무시한다)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0007.tif",
+            "sourceMember": "BinData/BIN0007.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "8",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "12",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "18.8",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "21.2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    },
+    {
+      "number": 20,
+      "answer": 4,
+      "unit": "구조역학 · 구조물의 안정과 기하학적 배치",
+      "summary": "(a),(b),(c)는 각각 반력 공점·일직선 세힌지·무가새 사각패널 때문에 불안정하다. (d)는 무릎가새가 있어 안정하므로3개,④이다.",
+      "formula": "외적 안정: 독립된 평면강체 구속3개 필요; 내적 안정: 기구학적 변형 가능성 확인",
+      "symbols": "(a): 세 반력 작용선 공점, (b): 두 지점힌지와 내부힌지가 일직선, (c): 오른쪽 무가새 사각패널, (d): 양쪽 무릎가새 골조",
+      "steps": [
+        "(a)는 세 롤러 반력의 작용선이 한 점에서 만난다. 이 공점을 중심으로 한 미소 회전을 막지 못해 외적으로 불안정하다.",
+        "(b)는 양단 힌지 사이에 내부힌지가 있고 세 힌지가 일직선이다. 중앙 하중에 대해 기구학적 수직변형이 가능하므로 불안정하다.",
+        "(c)는 왼쪽에 중복 대각재가 있지만 오른쪽에 대각재 없는 사각패널이 남는다. 부재 수의 식이 맞더라도 그 패널의 전단기구를 막지 못해 내적으로 불안정하다.",
+        "(d)는 상부 양 모서리에 힌지가 있으나 두 무릎가새가 기둥과 보의 상대회전을 구속한다. 이 골조는 안정하다. 따라서 불안정 구조물은3개이다."
+      ],
+      "choiceNotes": [
+        "(a)의 반력작용선 공점 등 불안정 배치를 놓친 판단이다.",
+        "세 가지 불안정 사유 중 일부만 센 값이다.",
+        "외적 구속 수뿐 아니라(c)의 내부 사각패널 기구도 확인해야 한다.",
+        "(a),(b),(c) 세 개가 불안정이다."
+      ],
+      "memory": "부재 수·반력 수가 맞아도 기하학적 배치가 나쁘면 불안정하다.",
+      "mistake": "(c)의 왼쪽 가새가 오른쪽 사각패널까지 자동으로 안정화한다고 보지 않는다.",
+      "fast": "공점·일직선 힌지·무가새 사각형을 차례로 찾는다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ],
+      "independentVerification": {
+        "officialAnswer1based": 4,
+        "matchesOfficialAnswer": true,
+        "calculationRecord": "자체 평형식·모멘트면적·이중적분·축변형 및 부재 기하를 독립 유도. 공식 HWP 내장18개 도면 전체를 직접 열어 수치·지점·하중 방향을 확인함.",
+        "expertReviewed": false,
+        "currentStandardReviewed": false
+      },
+      "sourcePromptBlocks": [
+        [
+          {
+            "type": "text",
+            "text": "문 20.",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "그림 (",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "a)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "～",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "(d)",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": "와 같은 구조물 중 불안정 구조물의 개수는?",
+            "charStyle": "11"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "\t",
+            "charStyle": "11"
+          },
+          {
+            "type": "image",
+            "imageId": "BinData/BIN0002.tif",
+            "sourceMember": "BinData/BIN0002.tif",
+            "status": "unreviewed"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "charStyle": "11"
+          }
+        ]
+      ],
+      "sourceOptions": [
+        {
+          "number": 1,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "①",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 2,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "②",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 3,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "③",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        },
+        {
+          "number": 4,
+          "blocks": [
+            [
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "④",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "\t",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "charStyle": "11"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "charStyle": "11"
+              }
+            ]
+          ]
+        }
+      ],
+      "sourceEquations": []
+    }
+  ],
+  "companionPdfFullPageVisualReview": {
+    "status": "self-checked",
+    "completed": true,
+    "checkedAt": "2026-12-26",
+    "sourceFile": "data/originals/archives/1c86d08fd15ded245933c37a7e9fa83678f2c356f09ecdf522835d6cd6bf6032/f1159c3525c2afd4b69cc16876a26cf9b8698a5df1c6dfbfeb135749c2dfcbd5.pdf",
+    "sourceSha256": "f1159c3525c2afd4b69cc16876a26cf9b8698a5df1c6dfbfeb135749c2dfcbd5",
+    "archiveSha256": "1c86d08fd15ded245933c37a7e9fa83678f2c356f09ecdf522835d6cd6bf6032",
+    "pageCount": 3,
+    "renderMethod": "PyMuPDF full-page RGB rendering at1.8x; each of all3 rendered pages opened and visually inspected",
+    "questionCount": 20,
+    "choiceCount": 80,
+    "figureCount": 18,
+    "sourceHwpxOrHwpEquationCount": 32,
+    "questionPageMap": [
+      {
+        "page": 1,
+        "numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "figures": 5
+      },
+      {
+        "page": 2,
+        "numbers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "figures": 7
+      },
+      {
+        "page": 3,
+        "numbers": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "figures": 6
+      }
+    ],
+    "questionAndChoiceVisualComparisons": 100,
+    "missingQuestionNumbers": [],
+    "missingChoices": [],
+    "missingFigures": [],
+    "equationRenderingCompared": true,
+    "comparisonScope": "Official PDF full pages against the preserved HWP question/choice blocks,18 embedded figures and own solution conditions; diagrams, load directions, supports, labels, dimensions, fraction numerators/denominators and four-choice order retained.",
+    "question13": {
+      "page": 2,
+      "observed": "PDF also depicts4kN atA+4m and2kN to its right, withx measured from2kN toB; choices are2,3,4,5m. No additional position-range restriction is printed.",
+      "calculation": "Equal upward reactions3kN give4*4+2*(6-x)=3*6, sox=5m and2kN liesA+1m.",
+      "preservation": "Same original sketch/order and dimensions retained without redrawing or claiming official errata; explanation explicitly states the calculated location and diagram-layout limitation."
+    },
+    "decorativeHeader": {
+      "page": 1,
+      "observed": "The rounded subject heading box contains only the subject title; no question data omitted."
+    },
+    "expertReviewed": false,
+    "currentStandardReviewed": false,
+    "doesNotConstituteFullPageHwpRendering": true
+  }
+}

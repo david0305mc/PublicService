@@ -205,6 +205,23 @@ npm run build
 
 공식 첨부 404 조사는 `data/expansion/civil-2022-2023-source-research.json`에 보관했다. 같은 실패 경로를 매 실행 반복하지 말고 새 공식 링크 또는 사용자가 제공한 원본이 있을 때만 재개한다. `data/expansion/observed-subjects.json`은 신규 확인 과목명과 원본/정답표 행의 근거이며, 문항 공개 승인 목록이 아니다.
 
+## 직접 주소404인 공식 첨부의 정상 브라우저 수집
+
+2023 국가직·2022 국가/지방직은 공식 공고의 첨부 목록에서 파일을 선택하고 `다운로드`를 누르면 한글·PDF ZIP을 정상 확보할 수 있었다. 옛 `/bbs_old/` 경로의404를 원본 삭제로 단정하지 않는다. 로그인·CAPTCHA·접근 제한을 우회하거나 첨부 프로그램을 해독하지 않는다.
+
+공식 브라우저에서 받은 ZIP은 프로젝트의 `data/inbox/` 또는 `data/originals/` 안에 보관한다. `data/imports/browser-archives.json`에 공식 공고 URL·연도/시행처·첨부번호·원문 파일명·실제 크기·SHA-256·다운로드 확인·이용조건 확인 상태를 명시한 뒤 실행한다. 기존 manifest의 해시 경로와 같은 원본을 복원하면 다른 PC에서도 이어서 처리한다. 인증·세션 정보는 manifest에 넣지 않는다.
+
+```sh
+npm run intake:browser
+npm run expansion -- inventory
+npm run expansion -- extract --limit 10
+npm run expansion:report
+```
+
+별도 등록부는 `npm run intake:browser -- --manifest data/imports/내등록부.json`으로 지정한다. ZIP·추출 문서의 해시/CRC·내부 상대경로를 검사하고 원본을 덮어쓰지 않는다. 포털 목록을 다시 만들어도 브라우저 수집본을 보존한다. `role: original-pdf-companion`은 HWP와 대조할 원본 PDF로 보관하며 문항 후보를 중복 생성하지 않는다. 후보는 자동 학습 등록되지 않는다. 원본이 없는 PC에서는 이 수집 명령보다 먼저 원본 복원이 필요하지만 기존 웹 학습·빌드는 원본 없이 가능하다.
+
+2022 원문의 `문 1.` 번호 형식, 볼드 벡터·삼각함수·도 기호 등을 지원한다. 저장된 원본 수식은 변경하지 않는다. 제목 장식 제외와 그래픽 선지 크롭은 문서/내장그림 해시에 연결된 검토 기록이 있어야 한다. 서로 겹친 본문·보기 경계의 인접 내용 제외는 명시한 원본 좌표만 허용하고, 각 도면의 실제 숫자·기호는 원래 해당 도면에 보존한다.
+
 ## 법령 조문 검토 캐시
 
 ```sh

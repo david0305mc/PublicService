@@ -1,0 +1,1751 @@
+{
+  "national-2023-mechanics": [
+    {
+      "number": 1,
+      "answer": 2,
+      "unit": "구조역학 · 기둥과 좌굴",
+      "summary": "장주의 좌굴은 축방향 압축에 의한 안정성 상실이다. 인장력을 받아 좌굴한다고 한 ②가 틀리다.",
+      "formula": "Pcr=π²EI/(KL)²; 양단 고정 K=0.5",
+      "symbols": "Pcr: 임계압축하중[힘], E: 탄성계수, I: 단면2차모멘트, KL: 유효좌굴길이",
+      "steps": [
+        "장주는 큰 세장비를 가진 기둥으로, 재료의 압축강도에 도달하기 전에 횡방향 좌굴이 생길 수 있다.",
+        "축방향 인장력은 일반적으로 부재를 곧게 유지하는 방향으로 작용한다. 압축에 의한 좌굴을 인장파괴와 구별한다.",
+        "단면의 핵은 편심 압축하중을 작용시켜도 단면에 인장응력이 생기지 않는 하중 작용 영역이다. 양단 고정 장주의 유효길이는 L/2이다."
+      ],
+      "choiceNotes": [
+        "기둥은 주로 축압축을 받으며 장주의 좌굴 가능성에 대한 설명이 맞다.",
+        "틀린 설명이다. 장주의 좌굴은 인장력이 아니라 축압축력에 의한 현상이다.",
+        "압축하중 작용점이 핵 내부에 있으면 전체 단면의 축응력이 압축을 유지한다.",
+        "이상적인 양단 고정 기둥은 유효길이계수 0.5이므로 유효길이가 L/2이다."
+      ],
+      "memory": "좌굴은 압축 안정성 문제다.",
+      "mistake": "옳지 않은 설명을 고르는 문항이다.",
+      "fast": "②의 인장을 압축으로 고치면 된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "answer": 3,
+      "unit": "구조역학 · 평면트러스 부정정차수",
+      "summary": "실제 절점은 7개, 부재는 13개, 반력 성분은 3개이므로 부정정차수는 2, ③이다.",
+      "formula": "D=m+r−2j=13+3−2×7=2",
+      "symbols": "m: 부재 수, r: 독립 지점반력 성분 수, j: 절점 수",
+      "steps": [
+        "A,B,C,D,E,F,G의 7개 절점을 센다. 대각선이 만나는 곳에 절점 원이 없으므로 새 절점으로 세지 않는다.",
+        "AB, BC, CD, AG, GF, FE, ED, BG, EC, BF, FC, GC, BE로 부재는 13개이다.",
+        "A의 힌지 반력 2개와 D의 롤러 반력 1개를 합하면 r=3이다. 평면 절점당 독립 평형식은 2개이므로 D=13+3−14=2이다."
+      ],
+      "choiceNotes": [
+        "부재와 반력의 총 미지수 16개가 절점 평형식 14개보다 많으므로 정정인 0이 아니다.",
+        "부재 또는 반력을 1개 누락하면 1로 오산할 수 있다.",
+        "13+3−2×7=2로 일치한다.",
+        "교차선을 임의의 절점/부재로 더 세면 안 된다."
+      ],
+      "memory": "교차점은 연결 표시가 있을 때만 절점이다.",
+      "mistake": "그림의 대각선 단순 교차를 절점으로 세지 않는다.",
+      "fast": "m+r와 2j의 차이만 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "answer": 3,
+      "unit": "재료역학 · 휨응력과 전단응력",
+      "summary": "두 대칭 집중하중 사이에서는 전단력이 0이다. C는 중립축 위이므로 휨응력도 0이며, C에 순수전단을 그린 ③이 틀리다.",
+      "formula": "σ=−My/I, τ=VQ/(Ib)",
+      "symbols": "σ: 축방향 휨응력, τ: 전단응력, M: 휨모멘트, V: 전단력, y: 중립축으로부터 거리",
+      "steps": [
+        "대칭 하중 P 두 개가 작용하므로 양 지점반력은 각각 P이다.",
+        "두 하중 사이에서는 V=P−P=0이다. 이 구간의 B,C,D에는 보 전단응력이 없다.",
+        "C는 중립축 위(y=0)이므로 σ=0이다. 따라서 C에 유한한 순수전단응력을 표시한 ③이 옳지 않다.",
+        "A는 첫 하중 왼쪽의 상부라 압축 휨응력과 전단응력이 함께 나타난다. B와 D는 중립축 아래이며 정모멘트에 의한 인장응력이 나타난다."
+      ],
+      "choiceNotes": [
+        "A 위치의 상부 압축 휨응력과 전단응력 표시가 옳다.",
+        "B는 중립축 아래의 순수 휨 구간에 있어 인장응력 표시가 옳다.",
+        "C는 σ와 τ가 모두 0이므로 그림의 순수전단 상태가 틀리다.",
+        "D는 하단부의 순수 휨 구간이므로 인장응력 표시가 옳다."
+      ],
+      "memory": "중립축이면 휨응력이 0이고, 하중 사이의 V도 따로 확인한다.",
+      "mistake": "중립축의 전단응력이 항상 최대라고 외우면 V=0인 구간을 놓친다.",
+      "fast": "C에서 y=0, V=0을 동시에 대입한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "answer": 2,
+      "unit": "재료역학 · 평면응력 최대전단응력",
+      "summary": "서로 직교하는 면의 법선응력은 인장 75 MPa와 압축 35 MPa이며 전단응력은 없다. 최대전단응력은 55 MPa, ②이다.",
+      "formula": "τmax=√[((σx−σy)/2)²+τxy²]=(75−(−35))/2=55 MPa",
+      "symbols": "σx=+75 MPa, σy=−35 MPa, τxy=0; 인장을 양(+)으로 정의",
+      "steps": [
+        "서로 직교하는 두 면의 화살표를 읽으면 75 MPa는 인장, 35 MPa는 압축이다.",
+        "이 면들에는 전단응력 성분이 없으므로 이 방향이 주응력 방향이며 σ1=75, σ2=−35 MPa이다.",
+        "모어 원의 반지름은 주응력 차의 절반이다. τmax=(75+35)/2=55 MPa이다. 도형의 15° 회전은 최대값 자체를 바꾸지 않는다."
+      ],
+      "choiceNotes": [
+        "주응력 차의 절반을 계산한 55 MPa와 다르다.",
+        "압축을 음수로 넣으면 (75−(−35))/2=55 MPa이다.",
+        "75와 35의 부호 및 차를 정확히 반영하지 않은 값이다.",
+        "모어 원 반지름 55 MPa보다 큰 값이다."
+      ],
+      "memory": "최대전단응력은 최대·최소 주응력 차의 절반이다.",
+      "mistake": "압축 35를 +35로 넣지 않는다.",
+      "fast": "인장과 압축이 반대이면 두 크기를 더한 뒤 2로 나눈다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "answer": 4,
+      "unit": "정역학 · 공간 힘의 모멘트",
+      "summary": "B에서 C로 향하는 힘은 (−6,−8,0) kN이다. A에서 B까지의 위치벡터와 외적하면 64i−48j−16k kN·m, ④이다.",
+      "formula": "F=10(C−B)/|C−B|=(−6,−8,0); MA=(B−A)×F=(64,−48,−16)",
+      "symbols": "A=(4,0,−3)m, B=(6,0,5)m, C=(0,−8,5)m; i,j,k: 좌표 단위벡터",
+      "steps": [
+        "힘의 방향은 B→C이므로 C−B=(−6,−8,0)m, 길이는 10m이다. 크기 10kN을 곱한 힘벡터는 (−6,−8,0)kN이다.",
+        "기준점 A에서 작용점 B로 향하는 위치벡터는 B−A=(2,0,8)m이다.",
+        "외적의 성분은 Mx=0−8(−8)=64, My=8(−6)−2×0=−48, Mz=2(−8)−0=−16이다."
+      ],
+      "choiceNotes": [
+        "위치벡터의 성분을 잘못 사용한 결과이며 정답 외적과 다르다.",
+        "j,k 성분은 각각 −48,−16이어야 한다.",
+        "i 성분은 48이 아니라 64이다.",
+        "64i−48j−16k kN·m로 세 성분이 모두 일치한다."
+      ],
+      "memory": "위치벡터는 기준점→힘 작용점, 힘 방향은 B→C이다.",
+      "mistake": "r×F 순서를 뒤집거나 j 성분 부호를 놓치지 않는다.",
+      "fast": "|BC|=10이라 10kN 힘벡터가 좌표 차와 같은 수치가 된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "answer": 3,
+      "unit": "재료역학 · 단계 축하중의 변형",
+      "summary": "각 길이 L 구간의 축력은 고정단 쪽부터 8P,5P,3P,P이다. 길이 증가는 17PL/EA, ③이다.",
+      "formula": "δ=ΣNiLi/(EA)=(8+5+3+1)PL/(EA)=17PL/(EA)",
+      "symbols": "δ: 전체 축방향 길이 변화, N: 구간 축력, EA: 일정한 축강성, L: 각 구간 길이",
+      "steps": [
+        "오른쪽 절단체의 힘 평형으로 축력을 구한다. 맨 오른쪽 구간은 N=P이다.",
+        "왼쪽으로 이동하며 점하중을 더하면 차례로 P+2P=3P, 3P+2P=5P, 5P+3P=8P이다.",
+        "각 구간 길이가 L이고 축강성이 같으므로 변형을 합하면 δ=(8+5+3+1)PL/EA=17PL/EA이다. 모두 인장이므로 길이는 증가한다."
+      ],
+      "choiceNotes": [
+        "단계별 축력을 합한 계수는 13이 아니라 17이다.",
+        "왼쪽 구간에 전달되는 하중 일부를 빠뜨린 값이다.",
+        "구간 축력 합 17P에 대응한다.",
+        "작용 하중을 중복 누적해 더한 값이 아니다."
+      ],
+      "memory": "점하중의 합이 아니라 각 구간의 N×길이를 합한다.",
+      "mistake": "지점반력 8P를 모든 구간 축력으로 사용하지 않는다.",
+      "fast": "오른쪽부터 축력 P→3P→5P→8P를 적는다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "answer": 3,
+      "unit": "구조역학 · 트러스 절점법",
+      "summary": "전체 모멘트 평형으로 E의 수직반력은 4kN이다. E절점에서 EH의 수직성분이 이를 아래로 상쇄하므로 EH=20/3kN 압축, ③이다.",
+      "formula": "RE×32=4×16+8×8; NEH×(6/10)+RE=0",
+      "symbols": "RE: E 상향 반력[kN], EH의 수평길이8m·높이6m·길이10m, 인장 부재력을 양으로 가정",
+      "steps": [
+        "전체 트러스에 대해 A점 모멘트를 취한다. 중앙의 4kN과 높이8m의 오른쪽 수평력8kN은 모두 시계방향 모멘트를 만든다.",
+        "RE=(4×16+8×8)/32=4kN이다.",
+        "E절점에서 수직력을 주는 부재는 EH뿐이다. 인장을 가정하면 EH의 수직성분은 위쪽이므로 4+(6/10)NEH=0이다.",
+        "NEH=−20/3kN이다. 음수는 가정한 인장과 반대인 압축을 뜻한다."
+      ],
+      "choiceNotes": [
+        "반력에 기울기 비를 적용한 결과는 10/3이 아니라 20/3이다.",
+        "부재력 크기와 압축/인장 판단이 모두 다르다.",
+        "20/3kN 압축으로 일치한다.",
+        "크기는 같지만 인장이 아니라 압축이다."
+      ],
+      "memory": "수평하중도 작용 높이가 있으면 지점반력을 바꾼다.",
+      "mistake": "8kN 수평하중의 모멘트 8×8을 생략하지 않는다.",
+      "fast": "E절점의 위쪽 지점반력을 상쇄하려면 EH가 아래로 밀어야 한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "answer": 1,
+      "unit": "재료역학 · 극관성모멘트와 평행축정리",
+      "summary": "원의 도심 좌표는 A(0,0), B(2r,r), C(4r,2r)이다. 극관성모멘트 비는 1:11:41, ①이다.",
+      "formula": "JO=JG+Ad²; JG=πr⁴/2, A=πr²",
+      "symbols": "JO: O점 극관성모멘트, JG: 원 도심 극관성모멘트, d: O점에서 원 도심까지 거리",
+      "steps": [
+        "A의 도심은 O이므로 JA=πr⁴/2이다.",
+        "B는 도심이 (2r,r)에 있어 dB²=5r²이다. JB=πr⁴/2+5πr⁴=11πr⁴/2이다.",
+        "C는 도심이 (4r,2r)에 있어 dC²=20r²이다. JC=πr⁴/2+20πr⁴=41πr⁴/2이다.",
+        "공통 인자 πr⁴/2로 나누면 1:11:41이다."
+      ],
+      "choiceNotes": [
+        "평행축정리에서 두 좌표의 제곱을 모두 합하면 1:11:41이다.",
+        "B의 도심 거리 제곱은 5r²이며 14배가 아니다.",
+        "C의 도심은 (4r,2r)여서 제곱거리가 20r²이다.",
+        "B와 C의 거리 또는 원의 극관성모멘트를 잘못 대입한 비이다."
+      ],
+      "memory": "극관성모멘트 평행축 항은 A(x²+y²)이다.",
+      "mistake": "원의 면적관성모멘트 πr⁴/4를 극관성모멘트 πr⁴/2와 혼동하지 않는다.",
+      "fast": "도심까지의 x,y를 읽고 1+2(d/r)²를 적용한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "answer": 4,
+      "unit": "구조역학 · 게르버보 반력",
+      "summary": "AB 구간에는 외력이 없어 A와 힌지 B의 전달력이 0이다. 오른쪽 보의 C점 모멘트 평형에서 6×3+2×4−2P=0이므로 P=13kN, ④이다.",
+      "formula": "ΣMC=6×3+2×4−P×2=0",
+      "symbols": "P: D점 집중하중[kN], E 상향 반력2kN, BC=3m·CD=2m·DE=2m",
+      "steps": [
+        "내부힌지 B에서 AB를 떼어 본다. A와 B 사이에 외력이 없으므로 이 구간의 반력과 힌지 전달력은 0이다.",
+        "따라서 B점의 외부 집중하중6kN은 오른쪽 BCDE 보에 작용하는 하중으로 취급한다.",
+        "C점을 기준으로 반시계방향을 양으로 하면 B의6kN은 +18, E의2kN은 +8, D의P는 −2P의 모멘트를 만든다.",
+        "18+8−2P=0이므로 P=13kN이다."
+      ],
+      "choiceNotes": [
+        "B의6kN 또는 E반력의 모멘트를 빠뜨린 결과와 다르다.",
+        "6×3+2×4를 2로 나눈 값은 9가 아니라 13이다.",
+        "지점과 하중의 거리 조건을 다시 확인해야 한다.",
+        "(18+8)/2=13kN으로 일치한다."
+      ],
+      "memory": "게르버보는 내부힌지에서 나누어 단순 평형으로 푼다.",
+      "mistake": "C를 기준으로 B의 하향하중은 반시계방향 모멘트다.",
+      "fast": "C모멘트로 미지의 C반력을 제거한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "answer": 2,
+      "unit": "재료역학 · 부분 등분포하중의 최대 휨응력",
+      "summary": "A반력은 8kN이며 하중 구간 x=4m에서 휨모멘트가 최대16kN·m이다. 단면계수에 나누면 24MPa, ②이다.",
+      "formula": "RA=8kN; V=8−2x; Mmax=16kN·m; σmax=Mmax/Z, Z=bh²/6",
+      "symbols": "b=100mm, h=200mm, w=2kN/m, 전체 경간9m·재하길이6m",
+      "steps": [
+        "등분포하중 합력은12kN이고 A에서3m에 작용한다. RB=12×3/9=4kN, RA=8kN이다.",
+        "재하 구간의 V(x)=8−2x=0에서 x=4m이다. M(x)=8x−x²이므로 Mmax=32−16=16kN·m이다.",
+        "직사각형 단면계수 Z=100×200²/6=666,666.667mm³이다.",
+        "16kN·m=16×10⁶N·mm를 사용하면 σmax=16×10⁶/666,666.667=24N/mm²=24MPa이다."
+      ],
+      "choiceNotes": [
+        "단면 높이 또는 모멘트 계수를 절반으로 잘못 적용한 값이다.",
+        "최대모멘트16kN·m와 단면계수에서24MPa가 된다.",
+        "재하가 전체 경간에 걸친 것으로 계산하면 안 된다.",
+        "직사각형 Z=bh²/6 및 최대모멘트를 정확히 적용해야 한다."
+      ],
+      "memory": "부분 등분포는 먼저 반력을 구한 뒤 V=0 위치를 찾는다.",
+      "mistake": "9m 전체에 등분포하중이 있다고 가정하지 않는다.",
+      "fast": "Mmax=RA²/(2w)=8²/4=16kN·m이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "answer": 3,
+      "unit": "구조역학 · 캔틸레버보 평형",
+      "summary": "C점 모멘트 반력의 크기는 PL이며 0이 아니다. 따라서 ③이 틀리다.",
+      "formula": "|RCy|=P; |MC|=|2PL−PL|=PL; N=0",
+      "symbols": "P: A점 하향 집중하중, M=PL: B점 시계방향 집중모멘트, AC=2L",
+      "steps": [
+        "외력의 수평 성분이 없으므로 축력은0이다. 수직평형에서는 C의 상향 반력이P이다.",
+        "A점 하중 P는 C에 대해 반시계방향 2PL의 모멘트를 만든다. B의 외부 집중모멘트 PL은 시계방향이다.",
+        "순 외력모멘트는 반시계방향 PL이므로 C에는 시계방향 PL의 고정단 모멘트 반력이 필요하다.",
+        "집중모멘트가 전단력을 바꾸지는 않으므로 B 양쪽의 전단력 크기는P이다."
+      ],
+      "choiceNotes": [
+        "수평 외력이 없으므로 축력0이 맞다.",
+        "집중모멘트는 전단력의 점프를 만들지 않으므로 전단력 크기P가 맞다.",
+        "C점 모멘트 반력은 PL로0이 아니다.",
+        "수직평형으로 C점 수직반력의 크기는P이다."
+      ],
+      "memory": "집중모멘트는 M도에 점프를 만들고 V도에는 영향을 주지 않는다.",
+      "mistake": "B의 PL이 A하중의 2PL을 전부 상쇄한다고 보지 않는다.",
+      "fast": "C점에서 2PL−PL만 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "answer": 1,
+      "unit": "정역학 · 같은 지점반력의 하중 위치",
+      "summary": "두 반력이 같으면 각각6kN이다. 하중의 총 모멘트를 맞추면 x=1m, ①이다.",
+      "formula": "RA=RB=(2×4+4)/2=6; 6×6=8×2+4(6−x)",
+      "symbols": "x: 4kN 하중에서 B까지 거리[m], 경간6m·등분포 재하길이4m",
+      "steps": [
+        "등분포하중의 합력은8kN이며 A에서2m에 작용한다. 집중하중4kN을 더하면 총하중은12kN이다.",
+        "두 지점반력이 같다는 조건으로 RA=RB=6kN이다.",
+        "A점 모멘트 평형에 6×6=8×2+4(6−x)를 대입하면36=40−4x이므로 x=1m이다."
+      ],
+      "choiceNotes": [
+        "x=1m이면 A기준 총하중 모멘트가36kN·m로 일치한다.",
+        "x=2m이면 총하중 모멘트가32kN·m여서 RB가6이 아니다.",
+        "x=3m이면 총하중 모멘트가28kN·m이다.",
+        "x=4m이면 총하중 모멘트가24kN·m이다."
+      ],
+      "memory": "같은 반력은 총하중의 합력 작용점이 경간 중앙에 있다는 뜻이다.",
+      "mistake": "x는 A가 아니라 B에서 집중하중까지의 거리다.",
+      "fast": "합력12kN의 모멘트를 중앙3m의36kN·m에 맞춘다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "answer": 2,
+      "unit": "정역학 · 경사 롤러와 모멘트 평형",
+      "summary": "A의 롤러 반력은 AB에 수직이고 크기는 M/a이다. 그 수직성분을 B가 상쇄하므로 B의 수직반력 크기는 M cosθ/a, ②이다.",
+      "formula": "RAa=M; |RBy|=RAcosθ=Mcosθ/a",
+      "symbols": "a: AB 길이, θ: AB와 수평선 사이 각도, b: BC 길이, M: 외부 집중모멘트",
+      "steps": [
+        "A의 롤러 접촉면은 AB에 평행하다. 마찰을 고려하지 않는 롤러 반력은 AB에 수직이다.",
+        "B점을 기준으로 A반력의 수직거리는 a이다. 모멘트 평형으로 RA=M/a이다.",
+        "A반력의 수직성분 크기는 RAcosθ이다. 다른 수직 외력이 없으므로 B의 수직반력도 같은 크기 M cosθ/a이다.",
+        "집중모멘트는 자유벡터이므로 C까지의 거리 b는 이 계산에 들어가지 않는다."
+      ],
+      "choiceNotes": [
+        "반력의 수직성분에는 sinθ가 아니라 cosθ가 필요하다.",
+        "롤러 반력의 크기 M/a에 cosθ를 곱한 값이다.",
+        "집중모멘트와 평형을 이루는 모멘트 팔길이는 b가 아니라a이다.",
+        "분모는 BC의 길이 b가 아니라 AB의 길이a이다."
+      ],
+      "memory": "롤러 반력은 접촉면에 수직이다.",
+      "mistake": "A반력을 수직력으로만 가정하거나 외부모멘트에 거리b를 곱하지 않는다.",
+      "fast": "θ=0이면 수직반력은 M/a여야 한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "answer": 4,
+      "unit": "재료역학 · 축변형에너지",
+      "summary": "(b)의 절반 길이는 단면적 A, 나머지 절반은4A이다. 따라서 Ub=(5/8)Ua이며 Ua/Ub=8/5, ④이다.",
+      "formula": "U=ΣP²Li/(2EAi); Ub/Ua=1/2+(1/2)/4=5/8",
+      "symbols": "A=πd²/4, 지름2d의 면적=4A, E: 같은 탄성계수, P: 같은 축력",
+      "steps": [
+        "(a)는 길이L 전체의 단면적이 A이므로 Ua=P²L/(2EA)이다.",
+        "(b)는 가운데 길이L/2의 단면적이A이며, 위아래 굵은 구간의 합계 길이L/2는 단면적4A이다.",
+        "Ub=P²/(2E)×[L/(2A)+L/(8A)]=(5/8)Ua이다.",
+        "요구한 비는 Ua/Ub이므로 역수를 취하여8/5가 된다."
+      ],
+      "choiceNotes": [
+        "축변형에너지의 길이/면적 가중합에서 얻는 비가 아니다.",
+        "굵은 구간의 면적은2배가 아니라4배이다.",
+        "이는 Ub/Ua이며 문제에서 요구한 비의 역수이다.",
+        "Ua/Ub=1/(5/8)=8/5로 일치한다."
+      ],
+      "memory": "원형 단면은 지름2배면 면적4배이다.",
+      "mistake": "요구한 비 Ua/Ub를 Ub/Ua와 뒤집지 않는다.",
+      "fast": "(b)의 유효 L/A 합은 (1/2+1/8)L/A이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "answer": 4,
+      "unit": "구조역학 · 게르버보 전단력 영향선",
+      "summary": "B~D 단순지지 구간의 중앙 C 전단력 영향선은 C왼쪽−0.5에서 C오른쪽+0.5로1만큼 뛴다. AB구간은0이며 정답은④이다.",
+      "formula": "VC=0 (AB); VC=−s/8 (0≤s<4); VC=(8−s)/8 (4<s≤8), s=하중의 B기준 위치[m]",
+      "symbols": "영향선 하중: 하향 단위하중1, BD=8m·BC=CD=4m, 전단력 부호는 왼쪽 절단체 상향합을 양으로 정의",
+      "steps": [
+        "단위하중이 AB에 있으면 힌지 B 오른쪽에는 외력이 없고 BD의 반력 및 C전단력은0이다.",
+        "하중이 BD 위 B에서s 떨어져 있으면 B반력은(8−s)/8이다.",
+        "하중이 C왼쪽일 때 C왼쪽 절단체에는 단위하중도 포함되어 VC=(8−s)/8−1=−s/8이다. B에서0, C직전에서−0.5가 된다.",
+        "하중이 C오른쪽일 때는 VC=(8−s)/8이므로 C직후+0.5, D에서0이다. C에서의 점프+1까지 표시한④가 맞다."
+      ],
+      "choiceNotes": [
+        "C에서 전단력의 불연속 점프가 없고 B에서1이므로 맞지 않는다.",
+        "C에서의 점프가 없고 AB에서도 영향값이 변해 맞지 않는다.",
+        "연속 삼각형으로 그려 전단력 영향선의 단위 점프를 누락했다.",
+        "AB의0, B→C왼쪽−0.5, C오른쪽+0.5→D0을 모두 만족한다."
+      ],
+      "memory": "전단력 영향선은 해당 단면에서1만큼 불연속이다.",
+      "mistake": "휨모멘트 영향선처럼 연속 삼각형으로 그리지 않는다.",
+      "fast": "C중앙의 좌우 극한 −1/2,+1/2를 먼저 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "answer": 1,
+      "unit": "재료역학 · 단면2차모멘트 평행축정리",
+      "summary": "도심축에서 x1까지30mm, x2까지20mm이다. Ixc=10,000mm⁴, Ix2=50,000mm⁴이므로①이다.",
+      "formula": "Ix2=Ix1−A(30²−20²)=100000−100×500=50000 mm⁴",
+      "symbols": "A=100mm², Ix1=100000mm⁴, 도심축 xc에서 x1까지30mm·x2까지20mm",
+      "steps": [
+        "평행축정리 Ix1=Ixc+A×30²를 이용하면 Ixc=100000−90000=10000mm⁴이다.",
+        "x2도 도심축과 평행하므로 Ix2=Ixc+A×20²=10000+40000=50000mm⁴이다.",
+        "두 비도심축 사이 거리10mm만을 A d²에 대입하면 안 된다. 반드시 각 축과 도심축 사이 거리로 계산한다."
+      ],
+      "choiceNotes": [
+        "두 축의 도심거리 제곱 차이를 반영한50000mm⁴이다.",
+        "도심축까지의 두 거리 제곱 차이를 정확히 써야 한다.",
+        "x1과 x2는 도심으로부터 거리가 달라 단면2차모멘트가 같지 않다.",
+        "도심에 가까워진 x2의 관성모멘트는 x1보다 작아야 한다."
+      ],
+      "memory": "Ad²의 d는 도심축에서 해당 축까지의 거리다.",
+      "mistake": "비도심축끼리의 평행축정리에 A×(10mm)²를 바로 더하지 않는다.",
+      "fast": "I2−I1=A(d2²−d1²)로 바로 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "answer": 4,
+      "unit": "구조역학 · 트러스 절단법",
+      "summary": "AE·CD·BF를 절단하여 상부 E-D-F를 분리하면 수평력을 주는 절단부재는 CD뿐이다. NCD×4/5=50이므로62.5kN 인장, ④이다.",
+      "formula": "ΣFx=50−NCD cosα=0; cosα=4/√(4²+3²)=4/5",
+      "symbols": "CD의 수평길이4m·수직길이3m·부재길이5m, E의 수평하중50kN",
+      "steps": [
+        "AE,CD,BF를 가로지르는 절단면으로 E,D,F가 포함된 상부 삼각형을 분리한다.",
+        "AE와 BF는 수직부재이므로 이 절단체의 수평평형에는 영향을 주지 않는다. D와F의100kN 하중도 수평성분이 없다.",
+        "CD를 인장으로 가정하면 상부 D절점에는 C를 향한 왼쪽 아래 방향의 힘이 작용한다. 따라서50−NCD×(4/5)=0이다.",
+        "NCD=50×5/4=62.5kN이며 양수이므로 인장이다. 지점반력을 구하지 않고 계산할 수 있다."
+      ],
+      "choiceNotes": [
+        "힘의 수평성분을 절반으로 줄이거나 압축으로 오판한 값이다.",
+        "인장 방향은 맞지만 NCD=50/(4/5)=62.5이다.",
+        "크기는 같지만 상부 절단체에서 왼쪽으로 당겨야 하므로 인장이다.",
+        "62.5kN 인장으로 수평평형을 만족한다."
+      ],
+      "memory": "절단부재 두 개가 수직이면 수평평형으로 나머지 한 부재를 구한다.",
+      "mistake": "좌우 전체 지점반력을 불필요하게 계산하지 않아도 되며, CD의3-4-5 기울기를 유지한다.",
+      "fast": "E-D-F 상부 절단체의 수평 외력은50kN 하나다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "answer": 2,
+      "unit": "재료역학 · 양단 고정 축부재 변위",
+      "summary": "C를 양쪽 고정단에 연결된 두 축스프링의 공통점으로 보면 합성강성은16EA/(3L)이다. C변위는3FL/(16EA),②이다.",
+      "formula": "kAC=EA/(L/4)=4EA/L; kCB=EA/(3L/4)=4EA/(3L); δC=F/(kAC+kCB)",
+      "symbols": "AC=L/4, CB=3L/4, EA: 동일한 축강성, F: C점 오른쪽 축하중",
+      "steps": [
+        "C가 오른쪽으로 δ만큼 이동하면 왼쪽 AC는 δ만큼 늘어나고 오른쪽 CB는 δ만큼 줄어든다.",
+        "두 구간은 모두 C의 이동을 저항하므로 복원력의 합은 [EA/(L/4)+EA/(3L/4)]δ이다.",
+        "총 강성은(4+4/3)EA/L=16EA/(3L)이다. 힘 평형으로 F=16EAδ/(3L), 따라서 δ=3FL/(16EA)이다."
+      ],
+      "choiceNotes": [
+        "양쪽 구간의 강성 합을 계산하면 계수1/8이 아니다.",
+        "3FL/(16EA)로 양쪽 고정 조건을 만족한다.",
+        "AC구간만 하중F를 받는 것으로 가정한 값이다.",
+        "두 구간의 변형 적합조건과 강성 분담을 반영해야 한다."
+      ],
+      "memory": "C의 양쪽 축스프링은 변위를 함께 저항하므로 강성을 더한다.",
+      "mistake": "두 구간을 직렬스프링으로 처리하거나 한 구간에F 전부를 주지 않는다.",
+      "fast": "δ=F ab/[EA(a+b)]에 a=L/4,b=3L/4를 대입한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "answer": 1,
+      "unit": "구조역학 · 게르버보 반력비",
+      "summary": "왼쪽 보에서 힌지 B로 전달되는 힘은 Pa/L이다. 오른쪽 보의 D점 모멘트 평형으로 RC=Pa/b이므로 a/b=2,①이다.",
+      "formula": "QB=Pa/L; RC b=QB L; RC=P(a/b)=2P",
+      "symbols": "a: A에서 하중P까지 거리, AB=BD=L, CD=b, QB: 오른쪽 보에 작용하는 B점 하향 전달력",
+      "steps": [
+        "AB를 분리하면 A점 모멘트 평형으로 B상향 반력은QB=Pa/L이다.",
+        "작용·반작용에 의해 오른쪽 BCD보에는 B점에서 하향 QB가 작용한다.",
+        "D점에 대한 모멘트 평형으로 RC×b=QB×L이다. 따라서 RC=(Pa/L)×L/b=P a/b이다.",
+        "RC=2P라는 조건을 대입하면 a/b=2이다."
+      ],
+      "choiceNotes": [
+        "RC/P=a/b=2로 일치한다.",
+        "a/b=3이면 C반력은3P가 된다.",
+        "a/b=4이면 C반력은4P가 된다.",
+        "a/b=5이면 C반력은5P가 된다."
+      ],
+      "memory": "힌지 전달력은 왼쪽 보에서 구하고 오른쪽 보에 반대 방향으로 준다.",
+      "mistake": "오른쪽 보의 B~D 길이L과 C~D 길이b를 바꾸지 않는다.",
+      "fast": "RC/P가 곧a/b가 된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "answer": 3,
+      "unit": "재료역학 · 특정 높이의 휨응력",
+      "summary": "C의 모멘트는9kN·m이고 하단에서30mm인 점은 중립축 아래70mm이다. 휨응력 크기는9.45MPa,③이다.",
+      "formula": "MC=wL²/8=9kN·m; I=bh³/12; |σ|=MC|y|/I=9.45MPa",
+      "symbols": "w=2kN/m, L=6m, b=100mm, h=200mm, |y|=h/2−30=70mm",
+      "steps": [
+        "전체 경간에 등분포하중이 작용하는 단순보에서 중앙 C의 모멘트는2×6²/8=9kN·m이다.",
+        "중립축은 단면 중앙, 즉 하단에서100mm이다. 문제의 점은 하단에서30mm이므로 |y|=100−30=70mm이다.",
+        "단면2차모멘트는 I=100×200³/12=66,666,666.667mm⁴이다.",
+        "9kN·m=9×10⁶N·mm를 대입하면 |σ|=9×10⁶×70/66,666,666.667=9.45MPa이다."
+      ],
+      "choiceNotes": [
+        "하단 기준30mm를 중립축 거리로 바로 넣으면4.05MPa로 잘못 계산한다.",
+        "요구 높이와 중립축 사이의 실제 거리70mm를 적용해야 한다.",
+        "중립축 거리70mm를 반영한9.45MPa이다.",
+        "최외단 y=100mm의 최대응력이며 지정점 응력은 아니다."
+      ],
+      "memory": "휨응력의 y는 하단 기준 높이가 아니라 중립축 기준 거리다.",
+      "mistake": "30mm를 y로 바로 넣거나 최외단 최대응력13.5MPa를 답하지 않는다.",
+      "fast": "지정점은 최외단 거리의70%이므로13.5×0.7=9.45MPa이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2023 국가직 9급 응용역학개론 나 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+          "localFile": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db.hwp",
+          "sourceSha256": "ed9bc8c91a77f2e77a235bfb1ecb2070ad7940d211a42ed74b29c7af49a8c8db"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2023 국가직 9급 최종정답 응용역학개론 나",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+          "localFile": "public/exams/national-2023-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    }
+  ],
+  "national-2022-mechanics": [
+    {
+      "number": 1,
+      "answer": 3,
+      "unit": "정역학 · 힘의 모멘트와 수직거리",
+      "summary": "A점에 대한 모멘트 평형은50L−30×4−50×2=0이다. L=4.4m,③이다.",
+      "formula": "ΣMA=50L−30×4−50×2=0",
+      "symbols": "L: 우측50kN 작용선까지 수직거리[m], 4m·2m: 나머지 두 힘의 수직거리",
+      "steps": [
+        "모멘트의 팔길이는 A에서 힘의 작용선까지의 최단 수직거리이다. 도면의 직각표시로4m,2m,L이 수직거리임을 확인한다.",
+        "반시계방향을 양으로 두면 우측50kN은 +50L, 좌측30kN과 아래쪽50kN은 각각−30×4,−50×2의 모멘트를 만든다.",
+        "50L=120+100=220이므로 L=4.4m이다."
+      ],
+      "choiceNotes": [
+        "모멘트 합을0으로 만드는 값4.4m와 다르다.",
+        "힘×수직거리의 부호와 합을 확인해야 한다.",
+        "50×4.4=30×4+50×2로 평형을 만족한다.",
+        "L=5m이면 반시계방향 모멘트가30kN·m 남는다."
+      ],
+      "memory": "힘의 모멘트는 힘×작용선까지 수직거리이다.",
+      "mistake": "비스듬한 그림을 보고 각도를 추가로 추정하지 않는다.",
+      "fast": "두 시계방향 모멘트220을50으로 나눈다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "answer": 1,
+      "unit": "재료역학 · 단면 주축",
+      "summary": "주축에서0이 되는 것은 상승모멘트(관성곱) Ixy이며, 주축에 대한 단면2차모멘트 자체가0인 것은 아니다.①이 틀리다.",
+      "formula": "Ixy,p=0; Imax,min=(Ix+Iy)/2±√[((Ix−Iy)/2)²+Ixy²]",
+      "symbols": "Ix,Iy: 각 축의 단면2차모멘트, Ixy: 관성곱, θp: 주축 회전각",
+      "steps": [
+        "주축은 축을 회전시켰을 때 관성곱 Ixy가0이 되는 서로 직교하는 두 축이다.",
+        "해당 두 축에 대한 단면2차모멘트는 각각 최대와 최소이다. 일반적인 면적 단면에서 이 값들이0이라는 뜻은 아니다.",
+        "회전변환식의 관성곱을0으로 놓으면 문제에 제시된 tan2θp 식을 얻는다. 대칭축에서는 관성곱이 상쇄되어 주축이 된다."
+      ],
+      "choiceNotes": [
+        "틀린 설명이다.0이 되는 것은 주축 사이의 관성곱이며 축 자체의 단면2차모멘트가 아니다.",
+        "주축의 단면2차모멘트가 극대와 극소가 된다는 설명은 맞다.",
+        "제시된 축 회전의 부호 규약에서 주축 방향을 정하는 식이다.",
+        "단면 대칭축 및 그에 직교하는 축은 관성곱이0인 주축이다."
+      ],
+      "memory": "주축: 관성곱0, 단면2차모멘트 극대·극소.",
+      "mistake": "관성곱과 단면2차모멘트를 같은 값으로 취급하지 않는다.",
+      "fast": "①의 관성모멘트를 관성곱으로 구분하면 판단된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "answer": 1,
+      "unit": "구조역학 · 오일러 좌굴하중비",
+      "summary": "(a)는 양단힌지 K=1, (b)는 고정-자유 K=2이다. 좌굴하중이1/4이 되어5kN,①이다.",
+      "formula": "Pcr=π²EI/(KL)²; Pcr,b/Pcr,a=(1/2)²=1/4",
+      "symbols": "K: 유효길이계수, 같은 E,I,L의 장주; (a)20kN",
+      "steps": [
+        "그림(a)는 양단이 회전 가능한 힌지로 유효좌굴길이가L이다.",
+        "그림(b)는 아래 고정, 위 자유인 캔틸레버 기둥으로 유효좌굴길이가2L이다.",
+        "오일러 하중은 유효길이 제곱에 반비례하므로 Pb=20×(L/(2L))²=5kN이다."
+      ],
+      "choiceNotes": [
+        "20/4=5kN으로 일치한다.",
+        "기둥 길이·단면이 같아도 지지조건이 달라 좌굴하중은 같지 않다.",
+        "유효길이가 길어지면 좌굴하중이 커지는 것이 아니라 작아진다.",
+        "고정-자유의 유효길이를L/2로 뒤집으면 안 된다."
+      ],
+      "memory": "유효길이2배면 좌굴하중1/4이다.",
+      "mistake": "고정-자유와 양단고정을 바꾸어 읽지 않는다.",
+      "fast": "그림(b)가 더 쉽게 휘므로20kN보다 작아야 한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "answer": 2,
+      "unit": "재료역학 · 직사각형 전단응력 분포",
+      "summary": "순수굽힘 구간은 V=0이므로 보 전단력에 의한 전단응력도0이다.②가 틀리다.",
+      "formula": "τ(y)=3V/(2A)×[1−(2y/h)²]",
+      "symbols": "V: 단면 전단력, A=bh: 직사각형 면적, h: 높이, y: 중립축 거리",
+      "steps": [
+        "직사각형 보 단면에서 전단응력은 단면에 평행한 접선방향으로 작용한다.",
+        "V가0이 아닌 경우 τ는 높이에 따라 포물선으로 변하며 y=±h/2인 상·하연에서0, y=0인 중립축에서 최대이다.",
+        "그러나 순수굽힘은 전단력V=0인 상태이다. 이때 위 식은 단면 전체에서τ=0이므로 유한한 곡선 분포라고 설명한②가 틀리다."
+      ],
+      "choiceNotes": [
+        "전단응력은 해당 면의 접선방향 성분이라는 정의와 일치한다.",
+        "틀렸다. 순수굽힘에서는 전단력이0이어서 해당 전단응력도0이다.",
+        "전단력을 받는 직사각형 단면의 일반적인 전단응력 분포 특성이다.",
+        "직사각형 단면의 전단응력은 중립축 거리의 제곱을 포함한 포물선식이다."
+      ],
+      "memory": "순수굽힘은 M≠0, V=0이다.",
+      "mistake": "직사각형이면 언제나 전단응력이 유한한 포물선이라고 기계적으로 판단하지 않는다.",
+      "fast": "②의 순수굽힘이라는 조건을 먼저 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "answer": 3,
+      "unit": "정역학 · 평면력계의 합력 작용선",
+      "summary": "합력은 Rx=−2kN,Ry=−2kN이고 O모멘트는8kN·m이다. 작용선 y−x=4를 만족하는(0,4),③이다.",
+      "formula": "Rx=6−2−6=−2; Ry=−8−2+8=−2; MO=Σ(xFy−yFx)=8; −2x+2y=8",
+      "symbols": "x,y: 합력 작용선 위 점의 좌표[m], 반시계방향 모멘트를 양으로 정의",
+      "steps": [
+        "10kN 사선하중은3-4-5 비로(+6,−8)kN이다. 2√2kN 사선하중은(−2,−2)kN이다. 나머지는(−6,0)와(0,+8)kN이다.",
+        "합력은(−2,−2)kN이다. O모멘트는10kN 성분에서−6×6=−36, 우상단 힘에서8(−2)−10(−2)=+4, 우측6kN에서+24, 하단8kN에서+16으로 합계+8kN·m이다.",
+        "합력 작용선도 같은 모멘트를 가져야 하므로 xRy−yRx=−2x+2y=8이다. 따라서 y−x=4이다.",
+        "네 보기 중(0,4)만 이를 만족한다."
+      ],
+      "choiceNotes": [
+        "(0,0)은 O모멘트0이므로 원래 힘계의8kN·m를 재현하지 못한다.",
+        "(4,0)은 합력 모멘트−8kN·m로 부호가 반대이다.",
+        "(0,4)은 +8kN·m로 원래 힘계와 같다.",
+        "(4,4)은 x와y의 기여가 상쇄되어 모멘트0이다."
+      ],
+      "memory": "등가 합력은 힘의 합과 기준점 모멘트를 동시에 보존한다.",
+      "mistake": "사선하중 성분의 부호와 모멘트 xFy−yFx를 놓치지 않는다.",
+      "fast": "작용선 식 y−x=4에 네 좌표를 대입한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "answer": 3,
+      "unit": "재료역학 · 직사각형 단면계수와 휨응력비",
+      "summary": "직사각형 단면계수 Z=bh²/6의 비가1:2:4이므로 같은 M에서 최대휨응력 비는4:2:1,③이다.",
+      "formula": "σmax=M/Z; Z=bh²/6; Za:Zb:Zc=1:2:4",
+      "symbols": "b: 폭, h: 휨축에 수직인 높이, M: 동일 휨모멘트",
+      "steps": [
+        "(a)는 b=10cm,h=10cm이므로 단면계수의 기준을10×10²/6으로 둔다.",
+        "(b)는 폭만20cm로2배이므로 단면계수2배이다. (c)는 높이만20cm로2배이므로 단면계수4배이다.",
+        "같은 휨모멘트에서 응력은 단면계수에 반비례한다. 응력비1:1/2:1/4를 정수비로 바꾸면4:2:1이다."
+      ],
+      "choiceNotes": [
+        "단면계수의 비를 응력비로 잘못 사용한 값이다.",
+        "높이2배를 I의8배 효과만으로 판단하면 안 되며 최외단 거리도2배이다.",
+        "단면계수에 반비례하므로4:2:1이다.",
+        "최대응력은 I만이 아니라 I/c=Z로 비교해야 한다."
+      ],
+      "memory": "높이2배는 직사각형 단면계수4배, 최대응력1/4이다.",
+      "mistake": "같은 M에서 응력과 단면계수를 같은 비로 놓지 않는다.",
+      "fast": "Z비1:2:4의 역수를 취한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "answer": 4,
+      "unit": "구조역학 · 부분재하 보의 최대모멘트 위치",
+      "summary": "지점반력 RA=16kN이며 등분포 구간의 V=16−5x가0인 x=3.2m에서 최대휨모멘트가 생긴다.④이다.",
+      "formula": "RB=(20×2+4×6)/8=8; RA=24−8=16; V=RA−wx=0",
+      "symbols": "x: A에서 거리[m], w=5kN/m의 재하길이4m, 집중하중4kN은 A에서6m",
+      "steps": [
+        "등분포하중은20kN의 합력으로 바꾸며 작용점은 A에서2m이다. 집중하중4kN은 A에서6m에 있다.",
+        "A점 모멘트 평형으로 RB=(20×2+4×6)/8=8kN이다. 총24kN에서 RA=16kN을 얻는다.",
+        "0≤x≤4 구간의 전단력은16−5x이다. V=0인 x=16/5=3.2m는 실제 재하구간 내부이다.",
+        "그 이후 전단력은 음수이므로 이 위치에서 휨모멘트가 최대이다."
+      ],
+      "choiceNotes": [
+        "등분포하중 합력의 위치2m를 최대모멘트 위치로 바로 답하면 안 된다.",
+        "반력16을 하중강도5로 나누면2.2가 아니라3.2이다.",
+        "도면의 거리표시를 눈대중으로 추정하지 않는다.",
+        "V=16−5×3.2=0을 만족한다."
+      ],
+      "memory": "휨모멘트 극값은 전단력0인 지점에서 찾는다.",
+      "mistake": "반력을 구할 때4kN 집중하중의 모멘트를 생략하지 않는다.",
+      "fast": "x=RA/w=16/5이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "answer": 2,
+      "unit": "재료역학 · 중공 합성단면의 단면2차모멘트",
+      "summary": "외곽 직사각형의 Ix=12,000에서 안쪽 빈 사각형의 Ix=1,536을 빼면10,464mm⁴,②이다.",
+      "formula": "Ix=18×20³/12−8(8³−(−4)³)/3=10464mm⁴",
+      "symbols": "외곽: x0~18,y−10~10; 구멍: x2~10,y−4~8; 좌표 단위mm",
+      "steps": [
+        "외곽 직사각형은 x축에 대칭이고 폭18mm·높이20mm이므로 Ix,out=18×20³/12=12000mm⁴이다.",
+        "빈 부분의 폭은10−2=8mm, 높이는8−(−4)=12mm, 도심 높이는(8−4)/2=2mm이다.",
+        "구멍의 x축 단면2차모멘트는8×12³/12+(8×12)×2²=1152+384=1536mm⁴이다.",
+        "빗금 친 실제 단면의 Ix=12000−1536=10464mm⁴이다."
+      ],
+      "choiceNotes": [
+        "구멍의 폭·높이·도심 오프셋을 정확히 반영한 값과 다르다.",
+        "외곽12000에서 구멍1536을 뺀 값이다.",
+        "12000은 구멍을 빼지 않은 외곽 전체 값이다.",
+        "빈 공간의 면적 기여는 더하지 않고 빼야 한다."
+      ],
+      "memory": "구멍도 자기 도심축에서 주어진 축으로 옮긴 뒤 뺀다.",
+      "mistake": "안쪽 구멍이 x축에 대칭이라고 가정하지 않는다.",
+      "fast": "Ix=∫y²dA로 바깥과 구멍의 y구간을 따로 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "answer": 1,
+      "unit": "구조역학 · 모멘트면적법과 최대처짐각",
+      "summary": "M/EI도의 전체 면적은PL²/(4EI)이다. 대칭이므로 지점 처짐각 크기는 그 절반인PL²/(8EI),①이다.",
+      "formula": "θB−θA=∫M/(EI)dx=[(2L)(PL/4)/2]/(EI)=PL²/(4EI)",
+      "symbols": "AB=2L, 중앙 Mmax=PL/4, EI: 일정한 휨강성",
+      "steps": [
+        "문제 도형은 하중도가 아니라 휨모멘트도이다. 삼각형 밑변은2L, 높이는PL/4로 읽는다.",
+        "모멘트면적법에 따라 두 끝 회전각의 차이는M/EI도의 면적이다. 전체 면적은PL²/(4EI)이다.",
+        "모멘트도와 보가 중앙에 대해 대칭이므로 중앙 처짐각은0이고 양 끝 처짐각은 크기가 같고 부호가 반대이다.",
+        "따라서 최대처짐각의 크기는 전체 각 변화의 절반인PL²/(8EI)이다."
+      ],
+      "choiceNotes": [
+        "전체 삼각형 면적의 절반을 취한 지점 회전각이다.",
+        "면적 또는 밑변을 추가로 절반 줄이면 안 된다.",
+        "중앙 집중하중 공식의 경간과 주어진 M도 높이를 혼용하면 안 된다.",
+        "주어진 삼각형 M/EI도의 면적과 대칭조건으로 얻은 값과 다르다."
+      ],
+      "memory": "M/EI도의 면적은 회전각 변화량이다.",
+      "mistake": "전체 경간이L이 아니라2L임을 놓치지 않는다.",
+      "fast": "대칭 삼각형 반쪽의 면적만 구하면 된다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "answer": 1,
+      "unit": "구조역학 · 단순보 처짐과 대칭",
+      "summary": "중앙하중 보에서 C(3L/4)의 처짐은 대칭점 L/4와 같다. 적분하면 아래로11PL³/(768EI),①이다.",
+      "formula": "v(x)=Px³/(12EI)−PL²x/(16EI), 0≤x≤L/2; |v(L/4)|=11PL³/(768EI)",
+      "symbols": "P: 중앙 집중하중, L: 전체 경간, EI: 일정한 휨강성, v: 상향을 양으로 한 처짐",
+      "steps": [
+        "하중과 지지조건이 대칭이므로 x=3L/4인 C처짐은 x=L/4의 처짐과 같다.",
+        "왼쪽 절반의 휨모멘트는M(x)=Px/2이다. EI v″=M을 적분하면 EI v′=Px²/4+C1, EI v=Px³/12+C1x+C2이다.",
+        "v(0)=0으로 C2=0, 중앙의 v′(L/2)=0으로 C1=−PL²/16이다.",
+        "x=L/4를 넣으면 v=PL³/(768EI)−PL³/(64EI)=−11PL³/(768EI)이다. 음수는 아래 처짐이다."
+      ],
+      "choiceNotes": [
+        "적분과 대칭조건으로 얻는 처짐 크기이다.",
+        "중앙하중 위치와 처짐 관측점을 다르게 읽으면 안 된다.",
+        "전체 경간을3L/4 등으로 바꾸어 적용하지 않는다.",
+        "적분상수와 중앙의 회전각0 조건을 함께 적용해야 한다."
+      ],
+      "memory": "대칭하중의 대칭점 처짐은 같다.",
+      "mistake": "관측점 C에 하중P가 작용한다고 가정하지 않는다.",
+      "fast": "C대신 왼쪽 L/4를 적분식에 대입한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "answer": 4,
+      "unit": "정역학 · 힘의 성분과 배각공식",
+      "summary": "힘P와 x축 사이 각도는2θ이다. Py=5sin2θ=10sinθcosθ kN이므로④이다.",
+      "formula": "Py=Psin(2θ)=5×2sinθcosθ=10sinθcosθ",
+      "symbols": "P=5kN, 2θ: 힘과 양의x축 사이 각도, Py: y방향 성분",
+      "steps": [
+        "x축으로부터 잰 각도에 대해 수직 성분은Psin(각도)이다.",
+        "그림의 각도가θ가 아니라2θ이므로 Py=5sin2θ이다.",
+        "배각공식 sin2θ=2sinθcosθ를 쓰면 Py=10sinθcosθ kN이다."
+      ],
+      "choiceNotes": [
+        "y성분에 cos2θ를 사용한 것도, 힘의 크기를10으로 사용한 것도 맞지 않는다.",
+        "5sin2θ가 맞으므로10sin2θ는2배 과대이다.",
+        "배각공식에서 계수2를 빠뜨린 값이다.",
+        "5sin2θ의 정확한 전개이다."
+      ],
+      "memory": "각도가2θ이면 먼저5sin2θ로 쓴다.",
+      "mistake": "문항의 P=5를10으로 혼동하지 않는다.",
+      "fast": "sin2θ를2sinθcosθ로 한 번만 바꾼다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "answer": 2,
+      "unit": "정역학 · 삼각분포하중과 반력",
+      "summary": "삼각분포하중의 합력은B에서2m 오른쪽에 작용한다. VA=0이므로60−2VB=0, VB=30kN으로②이다.",
+      "formula": "W=w×3/2; ΣMB=60−2W=0; VB=W=30kN",
+      "symbols": "W: 삼각분포 총하중[kN], 분포길이3m, B에서 합력까지 거리2m",
+      "steps": [
+        "B에서0, 오른쪽 끝에서w인 삼각분포하중은 합력W=3w/2이다. 작용점은 작은 쪽인B에서2/3×3=2m이다.",
+        "A의 수직반력이0이라는 조건에서 수직평형은VB=W가 된다.",
+        "B점 모멘트를 취하면 A의 반력항이0이고, 반시계 집중모멘트60kN·m와 분포하중 합력의 시계모멘트2W가 평형을 이룬다.",
+        "60−2W=0으로W=VB=30kN이다."
+      ],
+      "choiceNotes": [
+        "삼각분포 합력의 중심위치2m를 적용한 반력30kN과 다르다.",
+        "60kN·m를2m로 나눈30kN이다.",
+        "분포하중의 최대강도w와 총하중W를 혼동하지 않는다.",
+        "집중모멘트60의 수치 자체가 반력60을 뜻하지 않는다."
+      ],
+      "memory": "삼각분포 합력은 작은 쪽에서2/3 지점에 작용한다.",
+      "mistake": "분포하중 합력을 경간 중앙1.5m에 놓지 않는다.",
+      "fast": "VA=0이므로 B모멘트만으로 총하중을 구한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "answer": 4,
+      "unit": "정역학 · 같은 반력과 이동 집중하중",
+      "summary": "같은 반력은 각각3kN이다. A점 모멘트 평형4×4+2(6−x)=3×6에서 x=5m,④이다.",
+      "formula": "RA=RB=(4+2)/2=3; 4×4+2(6−x)=3×6",
+      "symbols": "x: 2kN 하중에서B까지 거리[m], 경간6m, 4kN은A에서4m",
+      "steps": [
+        "전체 수직하중이6kN이고 두 상향 반력이 같으므로 각각3kN이다.",
+        "A에서4kN 하중까지 거리는4m, 2kN 하중까지 거리는6−x이다. A점 모멘트 평형은16+2(6−x)=18이다.",
+        "28−2x=18이므로 x=5m이다. 이때2kN 작용점은A에서1m에 있다.",
+        "원본 개략그림의 하중 배열을 눈대중으로 추가 제약으로 두지 않는다. 주어진 치수와 반력 조건을 만족하도록 위치를 구하며 원본 도면 자체는 변경하지 않는다."
+      ],
+      "choiceNotes": [
+        "x=2m이면 A점 총하중 모멘트24kN·m로 같은 반력을 만족하지 않는다.",
+        "x=3m이면 총하중 모멘트22kN·m이다.",
+        "x=4m이면 총하중 모멘트20kN·m이다.",
+        "x=5m일 때 총하중 모멘트18kN·m로 일치한다."
+      ],
+      "memory": "동일 반력이면 합력은 경간 중앙을 지난다.",
+      "mistake": "개략그림에서2kN이 오른쪽에 그려졌다는 이유로 x에 임의 범위를 추가하지 않는다.",
+      "fast": "4kN의16kN·m를 빼면2kN의 팔길이는1m이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "answer": 2,
+      "unit": "재료역학 · 이종 재료 축부재 신장",
+      "summary": "세 구간 축력은600N,300N,100N이다. 각 신장량6mm,3mm,1mm를 더해10mm,②이다.",
+      "formula": "Δ=ΣNiLi/(EiA)=600×100/(100×100)+300×200/(200×100)+100×150/(150×100)=10mm",
+      "symbols": "E_A=100,E_B=200,E_C=150N/mm²; A=100mm²; L_A=100,L_B=200,L_C=150mm",
+      "steps": [
+        "오른쪽에서 구간별 자유물체도를 그리면 C축력100N, B축력200+100=300N, A축력300+200+100=600N이다.",
+        "A구간 신장은600×100/(100×100)=6mm이다.",
+        "B구간 신장은300×200/(200×100)=3mm, C구간 신장은100×150/(150×100)=1mm이다.",
+        "모든 축력은 인장이므로 총 신장은6+3+1=10mm이다. MPa=N/mm²를 써 단위를 통일한다."
+      ],
+      "choiceNotes": [
+        "구간 일부를 생략한 값이며 총합10mm와 다르다.",
+        "6+3+1=10mm이다.",
+        "총하중600N을 모든 구간에 동일하게 적용하면 안 된다.",
+        "재료별 탄성계수 및 구간축력을 각각 적용해야 한다."
+      ],
+      "memory": "다른 재료는 NiLi/(EiA)를 각 구간별로 계산한다.",
+      "mistake": "점하중300N을 A구간 축력300N으로 곧바로 사용하지 않는다.",
+      "fast": "오른쪽 잔여하중 합으로600→300→100N을 먼저 적는다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "answer": 4,
+      "unit": "구조역학 · 지지된 캔틸레버의 변형적합",
+      "summary": "B의 처짐0을 적용하면 등분포하중 기여7.5kN과 중앙하중 기여2.5kN이 더해져 RB=10kN,④이다.",
+      "formula": "RB=3wL/8+P a²(3L−a)/(2L³)=7.5+2.5=10kN",
+      "symbols": "L=10m, a=5m, w=2kN/m, P=8kN, 일정 휨강성을 갖는 도면의 등단면 보",
+      "steps": [
+        "B의 롤러를 제거한 캔틸레버를 기본구조로 두고 B에 상향 미지반력RB를 가한다.",
+        "등분포하중으로 생기는 B의 하향 처짐은wL⁴/(8EI), A에서a인 집중하중으로 생기는 처짐은P a²(3L−a)/(6EI)이다.",
+        "상향 반력의 처짐은RB L³/(3EI)이다. B처짐0으로 RB=3wL/8+P a²(3L−a)/(2L³)를 얻는다.",
+        "수치를 넣으면3×2×10/8=7.5kN, 8×5²×(30−5)/(2×10³)=2.5kN이므로 합계10kN이다."
+      ],
+      "choiceNotes": [
+        "부정정 반력은 전체 수직평형만으로 구할 수 없으며 B변위0 조건이 필요하다.",
+        "집중하중과 등분포하중을 모두 고려한10kN과 다르다.",
+        "7.5kN은 등분포하중만의 B반력 기여이다.",
+        "등분포7.5와 중앙하중2.5를 합한10kN이다."
+      ],
+      "memory": "부정정보는 평형식에 처짐 적합조건을 추가한다.",
+      "mistake": "8kN 집중하중이 B가 아닌 경간 중앙에 작용한다는 점을 놓치지 않는다.",
+      "fast": "전경간 등분포는3wL/8, 중앙집중은5P/16의 B반력이다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "answer": 2,
+      "unit": "구조역학 · 트러스 영부재",
+      "summary": "왼쪽 끝 상현재1개와 하중 없는 중간 하부절점 두 곳의 수직재2개가 영부재이므로3개,②이다.",
+      "formula": "무하중 절점에서 두 부재가 일직선이면 비공선 세 번째 부재력=0",
+      "symbols": "영부재: 해당 하중조건에서 부재력이0인 부재; 절점과 지점의 외력을 구별",
+      "steps": [
+        "상단 맨 왼쪽 절점의 외력P는 수직이다. 연결 부재는 수직재와 오른쪽 수평재이므로 수평평형상 왼쪽 끝 상현재가0이다.",
+        "왼쪽에서 두 번째 하부절점은 외력이 없고 좌우 하현재가 같은 직선 위에 있다. 나머지 수직재의 힘이0이다.",
+        "오른쪽에서 두 번째 하부절점도 같은 조건이므로 그 수직재가0이다.",
+        "중앙 상부절점은 하중P가 있고, 오른쪽 끝 상부절점에는 수평P도 있으므로 이들을 무하중 절점으로 처리하면 안 된다. 영부재는 합계3개이다."
+      ],
+      "choiceNotes": [
+        "하중 없는 두 하부절점 수직재 외에 왼쪽 끝 상현재도0이다.",
+        "상현재1개와 수직재2개로 총3개이다.",
+        "하중 또는 반력이 있는 절점에 무하중 영부재 규칙을 적용하면 안 된다.",
+        "오른쪽 끝 수평하중P 때문에 그쪽 상현재는 영부재가 아니다."
+      ],
+      "memory": "영부재 규칙은 해당 절점에 외력이 있는지 먼저 본다.",
+      "mistake": "모든 수직재를 영부재로 묶어 판단하지 않는다.",
+      "fast": "양쪽 무하중 하부절점2개와 맨 왼쪽 상부절점을 확인한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 2
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "answer": 3,
+      "unit": "구조역학 · 게르버보와 부모멘트",
+      "summary": "AC의 삼각분포하중에서 C전달력은2kN이다. D왼쪽 외력으로 MD=−(2×4+4×1)=−12kN·m이며 크기는12,③이다.",
+      "formula": "WC=3×4/2=6kN; RC,left=6(4/3)/4=2kN; |MD|=2×4+4×1=12kN·m",
+      "symbols": "AC=4m, CD=4m, D왼쪽4kN 하중의 팔길이1m, C: 내부힌지",
+      "steps": [
+        "왼쪽 AC보의 삼각분포 합력은6kN이며 큰 쪽A에서4/3m 지점에 작용한다.",
+        "A점 모멘트 평형으로 C의 상향반력은6×(4/3)/4=2kN이다. 오른쪽 보에는 작용·반작용으로 C에서2kN 하향력이 전달된다.",
+        "D에서 왼쪽을 절단해 보면 C의2kN은4m, 왼쪽4kN은1m의 팔길이를 갖는다.",
+        "따라서 D에서 부모멘트 MD=−(2×4+4×1)=−12kN·m이다. 요구한 크기는12kN·m이다."
+      ],
+      "choiceNotes": [
+        "8은 C의 전달력에 의한 항2×4만 포함한 값이다.",
+        "힌지 전달력이나 D까지 거리를 정확히 적용해야 한다.",
+        "힌지 전달력8과 왼쪽 집중하중4의 모멘트 합12이다.",
+        "D오른쪽 하중을 왼쪽 절단체에 중복 포함하지 않는다."
+      ],
+      "memory": "게르버보는 힌지에서 전달력을 구한 뒤 대상단면 한쪽을 자른다.",
+      "mistake": "삼각분포의 합력 작용점을 큰 쪽에서2/3로 잡지 않는다.",
+      "fast": "D왼쪽 두 하중의 모멘트2×4+4×1만 구한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "answer": 3,
+      "unit": "정역학 · 케이블 장력과 수평반력",
+      "summary": "케이블의 수평방향 비는4/5이다. 허용장력30kN일 때 C수평반력은30×4/5=24kN,③이다.",
+      "formula": "|HC|=Tcosα=T×4/5≤30×4/5=24kN",
+      "symbols": "T: 케이블 AB장력, 경사비 수평4·수직3·길이5, HC: C수평반력",
+      "steps": [
+        "케이블 AB의 기울기는3-4-5 직각삼각형이므로 장력 수평성분은4T/5이다.",
+        "보 BC에는 케이블의 왼쪽 수평성분을 상쇄할 다른 수평외력이 없으므로 C수평반력 크기는4T/5이다.",
+        "T의 허용 최대값30kN에서 수평반력도 최대가 되어4×30/5=24kN이다."
+      ],
+      "choiceNotes": [
+        "케이블 수평성분4/5를 적용한 최대24kN보다 작다.",
+        "18kN은 장력의 수직성분3T/5이다.",
+        "허용장력30의 수평성분24kN이다.",
+        "장력 전체30kN이 그대로 수평반력이 되는 것은 아니다."
+      ],
+      "memory": "수평은4/5, 수직은3/5이다.",
+      "mistake": "케이블 장력과 보에 작용하는 수평성분을 구별한다.",
+      "fast": "30×4/5만 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 3
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "answer": 1,
+      "unit": "구조역학 · 전단력선도 면적과 모멘트",
+      "summary": "A의 모멘트0에서 시작해 B까지 전단력도 면적을 합하면4−12=−8kN·m이다. 부모멘트 크기는8,①이다.",
+      "formula": "MB−MA=∫A^B Vdx=((5−3)/2)×4+(−3)×4=−8kN·m",
+      "symbols": "A~첫4m: V가+5에서−3kN으로 선형변화; 다음4m: V=−3kN; MA=0",
+      "steps": [
+        "휨모멘트의 변화량은 전단력선도의 부호 있는 면적이다. A는 힌지지점이므로 MA=0이다.",
+        "A부터4m 구간은V가+5에서−3으로 변하는 사다리꼴이다. 부호 있는 면적은(5−3)×4/2=+4kN·m이다.",
+        "다음4m 구간은V=−3kN이므로 면적은−12kN·m이다.",
+        "합계MB=0+4−12=−8kN·m이다. 부모멘트의 크기를 물었으므로8을 고른다."
+      ],
+      "choiceNotes": [
+        "부호 있는 전단력도 면적을 합한 부모멘트 크기8이다.",
+        "12는 두 번째 구간의 면적 크기만 취한 값이다.",
+        "B오른쪽4.7kN 구간 면적18.8은 A에서B까지 적분에 들어가지 않는다.",
+        "B오른쪽 끝 음전단구간 면적21.2도 이 적분 범위 밖이다."
+      ],
+      "memory": "전단력도 면적은 휨모멘트 변화량이다.",
+      "mistake": "전단력도의 양·음 면적을 모두 양수로 더하지 않는다.",
+      "fast": "A에서B까지만4−12를 계산한다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 1
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "answer": 4,
+      "unit": "구조역학 · 구조물의 안정과 기하학적 배치",
+      "summary": "(a),(b),(c)는 각각 반력 공점·일직선 세힌지·무가새 사각패널 때문에 불안정하다. (d)는 무릎가새가 있어 안정하므로3개,④이다.",
+      "formula": "외적 안정: 독립된 평면강체 구속3개 필요; 내적 안정: 기구학적 변형 가능성 확인",
+      "symbols": "(a): 세 반력 작용선 공점, (b): 두 지점힌지와 내부힌지가 일직선, (c): 오른쪽 무가새 사각패널, (d): 양쪽 무릎가새 골조",
+      "steps": [
+        "(a)는 세 롤러 반력의 작용선이 한 점에서 만난다. 이 공점을 중심으로 한 미소 회전을 막지 못해 외적으로 불안정하다.",
+        "(b)는 양단 힌지 사이에 내부힌지가 있고 세 힌지가 일직선이다. 중앙 하중에 대해 기구학적 수직변형이 가능하므로 불안정하다.",
+        "(c)는 왼쪽에 중복 대각재가 있지만 오른쪽에 대각재 없는 사각패널이 남는다. 부재 수의 식이 맞더라도 그 패널의 전단기구를 막지 못해 내적으로 불안정하다.",
+        "(d)는 상부 양 모서리에 힌지가 있으나 두 무릎가새가 기둥과 보의 상대회전을 구속한다. 이 골조는 안정하다. 따라서 불안정 구조물은3개이다."
+      ],
+      "choiceNotes": [
+        "(a)의 반력작용선 공점 등 불안정 배치를 놓친 판단이다.",
+        "세 가지 불안정 사유 중 일부만 센 값이다.",
+        "외적 구속 수뿐 아니라(c)의 내부 사각패널 기구도 확인해야 한다.",
+        "(a),(b),(c) 세 개가 불안정이다."
+      ],
+      "memory": "부재 수·반력 수가 맞아도 기하학적 배치가 나쁘면 불안정하다.",
+      "mistake": "(c)의 왼쪽 가새가 오른쪽 사각패널까지 자동으로 안정화한다고 보지 않는다.",
+      "fast": "공점·일직선 힌지·무가새 사각형을 차례로 찾는다.",
+      "authorship": "공:부 자체 작성",
+      "reviewStatus": "self-checked-draft",
+      "expertReviewed": false,
+      "currentStandardReviewed": false,
+      "references": [
+        {
+          "type": "official-question",
+          "title": "2022 국가직 9급 응용역학개론 가 원본 HWP",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+          "localFile": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6.hwp",
+          "sourceSha256": "a8c315628c62de0bd33a3df4f59e20657096479b65d416bc2a823ed6d35165b6"
+        },
+        {
+          "type": "official-final-answer",
+          "title": "2022 국가직 9급 최종정답 응용역학개론 가",
+          "url": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+          "localFile": "public/exams/national-2022-answers.pdf",
+          "page1based": 2,
+          "answer1based": 4
+        }
+      ]
+    }
+  ]
+}

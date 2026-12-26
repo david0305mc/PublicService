@@ -189,6 +189,153 @@
           ]
         }
       ]
+    },
+    {
+      "paperId": "national-2023-mechanics",
+      "question": 15,
+      "sourceMember": "BinData/BIN0006.tif",
+      "sourceMemberSha256": "f84d01a75bee4f2f4e045fc1f7223545fd90af8b75617728b3f3d436759a9ed2",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "Codex source image review",
+      "note": "Original stem and four labelled choices separated by inspected source pixel coordinates; no redraw or rescale.",
+      "regions": [
+        {
+          "id": "stem",
+          "target": "prompt",
+          "crop": [
+            250,
+            48,
+            2195,
+            550
+          ],
+          "excludeAdjacentContent": [
+            [
+              250,
+              450,
+              1900,
+              550
+            ]
+          ]
+        },
+        {
+          "id": "option-1",
+          "target": "option",
+          "optionIndex": 0,
+          "crop": [
+            0,
+            480,
+            2195,
+            950
+          ],
+          "excludeAdjacentContent": [
+            [
+              1900,
+              480,
+              2195,
+              550
+            ]
+          ]
+        },
+        {
+          "id": "option-2",
+          "target": "option",
+          "optionIndex": 1,
+          "crop": [
+            0,
+            950,
+            2195,
+            1580
+          ]
+        },
+        {
+          "id": "option-3",
+          "target": "option",
+          "optionIndex": 2,
+          "crop": [
+            0,
+            1580,
+            2195,
+            2050
+          ]
+        },
+        {
+          "id": "option-4",
+          "target": "option",
+          "optionIndex": 3,
+          "crop": [
+            0,
+            2050,
+            2195,
+            2539
+          ]
+        }
+      ],
+      "adjacentContentReview": "Source boundary visually inspected: the lower-left strip contains only adjacent option-1 labels/guides; the actual A fixed support ends above it and D roller/ground at right remains untouched. All removed adjacent-choice pixels remain in option-1 crop. Conversely, the upper-right strip of option 1 contains only the neighbouring D support, retained in full in the stem; it is excluded from that option. Option 3 starts at1580 to avoid the preceding option label."
+    },
+    {
+      "paperId": "local-2022-mechanics",
+      "question": 16,
+      "sourceMember": "BinData/BIN000E.tif",
+      "sourceMemberSha256": "95ca86dd1513a0af165b575c419aad001eee1134daafc84966e2c7a058639570",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "Codex source image review",
+      "note": "Original stem and four labelled choices separated by inspected source pixel coordinates; no redraw or rescale.",
+      "regions": [
+        {
+          "id": "stem",
+          "target": "prompt",
+          "crop": [
+            250,
+            20,
+            2180,
+            390
+          ]
+        },
+        {
+          "id": "option-1",
+          "target": "option",
+          "optionIndex": 0,
+          "crop": [
+            0,
+            390,
+            2180,
+            765
+          ]
+        },
+        {
+          "id": "option-2",
+          "target": "option",
+          "optionIndex": 1,
+          "crop": [
+            0,
+            765,
+            2180,
+            1120
+          ]
+        },
+        {
+          "id": "option-3",
+          "target": "option",
+          "optionIndex": 2,
+          "crop": [
+            0,
+            1120,
+            2180,
+            1470
+          ]
+        },
+        {
+          "id": "option-4",
+          "target": "option",
+          "optionIndex": 3,
+          "crop": [
+            0,
+            1470,
+            2180,
+            1825
+          ]
+        }
+      ]
     }
   ]
 }

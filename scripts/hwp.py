@@ -19,7 +19,10 @@ def extract_hwp(source,root):
     data=source.read_bytes();fingerprint=sha(data);dest=root/'data/staging'/fingerprint;dest.mkdir(parents=True,exist_ok=True)
     cache=dest/'questions.json'
     previous=json.loads(cache.read_text(encoding='utf8')) if cache.exists() else {}
-    if previous.get('extractorVersion')==VERSION:return previous
+    # Older papers use "문  1.". Revisit only caches whose unpartitioned
+    # preamble contains that numbering; preserve all established question tokens.
+    legacy_preamble = ''.join(t.get('text','') for b in previous.get('preamble',[]) for t in b)
+    if previous.get('extractorVersion')==VERSION and not (not previous.get('questions') and re.search(r'문\s*1\.',legacy_preamble)):return previous
     equations=[]
     with olefile.OleFileIO(source) as ole:
         flags=struct.unpack_from('<I',ole.openstream('FileHeader').read(),36)[0]

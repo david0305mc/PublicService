@@ -15,6 +15,38 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def crop_region(image, region):
+    x0,y0,x1,y1 = region['crop']
+    assert 0 <= x0 < x1 <= image.width and 0 <= y0 < y1 <= image.height
+    cut = image.crop(region['crop'])
+    # Only explicitly inspected adjacent-choice content may be excluded. The
+    # actual question diagram and every choice retain their original pixels.
+    for a,b,c,d in region.get('excludeAdjacentContent', []):
+        assert x0 <= a < c <= x1 and y0 <= b < d <= y1
+        cut.paste('white', (a-x0,b-y0,c-x0,d-y0))
+    return cut
+
+
+def review_preamble_decoration(result, paper):
+    approved = paper.get('preambleDecorationSha256', [])
+    if not approved:
+        result['ignoredPreambleNativeObjects'] = []
+        return
+    kept, ignored = [], []
+    for entry in result.get('nativeObjects', []):
+        digest = hashlib.sha256(entry['sourceXml'].encode('utf8')).hexdigest()
+        if digest not in approved:
+            kept.append(entry)
+            continue
+        node = ET.fromstring(entry['sourceXml'])
+        title = ''.join(n.text or '' for n in node.iter('Text')).strip()
+        assert title == paper['subjectName'], 'Unreviewed native text'
+        assert not any(list(node.iter(tag)) for tag in ('PictureInfo','EqEdit','TableControl')), 'Not a title decoration'
+        ignored.append(dict(entry, sha256=digest, review='source-exact-subject-title-decoration'))
+    assert {e['sha256'] for e in ignored} == set(approved), 'Missing reviewed title decoration'
+    result.update(nativeObjects=kept, ignoredPreambleNativeObjects=ignored)
+
+
 def prepare(paper):
     source = ROOT / paper['sourceFile']
     assert hashlib.sha256(source.read_bytes()).hexdigest() == paper['sourceSha256']
@@ -27,6 +59,7 @@ def prepare(paper):
     else:_, questions, issues = split_questions(blocks)
     result = copy.deepcopy(raw)
     result.update(questions=questions, issues=issues)
+    review_preamble_decoration(result, paper)
     # This reviewed HWPX object is a single-cell box of four text items.
     # Preserve its paragraphs as text rather than publishing a table bitmap.
     if paper['id']=='local-2024-civil':
@@ -52,10 +85,12 @@ def prepare(paper):
         for region in spec['regions']:
             x0,y0,x1,y1 = region['crop']
             assert 0 <= x0 < x1 <= image.width and 0 <= y0 < y1 <= image.height
-            cut = image.crop(region['crop'])
+            if region.get('excludeAdjacentContent'):
+                assert spec.get('adjacentContentReview'), 'Explicit source-boundary review required'
+            cut = crop_region(image, region)
             key = spec['sourceMember'] + '#' + region['id']
             cached = next((f for f in previous.get('imageCandidates',[]) if f.get('regionKey')==key
-                           and f['cropPixels']==region['crop'] and f['sourceMemberSha256']==spec['sourceMemberSha256']
+                           and f['cropPixels']==region['crop'] and f.get('excludedSourceRegions',[])==region.get('excludeAdjacentContent',[]) and f['sourceMemberSha256']==spec['sourceMemberSha256']
                            and (ROOT / f['optimizedFile']).is_file()),None)
             data = (ROOT / cached['optimizedFile']).read_bytes() if cached else None
             if data is None or hashlib.sha256(data).hexdigest()!=cached['sha256']:
@@ -73,14 +108,15 @@ def prepare(paper):
                 number = region['optionIndex']+1
                 q['options'].append(dict(number=number,blocks=[[dict(type='text',text='①②③④'[number-1],charStyle='13'),token]]))
             result['imageCandidates'].append(dict(original,regionKey=key,optimizedFile=output.relative_to(ROOT).as_posix(),sha256=digest,
-                bytes=len(data),width=cut.width,height=cut.height,cropPixels=region['crop'],manualCrop=True))
+                bytes=len(data),width=cut.width,height=cut.height,cropPixels=region['crop'],manualCrop=True,
+                **(dict(excludedSourceRegions=region['excludeAdjacentContent'],exclusionReview=spec['adjacentContentReview']) if region.get('excludeAdjacentContent') else {})))
         result['issues'] = [issue for issue in result['issues'] if issue != 'option-boundary-review-required:'+str(spec['question'])]
     final = ROOT / paper['answerFile']
     assert hashlib.sha256(final.read_bytes()).hexdigest() == paper['answerSha256']
     with fitz.open(final) as doc:
         text = doc[paper['answerPage']-1].get_text(sort=True)
-        line, = [line for line in text.splitlines() if re.search(re.escape(paper['subjectName'])+r'\s+[가나ⒷBⒹDC]\s+',line)]
-        values = list(map(int,re.findall(r'\b[1-4]\b',re.split(r'\s+[가나ⒷBⒹDC]\s+',line)[1])))
+        line, = [line for line in text.splitlines() if re.search(re.escape(paper['subjectName'])+r'\s+[가나ⒶAⒷBⒹDC]\s+',line)]
+        values = list(map(int,re.findall(r'\b[1-4]\b',re.split(r'\s+[가나ⒶAⒷBⒹDC]\s+',line)[1])))
         assert values == paper['answers']
     for q in result['questions']:
         assert [o['number'] for o in q['options']] == [1,2,3,4]

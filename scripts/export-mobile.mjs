@@ -20,16 +20,17 @@ const questions = [];
 // Web buttons only implement image zoom. Flutter supplies its own zoom gesture;
 // the static HTML renderer intentionally drops interactive button subtrees.
 const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const symbols = {'Δ':'Delta','α':'alpha','β':'beta','δ':'delta','ε':'varepsilon','η':'eta','θ':'theta','λ':'lambda','μ':'mu','ν':'nu','ξ':'xi','π':'pi','ρ':'rho','σ':'sigma','τ':'tau','υ':'upsilon','φ':'varphi','↑':'uparrow','↓':'downarrow','∼':'sim','≃':'simeq','≤':'leq'};
+const symbols = {'Δ':'Delta','α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'varepsilon','η':'eta','θ':'theta','λ':'lambda','μ':'mu','ν':'nu','ξ':'xi','π':'pi','ρ':'rho','σ':'sigma','τ':'tau','υ':'upsilon','φ':'varphi','↑':'uparrow','↓':'downarrow','∼':'sim','≃':'simeq','≤':'leq','≈':'approx','×':'times','·':'cdot'};
 function tex(tree) {
   const [tag, ...children] = tree;
   if (['mi', 'mn', 'mo'].includes(tag)) {
     const value = children[0];
-    if (['sin', 'tan', 'min', 'max'].includes(value)) return `{\\${value}}`;
-    return `{${[...value].map(c => symbols[c] ? `\\${symbols[c]} ` : c === '′' ? "'" : c === '_' ? '\\_' : c).join('')}}`;
+    if (['sin', 'cos', 'tan', 'min', 'max'].includes(value)) return `{\\${value}}`;
+    return `{${[...value].map(c => symbols[c] ? `\\${symbols[c]} ` : c === '°' ? '^{\\circ}' : c === '′' ? "'" : c === '_' ? '\\_' : c).join('')}}`;
   }
   const [a, b] = children.map(tex);
   if (tag === 'mrow') return children.map(tex).join('');
+  if (tag === 'mbold') return `\\mathbf{${a}}`;
   if (tag === 'mfrac') return `\\frac{${a}}{${b}}`;
   if (tag === 'msqrt') return `\\sqrt{${a}}`;
   if (tag === 'mroot') return `\\sqrt[${b}]{${a}}`;

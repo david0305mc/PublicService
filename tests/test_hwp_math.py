@@ -37,3 +37,11 @@ class HwpMathTests(unittest.TestCase):
         self.assertEqual(plain(convert('2 epsilon _b - epsilon _a - epsilon _c')),'2ε_(b)-ε_(a)-ε_(c)')
         self.assertEqual(plain(convert("rho'")),'ρ')
         self.assertEqual(plain(convert('rho prime')),'ρ′')
+
+    def test_older_official_vector_trig_and_product_notation(self):
+        self.assertEqual(convert('rm bold{i')[1][0], 'mbold')
+        self.assertEqual(plain(convert('bold{rmM_A')), 'M_(A)')
+        self.assertEqual(plain(convert('{rm{M`cos theta } over {a}')), '(Mcosθ)/(a)')
+        self.assertEqual(plain(convert('0LEQ theta <90`°')), '0≤θ<90°')
+        self.assertEqual(plain(convert('gamma TIMES 2 ＝ nA ㆍt')), 'γ×2=nA·t')
+        self.assertEqual(plain(convert('cos theta APPROX 1')), 'cosθ≈1')

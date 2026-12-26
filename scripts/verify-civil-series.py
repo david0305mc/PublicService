@@ -28,6 +28,11 @@ def tokens_text(blocks, skip_markers=False):
 def verify_pixels(figure,expected,rows):
     actual=Image.open(ROOT/figure['optimizedFile']).convert('RGB')
     if figure['cropPixels']:expected=expected.crop(figure['cropPixels'])
+    for a,b,c,d in figure.get('excludedSourceRegions',[]):
+        assert figure.get('exclusionReview') and figure['cropPixels']
+        x0,y0,x1,y1=figure['cropPixels']
+        assert x0<=a<c<=x1 and y0<=b<d<=y1
+        expected.paste('white',(a-x0,b-y0,c-x0,d-y0))
     assert actual.size==expected.size and ImageChops.difference(actual,expected).getbbox() is None
     assert figure['lossless'] and not figure['resized']
     tokens=[t for q in rows for g in [q['content']['prompt']]+q['content']['options'] for b in g for t in b if t['type']=='image' and t.get('regionKey',t['sourceMember'])==figure.get('regionKey',figure['sourceMember'])]
@@ -86,7 +91,7 @@ def verify_hwp(source,prepared,rows):
             if node.tag=='ControlChar':return ' '
             return ''.join(text(c) for c in node)
         original=''.join(text(c) for col in tree.findall('./BodyText/SectionDef/ColumnSet') for c in col)
-        original=re.split(r'(?=\s*1\.)',original,maxsplit=1)[-1]
+        original=re.split(r'(?=\s*(?:문\s*)?1\.)',original,maxsplit=1)[-1]
         transcribed=''
         for q in prepared['questions']:
             transcribed+=tokens_text(q['promptBlocks'])+''.join(tokens_text(o['blocks'],q.get('embeddedChoiceLabels',False)) for o in q['options'])
@@ -115,8 +120,8 @@ def verify():
         assert hashlib.sha256(answer.read_bytes()).hexdigest()==paper['answerSha256']
         with fitz.open(answer) as pdf:
             match, = [line for line in pdf[paper['answerPage']-1].get_text(sort=True).splitlines()
-                      if re.search(re.escape(paper['subjectName'])+r'\s+[가나ⒷBⒹDC]\s+',line)]
-            assert list(map(int,re.findall(r'\b[1-4]\b',re.split(r'\s+[가나ⒷBⒹDC]\s+',match)[1])))==paper['answers']
+                      if re.search(re.escape(paper['subjectName'])+r'\s+[가나ⒶAⒷBⒹDC]\s+',line)]
+            assert list(map(int,re.findall(r'\b[1-4]\b',re.split(r'\s+[가나ⒶAⒷBⒹDC]\s+',match)[1])))==paper['answers']
         text = ''
         for original, question in zip(prepared['questions'],rows):
             assert [o['number'] for o in original['options']]==[1,2,3,4]
@@ -124,7 +129,7 @@ def verify():
             text += tokens_text(groups[0])
             text += ''.join(tokens_text(group,original.get('embeddedChoiceLabels',False)) for group in groups[1:])
             for raw,converted in zip(groups,[question['content']['prompt']]+question['content']['options']):
-                before = re.sub(r'^\s*(?:\d+\.|[①②③④])\s*','',tokens_text(raw),count=1)
+                before = re.sub(r'^\s*(?:(?:문\s*)?\d+\.|[①②③④])\s*','',tokens_text(raw),count=1)
                 assert normalize(before)==normalize(tokens_text(converted)), question['id']
                 for block in converted:
                     for token in block:

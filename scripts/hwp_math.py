@@ -7,11 +7,18 @@ import re
 
 SYMBOLS = dict(nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
                beta='β', epsilon='ε', varepsilon='ε', phi='φ', LEQ='≤', alpha='α',
-               mu='μ', theta='θ', lambda_='λ', SIMEQ='≃', DELTA='Δ', delta='δ', upsilon='υ', xi='ξ', prime='′', SIM='∼', downarrow='↓', uparrow='↑')
+               mu='μ', theta='θ', gamma='γ', lambda_='λ', SIMEQ='≃', APPROX='≈', TIMES='×', DELTA='Δ', delta='δ', upsilon='υ', xi='ξ', prime='′', SIM='∼', downarrow='↓', uparrow='↑')
 SYMBOLS['lambda'] = SYMBOLS.pop('lambda_')
 # The 2025 national source leaves this denominator group open. Its end-of-
 # expression closing brace is recorded, never a replacement of any value.
 SOURCE_REPAIRS = {'{rm2P} over {rmL': '{rm2P} over {rmL}', 'rm{under{``V _{A}``}':'rm{under{``V _{A}``}}'}
+# 2023 national mechanics: the official PDF shows complete bold vectors and
+# trig fractions. These literal HWP scripts omit one final closing brace.
+# Only display grouping is completed; the stored original script is unchanged.
+for _source in ('bold{rmM_A','rm bold{i','rm bold{j','rm bold{k',
+                '{RM{M`sin theta } over {a}', '{rm{M`cos theta } over {a}',
+                '{rm{M`sin theta } over {b}', '{rm{M`cos theta } over {b}'):
+    SOURCE_REPAIRS[_source] = _source + '}'
 
 
 def convert(script):
@@ -28,18 +35,18 @@ def convert(script):
     for word in words:
         if word.lower() in ('rm', 'it', 'left', 'right'):
             continue
-        if word.lower() in ('over','sqrt','under','nroot'):
+        if word.lower() in ('over','sqrt','under','nroot','bold'):
             tokens.append(word.lower())
-        elif word in SYMBOLS or word in ('max', 'min', 'ck', 'cu', 'xy', 'cr', 'ch', 'nv', 'st', 'pu', 'py', 'yt', 'hb', 'px', 'pj', 'db', 'cm', 'sin', 'tan'):
+        elif word in SYMBOLS or word in ('max', 'min', 'ck', 'cu', 'xy', 'cr', 'ch', 'nv', 'st', 'pu', 'py', 'yt', 'hb', 'px', 'pj', 'db', 'cm', 'sin', 'cos', 'tan'):
             tokens.append(word)
         elif re.fullmatch('[A-Za-z]+', word):
             if len(word) > 1 and any(c.islower() for c in word):
                 # Known products such as Ad, qL, fck have separate script groups.
-                if word not in ('Ad', 'qL', 'wL', 'Pr', 'Pa', 'Kl'):
+                if word not in ('Ad', 'qL', 'wL', 'Pr', 'Pa', 'Kl', 'bh', 'nA'):
                     raise ValueError('Unsupported HWP command: ' + word)
             tokens.extend(word)
         else:
-            tokens.append(word)
+            tokens.append({'＝':'=', '＋':'+', '－':'-', 'ㆍ':'·'}.get(word,word))
     index = 0
 
     def row(children):
@@ -59,15 +66,17 @@ def convert(script):
             degree=atom();value=['mroot',atom(),degree]
         elif t == 'under':
             value = ['munder', atom(), ['mo', '_']]
+        elif t == 'bold':
+            value = ['mbold', atom()]
         elif t in ('}', 'over', '_', '^'):
             raise ValueError('Unexpected operator: ' + script)
         elif t in SYMBOLS:
-            value = ['mo' if t in ('LEQ','SIMEQ','SIM','downarrow','uparrow','prime') else 'mi', SYMBOLS[t]]
+            value = ['mo' if t in ('LEQ','SIMEQ','SIM','APPROX','TIMES','downarrow','uparrow','prime') else 'mi', SYMBOLS[t]]
         elif re.fullmatch(r'\d+(?:\.\d+)?', t):
             value = ['mn', t]
         elif re.fullmatch('[A-Za-z]+', t):
             value = ['mi', t]
-        elif t in '+-=<>():/.,[]':
+        elif t in '+-=<>():/.,[]°·×':
             value = ['mo', t]
         else:
             raise ValueError('Unsupported HWP token: ' + t)

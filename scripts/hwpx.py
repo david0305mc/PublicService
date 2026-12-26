@@ -129,7 +129,7 @@ def split_questions(blocks):
         text = plain(block).strip()
         if not text:
             continue
-        number = re.match(r'^(\d{1,2})\.\s*', text)
+        number = re.match(r'^(?:문\s*)?(\d{1,2})\.\s*', text)
         option = re.match(r'^([①②③④])', text)
         if number:
             current = {'number': int(number.group(1)), 'promptBlocks': [], 'options': [], 'status': 'unreviewed', 'officialAnswer': None}
