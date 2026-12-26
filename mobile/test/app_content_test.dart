@@ -42,7 +42,7 @@ void main() {
       await c.configureExam('realtor-stage2', ['realtor-stage2']);
       expect(c.myPapers.length, 1);
       final paper = c.myPapers.single;
-      expect(paper.questions.map((q) => q.data['number']), [1, 3, 4, 6]);
+      expect(paper.questions.map((q) => q.data['number']), [1, 3, 4, 5, 6]);
       expect(paper.partiallyReviewed, true);
       expect(paper.coverageLabel, contains('일부 수록'));
       expect(paper.booklet, '미표기');

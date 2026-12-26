@@ -9,8 +9,8 @@ class Stage2ReviewTests(unittest.TestCase):
   self.key=json.loads((ROOT/'mobile/content/reviews/2026-stage2-key.json').read_text())
  def test_official_key_and_pending_numbers(self):
   keys=m.validate(self.review,self.key)
-  self.assertEqual([keys[1]['answers'][i-1] for i in [1,3,4,6]],[3,5,3,5])
-  self.assertEqual(len(self.review['pendingOriginalNumbers']),76)
+  self.assertEqual([keys[1]['answers'][i-1] for i in [1,3,4,5,6]],[3,5,3,4,5])
+  self.assertEqual(len(self.review['pendingOriginalNumbers']),75)
   self.assertEqual(len(keys[2]['answers']),40)
  def test_publication_rejects_wrong_key_duplicate_and_pending(self):
   for kind in ['answer','duplicate','pending','notes','missing','session']:
