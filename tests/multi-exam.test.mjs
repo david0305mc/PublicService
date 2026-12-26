@@ -9,7 +9,7 @@ import{mergeProgress,shareable}from'../src/sync.js';import{transcript}from'../sr
 const allHann=QUESTIONS.filter(q=>q.programId==='hann'),hann=allHann.filter(q=>q.round===81),civil=QUESTIONS.filter(q=>!q.programId);
 
 test('new exam registry preserves civil IDs, excludes basic and retains five-choice passages and source media',async()=>{
- assert.equal(civil.filter(q=>q.kind==='official').length,3730);assert.equal(allHann.length,100);assert.ok(allHann.every(validQuestion));
+ assert.equal(civil.filter(q=>q.kind==='official').length,3810);assert.equal(allHann.length,100);assert.ok(allHann.every(validQuestion));
  assert.equal(TRACKS.filter(t=>t.programId==='hann').length,1);assert.equal(TRACKS.find(t=>t.programId==='hann').id,'hann-advanced');
  assert.equal(examRules.programs.filter(p=>p.status==='available').length,2);assert.ok(!JSON.stringify(examRules.profiles).includes('hann-basic'));
  const key=JSON.parse(await readFile(new URL('../data/hann-81-key.json',import.meta.url)));

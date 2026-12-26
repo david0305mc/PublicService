@@ -777,7 +777,7 @@ function sessionView() {
     ${result?`<div class="answer-feedback ${result.correct?'is-correct':'is-wrong'}" role="status">
       <h2>${result.excluded?'채점 제외':result.correct?'정답이에요!':'정답은 '+keyLabel(scoringKey(q))+'이에요.'}</h2>
       ${reviewNotice(q)}<p class="explanation-label">공:부 자체 ${notes[q.id].length?'학습':'핵심'} 해설 · ${q.kind==='official'?'출제 당시 기준':'예제'}</p>
-      ${q.programId==='hann'?'<p class="grade-note">자체 작성 초안 · 전문 감수 전'+(q.verification?.choiceAnalysisPending?' · 그림 보기별 작품명 대조 대기':'')+'</p>':''}<p>${esc(q.explanation)}</p>${choiceNotes(q,selected)}
+      ${q.verification?.explanationStatus==='self-authored-draft'?'<p class="grade-note">자체 작성 초안 · 전문 감수 전'+(q.verification?.choiceAnalysisPending?' · 그림 보기별 작품명 대조 대기':'')+'</p>':''}<p>${esc(q.explanation)}</p>${choiceNotes(q,selected)}
       ${result.due?`<div class="feedback-due">${icon('calendar')} 다음 복습 · ${dateLabel(result.due)}</div>`:''}</div>
       <div class="tool-row">${session.graded&&index>0?actionButton('이전 해설','previous','','secondary'):''}${actionButton(index===ids.length-1?'학습 결과 보기':'다음 문제','next')}</div>`:
     `${excluded?'<h2>채점에서 제외되는 문항입니다.</h2><p>학습 성적과 오답 통계에 포함하지 않습니다.</p>':`

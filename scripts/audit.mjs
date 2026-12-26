@@ -16,6 +16,7 @@ const hannKeys=new Map(await Promise.all(hannPapers.map(async p=>[p.id,JSON.pars
 const keys = JSON.parse(await readFile(new URL('data/paper-keys.json', root)));
 const civilKeys = JSON.parse(await readFile(new URL('data/civil-answer-keys.json', root)));
 const civilSeries = JSON.parse(await readFile(new URL('data/civil-papers.json', root))).papers;
+const expansionPapers=JSON.parse(await readFile(new URL('data/expansion/papers.json',root))).papers;
 const images = await approvedImages();
 const byPath = new Map(images.map(image => [image.path, image]));
 const issues = [];
@@ -37,7 +38,8 @@ for (const q of QUESTIONS) {
     }else{
     const civilSubject=q.year===2026&&q.examType==='national'?{'mechanics':'civil-mechanics','civil':'civil-design'}[q.subjectId]:null;
     const seriesRow=civilSeries.find(p=>p.year===q.year&&p.examType===q.examType&&p.subjectId===q.subjectId);
-    const row=civilSubject?civilKeys.answers[civilSubject]:seriesRow||keys[`${q.examType}-${q.edition||q.year}`]?.[q.subjectId];
+    const expansionRow=expansionPapers.find(p=>p.year===q.year&&p.examType===q.examType&&p.subjectId===q.subjectId);
+    const row=civilSubject?civilKeys.answers[civilSubject]:expansionRow||seriesRow||keys[`${q.examType}-${q.edition||q.year}`]?.[q.subjectId];
     const actual=q.voided?null:q.acceptedAnswers?.map(answer=>answer+1)??q.answer+1;
     if(!row || row.booklet!==q.booklet || JSON.stringify(row.answers[q.number-1])!==JSON.stringify(actual))issues.push({id:q.id,type:'final-answer-mismatch'});
     }

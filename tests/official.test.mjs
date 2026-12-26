@@ -44,11 +44,11 @@ test('source, year, exam, subject, unit and response filters compose', () => {
   const q=OFFICIAL_QUESTIONS[0];
   state=applyAnswer(state,q,0,'unsure',today);
   state.bookmarks=[q.id];
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,3830);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters(),state).length,3910);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',year:'2025',examType:'national'}),state).length,20);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'law',unit:q.unit,status:'wrong'}),state)[0].id,q.id);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({status:'bookmarked'}),state)[0].id,q.id);
-  assert.equal(filterQuestions(QUESTIONS,defaultFilters({year:'2024'}),state).length,320);
+  assert.equal(filterQuestions(QUESTIONS,defaultFilters({year:'2024'}),state).length,340);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({subject:'korean'}),state).length,600);
   assert.equal(filterQuestions(QUESTIONS,defaultFilters({source:'sample'}),state).length,SAMPLE_QUESTIONS.length);
   assert.ok(filterQuestions(QUESTIONS,defaultFilters({search:q.options[0].slice(0,15)}),state).some(row => row.id===q.id));

@@ -1,0 +1,1383 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-26",
+  "scope": "2017~2020 national/local 9급 original source discovery only",
+  "status": "official-notices-and-attachment-metadata-confirmed",
+  "downloadedByThisResearch": false,
+  "registeredQuestionCount": 0,
+  "discovery": {
+    "listUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdLst.do",
+    "searchFields": {
+      "testSeCd": {
+        "national": "EXAM03",
+        "local": "EXAM10"
+      },
+      "sGubun": "sTitle",
+      "sKeyword": "2017 / 2018 / 2019 / 2020",
+      "hdn_curr_page": "1"
+    },
+    "publicFrontendJs": "https://gongmuwon.gosi.kr/js/oprut/cmm/common-util.js",
+    "method": "Use public search form and same POST attachment metadata endpoint used by public fn_getFile; no authentication, challenge bypass, or original document download."
+  },
+  "terms": {
+    "sourceUrl": "https://gongmuwon.gosi.kr/rccom/ComMmMbrJoinIndvInfoAgre.do",
+    "status": "restrictions-found-not-a-reuse-license",
+    "note": "회원약관에 사전 승낙 없는 복제·제공·영리 이용 제한 문구가 있음. 공개 열람·첨부 메타데이터 확인을 서비스 재배포 허락으로 간주하지 않음. 회원약관 적용범위와 개별 시험자료 이용허락은 별도 확인 필요.",
+    "publicDataPortals": [
+      {
+        "url": "https://www.data.go.kr/data/15060915/fileData.do",
+        "examType": "national",
+        "license": "이용허락범위 제한 없음",
+        "cost": "무료"
+      },
+      {
+        "url": "https://www.data.go.kr/data/15060917/fileData.do",
+        "examType": "local",
+        "license": "이용허락범위 제한 없음",
+        "cost": "무료"
+      }
+    ],
+    "portalScopeLimit": "포털 허락을 포털에서 확보하지 않은 2017~2019 파일에 자동 확장하지 않음."
+  },
+  "limits": [
+    "All 22 official notice pages and their public attachment metadata were accessed. HEAD status is recorded individually; a metadata URL is not a successful original download.",
+    "2017 additional national notice includes 7급 files; import only 9급 attachments and matching final-answer sections.",
+    "2019~2020 local notice includes education-office files; keep exam authority distinct.",
+    "Current local portal registry only lists 2020,2021,2023,2024,2025,2026 for national and local; absence is not proof that older official originals do not exist.",
+    "2020 portal detail lookup returned status:true but null attachment fields through existing portal.py request shape; downloader compatibility or historic-record availability needs follow-up.",
+    "This research performs no answer matching, question count verification, explanation review, registration, Git operations, or deployment.",
+    "Record includes only BBS notice attachment IDs, excluding commented question-preview file calls in page source."
+  ],
+  "posts": [
+    {
+      "examType": "national",
+      "year": 2017,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3170,
+      "title": "2017년 국가공무원 9급 공채 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3170",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3170"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3170",
+          "attachmentSequence": 1,
+          "filename": "1.나책형 문제(한글파일).zip",
+          "bytes": 8465415,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3170",
+          "attachmentSequence": 2,
+          "filename": "2.나책형 문제(PDF파일).zip",
+          "bytes": 9550712,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3170",
+          "attachmentSequence": 3,
+          "filename": "3.마책형 문제(한글파일).zip",
+          "bytes": 8456096,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3170",
+          "attachmentSequence": 4,
+          "filename": "4.마책형 문제(PDF파일).zip",
+          "bytes": 9551017,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3170_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2017,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3177,
+      "title": "2017년 국가공무원 9급 공개경쟁채용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3177",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3177"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3177",
+          "attachmentSequence": 1,
+          "filename": "1. 2017년 국가공무원 9급 공채 필기시험 최종 정답표(한글본).hwp",
+          "bytes": 49152,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3177_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3177_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3177",
+          "attachmentSequence": 2,
+          "filename": "2. 2017년 국가공무원 9급 공채 필기시험 최종 정답표(PDF본).pdf",
+          "bytes": 310874,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3177_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3177_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2018,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3369,
+      "title": "2018년도 국가공무원 9급 공개경쟁채용 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3369",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3369"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3369",
+          "attachmentSequence": 1,
+          "filename": "(붙임1) 가책형(한글파일).zip",
+          "bytes": 4466414,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/04/07/BBSMSTR_000000000138_3369_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/04/07/BBSMSTR_000000000138_3369_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3369",
+          "attachmentSequence": 2,
+          "filename": "(붙임2) 다책형(한글파일).zip",
+          "bytes": 4340505,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/04/07/BBSMSTR_000000000138_3369_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/04/07/BBSMSTR_000000000138_3369_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3369",
+          "attachmentSequence": 4,
+          "filename": "(붙임4) 다책형(PDF파일).zip",
+          "bytes": 9969185,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/04/07/BBSMSTR_000000000138_3369_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/04/07/BBSMSTR_000000000138_3369_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3369",
+          "attachmentSequence": 5,
+          "filename": "(붙임3) 가책형(PDF파일).zip",
+          "bytes": 9994413,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/04/27/BBSMSTR_000000000138_3369_5.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/04/27/BBSMSTR_000000000138_3369_5.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2018,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3376,
+      "title": "2018년 국가공무원 9급 공개경쟁채용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3376",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3376"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3376",
+          "attachmentSequence": 1,
+          "filename": "1. 2018년도 국가공무원 9급 공채 필기시험 최종정답(한글파일).hwp",
+          "bytes": 41472,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/04/18/BBSMSTR_000000000138_3376_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/04/18/BBSMSTR_000000000138_3376_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3376",
+          "attachmentSequence": 2,
+          "filename": "2. 2018년도 국가공무원 9급 공채 필기시험 최종정답(pdf파일).pdf",
+          "bytes": 88463,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/04/18/BBSMSTR_000000000138_3376_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/04/18/BBSMSTR_000000000138_3376_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2019,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3527,
+      "title": "2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3527",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3527"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3527",
+          "attachmentSequence": 4,
+          "filename": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일).zip",
+          "bytes": 22613632,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/04/06/BBSMSTR_000000000138_3527_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/04/06/BBSMSTR_000000000138_3527_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3527",
+          "attachmentSequence": 5,
+          "filename": "1. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 문제(한글파일).zip",
+          "bytes": 11909978,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/04/11/BBSMSTR_000000000138_3527_5.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/04/11/BBSMSTR_000000000138_3527_5.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2019,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3535,
+      "title": "2019년도 국가공무원 9급 공개경쟁채용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3535",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3535"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3535",
+          "attachmentSequence": 1,
+          "filename": "1. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 최종정답(한글파일).hwp",
+          "bytes": 44032,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/04/15/BBSMSTR_000000000138_3535_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/04/15/BBSMSTR_000000000138_3535_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3535",
+          "attachmentSequence": 2,
+          "filename": "2. 2019년도 국가공무원 9급 공개경쟁채용 필기시험 최종정답(PDF파일).pdf",
+          "bytes": 85423,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/04/15/BBSMSTR_000000000138_3535_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/04/15/BBSMSTR_000000000138_3535_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2020,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3777,
+      "title": "2020년도 국가공무원 9급 공개경쟁채용 필기시험 문제 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3777"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3777",
+          "attachmentSequence": 2,
+          "filename": "2020년도 국가공무원 9급 공개경쟁채용 필기시험 문제(PDF파일).zip",
+          "bytes": 13534149,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/07/11/BBSMSTR_000000000138_3777_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/07/11/BBSMSTR_000000000138_3777_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3777",
+          "attachmentSequence": 3,
+          "filename": "2020년도 국가공무원 9급 공개경쟁채용 필기시험 문제(한글파일).zip",
+          "bytes": 10635411,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/07/11/BBSMSTR_000000000138_3777_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/07/11/BBSMSTR_000000000138_3777_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2020,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3782,
+      "title": "2020년도 국가공무원 9급 공개경쟁채용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3782"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3782",
+          "attachmentSequence": 1,
+          "filename": "2020년도 국가공무원 9급 공개경쟁채용 필기시험 최종정답.zip",
+          "bytes": 79092,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/07/20/BBSMSTR_000000000138_3782_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/07/20/BBSMSTR_000000000138_3782_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2017,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3206,
+      "title": "2017년 9급 지방공무원 임용 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3206",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3206"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3206",
+          "attachmentSequence": 1,
+          "filename": "붙임 1. B책형 문제(한글파일).zip",
+          "bytes": 4084846,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3206",
+          "attachmentSequence": 2,
+          "filename": "붙임 2. D책형 문제(한글파일).zip",
+          "bytes": 4051211,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3206",
+          "attachmentSequence": 3,
+          "filename": "붙임 3. B책형 문제(PDF파일).zip",
+          "bytes": 8034064,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3206",
+          "attachmentSequence": 4,
+          "filename": "붙임 4. D책형 문제(PDF파일).zip",
+          "bytes": 8031059,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/06/17/BBSMSTR_000000000138_3206_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2017,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3209,
+      "title": "2017년도 9급 지방공무원 임용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3209",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3209"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3209",
+          "attachmentSequence": 1,
+          "filename": "2017년도 9급 지방공무원 임용 필기시험 최종 정답표(한글파일).hwp",
+          "bytes": 65024,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/06/28/BBSMSTR_000000000138_3209_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/06/28/BBSMSTR_000000000138_3209_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3209",
+          "attachmentSequence": 2,
+          "filename": "2017년도 9급 지방공무원 임용 필기시험 최종 정답표(PDF파일).pdf",
+          "bytes": 58556,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/06/28/BBSMSTR_000000000138_3209_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/06/28/BBSMSTR_000000000138_3209_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2018,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3393,
+      "title": "2018년도 지방공무원 9급 임용 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3393",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3393"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3393",
+          "attachmentSequence": 1,
+          "filename": "1. 붙임1. 2018년도 지방직9급 B책형 문제지(한글파일).zip",
+          "bytes": 7249016,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3393",
+          "attachmentSequence": 2,
+          "filename": "2. 붙임2. 2018년도 지방직9급 D책형 문제지(한글파일).zip",
+          "bytes": 7249427,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3393",
+          "attachmentSequence": 3,
+          "filename": "3. 붙임3. 2018년도 지방직9급 B책형 문제지(PDF파일).zip",
+          "bytes": 8668834,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3393",
+          "attachmentSequence": 4,
+          "filename": "4. 붙임4. 2018년도 지방직9급 D책형 문제지(PDF파일).zip",
+          "bytes": 8667385,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/05/19/BBSMSTR_000000000138_3393_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2018,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3399,
+      "title": "2018년도 지방공무원 9급 공채 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3399",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3399"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3399",
+          "attachmentSequence": 1,
+          "filename": "2018년도 지방공무원 9급 임용 필기시험 최종 정답.hwp",
+          "bytes": 39936,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/06/01/BBSMSTR_000000000138_3399_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/06/01/BBSMSTR_000000000138_3399_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3399",
+          "attachmentSequence": 2,
+          "filename": "2018년도 지방공무원 9급 임용 필기시험 최종 정답.pdf",
+          "bytes": 83046,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2018/06/01/BBSMSTR_000000000138_3399_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2018/06/01/BBSMSTR_000000000138_3399_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2019,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3569,
+      "title": "2019년도 지방공무원 9급 등 임용 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3569",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3569"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3569",
+          "attachmentSequence": 1,
+          "filename": "1. 2019년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일).zip",
+          "bytes": 12845850,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3569",
+          "attachmentSequence": 2,
+          "filename": "2. 2019년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일).zip",
+          "bytes": 19233837,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3569",
+          "attachmentSequence": 3,
+          "filename": "3. 2019년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일).zip",
+          "bytes": 10638280,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "Education-office examination; keep separate authority/scope.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3569",
+          "attachmentSequence": 4,
+          "filename": "4. 2019년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일).zip",
+          "bytes": 13158249,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/15/BBSMSTR_000000000138_3569_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "Education-office examination; keep separate authority/scope.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2019,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3574,
+      "title": "2019년도 지방공무원 9급 등 임용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3574",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3574"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3574",
+          "attachmentSequence": 1,
+          "filename": "1. 2019년도 시·도 지방공무원 9급 등 임용 필기시험 최종정답(한글파일).hwp",
+          "bytes": 36352,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3574",
+          "attachmentSequence": 2,
+          "filename": "2. 2019년도 시·도 지방공무원 9급 등 임용 필기시험 최종정답(PDF파일).pdf",
+          "bytes": 85076,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3574",
+          "attachmentSequence": 3,
+          "filename": "3. 2019년도 시·도교육청 지방공무원 9급 등 임용 필기시험 최종정답(한글파일).hwp",
+          "bytes": 29184,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_3.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_3.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "Education-office examination; keep separate authority/scope.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3574",
+          "attachmentSequence": 4,
+          "filename": "4. 2019년도 시·도교육청 지방공무원 9급 등 임용 필기시험 최종정답(PDF파일).pdf",
+          "bytes": 81255,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_4.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2019/06/24/BBSMSTR_000000000138_3574_4.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "Education-office examination; keep separate authority/scope.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2020,
+      "session": "regular",
+      "role": "questions",
+      "postId": 3759,
+      "title": "2020년도 지방공무원 9급 등 임용 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3759"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3759",
+          "attachmentSequence": 2,
+          "filename": "1. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(한글파일).zip",
+          "bytes": 19765834,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3759",
+          "attachmentSequence": 3,
+          "filename": "2. 2020년도 시·도 지방공무원 9급 등 임용 필기시험 문제(PDF파일).zip",
+          "bytes": 20972954,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3759",
+          "attachmentSequence": 4,
+          "filename": "3. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(한글파일).zip",
+          "bytes": 16407729,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "Education-office examination; keep separate authority/scope.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3759",
+          "attachmentSequence": 5,
+          "filename": "4. 2020년도 시·도교육청 지방공무원 9급 등 임용 필기시험 문제(PDF파일).zip",
+          "bytes": 14864007,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_5.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/06/13/BBSMSTR_000000000138_3759_5.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "Education-office examination; keep separate authority/scope.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2020,
+      "session": "regular",
+      "role": "final-answer",
+      "postId": 3765,
+      "title": "2020년도 지방공무원 9급 등 임용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3765"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3765",
+          "attachmentSequence": 1,
+          "filename": "최종정답 게시.zip",
+          "bytes": 141371,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2020/06/22/BBSMSTR_000000000138_3765_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2020/06/22/BBSMSTR_000000000138_3765_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2017,
+      "session": "additional-life-safety",
+      "role": "questions",
+      "postId": 3279,
+      "title": "2017년도 생활안전분야 국가공무원 공개경쟁채용 추가선발 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3279",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3279"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 1,
+          "filename": "1. 국가직 7급 나책형 문제(한글파일).zip",
+          "bytes": 1255874,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "7급 attachment in combined notice; exclude from 9급 import.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 2,
+          "filename": "2. 국가직 7급 나책형 문제(PDF파일).zip",
+          "bytes": 3597420,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "7급 attachment in combined notice; exclude from 9급 import.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 3,
+          "filename": "3. 국가직 7급 마책형 문제(한글파일).zip",
+          "bytes": 1254592,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "7급 attachment in combined notice; exclude from 9급 import.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 4,
+          "filename": "4. 국가직 7급 마책형 문제(PDF파일).zip",
+          "bytes": 3597796,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "scopeNote": "7급 attachment in combined notice; exclude from 9급 import.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 5,
+          "filename": "5. 국가직 9급 나책형 문제(한글파일).zip",
+          "bytes": 1140393,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_5.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_5.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 6,
+          "filename": "6. 국가직 9급 나책형 문제(PDF파일).zip",
+          "bytes": 2854874,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_6.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_6.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 7,
+          "filename": "7. 국가직 9급 마책형 문제(한글파일).zip",
+          "bytes": 1145946,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_7.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_7.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3279",
+          "attachmentSequence": 8,
+          "filename": "8. 국가직 9급 마책형 문제(PDF파일).zip",
+          "bytes": 2855236,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_8.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/10/13/BBSMSTR_000000000138_3279_8.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "national",
+      "year": 2017,
+      "session": "additional-life-safety",
+      "role": "final-answer",
+      "postId": 3285,
+      "title": "2017년도 생활안전분야 국가공무원 공개경쟁채용 추가선발 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3285",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3285"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3285",
+          "attachmentSequence": 1,
+          "filename": "1. 최종정답표(한글파일).hwp",
+          "bytes": 35840,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3285_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3285_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3285",
+          "attachmentSequence": 2,
+          "filename": "2. 최종정답표(PDF파일).pdf",
+          "bytes": 161066,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3285_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3285_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2017,
+      "session": "additional",
+      "role": "questions",
+      "postId": 3315,
+      "title": "2017년도 9급 지방공무원 추가선발 필기시험 문제지 공개 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3315",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3315"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3315",
+          "attachmentSequence": 1,
+          "filename": "1. 2017년도 9급 지방공무원 추가선발 필기시험 문제지(한글파일_A책형).zip",
+          "bytes": 3321476,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3315",
+          "attachmentSequence": 2,
+          "filename": "2. 2017년도 9급 지방공무원 추가선발 필기시험 문제지(한글파일_C책형).zip",
+          "bytes": 3322510,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3315",
+          "attachmentSequence": 3,
+          "filename": "3. 2017년도 9급 지방공무원 추가선발 필기시험 문제지(PDF_A책형).zip",
+          "bytes": 8026002,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3315",
+          "attachmentSequence": 4,
+          "filename": "4. 2017년도 9급 지방공무원 추가선발 필기시험 문제지(PDF_C책형).zip",
+          "bytes": 8027825,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3315_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2017,
+      "session": "additional",
+      "role": "final-answer",
+      "postId": 3322,
+      "title": "2017년도 9급 지방공무원 추가선발 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3322",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3322"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3322",
+          "attachmentSequence": 1,
+          "filename": "2017년도 9급 지방공무원 추가선발 필기시험 최종정답(한글파일).hwp",
+          "bytes": 38400,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3322_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3322_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3322",
+          "attachmentSequence": 2,
+          "filename": "2017년도 9급 지방공무원 추가선발 필기시험 최종정답(PDF파일).pdf",
+          "bytes": 58890,
+          "serverWebPath": "/bbs_old/bbs_backup/BBSMSTR_000000000138_3322_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/bbs_backup/BBSMSTR_000000000138_3322_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2017,
+      "session": "social-welfare-separate",
+      "role": "questions",
+      "postId": 3171,
+      "title": "2017년 지방공무원 9급 사회복지직 임용 필기시험 문제지 안내",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3171",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3171"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3171",
+          "attachmentSequence": 1,
+          "filename": "1.A책형 문제(한글파일).zip",
+          "bytes": 6390654,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_1.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_1.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3171",
+          "attachmentSequence": 2,
+          "filename": "2.A책형 문제(PDF파일).zip",
+          "bytes": 2413087,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_2.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_2.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3171",
+          "attachmentSequence": 3,
+          "filename": "3.C책형 문제(한글파일).zip",
+          "bytes": 6386374,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_3.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_3.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3171",
+          "attachmentSequence": 4,
+          "filename": "4.C책형 파일(PDF파일).zip",
+          "bytes": 2413261,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_4.zip",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/08/BBSMSTR_000000000138_3171_4.zip",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "question-archive"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    },
+    {
+      "examType": "local",
+      "year": 2017,
+      "session": "social-welfare-separate",
+      "role": "final-answer",
+      "postId": 3178,
+      "title": "2017년 지방공무원 9급 사회복지직 임용 필기시험 최종정답 공개",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3178",
+      "attachmentsApi": {
+        "url": "https://gongmuwon.gosi.kr/oprut/GetAtchFileLst.do",
+        "method": "POST",
+        "form": {
+          "atchFileId": "BBSMSTR_000000000138_3178"
+        }
+      },
+      "attachments": [
+        {
+          "attachmentId": "BBSMSTR_000000000138_3178",
+          "attachmentSequence": 1,
+          "filename": "1. 2017년 지방공무원 9급 사회복지직 임용 필기시험 최종 정답표(한글본).hwp",
+          "bytes": 25088,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3178_1.hwp",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3178_1.hwp",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        },
+        {
+          "attachmentId": "BBSMSTR_000000000138_3178",
+          "attachmentSequence": 2,
+          "filename": "2. 2017년 지방공무원 9급 사회복지직 임용 필기시험 최종 정답표(PDF본).pdf",
+          "bytes": 91712,
+          "serverWebPath": "/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3178_2.pdf",
+          "candidateDirectUrl": "https://gongmuwon.gosi.kr/bbs_old/BBSMSTR_000000000138/2017/04/21/BBSMSTR_000000000138_3178_2.pdf",
+          "status": "attachment-metadata-confirmed",
+          "downloaded": false,
+          "directHeadStatus": 404,
+          "downloadLimit": "Direct URL not verified downloadable. Official UI uses RAONK component; do not guess protected endpoints or bypass checks.",
+          "role": "final-answer"
+        }
+      ],
+      "termsStatus": "separate-reuse-review-required",
+      "imported": false,
+      "questionRegistrationStatus": "not-registered-by-this-research"
+    }
+  ]
+}

@@ -165,3 +165,32 @@ npm run content:check
 시험별 목표와 이어 풀기도 기록 백업 JSON에 포함한다. 새 시험을 고르면 해당 시험의 저장 상태를 복원하며, 진행 중이던 다른 시험의 모의고사는 남은 시간을 보관하고 일시정지한다. 통계·문항 기록은 문항 ID를 유지한다. 기술자격 실기·서술형 채점은 아직 구현하지 않았다.
 
 추가 회차는 먼저 원본·최종정답 이의심사 공지·SHA-256·이용 조건을 `data/hann-papers.json`에 등록하고 전사·자체 해설 파일을 준비한다. 준비 명령은 등록 회차의 원본이 모두 있어야 실행된다. 이미지 좌표는 PDF 기준이며 AI로 재작성하지 않는다. 문화유산 보기의 대조 근거는 `data/hann-80-visual-review.json`, `data/hann-81-visual-review.json`에 기록했다. 제80회 20번 옛한글 원문은 무손실 이미지로 표시하고 45번 노래 가사는 서비스에서 생략한다.
+
+## 2017년 이후 전과목 확대 이어서 실행
+
+```sh
+npm run collect:portal -- --from-year 2017 --to-year 2026
+npm run expansion -- download
+npm run expansion -- inventory
+npm run expansion -- extract
+npm run expansion:report
+```
+
+`download`는 출처·해시 영수증과 기존 등록부가 일치하는 원본만 재사용한다. 공개 포털에서 ZIP 대신 외부 자료실 링크만 제공하면 해당 항목을 차단 상태로 기록하고 다음 자료를 처리한다. 로그인·CAPTCHA·보호 문서 제한을 우회하지 않는다. `extract`는 원본 해시별 캐시에서 이어가며 `--limit 10`으로 새 문서 수를 제한할 수 있다. 검수 대기는 `data/staging/`에 저장하고 서비스·Flutter 번들에 넣지 않는다.
+
+`EXPANSION.md`, `data/expansion/coverage.json`은 실제 학습 색인에서 연도별 수를 계산한다. `sources.json`의 원본/추출 수와 학습 수록 수를 구별한다. 과목명은 파일명에서 정확하게 대조하고 미분류 이름은 남긴다. 7급·기타 공무원 및 준비 중 자격시험도 범위에 포함되지만 공식 카탈로그 확보는 별도 단계이다.
+
+검토를 마친 문제만 `data/expansion/papers.json`에 원본 해시·시험일·책형·최종정답 PDF 행·자체 해설 파일과 함께 등록한다. 현재 `prepare:expansion`은 텍스트형 HWPX의 단일 셀 상자와 검토된 alpha 수식만 지원하며 다른 도형/다중 셀/수식은 중단한다.
+
+```sh
+npm run prepare:expansion
+npm run content:generate
+npm run mobile:content
+npm run expansion:report
+npm run check
+npm test
+npm run test:pipeline
+npm run build
+```
+
+원본과 검수 대기본은 다른 PC로 이동할 때 별도로 복사한다. 검토한 전사·자체 해설과 생성된 학습 데이터가 Git에 있으므로 원본을 받지 않은 PC에서도 기본 학습·빌드는 가능하다. 새 해설은 자체 작성 초안이며 전문 감수·법령 현행화의 완료 여부는 별도로 기록한다.

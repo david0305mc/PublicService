@@ -81,7 +81,9 @@ def download(row, fetch=request, root=ROOT):
     if metadata.get('status') is not True:
         raise ValueError('공식 첨부 조회 실패')
     attachment, serial = metadata['atchFileId'], metadata['fileDetailSn']
-    if not re.fullmatch(r'FILE_\d+', attachment) or not re.fullmatch(r'\d+', str(serial)):
+    if attachment is None and metadata.get('dataSetFileDetailInfo',{}).get('dataUrl'):
+        raise ValueError('공식 외부 자료실에서 개별 첨부 확인 필요: '+metadata['dataSetFileDetailInfo']['dataUrl'])
+    if not isinstance(attachment,str) or not re.fullmatch(r'FILE_\d+', attachment) or not re.fullmatch(r'\d+', str(serial)):
         raise ValueError('공식 첨부 식별자 형식 변경')
     allowed = json.loads(fetch('/cmm/cmm/check-limit.json', dict(atchFileId=attachment,fileDetailSn=serial)))
     if allowed.get('needCaptcha') is not False:

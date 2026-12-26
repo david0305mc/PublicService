@@ -26,7 +26,10 @@
     "prepare:hann": "node scripts/python.mjs scripts/prepare-hann.py",
     "verify:hann": "node scripts/python.mjs scripts/verify-hann.py",
     "mobile:content": "node scripts/export-mobile.mjs",
-    "mobile:content:check": "node scripts/export-mobile.mjs --check"
+    "mobile:content:check": "node scripts/export-mobile.mjs --check",
+    "expansion": "node scripts/python.mjs scripts/expansion.py",
+    "expansion:report": "node scripts/expansion-report.mjs",
+    "prepare:expansion": "node scripts/python.mjs scripts/prepare-expansion.py"
   },
   "engines": {
     "node": ">=22.13"
