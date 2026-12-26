@@ -53,6 +53,8 @@ flutter build ios --simulator --debug --no-codesign
 
 ## 서버와 기록 호환성
 
+앱 전용 API·D1은 저장소의 [`backend/`](../backend/README.md)에 개발·운영으로 분리했습니다. 운영 API는 `https://gongbu-api.cloudflare-control-room.workers.dev`, 개발 API는 `https://gongbu-api-dev.cloudflare-control-room.workers.dev`입니다. Google·Apple Client ID 발급 전에는 개인 API가 잠겨 있으며, 현재 Flutter 앱에 로그인 화면·자동 동기화는 아직 연결하지 않았습니다.
+
 현재 Worker·D1을 웹에서 그대로 유지합니다. 앱의 첫 버전은 **기기 내 저장 방식**이며 계정 로그인·서버 동기화는 아직 구현하지 않았습니다. 앱은 학습 기록을 서버로 자동 전송하지 않습니다.
 
 기존 `/api/progress`는 Sites가 주입하는 `oai-authenticated-user-id`와 동일 출처 검증에 의존합니다. Flutter가 임의로 이 헤더를 보내거나 웹 인증 검사를 제거하는 방식으로 연결하면 안 됩니다. 앱 동기화를 추가할 때는 먼저 Sites의 지원 범위를 확인하고, 검증 가능한 모바일 로그인·토큰 수명·철회·사용자 ID 매핑·충돌 처리·계정 삭제를 설계해야 합니다. 기존 사용자 계정에 안전하게 매핑할 수 있는지도 확인합니다. 별도 API가 필요하더라도 기존 데이터베이스에 대한 접근은 검증된 서버 계층을 거쳐야 합니다.

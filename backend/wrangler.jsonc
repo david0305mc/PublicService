@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gongbu-api",
+  "main": "src/worker.js",
+  "account_id": "7ff29af95d97695c6bb714f0efe77dd5",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": true},
+  "env": {
+    "development": {
+      "name": "gongbu-api-dev",
+      "vars": {
+        "APP_ENV": "development", "APP_VERSION": "0.1.0",
+        "GOOGLE_CLIENT_IDS": "", "APPLE_CLIENT_IDS": "", "ALLOWED_ORIGINS": ""
+      },
+      "d1_databases": [{
+        "binding": "DB", "database_name": "gongbu-dev",
+        "database_id": "29293500-ea11-4381-8308-b353111eba6d",
+        "migrations_dir": "migrations"
+      }]
+    },
+    "production": {
+      "name": "gongbu-api",
+      "vars": {
+        "APP_ENV": "production", "APP_VERSION": "0.1.0",
+        "GOOGLE_CLIENT_IDS": "", "APPLE_CLIENT_IDS": "", "ALLOWED_ORIGINS": ""
+      },
+      "d1_databases": [{
+        "binding": "DB", "database_name": "gongbu-prod",
+        "database_id": "8d1d8088-a287-465e-bbe2-9249622b18b6",
+        "migrations_dir": "migrations"
+      }]
+    }
+  }
+}
