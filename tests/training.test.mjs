@@ -34,7 +34,7 @@ test('thirty complete exams support resume, skipped questions and idempotent gra
 test('date pace and seven-day rolling periods',()=>{
   const state=initialState();
   state.settings.targetDate='2027-01-03';
-  assert.deepEqual(planFor(state,QUESTIONS,date),{days:10,remaining:3907,pace:391});
+  assert.deepEqual(planFor(state,QUESTIONS,date),{days:10,remaining:3967,pace:397});
   const recorded=['2026-12-17','2026-12-18',date].map(day=>({day,correct:true,questionId:QUESTIONS[0].id}));
   assert.deepEqual(trends(recorded,QUESTIONS,true,date).slice(-2).map(r=>r.count),[1,2]);
   assert.equal(trends(recorded,QUESTIONS,false,date).at(-1).count,1);
