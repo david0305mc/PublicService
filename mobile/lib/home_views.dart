@@ -636,7 +636,7 @@ extension _HomeLibraryViews on _HomeState {
             ),
             const SizedBox(height: 8),
             Text(
-              '공식 기출 · 책형 ${paper.booklet} · ${paper.questions.length}문항 수록',
+              '공식 기출 · 책형 ${paper.booklet} · ${paper.coverageLabel}',
               style: const TextStyle(color: Colors.black54, height: 1.7),
             ),
             const SizedBox(height: 16),
@@ -834,6 +834,7 @@ String sourceLabelV2(String source) =>
       'local7': '지방직 7급',
       'hann': '한국사능력검정',
       'realtor-stage1': '공인중개사 1차',
+      'realtor-stage2': '공인중개사 2차',
     }[source] ??
     source;
 
@@ -977,7 +978,7 @@ class _PaperTile extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '${paper.questions.length}문항 · 책형 ${paper.booklet}',
+          '${paper.coverageLabel} · 책형 ${paper.booklet}',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 12, color: Colors.black54),

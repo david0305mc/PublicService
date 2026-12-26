@@ -12,6 +12,14 @@ class StudyPaper {
   String get program => first.data['programId'] as String? ?? 'civil-service';
   String get examName => first.data['examName'] as String? ?? '공식 기출';
   String get booklet => first.data['booklet'] as String? ?? '미표기';
+  bool get partiallyReviewed => questions.any(
+    (q) =>
+        (q.data['verification'] as Map?)?['paperReviewStatus'] ==
+        'partial-review-pending',
+  );
+  String get coverageLabel => partiallyReviewed
+      ? '${questions.length}문항 일부 수록 · 나머지 검토 중'
+      : '${questions.length}문항 수록';
   String get title => '$year년 $examName $subjectName';
   String get coverTitle => source == 'national'
       ? '국가직\n9급'

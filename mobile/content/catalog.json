@@ -848,6 +848,33 @@
         "description": "공인중개사 1차",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "realtor-broker",
+        "name": "공인중개사법령 및 중개실무",
+        "short": "중개",
+        "icon": "book",
+        "description": "공인중개사 2차 전문 과목",
+        "color": "#71609a",
+        "tint": "#f2eef9"
+      },
+      {
+        "id": "realtor-public-law",
+        "name": "부동산공법",
+        "short": "공법",
+        "icon": "book",
+        "description": "공인중개사 2차 전문 과목",
+        "color": "#71609a",
+        "tint": "#f2eef9"
+      },
+      {
+        "id": "realtor-disclosure-tax",
+        "name": "부동산공시법령 및 세법",
+        "short": "공시",
+        "icon": "book",
+        "description": "공인중개사 2차 전문 과목",
+        "color": "#71609a",
+        "tint": "#f2eef9"
       }
     ],
     "tracks": [
@@ -1349,6 +1376,20 @@
         "subjectIds": [
           "realtor-realty",
           "realtor-civil"
+        ],
+        "available": true
+      },
+      {
+        "id": "realtor-stage2",
+        "grade": "2차",
+        "name": "공인중개사",
+        "programId": "realtor",
+        "profileId": "realtor-stage2",
+        "source": "realtor-stage2",
+        "subjectIds": [
+          "realtor-broker",
+          "realtor-public-law",
+          "realtor-disclosure-tax"
         ],
         "available": true
       }
@@ -10436,6 +10477,30 @@
           "건축물의 종류·공동주택",
           "토지의 자연적 특성·영속성"
         ]
+      },
+      {
+        "id": "realtor-broker-1127",
+        "subjectId": "realtor-broker",
+        "label": "총칙 및 중개업 종사자",
+        "sourceLabels": [
+          "총칙 및 중개업 종사자"
+        ]
+      },
+      {
+        "id": "realtor-broker-1128",
+        "subjectId": "realtor-broker",
+        "label": "부동산거래정보망",
+        "sourceLabels": [
+          "부동산거래정보망"
+        ]
+      },
+      {
+        "id": "realtor-broker-1129",
+        "subjectId": "realtor-broker",
+        "label": "중개대상물 확인ㆍ설명",
+        "sourceLabels": [
+          "중개대상물 확인ㆍ설명"
+        ]
       }
     ],
     "exams": {
@@ -10625,6 +10690,52 @@
           4
         ],
         "reviewedAt": "2026-12-26"
+      },
+      "realtor-stage2": {
+        "programId": "realtor",
+        "optionCount": 5,
+        "questionsPerSubject": 40,
+        "subjectCounts": [
+          3
+        ],
+        "scoreMode": "normalized",
+        "scoreDecimals": 1,
+        "maxPoints": 100,
+        "allowedMinutes": [
+          150
+        ],
+        "minutes": 150,
+        "subjectNumbering": "continuous",
+        "passRule": {
+          "minimumEachSubject": 40,
+          "minimumAverage": 60
+        },
+        "sourceUrl": "https://www.q-net.or.kr/man004.do?ARTL_SEQ=5270524&BOARD_ID=Q001&gId=08&gSite=L&id=man00402",
+        "sourcePages": [
+          2,
+          3,
+          4
+        ],
+        "reviewedAt": "2026-12-26",
+        "sessions": [
+          {
+            "session": 1,
+            "subjectIds": [
+              "realtor-broker",
+              "realtor-public-law"
+            ],
+            "minutes": 100,
+            "questions": 80
+          },
+          {
+            "session": 2,
+            "subjectIds": [
+              "realtor-disclosure-tax"
+            ],
+            "minutes": 50,
+            "questions": 40
+          }
+        ]
       }
     }
   }

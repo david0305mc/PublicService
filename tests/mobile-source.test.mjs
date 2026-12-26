@@ -6,7 +6,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor');const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4356);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1');const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4360);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -19,7 +19,7 @@ test('new app-only official additions cannot silently publish pending or unkeyed
 });
 
 test('all eighty app realtor originals and keys retain source provenance while new civil explanations remain honestly self reviewed',async()=>{
- const source=await mobileContentSource({check:true}),meta=(await read('mobile/content/realtor-papers.json')).papers[0],key=await read(meta.keyFile),own=(await Promise.all(meta.reviewFiles.map(read))).flatMap(r=>r.questions),rows=source.records.filter(q=>q.programId==='realtor');
+ const source=await mobileContentSource({check:true}),meta=(await read('mobile/content/realtor-papers.json')).papers[0],key=await read(meta.keyFile),own=(await Promise.all(meta.reviewFiles.map(read))).flatMap(r=>r.questions),rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1');
  assert.deepEqual(rows.map(q=>q.number),Array.from({length:80},(_,i)=>i+1));
  for(const q of rows){const o=own.find(r=>r.number===q.number);assert.equal(q.prompt,o.prompt.trim());assert.deepEqual(q.options,o.options);assert.equal(q.answer+1,key.answers[q.number-1]);assert.equal(q.sourceSha256,meta.sourceSha256);assert.equal(q.answerSha256,meta.answerSha256);assert.equal(o.publishReady,true);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.currentStandardReviewed,false);}
  const original=await read('data/realtor/2026-stage1-civil-41-80-review.json'),updated=await read('mobile/content/reviews/2026-stage1-civil-41-80-review.json');

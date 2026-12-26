@@ -33,4 +33,28 @@ void main() {
     expect(reopened.attempts.last['correct'], true);
     expect(reopened.attempts.last['answer'], 4);
   });
+  test(
+    'partial stage2 paper grades fifth choice and keeps stage1 checkpoints',
+    () async {
+      final bank = await QuestionBank.load();
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage2', ['realtor-stage2']);
+      expect(c.myPapers.length, 1);
+      final paper = c.myPapers.single;
+      expect(paper.questions.map((q) => q.data['number']), [1, 3, 4, 6]);
+      expect(paper.partiallyReviewed, true);
+      expect(paper.coverageLabel, contains('일부 수록'));
+      expect(paper.booklet, '미표기');
+      await c.openPaper(paper);
+      final q = bank.byId['realtor-37-stage2-session1-06']!;
+      await c.start([q]);
+      await c.answer(q, 4, 'sure');
+      expect(c.attempts.last['correct'], true);
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.attempts.last['questionId'], q.id);
+      await reopened.configureExam('realtor-stage1', ['realtor-stage1']);
+      expect(reopened.myPapers.expand((p) => p.questions).length, 80);
+    },
+  );
 }
