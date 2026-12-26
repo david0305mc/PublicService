@@ -33,31 +33,68 @@ void main() {
     expect(reopened.attempts.last['correct'], true);
     expect(reopened.attempts.last['answer'], 4);
   });
-  test(
-    'complete broker subject preserves grading and keeps stage1 checkpoints',
-    () async {
-      final bank = await QuestionBank.load();
-      final storage = MemoryStorage();
-      final c = await StudyController.load(storage, bank);
-      await c.configureExam('realtor-stage2', ['realtor-stage2']);
-      expect(c.myPapers.length, 1);
-      final paper = c.myPapers.single;
-      expect(
-        paper.questions.map((q) => q.data['number']),
-        List.generate(40, (i) => i + 1),
-      );
-      expect(paper.partiallyReviewed, false);
-      expect(paper.coverageLabel, '40문항 수록');
-      expect(paper.booklet, '미표기');
-      await c.openPaper(paper);
-      final q = bank.byId['realtor-37-stage2-session1-06']!;
-      await c.start([q]);
-      await c.answer(q, 4, 'sure');
-      expect(c.attempts.last['correct'], true);
-      final reopened = await StudyController.load(storage, bank);
-      expect(reopened.attempts.last['questionId'], q.id);
-      await reopened.configureExam('realtor-stage1', ['realtor-stage1']);
-      expect(reopened.myPapers.expand((p) => p.questions).length, 80);
-    },
-  );
+  test('stage2 subjects preserve checkpoints, partial coverage, tables and stage1 records', () async {
+    final bank = await QuestionBank.load();
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    await c.configureExam('realtor-stage2', ['realtor-stage2']);
+    expect(c.myPapers.length, 3);
+    final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
+    final publicLaw = c.myPapers.firstWhere(
+      (p) => p.subject == 'realtor-public-law',
+    );
+    expect(
+      publicLaw.questions.map((q) => q.data['number']),
+      List.generate(40, (i) => i + 41),
+    );
+    expect(
+      publicLaw.questions.map((q) => q.data['subjectNumber']),
+      List.generate(40, (i) => i + 1),
+    );
+    expect(publicLaw.coverageLabel, '40문항 수록');
+    final tax = c.myPapers.firstWhere(
+      (p) => p.subject == 'realtor-disclosure-tax',
+    );
+    expect(tax.questions.length, 39);
+    expect(tax.partiallyReviewed, true);
+    expect(tax.questions.any((q) => q.data['number'] == 24), false);
+    final table = bank.byId['realtor-37-stage2-session2-38']!;
+    expect(
+      (table.data['content']['prompt'] as List)
+          .expand((p) => p as List)
+          .any((t) => t['type'] == 'table'),
+      true,
+    );
+    expect(
+      paper.questions.map((q) => q.data['number']),
+      List.generate(40, (i) => i + 1),
+    );
+    expect(paper.partiallyReviewed, false);
+    expect(paper.coverageLabel, '40문항 수록');
+    expect(paper.booklet, '미표기');
+    await c.openPaper(paper);
+    await c.answer(paper.first, paper.first.key.first, 'sure');
+    await c.next();
+    await c.openPaper(publicLaw);
+    await c.answer(publicLaw.first, 3, 'sure');
+    expect(c.attempts.last['correct'], true);
+    await c.next();
+    await c.openPaper(tax);
+    await c.answer(tax.first, tax.first.key.first, 'sure');
+    await c.next();
+    expect(c.paperCheckpoint(tax)!['index'], 1);
+    expect(c.paperCheckpoint(paper)!['index'], 1);
+    expect(c.paperCheckpoint(publicLaw)!['index'], 1);
+    final q = bank.byId['realtor-37-stage2-session1-06']!;
+    await c.start([q]);
+    await c.answer(q, 4, 'sure');
+    expect(c.attempts.last['correct'], true);
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.attempts.last['questionId'], q.id);
+    expect(reopened.paperCheckpoint(paper)!['index'], 1);
+    expect(reopened.paperCheckpoint(publicLaw)!['index'], 1);
+    expect(reopened.paperCheckpoint(tax)!['index'], 1);
+    await reopened.configureExam('realtor-stage1', ['realtor-stage1']);
+    expect(reopened.myPapers.expand((p) => p.questions).length, 80);
+  });
 }

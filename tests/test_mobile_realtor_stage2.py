@@ -10,9 +10,9 @@ class Stage2ReviewTests(unittest.TestCase):
  def test_official_key_and_pending_numbers(self):
   keys=m.validate(self.review,self.key)
   self.assertEqual([keys[1]['answers'][i-1] for i in [1,3,4,5,6]],[3,5,3,4,5])
-  self.assertEqual(len(self.review['pendingOriginalNumbers']),40)
+  self.assertEqual(len(self.review['pendingOriginalNumbers']),0)
   self.assertEqual(len(keys[2]['answers']),40)
-  self.assertEqual([q['number'] for q in self.review['questions']],list(range(1,41)))
+  self.assertEqual([q['number'] for q in self.review['questions']],list(range(1,81)))
  def test_publication_rejects_wrong_key_duplicate_and_pending(self):
   for kind in ['answer','duplicate','pending','notes','missing','session']:
    r=copy.deepcopy(self.review)
@@ -20,12 +20,39 @@ class Stage2ReviewTests(unittest.TestCase):
    elif kind=='duplicate':r['questions'].append(copy.deepcopy(r['questions'][0]))
    elif kind=='pending':r['questions'][0]['publishReady']=False
    elif kind=='notes':r['questions'][0]['choiceNotes']=[]
-   elif kind=='missing':r['pendingOriginalNumbers'].pop()
+   elif kind=='missing':r['pendingOriginalNumbers'].append(80)
    elif kind=='session':r['session']=2
    with self.subTest(kind=kind),self.assertRaises(ValueError):m.validate(r,self.key)
+ def test_full_paper_claim_requires_all_originals(self):
+  r=copy.deepcopy(self.review);r['questions'].pop();r['pendingOriginalNumbers']=[80]
+  with self.assertRaises(ValueError):m.validate(r,self.key)
+  r['fullPaperReviewed']=False
+  m.validate(r,self.key)
  def test_both_full_keys_required(self):
   for key in [dict(self.key,sessions=self.key['sessions'][:1]),dict(self.key,reviewStatus='ocr-only')]:
    with self.assertRaises(ValueError):m.validate(self.review,key)
+ def test_second_session_keeps_uncertain_explanation_unpublished(self):
+  review=json.loads((ROOT/'mobile/content/reviews/2026-stage2-session2-review.json').read_text())
+  m.validate(review,self.key)
+  self.assertEqual(review['pendingOriginalNumbers'],[24])
+  self.assertEqual(len(review['questions']),39)
+  self.assertEqual(review['pendingQuestions'][0]['answer'],3)
+  review['pendingQuestions'][0]['publishReady']=True
+  with self.assertRaises(ValueError):m.validate(review,self.key)
+ def test_original_tax_tables_and_independent_calculations(self):
+  review=json.loads((ROOT/'mobile/content/reviews/2026-stage2-session2-review.json').read_text())
+  rows={q['number']:q for q in review['questions']}
+  self.assertEqual(1_000_000_000*300_000_000//600_000_000 + 300_000_000*3//100,509_000_000)
+  self.assertEqual(max(509_000_000,70_000_000+20_000_000),509_000_000)
+  self.assertEqual((1_000_000_000-300_000_000)*60//100*4//100+1_500_000*12,34_800_000)
+  self.assertEqual(rows[38]['options'][3],'5억 9백만원')
+  self.assertEqual(rows[39]['options'][3],'34,800,000원')
+  for n in (38,39):
+   self.assertEqual(rows[n]['answer'],4)
+   content=m.text_content(rows[n]);tables=[t for p in content['prompt'] for t in p if t['type']=='table']
+   self.assertEqual(len(tables),1)
+   self.assertTrue(tables[0]['sourceText'])
+  self.assertIn('거주기간이 2년 이상',rows[36]['options'][2])
  def test_evidence_date_rejects_future_and_missing_judgment_dates(self):
   examples=[dict(asOf='2026-10-31',sourceType='court-decision',decisionDate='2027-01-01'),dict(asOf='2026-10-31',sourceType='court-decision',observedEffectiveDate='2020-01-01'),dict(asOf='2026-10-31',observedEffectiveDate='2026-11-01'),dict(asOf='2025-01-01',observedEffectiveDate='2020-01-01')]
   for e in examples:

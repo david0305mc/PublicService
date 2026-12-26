@@ -43,6 +43,8 @@ def source_regions(doc, row):
 
 def text_content(row):
     """Preserve original underlining in newly reviewed questions only."""
+    if row.get('content') is not None:
+        return row['content']
     spans = row.get('underlines', [])
     if not spans:
         return None
@@ -65,7 +67,7 @@ def text_content(row):
     return dict(prompt=paragraphs, options=[[[dict(type='text', text=o)]] for o in row['options']])
 
 def validate(review, key):
-    if review['examId'] != key['examId'] or review['session'] != 1:
+    if review['examId'] != key['examId'] or review['session'] not in (1, 2):
         raise ValueError('Exam/session mismatch')
     keys = {s['session']: s for s in key['sessions']}
     if set(keys) != {1, 2} or len(key['sessions']) != 2:
@@ -95,38 +97,54 @@ def validate(review, key):
             raise ValueError('Pending or uninspected question')
     if set(review['pendingOriginalNumbers']) != set(range(1,len(answers)+1)) - seen:
         raise ValueError('Pending coverage must preserve every remaining original')
+    for draft in review.get('pendingQuestions', []):
+        if (draft['number'] not in review['pendingOriginalNumbers'] or
+            draft.get('publishReady') is not False or not draft.get('pendingReason') or
+            draft['answer'] != answers[draft['number'] - 1]):
+            raise ValueError('Pending draft must retain its official key and review reason')
+    if review.get('fullPaperReviewed') is not (len(seen) == len(answers)):
+        raise ValueError('Full-paper review must match complete original coverage')
     return keys
 
 def build(check=False):
-    review = read('mobile/content/reviews/2026-stage2-session1-review.json')
     key = read('mobile/content/reviews/2026-stage2-key.json')
-    keys = validate(review,key)
-    question_file = preserved(review['sourceFile'],review['sourceSha256'],'data/originals/qnet/')
-    preserved(key['sourceFile'],key['sourceSha256'],'data/originals/qnet/')
-    if review['officialAnswerSha256'] != key['sourceSha256'] or review['officialAnswerFile'] != key['sourceFile']:
-        raise ValueError('Final answer provenance mismatch')
-    doc = fitz.open(question_file)
-    additions=[]
-    complete_subjects = {start for start in (1, 41) if
-        set(range(start, start+40)) <= {r['number'] for r in review['questions']}}
-    for row in review['questions']:
-        n=row['number'];page=row['page']
-        regions = source_regions(doc, row)
-        for evidence in row['legalEvidence']:
-            preserved(evidence['rawFile'],evidence['sha256'],'data/staging/law-review/')
-            evidence_date(evidence)
-            if evidence.get('selectionFile'):
-                preserved(evidence['selectionFile'], evidence['selectionSha256'], 'data/staging/law-review/')
-        q=dict(id=f'realtor-37-stage2-session1-{n:02}',programId='realtor',profileId='realtor-stage2',subjectId='realtor-broker' if n<=40 else 'realtor-public-law',unit=row['unit'],kind='official',publishReady=True,year=2026,round=37,number=n,subjectNumber=n if n<=40 else n-40,examType='realtor-stage2',examName='제37회 공인중개사 2차 1교시',examId='realtor-2026-stage2-session1',examDate='2026-10-31',prompt=row['prompt'],options=row['options'],answer=row['answer']-1,explanation=row['explanation'],choiceNotes=row['choiceNotes'],references=row['references'],source='한국산업인력공단 Q-Net',sourceUrl=read('mobile/content/reviews/2026-stage2-intake.json')['sources'][0]['sourceUrl'],answerSourceUrl=key['sourceUrl'],answerPublished='2026-12-02',sourceSha256=review['sourceSha256'],answerSha256=key['sourceSha256'],answerPage=keys[1]['answerPage'],page=page,sourceRegions=[dict(page=page,bounds=row['bounds'])],license='공공누리 제1유형 · 한국산업인력공단 출처표시',media=[],verification=dict(officialAnswersVerified=True,transcriptionSelfChecked=True,legalBasisSelfChecked=True,choiceAnalysisSelfChecked=True,expertReviewed=False,currentStandardReviewed=False,explanationStatus='self-authored-draft',paperReviewStatus='partial-review-pending',checkedAt=review['checkedAt']))
-        q['sourceRegions'] = regions
-        q['verification']['subjectReviewStatus'] = ('complete-self-reviewed' if (1 if n <= 40 else 41) in complete_subjects else 'partial-review-pending')
-        content = text_content(row)
-        if content is not None:
-            q['content'] = content
-        additions.append(q)
+    additions = []
+    for session in (1, 2):
+        review = read(f'mobile/content/reviews/2026-stage2-session{session}-review.json')
+        keys = validate(review,key)
+        question_file = preserved(review['sourceFile'],review['sourceSha256'],'data/originals/qnet/')
+        preserved(key['sourceFile'],key['sourceSha256'],'data/originals/qnet/')
+        if review['officialAnswerSha256'] != key['sourceSha256'] or review['officialAnswerFile'] != key['sourceFile']:
+            raise ValueError('Final answer provenance mismatch')
+        doc = fitz.open(question_file)
+        complete_subjects = {start for start in ((1, 41) if session == 1 else (1,)) if
+            set(range(start, start+40)) <= {r['number'] for r in review['questions']}}
+        for row in review['questions']:
+            n=row['number'];page=row['page']
+            regions = source_regions(doc, row)
+            if any(region['page'] not in review['visuallyInspectedPages'] for region in regions):
+                raise ValueError('Continuation page must be visually inspected')
+            for evidence in row['legalEvidence']:
+                preserved(evidence['rawFile'],evidence['sha256'],'data/staging/law-review/')
+                evidence_date(evidence)
+                if evidence.get('selectionFile'):
+                    preserved(evidence['selectionFile'], evidence['selectionSha256'], 'data/staging/law-review/')
+            q=dict(id=f'realtor-37-stage2-session{session}-{n:02}',programId='realtor',profileId='realtor-stage2',subjectId=('realtor-disclosure-tax' if session == 2 else 'realtor-broker' if n<=40 else 'realtor-public-law'),unit=row['unit'],kind='official',publishReady=True,year=2026,round=37,number=n,subjectNumber=n if session == 2 or n<=40 else n-40,examType='realtor-stage2',examName=f'제37회 공인중개사 2차 {session}교시',examId=f'realtor-2026-stage2-session{session}',examDate='2026-10-31',prompt=row['prompt'],options=row['options'],answer=row['answer']-1,explanation=row['explanation'],choiceNotes=row['choiceNotes'],references=row['references'],source='한국산업인력공단 Q-Net',sourceUrl=read('mobile/content/reviews/2026-stage2-intake.json')['sources'][session-1]['sourceUrl'],answerSourceUrl=key['sourceUrl'],answerPublished='2026-12-02',sourceSha256=review['sourceSha256'],answerSha256=key['sourceSha256'],answerPage=keys[session]['answerPage'],page=page,sourceRegions=[dict(page=page,bounds=row['bounds'])],license='공공누리 제1유형 · 한국산업인력공단 출처표시',media=[],verification=dict(officialAnswersVerified=True,transcriptionSelfChecked=True,legalBasisSelfChecked=True,choiceAnalysisSelfChecked=True,expertReviewed=False,currentStandardReviewed=False,explanationStatus='self-authored-draft',paperReviewStatus='partial-review-pending',checkedAt=review['checkedAt']))
+            q['sourceRegions'] = regions
+            q['verification']['paperReviewStatus'] = ('complete-self-reviewed' if review['fullPaperReviewed'] else 'partial-review-pending')
+            q['verification']['subjectReviewStatus'] = ('complete-self-reviewed' if (1 if n <= 40 else 41) in complete_subjects else 'partial-review-pending')
+            content = text_content(row)
+            if content is not None:
+                q['content'] = content
+            additions.append(q)
+        for draft in review.get('pendingQuestions', []):
+            source_regions(doc, draft)
+            for evidence in draft.get('legalEvidence', []):
+                preserved(evidence['rawFile'], evidence['sha256'], 'data/staging/law-review/')
+                evidence_date(evidence)
     target=ROOT/'mobile/content/questions.json';old=read('mobile/content/questions.json')
     # Retain unrelated additions, and never silently delete an existing stage2 ID.
-    prefix='realtor-37-stage2-session1-'
+    prefix='realtor-37-stage2-'
     if {q['id'] for q in old['questions'] if q['id'].startswith(prefix)} - {q['id'] for q in additions}:
         raise ValueError('Existing app question removal prohibited')
     old['questions']=[q for q in old['questions'] if not q['id'].startswith(prefix)]+additions

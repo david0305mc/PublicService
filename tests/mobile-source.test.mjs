@@ -6,7 +6,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1');const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4396);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1');const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4475);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -28,12 +28,25 @@ test('all eighty app realtor originals and keys retain source provenance while n
 });
 
 
-test('complete broker subject keeps source numbers, final keys, underlines and column continuations',async()=>{
+test('complete stage2 first session keeps both subject numbers, final keys, underlines and column continuations',async()=>{
  const source=await mobileContentSource({check:true}),review=await read('mobile/content/reviews/2026-stage2-session1-review.json'),key=await read('mobile/content/reviews/2026-stage2-key.json');
- const rows=source.records.filter(q=>q.profileId==='realtor-stage2');
- assert.equal(rows.length,40);assert.deepEqual(rows.map(q=>q.number),Array.from({length:40},(_,i)=>i+1));
- for(const q of rows){const own=review.questions.find(o=>o.number===q.number);assert.equal(q.prompt,own.prompt);assert.deepEqual(q.options,own.options);assert.equal(q.answer+1,key.sessions[0].answers[q.number-1]);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);}
- for(const n of [18,25])assert.equal(rows.find(q=>q.number===n).sourceRegions.length,2);
+ const rows=source.records.filter(q=>q.profileId==='realtor-stage2'&&q.examId==='realtor-2026-stage2-session1');
+ assert.equal(rows.length,80);assert.deepEqual(rows.map(q=>q.number),Array.from({length:80},(_,i)=>i+1));
+ assert.deepEqual(review.pendingOriginalNumbers,[]);assert.equal(review.fullPaperReviewed,true);
+ for(const id of ['realtor-broker','realtor-public-law'])assert.equal(rows.filter(q=>q.subjectId===id).length,40);
+ for(const q of rows){const own=review.questions.find(o=>o.number===q.number);assert.equal(q.prompt,own.prompt);assert.deepEqual(q.options,own.options);assert.equal(q.answer+1,key.sessions[0].answers[q.number-1]);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.verification.paperReviewStatus,'complete-self-reviewed');assert.equal(q.subjectNumber,q.number<=40?q.number:q.number-40);assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);}
+ for(const n of [18,25,62,77])assert.equal(rows.find(q=>q.number===n).sourceRegions.length,2);
  for(const q of rows.filter(q=>q.content))assert.ok(q.content.prompt.flat().some(t=>t.underline));
- assert.equal(source.records.filter(q=>['realtor-public-law','realtor-disclosure-tax'].includes(q.subjectId)).length,0);
+ assert.equal(source.records.filter(q=>q.subjectId==='realtor-disclosure-tax').length,39);
+});
+
+
+test('second session preserves original keys, pending gap, source columns and tax tables',async()=>{
+ const source=await mobileContentSource({check:true}),review=await read('mobile/content/reviews/2026-stage2-session2-review.json'),key=await read('mobile/content/reviews/2026-stage2-key.json');
+ const rows=source.records.filter(q=>q.subjectId==='realtor-disclosure-tax');
+ assert.deepEqual(rows.map(q=>q.number),Array.from({length:40},(_,i)=>i+1).filter(n=>n!==24));
+ assert.deepEqual(review.pendingOriginalNumbers,[24]);assert.equal(review.fullPaperReviewed,false);
+ for(const q of rows){const own=review.questions.find(r=>r.number===q.number);assert.equal(q.prompt,own.prompt);assert.deepEqual(q.options,own.options);assert.equal(q.answer+1,key.sessions[1].answers[q.number-1]);assert.equal(q.subjectNumber,q.number);assert.equal(q.sourceSha256,review.sourceSha256);assert.equal(q.answerPage,key.sessions[1].answerPage);assert.equal(q.verification.paperReviewStatus,'partial-review-pending');assert.equal(q.verification.subjectReviewStatus,'partial-review-pending');assert.equal(q.verification.expertReviewed,false);}
+ for(const n of [4,20,27,32,37])assert.equal(rows.find(q=>q.number===n).sourceRegions.length,2);
+ for(const n of [38,39]){const q=rows.find(q=>q.number===n),table=q.content.prompt.flat().find(t=>t.type==='table');assert.ok(table.sourceText);assert.ok(table.rows.length>=4);assert.equal(q.answer,3);}
 });
