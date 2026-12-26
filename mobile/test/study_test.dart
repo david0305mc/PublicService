@@ -8,6 +8,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 class MemoryStorage implements StudyStorage {
   String? value;
   bool fail = false;
+  int? lastBackupAt;
   String? guestId;
   @override
   Future<String?> read() async => value;
@@ -19,6 +20,14 @@ class MemoryStorage implements StudyStorage {
 
   @override
   Future<String?> readGuestId() async => guestId;
+  @override
+  Future<int?> readLastBackupAt() async => lastBackupAt;
+  @override
+  Future<void> writeLastBackupAt(int value) async {
+    if (fail) throw StateError('Disk full');
+    lastBackupAt = value;
+  }
+
   @override
   Future<void> writeGuestId(String value) async {
     if (fail) throw StateError('Disk full');

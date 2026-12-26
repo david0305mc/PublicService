@@ -9,6 +9,7 @@ import 'study_state.dart';
 import 'study_merge.dart';
 export 'study_state.dart';
 export 'study_merge.dart';
+part 'study_library.dart';
 
 String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -34,10 +35,22 @@ class Question {
 }
 
 class QuestionBank {
-  QuestionBank(this.version, this.subjects, this.questions);
+  QuestionBank(
+    this.version,
+    this.subjects,
+    this.questions, {
+    this.tracks = const [],
+  });
   final String version;
   final List<Map<String, dynamic>> subjects;
   final List<Question> questions;
+  final List<Map<String, dynamic>> tracks;
+  late final List<StudyPaper> papers = buildStudyPapers(this);
+  late final paperById = {for (final paper in papers) paper.id: paper};
+  late final paperForQuestion = {
+    for (final paper in papers)
+      for (final q in paper.questions) q.id: paper,
+  };
   late final byId = {for (final q in questions) q.id: q};
   String subjectName(String id) =>
       subjects.firstWhere((s) => s['id'] == id)['name'] as String;
@@ -54,6 +67,7 @@ class QuestionBank {
       (raw['questions'] as List)
           .map((q) => Question(q as Map<String, dynamic>))
           .toList(),
+      tracks: ((raw['tracks'] as List?) ?? []).cast<Map<String, dynamic>>(),
     );
   }
 }
@@ -63,6 +77,8 @@ abstract class StudyStorage {
   Future<void> write(String value);
   Future<String?> readGuestId();
   Future<void> writeGuestId(String value);
+  Future<int?> readLastBackupAt();
+  Future<void> writeLastBackupAt(int value);
 }
 
 class SqliteStudyStorage implements StudyStorage {
@@ -129,6 +145,24 @@ class SqliteStudyStorage implements StudyStorage {
       'value': value,
     }, conflictAlgorithm: ConflictAlgorithm.abort);
   });
+
+  @override
+  Future<int?> readLastBackupAt() async {
+    final rows = await database.query(
+      'local_metadata',
+      where: 'key = ?',
+      whereArgs: ['last_backup_at'],
+    );
+    return rows.isEmpty ? null : int.tryParse(rows.first['value'] as String);
+  }
+
+  @override
+  Future<void> writeLastBackupAt(int value) async {
+    await database.insert('local_metadata', {
+      'key': 'last_backup_at',
+      'value': '$value',
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
 }
 
 class StudyController extends ChangeNotifier {
@@ -140,6 +174,8 @@ class StudyController extends ChangeNotifier {
   // another backup must never import its guest or future account credentials.
   final String guestId;
   bool busy = false;
+  int? lastBackupAt;
+  void notifyDeviceMetadata() => notifyListeners();
   List<dynamic> get attempts => state['attempts'] as List;
   Map<String, dynamic> get progress =>
       state['progress'] as Map<String, dynamic>;
@@ -168,7 +204,9 @@ class StudyController extends ChangeNotifier {
           'guest-${List.generate(16, (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
       await storage.writeGuestId(guestId);
     }
-    return StudyController(storage, bank, parsed, guestId);
+    final controller = StudyController(storage, bank, parsed, guestId);
+    controller.lastBackupAt = await storage.readLastBackupAt();
+    return controller;
   }
 
   Future<void> change(void Function(Map<String, dynamic>) update) async {
@@ -187,13 +225,21 @@ class StudyController extends ChangeNotifier {
     }
   }
 
-  Future<void> start(List<Question> questions) => change((s) {
+  Future<void> start(
+    List<Question> questions, {
+    String? label,
+    String mode = 'practice',
+  }) => change((s) {
     if (questions.isEmpty) throw StateError('선택한 범위에 문제가 없습니다.');
+    archivePaperSession(s);
     s['mobileSession'] = {
       'ids': questions.map((q) => q.id).toList(),
       'index': 0,
       'revisions': {for (final q in questions) q.id: q.revision},
       'answers': <String, dynamic>{},
+      'label': label,
+      'mode': mode,
+      'updatedAt': DateTime.now().millisecondsSinceEpoch,
     };
   });
   Future<void> answer(
@@ -201,6 +247,7 @@ class StudyController extends ChangeNotifier {
     int selected,
     String confidence, {
     DateTime? now,
+    int? elapsedMs,
   }) => change((s) {
     if (!canResume ||
         q.key.isEmpty ||
@@ -236,6 +283,8 @@ class StudyController extends ChangeNotifier {
       'due': due,
       'contentRevision': q.data['contentRevision'] ?? 1,
       'gradingRevision': q.revision,
+      if (elapsedMs != null && elapsedMs > 0 && elapsedMs <= 7200000)
+        'elapsedMs': elapsedMs,
     };
     s['progress'][q.id] = {
       'stage': stage,
@@ -247,13 +296,19 @@ class StudyController extends ChangeNotifier {
     };
     (s['attempts'] as List).add(attempt);
     current['answers'][q.id] = attempt;
+    current['updatedAt'] = time.millisecondsSinceEpoch;
+    archivePaperSession(s);
   });
   Future<void> next() => change((s) {
     final current = s['mobileSession'] as Map;
     if ((current['index'] as int) + 1 >= current['ids'].length) {
+      final paperId = current['paperId'];
+      if (paperId is String) (s['mobilePaperSessions'] as Map).remove(paperId);
       s['mobileSession'] = null;
     } else {
       current['index'] = (current['index'] as int) + 1;
+      current['updatedAt'] = DateTime.now().millisecondsSinceEpoch;
+      archivePaperSession(s);
     }
   });
   Future<void> star(String id) => change((s) {

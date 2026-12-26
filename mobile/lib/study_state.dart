@@ -22,6 +22,8 @@ Map<String, dynamic> initialState() => {
   'mock': null,
   'handoff': null,
   'handoffAt': 0,
+  'mobileLibrary': <String, dynamic>{},
+  'mobilePaperSessions': <String, dynamic>{},
 };
 
 // Preserve unknown web fields on round trips. Mobile checkpoints have a separate
@@ -63,6 +65,12 @@ Map<String, dynamic> parseState(String value) {
         !['sure', 'unsure', 'unknown'].contains(a['confidence'])) {
       throw const FormatException('손상된 풀이 기록입니다.');
     }
+    if (a['elapsedMs'] != null &&
+        (a['elapsedMs'] is! int ||
+            a['elapsedMs'] <= 0 ||
+            a['elapsedMs'] > 7200000)) {
+      throw const FormatException('손상된 풀이 시간입니다.');
+    }
   }
   if (!(raw['bookmarks'] as List).every((id) => id is String)) {
     throw const FormatException('손상된 즐겨찾기입니다.');
@@ -91,8 +99,49 @@ Map<String, dynamic> parseState(String value) {
   raw['focus'] ??= <dynamic>[];
   raw['studySpaces'] ??= <String, dynamic>{};
   raw['handoffAt'] ??= 0;
-  if (raw['mobileSession'] != null) {
-    final s = raw['mobileSession'];
+  _validateCheckpoint(raw['mobileSession']);
+  for (final key in ['mobileLibrary', 'mobilePaperSessions']) {
+    if (raw[key] != null &&
+        (raw[key] is! Map || (raw[key] as Map).length > 5000)) {
+      throw const FormatException('손상된 내 책장 기록입니다.');
+    }
+    raw[key] ??= <String, dynamic>{};
+  }
+  for (final entry in (raw['mobileLibrary'] as Map).entries) {
+    final value = entry.value;
+    if (entry.key is! String ||
+        entry.key.length > 240 ||
+        value is! Map ||
+        value['saved'] is! bool ||
+        value['updatedAt'] is! int ||
+        value['updatedAt'] < 0) {
+      throw const FormatException('손상된 내 책장 항목입니다.');
+    }
+  }
+  for (final entry in (raw['mobilePaperSessions'] as Map).entries) {
+    if (entry.key is! String ||
+        entry.value is! Map ||
+        entry.value['paperId'] != entry.key) {
+      throw const FormatException('손상된 시험지 이어 풀기입니다.');
+    }
+    _validateCheckpoint(entry.value);
+  }
+  if (settings['mobileExamConfigured'] != null &&
+      settings['mobileExamConfigured'] is! bool) {
+    throw const FormatException('손상된 내 시험 설정입니다.');
+  }
+  final sources = settings['mobileExamSources'];
+  if (sources != null &&
+      (sources is! List ||
+          sources.length > 30 ||
+          !sources.every((v) => v is String && v.length <= 60))) {
+    throw const FormatException('손상된 시행처 설정입니다.');
+  }
+  return {...initialState(), ...raw};
+}
+
+void _validateCheckpoint(dynamic s) {
+  if (s != null) {
     if (s is! Map ||
         s['ids'] is! List ||
         !(s['ids'] as List).every((id) => id is String) ||
@@ -123,5 +172,15 @@ Map<String, dynamic> parseState(String value) {
       }
     }
   }
-  return {...initialState(), ...raw};
+  if (s != null &&
+      ((s['label'] != null && s['label'] is! String) ||
+          (s['mode'] != null && s['mode'] is! String))) {
+    throw const FormatException('손상된 학습 제목입니다.');
+  }
+  if (s != null &&
+      ((s['paperId'] != null && s['paperId'] is! String) ||
+          (s['updatedAt'] != null &&
+              (s['updatedAt'] is! int || s['updatedAt'] < 0)))) {
+    throw const FormatException('손상된 시험지 이어 풀기입니다.');
+  }
 }

@@ -60,6 +60,11 @@ const bank = {
   contentVersion: contentManifest.version,
   subjects: curriculum.subjects.filter(s => questions.some(q => q.subjectId === s.id)),
   programs: examRules.programs,
+  tracks: curriculum.tracks.filter(track => {
+    const professional = track.subjectIds.filter(id => !['korean','english','history'].includes(id));
+    return questions.some(q => q.kind === 'official' && professional.includes(q.subjectId) &&
+      (track.source ? q.examType === track.source : ['national','local'].includes(q.examType)));
+  }),
   questions: questions.map(q => ({
     ...q,
     // Keep the existing full transcription, underlines and original choices.

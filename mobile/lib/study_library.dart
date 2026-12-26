@@ -1,0 +1,271 @@
+part of 'study.dart';
+
+class StudyPaper {
+  StudyPaper(this.id, this.questions, this.subjectName);
+  final String id;
+  final List<Question> questions;
+  final String subjectName;
+  Question get first => questions.first;
+  int get year => first.year;
+  String get subject => first.subject;
+  String get source => first.data['examType'] as String? ?? '';
+  String get program => first.data['programId'] as String? ?? 'civil-service';
+  String get examName => first.data['examName'] as String? ?? '공식 기출';
+  String get booklet => first.data['booklet'] as String? ?? '미표기';
+  String get title => '$year년 $examName $subjectName';
+  String get coverTitle => source == 'national'
+      ? '국가직\n9급'
+      : source == 'local'
+      ? '지방직\n9급'
+      : source == 'hann'
+      ? '한국사\n심화'
+      : examName.replaceFirst(' ', '\n');
+}
+
+List<StudyPaper> buildStudyPapers(QuestionBank bank) {
+  final groups = <String, List<Question>>{};
+  for (final q in bank.questions.where((q) => q.official)) {
+    final id =
+        '${q.data['examId']}::${q.subject}::${Uri.encodeComponent(q.data['booklet'] as String? ?? '')}';
+    (groups[id] ??= []).add(q);
+  }
+  final result = groups.entries.map((entry) {
+    entry.value.sort(
+      (a, b) => ((a.data['number'] as int?) ?? 0).compareTo(
+        (b.data['number'] as int?) ?? 0,
+      ),
+    );
+    return StudyPaper(
+      entry.key,
+      List.unmodifiable(entry.value),
+      bank.subjectName(entry.value.first.subject),
+    );
+  }).toList();
+  result.sort((a, b) {
+    final year = b.year.compareTo(a.year);
+    return year != 0 ? year : a.title.compareTo(b.title);
+  });
+  return List.unmodifiable(result);
+}
+
+void archivePaperSession(Map<String, dynamic> state) {
+  final current = state['mobileSession'];
+  if (current is Map && current['paperId'] is String) {
+    (state['mobilePaperSessions'] as Map)[current['paperId']] = jsonDecode(
+      jsonEncode(current),
+    );
+  }
+}
+
+extension LibraryStudy on StudyController {
+  bool get examConfigured => state['settings']['mobileExamConfigured'] == true;
+  Map<String, dynamic>? get examTrack {
+    final id = state['settings']['trackId'];
+    for (final track in bank.tracks) {
+      if (track['id'] == id) return track;
+    }
+    return null;
+  }
+
+  String get examTitle => !examConfigured || examTrack == null
+      ? '내 시험 설정'
+      : '${examTrack!['grade']} ${examTrack!['name']}';
+  Set<String> get examSubjects => {
+    ...((examTrack?['subjectIds'] as List?) ?? []).cast<String>(),
+    if (examTrack?['grade'] == '9급') 'history',
+  };
+  bool matchesMyExam(Question q) {
+    if (!examConfigured || examTrack == null) return true;
+    final track = examTrack!;
+    final sources = ((state['settings']['mobileExamSources'] as List?) ?? [])
+        .cast<String>();
+    final allowed = track['source'] is String
+        ? [track['source']]
+        : ['national', 'local'];
+    return examSubjects.contains(q.subject) &&
+        allowed.contains(q.data['examType']) &&
+        (sources.isEmpty || sources.contains(q.data['examType']));
+  }
+
+  List<StudyPaper> get myPapers =>
+      bank.papers.where((paper) => matchesMyExam(paper.first)).toList();
+  List<StudyPaper> get savedPapers {
+    final library = state['mobileLibrary'] as Map;
+    final papers = bank.papers
+        .where((paper) => library[paper.id]?['saved'] == true)
+        .toList();
+    papers.sort(
+      (a, b) => (library[b.id]['updatedAt'] as int).compareTo(
+        library[a.id]['updatedAt'] as int,
+      ),
+    );
+    return papers;
+  }
+
+  bool paperSaved(StudyPaper paper) =>
+      state['mobileLibrary'][paper.id]?['saved'] == true;
+  Map _paperGrades(StudyPaper paper) =>
+      paperCheckpoint(paper)?['answers'] as Map? ?? progress;
+  int paperDone(StudyPaper paper) {
+    final grades = _paperGrades(paper);
+    return paper.questions
+        .where((q) => q.key.isNotEmpty && grades.containsKey(q.id))
+        .length;
+  }
+
+  int paperTotal(StudyPaper paper) =>
+      paper.questions.where((q) => q.key.isNotEmpty).length;
+  int paperWrong(StudyPaper paper) {
+    final grades = _paperGrades(paper);
+    return paper.questions
+        .where((q) => grades[q.id]?['correct'] == false)
+        .length;
+  }
+
+  int paperCorrect(StudyPaper paper) {
+    final grades = _paperGrades(paper);
+    return paper.questions
+        .where((q) => grades[q.id]?['correct'] == true)
+        .length;
+  }
+
+  String paperStatus(StudyPaper paper) {
+    final done = paperDone(paper);
+    if (done >= paperTotal(paper) && done > 0) return '완료';
+    if (paperCheckpoint(paper) != null || done > 0) return '풀이 중';
+    return '미시작';
+  }
+
+  bool validCheckpoint(Map current) {
+    final ids = current['ids'] as List;
+    return ids.isNotEmpty &&
+        ids.every(
+          (id) =>
+              bank.byId[id] != null &&
+              current['revisions'][id] == bank.byId[id]!.revision,
+        );
+  }
+
+  bool validPaperCheckpoint(StudyPaper paper, Map current) =>
+      validCheckpoint(current) &&
+      (current['ids'] as List).length == paper.questions.length &&
+      List.generate(
+        paper.questions.length,
+        (i) => i,
+      ).every((i) => current['ids'][i] == paper.questions[i].id);
+  Map<String, dynamic>? paperCheckpoint(StudyPaper paper) {
+    final current = state['mobilePaperSessions'][paper.id];
+    return current is Map<String, dynamic> &&
+            validPaperCheckpoint(paper, current)
+        ? current
+        : null;
+  }
+
+  List<StudyPaper> get recentPapers {
+    final ids = <String>{};
+    for (final a in attempts.reversed) {
+      final paper = bank.paperForQuestion[a['questionId']];
+      if (paper != null) ids.add(paper.id);
+      if (ids.length >= 5) break;
+    }
+    return ids.map((id) => bank.paperById[id]!).toList();
+  }
+
+  List<Question> dueQuestions({bool myExamOnly = false, DateTime? now}) {
+    final today = dayKey(now ?? DateTime.now());
+    final result = bank.questions
+        .where(
+          (q) =>
+              q.key.isNotEmpty &&
+              progress[q.id] != null &&
+              (progress[q.id]['due'] as String).compareTo(today) <= 0 &&
+              (!myExamOnly || matchesMyExam(q)),
+        )
+        .toList();
+    result.sort(
+      (a, b) => (progress[a.id]['due'] as String).compareTo(
+        progress[b.id]['due'] as String,
+      ),
+    );
+    return result;
+  }
+
+  int? reviewMinutes(int count) {
+    final samples =
+        attempts.reversed
+            .where(
+              (a) =>
+                  a['elapsedMs'] is int &&
+                  a['elapsedMs'] >= 5000 &&
+                  a['elapsedMs'] <= 1800000,
+            )
+            .take(100)
+            .map((a) => a['elapsedMs'] as int)
+            .toList()
+          ..sort();
+    if (samples.length < 3 || count == 0) return null;
+    return max(1, (samples[samples.length ~/ 2] * count / 60000).ceil());
+  }
+
+  Future<void> configureExam(String trackId, List<String> sources) async {
+    final track = bank.tracks.firstWhere((t) => t['id'] == trackId);
+    final allowed = track['source'] is String
+        ? [track['source']]
+        : ['national', 'local'];
+    if (sources.isEmpty || sources.any((s) => !allowed.contains(s))) {
+      throw const FormatException('시행처를 하나 이상 선택해 주세요.');
+    }
+    await change((s) {
+      final settings = s['settings'] as Map;
+      settings['trackId'] = trackId;
+      settings['programId'] = track['programId'] ?? 'civil-service';
+      settings['mobileExamSources'] = sources;
+      settings['mobileExamConfigured'] = true;
+      for (final key in [
+        'trackId',
+        'programId',
+        'mobileExamSources',
+        'mobileExamConfigured',
+      ]) {
+        s['edits']['setting:$key'] = DateTime.now().millisecondsSinceEpoch;
+      }
+    });
+  }
+
+  Future<void> savePaper(StudyPaper paper, bool saved) => change((s) {
+    s['mobileLibrary'][paper.id] = {
+      'saved': saved,
+      'updatedAt': DateTime.now().millisecondsSinceEpoch,
+    };
+  });
+  Future<void> openPaper(StudyPaper paper, {bool restart = false}) => change((
+    s,
+  ) {
+    archivePaperSession(s);
+    final old = s['mobilePaperSessions'][paper.id];
+    final current = !restart && old is Map && validPaperCheckpoint(paper, old)
+        ? old
+        : {
+            'ids': paper.questions.map((q) => q.id).toList(),
+            'index': 0,
+            'revisions': {for (final q in paper.questions) q.id: q.revision},
+            'answers': <String, dynamic>{},
+            'paperId': paper.id,
+            'label': paper.title,
+            'mode': 'paper',
+          };
+    current['updatedAt'] = DateTime.now().millisecondsSinceEpoch;
+    s['mobileSession'] = current;
+    s['mobileLibrary'][paper.id] = {
+      'saved': true,
+      'updatedAt': DateTime.now().millisecondsSinceEpoch,
+    };
+    archivePaperSession(s);
+  });
+  Future<void> markBackupCreated({DateTime? now}) async {
+    final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
+    await storage.writeLastBackupAt(at);
+    lastBackupAt = at;
+    notifyDeviceMetadata();
+  }
+}

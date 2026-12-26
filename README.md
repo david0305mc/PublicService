@@ -109,7 +109,7 @@ GitHub `origin`은 PublicService 저장소를 유지합니다. Sites 소스는 �
 
 - 공개 페이지: `/download`
 - 공개 상태: `GET /api/android-release`
-- 버전 고정 APK: `/downloads/smart-gichul-0.1.0.apk` (GET·HEAD·단일 Range·ETag 지원)
+- 버전 고정 APK: `/downloads/smart-gichul-0.2.0.apk` (GET·HEAD·단일 Range·ETag 지원)
 - 관리자 등록 화면: `/download-admin`
 - 등록 API: `POST /api/admin/android-release` (기존 Sites 관리자 신원·이메일, 동일 출처, APK MIME·정확한 파일 크기 필요)
 

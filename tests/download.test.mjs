@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../worker.js';
-import {androidRelease as release} from '../src/android-release.js';
+import {androidRelease as release, androidReleases} from '../src/android-release.js';
 
 const origin = 'https://download.example.test';
-function setup({exists = true, rejectChecksum = false} = {}) {
+function setup({exists = true, rejectChecksum = false, version = release} = {}) {
+  const release = version;
   const calls = [];
   const metadata = {size: release.bytes, httpEtag: '"approved-apk"', customMetadata: {sha256: release.sha256}};
   const bucket = {
@@ -37,7 +38,7 @@ test('APK endpoint serves only the approved version as an attachment and streams
   const response = await call();
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), 'application/vnd.android.package-archive');
-  assert.match(response.headers.get('content-disposition'), /attachment; filename="smart-gichul-0\.1\.0\.apk"/);
+  assert.equal(response.headers.get('content-disposition'), `attachment; filename="${release.filename}"`);
   assert.equal(response.headers.get('content-length'), String(release.bytes));
   assert.equal(response.headers.get('x-apk-sha256'), release.sha256);
   assert.equal((await response.arrayBuffer()).byteLength, 4);
@@ -93,4 +94,15 @@ test('a failed R2 checksum validation does not make the APK available', async ()
   const {upload, call} = setup({exists: false, rejectChecksum: true});
   assert.equal((await upload()).status, 422);
   assert.equal((await (await call('/api/android-release')).json()).available, false);
+});
+
+test('previous immutable APK links keep their own verified metadata', async () => {
+  for (const version of androidReleases) {
+    const {call} = setup({version});
+    const response = await call(version.path, {method: 'HEAD'});
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-length'), String(version.bytes));
+    assert.equal(response.headers.get('x-apk-sha256'), version.sha256);
+    assert.equal(response.headers.get('content-disposition'), `attachment; filename="${version.filename}"`);
+  }
 });

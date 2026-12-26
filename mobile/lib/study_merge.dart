@@ -16,6 +16,7 @@ Map<String, dynamic> accountRecords(Map<String, dynamic> state) {
   final result = withoutRecovery(state);
   result['session'] = null;
   result['mobileSession'] = null;
+  result['mobilePaperSessions'] = <String, dynamic>{};
   if (result['mock'] is! Map || result['mock']['finished'] == null) {
     result['mock'] = null;
   }
@@ -85,6 +86,17 @@ Map<String, dynamic> mergeStudyRecords(
         : (b == null || b == defaults[key] ? a ?? b : b);
   }
 
+  final library = <String, dynamic>{
+    ...remote['mobileLibrary'] as Map<String, dynamic>,
+  };
+  for (final entry
+      in (local['mobileLibrary'] as Map<String, dynamic>).entries) {
+    if (library[entry.key] == null ||
+        _stamp(entry.value['updatedAt']) >
+            _stamp(library[entry.key]['updatedAt'])) {
+      library[entry.key] = entry.value;
+    }
+  }
   final starsA = (local['bookmarks'] as List).cast<String>().toSet();
   final starsB = (remote['bookmarks'] as List).cast<String>().toSet();
   final starKeys = <String>{...starsA, ...starsB};
@@ -234,6 +246,11 @@ Map<String, dynamic> mergeStudyRecords(
       'studySpaces': spaces,
       'session': local['session'],
       'mobileSession': local['mobileSession'],
+      'mobileLibrary': library,
+      'mobilePaperSessions': {
+        ...remote['mobilePaperSessions'] as Map,
+        ...local['mobilePaperSessions'] as Map,
+      },
       'mock': mock,
       'handoff': handoff['handoff'],
       'handoffAt': handoff['handoffAt'],

@@ -67,9 +67,9 @@ void main() {
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       expect(find.text('스마트 기출'), findsOneWidget);
-      await tester.tap(find.text('문제 고르기'));
+      await tester.tap(find.text('학습자료실'));
       await tester.pumpAndSettle();
-      expect(find.text('한 문제씩, 확실하게'), findsOneWidget);
+      expect(find.text('필요한 기출을 내 책장에 담아보세요.'), findsOneWidget);
       expect(tester.takeException(), isNull);
       final q = bank.questions.firstWhere(
         (q) => q.id == 'official-2024-national-mechanics-01',
@@ -145,8 +145,8 @@ void main() {
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       expect(find.text('게스트 · 기기 저장'), findsOneWidget);
-      expect(find.text('문제 고르기'), findsOneWidget);
-      await tester.tap(find.text('설정'));
+      expect(find.text('내 시험 설정'), findsOneWidget);
+      await tester.tap(find.text('마이페이지'));
       await tester.pumpAndSettle();
       expect(find.text('게스트로 학습 중'), findsOneWidget);
       expect(find.textContaining('회원가입 없이 바로 학습'), findsOneWidget);

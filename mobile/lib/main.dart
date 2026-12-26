@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -11,9 +12,10 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'study.dart';
+part 'home_views.dart';
 
 const pine = Color(0xFF236451);
-const paper = Color(0xFFF8F7F3);
+const paper = Color(0xFFF5F8F6);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -135,9 +137,33 @@ class _HomeState extends State<Home> {
   int? year;
   String? exam;
   String query = '';
+  String questionQuery = '';
+  final librarySearch = TextEditingController();
   bool includeSamples = false;
   bool starsOnly = false;
-  String reviewFilter = 'wrong';
+  String reviewFilter = 'due';
+  String libraryProgram = 'all';
+  bool libraryMine = false;
+  bool reviewMine = false;
+  String shelfFilter = 'all';
+  int reviewBatch = 10;
+  void updateView(VoidCallback action) => setState(action);
+  @override
+  void initState() {
+    super.initState();
+    libraryMine = c.examConfigured;
+    reviewMine = c.examConfigured;
+    libraryProgram = c.examConfigured
+        ? (c.examTrack?['programId'] as String? ?? 'civil-service')
+        : 'all';
+  }
+
+  @override
+  void dispose() {
+    librarySearch.dispose();
+    super.dispose();
+  }
+
   Future<void> perform(Future<void> Function() action) async {
     try {
       await action();
@@ -161,7 +187,11 @@ class _HomeState extends State<Home> {
         .push(MaterialPageRoute<void>(builder: (_) => Reader(controller: c)));
   }
 
-  Future<void> begin(List<Question> questions) async {
+  Future<void> begin(
+    List<Question> questions, {
+    String? label,
+    String mode = 'practice',
+  }) async {
     if (c.busy) return;
     if (questions.isEmpty) {
       ScaffoldMessenger.of(context)
@@ -189,7 +219,7 @@ class _HomeState extends State<Home> {
       if (replace != true) return;
     }
     await perform(() async {
-      await c.start(questions);
+      await c.start(questions, label: label, mode: mode);
       if (mounted) openReader();
     });
   }
@@ -203,10 +233,10 @@ class _HomeState extends State<Home> {
                 (exam == null || q.data['examType'] == exam) &&
                 (includeSamples || q.official) &&
                 (!starsOnly || c.bookmarks.contains(q.id)) &&
-                (query.isEmpty ||
+                (questionQuery.isEmpty ||
                     '${q.data['text'] ?? q.prompt} ${q.data['unit']}'
                         .toLowerCase()
-                        .contains(query.toLowerCase())),
+                        .contains(questionQuery.toLowerCase())),
           )
           .toList()
         ..sort(
@@ -214,17 +244,7 @@ class _HomeState extends State<Home> {
               ? b.year.compareTo(a.year)
               : a.id.compareTo(b.id),
         );
-  List<Question> get due => c.bank.questions
-      .where(
-        (q) =>
-            q.key.isNotEmpty &&
-            c.progress[q.id] != null &&
-            (c.progress[q.id]['due'] as String).compareTo(
-                  dayKey(DateTime.now()),
-                ) <=
-                0,
-      )
-      .toList();
+  List<Question> get due => c.dueQuestions(myExamOnly: reviewMine);
   List<Question> get wrong => c.bank.questions
       .where((q) => c.progress[q.id]?['correct'] == false)
       .toList();
@@ -233,30 +253,16 @@ class _HomeState extends State<Home> {
     listenable: c,
     builder: (context, _) => Scaffold(
       appBar: AppBar(
-        title: const Row(
-          children: [
-            Icon(Icons.menu_book_rounded, color: pine),
-            SizedBox(width: 10),
-            Flexible(
-              child: Text(
-                '스마트 기출',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -1,
-                ),
-              ),
-            ),
-          ],
+        title: Text(
+          ['스마트 기출', '학습자료실', '내 책장', '복습', '마이페이지'][tab],
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
-        actions: [
-          const Padding(
+        actions: const [
+          Padding(
             padding: EdgeInsets.only(right: 16),
             child: Chip(
               avatar: Icon(Icons.offline_bolt_outlined, size: 17, color: pine),
-              label: Text('게스트 · 기기 저장'),
+              label: Text('게스트 · 기기 저장', style: TextStyle(fontSize: 12)),
             ),
           ),
         ],
@@ -270,10 +276,10 @@ class _HomeState extends State<Home> {
             child: IndexedStack(
               index: tab,
               children: [
-                dashboard(),
-                practice(),
+                dashboardV2(),
+                libraryV2(),
+                shelfV2(),
                 review(),
-                stats(),
                 settings(),
               ],
             ),
@@ -285,23 +291,25 @@ class _HomeState extends State<Home> {
         onDestinationSelected: (value) => setState(() => tab = value),
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.wb_sunny_outlined),
-            selectedIcon: Icon(Icons.wb_sunny),
-            label: '오늘',
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: '홈',
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: '문제 풀이',
+            icon: Icon(Icons.manage_search_outlined),
+            selectedIcon: Icon(Icons.manage_search_rounded),
+            label: '학습자료실',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.collections_bookmark_outlined),
+            selectedIcon: Icon(Icons.collections_bookmark),
+            label: '내 책장',
           ),
           NavigationDestination(icon: Icon(Icons.history_rounded), label: '복습'),
           NavigationDestination(
-            icon: Icon(Icons.bar_chart_rounded),
-            label: '기록',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            label: '설정',
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: '마이페이지',
           ),
         ],
       ),
@@ -340,121 +348,8 @@ class _HomeState extends State<Home> {
   Widget panel(Widget child) => Card(
     child: Padding(padding: const EdgeInsets.all(20), child: child),
   );
-  Widget dashboard() {
-    final today = c.attempts
-        .where((a) => a['day'] == dayKey(DateTime.now()))
-        .map((a) => a['questionId'])
-        .toSet()
-        .length;
-    final goal = (c.state['settings']['dailyGoal'] as int?) ?? 10;
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        heading(
-          'MY STUDY ROUTINE',
-          '조금씩, 꾸준히.\n합격에 가까워지는 매일',
-          '${c.state['settings']['name']}님, 오늘도 나만의 속도로 시작해요.',
-        ),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: pine,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('오늘의 학습', style: TextStyle(color: Colors.white70)),
-              const SizedBox(height: 12),
-              Text(
-                '$today / $goal 문항',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 16),
-              LinearProgressIndicator(
-                value: (today / (goal > 0 ? goal : 10)).clamp(0, 1),
-                color: const Color(0xFFB9DCC4),
-                backgroundColor: Colors.white24,
-                minHeight: 7,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                '매일 쌓이는 합격의 가능성',
-                style: TextStyle(color: Colors.white70),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        if (c.session != null)
-          panel(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text(
-                  '지난 학습을 이어서',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  c.canResume
-                      ? '${c.session!['index'] + 1} / ${c.session!['ids'].length}번 문항에서 기다리고 있어요.'
-                      : '문항이 변경되어 새 학습이 필요합니다.',
-                ),
-                const SizedBox(height: 14),
-                FilledButton.icon(
-                  onPressed: c.canResume ? openReader : null,
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('이어 풀기'),
-                ),
-              ],
-            ),
-          ),
-        panel(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                '오늘의 작은 시작',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                '과목과 출제 연도를 선택해 기출을 풀어보세요.',
-                style: TextStyle(height: 1.6),
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () => setState(() => tab = 1),
-                child: const Text('문제 고르기'),
-              ),
-              TextButton(
-                onPressed: due.isEmpty
-                    ? null
-                    : () => begin(due.take(20).toList()),
-                child: Text('오늘 복습할 ${due.length}문항'),
-              ),
-            ],
-          ),
-        ),
-        Text(
-          '기출 ${c.bank.questions.where((q) => q.official).length} · 예제 ${c.bank.questions.where((q) => !q.official).length}문항\n문제·해설·포함된 도면은 인터넷 없이 열 수 있어요.\n공식 원본 링크 열기에는 인터넷이 필요해요.',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            height: 1.8,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget practice() {
+  Widget practice({StateSetter? update}) {
+    final refresh = update ?? setState;
     final pool = filtered;
     final years =
         c.bank.questions.map((q) => q.year).where((y) => y > 0).toSet().toList()
@@ -483,7 +378,7 @@ class _HomeState extends State<Home> {
               ),
             ),
           ],
-          onChanged: (v) => setState(() => subject = v == '' ? null : v),
+          onChanged: (v) => refresh(() => subject = v == '' ? null : v),
         ),
         const SizedBox(height: 12),
         DropdownButtonFormField<int>(
@@ -493,7 +388,7 @@ class _HomeState extends State<Home> {
             const DropdownMenuItem(value: 0, child: Text('전체 연도')),
             ...years.map((y) => DropdownMenuItem(value: y, child: Text('$y년'))),
           ],
-          onChanged: (v) => setState(() => year = v == 0 ? null : v),
+          onChanged: (v) => refresh(() => year = v == 0 ? null : v),
         ),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
@@ -515,7 +410,7 @@ class _HomeState extends State<Home> {
               ),
             ),
           ],
-          onChanged: (v) => setState(() => exam = v == '' ? null : v),
+          onChanged: (v) => refresh(() => exam = v == '' ? null : v),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -523,7 +418,7 @@ class _HomeState extends State<Home> {
             hintText: '지문·단원 검색',
             prefixIcon: Icon(Icons.search),
           ),
-          onChanged: (v) => setState(() => query = v),
+          onChanged: (v) => refresh(() => questionQuery = v),
         ),
         Wrap(
           spacing: 8,
@@ -531,12 +426,12 @@ class _HomeState extends State<Home> {
             FilterChip(
               label: const Text('예제 포함'),
               selected: includeSamples,
-              onSelected: (v) => setState(() => includeSamples = v),
+              onSelected: (v) => refresh(() => includeSamples = v),
             ),
             FilterChip(
               label: const Text('즐겨찾기만'),
               selected: starsOnly,
-              onSelected: (v) => setState(() => starsOnly = v),
+              onSelected: (v) => refresh(() => starsOnly = v),
             ),
           ],
         ),
@@ -581,22 +476,39 @@ class _HomeState extends State<Home> {
     ),
   );
   Widget review() {
+    final wrongPool = wrong
+        .where((q) => !reviewMine || c.matchesMyExam(q))
+        .toList();
+    final starPool = c.bank.questions
+        .where(
+          (q) =>
+              c.bookmarks.contains(q.id) && (!reviewMine || c.matchesMyExam(q)),
+        )
+        .toList();
     final pool = reviewFilter == 'due'
         ? due
         : reviewFilter == 'star'
-        ? c.bank.questions.where((q) => c.bookmarks.contains(q.id)).toList()
-        : wrong;
+        ? starPool
+        : wrongPool;
+    final batch = pool.take(reviewBatch).toList();
+    final minutes = c.reviewMinutes(batch.length);
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         heading('REVIEW', '다시 보면, 내 것이 돼요', '오답과 복습할 문제를 모았어요.'),
+        if (c.examConfigured)
+          FilterChip(
+            label: const Text('내 시험만'),
+            selected: reviewMine,
+            onSelected: (v) => setState(() => reviewMine = v),
+          ),
         Wrap(
           spacing: 8,
           children: [
             for (final entry in {
-              'wrong': '오답 ${wrong.length}',
+              'wrong': '오답 ${wrongPool.length}',
               'due': '오늘 복습 ${due.length}',
-              'star': '즐겨찾기 ${c.bookmarks.length}',
+              'star': '즐겨찾기 ${starPool.length}',
             }.entries)
               ChoiceChip(
                 label: Text(entry.value),
@@ -605,11 +517,27 @@ class _HomeState extends State<Home> {
               ),
           ],
         ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final count in [5, 10, 20])
+              ChoiceChip(
+                label: Text('$count문제씩'),
+                selected: reviewBatch == count,
+                onSelected: (_) => setState(() => reviewBatch = count),
+              ),
+          ],
+        ),
+        Text(
+          '이번에 ${batch.length}문제${minutes == null ? '' : ' · 예상 약 $minutes분'}',
+          style: const TextStyle(color: pine),
+        ),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: pool.isEmpty || c.busy
               ? null
-              : () => begin(pool.take(20).toList()),
+              : () => begin(batch, label: '복습', mode: 'review'),
           child: const Text('복습 시작하기'),
         ),
         const SizedBox(height: 20),
@@ -691,6 +619,7 @@ class _HomeState extends State<Home> {
         '${directory.path}/gongbu-${dayKey(DateTime.now())}.json',
       );
       await file.writeAsString(c.export(), flush: true);
+      await c.markBackupCreated();
       if (!anchorContext.mounted) return;
       final box = anchorContext.findRenderObject() as RenderBox;
       await SharePlus.instance.share(
@@ -787,7 +716,9 @@ class _HomeState extends State<Home> {
   Widget settings() => ListView(
     padding: const EdgeInsets.all(20),
     children: [
-      heading('SETTINGS', '나만의 학습 공간', '기록은 이 기기의 데이터베이스에 보관됩니다.'),
+      heading('MY PAGE', '나의 학습 공간', '내 시험과 학습 기록을 한곳에서 관리해요.'),
+      profileCardV2(),
+      summaryPanelV2(),
       panel(
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -852,6 +783,11 @@ class _HomeState extends State<Home> {
             const Text(
               '학습 기록 백업',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              backupLabelV2,
+              style: const TextStyle(color: pine, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             const Text(
@@ -973,7 +909,7 @@ class _HomeState extends State<Home> {
             ),
             const SizedBox(height: 12),
             Text(
-              '앱 0.1.0 · 자료 ${c.bank.version}',
+              '앱 0.2.0 · 자료 ${c.bank.version}',
               style: const TextStyle(fontSize: 12),
             ),
           ],
@@ -1096,13 +1032,95 @@ class Reader extends StatefulWidget {
   State<Reader> createState() => _ReaderState();
 }
 
-class _ReaderState extends State<Reader> {
+class _ReaderState extends State<Reader> with WidgetsBindingObserver {
   StudyController get c => widget.controller;
   int? selected;
   String confidence = 'sure';
   final scroll = ScrollController();
+  final questionClock = Stopwatch();
+  String? clockQuestionId;
+  bool foreground = true;
+  bool submitting = false;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  bool get currentGraded {
+    final current = c.session;
+    return current == null ||
+        current['answers'][current['ids'][current['index']]] != null;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    foreground = state == AppLifecycleState.resumed;
+    if (foreground && !currentGraded && !submitting) {
+      questionClock.start();
+    } else {
+      questionClock.stop();
+    }
+  }
+
+  Future<void> submitAnswer(Question question) async {
+    if (selected == null || submitting) return;
+    submitting = true;
+    questionClock.stop();
+    try {
+      await c.answer(
+        question,
+        selected!,
+        confidence,
+        elapsedMs: questionClock.elapsedMilliseconds,
+      );
+    } catch (_) {
+      if (foreground) questionClock.start();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('채점 기록을 저장하지 못했습니다. 다시 시도해 주세요.')),
+        );
+      }
+    } finally {
+      submitting = false;
+    }
+  }
+
+  Future<void> reportQuestion(Question question) async {
+    final draft = await showDialog<_ReportDraft>(
+      context: context,
+      builder: (_) => _QuestionReportDialog(
+        label: '${question.label} · ${c.bank.subjectName(question.subject)}',
+      ),
+    );
+    if (draft == null || !mounted) return;
+    final text =
+        '스마트 기출 0.2.0 문항 확인 요청\n유형: ${draft.category}\n${question.label} · ${c.bank.subjectName(question.subject)} · 책형 ${question.data['booklet'] ?? '—'}\n문항 ID: ${question.id}\n내용: ${draft.comment}\n문제 출처: ${question.data['sourceUrl'] ?? '자체 예제'}\n최종정답 출처: ${question.data['answerSourceUrl'] ?? '해당 없음'}';
+    await perform(() async {
+      if (draft.action == 'copy') {
+        await Clipboard.setData(ClipboardData(text: text));
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('제보 내용을 복사했어요. 전달할 곳에 붙여넣어 주세요.')),
+          );
+        }
+      } else {
+        final box = context.findRenderObject() as RenderBox;
+        await SharePlus.instance.share(
+          ShareParams(
+            text: text,
+            subject: '스마트 기출 문항 확인 요청',
+            sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
+          ),
+        );
+      }
+    });
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    questionClock.stop();
     scroll.dispose();
     super.dispose();
   }
@@ -1162,14 +1180,26 @@ class _ReaderState extends State<Reader> {
       final q = c.bank.byId[current['ids'][index]]!;
       final saved = current['answers'][q.id];
       final graded = saved != null;
+      if (clockQuestionId != q.id) {
+        clockQuestionId = q.id;
+        questionClock.reset();
+        if (!graded && q.key.isNotEmpty && foreground) questionClock.start();
+      }
       final answer = graded ? saved['answer'] as int : selected;
       return Scaffold(
         appBar: AppBar(
           title: Text(
             '${c.bank.subjectName(q.subject)} · ${index + 1}/${current['ids'].length}',
-            style: const TextStyle(fontSize: 17),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 16),
           ),
           actions: [
+            IconButton(
+              tooltip: '문항 오류 제보',
+              onPressed: () => reportQuestion(q),
+              icon: const Icon(Icons.flag_outlined),
+            ),
             IconButton(
               tooltip: '즐겨찾기',
               onPressed: c.busy ? null : () => perform(() => c.star(q.id)),
@@ -1297,9 +1327,7 @@ class _ReaderState extends State<Reader> {
                     FilledButton(
                       onPressed: selected == null || c.busy
                           ? null
-                          : () => perform(
-                              () => c.answer(q, selected!, confidence),
-                            ),
+                          : () => submitAnswer(q),
                       child: Text(c.busy ? '기록 저장 중…' : '채점하기'),
                     ),
                   ],

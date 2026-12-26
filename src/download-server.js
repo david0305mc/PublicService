@@ -1,21 +1,22 @@
-import {androidRelease as release} from './android-release.js';
+import {androidRelease, androidReleases} from './android-release.js';
 
 const mime = 'application/vnd.android.package-archive';
-const disposition = `attachment; filename="${release.filename}"`;
 const json = (body, status = 200, extra = {}) => Response.json(body, {
   status, headers: {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra},
 });
-const ready = object => !!object && object.size === release.bytes && object.customMetadata?.sha256 === release.sha256;
-const publicRelease = () => {
+const ready = (object, release) => !!object && object.size === release.bytes && object.customMetadata?.sha256 === release.sha256;
+const publicRelease = release => {
   const {objectKey, ...metadata} = release;
   return metadata;
 };
 
-// Only this versioned public file can be read. Bucket listing and arbitrary
+// Only registered versioned public files can be read. Bucket listing and arbitrary
 // object writes are never exposed, and the APK is streamed without buffering.
 export async function androidDownloads(request, env) {
   const url = new URL(request.url);
   const upload = url.pathname === '/api/admin/android-release';
+  const release = androidReleases.find(item => item.path === url.pathname) ?? androidRelease;
+  const disposition = `attachment; filename="${release.filename}"`;
   if (upload) {
     const user = request.headers.get('oai-authenticated-user-id');
     const email = request.headers.get('oai-authenticated-user-email');
@@ -35,7 +36,7 @@ export async function androidDownloads(request, env) {
       if (![mime, 'application/octet-stream'].includes(request.headers.get('content-type'))) return json({error: 'APK 파일을 선택해 주세요.'}, 415);
       if (request.headers.get('content-length') !== String(release.bytes) || !request.body) return json({error: '파일 크기가 승인된 APK와 다릅니다.'}, 400);
       const current = await bucket.head(release.objectKey);
-      if (current) return ready(current) ? json({available: true, existing: true}) : json({error: '같은 버전의 다른 파일이 있어 덮어쓰지 않았습니다.'}, 409);
+      if (current) return ready(current, release) ? json({available: true, existing: true}) : json({error: '같은 버전의 다른 파일이 있어 덮어쓰지 않았습니다.'}, 409);
       try {
         const stored = await bucket.put(release.objectKey, request.body, {
           onlyIf: {etagDoesNotMatch: '*'},
@@ -44,20 +45,20 @@ export async function androidDownloads(request, env) {
           customMetadata: {sha256: release.sha256, version: release.version, versionCode: String(release.versionCode)},
         });
         if (!stored) return json({error: '다른 업로드가 먼저 완료됐습니다. 상태를 다시 확인해 주세요.'}, 409);
-        if (!ready(stored)) return json({error: '저장된 파일의 크기 또는 메타데이터를 확인할 수 없습니다.'}, 502);
+        if (!ready(stored, release)) return json({error: '저장된 파일의 크기 또는 메타데이터를 확인할 수 없습니다.'}, 502);
         return json({available: true}, 201);
       } catch {
         return json({error: '파일 무결성 확인 또는 저장에 실패했습니다. 승인된 APK를 다시 선택해 주세요.'}, 422);
       }
     }
     const object = await bucket.head(release.objectKey);
-    const result = json({...publicRelease(), available: ready(object), ...(upload ? {admin: true} : {})});
+    const result = json({...publicRelease(release), available: ready(object, release), ...(upload ? {admin: true} : {})});
     return request.method === 'HEAD' ? new Response(null, result) : result;
   }
   if (url.pathname !== release.path) return json({}, 404);
   if (!['GET', 'HEAD'].includes(request.method)) return json({}, 405, {Allow: 'GET, HEAD'});
   const object = await bucket.head(release.objectKey);
-  if (!ready(object)) return json({error: '설치 파일을 준비하고 있습니다. 잠시 후 다시 시도해 주세요.'}, 503, {'Retry-After': '60'});
+  if (!ready(object, release)) return json({error: '설치 파일을 준비하고 있습니다. 잠시 후 다시 시도해 주세요.'}, 503, {'Retry-After': '60'});
   const headers = new Headers({
     'Content-Type': mime, 'Content-Disposition': disposition,
     'Content-Length': String(object.size), 'Accept-Ranges': 'bytes',
