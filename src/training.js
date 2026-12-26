@@ -1,5 +1,5 @@
 import {TRACKS,examRules} from './curriculum.js';
-import{paperSpec,questionPoints,credentialFor}from'./exam-engine.js';
+import{paperSpec,questionPoints,credentialFor,assessScores}from'./exam-engine.js';
 import {accepts} from './answer-key.js';
 import { addDays, applyAnswer, dayKey } from './learning.js';
 
@@ -30,10 +30,12 @@ export function grade(state, pool, today = dayKey()) {
   const profile=examRules.profiles[profileId];
   if(profile.scoreMode==='normalized')for(const sub of order){
     const total=mock.ids.map(id=>pool.find(q=>q.id===id)).filter(q=>q.subjectId===sub&&!q.voided).reduce((n,q)=>n+questionPoints(q),0);
-    if(total>0)scores[sub]=Math.round(scores[sub]*100/total);
+    const scale=10**(profile.scoreDecimals||0);
+    if(total>0)scores[sub]=Math.round(scores[sub]*100/total*scale)/scale;
   }
   const totalScore=profile.scoreMode==='points'?Object.values(scores).reduce((a,b)=>a+b,0):null;
-  return {...next,mock:{...mock,voided,scores,missed,profileId,...(totalScore===null?{}:{totalScore,credential:credentialFor(profileId,totalScore)}),finished:today,finishedAt:Date.now()}};
+  const assessment=assessScores(profileId,scores);
+  return {...next,mock:{...mock,voided,scores,missed,profileId,...(assessment?{assessment}:{}),...(totalScore===null?{}:{totalScore,credential:credentialFor(profileId,totalScore)}),finished:today,finishedAt:Date.now()}};
 }
 
 export function planFor(state, pool, today = dayKey()) {

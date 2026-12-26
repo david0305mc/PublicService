@@ -43,7 +43,7 @@ if(previous.version!==version){history.releases.push({version,previousVersion:pr
 const assets=await read('data/assets.json');const assetByPath=new Map(assets.images.map(a=>[a.path,a]));
 const metadata=records.map(q=>{
  const row={id:q.id,subjectId:q.subjectId,unitId:q.unitId,unit:q.unit,kind:q.kind,year:q.year,number:q.number,examType:q.examType,examName:q.examName,examId:q.examId,examDate:q.examDate,booklet:q.booklet,prompt:q.prompt.slice(0,90),answer:q.answer,chunk:chunkOf.get(q.id),contentRevision:q.contentRevision,gradingRevision:q.gradingRevision};
- for(const k of ['acceptedAnswers','voided','originalAnswer','programId','profileId','points','round','level'])if(q[k]!==undefined)row[k]=q[k];
+ for(const k of ['acceptedAnswers','voided','originalAnswer','programId','profileId','points','round','level','subjectNumber'])if(q[k]!==undefined)row[k]=q[k];
  const words=vocabulary(q);if(words.length)row.vocabulary=words;
  return row;
 });

@@ -114,7 +114,7 @@ test('exam pause omits elapsed time during breaks and caps at deadline',()=>{
   assert.deepEqual(m.times,[500,4000]);
 });
 test('track catalog separates native and cross-exam scope',()=>{
-  assert.equal(new Set(SUBJECTS.map(s=>s.id)).size,92);
+  assert.equal(new Set(SUBJECTS.map(s=>s.id)).size,94);
   assert.ok(TRACKS.every(t=>t.subjectIds.every(id=>SUBJECTS.some(s=>s.id===id))));
   const q={examType:'national7',kind:'official',unit:'행정절차',subjectId:'law'};
   assert.equal(availableFor(TRACKS[0],q,true),false);
@@ -139,7 +139,7 @@ test('admin UI registers a reviewed draft, updates the explanation and retains t
   await import('../src/admin.js');
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal($('#desk').hidden,false,$('#notice').textContent);
-  assert.equal($('#register [name=subjectId]').options.length,92);
+  assert.equal($('#register [name=subjectId]').options.length,94);
   $('[data-tab=import]').click();
   $('#raw').value='1. 모의 등록 문항\n① 가 ② 나 ③ 다 ④ 라';
   $('#answer-key').value='2';
@@ -180,4 +180,12 @@ test('owner can extend a core explanation without losing the official alternativ
   assert.deepEqual(rows[0].acceptedAnswers,item.acceptedAnswers);
   assert.equal(rows[0].choiceNotes.length,4);
   db.close();
+});
+
+test('realtor owner imports keep fifth answers, continuous source numbers and profile on D1',async()=>{
+ const {db,call}=setup(),base=QUESTIONS.find(q=>q.programId==='realtor'&&q.number===41);
+ const q={...base,id:'added-realtor-fixture-41',examId:'added-realtor-fixture',booklet:'',revision:-1};
+ const write=items=>call('admin/save',{items,verified:true,reason:'공식 근거 확인 후 등록'});
+ assert.equal((await write([{...q,subjectId:'civil'}])).status,400);assert.equal((await write([{...q,number:40}])).status,400);assert.equal((await write([{...q,options:q.options.slice(0,4)}])).status,400);
+ assert.equal((await write([q])).status,200);const saved=(await(await call('library')).json()).rows[0];assert.equal(saved.programId,'realtor');assert.equal(saved.profileId,'realtor-stage1');assert.equal(saved.number,41);assert.equal(saved.subjectNumber,1);assert.equal(saved.answer,4);assert.equal(saved.options.length,5);db.close();
 });

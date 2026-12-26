@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "fromYear": 2017,
   "toYear": 2026,
-  "contentVersion": "f40da6d1d0015af40222",
+  "contentVersion": "434bd517801b0c9aacdd",
   "scope": "공무원 미수록·부분 수록 과목 및 준비 중 자격시험 확대. 국가직·지방직 9급 공식 자료부터 처리. 미발견은 미시행을 뜻하지 않음.",
-  "official": 4240,
+  "official": 4296,
   "subjects": [
     {
       "subjectId": "korean",
@@ -7940,6 +7940,172 @@
           "byExam": []
         }
       ]
+    },
+    {
+      "subjectId": "realtor-realty",
+      "name": "부동산학개론",
+      "official": 40,
+      "years": [
+        {
+          "year": 2017,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2018,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2019,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2020,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2021,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2022,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2023,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2024,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2025,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2026,
+          "publishedQuestions": 40,
+          "publishedPapers": 1,
+          "originals": 0,
+          "byExam": [
+            {
+              "examType": "realtor-stage1",
+              "publishedQuestions": 40,
+              "publishedPapers": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "realtor-civil",
+      "name": "민법 및 민사특별법",
+      "official": 16,
+      "years": [
+        {
+          "year": 2017,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2018,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2019,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2020,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2021,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2022,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2023,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2024,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2025,
+          "publishedQuestions": 0,
+          "publishedPapers": 0,
+          "originals": 0,
+          "byExam": []
+        },
+        {
+          "year": 2026,
+          "publishedQuestions": 16,
+          "publishedPapers": 1,
+          "originals": 0,
+          "byExam": [
+            {
+              "examType": "realtor-stage1",
+              "publishedQuestions": 16,
+              "publishedPapers": 1
+            }
+          ]
+        }
+      ]
     }
   ],
   "programs": [
@@ -7964,11 +8130,11 @@
     {
       "id": "realtor",
       "name": "공인중개사",
-      "status": "preparing",
-      "official": 0,
+      "status": "available",
+      "official": 56,
       "samples": 0,
-      "subjects": 0,
-      "papers": 0
+      "subjects": 2,
+      "papers": 1
     },
     {
       "id": "social-worker",
@@ -9348,11 +9514,6 @@
   "observedSubjectCount": 27,
   "remainingProgramCatalogs": [
     {
-      "programId": "realtor",
-      "name": "공인중개사",
-      "status": "official-originals-preserved-transcription-key-explanation-review-pending"
-    },
-    {
       "programId": "social-worker",
       "name": "사회복지사 1급",
       "status": "official-catalog-discovery-pending"
@@ -9383,7 +9544,7 @@
       "attachments": 30,
       "documents": 55,
       "originalAttachmentBytes": 83621799,
-      "publishedQuestions": 0,
+      "publishedQuestions": 56,
       "years": [
         {
           "year": 2017,
@@ -9452,8 +9613,8 @@
           "year": 2026,
           "questionDocuments": 3,
           "finalAnswerDocuments": 1,
-          "status": "originals-preserved-review-required",
-          "publishedQuestions": 0
+          "status": "partially-published-review-required",
+          "publishedQuestions": 56
         }
       ]
     }

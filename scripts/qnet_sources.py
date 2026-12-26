@@ -136,6 +136,16 @@ def collect(row,attachment,previous=None,root=ROOT,request=fetch):
     record['documents']=unpack(data,root)if suffix=='.zip'else[dict(displayName=attachment['filename'],**preserve(data,suffix,root))]
     return record
 
+def published_rows(root):
+    """Read only the generated public catalog; intake never approves publication."""
+    path=root/'src/content-index.js'
+    if not path.exists():return []
+    prefix='export const contentManifest='
+    raw=path.read_text(encoding='utf8')
+    if prefix not in raw:raise ValueError('Invalid generated public catalog')
+    manifest=json.loads(raw.split(prefix,1)[1].strip().removesuffix(';'))
+    return [q for q in manifest['questions']if q.get('programId')=='realtor'and q.get('kind')=='official']
+
 def analyze(state,root=ROOT):
     """Offline PDF inventory. Text candidates are never treated as questions/keys."""
     import fitz
@@ -168,15 +178,16 @@ def analyze(state,root=ROOT):
                                 sparseTextPages=sparse,questionAnchorCandidates=sum(len(p['questionAnchors'])for p in pages),
                                 status='image-pages-need-visual-transcription'if sparse else'text-extracted-needs-independent-review',
                                 finalKeysVerified=False,explanationReviewed=False,publishedQuestions=0))
+    published=published_rows(root)
     summary=dict(schemaVersion=1,programId='realtor',checkedAt=date.today().isoformat(),attachments=len(state['entries']),
                  documents=len(records),originalAttachmentBytes=sum(r.get('bytes',0)for r in state['entries']),
-                 originalDocumentBytes=sum(r['bytes']for r in records),publishedQuestions=0,
+                 originalDocumentBytes=sum(r['bytes']for r in records),publishedQuestions=len(published),intakeAnalysisOnly=True,
                  years=[dict(year=y,questionDocuments=sum(r['role']=='question'for r in records if r['year']==y),
                              finalAnswerDocuments=sum(r['role']=='final-answer'for r in records if r['year']==y),
-                             status='originals-preserved-review-required',publishedQuestions=0)for y in sorted({r['year']for r in records})],
-                 entries=records,notes=['Raw PDF text/coordinates are only staging candidates. Sparse/scanned pages require visual transcription; no invented text or automatic answer/explanation approval.','2017-2021 include both A/B booklets; do not count booklet variants as distinct unique questions.','Final-answer PDF images require independent table transcription, including multiple accepted answers, before publication.'])
+                             status='partially-published-review-required'if any(q['year']==y for q in published)else'originals-preserved-review-required',publishedQuestions=sum(q['year']==y for q in published))for y in sorted({r['year']for r in records})],
+                 entries=records,notes=['Aggregate publication counts come from the generated public catalog; per-document raw extraction flags do not represent manual review approvals.','Raw PDF text/coordinates are only staging candidates. Sparse/scanned pages require visual transcription; no invented text or automatic answer/explanation approval.','2017-2021 include both A/B booklets; do not count booklet variants as distinct unique questions.','Final-answer PDF images require independent table transcription, including multiple accepted answers, before publication.'])
     write(root/'data/expansion/realtor-intake.json',summary)
-    print('공인중개사 PDF',len(records),'원문 추출/분석 완료; 학습 등록 0')
+    print('공인중개사 PDF',len(records),'원문 추출/분석 완료; 학습 등록',len(published))
     return summary
 
 def main():

@@ -255,3 +255,26 @@ npm run expansion:report
 다른 PC로 옮길 때는 Git 소스 외에 `data/originals/` 전체와 필요 시 `data/staging/`을 별도 백업·복원한다. 원본이 없는 PC에서도 생성된 문제은행으로 `npm run build`와 기본 학습이 가능하지만 원문 재전사/정답 대조 명령은 원본 복원이 먼저다. 개인 학습 기록은 기존 ‘기록 백업/JSON 파일 복원’을 사용하고 Git에 넣지 않는다. 어떤 명령도 정기 작업을 예약하지 않는다.
 
 로컬 서버를 실행한 뒤 `node scripts/verify-local.mjs http://127.0.0.1:5173`으로 오프라인 목록 전체·문항/이미지 해시·MIME·비공개경로 차단을 검사할 수 있다. 문항 분리파일이나 새 모듈을 생성한 뒤에는 개발 서버를 다시 시작한다. 서비스 워커가 새 자료를 준비하면 ‘저장하고 적용’을 선택하여 진행 기록을 보존하며 갱신한다.
+
+
+## 공인중개사 검토본 재현과 학습
+
+설정 → 준비하는 시험 → 공인중개사 →1차를 선택한다. 제37회2026 학개론40개·민법16개를 과목/단원별로 풀고 기존처럼 백업·복원·북마크·오답·필기·오프라인 저장을 쓴다. 민법24개 검토가 끝나기 전에는80문항 실전은 준비중이다. 기존 Android 다운로드 APK는 다시 빌드/교체하지 않았으며 이번 Flutter 소스/로컬콘텐츠만 갱신했다.
+
+```sh
+npm run prepare:realtor
+npm run verify:realtor
+npm run content:generate
+npm run mobile:content
+npm run expansion:report
+npm run check
+npm test
+npm run test:pipeline
+npm run build
+node scripts/verify-build.mjs
+npm run audit
+```
+
+재현은 `data/realtor/papers.json`과 세 검토JSON,80개최종키,보관원본PDF를 사용한다. 원본이 다른 PC에 없으면 기존 `collect:qnet -- --download` 또는 원본폴더 별도복사로 준비한다. 원본은 삭제하지 않으며 일반빌드에는 필요 없다. `prepare:realtor`는 전체80전사/키를 검증하되 개별publishReady와 명시수록번호가 함께 승인한56개만 생성한다. OCR은 검토 후보일 뿐 자동발행하지 않는다. 작성자가 새로 검토한 본문·선지·법령/판례근거·원본쪽/좌표·표셀을 기록한 뒤에만 수록번호를 추가한다. 전체 회차 검토 전에는 mock을 억지로 채우지 않는다.
+
+수식 이미지는 지정 원본쪽/좌표를216dpi로 렌더하고 무손실WebP의 RGB픽셀을 대조한다. 사진손실압축이나 AI재그림을 적용하지 않는다. 원본수식5개21,152B와15셀HTML표는 웹캐시/Flutter에도 동일하게 반영한다. 일반 학습/빌드는 Windows 상대경로 Node/Python 명령만 필요하며 macOS 전용 OCR 도구에 의존하지 않는다.

@@ -68,7 +68,7 @@
     {
       "id": "realtor",
       "name": "공인중개사",
-      "status": "preparing"
+      "status": "available"
     },
     {
       "id": "social-worker",
@@ -137,6 +137,33 @@
         }
       ],
       "sourceUrl": "https://www.historyexam.go.kr/web/info/introduce/outline"
+    },
+    "realtor-stage1": {
+      "programId": "realtor",
+      "optionCount": 5,
+      "questionsPerSubject": 40,
+      "subjectCounts": [
+        2
+      ],
+      "scoreMode": "normalized",
+      "scoreDecimals": 1,
+      "maxPoints": 100,
+      "allowedMinutes": [
+        100
+      ],
+      "minutes": 100,
+      "subjectNumbering": "continuous",
+      "passRule": {
+        "minimumEachSubject": 40,
+        "minimumAverage": 60
+      },
+      "sourceUrl": "https://www.q-net.or.kr/man004.do?ARTL_SEQ=5270524&BOARD_ID=Q001&gId=08&gSite=L&id=man00402",
+      "sourcePages": [
+        2,
+        3,
+        4
+      ],
+      "reviewedAt": "2026-12-26"
     }
   }
 }

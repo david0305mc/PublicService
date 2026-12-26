@@ -14,16 +14,65 @@ void main() {
     bank = await QuestionBank.load();
   });
 
-  testWidgets('reviewed germination table keeps all cells on a narrow screen', (tester) async {
+  testWidgets(
+    'realtor five source formula choices and exact case table render on a phone',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.questions.firstWhere(
+        (q) => q.id == 'realtor-37-stage1-33',
+      );
+      expect(q.options, hasLength(5));
+      expect(
+        html.parse(q.body).querySelectorAll('.paper-choices img'),
+        hasLength(5),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(5));
+      expect(tester.takeException(), isNull);
+      final tableQuestion = bank.questions.firstWhere(
+        (q) => q.id == 'realtor-37-stage1-40',
+      );
+      final table = html.parse(tableQuestion.body).querySelector('table')!;
+      expect(table.querySelectorAll('td,th'), hasLength(15));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(child: PaperHtml(tableQuestion.body)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('600,000,000', findRichText: true), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('reviewed germination table keeps all cells on a narrow screen', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final q = bank.questions.firstWhere((q) => q.id == 'official-2024-national-crop-10');
+    final q = bank.questions.firstWhere(
+      (q) => q.id == 'official-2024-national-crop-10',
+    );
     final table = html.parse(q.body).querySelector('table')!;
     expect(table.querySelectorAll('tr').length, 2);
     expect(table.querySelectorAll('td,th').length, 18);
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body)))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('85', findRichText: true), findsOneWidget);
     expect(tester.takeException(), isNull);

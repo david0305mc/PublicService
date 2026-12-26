@@ -6,7 +6,8 @@
   "documents": 55,
   "originalAttachmentBytes": 83621799,
   "originalDocumentBytes": 93395713,
-  "publishedQuestions": 0,
+  "publishedQuestions": 56,
+  "intakeAnalysisOnly": true,
   "years": [
     {
       "year": 2017,
@@ -75,8 +76,8 @@
       "year": 2026,
       "questionDocuments": 3,
       "finalAnswerDocuments": 1,
-      "status": "originals-preserved-review-required",
-      "publishedQuestions": 0
+      "status": "partially-published-review-required",
+      "publishedQuestions": 56
     }
   ],
   "entries": [
@@ -1271,6 +1272,7 @@
     }
   ],
   "notes": [
+    "Aggregate publication counts come from the generated public catalog; per-document raw extraction flags do not represent manual review approvals.",
     "Raw PDF text/coordinates are only staging candidates. Sparse/scanned pages require visual transcription; no invented text or automatic answer/explanation approval.",
     "2017-2021 include both A/B booklets; do not count booklet variants as distinct unique questions.",
     "Final-answer PDF images require independent table transcription, including multiple accepted answers, before publication."

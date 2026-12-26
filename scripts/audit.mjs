@@ -17,6 +17,7 @@ const keys = JSON.parse(await readFile(new URL('data/paper-keys.json', root)));
 const civilKeys = JSON.parse(await readFile(new URL('data/civil-answer-keys.json', root)));
 const civilSeries = JSON.parse(await readFile(new URL('data/civil-papers.json', root))).papers;
 const expansionPapers=JSON.parse(await readFile(new URL('data/expansion/papers.json',root))).papers;
+const realtorPapers=JSON.parse(await readFile(new URL('data/realtor/papers.json',root))).papers;
 const images = await approvedImages();
 const byPath = new Map(images.map(image => [image.path, image]));
 const issues = [];
@@ -32,7 +33,10 @@ for (const q of QUESTIONS) {
   if (stems.has(stem)) warnings.push({ id:q.id, type:'duplicate-text', other:stems.get(stem) });
   stems.set(stem,q.id);
   if(q.kind==='official') {
-    if(q.programId==='hann'){
+    if(q.programId==='realtor'){
+      const key=realtorPapers.find(p=>p.id===q.examId);
+      if(!key||!key.publishedOriginalNumbers.includes(q.number)||q.answer+1!==key.answers[q.number-1]||q.subjectNumber!==(q.number<=40?q.number:q.number-40)||q.options.length!==5)issues.push({id:q.id,type:'realtor-final-answer-or-number-mismatch'});
+    }else if(q.programId==='hann'){
       const key=hannKeys.get(q.examId);
       if(!key||q.answer+1!==key.answers[q.number-1]||q.points!==key.points[q.number-1])issues.push({id:q.id,type:'final-answer-or-points-mismatch'});
     }else{
@@ -90,8 +94,8 @@ const report = {
   civilSeries:civilSeries.map(p=>({id:p.id,year:p.year,examType:p.examType,subjectId:p.subjectId,official:QUESTIONS.filter(q=>q.year===p.year&&q.examType===p.examType&&q.subjectId===p.subjectId&&q.kind==='official').length,expertReviewed:false,currentStandardReviewed:false})),
   tracks:TRACKS.map(track => ({ id:track.id, name:track.name, available:track.available, subjectIds:track.subjectIds, official:QUESTIONS.filter(q => q.kind === 'official' && track.subjectIds.includes(q.subjectId)).length })),
   images:{ count:images.length, bytes:images.reduce((sum,image) => sum+image.bytes,0), over100KB:images.filter(image => image.bytes > 102400).map(image => image.path), unreferenced:images.filter(image => !QUESTIONS.some(q => q.media?.some(item => item.path === image.path))).map(image => image.path) },
-  sizes:{ projectBytes:await sizeTree(root,new Set(['.git','.deployment','.venv','node_modules','dist'])), buildBytes:await sizeTree(new URL('dist/',root)) },
-  limitations:['기존 전 문항의 서식 육안 대조는 미완료', '최종정답 JSON 대조: 기존 3,490문항 및 토목 240문항', '토목 상세해설 자체검산·전문감수 전·현행기준 전체 대조 전', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist 제외; 빌드 크기는 마지막 빌드 기준'],
+  sizes:{ projectBytes:await sizeTree(root,new Set(['.git','.deployment','.venv','node_modules','dist','.codex-attachments'])), buildBytes:await sizeTree(new URL('dist/',root)) },
+  limitations:['기존 전 문항의 서식 육안 대조는 미완료', '공식 등록부 최종정답 JSON 대조: 전체 수록 문항; 원본 재검토 범위는 진행 문서 참조', '토목 상세해설 자체검산·전문감수 전·현행기준 전체 대조 전', '프로젝트 크기는 .git·.venv·node_modules·.deployment·dist·사용자첨부 제외; 빌드 크기는 마지막 빌드 기준'],
 };
 await writeFile(new URL('data/quality-report.json',root),JSON.stringify(report,null,2)+'\n');
 console.log(`공식 ${report.official} · 예제 ${report.samples} · 오류 ${issues.length} · 중복 경고 ${warnings.length} · 이미지 ${images.length}개/${report.images.bytes}B`);

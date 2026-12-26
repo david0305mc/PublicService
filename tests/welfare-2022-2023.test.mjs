@@ -21,11 +21,11 @@ test('recovered welfare papers preserve final keys, common choices and explicit 
 });
 test('Q-Net archive coverage stays separate from published and reviewed questions',async()=>{
  const originals=await read('data/imports/realtor-qnet.json'),intake=await read('data/expansion/realtor-intake.json');
- assert.equal(originals.entries.length,30);assert.deepEqual(originals.blocked,[]);assert.equal(intake.documents,55);assert.equal(intake.publishedQuestions,0);
+ assert.equal(originals.entries.length,30);assert.deepEqual(originals.blocked,[]);assert.equal(intake.documents,55);assert.equal(intake.publishedQuestions,56);
  assert.deepEqual(intake.years.map(y=>y.year),Array.from({length:10},(_,i)=>2017+i));
  assert.ok(originals.entries.every(r=>r.reusePermissionConfirmed&&/^[a-f0-9]{64}$/.test(r.sha256)&&/^[a-f0-9]{64}$/.test(r.noticeSha256)&&r.collectionMethod==='official-public-attachment'));
- for(const year of intake.years){assert.equal(year.finalAnswerDocuments,1);assert.ok(year.questionDocuments>=3);assert.equal(year.publishedQuestions,0);}
+ for(const year of intake.years){assert.equal(year.finalAnswerDocuments,1);assert.ok(year.questionDocuments>=3);assert.equal(year.publishedQuestions,year.year===2026?56:0);}
  assert.ok(intake.entries.every(r=>r.finalKeysVerified===false&&r.explanationReviewed===false));
  assert.ok(intake.entries.some(r=>r.year===2026&&r.role==='question'&&r.sparseTextPages.length));
- assert.equal(QUESTIONS.filter(q=>q.programId==='realtor').length,0);
+ assert.equal(QUESTIONS.filter(q=>q.programId==='realtor').length,56);
 });

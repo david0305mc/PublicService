@@ -16,20 +16,21 @@ const tags=v=>line(v,70) && !/["<>&]/.test(v);
 function questionData(data,original) {
   const {explanation,choiceNotes,unit,review}=data;
   if(!tags(unit)||!line(explanation,6000)||!Array.isArray(choiceNotes)||
-     (choiceNotes.length!==(original?.options?.length||(data.examType==='hann'?5:4)) && !(original?.choiceNotes?.length===0 && choiceNotes.length===0))||
+     (choiceNotes.length!==(original?.options?.length||(['hann','realtor-stage1'].includes(data.examType)?5:4)) && !(original?.choiceNotes?.length===0 && choiceNotes.length===0))||
      !choiceNotes.every(v=>line(v,3000))) throw Error('invalid');
   let q=original;
   if(!q) {
     const {subjectId,examType,examName,year,examDate,booklet,number,sourceUrl,answerSourceUrl,
       options,prompt,answer,answerPublished,source,license,id,examId}=data;
     if(!safeId(id)||!id.startsWith('added-')|| !safeId(examId)|| !safeId(subjectId)||!safeId(examType)||
-       !tags(examName)||!tags(booklet)||!Number.isInteger(number)||number<1||number>200||
+       !tags(examName)||!(tags(booklet)||(examType==='realtor-stage1'&&(booklet===''||booklet==null)))||!Number.isInteger(number)||number<1||number>200||
        !Number.isInteger(year)||year<2013||year>2100||!date(examDate)||Number(examDate.slice(0,4))!==year||
        !web(sourceUrl)||!web(answerSourceUrl)||!date(answerPublished)||!tags(source)||!line(license,500)||
-       !Array.isArray(options)||options.length!==(examType==='hann'?5:4)||!options.every(o=>line(o,4000))||
+       !Array.isArray(options)||options.length!==(['hann','realtor-stage1'].includes(examType)?5:4)||!options.every(o=>line(o,4000))||
        !line(prompt,18000)||!answers(answer,options.length)) throw Error('invalid');
+    if(examType==='realtor-stage1'&&(!['realtor-realty','realtor-civil'].includes(subjectId)||number>80||(subjectId==='realtor-realty'?number>40:number<41)))throw Error('invalid');
     q={id,subjectId,examType,examName,year,examDate,booklet,number,sourceUrl,answerSourceUrl,options,
-      prompt,answer,answerPublished,source,license,examId,...(examType==='hann'?{programId:'hann',profileId:'hann-advanced',points:data.points}:{}),kind:'official',questionPdf:sourceUrl,answerPdf:answerSourceUrl,page:1};
+      prompt,answer,answerPublished,source,license,examId,...(examType==='hann'?{programId:'hann',profileId:'hann-advanced',points:data.points}:{}),...(examType==='realtor-stage1'?{programId:'realtor',profileId:'realtor-stage1',subjectNumber:subjectId==='realtor-civil'?number-40:number}:{}),kind:'official',questionPdf:sourceUrl,answerPdf:answerSourceUrl,page:1};
   }
   if(q.profileId==='hann-advanced'&&![1,2,3].includes(q.points))throw Error('invalid');
   let current=null;

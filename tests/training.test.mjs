@@ -10,7 +10,7 @@ import { vocabulary } from '../src/reference.js';
 
 const date='2026-12-24';
 test('thirty complete exams support resume, skipped questions and idempotent grading',()=>{
-  const ids=new Set(QUESTIONS.filter(q=>q.examId && q.examType!=='national7' && q.programId!=='hann').map(q=>q.examId));
+  const ids=new Set(QUESTIONS.filter(q=>q.examId && q.examType!=='national7' && !q.programId).map(q=>q.examId));
   assert.equal(ids.size,30);
   for(const id of ids){
     const mock=makeMock(QUESTIONS,id,90,0);
@@ -34,7 +34,7 @@ test('thirty complete exams support resume, skipped questions and idempotent gra
 test('date pace and seven-day rolling periods',()=>{
   const state=initialState();
   state.settings.targetDate='2027-01-03';
-  assert.deepEqual(planFor(state,QUESTIONS,date),{days:10,remaining:4237,pace:424});
+  assert.deepEqual(planFor(state,QUESTIONS,date),{days:10,remaining:4293,pace:430});
   const recorded=['2026-12-17','2026-12-18',date].map(day=>({day,correct:true,questionId:QUESTIONS[0].id}));
   assert.deepEqual(trends(recorded,QUESTIONS,true,date).slice(-2).map(r=>r.count),[1,2]);
   assert.equal(trends(recorded,QUESTIONS,false,date).at(-1).count,1);

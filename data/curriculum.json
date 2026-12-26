@@ -828,6 +828,24 @@
       "description": "전문 과목 · 자료 준비 중",
       "tint": "#eaf5ef",
       "color": "#187767"
+    },
+    {
+      "id": "realtor-realty",
+      "name": "부동산학개론",
+      "short": "부",
+      "icon": "book",
+      "description": "공인중개사 1차",
+      "tint": "#eaf5ef",
+      "color": "#187767"
+    },
+    {
+      "id": "realtor-civil",
+      "name": "민법 및 민사특별법",
+      "short": "민",
+      "icon": "book",
+      "description": "공인중개사 1차",
+      "tint": "#eaf5ef",
+      "color": "#187767"
     }
   ],
   "tracks": [
@@ -1318,6 +1336,19 @@
         "url": "https://clik.nanet.go.kr/clikr-collection/policyinfo/77/313/2024/CLIKC1019786980685100_attach_2.pdf",
         "checkedAt": "2026-12-26"
       }
+    },
+    {
+      "id": "realtor-stage1",
+      "grade": "1차",
+      "name": "공인중개사",
+      "programId": "realtor",
+      "profileId": "realtor-stage1",
+      "source": "realtor-stage1",
+      "subjectIds": [
+        "realtor-realty",
+        "realtor-civil"
+      ],
+      "available": true
     }
   ],
   "units": [
@@ -10232,6 +10263,177 @@
       "sourceLabels": [
         "조림방법·직파조림 수종"
       ]
+    },
+    {
+      "id": "realtor-civil-unit-01",
+      "subjectId": "realtor-civil",
+      "label": "계약각론",
+      "sourceLabels": [
+        "임대차·임차인의 권리",
+        "임대차·차임과 보호의무",
+        "매매·환매",
+        "매매·권리일부 타인 귀속 담보책임",
+        "매매·해약금 해제"
+      ]
+    },
+    {
+      "id": "realtor-civil-unit-02",
+      "subjectId": "realtor-civil",
+      "label": "계약총론",
+      "sourceLabels": [
+        "계약총론·계약의 성립",
+        "계약총론·제3자를 위한 계약",
+        "계약총론·위험부담",
+        "계약총론·동시이행과 임차권등기",
+        "계약총론·계약의 분류"
+      ]
+    },
+    {
+      "id": "realtor-civil-unit-03",
+      "subjectId": "realtor-civil",
+      "label": "물권법",
+      "sourceLabels": [
+        "담보물권·공동저당의 이시배당",
+        "담보물권·근저당",
+        "담보물권·저당권 침해",
+        "담보물권·유치권",
+        "용익물권·저당권과 전세권의 경매",
+        "용익물권·전세권",
+        "용익물권·지역권",
+        "물권법·점유와 자주점유",
+        "용익물권·지상권의 독립성과 담보지상권",
+        "물권법·구분소유적 공유",
+        "물권법·점유취득시효",
+        "물권법·총유",
+        "물권법·소유권에 기한 청구",
+        "물권법·부동산물권변동"
+      ]
+    },
+    {
+      "id": "realtor-civil-unit-04",
+      "subjectId": "realtor-civil",
+      "label": "민법총칙",
+      "sourceLabels": [
+        "민법총칙·법정추인",
+        "민법총칙·취소",
+        "민법총칙·무효와 취소",
+        "민법총칙·선의의 제3자",
+        "민법총칙·통정허위표시",
+        "민법총칙·무권대리와 표현대리",
+        "민법총칙·계약과 단독행위",
+        "민법총칙·복대리",
+        "민법총칙·이중매매와 반사회질서",
+        "민법총칙·법률행위의 유효요건"
+      ]
+    },
+    {
+      "id": "realtor-civil-unit-05",
+      "subjectId": "realtor-civil",
+      "label": "민사특별법",
+      "sourceLabels": [
+        "민사특별법·주택임차권 대항력",
+        "민사특별법·집합건물 공용부분",
+        "민사특별법·가등기담보 적용범위",
+        "민사특별법·계약명의신탁",
+        "민사특별법·3자간 등기명의신탁",
+        "민사특별법·상가임대차와 권리금"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-06",
+      "subjectId": "realtor-realty",
+      "label": "감정평가·가격공시론",
+      "sourceLabels": [
+        "감정평가·물건별 평가방법",
+        "감정평가·정의와 지역분석",
+        "감정평가·적산법",
+        "부동산가격공시·공동주택가격 효력",
+        "감정평가·직접환원법",
+        "감정평가·거래사례비교법"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-07",
+      "subjectId": "realtor-realty",
+      "label": "부동산개발·관리론",
+      "sourceLabels": [
+        "부동산개발·타당성분석",
+        "부동산관리·업무영역",
+        "부동산관리·자치관리와 위탁관리",
+        "임대차·비율임대료"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-08",
+      "subjectId": "realtor-realty",
+      "label": "부동산경제론",
+      "sourceLabels": [
+        "부동산경제·시장균형의 변화",
+        "부동산경제·수요와 공급",
+        "부동산경제·저량과 유량",
+        "부동산경제·경기변동 이론",
+        "부동산경제·수요의 변화 요인",
+        "부동산경제·분양수입 극대화",
+        "부동산경제·지대 이론과 토지단일세",
+        "토지경제·지대이론"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-09",
+      "subjectId": "realtor-realty",
+      "label": "부동산금융론",
+      "sourceLabels": [
+        "부동산금융·고정금리와 상환능력",
+        "부동산금융·기초 감채기금",
+        "부동산금융·자산유동화 양도"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-10",
+      "subjectId": "realtor-realty",
+      "label": "부동산시장·입지론",
+      "sourceLabels": [
+        "부동산시장·시장 특성과 불완전성",
+        "입지·중심지이론",
+        "도시공간구조·동심원이론"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-11",
+      "subjectId": "realtor-realty",
+      "label": "부동산정책·조세론",
+      "sourceLabels": [
+        "부동산정책·주택연금 및 공시지가",
+        "부동산정책·지정권자",
+        "부동산조세·국세와 지방세",
+        "부동산조세·과세기준일",
+        "부동산정책·공공임대주택",
+        "부동산정책·개발부담금"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-12",
+      "subjectId": "realtor-realty",
+      "label": "부동산투자론",
+      "sourceLabels": [
+        "투자분석·기대수익과 변동계수",
+        "투자분석·불확실성과 정보가치",
+        "투자분석·재무레버리지",
+        "투자분석·할인현금흐름",
+        "투자분석·포트폴리오와 위험",
+        "투자분석·현금흐름승수"
+      ]
+    },
+    {
+      "id": "realtor-realty-unit-13",
+      "subjectId": "realtor-realty",
+      "label": "부동산학 기초",
+      "sourceLabels": [
+        "부동산의 개념·토지 용어",
+        "부동산의 법적 개념·독립성",
+        "건축물의 종류·공동주택",
+        "토지의 자연적 특성·영속성"
+      ]
     }
   ],
   "exams": {
@@ -10250,7 +10452,8 @@
     "military7": "군무원 7급",
     "post": "계리직 9급",
     "example": "인사혁신처 예시문제",
-    "hann": "한국사능력검정시험 심화"
+    "hann": "한국사능력검정시험 심화",
+    "realtor-stage1": "공인중개사 1차"
   },
   "examNotice": "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4086&mode=view"
 }

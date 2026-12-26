@@ -441,6 +441,7 @@ extension _HomeLibraryViews on _HomeState {
                           'all': '전체',
                           'civil-service': '공무원',
                           'hann': '한능검',
+                          'realtor': '공인중개사',
                         }.entries)
                           ChoiceChip(
                             label: Text(program.value),
@@ -832,6 +833,7 @@ String sourceLabelV2(String source) =>
       'national7': '국가직 7급',
       'local7': '지방직 7급',
       'hann': '한국사능력검정',
+      'realtor-stage1': '공인중개사 1차',
     }[source] ??
     source;
 

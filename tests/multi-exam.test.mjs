@@ -11,7 +11,7 @@ const allHann=QUESTIONS.filter(q=>q.programId==='hann'),hann=allHann.filter(q=>q
 test('new exam registry preserves civil IDs, excludes basic and retains five-choice passages and source media',async()=>{
  assert.equal(civil.filter(q=>q.kind==='official').length,4140);assert.equal(allHann.length,100);assert.ok(allHann.every(validQuestion));
  assert.equal(TRACKS.filter(t=>t.programId==='hann').length,1);assert.equal(TRACKS.find(t=>t.programId==='hann').id,'hann-advanced');
- assert.equal(examRules.programs.filter(p=>p.status==='available').length,2);assert.ok(!JSON.stringify(examRules.profiles).includes('hann-basic'));
+ assert.equal(examRules.programs.filter(p=>p.status==='available').length,3);assert.ok(!JSON.stringify(examRules.profiles).includes('hann-basic'));
  const key=JSON.parse(await readFile(new URL('../data/hann-81-key.json',import.meta.url)));
  assert.deepEqual(hann.map(q=>q.answer+1),key.answers);assert.deepEqual(hann.map(q=>q.points),key.points);assert.equal(key.points.reduce((a,b)=>a+b),100);
  assert.equal(allHann.filter(q=>q.choiceNotes.length===5).length,100);assert.equal(contentManifest.coverage.find(r=>r.subjectId==='hann-history').choiceNotes,100);assert.ok(hann.every(q=>q.verification.expertReviewed===false));

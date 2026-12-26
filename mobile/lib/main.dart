@@ -949,6 +949,13 @@ class PaperHtml extends StatelessWidget {
           ),
         ),
       ),
+      TagWrapExtension(
+        tagsToWrap: {'table'},
+        builder: (child) => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: child,
+        ),
+      ),
       const TableHtmlExtension(),
       TagExtension(
         tagsToExtend: {'img'},

@@ -47,7 +47,7 @@ test('guarded patches distinguish explanation edits from grading changes and ref
  assert.throws(()=>applyContentPatches([structuredClone(base)],[{id:base.id,reason:'ID변경',expectedSourceHash:digest(base),changes:{id:'new-id'}}]),/필드/);
 });
 test('all original IDs and the civil 400 remain represented without loading any bodies',()=>{
- assert.deepEqual(contentManifest.questions.map(q=>q.id),QUESTIONS.map(q=>q.id));assert.equal(contentManifest.official,4240);assert.equal(contentManifest.samples,36);assert.equal(contentManifest.coverage.filter(r=>['mechanics','civil'].includes(r.subjectId)).reduce((n,r)=>n+r.official,0),400);
+ assert.deepEqual(contentManifest.questions.map(q=>q.id),QUESTIONS.map(q=>q.id));assert.equal(contentManifest.official,4296);assert.equal(contentManifest.samples,36);assert.equal(contentManifest.coverage.filter(r=>['mechanics','civil'].includes(r.subjectId)).reduce((n,r)=>n+r.official,0),400);
  assert.ok(contentManifest.questions.every(q=>!q.text&&!q.content&&!q.solution&&!q.explanation));assert.ok(contentManifest.coverage.every(r=>r.missingImages===0));
 });
 test('service worker installs shell only for new users and migrates existing complete offline libraries',async()=>{

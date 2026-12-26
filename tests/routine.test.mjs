@@ -1,3 +1,4 @@
+import{optionCount}from'../src/exam-engine.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QUESTIONS } from '../src/data.js';
@@ -18,8 +19,8 @@ test('full explanations cover all options and earlier papers have core explanati
       assert.ok(item.explanation.trim().length>10,item.id);
       continue;
     }
-    assert.equal(rows.length,4,item.id);
-    assert.equal(new Set(rows).size,4,item.id);
+    assert.equal(rows.length,optionCount(item),item.id);
+    assert.equal(new Set(rows).size,optionCount(item),item.id);
     for(const reason of rows) assert.ok(typeof reason==='string' && reason.trim().length>2,item.id);
     if (item.subjectId==='law') assert.ok(legalContext(item)?.links.length);
   }
