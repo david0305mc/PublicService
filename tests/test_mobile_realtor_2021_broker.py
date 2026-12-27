@@ -6,17 +6,17 @@ ROOT=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location('realtor2021broker',ROOT/'scripts/prepare-mobile-realtor-history.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Realtor2021BrokerTests(unittest.TestCase):
  def setUp(self):
-  self.r=m.common.read('mobile/content/reviews/2021-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']}
+  self.r=m.common.read('mobile/content/reviews/2021-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']if q['number']<=40}
  def text(self,n,law,article):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==article);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
  def case(self,n,number):
   e=next(e for e in self.q[n]['legalEvidence']if e.get('caseNumber')==number);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
  def test_eighty_official_keys_and_forty_reviewed_broker_rows(self):
-  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[4,1,3,5,1,4,4,3,2,3,3,4,2,5,2,3,5,4,2,2,1,1,5,2,5,4,3,5,5,4,1,1,5,[1,4],3,2,3,1,5,[1,2,3,4,5]]);self.assertEqual(self.r['examDate'],'2021-10-30');self.assertEqual(self.r['answerPublished'],'2022-02-03');self.assertFalse(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)))
-  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-32-stage2-session1-A-');self.assertEqual(len(rows),40);self.assertEqual(rows[33]['acceptedAnswers'],[0,3]);self.assertEqual(rows[39]['acceptedAnswers'],list(range(5)))
-  for q in rows:self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
+  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[4,1,3,5,1,4,4,3,2,3,3,4,2,5,2,3,5,4,2,2,1,1,5,2,5,4,3,5,5,4,1,1,5,[1,4],3,2,3,1,5,[1,2,3,4,5]]);self.assertEqual(self.r['examDate'],'2021-10-30');self.assertEqual(self.r['answerPublished'],'2022-02-03');self.assertTrue(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[])
+  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-32-stage2-session1-A-');self.assertEqual(len(rows),80);self.assertEqual(rows[33]['acceptedAnswers'],[0,3]);self.assertEqual(rows[39]['acceptedAnswers'],list(range(5)))
+  for q in rows:self.assertEqual(q['subjectId'],'realtor-broker'if q['number']<=40 else'realtor-public-law');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
  def test_all_source_prompts_two_hundred_choices_and_continuations(self):
-  norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—「」]','',unicodedata.normalize('NFKC',s));doc=m.fitz.open(ROOT/self.r['sourceFile']);self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,8)));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[4,10,17])
+  norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—「」]','',unicodedata.normalize('NFKC',s));doc=m.fitz.open(ROOT/self.r['sourceFile']);self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[4,10,17])
   for q in self.q.values():
    regions=[{'page':q['page'],'bounds':q['bounds']},*q.get('continuationBounds',[])];t='\n'.join(doc[r['page']-1].get_text(clip=m.fitz.Rect(r['bounds']),sort=True)for r in regions);parts=re.split('[①②③④⑤]',t);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i+1))
@@ -53,7 +53,7 @@ class Realtor2021BrokerTests(unittest.TestCase):
    if change=='key40':r['questions'][39]['answer']=3
    if change=='futurelaw':r['questions'][0]['legalEvidence'][0]['observedEffectiveDate']='2021-10-31'
    if change=='futurecase':next(e for e in r['questions'][3]['legalEvidence']if e.get('sourceType')=='court-decision')['decisionDate']='2021-10-31'
-   if change=='complete':r['fullPaperReviewed']=True
+   if change=='complete':r['fullPaperReviewed']=False
    if change=='transcription':r['questions'][0]['transcriptionSelfChecked']=False
    with self.subTest(change=change),self.assertRaises(ValueError):m.validate(r,self.k)
 if __name__=='__main__':unittest.main()

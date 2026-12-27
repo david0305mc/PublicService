@@ -12,7 +12,7 @@ void main() {
     bank = await QuestionBank.load();
   });
 
-  test('2021 broker restores both question34 keys and every question40 key while keeping partial mock locked', () async {
+  test('2021 broker restores both question34 keys and every question40 key with the completed mock available', () async {
     for (final dual in [0, 3]) {
       for (final all in [0, 1, 2, 3, 4]) {
         final storage = MemoryStorage();
@@ -59,11 +59,11 @@ void main() {
               p.questions.first.id.startsWith('realtor-32-stage2-session1-A-'),
         );
         expect(exam.expected, 80);
-        expect(exam.questions, hasLength(40));
+        expect(exam.questions, hasLength(80));
         expect(exam.minutes, 100);
-        expect(exam.available, false);
-        await expectLater(reopened.startMock(exam), throwsStateError);
-        expect(reopened.activeMock, isNull);
+        expect(exam.available, true);
+        await reopened.startMock(exam);
+        expect(reopened.activeMock, isNotNull);
         final restored = await StudyController.load(MemoryStorage(), bank);
         await restored.restore(reopened.export());
         expect(restored.attempts, hasLength(4));
@@ -71,7 +71,7 @@ void main() {
         expect(restored.paperCheckpoint(current)!['index'], 39);
         expect(restored.paperCheckpoint(older)!['index'], 1);
         expect(restored.paperCheckpoint(civil)!['index'], 1);
-        expect(restored.activeMock, isNull);
+        expect(restored.activeMock, isNotNull);
         expect(restored.mockHistory, isEmpty);
       }
     }
