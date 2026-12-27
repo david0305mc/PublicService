@@ -9,18 +9,20 @@ class Realtor2019Stage2Tests(unittest.TestCase):
   self.r=m.common.read('mobile/content/reviews/2019-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']}
  def evidence_text(self,n,law,article):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e['article']==article);return (ROOT/e['rawFile']).with_suffix('.txt').read_text()
- def test_final_key_and_partial_paper_do_not_publish_public_law(self):
+ def test_final_key_and_complete_paper_publish_both_subjects(self):
   m.validate(self.r,self.k);self.assertEqual(self.r['examDate'],'2019-10-26');self.assertEqual(self.r['booklet'],'A');self.assertEqual(self.r['answerPage'],2)
-  self.assertEqual(self.k['answers'],[3,1,4,5,4,3,2,4,5,2,4,1,5,3,2,4,1,3,3,5,4,1,5,2,4,1,3,2,5,3,1,2,4,5,1,3,2,4,2,5,3,4,3,2,5,5,3,5,4,1,3,1,3,1,5,5,1,2,1,2,4,4,4,5,1,2,4,2,2,1,4,2,2,1,4,5,5,3,3,3]);self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)));self.assertFalse(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
-  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-30-stage2-session1-A-');self.assertEqual(len(rows),40)
+  self.assertEqual(self.k['answers'],[3,1,4,5,4,3,2,4,5,2,4,1,5,3,2,4,1,3,3,5,4,1,5,2,4,1,3,2,5,3,1,2,4,5,1,3,2,4,2,5,3,4,3,2,5,5,3,5,4,1,3,1,3,1,5,5,1,2,1,2,4,4,4,5,1,2,4,2,2,1,4,2,2,1,4,5,5,3,3,3]);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertTrue(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
+  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-30-stage2-session1-A-');self.assertEqual(len(rows),80)
   for q in rows:
-   self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['number'],q['subjectNumber']);self.assertEqual(q['year'],2019);self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
- def test_forty_prompts_two_hundred_choices_and_column_continuations_match_pdf(self):
-  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—]','',unicodedata.normalize('NFKC',s));self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,7)))
+   self.assertEqual(q['subjectId'],'realtor-broker'if q['number']<=40 else'realtor-public-law');self.assertEqual(q['subjectNumber'],q['number']if q['number']<=40 else q['number']-40);self.assertEqual(q['year'],2019);self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
+ def test_eighty_prompts_four_hundred_choices_and_column_continuations_match_pdf(self):
+  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—]','',unicodedata.normalize('NFKC',s));self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)))
   for q in self.r['questions']:
-   regs=[dict(page=q['page'],bounds=q['bounds'])]+q.get('continuationBounds',[]);text='\n'.join(doc[a['page']-1].get_text(clip=m.fitz.Rect(a['bounds']),sort=True)for a in regs);parts=re.split('[①②③④⑤]',text);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
+   regs=[dict(page=q['page'],bounds=q['bounds'])]+q.get('continuationBounds',[]);text='\n'.join(doc[a['page']-1].get_text(clip=m.fitz.Rect(a['bounds']),sort=True)for a in regs);head,tail=text.rsplit('①',1);parts=[head,*re.split('[②③④⑤]',tail)];self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i+1))
-  self.assertEqual(self.q[25]['continuationBounds'][0]['page'],4);self.assertEqual(self.q[37]['continuationBounds'][0]['page'],6);self.assertEqual(self.q[40]['page'],6);self.assertIn('관리처분계약',self.q[39]['options'][4]);self.assertIn('관리처분계획',self.q[39]['choiceNotes'][4]);self.assertIn('성명․주소',self.q[32]['options'][1])
+  self.assertEqual(self.q[25]['continuationBounds'][0]['page'],4);self.assertEqual(self.q[37]['continuationBounds'][0]['page'],6);self.assertEqual(self.q[40]['page'],6);self.assertEqual(self.q[80]['page'],12);
+  for n,page in [(43,7),(58,9),(65,10)]:self.assertEqual(self.q[n]['continuationBounds'][0]['page'],page)
+  self.assertIn('관리처분계약',self.q[39]['options'][4]);self.assertIn('관리처분계획',self.q[39]['choiceNotes'][4]);self.assertIn('성명․주소',self.q[32]['options'][1])
  def test_every_receipt_is_preserved_and_available_at_exam_date(self):
   for q in self.r['questions']:
    self.assertTrue(q['legalEvidence']);self.assertEqual(len(q['choiceNotes']),5)
@@ -58,8 +60,8 @@ class Realtor2019Stage2Tests(unittest.TestCase):
    r=copy.deepcopy(self.r)
    if change=='key':r['questions'][0]['answer']=2
    if change=='booklet':r['booklet']='B'
-   if change=='complete':r['fullPaperReviewed']=True
-   if change=='pending':r['pendingOriginalNumbers']=[]
+   if change=='complete':r['fullPaperReviewed']=False
+   if change=='pending':r['pendingOriginalNumbers']=[41]
    if change=='evidence':r['questions'][0]['legalEvidence']=[]
    if change=='future-law':r['questions'][0]['legalEvidence'][0]['observedEffectiveDate']='2019-10-27'
    if change=='future-case':next(e for e in r['questions'][0]['legalEvidence']if e.get('sourceType')=='court-decision')['decisionDate']='2019-10-27'

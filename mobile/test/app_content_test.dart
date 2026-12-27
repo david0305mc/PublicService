@@ -44,7 +44,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 10);
+    expect(c.myPapers.length, 11);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
@@ -228,7 +228,7 @@ void main() {
     expect(reopened.activeMock, isNotNull);
     expect(reopened.attempts, hasLength(2));
   });
-  test('2019 broker keeps practice checkpoints separate and the incomplete timed exam locked', () async {
+  test('2019 complete subjects keep practice checkpoints separate and unlock the timed exam', () async {
     final bank = await QuestionBank.load();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
@@ -244,7 +244,11 @@ void main() {
     expect(paper.booklet, 'A');
     expect(paper.partiallyReviewed, false);
     expect(paper.coverageLabel, '40문항 수록');
-    expect(bank.byId.containsKey('realtor-30-stage2-session1-A-41'), false);
+    expect(
+      bank.byId['realtor-30-stage2-session1-A-41']!.subject,
+      'realtor-public-law',
+    );
+    expect(bank.byId['realtor-30-stage2-session1-A-80']!.key, [2]);
     expect(paper.questions[24].options[3], contains('1월 이내'));
     expect(paper.questions[36].options[4], contains('별도로 배당요구'));
     expect(paper.questions[38].options[4], contains('관리처분계약'));
@@ -264,10 +268,10 @@ void main() {
     );
     expect(timed.minutes, 100);
     expect(timed.expected, 80);
-    expect(timed.questions, hasLength(40));
-    expect(timed.available, false);
-    await expectLater(reopened.startMock(timed), throwsStateError);
-    expect(reopened.activeMock, isNull);
+    expect(timed.questions, hasLength(80));
+    expect(timed.available, true);
+    await reopened.startMock(timed);
+    expect(reopened.activeMock, isNotNull);
     expect(reopened.attempts, hasLength(2));
     final restored = await StudyController.load(MemoryStorage(), bank);
     await restored.restore(reopened.export());
