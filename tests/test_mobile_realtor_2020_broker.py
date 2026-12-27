@@ -9,15 +9,15 @@ class Broker2020Tests(unittest.TestCase):
   self.r=m.common.read('mobile/content/reviews/2020-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']}
  def evidence(self,n,law,article):return next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==article)
  def text(self,e):return (ROOT/e.get('textFile',str(Path(e['rawFile']).with_suffix('.txt')))).read_text()
- def test_final_keys_multiple_answer_and_partial_coverage(self):
-  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[4,1,2,3,4,2,3,[3,4],5,1,2,5,5,1,5,5,4,3,2,4,4,2,4,5,4,2,1,3,4,1,2,2,5,3,1,1,5,3,2,3]);self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)));self.assertFalse(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
-  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-31-stage2-session1-A-');self.assertEqual(len(rows),40);self.assertEqual(rows[7]['acceptedAnswers'],[2,3])
+ def test_final_keys_multiple_answer_and_complete_coverage(self):
+  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[4,1,2,3,4,2,3,[3,4],5,1,2,5,5,1,5,5,4,3,2,4,4,2,4,5,4,2,1,3,4,1,2,2,5,3,1,1,5,3,2,3]);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertTrue(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
+  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-31-stage2-session1-A-');self.assertEqual(len(rows),80);self.assertEqual(rows[7]['acceptedAnswers'],[2,3])
   for q in rows:
-   self.assertEqual(q['examDate'],'2020-10-31');self.assertEqual(q['answerPage'],2);self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed'])
- def test_forty_prompts_and_two_hundred_choices_match_original_including_q37_continuation(self):
-  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'[\s,./\-–—「」]','',unicodedata.normalize('NFKC',re.sub('[ㆍ·․]','',s)));self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,7)))
+   self.assertEqual(q['examDate'],'2020-10-31');self.assertEqual(q['answerPage'],2);self.assertEqual(q['subjectId'],'realtor-broker'if q['number']<=40 else'realtor-public-law');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed'])
+ def test_eighty_prompts_and_four_hundred_choices_match_original_including_continuations(self):
+  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'[\s,./\-–—「」]','',unicodedata.normalize('NFKC',re.sub('[ㆍ·․]','',s)));self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)))
   for q in self.r['questions']:
-   regs=[dict(page=q['page'],bounds=q['bounds'])]+q.get('continuationBounds',[]);text='\n'.join(doc[a['page']-1].get_text(clip=m.fitz.Rect(a['bounds']),sort=True)for a in regs);parts=re.split('[①②③④⑤]',text);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
+   regs=[dict(page=q['page'],bounds=q['bounds'])]+q.get('continuationBounds',[]);text='\n'.join(doc[a['page']-1].get_text(clip=m.fitz.Rect(a['bounds']),sort=True)for a in regs);parts=[text.rsplit('①',1)[0],*re.split('[②③④⑤]',text.rsplit('①',1)[1])]if q['number']==52 else re.split('[①②③④⑤]',text);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i))
   self.assertEqual(self.q[37]['continuationBounds'][0]['page'],6)
  def test_all_receipts_preserved_and_available_before_exam(self):
@@ -48,8 +48,14 @@ class Broker2020Tests(unittest.TestCase):
   for change in ['key','complete','future','missing']:
    r=copy.deepcopy(self.r)
    if change=='key':r['questions'][7]['answer']=3
-   if change=='complete':r['fullPaperReviewed']=True
+   if change=='complete':r['questions'].pop()
    if change=='future':r['questions'][10]['legalEvidence'][0]['observedEffectiveDate']='2020-11-01'
    if change=='missing':r['questions'][10]['legalEvidence']=[]
    with self.subTest(change=change),self.assertRaises(ValueError):m.validate(r,self.k)
+ def test_public_august_farm_amendment_and_transition(self):
+  e=self.evidence(80,'농지법','24-2');self.assertEqual(e['sourceType'],'historical-amendment');self.assertEqual(e['observedEffectiveDate'],'2020-08-12');t=self.text(e);self.assertIn('5년 이상',t);self.assertIn('이 법 시행 이후 체결되는 임대차계약',t);self.assertIn('비닐하우스',self.text(self.evidence(80,'농지법 시행령','24-2')));self.assertIn('5년',self.q[80]['explanation'])
+ def test_public_annexes_costs_and_supervision_limits(self):
+  for n,law,a,term in [(43,'국토의 계획 및 이용에 관한 법률 시행령','별표1','농수산물집하장'),(46,'국토의 계획 및 이용에 관한 법률 시행령','별표23','동물 및 식물'),(46,'건축법 시행령','별표1','동물 전용의 장례식장'),(50,'국토의 계획 및 이용에 관한 법률 시행령','별표1의2','입목의 벌채'),(66,'주택법 시행령','별표4','소유자 전원')]:
+   e=self.evidence(n,law,a);self.assertEqual(e['sourceType'],'official-annex');self.assertTrue(e['visuallyInspectedPages']);self.assertIn(re.sub(r'\s','',term),re.sub(r'\s','',self.text(e)))
+  self.assertIn('1년의 범위',self.text(self.evidence(70,'주택법','43')));self.assertIn('일부를',self.text(self.evidence(58,'도시개발법','56')));self.assertIn('3분의 2',self.text(self.evidence(58,'도시개발법','55')));self.assertEqual(self.q[65]['continuationBounds'][0]['page'],10)
 if __name__=='__main__':unittest.main()

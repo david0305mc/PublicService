@@ -38,11 +38,11 @@ void main() {
             p.questions.first.year == 2020 &&
             p.questions.first.id.startsWith('realtor-31-stage2-session1-A-'),
       );
-      expect(timed.questions, hasLength(40));
+      expect(timed.questions, hasLength(80));
       expect(timed.expected, 80);
-      expect(timed.available, false);
-      await expectLater(reopened.startMock(timed), throwsStateError);
-      expect(reopened.activeMock, isNull);
+      expect(timed.available, true);
+      await reopened.startMock(timed);
+      expect(reopened.activeMock, isNotNull);
     }
   });
   test(
@@ -123,7 +123,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 13);
+    expect(c.myPapers.length, 14);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
