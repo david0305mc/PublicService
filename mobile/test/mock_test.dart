@@ -142,6 +142,77 @@ void main() {
     }
   });
 
+  test('2020 A restores both subjects and accepts both official question79 answers', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) => p.questions.first.year == 2020 && p.profile == 'realtor-stage1',
+    );
+    expect(exam.available, true);
+    expect(exam.minutes, 100);
+    expect(exam.questions, hasLength(80));
+    expect(
+      exam.questions.take(40).every((q) => q.subject == 'realtor-realty'),
+      true,
+    );
+    expect(
+      exam.questions.skip(40).every((q) => q.subject == 'realtor-civil'),
+      true,
+    );
+    expect(exam.questions[78].key, [1, 3]);
+    for (final answer in [1, 3]) {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage1', ['realtor-stage1']);
+      final current = c.myPapers.singleWhere(
+        (p) => p.year == 2020 && p.subject == 'realtor-civil',
+      );
+      final older = c.myPapers.singleWhere(
+        (p) => p.year == 2019 && p.subject == 'realtor-civil',
+      );
+      await c.openPaper(older);
+      await c.answer(older.first, older.first.key.first, 'sure');
+      await c.next();
+      await c.openPaper(current);
+      await c.answer(current.first, current.first.key.first, 'sure');
+      await c.next();
+      await c.startMock(exam);
+      await c.chooseMockAnswer(exam.questions.first.key.first);
+      await c.moveMock(40);
+      await c.chooseMockAnswer(exam.questions[40].key.first);
+      await c.moveMock(78);
+      await c.chooseMockAnswer(answer);
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'][exam.questions[78].id], answer);
+      expect(
+        reopened.activeMock!['answers'][exam.questions[40].id],
+        exam.questions[40].key.first,
+      );
+      expect(
+        reopened.activeMock!['answers'][exam.questions.first.id],
+        exam.questions.first.key.first,
+      );
+      expect(reopened.paperCheckpoint(current)!['index'], 1);
+      expect(reopened.paperCheckpoint(older)!['index'], 1);
+      await reopened.finishMock();
+      final result = reopened.mockHistory.single['results'];
+      for (final q in [
+        exam.questions.first,
+        exam.questions[40],
+        exam.questions[78],
+      ]) {
+        expect(result[q.id]['correct'], true);
+      }
+      expect(
+        reopened.attempts.where(
+          (a) => a['questionId'].toString().startsWith('realtor-31-stage1-A-'),
+        ),
+        hasLength(81),
+      );
+      expect(reopened.attempts.first['questionId'], older.first.id);
+      expect(parseState(reopened.export())['mobileMockHistory'], hasLength(1));
+    }
+  });
+
   test('2019 A restores both subjects, preserves older checkpoints and accepts every question80 choice', () async {
     final exam = buildTimedExams(bank).singleWhere(
       (p) => p.questions.first.year == 2019 && p.profile == 'realtor-stage1',

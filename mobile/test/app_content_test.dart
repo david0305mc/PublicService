@@ -5,36 +5,45 @@ import 'study_test.dart' show MemoryStorage;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('2020 realty restores its own checkpoint and keeps the incomplete timed exam locked', () async {
-    final bank = await QuestionBank.load();
-    final storage = MemoryStorage();
-    final c = await StudyController.load(storage, bank);
-    await c.configureExam('realtor-stage1', ['realtor-stage1']);
-    final paper = c.myPapers.singleWhere((p) => p.year == 2020 && p.subject == 'realtor-realty');
-    final older = c.myPapers.singleWhere((p) => p.year == 2019 && p.subject == 'realtor-realty');
-    expect(paper.questions, hasLength(40));
-    expect(paper.first.id, 'realtor-31-stage1-A-01');
-    for (final option in bank.byId['realtor-31-stage1-A-30']!.options) {
-      expect(option, contains('<math'));
-      expect(option, contains('data-tex'));
-    }
-    await c.openPaper(older);
-    await c.answer(older.first, older.first.key.first, 'sure');
-    await c.next();
-    await c.openPaper(paper);
-    await c.answer(paper.first, 4, 'sure');
-    await c.next();
-    final reopened = await StudyController.load(storage, bank);
-    expect(reopened.paperCheckpoint(paper)!['index'], 1);
-    expect(reopened.paperCheckpoint(older)!['index'], 1);
-    expect(reopened.attempts.last['correct'], true);
-    final timed = buildTimedExams(bank).singleWhere((p) => p.questions.first.year == 2020 && p.profile == 'realtor-stage1');
-    expect(timed.questions, hasLength(40));
-    expect(timed.expected, 80);
-    expect(timed.available, false);
-    await expectLater(reopened.startMock(timed), throwsStateError);
-    expect(reopened.activeMock, isNull);
-  });
+  test(
+    '2020 realty restores its own checkpoint and opens the complete timed exam',
+    () async {
+      final bank = await QuestionBank.load();
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage1', ['realtor-stage1']);
+      final paper = c.myPapers.singleWhere(
+        (p) => p.year == 2020 && p.subject == 'realtor-realty',
+      );
+      final older = c.myPapers.singleWhere(
+        (p) => p.year == 2019 && p.subject == 'realtor-realty',
+      );
+      expect(paper.questions, hasLength(40));
+      expect(paper.first.id, 'realtor-31-stage1-A-01');
+      for (final option in bank.byId['realtor-31-stage1-A-30']!.options) {
+        expect(option, contains('<math'));
+        expect(option, contains('data-tex'));
+      }
+      await c.openPaper(older);
+      await c.answer(older.first, older.first.key.first, 'sure');
+      await c.next();
+      await c.openPaper(paper);
+      await c.answer(paper.first, 4, 'sure');
+      await c.next();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.paperCheckpoint(paper)!['index'], 1);
+      expect(reopened.paperCheckpoint(older)!['index'], 1);
+      expect(reopened.attempts.last['correct'], true);
+      final timed = buildTimedExams(bank).singleWhere(
+        (p) => p.questions.first.year == 2020 && p.profile == 'realtor-stage1',
+      );
+      expect(timed.questions, hasLength(80));
+      expect(timed.expected, 80);
+      expect(timed.available, true);
+      await reopened.startMock(timed);
+      expect(reopened.activeMock, isNotNull);
+    },
+  );
   test('app realtor eighty questions keep fifth-choice grading and saved study across exams', () async {
     final bank = await QuestionBank.load();
     final storage = MemoryStorage();

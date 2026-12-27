@@ -8,12 +8,12 @@ class Realtor2020Tests(unittest.TestCase):
  def setUp(self):
   self.r=m.common.read('mobile/content/reviews/2020-stage1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']}
  def test_official_final_key_coverage_and_honest_review_flags(self):
-  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[5,4,3,3,1,5,5,1,3,3,2,2,2,4,1,1,4,2,3,5,4,1,3,1,4,2,3,5,5,2,4,2,4,3,3,5,1,4,2,1]);self.assertEqual(self.k['answers'][78],[2,4]);self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)));self.assertFalse(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
-  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-31-stage1-A-');self.assertEqual(len(rows),40)
+  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[5,4,3,3,1,5,5,1,3,3,2,2,2,4,1,1,4,2,3,5,4,1,3,1,4,2,3,5,5,2,4,2,4,3,3,5,1,4,2,1]);self.assertEqual(self.k['answers'][78],[2,4]);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertTrue(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
+  prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-31-stage1-A-');self.assertEqual(len(rows),80)
   for q in rows:
-   self.assertEqual(q['examDate'],'2020-10-31');self.assertEqual(q['answerPage'],1);self.assertEqual(q['booklet'],'A');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed'])
+   self.assertEqual(q['examDate'],'2020-10-31');self.assertEqual(q['answerPage'],1);self.assertEqual(q['booklet'],'A');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed'])
  def test_original_prompts_and_two_hundred_choices_with_explicit_formula_transcriptions(self):
-  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—「」]','',unicodedata.normalize('NFKC',s));self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,7)))
+  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—「」]','',unicodedata.normalize('NFKC',s));self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)))
   for q in self.r['questions']:
    text=doc[q['page']-1].get_text(clip=m.fitz.Rect(q['bounds']),sort=True);parts=re.split('[①②③④⑤]',text);self.assertEqual(len(parts),6,q['number'])
    if q['number']!=10:self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
@@ -57,7 +57,23 @@ class Realtor2020Tests(unittest.TestCase):
    r=copy.deepcopy(self.r)
    if kind=='answer':r['questions'][0]['answer']=1
    if kind=='future':r['questions'][0]['legalEvidence'][0]['observedEffectiveDate']='2020-11-01'
-   if kind=='complete':r['fullPaperReviewed']=True
-   if kind=='pending':r['pendingOriginalNumbers']=[]
+   if kind=='complete':r['fullPaperReviewed']=False
+   if kind=='pending':r['pendingOriginalNumbers']=[80]
+   with self.subTest(kind=kind),self.assertRaises(ValueError):m.validate(r,self.k)
+ def test_civil_multiple_answers_and_all_forty_final_keys(self):
+  self.assertEqual(self.k['answers'][40:],[3,3,2,3,2,1,4,5,4,4,2,5,2,5,1,1,4,3,1,5,4,2,4,3,5,2,3,2,3,2,4,1,5,3,1,5,1,3,[2,4],5]);self.assertEqual(self.q[79]['answer'],[2,4]);self.assertIn('추정하여 단정하지 않는다',self.q[79]['choiceNotes'][3]);_,rows=m.paper_rows(self.r);self.assertEqual(rows[78]['acceptedAnswers'],[1,3])
+  for a in [2,4,[4,2],[2,2],[]]:
+   r=copy.deepcopy(self.r);r['questions'][78]['answer']=a
+   with self.subTest(answer=a),self.assertRaises(ValueError):m.validate(r,self.k)
+ def test_2020_shared_property_case_and_historical_lease_rules(self):
+  expected={43:'2015다78703',46:'94다20617',47:'2002다28340',50:'2001다44291',52:'2015다36167',53:'2010다28604',56:'2018다287522',57:'2005다75910',58:'2006다586',59:'2012다17479',60:'2017마1093',62:'2016다234043',69:'92다41559',75:'2005다4529',76:'93다4083',79:'2006다56299'}
+  for n,case in expected.items():
+   e=next(e for e in self.q[n]['legalEvidence']if e.get('caseNumber')==case);self.assertLessEqual(e['decisionDate'],'2020-10-31');self.assertIn(case,re.sub(r'\s','',(ROOT/e['rawFile']).read_text()))
+  self.assertIn('2020-05-21',self.q[56]['choiceNotes'][4]);self.assertIn('공동사용',self.q[56]['choiceNotes'][4]);self.assertIn('선이행',self.q[75]['choiceNotes'][2]);self.assertIn('제547조',self.q[70]['choiceNotes'][4]);self.assertIn('제13조 제3항',self.q[77]['choiceNotes'][1])
+ def test_future_civil_case_and_missing_evidence_are_rejected(self):
+  for kind in ['future','missing']:
+   r=copy.deepcopy(self.r);q=r['questions'][55]
+   if kind=='future':next(e for e in q['legalEvidence']if e.get('caseNumber')=='2018다287522')['decisionDate']='2020-11-01'
+   else:q['legalEvidence']=[]
    with self.subTest(kind=kind),self.assertRaises(ValueError):m.validate(r,self.k)
 if __name__=='__main__':unittest.main()
