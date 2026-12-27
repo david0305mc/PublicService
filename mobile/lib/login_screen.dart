@@ -1,0 +1,178 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'study.dart';
+
+/// Provider selection only. Google/Apple do not mint a local account or token.
+/// A future SDK integration must verify identity before linking guest records.
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({
+    super.key,
+    required this.controller,
+    required this.onGuest,
+  });
+  final StudyController controller;
+  final Future<void> Function() onGuest;
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  bool working = false;
+
+  Future<void> explainProvider(String provider) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text('$provider 로그인 연결 준비 중'),
+      content: const Text(
+        '아직 계정 인증이 연결되지 않았습니다. 지금은 게스트로 모든 현재 학습 기능을 이용할 수 있어요.\n\n'
+        '로그인 기능이 연결되면 동의를 받은 뒤 기기의 학습 기록을 계정 기록과 합칩니다. 현재 기록은 그대로 유지됩니다.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('확인'),
+        ),
+      ],
+    ),
+  );
+
+  Future<void> enterGuest() async {
+    if (working) return;
+    setState(() => working = true);
+    try {
+      await widget.onGuest();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('시작 설정을 저장하지 못했습니다. 기존 기록은 유지됩니다. 다시 시도해 주세요.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => working = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('시작하기')),
+    body: SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Icon(
+                      Icons.menu_book_rounded,
+                      size: 46,
+                      color: Color(0xFF236451),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    '스마트 기출',
+                    style: Theme.of(context).textTheme.headlineLarge
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    '나만의 속도로,\n오늘의 한 문제부터.',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    '학습을 시작할 방법을 선택해 주세요.',
+                    style: TextStyle(height: 1.6),
+                  ),
+                  const SizedBox(height: 28),
+                  OutlinedButton(
+                    key: const ValueKey('google-sign-in'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 54),
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black87,
+                    ),
+                    onPressed: working ? null : () => explainProvider('Google'),
+                    child: const Text('Google로 계속하기'),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    key: const ValueKey('apple-sign-in'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(48, 54),
+                      backgroundColor: Colors.black,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: working ? null : () => explainProvider('Apple'),
+                    icon: const Icon(Icons.apple),
+                    label: const Text('Apple로 계속하기'),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Google·Apple 로그인은 연결 준비 중입니다.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, height: 1.6),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: Divider(),
+                  ),
+                  FilledButton.icon(
+                    key: const ValueKey('guest-sign-in'),
+                    onPressed: working ? null : enterGuest,
+                    icon: working
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.person_outline),
+                    label: Text(working ? '시작하는 중…' : '게스트로 시작하기'),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    '게스트는 인터넷 없이 학습할 수 있어요.\n기록은 이 기기에 저장되며 서버로 자동 전송되지 않습니다.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(height: 1.6),
+                  ),
+                  if (widget.controller.attempts.isNotEmpty ||
+                      widget.controller.bookmarks.isNotEmpty ||
+                      widget.controller.session != null ||
+                      widget.controller.state['mobileMock'] != null) ...[
+                    const SizedBox(height: 16),
+                    const Text(
+                      '이 기기의 기존 학습 기록을 그대로 이어갑니다.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        height: 1.6,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 18),
+                  const Text(
+                    '앱 삭제·기기 분실 시 백업이 없으면 기록을 복구하기 어렵습니다. 마이페이지에서 백업 파일을 보관해 주세요.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, height: 1.6),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}

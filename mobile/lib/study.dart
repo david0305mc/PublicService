@@ -83,6 +83,8 @@ abstract class StudyStorage {
   Future<void> writeGuestId(String value);
   Future<int?> readLastBackupAt();
   Future<void> writeLastBackupAt(int value);
+  Future<bool> readGuestEntryAccepted();
+  Future<void> writeGuestEntryAccepted();
 }
 
 class SqliteStudyStorage implements StudyStorage {
@@ -167,6 +169,24 @@ class SqliteStudyStorage implements StudyStorage {
       'value': '$value',
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
+
+  @override
+  Future<bool> readGuestEntryAccepted() async {
+    final rows = await database.query(
+      'local_metadata',
+      where: 'key = ?',
+      whereArgs: ['guest_entry_accepted'],
+    );
+    return rows.isNotEmpty && rows.first['value'] == 'true';
+  }
+
+  @override
+  Future<void> writeGuestEntryAccepted() async {
+    await database.insert('local_metadata', {
+      'key': 'guest_entry_accepted',
+      'value': 'true',
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
 }
 
 class StudyController extends ChangeNotifier {
@@ -179,6 +199,7 @@ class StudyController extends ChangeNotifier {
   final String guestId;
   bool busy = false;
   int? lastBackupAt;
+  bool guestEntryAccepted = false;
   void notifyDeviceMetadata() => notifyListeners();
   List<dynamic> get attempts => state['attempts'] as List;
   Map<String, dynamic> get progress =>
@@ -210,8 +231,22 @@ class StudyController extends ChangeNotifier {
     }
     final controller = StudyController(storage, bank, parsed, guestId);
     controller.lastBackupAt = await storage.readLastBackupAt();
+    controller.guestEntryAccepted = await storage.readGuestEntryAccepted();
     await controller.finishExpiredMock();
     return controller;
+  }
+
+  Future<void> continueAsGuest() async {
+    if (busy) throw StateError('기록을 저장하고 있습니다.');
+    busy = true;
+    notifyListeners();
+    try {
+      await storage.writeGuestEntryAccepted();
+      guestEntryAccepted = true;
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
   }
 
   Future<void> change(void Function(Map<String, dynamic>) update) async {

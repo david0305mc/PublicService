@@ -10,6 +10,16 @@ class MemoryStorage implements StudyStorage {
   bool fail = false;
   int? lastBackupAt;
   String? guestId;
+  // Existing flow tests represent a returning guest. Login tests use false.
+  bool guestEntryAccepted = true;
+  @override
+  Future<bool> readGuestEntryAccepted() async => guestEntryAccepted;
+  @override
+  Future<void> writeGuestEntryAccepted() async {
+    if (fail) throw StateError('Disk full');
+    guestEntryAccepted = true;
+  }
+
   @override
   Future<String?> read() async => value;
   @override
@@ -67,7 +77,9 @@ void main() {
     expect(civil.body, contains('<img'));
     expect(civil.data['optionsHtml'].join(), contains('<math'));
     expect(
-      bank.questions.firstWhere((q) => q.subject == 'korean' && q.official).body,
+      bank.questions
+          .firstWhere((q) => q.subject == 'korean' && q.official)
+          .body,
       contains('①'),
     );
   });

@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'study.dart';
+import 'login_screen.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 
@@ -67,7 +68,7 @@ class GongbuApp extends StatelessWidget {
     ),
     home: controller == null
         ? const Bootstrap()
-        : Home(controller: controller!),
+        : LoginGate(controller: controller!),
   );
 }
 
@@ -87,7 +88,7 @@ class _BootstrapState extends State<Bootstrap> {
   Widget build(BuildContext context) => FutureBuilder<StudyController>(
     future: loading,
     builder: (context, result) {
-      if (result.hasData) return Home(controller: result.data!);
+      if (result.hasData) return LoginGate(controller: result.data!);
       return Scaffold(
         body: Center(
           child: Padding(
@@ -122,6 +123,21 @@ class _BootstrapState extends State<Bootstrap> {
         ),
       );
     },
+  );
+}
+
+class LoginGate extends StatelessWidget {
+  const LoginGate({super.key, required this.controller});
+  final StudyController controller;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) => controller.guestEntryAccepted
+        ? Home(controller: controller)
+        : LoginScreen(
+            controller: controller,
+            onGuest: controller.continueAsGuest,
+          ),
   );
 }
 
@@ -881,17 +897,37 @@ class _HomeState extends State<Home> {
         ),
       ),
       panel(
-        const Column(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               '나중에 계정으로 기록 이어가기',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
-            SizedBox(height: 8),
-            Text(
+            const SizedBox(height: 8),
+            const Text(
               'Google·Apple 로그인은 준비 중입니다. 로그인 기능이 추가되면 이 기기의 게스트 기록을 확인하고 계정 기록과 합칠 수 있도록 준비하고 있어요. 지금은 서버로 자동 전송되지 않습니다.',
               style: TextStyle(height: 1.7),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: c.busy
+                  ? null
+                  : () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (routeContext) => LoginScreen(
+                          controller: c,
+                          onGuest: () async {
+                            await c.continueAsGuest();
+                            if (routeContext.mounted) {
+                              Navigator.of(routeContext).pop();
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+              icon: const Icon(Icons.login),
+              label: const Text('로그인 방법 보기'),
             ),
           ],
         ),

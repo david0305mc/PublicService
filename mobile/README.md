@@ -62,6 +62,8 @@ flutter build ios --simulator --debug --no-codesign
 
 ## 서버와 기록 호환성
 
+첫 실행에는 Google·Apple·게스트 선택 화면을 표시합니다. 현재 Google·Apple은 연결 준비 안내이며 실제 인증은 수행하지 않습니다. 게스트로 시작하면 기존 학습 기록을 유지하고 선택을 기기에만 저장해 다음 실행부터 바로 학습합니다. 마이페이지 → 로그인 방법 보기에서 다시 열 수 있습니다. 실제 Client ID 발급과 플랫폼별 등록 순서는 [LOGIN_SETUP.md](LOGIN_SETUP.md)에 정리했습니다.
+
 앱 전용 API·D1은 저장소의 [`backend/`](../backend/README.md)에 개발·운영으로 분리했습니다. 운영 API는 `https://gongbu-api.cloudflare-control-room.workers.dev`, 개발 API는 `https://gongbu-api-dev.cloudflare-control-room.workers.dev`입니다. Google·Apple Client ID 발급 전에는 개인 API가 잠겨 있으며, 현재 Flutter 앱에 로그인 화면·자동 동기화는 아직 연결하지 않았습니다.
 
 현재 Worker·D1을 웹에서 그대로 유지합니다. 앱의 초기 버전은 **기기 내 저장 방식**이며 계정 로그인·서버 동기화는 아직 구현하지 않았습니다. 앱은 학습 기록을 서버로 자동 전송하지 않습니다.
