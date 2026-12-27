@@ -8,8 +8,8 @@ class Realtor2023BrokerTests(unittest.TestCase):
  def text(self,n,law,article):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==article);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
  def test_primary_answers_partial_exam_and_complete_broker_subject(self):
-  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),40);self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)));self.assertFalse(self.r['fullPaperReviewed'])
-  for q in rows:self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed'])
+  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),80);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertTrue(self.r['fullPaperReviewed']);rows=rows[:40]
+  for q in rows:self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed'])
  def test_forty_original_prompts_and_all_options_match_independent_pdf(self):
   self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[4,11,25]);doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'\s','',unicodedata.normalize('NFKC',s))
   for q in self.q.values():
