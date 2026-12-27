@@ -84,7 +84,11 @@ abstract class StudyStorage {
   Future<int?> readLastBackupAt();
   Future<void> writeLastBackupAt(int value);
   Future<bool> readGuestEntryAccepted();
-  Future<void> writeGuestEntryAccepted();
+  Future<bool> readGoogleEntryPreferred();
+  Future<void> writeGuestEntryAccepted({
+    bool accepted = true,
+    bool googlePreferred = false,
+  });
 }
 
 class SqliteStudyStorage implements StudyStorage {
@@ -181,11 +185,34 @@ class SqliteStudyStorage implements StudyStorage {
   }
 
   @override
-  Future<void> writeGuestEntryAccepted() async {
-    await database.insert('local_metadata', {
-      'key': 'guest_entry_accepted',
-      'value': 'true',
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  Future<bool> readGoogleEntryPreferred() async {
+    final rows = await database.query(
+      'local_metadata',
+      where: 'key = ?',
+      whereArgs: ['preferred_login_provider'],
+    );
+    return rows.isNotEmpty && rows.first['value'] == 'google';
+  }
+
+  @override
+  Future<void> writeGuestEntryAccepted({
+    bool accepted = true,
+    bool googlePreferred = false,
+  }) async {
+    await database.transaction((txn) async {
+      await txn.insert('local_metadata', {
+        'key': 'guest_entry_accepted',
+        'value': '$accepted',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+      await txn.insert('local_metadata', {
+        'key': 'preferred_login_provider',
+        'value': googlePreferred
+            ? 'google'
+            : accepted
+            ? 'guest'
+            : 'none',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    });
   }
 }
 
@@ -200,6 +227,7 @@ class StudyController extends ChangeNotifier {
   bool busy = false;
   int? lastBackupAt;
   bool guestEntryAccepted = false;
+  bool googleEntryPreferred = false;
   void notifyDeviceMetadata() => notifyListeners();
   List<dynamic> get attempts => state['attempts'] as List;
   Map<String, dynamic> get progress =>
@@ -232,6 +260,7 @@ class StudyController extends ChangeNotifier {
     final controller = StudyController(storage, bank, parsed, guestId);
     controller.lastBackupAt = await storage.readLastBackupAt();
     controller.guestEntryAccepted = await storage.readGuestEntryAccepted();
+    controller.googleEntryPreferred = await storage.readGoogleEntryPreferred();
     await controller.finishExpiredMock();
     return controller;
   }
@@ -243,10 +272,23 @@ class StudyController extends ChangeNotifier {
     try {
       await storage.writeGuestEntryAccepted();
       guestEntryAccepted = true;
+      googleEntryPreferred = false;
     } finally {
       busy = false;
       notifyListeners();
     }
+  }
+
+  // This is a local entry preference, never proof of a Google/app account.
+  Future<void> preferGoogleEntry({bool restoreNextLaunch = true}) async {
+    if (busy) throw StateError('기록을 저장하고 있습니다.');
+    await storage.writeGuestEntryAccepted(
+      accepted: false,
+      googlePreferred: restoreNextLaunch,
+    );
+    guestEntryAccepted = false;
+    googleEntryPreferred = restoreNextLaunch;
+    notifyListeners();
   }
 
   Future<void> change(void Function(Map<String, dynamic>) update) async {

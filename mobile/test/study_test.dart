@@ -12,12 +12,19 @@ class MemoryStorage implements StudyStorage {
   String? guestId;
   // Existing flow tests represent a returning guest. Login tests use false.
   bool guestEntryAccepted = true;
+  bool googleEntryPreferred = false;
+  @override
+  Future<bool> readGoogleEntryPreferred() async => googleEntryPreferred;
   @override
   Future<bool> readGuestEntryAccepted() async => guestEntryAccepted;
   @override
-  Future<void> writeGuestEntryAccepted() async {
+  Future<void> writeGuestEntryAccepted({
+    bool accepted = true,
+    bool googlePreferred = false,
+  }) async {
     if (fail) throw StateError('Disk full');
-    guestEntryAccepted = true;
+    guestEntryAccepted = accepted;
+    googleEntryPreferred = googlePreferred;
   }
 
   @override

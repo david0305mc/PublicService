@@ -1,6 +1,23 @@
 # Google·Apple 로그인 연결 준비
 
-현재는 선택 화면만 구현했다. Google·Apple 버튼은 **연결 준비 중** 안내를 표시하고 인증·사용자 정보 수집·서버 전송을 하지 않는다. 게스트는 즉시 학습하며 선택은 기기 메타데이터에만 저장한다. 마이페이지에서 선택 화면을 다시 열 수 있다. 기존 SQLite 스키마2·문항·백업·기록은 유지한다.
+Android Google 버튼을 공식 `google_sign_in` 7.2.0 SDK에 연결했다. 게스트와 Apple 안내 화면은 유지한다. Google 연결 시 SDK가 반환한 이름/이메일을 메모리에만 표시하며, 학습 기록은 계속 이 기기에 저장한다. 로그인 설정은 기기 메타데이터에만 저장하고 사용자 토큰·프로필을 학습 JSON이나 백업에 저장하지 않는다. 기존 SQLite 스키마2·문항·백업·기록은 유지한다.
+
+## 확인한 공개 Google 등록값 (2026-12-27)
+
+프로젝트 `smart-gichul`의 클라이언트 목록과 Android 상세 화면을 읽기 전용으로 대조했다. Client Secret은 읽거나 복사하지 않았다.
+
+|종류|공개 값|
+|---|---|
+|서버용 Web Client ID|`903313117552-9sfj21f6nk395e9tv0p1fvc4t1cq17td.apps.googleusercontent.com`|
+|직접설치용 Android Client ID|`903313117552-j3jh4dgaj46do51dkkql5p4f0m0cqd91.apps.googleusercontent.com`|
+|등록된 패키지|`kr.smartgichul.app`|
+|등록된 공개 인증서 SHA-1|`E4:A6:9C:C2:D1:6D:8F:3D:DF:68:63:C5:A0:02:31:5C:C9:4A:56:71`|
+
+`mobile/lib/google_account.dart`가 Web ID를 `serverClientId`로 전달한다. Android ID를 `clientId`에 대신 넣지 않는다. Firebase나 `google-services.json`을 추가하지 않는다. 이 인증서로 서명한 Android 앱이 필요하며, 다른 디버그/Play 배포 인증서는 해당 패키지·SHA-1 조합을 별도 등록해야 한다. 이 작업에서 APK를 빌드하거나 검사하지 않았다.
+
+Google을 선택해 SDK 인증과 로컬 선호 설정 저장이 모두 성공해야 연결 상태를 표시한다. 처음 실행/게스트 선택 시 Google을 자동으로 실행하지 않으며, 직전에 Google을 선택한 경우에만 시작 시 SDK의 경량 인증 복원을 시도한다. 게스트로 전환하거나 로그아웃하면 늦게 도착한 복원 결과를 무시한다. 마이페이지의 Google 로그아웃·연결 해제는 SDK의 signOut/disconnect를 호출하고 기존 학습 기록은 유지한다. 계정이 다르더라도 현재 기록은 **이 기기의 기록**이며 계정 소유 클라우드 기록으로 간주하지 않는다.
+
+iOS Google Client ID와 URL scheme은 아직 없어 해당 플랫폼에서는 연결 안내만 표시한다. Apple 인증도 미연결이다. Android Google·게스트 / iOS Apple·게스트로 운영하면 iOS Google 설정 및 Android Apple 웹 콜백을 생략할 수 있으나, 추후 기기 플랫폼 간 계정 연결은 별도로 설계해야 한다.
 
 ## 현재 앱 식별자
 
@@ -19,7 +36,7 @@ Android와 iOS 식별자는 서로 다르다. 이 문서 작업에서 기존 식
 3. **Audience**에서 일반 이용자 대상이면 External을 선택한다. 테스트 단계에는 사용할 Google 계정을 Test users에 추가한다. 출시 시 게시/검증 요구사항은 콘솔에서 별도 확인한다.
 4. **Clients → Create client → Android**를 선택한다. Package name에 `kr.smartgichul.app`, SHA-1에 설치할 앱의 **서명 인증서 SHA-1**을 넣는다. SHA-256과 혼동하지 않는다. 디버그·직접 배포 APK·Play 배포는 인증서가 다를 수 있으므로 필요한 패키지/인증서 조합별 클라이언트를 등록한다. Play App Signing 사용 시 Play Console의 App integrity/App signing에 있는 **앱 서명 인증서**를 사용한다. 업로드 인증서와 구분한다. 이 작업을 위해 기존 키를 교체하거나 APK를 빌드할 필요는 없다.
 5. **Create client → Web application**도 만든다. Flutter의 서버용 ID 토큰 요청에 사용할 Web Client ID이며, 통상 `...apps.googleusercontent.com` 형태다. 현재 네이티브 로그인용 준비이므로 기존 Sites 주소나 미구현 콜백을 임의로 Redirect URI에 넣지 않는다. 실제 SDK/서버 연동 방식에 필요한 주소를 확정한 후 등록한다.
-6. iOS Google 로그인도 제공하므로 **Create client → iOS**에서 Bundle ID `kr.gongbu.gongbuMobile`을 등록한다. iOS Client ID와 URL Scheme 설정용 reversed Client ID를 보관한다. 실제 URL Scheme/SDK 연결은 후속 작업이다.
+6. iOS에도 Google 로그인을 제공하기로 정하면 **Create client → iOS**에서 Bundle ID `kr.gongbu.gongbuMobile`을 등록한다. iOS Client ID와 URL Scheme 설정용 reversed Client ID를 보관한다. 실제 URL Scheme/SDK 연결은 후속 작업이다. iOS를 Apple·게스트로만 제공한다면 이 단계는 생략한다.
 7. 기본 로그인에는 OpenID/이메일/프로필 범위만 사용하도록 검토하고 Drive·연락처 등 불필요한 API 권한은 요청하지 않는다.
 
 전달할 공개 값: **Android Client ID, 서버용 Web Client ID, iOS Client ID/reversed Client ID**. Client Secret이나 사용자 ID 토큰은 채팅·앱 소스에 넣지 않는다. 실제 서명 키나 암호를 보내지 않는다.
@@ -40,12 +57,16 @@ Android와 iOS 식별자는 서로 다르다. 이 문서 작업에서 기존 식
 
 공식 안내: [App ID 기능 활성화](https://developer.apple.com/help/account/identifiers/enable-app-capabilities/), [Services ID와 웹 설정](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/), [다른 플랫폼 환경 설정](https://developer.apple.com/documentation/signinwithapple/configuring-your-environment-for-sign-in-with-apple).
 
-## 실제 인증 연결은 다음 단계
+## 서버 계정 연결은 다음 단계
 
-이 화면의 게스트 선택 저장은 인증된 로그인 세션이 아니다. Client ID 입력만으로 로그인·백업·동기화가 활성화되지 않는다. Google/Apple SDK, iOS URL Scheme/capability, Android Apple 웹 콜백, 서버의 토큰 검증·계정 삭제·동기화를 별도로 연결해야 한다. 현재 웹/Worker/D1/인증은 고정 범위이므로 변경하지 않았다.
+게스트 선택 저장은 인증 세션이 아니다. Google의 네이티브 계정 인증과 자체 서버의 계정 인증/권한은 별개다. Android SDK 인증은 연결했지만 현재 앱은 토큰·학습 기록을 Worker로 전송하지 않는다. Web ID의 서버 허용 목록, 서버 토큰 검증·계정 삭제·동기화와 계정별 프로필 분리를 활성화해야 클라우드 계정 기능이 동작한다. 현재 웹/Worker/D1/인증은 고정 범위이므로 변경하지 않았다. iOS URL scheme/capability 및 Apple SDK도 후속 작업이다.
 
 실제 연결 시 [ACCOUNT_MERGE.md](ACCOUNT_MERGE.md)의 동의·계정 격리·중복 전송/충돌 처리 절차를 적용한다. 이메일 일치만으로 Google·Apple 계정을 합치지 않는다. 학습용 게스트 기록을 지우거나 로그인 성공으로 표시하는 가짜 인증은 제공하지 않는다.
 
-## 이번 화면 작업 검증 (2026-12-27)
+## 이전 선택 화면 작업 검증 (2026-12-27)
 
 Flutter analyze 오류0, Flutter65개(로그인 선택/복귀/재실행/저장 실패/큰 글자 포함), 앱 콘텐츠 Node7개, Python82개와 JS112파일 구문 검사 통과. 앱4659문항·이미지439개의 무결성과 웹4290파일 고정 검사를 통과했다. 실제 OAuth 계정 인증·기기 수동 터치는 미검증이며 APK/AAB 작업·서명 접근·웹/서버 배포는 실행하지 않았다. 다른 작업의 공인중개사 검토 자료는 이번 변경에 포함하지 않는다.
+
+## Android Google SDK 연결 검증 (2026-12-27)
+
+Flutter analyze 오류0, Flutter73개, 앱 콘텐츠 Node8개, Python88개와 JS112파일 구문 검사 통과. `mobile:content`와 `mobile:validate`로 앱 콘텐츠·원본/정답/이미지 무결성 및 웹 고정을 확인했다. Google 관련 테스트는 취소/설정 오류·저장 실패 시 롤백·지연 복원과 게스트 선택 충돌·로컬 기록 유지·공식 SDK의 Web ID 전달/인증/로그아웃/철회 호출을 모의 플랫폼으로 검증한다. 실기기 계정 인증은 아직 미검증이다. APK/AAB 빌드·서명·교체 및 웹/Worker/D1/서버 인증 변경·배포는 실행하지 않았다.

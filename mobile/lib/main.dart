@@ -14,6 +14,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'study.dart';
 import 'login_screen.dart';
+import 'google_account.dart';
+import 'google_account_card.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 
@@ -25,50 +27,70 @@ void main() {
   runApp(const GongbuApp());
 }
 
-class GongbuApp extends StatelessWidget {
-  const GongbuApp({super.key, this.controller});
+class GongbuApp extends StatefulWidget {
+  const GongbuApp({super.key, this.controller, this.googleGateway});
   final StudyController? controller;
+  final GoogleAccountGateway? googleGateway;
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: '스마트 기출',
-    debugShowCheckedModeBanner: false,
-    locale: const Locale('ko'),
-    supportedLocales: const [Locale('ko')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    theme: ThemeData(
-      useMaterial3: true,
-      scaffoldBackgroundColor: paper,
-      colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: paper,
-        surfaceTintColor: Colors.transparent,
-      ),
-      cardTheme: CardThemeData(
-        color: Colors.white,
-        elevation: 0,
-        margin: const EdgeInsets.only(bottom: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(48, 52),
+  State<GongbuApp> createState() => _GongbuAppState();
+}
+
+class _GongbuAppState extends State<GongbuApp> {
+  late final GoogleAccountSession googleSession = GoogleAccountSession(
+    widget.googleGateway ?? NativeGoogleAccountGateway(),
+  );
+  @override
+  void dispose() {
+    googleSession.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => GoogleAccountScope(
+    session: googleSession,
+    child: MaterialApp(
+      title: '스마트 기출',
+      debugShowCheckedModeBanner: false,
+      locale: const Locale('ko'),
+      supportedLocales: const [Locale('ko')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: paper,
+        colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: paper,
+          surfaceTintColor: Colors.transparent,
+        ),
+        cardTheme: CardThemeData(
+          color: Colors.white,
+          elevation: 0,
+          margin: const EdgeInsets.only(bottom: 12),
           shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 52),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
           ),
         ),
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-      ),
+      home: widget.controller == null
+          ? const Bootstrap()
+          : LoginGate(controller: widget.controller!),
     ),
-    home: controller == null
-        ? const Bootstrap()
-        : LoginGate(controller: controller!),
   );
 }
 
@@ -126,19 +148,43 @@ class _BootstrapState extends State<Bootstrap> {
   );
 }
 
-class LoginGate extends StatelessWidget {
+class LoginGate extends StatefulWidget {
   const LoginGate({super.key, required this.controller});
   final StudyController controller;
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: controller,
-    builder: (context, _) => controller.guestEntryAccepted
-        ? Home(controller: controller)
-        : LoginScreen(
-            controller: controller,
-            onGuest: controller.continueAsGuest,
-          ),
-  );
+  State<LoginGate> createState() => _LoginGateState();
+}
+
+class _LoginGateState extends State<LoginGate> {
+  bool started = false;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!started) {
+      started = true;
+      final session = GoogleAccountScope.maybeOf(context);
+      if (widget.controller.googleEntryPreferred && session != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(session.restore());
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = GoogleAccountScope.maybeOf(context);
+    return ListenableBuilder(
+      listenable: Listenable.merge([widget.controller, ?session]),
+      builder: (context, _) =>
+          widget.controller.guestEntryAccepted || (session?.signedIn ?? false)
+          ? Home(controller: widget.controller)
+          : LoginScreen(
+              controller: widget.controller,
+              onGuest: widget.controller.continueAsGuest,
+            ),
+    );
+  }
 }
 
 class Home extends StatefulWidget {
@@ -275,12 +321,21 @@ class _HomeState extends State<Home> {
           ['스마트 기출', '학습자료실', '내 책장', '복습', '마이페이지'][tab],
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.only(right: 16),
             child: Chip(
-              avatar: Icon(Icons.offline_bolt_outlined, size: 17, color: pine),
-              label: Text('게스트 · 기기 저장', style: TextStyle(fontSize: 12)),
+              avatar: const Icon(
+                Icons.offline_bolt_outlined,
+                size: 17,
+                color: pine,
+              ),
+              label: Text(
+                (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
+                    ? 'Google · 기기 저장'
+                    : '게스트 · 기기 저장',
+                style: const TextStyle(fontSize: 12),
+              ),
             ),
           ),
         ],
@@ -737,33 +792,36 @@ class _HomeState extends State<Home> {
       heading('MY PAGE', '나의 학습 공간', '내 시험과 학습 기록을 한곳에서 관리해요.'),
       profileCardV2(),
       summaryPanelV2(),
-      panel(
-        const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.person_outline, color: pine),
-                SizedBox(width: 8),
-                Text(
-                  '게스트로 학습 중',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                ),
-              ],
-            ),
-            SizedBox(height: 8),
-            Text(
-              '회원가입 없이 바로 학습할 수 있어요.\n풀이·복습·즐겨찾기는 이 기기에 저장됩니다.',
-              style: TextStyle(height: 1.7),
-            ),
-            SizedBox(height: 8),
-            Text(
-              '앱 삭제·기기 분실 시 별도 백업이 없으면 기록을 복구하기 어렵습니다. 다른 기기로 자동 동기화되지는 않아요.',
-              style: TextStyle(height: 1.7),
-            ),
-          ],
+      if (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
+        panel(GoogleAccountCard(controller: c))
+      else
+        panel(
+          const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.person_outline, color: pine),
+                  SizedBox(width: 8),
+                  Text(
+                    '게스트로 학습 중',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8),
+              Text(
+                '회원가입 없이 바로 학습할 수 있어요.\n풀이·복습·즐겨찾기는 이 기기에 저장됩니다.',
+                style: TextStyle(height: 1.7),
+              ),
+              SizedBox(height: 8),
+              Text(
+                '앱 삭제·기기 분실 시 별도 백업이 없으면 기록을 복구하기 어렵습니다. 다른 기기로 자동 동기화되지는 않아요.',
+                style: TextStyle(height: 1.7),
+              ),
+            ],
+          ),
         ),
-      ),
       panel(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -906,7 +964,7 @@ class _HomeState extends State<Home> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Google·Apple 로그인은 준비 중입니다. 로그인 기능이 추가되면 이 기기의 게스트 기록을 확인하고 계정 기록과 합칠 수 있도록 준비하고 있어요. 지금은 서버로 자동 전송되지 않습니다.',
+              'Google로 계정을 연결할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다. Apple 로그인도 준비 중입니다.',
               style: TextStyle(height: 1.7),
             ),
             const SizedBox(height: 12),
@@ -917,6 +975,11 @@ class _HomeState extends State<Home> {
                       MaterialPageRoute<void>(
                         builder: (routeContext) => LoginScreen(
                           controller: c,
+                          onGoogleConnected: () {
+                            if (routeContext.mounted) {
+                              Navigator.of(routeContext).pop();
+                            }
+                          },
                           onGuest: () async {
                             await c.continueAsGuest();
                             if (routeContext.mounted) {

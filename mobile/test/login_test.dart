@@ -6,6 +6,7 @@ import 'package:gongbu_mobile/study.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'study_test.dart' show MemoryStorage;
+import 'google_fake.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +19,12 @@ void main() {
       final storage = MemoryStorage()..guestEntryAccepted = false;
       final c = await StudyController.load(storage, bank);
       final original = c.export();
-      await tester.pumpWidget(GongbuApp(controller: c));
+      await tester.pumpWidget(
+        GongbuApp(
+          controller: c,
+          googleGateway: FakeGoogleGateway(available: false),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(LoginScreen), findsOneWidget);
       for (final provider in ['Google', 'Apple']) {

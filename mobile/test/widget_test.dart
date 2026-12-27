@@ -258,7 +258,7 @@ void main() {
             )
             .last,
       );
-      expect(find.textContaining('Google·Apple 로그인은 준비 중'), findsOneWidget);
+      expect(find.textContaining('클라우드 동기화와 기존 기록 합치기는 준비 중'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

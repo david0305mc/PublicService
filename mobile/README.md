@@ -62,17 +62,17 @@ flutter build ios --simulator --debug --no-codesign
 
 ## 서버와 기록 호환성
 
-첫 실행에는 Google·Apple·게스트 선택 화면을 표시합니다. 현재 Google·Apple은 연결 준비 안내이며 실제 인증은 수행하지 않습니다. 게스트로 시작하면 기존 학습 기록을 유지하고 선택을 기기에만 저장해 다음 실행부터 바로 학습합니다. 마이페이지 → 로그인 방법 보기에서 다시 열 수 있습니다. 실제 Client ID 발급과 플랫폼별 등록 순서는 [LOGIN_SETUP.md](LOGIN_SETUP.md)에 정리했습니다.
+첫 실행에는 Google·Apple·게스트 선택 화면을 표시합니다. Android Google은 발급된 Web/Android Client ID를 대조해 공식 Google SDK에 연결했습니다. 성공 시 이름/이메일을 메모리에서만 표시하고, 학습 기록은 계속 기기에 저장합니다. 마이페이지에서 Google 로그아웃·연결 해제가 가능합니다. 게스트는 기존 기록을 유지하고 다음 실행부터 바로 학습하며, Google 선호일 때만 SDK 경량 복원을 시도합니다. iOS Google·Apple 인증과 서버 동기화는 아직 미연결입니다. 등록값과 연동 범위는 [LOGIN_SETUP.md](LOGIN_SETUP.md)에 정리했습니다.
 
-앱 전용 API·D1은 저장소의 [`backend/`](../backend/README.md)에 개발·운영으로 분리했습니다. 운영 API는 `https://gongbu-api.cloudflare-control-room.workers.dev`, 개발 API는 `https://gongbu-api-dev.cloudflare-control-room.workers.dev`입니다. Google·Apple Client ID 발급 전에는 개인 API가 잠겨 있으며, 현재 Flutter 앱에 로그인 화면·자동 동기화는 아직 연결하지 않았습니다.
+앱 전용 API·D1은 저장소의 [`backend/`](../backend/README.md)에 개발·운영으로 분리했습니다. Android용 Google 공개 Client ID는 발급·대조했으나 서버 인증 허용 목록과 동기화는 활성화하지 않았습니다. 현재 앱은 토큰이나 기록을 이 API로 보내지 않습니다.
 
-현재 Worker·D1을 웹에서 그대로 유지합니다. 앱의 초기 버전은 **기기 내 저장 방식**이며 계정 로그인·서버 동기화는 아직 구현하지 않았습니다. 앱은 학습 기록을 서버로 자동 전송하지 않습니다.
+현재 Worker·D1을 웹에서 그대로 유지합니다. 앱은 Google SDK 계정 인증을 선택할 수 있는 **기기 내 저장 방식**이며, 서버 계정 동기화는 아직 연결하지 않았습니다. 앱은 학습 기록을 서버로 자동 전송하지 않습니다.
 
 기존 `/api/progress`는 Sites가 주입하는 `oai-authenticated-user-id`와 동일 출처 검증에 의존합니다. Flutter가 임의로 이 헤더를 보내거나 웹 인증 검사를 제거하는 방식으로 연결하면 안 됩니다. 앱 동기화를 추가할 때는 먼저 Sites의 지원 범위를 확인하고, 검증 가능한 모바일 로그인·토큰 수명·철회·사용자 ID 매핑·충돌 처리·계정 삭제를 설계해야 합니다. 기존 사용자 계정에 안전하게 매핑할 수 있는지도 확인합니다. 별도 API가 필요하더라도 기존 데이터베이스에 대한 접근은 검증된 서버 계층을 거쳐야 합니다.
 
 기록은 웹의 `version: 1`, 영구 문항 ID, `progress`·`attempts`·`bookmarks` 형식을 유지합니다. 앱 체크포인트는 `mobileSession`에 별도로 보관하고, 가져온 웹의 session·mock 등 다른 필드는 그대로 내보냅니다. 웹사이트로 가져갈 때 앱 체크포인트는 이어지지 않습니다. 채점 버전이 달라진 앱 체크포인트는 재개를 막고 기존 학습 이력은 유지합니다.
 
-현재는 **기기 저장 게스트 모드**입니다. 별도 SQLite 메타데이터에 guest ID를 보관하며 백업에서 다른 기기의 ID를 가져오지 않습니다. SQLite schema 1→2 업그레이드는 기존 기록을 유지합니다. 향후 로그인 시 사용할 중복 제거·설정/북마크 수정 시각·충돌 검사의 병합 로직과 계정 업로드 계획 생성을 구현했습니다. 실제 로그인·서버 업로드는 아직 실행하지 않으며, 연결 순서는 [게스트·계정 병합 안내](ACCOUNT_MERGE.md)를 참고하세요.
+학습 기록은 **기기 저장 게스트 형식**을 유지하며 Android Google SDK 인증을 선택할 수 있습니다. 별도 SQLite 메타데이터에 guest ID를 보관하며 백업에서 다른 기기의 ID를 가져오지 않습니다. SQLite schema 1→2 업그레이드는 기존 기록을 유지합니다. 향후 서버 계정 연결 시 사용할 중복 제거·설정/북마크 수정 시각·충돌 검사의 병합 로직과 계정 업로드 계획 생성을 구현했습니다. 서버 업로드는 아직 연결하지 않았으며, 연결 순서는 [게스트·계정 병합 안내](ACCOUNT_MERGE.md)를 참고하세요.
 
 ## 출시 전에 남은 작업
 
@@ -89,7 +89,7 @@ flutter build ios --simulator --debug --no-codesign
 
 ## 로컬 서명 APK 및 향후 스토어 제출 참고
 
-무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 현재 버전은 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. 기본 런처 아이콘은 임시이므로 정식 공개 전 별도 확정이 필요합니다.
+무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 기존 APK에는 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. Android Google SDK 연결은 앱 소스에만 반영했으며 APK를 새로 만들지 않았습니다. 기본 런처 아이콘은 임시이므로 정식 공개 전 별도 확정이 필요합니다.
 
 macOS에서는 저장소 루트에서 Flutter SDK를 PATH에 넣고 JDK 17의 `JAVA_HOME`, Android SDK 경로를 설정한 뒤 실행합니다.
 
