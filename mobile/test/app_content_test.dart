@@ -75,8 +75,8 @@ void main() {
     final historicalTax = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-disclosure-tax',
     );
-    expect(historicalTax.questions.length, 24);
-    expect(historicalTax.partiallyReviewed, true);
+    expect(historicalTax.questions.length, 40);
+    expect(historicalTax.partiallyReviewed, false);
     expect(historicalTax.questions[11].key, [0, 1, 2, 3, 4]);
     final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
     final publicLaw = c.myPapers.firstWhere(

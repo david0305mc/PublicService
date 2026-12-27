@@ -325,6 +325,6 @@ APK 작업 없이 `.venv/bin/python scripts/prepare-mobile-realtor-stage2.py` �
 
 `.venv/bin/python scripts/prepare-mobile-realtor-history.py` → `npm run mobile:content`로2017년 A형1차80개(학개론40+민법40)를 갱신한다. 법령 시행일과 판례 선고일을 구분해 출제일 이후 근거를 거부한다. `--check`는 보존 원본·공식키·법령 근거 해시와 앱 문항을 재대조한다. 기존 제37회2차 가공기와 서로의 문항 순서를 바꾸지 않는다. 새 PC는 검토 JSON 외에 별도 보존한 원본/근거 캐시를 준비한다. 웹 생성·빌드·배포와 APK 명령은 실행하지 않는다.
 
-시간제 모의고사는 `mobile/lib/study_mock.dart`와 `mock_views.dart`, 호환 검증은 `study_state.dart`/`study_merge.dart`, 모델/화면 회귀는 `mobile/test/mock*_test.dart`에 있다. 기존 SQLite version2와 학습 백업 version1을 유지한다. `npm run mobile:validate`와 `node scripts/flutter.mjs analyze`로 검증한다. 앱4659문항과 기존APK4360문항을 구분한다.
+시간제 모의고사는 `mobile/lib/study_mock.dart`와 `mock_views.dart`, 호환 검증은 `study_state.dart`/`study_merge.dart`, 모델/화면 회귀는 `mobile/test/mock*_test.dart`에 있다. 기존 SQLite version2와 학습 백업 version1을 유지한다. `npm run mobile:validate`와 `node scripts/flutter.mjs analyze`로 검증한다. 앱4675문항과 기존APK4360문항을 구분한다.
 
-2017년2차 A형도 같은 앱 전용 historical 가공기로 처리한다. `mobile/content/reviews/2017-stage2-session{1,2}-a-{key,review}.json`이 교시별 키와 검토 범위를 보존한다. 전체120키 대조는104개 학습 수록(중개사법40+공법40+공시법24)과 구별한다. 1교시80문항/100분 모의고사가 열렸다. 다음 원문은2교시25번이며16개가 남았다. 다음 시작점과 장기 완료 기준은 [mobile/WORK_PLAN.md](mobile/WORK_PLAN.md)에 있다.
+2017년2차 A형도 같은 앱 전용 historical 가공기로 처리한다. `mobile/content/reviews/2017-stage2-session{1,2}-a-{key,review}.json`이 교시별 키와 검토 범위를 보존한다. 최종키120개와 원문/출제 당시 근거를 대조하여120개를 자체검토 수록했다(중개사법40+공법40+공시법/세법40).1교시80문항/100분과2교시40문항/50분 모의고사가 열렸다. 전문감수/현행 전체 검토와 실제 기기 검증은 미완료이며 다음 원문은2018년1차 A형 학개론이다. 다음 시작점과 장기 완료 기준은 [mobile/WORK_PLAN.md](mobile/WORK_PLAN.md)에 있다.

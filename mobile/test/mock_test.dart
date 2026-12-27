@@ -137,17 +137,47 @@ void main() {
       expect(c.attempts, hasLength(5));
     },
   );
-  test('incomplete 2017 disclosure and tax timed exam stays locked', () async {
-    final exam = buildTimedExams(bank).singleWhere(
-      (p) =>
-          p.questions.first.year == 2017 &&
-          p.questions.first.subject == 'realtor-disclosure-tax',
-    );
-    expect(exam.available, false);
-    expect(exam.questions.length, 24);
-    final c = await StudyController.load(MemoryStorage(), bank);
-    await expectLater(c.startMock(exam), throwsStateError);
-  });
+  test(
+    'complete 2017 session2 restores and grades its forty question timed exam',
+    () async {
+      final exam = buildTimedExams(bank).singleWhere(
+        (p) =>
+            p.questions.first.year == 2017 &&
+            p.questions.first.subject == 'realtor-disclosure-tax',
+      );
+      expect(exam.available, true);
+      expect(exam.questions.length, 40);
+      expect(exam.minutes, 50);
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.startMock(exam);
+      await c.moveMock(11);
+      final allAnswers = exam.questions[11];
+      expect(allAnswers.id, 'realtor-28-stage2-session2-A-12');
+      await c.chooseMockAnswer(4);
+      await c.moveMock(29);
+      final calculation = exam.questions[29];
+      await c.chooseMockAnswer(2);
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'][allAnswers.id], 4);
+      expect(reopened.activeMock!['answers'][calculation.id], 2);
+      expect(reopened.attempts, isEmpty);
+      await reopened.finishMock();
+      final results = reopened.mockHistory.single['results'];
+      expect(results[allAnswers.id]['correct'], true);
+      expect(results[calculation.id]['correct'], true);
+      expect(reopened.attempts, hasLength(40));
+      expect(
+        reopened.attempts.every(
+          (a) => a['questionId'].toString().startsWith(
+            'realtor-28-stage2-session2-A-',
+          ),
+        ),
+        true,
+      );
+    },
+  );
   test('editable draft, navigation, flags and paused time persist without grading practice', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);

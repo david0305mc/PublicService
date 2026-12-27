@@ -69,8 +69,8 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual([len(m.common.read(r['keyFile'])['answers'])for r in reviews],[80,40])
   self.assertEqual(m.common.read(reviews[1]['keyFile'])['answers'][11],[1,2,3,4,5])
   self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,81)))
-  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),16)
-  self.assertEqual([r['fullPaperReviewed']for r in reviews],[True,False])
+  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),0)
+  self.assertEqual([r['fullPaperReviewed']for r in reviews],[True,True])
   for bad in [[],[1,1],[2,1],[True],0,[0,1],[1,6],None]:
    with self.subTest(bad=bad),self.assertRaises(ValueError):m.answer_choices(bad)
  def test_second_stage_original_prompts_and_options_match_independent_pdf(self):
@@ -193,4 +193,22 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual(q['answer'],0);self.assertEqual(q['acceptedAnswers'],[0,1,2,3,4])
   self.assertEqual(q['answerPage'],3);self.assertEqual(q['subjectId'],'realtor-disclosure-tax')
   self.assertTrue(q['id'].startswith('realtor-28-stage2-session2-A-'))
+ def test_2017_tax_calculation_and_historical_formula_receipts(self):
+  review=m.common.read(m.REVIEW_FILES[2]);rows={q['number']:q for q in review['questions']};q=rows[30];c=q['numericCheck']
+  converted=1_000_000_000*350_000_000//500_000_000
+  expenses=350_000_000*3//100
+  gain=(1_000_000_000-converted-expenses)*(1_000_000_000-900_000_000)//1_000_000_000
+  self.assertEqual(converted,c['convertedAcquisition']);self.assertEqual(expenses,c['estimatedExpenses'])
+  self.assertEqual(gain,28_950_000);self.assertEqual(gain,c['taxableGain']);self.assertEqual(q['answer'],3)
+  table=next(t for line in q['content']['prompt']for t in line if t['type']=='table')
+  self.assertEqual(table['rows'][1],['양도','10억원','5억원','2017.3.2.'])
+  self.assertEqual(table['rows'][2],['취득','확인 불가능','3억5천만원','2013.2.4.'])
+  formulae=[e for e in q['legalEvidence']if e.get('sourceType')=='official-law-formula-image']
+  self.assertEqual({e['article']for e in formulae},{'160','176-2'})
+  for e in formulae:
+   m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
+   m.common.preserved(e['selectionFile'],e['selectionSha256'],'data/staging/law-review/')
+   self.assertTrue(e['visuallyInspected']);self.assertLessEqual(e['observedEffectiveDate'],review['examDate'])
+  self.assertIn('2018-12-31',rows[33]['choiceNotes'][3]);self.assertIn('2천만원',rows[33]['choiceNotes'][3])
+  self.assertIn('월 임대차금액',rows[35]['choiceNotes'][3]);self.assertIn('다음 날',rows[36]['choiceNotes'][3])
 if __name__=='__main__':unittest.main()
