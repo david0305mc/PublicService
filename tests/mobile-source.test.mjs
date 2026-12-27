@@ -6,7 +6,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,5315);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,5355);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -153,9 +153,9 @@ test('2020 second session completes the year and preserves every accepted questi
  for(const n of [18,32,38])assert.equal(rows[n-1].sourceRegions.length,2);
 });
 
-test('2021 realty preserves forty originals, native tables and both question22 answers',async()=>{
+test('2021 first stage preserves eighty originals, native tables and both multiple-answer keys',async()=>{
  const source=await mobileContentSource({check:true}),r=await read('mobile/content/reviews/2021-stage1-a-review.json'),k=await read(r.keyFile),rows=source.records.filter(q=>q.examId===r.examId);
- assert.equal(rows.length,40);assert.equal(r.fullPaperReviewed,false);assert.deepEqual(r.pendingOriginalNumbers,Array.from({length:40},(_,i)=>i+41));assert.deepEqual(rows[21].acceptedAnswers,[1,3]);
- for(const q of rows){assert.equal(q.year,2021);assert.equal(q.subjectId,'realtor-realty');assert.match(q.id,/^realtor-32-stage1-A-/);assert.deepEqual((q.acceptedAnswers??[q.answer]).map(a=>a+1),Array.isArray(k.answers[q.number-1])?k.answers[q.number-1]:[k.answers[q.number-1]]);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.verification.paperReviewStatus,'partial-review-pending');assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);}
+ assert.equal(rows.length,80);assert.equal(r.fullPaperReviewed,true);assert.deepEqual(r.pendingOriginalNumbers,[]);assert.deepEqual(rows[21].acceptedAnswers,[1,3]);assert.deepEqual(rows[76].acceptedAnswers,[0,1,2,3,4]);assert.equal(rows[50].sourceRegions.length,2);
+ for(const q of rows){assert.equal(q.year,2021);assert.equal(q.subjectId,q.number<=40?'realtor-realty':'realtor-civil');assert.match(q.id,/^realtor-32-stage1-A-/);assert.deepEqual((q.acceptedAnswers??[q.answer]).map(a=>a+1),Array.isArray(k.answers[q.number-1])?k.answers[q.number-1]:[k.answers[q.number-1]]);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.verification.paperReviewStatus,'complete-self-reviewed');assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);}
  for(const n of [19,24,26])assert.ok(rows[n-1].content.prompt.flat().some(t=>t.type==='table'));assert.match(JSON.stringify(rows[5].content),/mfrac/);assert.match(JSON.stringify(rows[7].content),/msub/);
 });

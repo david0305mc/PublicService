@@ -43,13 +43,102 @@ void main() {
       );
       expect(exam.expected, 80);
       expect(exam.minutes, 100);
-      expect(exam.available, false);
-      await expectLater(reopened.startMock(exam), throwsStateError);
-      expect(reopened.activeMock, isNull);
+      expect(exam.available, true);
+      await reopened.startMock(exam);
+      expect(reopened.activeMock, isNotNull);
       final restored = await StudyController.load(MemoryStorage(), bank);
       await restored.restore(reopened.export());
       expect(restored.paperCheckpoint(current)!['index'], 22);
       expect(restored.paperCheckpoint(older)!['index'], 1);
+    }
+  });
+  test('2021 eighty-answer mock restores both multiple-answer keys and independent practice checkpoints', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) => p.questions.first.year == 2021 && p.profile == 'realtor-stage1',
+    );
+    expect(exam.available, true);
+    expect(exam.minutes, 100);
+    expect(exam.questions, hasLength(80));
+    expect(
+      exam.questions.take(40).every((q) => q.subject == 'realtor-realty'),
+      true,
+    );
+    expect(
+      exam.questions.skip(40).every((q) => q.subject == 'realtor-civil'),
+      true,
+    );
+    expect(exam.questions[21].key, [1, 3]);
+    expect(exam.questions[76].key, [0, 1, 2, 3, 4]);
+    for (final allAnswer in [0, 1, 2, 3, 4]) {
+      final realtyAnswer = allAnswer.isEven ? 1 : 3;
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage1', ['realtor-stage1']);
+      final realty = c.myPapers.singleWhere(
+        (p) => p.year == 2021 && p.subject == 'realtor-realty',
+      );
+      final civil = c.myPapers.singleWhere(
+        (p) => p.year == 2021 && p.subject == 'realtor-civil',
+      );
+      final older = c.myPapers.singleWhere(
+        (p) => p.year == 2020 && p.subject == 'realtor-civil',
+      );
+      for (final paper in [older, realty]) {
+        await c.openPaper(paper);
+        await c.answer(paper.first, paper.first.key.first, 'sure');
+        await c.next();
+      }
+      await c.openPaper(civil);
+      for (var i = 0; i < 36; i++) {
+        await c.next();
+      }
+      await c.answer(civil.questions[36], allAnswer, 'sure');
+      await c.next();
+      expect(c.attempts.last['correct'], true);
+      await c.startMock(exam);
+      for (var i = 0; i < exam.questions.length; i++) {
+        await c.moveMock(i);
+        await c.chooseMockAnswer(
+          i == 21
+              ? realtyAnswer
+              : i == 76
+              ? allAnswer
+              : exam.questions[i].key.first,
+        );
+      }
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'], hasLength(80));
+      expect(
+        reopened.activeMock!['answers'][exam.questions[21].id],
+        realtyAnswer,
+      );
+      expect(reopened.activeMock!['answers'][exam.questions[76].id], allAnswer);
+      expect(reopened.paperCheckpoint(realty)!['index'], 1);
+      expect(reopened.paperCheckpoint(civil)!['index'], 37);
+      expect(reopened.paperCheckpoint(older)!['index'], 1);
+      final restored = await StudyController.load(MemoryStorage(), bank);
+      await restored.restore(reopened.export());
+      expect(restored.activeMock!['answers'], reopened.activeMock!['answers']);
+      expect(restored.paperCheckpoint(civil)!['index'], 37);
+      await restored.finishMock();
+      final results = restored.mockHistory.single['results'] as Map;
+      expect(results, hasLength(80));
+      expect(results.values.every((r) => r['correct'] == true), true);
+      expect(restored.mockHistory.single['score'], 100);
+      expect(
+        restored.attempts.where(
+          (a) => a['questionId'].toString().startsWith('realtor-32-stage1-A-'),
+        ),
+        hasLength(82),
+      );
+      final submitted = await StudyController.load(MemoryStorage(), bank);
+      await submitted.restore(restored.export());
+      expect(submitted.activeMock, isNull);
+      expect(submitted.mockHistory.single['score'], 100);
+      expect(submitted.paperCheckpoint(realty)!['index'], 1);
+      expect(submitted.paperCheckpoint(civil)!['index'], 37);
+      expect(submitted.paperCheckpoint(older)!['index'], 1);
     }
   });
   testWidgets('2021 source tables and native fraction render at phone width', (
