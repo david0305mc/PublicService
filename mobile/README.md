@@ -1,11 +1,13 @@
 # 스마트 기출 Flutter 앱
 
-사용자 최신 지시: APK/AAB 빌드·서명·검증·교체는 중단한다. 앱 콘텐츠/소스 구현·테스트·GitHub 반영은 계속한다. 아래 APK 안내는 과거 기록 또는 명시 요청 시 참고용이며 현재 완료 조건이 아니다.
+앱 콘텐츠/소스 구현·테스트·GitHub 반영을 계속한다. APK는 사용자 명시 요청 또는 GitHub Actions 수동 버튼으로 빌드한다. 다운로드 사이트 파일 교체·스토어 배포는 별도 요청이 있을 때만 진행한다.
 
 
 웹 Sites27을 고정하고 **앱만 수정**합니다. 기존 웹과 **같은 Git 저장소**의 `mobile/`에서 Android·iOS 앱을 개발합니다. 웹 소스는 루트에 유지하고 앱 화면·저장소는 Dart로 구현합니다. WebView 앱이 아니며 문항의 HTML/MathML은 Flutter 위젯으로 표시합니다.
 
 ## 실행
+
+GitHub에서 버튼으로 APK를 만들고 받으려면 [GitHub Actions 안내](GITHUB_ACTIONS.md)를 따른다. `Android APK (manual)`을 수동 실행하며, 처음 한 번 기존 서명 키를 Actions Secrets에 등록해야 한다.
 
 Flutter **3.50.4 stable / Dart 3.14.4**에서 검증합니다. 저장소 루트에서:
 
