@@ -52,6 +52,10 @@ void main() {
             .available,
         true,
       );
+      expect(
+        exams.singleWhere((p) => p.questions.first.year == 2018).available,
+        true,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },

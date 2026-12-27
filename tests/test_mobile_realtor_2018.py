@@ -12,13 +12,13 @@ class Realtor2018Tests(unittest.TestCase):
  def test_booklet_originals_final_key_and_subject_coverage(self):
   m.validate(self.r,self.k)
   self.assertEqual(self.r['examDate'],'2018-10-27');self.assertEqual(self.r['booklet'],'A')
-  self.assertEqual(len(self.k['answers']),80);self.assertEqual(sorted(self.rows),list(range(1,41)))
-  self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)))
-  self.assertFalse(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
+  self.assertEqual(len(self.k['answers']),80);self.assertEqual(sorted(self.rows),list(range(1,81)))
+  self.assertEqual(self.r['pendingOriginalNumbers'],[])
+  self.assertTrue(self.r['fullPaperReviewed']);self.assertFalse(self.r['professionalReviewComplete']);self.assertFalse(self.r['currentLawFullyReviewed'])
   prefix,rows=m.paper_rows(self.r);self.assertEqual(prefix,'realtor-29-stage1-A-')
-  self.assertTrue(all(q['subjectId']=='realtor-realty'and q['year']==2018 and q['verification']['subjectReviewStatus']=='complete-self-reviewed'and q['verification']['paperReviewStatus']=='partial-review-pending'for q in rows))
-  self.assertEqual(rows[0]['id'],'realtor-29-stage1-A-01');self.assertEqual(rows[-1]['id'],'realtor-29-stage1-A-40')
- def test_every_prompt_and_two_hundred_choices_match_the_pdf_independently(self):
+  self.assertTrue(all(q['subjectId']==('realtor-realty'if q['number']<=40 else'realtor-civil')and q['year']==2018 and q['verification']['subjectReviewStatus']=='complete-self-reviewed'and q['verification']['paperReviewStatus']=='complete-self-reviewed'for q in rows))
+  self.assertEqual(rows[0]['id'],'realtor-29-stage1-A-01');self.assertEqual(rows[-1]['id'],'realtor-29-stage1-A-80')
+ def test_every_prompt_and_four_hundred_choices_match_the_pdf_independently(self):
   doc=m.fitz.open(ROOT/self.r['sourceFile'])
   norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—]','',unicodedata.normalize('NFKC',s))
   for q in self.r['questions']:
@@ -65,7 +65,39 @@ class Realtor2018Tests(unittest.TestCase):
    if change=='booklet':r['booklet']='B'
    if change=='answer':r['questions'][0]['answer']=5
    if change=='future':r['questions'][2]['legalEvidence'][0]['observedEffectiveDate']='2018-10-28'
-   if change=='pending':r['pendingOriginalNumbers'].remove(41)
-   if change=='complete':r['fullPaperReviewed']=True
+   if change=='pending':r['pendingOriginalNumbers'].append(41)
+   if change=='complete':r['fullPaperReviewed']=False
    with self.subTest(change=change),self.assertRaises(ValueError):m.validate(r,self.k)
+ def test_all_civil_law_and_case_receipts_precede_the_exam(self):
+  for n in range(41,81):
+   q=self.rows[n];self.assertTrue(q['legalEvidence']);self.assertEqual(q['answer'],self.k['answers'][n-1])
+   for e in q['legalEvidence']:
+    m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
+    observed=e['decisionDate']if e.get('sourceType')=='court-decision'else e['observedEffectiveDate']
+    self.assertLessEqual(observed,self.r['examDate']);self.assertEqual(e['asOf'],self.r['examDate'])
+  for n in [44,51,58,65]:self.assertEqual(len(self.rows[n]['continuationBounds']),1)
+  self.assertEqual(self.rows[53]['answer'],3)
+  e=next(e for e in self.rows[53]['legalEvidence']if e.get('caseNumber')=='2017마1093')
+  self.assertEqual(e['decisionDate'],'2018-01-25')
+  self.assertIn('전세권 존속기간이 시작되기 전에',(ROOT/e['textFile']).read_text())
+ def test_remaining_joint_mortgage_limit_is_independently_calculated(self):
+  q=self.rows[63];c=q['numericCheck'];remaining=120_000_000-80_000_000
+  self.assertEqual(remaining,c['remainingMaximum']);self.assertEqual(min(remaining,55_000_000),c['preferredDistribution'])
+  self.assertEqual(q['answer'],2);self.assertEqual(c['preferredDistribution'],40_000_000)
+  e=next(e for e in q['legalEvidence']if e.get('caseNumber')=='2013다16992')
+  self.assertEqual(e['decisionDate'],'2017-12-21')
+  self.assertIn('최초의 채권최고액에서',(ROOT/e['textFile']).read_text())
+ def test_housing_shop_and_enforcement_rules_use_the_historical_scope(self):
+  q=self.rows[61]
+  self.assertEqual({e['caseNumber']for e in q['legalEvidence']if e.get('sourceType')=='court-decision'},{'2005다22688','2011다55214','2008다70763','2009다19246'})
+  self.assertEqual(q['answer'],3)
+  e=next(e for e in self.rows[79]['legalEvidence']if e.get('article')=='10-4')
+  text=(ROOT/e['rawFile']).with_suffix('.txt').read_text();self.assertIn('1년 6개월 이상',text)
+  self.assertEqual(e['observedEffectiveDate'],'2018-10-16')
+  self.assertEqual(self.rows[79]['answer'],5)
+  self.assertIn('2년',self.rows[78]['choiceNotes'][0])
+ def test_post_exam_judgment_cannot_validate_a_2018_explanation(self):
+  r=copy.deepcopy(self.r);e=next(e for q in r['questions']if q['number']==63 for e in q['legalEvidence']if e.get('sourceType')=='court-decision')
+  e['decisionDate']='2018-10-28'
+  with self.assertRaises(ValueError):m.validate(r,self.k)
 if __name__=='__main__':unittest.main()

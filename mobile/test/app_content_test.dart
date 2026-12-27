@@ -142,7 +142,7 @@ void main() {
       80,
     );
   });
-  test('2018 realty preserves its own checkpoint and keeps the eighty question timed exam locked', () async {
+  test('2018 complete subjects preserve separate checkpoints and unlock the eighty question timed exam', () async {
     final bank = await QuestionBank.load();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
@@ -171,10 +171,10 @@ void main() {
     expect(reopened.attempts.last['correct'], true);
     final timed = buildTimedExams(bank)
         .singleWhere((p) => p.questions.first.year == 2018);
-    expect(timed.questions, hasLength(40));
+    expect(timed.questions, hasLength(80));
     expect(timed.expected, 80);
-    expect(timed.available, false);
-    await expectLater(reopened.startMock(timed), throwsStateError);
+    expect(timed.available, true);
+    await reopened.startMock(timed);
     expect(reopened.attempts, hasLength(2));
   });
 }

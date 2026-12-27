@@ -14,6 +14,56 @@ void main() {
     paper = buildTimedExams(bank)
         .firstWhere((p) => p.profile == 'realtor-stage1' && p.available);
   });
+
+  test(
+    'complete 2018 A paper restores both subjects and grades eighty answers',
+    () async {
+      final exam = buildTimedExams(bank)
+          .singleWhere((p) => p.questions.first.year == 2018);
+      expect(exam.available, true);
+      expect(exam.minutes, 100);
+      expect(exam.questions, hasLength(80));
+      expect(
+        exam.questions.take(40).every((q) => q.subject == 'realtor-realty'),
+        true,
+      );
+      expect(
+        exam.questions.skip(40).every((q) => q.subject == 'realtor-civil'),
+        true,
+      );
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.startMock(exam);
+      final realty = exam.questions.first;
+      await c.chooseMockAnswer(realty.key.first);
+      await c.moveMock(40);
+      final civil = exam.questions[40];
+      expect(civil.id, 'realtor-29-stage1-A-41');
+      await c.chooseMockAnswer(3);
+      await c.moveMock(79);
+      final last = exam.questions.last;
+      await c.chooseMockAnswer(0);
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'][realty.id], realty.key.first);
+      expect(reopened.activeMock!['answers'][civil.id], 3);
+      expect(reopened.activeMock!['answers'][last.id], 0);
+      expect(reopened.attempts, isEmpty);
+      await reopened.finishMock();
+      final result = reopened.mockHistory.single['results'];
+      expect(result[realty.id]['correct'], true);
+      expect(result[civil.id]['correct'], true);
+      expect(result[last.id]['correct'], true);
+      expect(reopened.attempts, hasLength(80));
+      expect(
+        reopened.attempts.every(
+          (a) => a['questionId'].toString().startsWith('realtor-29-stage1-A-'),
+        ),
+        true,
+      );
+    },
+  );
+
   test('official sessions require complete distinct originals and preserve timings', () {
     final exams = buildTimedExams(bank);
     expect(paper.questions.length, 80);
