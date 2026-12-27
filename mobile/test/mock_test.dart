@@ -80,7 +80,7 @@ void main() {
       (p) => p.questions.first.year == 2017 && p.profile == 'realtor-stage2',
     );
     expect(historical.available, false);
-    expect(historical.questions.length, 5);
+    expect(historical.questions.length, 21);
     final c = await StudyController.load(MemoryStorage(), bank);
     await expectLater(c.startMock(historical), throwsStateError);
     expect(c.activeMock, isNull);

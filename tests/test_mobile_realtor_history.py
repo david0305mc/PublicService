@@ -68,8 +68,8 @@ class HistoricalRealtorTests(unittest.TestCase):
    self.assertEqual(review['answerPage'],review['session']+1)
   self.assertEqual([len(m.common.read(r['keyFile'])['answers'])for r in reviews],[80,40])
   self.assertEqual(m.common.read(reviews[1]['keyFile'])['answers'][11],[1,2,3,4,5])
-  self.assertEqual([q['number']for q in reviews[0]['questions']],[1,2,4,5,6])
-  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),115)
+  self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,22)))
+  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),99)
   self.assertTrue(all(not r['fullPaperReviewed']for r in reviews))
   for bad in [[],[1,1],[2,1],[True],0,[0,1],[1,6],None]:
    with self.subTest(bad=bad),self.assertRaises(ValueError):m.answer_choices(bad)
@@ -93,4 +93,22 @@ class HistoricalRealtorTests(unittest.TestCase):
    if kind=='pending':r['pendingOriginalNumbers'].append(1)
    if kind=='claim':r['fullPaperReviewed']=True
    with self.subTest(kind=kind),self.assertRaises(ValueError):m.validate(r,key)
+ def test_historical_form_and_split_commencement_are_preserved(self):
+  review=m.common.read(m.REVIEW_FILES[1]);rows={q['number']:q for q in review['questions']}
+  form=next(e for e in rows[3]['legalEvidence']if e.get('sourceType')=='official-form-pdf')
+  path=m.common.preserved(form['rawFile'],form['sha256'],'data/staging/law-review/')
+  pdf=m.fitz.open(path);text=re.sub(r'\s','',pdf[0].get_text())
+  self.assertIn('분사무소설치신고서',text);self.assertIn('등록번호',text)
+  self.assertIn('공인중개사자격증발급시ㆍ도',text);self.assertNotIn('설치사유',text)
+  self.assertEqual(form['formRevisionDate'],'2014-07-29')
+  exclusive=next(e for e in rows[19]['legalEvidence']if e.get('sourceType')=='official-form-pdf')
+  path=m.common.preserved(exclusive['rawFile'],exclusive['sha256'],'data/staging/law-review/')
+  text=re.sub(r'\s','',m.fitz.open(path)[0].get_text())
+  self.assertIn('계약체결후7일이내',text)
+  self.assertIn('2주일에1회이상',text)
+  law=next(e for e in rows[10]['legalEvidence']if e['article']=='14')
+  self.assertEqual(law['observedEffectiveDate'],'2017-05-30')
+  path=m.common.preserved(law['rawFile'],law['sha256'],'data/staging/law-review/')
+  source=path.read_text();self.assertIn('임대차 기간에 관한 분쟁',source)
+  self.assertIn('제14조부터 제29조까지',source)
 if __name__=='__main__':unittest.main()
