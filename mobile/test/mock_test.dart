@@ -65,9 +65,73 @@ void main() {
     },
   );
 
+  test('2018 second session restores forty answers, accepts both question28 choices and preserves older checkpoints', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) =>
+          p.profile == 'realtor-stage2' &&
+          p.questions.first.year == 2018 &&
+          p.expected == 40,
+    );
+    expect(exam.available, true);
+    expect(exam.minutes, 50);
+    expect(exam.questions, hasLength(40));
+    expect(
+      exam.questions.every((q) => q.subject == 'realtor-disclosure-tax'),
+      true,
+    );
+    expect(exam.questions[27].key, [2, 4]);
+    for (final answer in [2, 4]) {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage2', ['realtor-stage2']);
+      final current = c.myPapers.singleWhere(
+        (p) => p.year == 2018 && p.subject == 'realtor-disclosure-tax',
+      );
+      final older = c.myPapers.singleWhere(
+        (p) => p.year == 2017 && p.subject == 'realtor-disclosure-tax',
+      );
+      expect(current.partiallyReviewed, false);
+      expect(current.coverageLabel, '40문항 수록');
+      await c.openPaper(older);
+      await c.answer(older.first, older.first.key.first, 'sure');
+      await c.next();
+      await c.openPaper(current);
+      await c.answer(current.first, 0, 'sure');
+      await c.next();
+      await c.startMock(exam);
+      await c.chooseMockAnswer(0);
+      await c.moveMock(27);
+      await c.chooseMockAnswer(answer);
+      await c.moveMock(39);
+      await c.chooseMockAnswer(1);
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'][exam.questions[27].id], answer);
+      expect(reopened.paperCheckpoint(older)!['index'], 1);
+      expect(reopened.paperCheckpoint(current)!['index'], 1);
+      await reopened.finishMock();
+      final results = reopened.mockHistory.single['results'];
+      expect(results[exam.questions.first.id]['correct'], true);
+      expect(results[exam.questions[27].id]['correct'], true);
+      expect(results[exam.questions.last.id]['correct'], true);
+      expect(
+        reopened.attempts.where(
+          (a) => a['questionId'].toString().startsWith(
+            'realtor-29-stage2-session2-A-',
+          ),
+        ),
+        hasLength(41),
+      );
+      expect(reopened.attempts.first['questionId'], older.first.id);
+    }
+  });
+
   test('2018 stage2 subjects keep independent practice checkpoints', () async {
     final exam = buildTimedExams(bank).singleWhere(
-      (p) => p.profile == 'realtor-stage2' && p.questions.first.year == 2018,
+      (p) =>
+          p.profile == 'realtor-stage2' &&
+          p.questions.first.year == 2018 &&
+          p.expected == 80,
     );
     expect(exam.available, true);
     expect(exam.questions, hasLength(80));
@@ -119,7 +183,10 @@ void main() {
 
   test('2018 stage2 eighty-answer timed exam restores and accepts every official answer for question52', () async {
     final exam = buildTimedExams(bank).singleWhere(
-      (p) => p.profile == 'realtor-stage2' && p.questions.first.year == 2018,
+      (p) =>
+          p.profile == 'realtor-stage2' &&
+          p.questions.first.year == 2018 &&
+          p.expected == 80,
     );
     expect(exam.available, true);
     expect(exam.expected, 80);
