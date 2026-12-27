@@ -39,6 +39,41 @@ void main() {
     );
     expect(duplicate.available, false);
   });
+  test(
+    '2017 A civil additions unlock a separate eighty question timed paper',
+    () async {
+      final historical = buildTimedExams(bank)
+          .singleWhere((p) => p.questions.first.year == 2017);
+      expect(historical.available, true);
+      expect(historical.minutes, 100);
+      expect(historical.questions.length, 80);
+      expect(historical.questions.every((q) => q.data['booklet'] == 'A'), true);
+      expect(
+        historical.questions.where((q) => q.subject == 'realtor-civil').length,
+        40,
+      );
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.startMock(historical);
+      await c.moveMock(40);
+      final civil = historical.questions[40];
+      expect(civil.id, 'realtor-28-stage1-A-41');
+      await c.chooseMockAnswer(civil.key.first);
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'][civil.id], civil.key.first);
+      expect(reopened.attempts, isEmpty);
+      await reopened.finishMock();
+      expect(reopened.mockHistory.single['results'][civil.id]['correct'], true);
+      expect(reopened.attempts.length, 80);
+      expect(
+        reopened.attempts.every(
+          (a) => a['questionId'].toString().startsWith('realtor-28-stage1-A-'),
+        ),
+        true,
+      );
+    },
+  );
   test('editable draft, navigation, flags and paused time persist without grading practice', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);

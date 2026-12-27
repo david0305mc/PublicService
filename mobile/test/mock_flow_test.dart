@@ -21,7 +21,7 @@ void main() {
   }
 
   testWidgets(
-    'home opens timed exams and incomplete historical/session2 papers remain locked',
+    'home opens complete historical exams and keeps incomplete session2 locked',
     (tester) async {
       phone(tester);
       final c = await StudyController.load(MemoryStorage(), bank);
@@ -38,7 +38,7 @@ void main() {
       );
       expect(
         exams.where((p) => p.questions.first.year == 2017).single.available,
-        false,
+        true,
       );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

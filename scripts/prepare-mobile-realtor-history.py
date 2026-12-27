@@ -28,10 +28,17 @@ def validate(review, key):
         if (any(len(row[k]) != 5 or not all(isinstance(v,str) and v.strip() for v in row[k]) for k in ['options','choiceNotes']) or
             not row['prompt'].strip() or not row['explanation'].strip() or row.get('pendingReason')):
             raise ValueError('Incomplete historical original or explanation')
+        if n > 40 and (not row.get('legalEvidence') or not row.get('references')):
+            raise ValueError('Historical civil explanation needs preserved legal evidence')
         for evidence in row['legalEvidence']:
-            if (evidence['asOf'] != review['examDate'] or
-                date.fromisoformat(evidence['observedEffectiveDate']) > date.fromisoformat(review['examDate'])):
-                raise ValueError('Historical explanation needs the exam-date statute')
+            field = 'decisionDate' if evidence.get('sourceType') == 'court-decision' else 'observedEffectiveDate'
+            try:
+                observed = date.fromisoformat(evidence[field])
+                exam_date = date.fromisoformat(review['examDate'])
+            except (KeyError, TypeError, ValueError) as error:
+                raise ValueError('Invalid historical legal evidence date') from error
+            if evidence.get('asOf') != review['examDate'] or observed > exam_date:
+                raise ValueError('Historical explanation needs evidence available by the exam date')
     if set(review['pendingOriginalNumbers']) != set(range(1,81)) - seen:
         raise ValueError('Historical pending coverage mismatch')
     if review['fullPaperReviewed'] is not (len(seen) == 80):
