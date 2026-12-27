@@ -964,7 +964,7 @@ class _HomeState extends State<Home> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Google로 계정을 연결할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다. Apple 로그인도 준비 중입니다.',
+              '로그인 방법 보기에서 이 기기의 로그인 옵션을 확인할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다.',
               style: TextStyle(height: 1.7),
             ),
             const SizedBox(height: 12),

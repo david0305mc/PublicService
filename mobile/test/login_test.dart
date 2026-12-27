@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/main.dart';
@@ -13,44 +14,57 @@ void main() {
   late QuestionBank bank;
   setUpAll(() async => bank = await QuestionBank.load());
 
-  testWidgets(
-    'fresh install shows three choices and providers never create a fake session',
-    (tester) async {
-      final storage = MemoryStorage()..guestEntryAccepted = false;
-      final c = await StudyController.load(storage, bank);
-      final original = c.export();
-      await tester.pumpWidget(
-        GongbuApp(
-          controller: c,
-          googleGateway: FakeGoogleGateway(available: false),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(LoginScreen), findsOneWidget);
-      for (final provider in ['Google', 'Apple']) {
-        await tester.ensureVisible(find.text('$provider로 계속하기'));
-        await tester.tap(find.text('$provider로 계속하기'));
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets(
+      '$platform shows only its provider and guest without creating a fake session',
+      (tester) async {
+        debugDefaultTargetPlatformOverride = platform;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        final provider = platform == TargetPlatform.android
+            ? 'Google'
+            : 'Apple';
+        final hidden = platform == TargetPlatform.android ? 'Apple' : 'Google';
+        final storage = MemoryStorage()..guestEntryAccepted = false;
+        final c = await StudyController.load(storage, bank);
+        final original = c.export();
+        await tester.pumpWidget(
+          GongbuApp(
+            controller: c,
+            googleGateway: FakeGoogleGateway(available: false),
+          ),
+        );
         await tester.pumpAndSettle();
-        expect(find.text('$provider 로그인 연결 준비 중'), findsOneWidget);
-        expect(c.guestEntryAccepted, false);
-        expect(c.export(), original);
-        await tester.tap(find.text('확인'));
+        expect(find.byType(LoginScreen), findsOneWidget);
+        expect(find.text('$hidden로 계속하기'), findsNothing);
+        expect(
+          find.byKey(ValueKey('${hidden.toLowerCase()}-sign-in')),
+          findsNothing,
+        );
+        {
+          await tester.ensureVisible(find.text('$provider로 계속하기'));
+          await tester.tap(find.text('$provider로 계속하기'));
+          await tester.pumpAndSettle();
+          expect(find.text('$provider 로그인 연결 준비 중'), findsOneWidget);
+          expect(c.guestEntryAccepted, false);
+          expect(c.export(), original);
+          await tester.tap(find.text('확인'));
+          await tester.pumpAndSettle();
+        }
+        await tester.ensureVisible(find.text('게스트로 시작하기'));
+        await tester.tap(find.text('게스트로 시작하기'));
         await tester.pumpAndSettle();
-      }
-      await tester.ensureVisible(find.text('게스트로 시작하기'));
-      await tester.tap(find.text('게스트로 시작하기'));
-      await tester.pumpAndSettle();
-      expect(find.byType(Home), findsOneWidget);
-      expect(c.guestEntryAccepted, true);
-      final reopened = await StudyController.load(storage, bank);
-      await tester.pumpWidget(
-        GongbuApp(key: const ValueKey('reopened'), controller: reopened),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(LoginScreen), findsNothing);
-      expect(find.byType(Home), findsOneWidget);
-    },
-  );
+        expect(find.byType(Home), findsOneWidget);
+        expect(c.guestEntryAccepted, true);
+        final reopened = await StudyController.load(storage, bank);
+        await tester.pumpWidget(
+          GongbuApp(key: const ValueKey('reopened'), controller: reopened),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(LoginScreen), findsNothing);
+        expect(find.byType(Home), findsOneWidget);
+      },
+    );
+  }
 
   testWidgets('old learning data survives the first guest selection', (
     tester,
@@ -90,37 +104,44 @@ void main() {
     },
   );
 
-  testWidgets(
-    'short phone with larger text can reach every action without overflow',
-    (tester) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final c = await StudyController.load(
-        MemoryStorage()..guestEntryAccepted = false,
-        bank,
-      );
-      await tester.pumpWidget(
-        MaterialApp(
-          home: MediaQuery(
-            data: const MediaQueryData(
-              size: Size(320, 568),
-              textScaler: TextScaler.linear(1.6),
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets(
+      '$platform short phone with larger text can reach every action without overflow',
+      (tester) async {
+        debugDefaultTargetPlatformOverride = platform;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final c = await StudyController.load(
+          MemoryStorage()..guestEntryAccepted = false,
+          bank,
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 568),
+                textScaler: TextScaler.linear(1.6),
+              ),
+              child: LoginScreen(controller: c, onGuest: c.continueAsGuest),
             ),
-            child: LoginScreen(controller: c, onGuest: c.continueAsGuest),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      for (final text in ['Google로 계속하기', 'Apple로 계속하기', '게스트로 시작하기']) {
-        await tester.ensureVisible(find.text(text));
+        );
         await tester.pumpAndSettle();
-        expect(find.text(text).hitTestable(), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      }
-    },
-  );
+        for (final text in [
+          platform == TargetPlatform.android ? 'Google로 계속하기' : 'Apple로 계속하기',
+          '게스트로 시작하기',
+        ]) {
+          await tester.ensureVisible(find.text(text));
+          await tester.pumpAndSettle();
+          expect(find.text(text).hitTestable(), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        }
+      },
+    );
+  }
 
   testWidgets(
     'my page reopens provider selection and guest returns without replacing the home',
@@ -148,6 +169,8 @@ void main() {
       await tester.tap(find.text('로그인 방법 보기'));
       await tester.pumpAndSettle();
       expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.text('Google로 계속하기'), findsOneWidget);
+      expect(find.text('Apple로 계속하기'), findsNothing);
       await tester.ensureVisible(find.text('게스트로 시작하기'));
       await tester.tap(find.text('게스트로 시작하기'));
       await tester.pumpAndSettle();

@@ -1,9 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'study.dart';
 import 'google_account.dart';
 
-/// Android uses Google's native SDK. Apple/iOS Google configuration is pending.
+/// Android offers Google, iOS offers Apple; both offer guest entry.
 /// Learning records stay device-local until a separate server migration flow.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -80,6 +81,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final session = GoogleAccountScope.maybeOf(context);
+    final showGoogle =
+        !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    final showApple = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
     return Scaffold(
       appBar: AppBar(title: const Text('시작하기')),
       body: SafeArea(
@@ -121,51 +125,56 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(height: 1.6),
                     ),
                     const SizedBox(height: 28),
-                    OutlinedButton(
-                      key: const ValueKey('google-sign-in'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(48, 54),
-                        backgroundColor: Colors.white,
-                        foregroundColor: Colors.black87,
+                    if (showGoogle)
+                      OutlinedButton(
+                        key: const ValueKey('google-sign-in'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(48, 54),
+                          backgroundColor: Colors.white,
+                          foregroundColor: Colors.black87,
+                        ),
+                        onPressed:
+                            working ||
+                                (session?.busy ?? false) ||
+                                (session?.restoring ?? false)
+                            ? null
+                            : enterGoogle,
+                        child: const Text('Google로 계속하기'),
                       ),
-                      onPressed:
-                          working ||
-                              (session?.busy ?? false) ||
-                              (session?.restoring ?? false)
-                          ? null
-                          : enterGoogle,
-                      child: const Text('Google로 계속하기'),
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton.icon(
-                      key: const ValueKey('apple-sign-in'),
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(48, 54),
-                        backgroundColor: Colors.black,
-                        foregroundColor: Colors.white,
+                    if (showApple)
+                      FilledButton.icon(
+                        key: const ValueKey('apple-sign-in'),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 54),
+                          backgroundColor: Colors.black,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: working
+                            ? null
+                            : () => explainProvider('Apple'),
+                        icon: const Icon(Icons.apple),
+                        label: const Text('Apple로 계속하기'),
                       ),
-                      onPressed: working
-                          ? null
-                          : () => explainProvider('Apple'),
-                      icon: const Icon(Icons.apple),
-                      label: const Text('Apple로 계속하기'),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      (session?.supported ?? false)
-                          ? 'Google은 Android에서 연결됩니다. Apple 로그인은 준비 중입니다.'
-                          : '이 플랫폼의 Google·Apple 로그인은 연결 준비 중입니다.',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 13, height: 1.6),
-                    ),
-                    if (session?.restoring ?? false)
+                    if (showGoogle || showApple) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        showApple
+                            ? 'Apple 로그인은 연결 준비 중입니다. 지금은 게스트로 시작해 주세요.'
+                            : (session?.supported ?? false)
+                            ? 'Google 계정으로 연결할 수 있습니다. 학습 기록은 이 기기에 저장됩니다.'
+                            : 'Google 로그인은 연결 준비 중입니다.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 13, height: 1.6),
+                      ),
+                    ],
+                    if (showGoogle && (session?.restoring ?? false))
                       const Padding(
                         padding: EdgeInsets.only(top: 8),
                         child: Text(
                           '이전 Google 연결을 확인하고 있어요. 게스트로도 시작할 수 있습니다.',
                         ),
                       ),
-                    if (session?.message != null)
+                    if (showGoogle && session?.message != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: Text(

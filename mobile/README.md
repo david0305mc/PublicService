@@ -62,7 +62,7 @@ flutter build ios --simulator --debug --no-codesign
 
 ## 서버와 기록 호환성
 
-첫 실행에는 Google·Apple·게스트 선택 화면을 표시합니다. Android Google은 발급된 Web/Android Client ID를 대조해 공식 Google SDK에 연결했습니다. 성공 시 이름/이메일을 메모리에서만 표시하고, 학습 기록은 계속 기기에 저장합니다. 마이페이지에서 Google 로그아웃·연결 해제가 가능합니다. 게스트는 기존 기록을 유지하고 다음 실행부터 바로 학습하며, Google 선호일 때만 SDK 경량 복원을 시도합니다. iOS Google·Apple 인증과 서버 동기화는 아직 미연결입니다. 등록값과 연동 범위는 [LOGIN_SETUP.md](LOGIN_SETUP.md)에 정리했습니다.
+첫 실행과 마이페이지의 로그인 방법 화면은 Android에서 Google·게스트, iOS에서 Apple·게스트만 표시합니다. 다른 플랫폼에서는 게스트만 표시합니다. Android Google은 발급된 Web/Android Client ID를 대조해 공식 Google SDK에 연결했습니다. 성공 시 이름/이메일을 메모리에서만 표시하고, 학습 기록은 계속 기기에 저장합니다. 마이페이지에서 Google 로그아웃·연결 해제가 가능합니다. 게스트는 기존 기록을 유지하고 다음 실행부터 바로 학습하며, Google 선호일 때만 SDK 경량 복원을 시도합니다. iOS Apple 인증과 서버 동기화는 아직 미연결이며 Apple 버튼은 준비 안내를 표시합니다. 등록값과 연동 범위는 [LOGIN_SETUP.md](LOGIN_SETUP.md)에 정리했습니다.
 
 앱 전용 API·D1은 저장소의 [`backend/`](../backend/README.md)에 개발·운영으로 분리했습니다. Android용 Google 공개 Client ID는 발급·대조했으나 서버 인증 허용 목록과 동기화는 활성화하지 않았습니다. 현재 앱은 토큰이나 기록을 이 API로 보내지 않습니다.
 

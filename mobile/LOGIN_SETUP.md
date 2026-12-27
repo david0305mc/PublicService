@@ -1,6 +1,10 @@
 # Google·Apple 로그인 연결 준비
 
-Android Google 버튼을 공식 `google_sign_in` 7.2.0 SDK에 연결했다. 게스트와 Apple 안내 화면은 유지한다. Google 연결 시 SDK가 반환한 이름/이메일을 메모리에만 표시하며, 학습 기록은 계속 이 기기에 저장한다. 로그인 설정은 기기 메타데이터에만 저장하고 사용자 토큰·프로필을 학습 JSON이나 백업에 저장하지 않는다. 기존 SQLite 스키마2·문항·백업·기록은 유지한다.
+## 플랫폼별 버튼 표시 검증 (2026-12-27)
+
+Android Google·게스트 / iOS Apple·게스트 표시를 적용했다. 두 플랫폼의 첫 실행에서 다른 제공자 버튼이 없는지, 준비 안내가 가짜 세션을 만들지 않는지, 게스트 진입·재시작 및 작은 화면/큰 글자 접근을 검증했다. 마이페이지도 같은 LoginScreen을 사용한다. Flutter 정적분석과75개 테스트, 앱 콘텐츠 Node8개·Python88개,4,715문항·이미지439개 무결성 및 웹4,290파일 고정 검사를 통과했다. Apple 실제 인증과 실기기 로그인 검증은 미완료이며 APK/AAB·웹/서버 배포는 실행하지 않았다.
+
+Android Google 버튼을 공식 `google_sign_in` 7.2.0 SDK에 연결했다. 첫 실행과 마이페이지에서 Android에는 Google·게스트, iOS에는 Apple·게스트만 표시한다. iOS Apple 버튼은 아직 준비 안내를 표시하며 다른 플랫폼에서는 게스트만 표시한다. Google 연결 시 SDK가 반환한 이름/이메일을 메모리에만 표시하며, 학습 기록은 계속 이 기기에 저장한다. 로그인 설정은 기기 메타데이터에만 저장하고 사용자 토큰·프로필을 학습 JSON이나 백업에 저장하지 않는다. 기존 SQLite 스키마2·문항·백업·기록은 유지한다.
 
 ## 확인한 공개 Google 등록값 (2026-12-27)
 
@@ -17,7 +21,7 @@ Android Google 버튼을 공식 `google_sign_in` 7.2.0 SDK에 연결했다. 게�
 
 Google을 선택해 SDK 인증과 로컬 선호 설정 저장이 모두 성공해야 연결 상태를 표시한다. 처음 실행/게스트 선택 시 Google을 자동으로 실행하지 않으며, 직전에 Google을 선택한 경우에만 시작 시 SDK의 경량 인증 복원을 시도한다. 게스트로 전환하거나 로그아웃하면 늦게 도착한 복원 결과를 무시한다. 마이페이지의 Google 로그아웃·연결 해제는 SDK의 signOut/disconnect를 호출하고 기존 학습 기록은 유지한다. 계정이 다르더라도 현재 기록은 **이 기기의 기록**이며 계정 소유 클라우드 기록으로 간주하지 않는다.
 
-iOS Google Client ID와 URL scheme은 아직 없어 해당 플랫폼에서는 연결 안내만 표시한다. Apple 인증도 미연결이다. Android Google·게스트 / iOS Apple·게스트로 운영하면 iOS Google 설정 및 Android Apple 웹 콜백을 생략할 수 있으나, 추후 기기 플랫폼 간 계정 연결은 별도로 설계해야 한다.
+iOS에는 Google 버튼을 표시하지 않으며 iOS Google Client ID와 URL scheme은 추가하지 않았다. Apple 인증은 미연결이다. Android Google·게스트 / iOS Apple·게스트로 운영하므로 iOS Google 설정 및 Android Apple 웹 콜백은 현재 범위에 포함하지 않는다. 추후 기기 플랫폼 간 계정 연결은 별도로 설계해야 한다.
 
 ## 현재 앱 식별자
 
