@@ -47,10 +47,10 @@ void main() {
     expect(c.myPapers.length, 4);
     final historical = c.myPapers.singleWhere((p) => p.year == 2017);
     expect(historical.booklet, 'A');
-    expect(historical.partiallyReviewed, true);
+    expect(historical.partiallyReviewed, false);
     expect(
       historical.questions.map((q) => q.data['number']),
-      List.generate(21, (i) => i + 1),
+      List.generate(40, (i) => i + 1),
     );
     final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
     final publicLaw = c.myPapers.firstWhere(
