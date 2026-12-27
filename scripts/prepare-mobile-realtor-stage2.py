@@ -147,7 +147,9 @@ def build(check=False):
     prefix='realtor-37-stage2-'
     if {q['id'] for q in old['questions'] if q['id'].startswith(prefix)} - {q['id'] for q in additions}:
         raise ValueError('Existing app question removal prohibited')
-    old['questions']=[q for q in old['questions'] if not q['id'].startswith(prefix)]+additions
+    replacements = {q['id']: q for q in additions}
+    old['questions'] = [replacements.pop(q['id'], q) for q in old['questions']]
+    old['questions'].extend(replacements.values())
     text=json.dumps(old,ensure_ascii=False,indent=2)+'\n'
     if check:
         if target.read_text(encoding='utf8') != text:raise ValueError('Stage2 additions need regeneration')

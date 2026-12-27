@@ -150,6 +150,18 @@ extension _HomeLibraryViews on _HomeState {
         ),
         const SizedBox(height: 20),
         profileCardV2(),
+        panel(
+          ListTile(
+            leading: const Icon(Icons.timer_outlined, color: pine),
+            title: const Text('실전 모의고사'),
+            subtitle: const Text('공인중개사·한능검 · 시간제 풀이와 제출 후 채점'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => MockLobby(controller: c)),
+            ),
+          ),
+        ),
         if (current != null) ...[
           sectionV2('이어서 공부해요'),
           Container(

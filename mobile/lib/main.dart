@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:file_selector/file_selector.dart';
@@ -13,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'study.dart';
 part 'home_views.dart';
+part 'mock_views.dart';
 
 const pine = Color(0xFF236451);
 const paper = Color(0xFFF5F8F6);

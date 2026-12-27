@@ -24,6 +24,9 @@ Map<String, dynamic> initialState() => {
   'handoffAt': 0,
   'mobileLibrary': <String, dynamic>{},
   'mobilePaperSessions': <String, dynamic>{},
+  'mobileMock': null,
+  'mobileMockHistory': <dynamic>[],
+  'mobileMockArchive': <dynamic>[],
 };
 
 // Preserve unknown web fields on round trips. Mobile checkpoints have a separate
@@ -100,6 +103,32 @@ Map<String, dynamic> parseState(String value) {
   raw['studySpaces'] ??= <String, dynamic>{};
   raw['handoffAt'] ??= 0;
   _validateCheckpoint(raw['mobileSession']);
+  validateTimedMock(raw['mobileMock']);
+  raw['mobileMockArchive'] ??= <dynamic>[];
+  if (raw['mobileMockArchive'] is! List ||
+      raw['mobileMockArchive'].length > 5000) {
+    throw const FormatException('손상된 모의고사 보관함입니다.');
+  }
+  for (final draft in raw['mobileMockArchive']) {
+    validateTimedMock(draft);
+    if (draft == null ||
+        draft['archivedAt'] is! int ||
+        draft['archivedAt'] < 0) {
+      throw const FormatException('손상된 보관 답안입니다.');
+    }
+  }
+  raw['mobileMockHistory'] ??= <dynamic>[];
+  if (raw['mobileMockHistory'] is! List ||
+      raw['mobileMockHistory'].length > 5000) {
+    throw const FormatException('손상된 모의고사 이력입니다.');
+  }
+  final mockIds = <String>{};
+  for (final result in raw['mobileMockHistory']) {
+    validateTimedMock(result, finished: true);
+    if (!mockIds.add(result['id'] as String)) {
+      throw const FormatException('중복된 모의고사 이력입니다.');
+    }
+  }
   for (final key in ['mobileLibrary', 'mobilePaperSessions']) {
     if (raw[key] != null &&
         (raw[key] is! Map || (raw[key] as Map).length > 5000)) {
@@ -138,6 +167,106 @@ Map<String, dynamic> parseState(String value) {
     throw const FormatException('손상된 시행처 설정입니다.');
   }
   return {...initialState(), ...raw};
+}
+
+void validateTimedMock(dynamic m, {bool finished = false}) {
+  if (m == null && !finished) return;
+  Never invalid() => throw const FormatException('손상된 시간제 모의고사 기록입니다.');
+  if (m is! Map ||
+      m['id'] is! String ||
+      m['title'] is! String ||
+      m['paperId'] is! String ||
+      ![
+        'realtor-stage1',
+        'realtor-stage2',
+        'hann-advanced',
+      ].contains(m['profile']) ||
+      m['ids'] is! List ||
+      m['ids'].isEmpty ||
+      m['ids'].length > 200 ||
+      !m['ids'].every((v) => v is String) ||
+      m['ids'].toSet().length != m['ids'].length ||
+      m['index'] is! int ||
+      m['index'] < 0 ||
+      m['index'] >= m['ids'].length ||
+      m['revisions'] is! Map ||
+      m['answers'] is! Map ||
+      m['flags'] is! List ||
+      m['durationMs'] is! int ||
+      m['durationMs'] <= 0 ||
+      m['durationMs'] > 9000000 ||
+      m['remainingMs'] is! int ||
+      m['remainingMs'] < 0 ||
+      m['remainingMs'] > m['durationMs'] ||
+      m['startedAt'] is! int ||
+      m['startedAt'] < 0 ||
+      m['updatedAt'] is! int ||
+      m['updatedAt'] < 0 ||
+      (m['runningSince'] != null &&
+          (m['runningSince'] is! int || m['runningSince'] < 0))) {
+    invalid();
+  }
+  for (final id in m['ids']) {
+    if (m['revisions'][id] is! int || m['revisions'][id] <= 0) invalid();
+  }
+  for (final entry in m['answers'].entries) {
+    if (!m['ids'].contains(entry.key) ||
+        entry.value is! int ||
+        entry.value < 0 ||
+        entry.value > 4) {
+      invalid();
+    }
+  }
+  if (!m['flags'].every((id) => m['ids'].contains(id) == true) ||
+      m['flags'].toSet().length != m['flags'].length) {
+    invalid();
+  }
+  if (finished) {
+    if (m['finishedAt'] is! int ||
+        m['finishedAt'] < 0 ||
+        m['expired'] is! bool ||
+        m['runningSince'] != null ||
+        m['results'] is! Map ||
+        m['subjects'] is! Map ||
+        m['score'] is! num ||
+        !(m['score'] as num).isFinite ||
+        m['score'] < 0 ||
+        m['score'] > 100 ||
+        m['thresholdMet'] is! bool ||
+        m['results'].length != m['ids'].length) {
+      invalid();
+    }
+    for (final id in m['ids']) {
+      final row = m['results'][id];
+      if (row is! Map ||
+          row['questionId'] != id ||
+          row['subject'] is! String ||
+          row['correct'] is! bool ||
+          (row['answer'] != null &&
+              (row['answer'] is! int ||
+                  row['answer'] < 0 ||
+                  row['answer'] > 4)) ||
+          row['key'] is! List ||
+          row['key'].isEmpty ||
+          !row['key'].every((v) => v is int && v >= 0 && v < 5)) {
+        invalid();
+      }
+    }
+    for (final bucket in m['subjects'].values) {
+      if (bucket is! Map ||
+          bucket['score'] is! num ||
+          !(bucket['score'] as num).isFinite ||
+          bucket['score'] < 0 ||
+          bucket['score'] > 100 ||
+          bucket['total'] is! int ||
+          bucket['total'] <= 0 ||
+          bucket['correct'] is! int ||
+          bucket['correct'] < 0 ||
+          bucket['correct'] > bucket['total']) {
+        invalid();
+      }
+    }
+  }
 }
 
 void _validateCheckpoint(dynamic s) {

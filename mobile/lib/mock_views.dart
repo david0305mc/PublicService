@@ -1,0 +1,634 @@
+part of 'main.dart';
+
+String _mockClock(int ms) {
+  final seconds = (ms / 1000).ceil();
+  return '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+}
+
+class MockLobby extends StatelessWidget {
+  const MockLobby({super.key, required this.controller});
+  final StudyController controller;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) {
+      final c = controller;
+      final current = c.activeMock;
+      return Scaffold(
+        appBar: AppBar(title: const Text('실전 모의고사')),
+        body: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            const Text(
+              '답은 제출 후 한 번에 채점합니다. 앱을 나가도 시간이 흐르며, 일시정지를 누르면 멈춥니다.',
+              style: TextStyle(height: 1.6),
+            ),
+            const SizedBox(height: 16),
+            if (current != null)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(current['title'] as String),
+                      Text(
+                        c.validMock
+                            ? '저장된 답안 ${current['answers'].length}개'
+                            : '문항 버전이 변경되었습니다. 원래 기록은 백업에 보존됩니다.',
+                      ),
+                      FilledButton(
+                        onPressed: c.busy || !c.validMock
+                            ? null
+                            : () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      TimedExamScreen(controller: c),
+                                ),
+                              ),
+                        child: const Text('모의고사 이어 풀기'),
+                      ),
+                      TextButton(
+                        onPressed: c.busy
+                            ? null
+                            : () async {
+                                try {
+                                  await c.archiveMock();
+                                } catch (_) {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          '답안을 보관하지 못했습니다. 다시 시도해 주세요.',
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                }
+                              },
+                        child: const Text('채점하지 않고 답안 보관'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            for (final paper in buildTimedExams(c.bank))
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        paper.title,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${paper.minutes}분 · ${paper.questions.length}/${paper.expected}문항',
+                      ),
+                      if (!paper.available)
+                        const Text('원문·정답 검토와 전체 문항 수록이 끝나면 열립니다.'),
+                      const SizedBox(height: 8),
+                      FilledButton(
+                        onPressed: !paper.available || current != null || c.busy
+                            ? null
+                            : () async {
+                                try {
+                                  await c.startMock(paper);
+                                  if (context.mounted) {
+                                    await Navigator.push(
+                                      context,
+                                      MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            TimedExamScreen(controller: c),
+                                      ),
+                                    );
+                                  }
+                                } catch (_) {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          '시작하지 못했습니다. 저장 상태를 확인해 주세요.',
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                }
+                              },
+                        child: const Text('모의고사 시작'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            for (final draft in (c.state['mobileMockArchive'] as List).reversed)
+              Card(
+                child: ExpansionTile(
+                  title: Text('미채점 보관 · ${draft['title']}'),
+                  children: [
+                    for (var i = 0; i < draft['ids'].length; i++)
+                      ListTile(
+                        title: Text('${i + 1}번'),
+                        trailing: Text(
+                          draft['answers'][draft['ids'][i]] == null
+                              ? '미응답'
+                              : '${draft['answers'][draft['ids'][i]] + 1}번 선택',
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            if (c.mockHistory.isNotEmpty) ...[
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  '제출한 모의고사',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                ),
+              ),
+              for (final result in c.mockHistory.reversed)
+                Card(
+                  child: ListTile(
+                    title: Text(result['title'] as String),
+                    subtitle: Text(
+                      '${(result['score'] as num).toStringAsFixed(1)}점 · ${dayKey(DateTime.fromMillisecondsSinceEpoch(result['finishedAt'] as int))}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => MockResultScreen(
+                          controller: c,
+                          result: Map<String, dynamic>.from(result),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      );
+    },
+  );
+}
+
+class TimedExamScreen extends StatefulWidget {
+  const TimedExamScreen({super.key, required this.controller});
+  final StudyController controller;
+  @override
+  State<TimedExamScreen> createState() => _TimedExamScreenState();
+}
+
+class _TimedExamScreenState extends State<TimedExamScreen>
+    with WidgetsBindingObserver {
+  StudyController get c => widget.controller;
+  Timer? timer;
+  bool finishing = false;
+  final scroll = ScrollController();
+  String? examId;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    examId = c.activeMock?['id'] as String?;
+    timer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
+    WidgetsBinding.instance.addPostFrameCallback((_) => tick());
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    scroll.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) tick();
+  }
+
+  Future<void> act(Future<void> Function() action) async {
+    if (c.busy || finishing) return;
+    try {
+      await action();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('기록을 저장하지 못했습니다. 다시 시도해 주세요.')),
+        );
+      }
+    }
+  }
+
+  Future<void> tick() async {
+    if (!mounted || c.busy || finishing) return;
+    if (c.activeMock != null &&
+        c.validMock &&
+        mockRemaining(c.activeMock!, DateTime.now()) == 0) {
+      finishing = true;
+      try {
+        await c.finishExpiredMock();
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('시간이 끝났습니다. 제출 저장을 다시 시도해 주세요.')),
+          );
+        }
+      } finally {
+        finishing = false;
+      }
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> submit() async {
+    final m = c.activeMock;
+    if (m == null || c.busy || finishing) return;
+    final blanks = m['ids'].length - m['answers'].length;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('답안을 제출할까요?'),
+        content: Text('미응답 $blanks문항은 오답으로 채점합니다. 제출 후에는 답안을 바꿀 수 없습니다.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('계속 풀기'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('제출하기'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await act(() => c.finishMock());
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: c,
+    builder: (context, _) {
+      final m = c.activeMock;
+      if (m == null) {
+        final result = c.mockHistory
+            .where((r) => r['id'] == examId)
+            .firstOrNull;
+        return result == null
+            ? Scaffold(
+                appBar: AppBar(title: const Text('모의고사')),
+                body: const Center(child: Text('진행 중인 모의고사가 없습니다.')),
+              )
+            : MockResultScreen(
+                controller: c,
+                result: Map<String, dynamic>.from(result),
+              );
+      }
+      if (!c.validMock) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('문항 확인 필요')),
+          body: const Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text('문항 버전이 바뀌어 이어 풀 수 없습니다. 기존 답안은 백업에 보존됩니다.'),
+            ),
+          ),
+        );
+      }
+      final index = m['index'] as int;
+      final q = c.bank.byId[m['ids'][index]]!;
+      final paused = m['runningSince'] == null;
+      final remaining = mockRemaining(m, DateTime.now());
+      final locked = paused || remaining == 0 || c.busy || finishing;
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(
+            '모의고사 · ${index + 1}/${m['ids'].length}',
+            style: const TextStyle(fontSize: 17),
+          ),
+          actions: [
+            IconButton(
+              tooltip: paused ? '모의고사 재개' : '일시정지',
+              onPressed: c.busy
+                  ? null
+                  : () => act(() => paused ? c.resumeMock() : c.pauseMock()),
+              icon: Icon(paused ? Icons.play_arrow : Icons.pause),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        paused
+                            ? '일시정지 · ${_mockClock(remaining)}'
+                            : '남은 시간 ${_mockClock(remaining)}',
+                        key: const ValueKey('mock-timer'),
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: remaining < 60000 ? Colors.red.shade700 : pine,
+                        ),
+                      ),
+                      Text(
+                        '답안 ${m['answers'].length}개 저장 · 나가도 시간은 흐릅니다.',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  controller: scroll,
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    if (paused)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: FilledButton(
+                          onPressed: c.busy
+                              ? null
+                              : () => act(() => c.resumeMock()),
+                          child: const Text('모의고사 재개'),
+                        ),
+                      ),
+                    if (!paused) ...[
+                      const SizedBox(height: 18),
+                      Text(
+                        '${c.bank.subjectName(q.subject)} · 원문 ${q.data['number']}번',
+                      ),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: PaperHtml(q.body),
+                        ),
+                      ),
+                      for (var i = 0; i < q.options.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: OutlinedButton(
+                            key: ValueKey('mock-option-$i'),
+                            onPressed: locked
+                                ? null
+                                : () => act(() => c.chooseMockAnswer(i)),
+                            style: OutlinedButton.styleFrom(
+                              alignment: Alignment.centerLeft,
+                              backgroundColor: m['answers'][q.id] == i
+                                  ? const Color(0xFFE5F1E9)
+                                  : Colors.white,
+                              padding: const EdgeInsets.all(14),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('${i + 1}  '),
+                                Expanded(child: PaperHtml(q.options[i])),
+                              ],
+                            ),
+                          ),
+                        ),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          TextButton(
+                            onPressed: locked
+                                ? null
+                                : () => act(() => c.chooseMockAnswer(null)),
+                            child: const Text('답안 지우기'),
+                          ),
+                          TextButton.icon(
+                            onPressed: locked ? null : () => act(c.flagMock),
+                            icon: Icon(
+                              (m['flags'] as List).contains(q.id)
+                                  ? Icons.flag
+                                  : Icons.flag_outlined,
+                            ),
+                            label: const Text('다시 볼 문항'),
+                          ),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton(
+                          onPressed: locked || index == 0
+                              ? null
+                              : () => act(() async {
+                                  await c.moveMock(index - 1);
+                                  if (scroll.hasClients) scroll.jumpTo(0);
+                                }),
+                          child: const Text('이전 문항'),
+                        ),
+                        OutlinedButton(
+                          onPressed: locked || index + 1 >= m['ids'].length
+                              ? null
+                              : () => act(() async {
+                                  await c.moveMock(index + 1);
+                                  if (scroll.hasClients) scroll.jumpTo(0);
+                                }),
+                          child: const Text('다음 문항'),
+                        ),
+                      ],
+                    ),
+                    ExpansionTile(
+                      title: const Text('전체 답안 보기'),
+                      subtitle: const Text('● 답안 저장 · ⚑ 다시 볼 문항'),
+                      children: [
+                        Wrap(
+                          spacing: 4,
+                          runSpacing: 4,
+                          children: [
+                            for (var i = 0; i < m['ids'].length; i++)
+                              OutlinedButton(
+                                onPressed: locked
+                                    ? null
+                                    : () => act(() async {
+                                        await c.moveMock(i);
+                                        if (scroll.hasClients) scroll.jumpTo(0);
+                                      }),
+                                child: Text(
+                                  '${i + 1}${m['answers'].containsKey(m['ids'][i]) ? ' ●' : ''}${m['flags'].contains(m['ids'][i]) ? ' ⚑' : ''}',
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: c.busy || finishing ? null : submit,
+                      child: const Text('모의고사 제출'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class MockResultScreen extends StatelessWidget {
+  const MockResultScreen({
+    super.key,
+    required this.controller,
+    required this.result,
+  });
+  final StudyController controller;
+  final Map<String, dynamic> result;
+  Future<void> source(BuildContext context, String? url) async {
+    try {
+      await openSource(url);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('공식 출처를 열지 못했습니다. 연결을 확인해 주세요.')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final hann = result['profile'] == 'hann-advanced';
+    final score = result['score'] as num;
+    final grade = score >= 80
+        ? '1급'
+        : score >= 70
+        ? '2급'
+        : score >= 60
+        ? '3급'
+        : '급수 기준 미달';
+    return Scaffold(
+      appBar: AppBar(title: const Text('모의고사 결과')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text(result['title'] as String),
+          Text(
+            '${score.toStringAsFixed(1)}점',
+            style: const TextStyle(
+              fontSize: 36,
+              fontWeight: FontWeight.w800,
+              color: pine,
+            ),
+          ),
+          Text(
+            hann
+                ? '연습 결과 · $grade'
+                : '${result['thresholdMet'] == true ? '평균 60점·과목별 40점 기준 충족' : '평균 60점·과목별 40점 기준 미달'}${result['profile'] == 'realtor-stage2' ? '\n해당 교시의 연습 결과입니다. 2차 전체 합격 판정이 아닙니다.' : '\n공식 합격 판정이 아닌 연습 결과입니다.'}',
+          ),
+          Text(result['expired'] == true ? '시간 종료로 자동 제출했습니다.' : '답안을 제출했습니다.'),
+          const SizedBox(height: 16),
+          for (final entry in (result['subjects'] as Map).entries)
+            ListTile(
+              title: Text(
+                c.bank.subjects
+                            .where((s) => s['id'] == entry.key)
+                            .firstOrNull?['name']
+                        as String? ??
+                    entry.key as String,
+              ),
+              subtitle: Text(
+                '${entry.value['correct']}/${entry.value['total']}문항 정답',
+              ),
+              trailing: Text(
+                '${(entry.value['score'] as num).toStringAsFixed(1)}점',
+              ),
+            ),
+          const Divider(),
+          const Text(
+            '문항별 해설',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          ),
+          for (var i = 0; i < result['ids'].length; i++)
+            Builder(
+              builder: (context) {
+                final id = result['ids'][i] as String;
+                final q = c.bank.byId[id];
+                final row = result['results'][id];
+                return ExpansionTile(
+                  title: Text(
+                    '${i + 1}번 · ${row['correct']
+                        ? '정답'
+                        : row['answer'] == null
+                        ? '미응답'
+                        : '오답'}',
+                  ),
+                  childrenPadding: const EdgeInsets.all(12),
+                  children: [
+                    Text(
+                      '제출 답안: ${row['answer'] == null ? '미응답' : row['answer'] + 1} · 채점 당시 정답: ${(row['key'] as List).map((v) => v + 1).join(' 또는 ')}',
+                    ),
+                    if (q != null) ...[
+                      if (result['revisions'][id] != q.revision)
+                        const Text('이후 정답 버전이 변경되었습니다. 결과 점수는 제출 당시 기준입니다.'),
+                      PaperHtml(q.body),
+                      for (var j = 0; j < q.options.length; j++)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('${j + 1}  '),
+                            Expanded(child: PaperHtml(q.options[j])),
+                          ],
+                        ),
+                      const Divider(),
+                      Text(q.data['explanation'] as String? ?? '해설 준비 중'),
+                      if ((q.data['solutionHtml'] as String? ?? '').isNotEmpty)
+                        PaperHtml(q.data['solutionHtml'] as String),
+                      for (final entry
+                          in ((q.data['choiceNotes'] as List?) ?? [])
+                              .asMap()
+                              .entries)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text('${entry.key + 1}번 · ${entry.value}'),
+                        ),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          TextButton(
+                            onPressed: () =>
+                                source(context, q.data['sourceUrl'] as String?),
+                            child: const Text('문제 원본'),
+                          ),
+                          TextButton(
+                            onPressed: () => source(
+                              context,
+                              q.data['answerSourceUrl'] as String?,
+                            ),
+                            child: const Text('공식 최종정답'),
+                          ),
+                        ],
+                      ),
+                    ] else
+                      const Text('현재 자료에 없는 문항입니다. 제출 답안과 점수는 보존됩니다.'),
+                  ],
+                );
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}

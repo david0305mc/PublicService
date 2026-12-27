@@ -1,0 +1,100 @@
+"""Export individually reviewed historical originals to the app only."""
+import argparse, importlib.util, json
+from datetime import date
+from pathlib import Path
+import fitz
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location('app_stage2', ROOT/'scripts/prepare-mobile-realtor-stage2.py')
+common = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(common)
+
+def validate(review, key):
+    if (review['examId'] != key['examId'] or review['booklet'] != key['booklet'] or
+        not review['booklet'] or key.get('visualSelfChecked') is not True or
+        review['officialAnswerSha256'] != key['sourceSha256'] or
+        review['officialAnswerFile'] != key['sourceFile'] or len(key['answers']) != 80 or
+        any(type(a) is not int or not 1 <= a <= 5 for a in key['answers'])):
+        raise ValueError('Historical exam/booklet/final key mismatch')
+    seen = set()
+    for row in review['questions']:
+        n = row['number']
+        if (type(n) is not int or not 1 <= n <= 80 or n in seen or
+            row['answer'] != key['answers'][n-1] or type(row['answer']) is not int):
+            raise ValueError('Historical original number or final answer mismatch')
+        seen.add(n)
+        if not all(row.get(k) is True for k in ['publishReady','transcriptionSelfChecked','choiceAnalysisSelfChecked','explanationSelfChecked']):
+            raise ValueError('Historical review incomplete')
+        if (any(len(row[k]) != 5 or not all(isinstance(v,str) and v.strip() for v in row[k]) for k in ['options','choiceNotes']) or
+            not row['prompt'].strip() or not row['explanation'].strip() or row.get('pendingReason')):
+            raise ValueError('Incomplete historical original or explanation')
+        for evidence in row['legalEvidence']:
+            if (evidence['asOf'] != review['examDate'] or
+                date.fromisoformat(evidence['observedEffectiveDate']) > date.fromisoformat(review['examDate'])):
+                raise ValueError('Historical explanation needs the exam-date statute')
+    if set(review['pendingOriginalNumbers']) != set(range(1,81)) - seen:
+        raise ValueError('Historical pending coverage mismatch')
+    if review['fullPaperReviewed'] is not (len(seen) == 80):
+        raise ValueError('Historical full-paper claim mismatch')
+
+def build(check=False):
+    review = common.read('mobile/content/reviews/2017-stage1-a-review.json')
+    key = common.read(review['keyFile'])
+    validate(review, key)
+    source = common.preserved(review['sourceFile'],review['sourceSha256'],'data/originals/qnet/')
+    common.preserved(key['sourceFile'],key['sourceSha256'],'data/originals/qnet/')
+    doc = fitz.open(source)
+    rows = []
+    numbers = {r['number'] for r in review['questions']}
+    prefix = f'realtor-{review["round"]}-stage1-{review["booklet"]}-'
+    for row in review['questions']:
+        n = row['number']
+        regions = common.source_regions(doc,row)
+        if any(r['page'] not in review['visuallyInspectedPages'] for r in regions):
+            raise ValueError('Uninspected historical original page')
+        for evidence in row['legalEvidence']:
+            common.preserved(evidence['rawFile'],evidence['sha256'],'data/staging/law-review/')
+            if evidence.get('selectionFile'):
+                common.preserved(evidence['selectionFile'],evidence['selectionSha256'],'data/staging/law-review/')
+        start = 1 if n <= 40 else 41
+        q = dict(id=prefix+f'{n:02}',programId='realtor',profileId='realtor-stage1',
+            subjectId='realtor-realty' if n<=40 else 'realtor-civil',unit=row['unit'],
+            kind='official',publishReady=True,year=review['year'],round=review['round'],
+            number=n,subjectNumber=n if n<=40 else n-40,booklet=review['booklet'],
+            examType='realtor-stage1',examName=f'제{review["round"]}회 공인중개사 1차',
+            examId=review['examId'],examDate=review['examDate'],prompt=row['prompt'],
+            options=row['options'],answer=row['answer']-1,explanation=row['explanation'],
+            choiceNotes=row['choiceNotes'],references=row['references'],
+            source='한국산업인력공단 Q-Net',sourceUrl=review['sourceUrl'],
+            answerSourceUrl=review['answerSourceUrl'],answerPublished=review['answerPublished'],
+            sourceSha256=review['sourceSha256'],answerSha256=review['officialAnswerSha256'],
+            answerPage=review['answerPage'],page=row['page'],sourceRegions=regions,
+            license='공공누리 제1유형 · 한국산업인력공단 출처표시',media=[],
+            verification=dict(officialAnswersVerified=True,transcriptionSelfChecked=True,
+                choiceAnalysisSelfChecked=True,expertReviewed=False,currentStandardReviewed=False,
+                explanationStatus='self-authored-draft',checkedAt=review['checkedAt'],
+                paperReviewStatus='complete-self-reviewed' if review['fullPaperReviewed'] else 'partial-review-pending',
+                subjectReviewStatus='complete-self-reviewed' if set(range(start,start+40))<=numbers else 'partial-review-pending'))
+        content = common.text_content(row)
+        if content is not None:
+            q['content'] = content
+        rows.append(q)
+    target = ROOT/'mobile/content/questions.json'
+    old = common.read('mobile/content/questions.json')
+    if {q['id'] for q in old['questions'] if q['id'].startswith(prefix)} - {q['id'] for q in rows}:
+        raise ValueError('Historical app question removal prohibited')
+    replacements = {q['id']: q for q in rows}
+    old['questions'] = [replacements.pop(q['id'], q) for q in old['questions']]
+    old['questions'].extend(replacements.values())
+    value = json.dumps(old,ensure_ascii=False,indent=2)+'\n'
+    if check:
+        if target.read_text(encoding='utf8') != value:
+            raise ValueError('Historical app originals need regeneration')
+    else:
+        target.write_text(value,encoding='utf8')
+    print(f'Historical app: {review["year"]} booklet {review["booklet"]}; {len(rows)}/80 published; original/key/evidence SHA checked; no web writes')
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true')
+    build(parser.parse_args().check)

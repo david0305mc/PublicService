@@ -1,0 +1,278 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gongbu_mobile/study.dart';
+
+import 'study_test.dart' show MemoryStorage;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late QuestionBank bank;
+  late TimedExam paper;
+  setUpAll(() async {
+    bank = await QuestionBank.load();
+    paper = buildTimedExams(bank)
+        .firstWhere((p) => p.profile == 'realtor-stage1' && p.available);
+  });
+  test('official sessions require complete distinct originals and preserve timings', () {
+    final exams = buildTimedExams(bank);
+    expect(paper.questions.length, 80);
+    expect(paper.minutes, 100);
+    final first = exams.firstWhere(
+      (p) => p.profile == 'realtor-stage2' && p.questions.length == 80,
+    );
+    expect(first.available, true);
+    expect(first.minutes, 100);
+    final second = exams.firstWhere(
+      (p) => p.profile == 'realtor-stage2' && p.questions.length == 39,
+    );
+    expect(second.available, false);
+    expect(second.minutes, 50);
+    final duplicate = TimedExam(
+      id: paper.id,
+      title: paper.title,
+      profile: paper.profile,
+      minutes: 100,
+      expected: 80,
+      subjects: paper.subjects,
+      questions: [...paper.questions.take(79), paper.questions.first],
+    );
+    expect(duplicate.available, false);
+  });
+  test('editable draft, navigation, flags and paused time persist without grading practice', () async {
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    final now = DateTime.now();
+    await c.start([paper.questions.first]);
+    await c.startMock(paper, now: now);
+    await c.chooseMockAnswer(0, now: now);
+    await c.chooseMockAnswer(2, now: now);
+    await c.flagMock();
+    await c.moveMock(7);
+    await c.pauseMock(now: now.add(const Duration(minutes: 3)));
+    expect(c.attempts, isEmpty);
+    expect(c.progress, isEmpty);
+    expect(c.session!['index'], 0);
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.activeMock!['answers'][paper.questions.first.id], 2);
+    expect(reopened.activeMock!['flags'], [paper.questions.first.id]);
+    expect(reopened.activeMock!['index'], 7);
+    expect(
+      mockRemaining(reopened.activeMock!, now.add(const Duration(days: 1))),
+      97 * 60000,
+    );
+    await reopened.resumeMock(now: now.add(const Duration(days: 1)));
+    expect(
+      mockRemaining(
+        reopened.activeMock!,
+        now.add(const Duration(days: 1, minutes: 1)),
+      ),
+      96 * 60000,
+    );
+  });
+  test('timeout refuses a late answer and submits blanks only once', () async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    final now = DateTime.now();
+    await c.startMock(paper, now: now);
+    await c.chooseMockAnswer(paper.questions.first.key.first, now: now);
+    await c.moveMock(1);
+    await c.chooseMockAnswer(
+      paper.questions[1].key.first,
+      now: now.add(const Duration(minutes: 100)),
+    );
+    expect(c.activeMock, isNull);
+    expect(c.mockHistory, hasLength(1));
+    expect(c.mockHistory.single['expired'], true);
+    expect(
+      c.mockHistory.single['results'][paper.questions[1].id]['answer'],
+      isNull,
+    );
+    expect(c.attempts, hasLength(80));
+    expect(
+      c.mockHistory.single['subjects'][paper
+          .questions
+          .first
+          .subject]['correct'],
+      1,
+    );
+    await c.finishMock();
+    expect(c.attempts, hasLength(80));
+  });
+  test('submission is atomic on disk failure and cannot replace normal checkpoints', () async {
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    final practice = bank.papers.firstWhere(
+      (p) => p.subject == 'realtor-civil',
+    );
+    await c.openPaper(practice);
+    await c.next();
+    await c.star(paper.questions.first.id);
+    await c.startMock(paper);
+    await c.chooseMockAnswer(paper.questions.first.key.first);
+    final before = c.export();
+    storage.fail = true;
+    await expectLater(c.finishMock(), throwsStateError);
+    expect(c.export(), before);
+    expect(c.attempts, isEmpty);
+    storage.fail = false;
+    await c.finishMock();
+    expect(c.paperCheckpoint(practice)!['index'], 1);
+    expect(c.bookmarks, contains(paper.questions.first.id));
+    expect(c.mockHistory, hasLength(1));
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.mockHistory, hasLength(1));
+    expect(reopened.activeMock, isNull);
+  });
+  test(
+    'per subject failure is retained even when overall average reaches sixty',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.startMock(paper);
+      // Forty correct in subject one and fourteen in subject two: average 67.5,
+      // second subject 35, so the per subject minimum is not met.
+      for (var i = 0; i < 54; i++) {
+        await c.moveMock(i);
+        await c.chooseMockAnswer(paper.questions[i].key.first);
+      }
+      await c.finishMock();
+      expect(c.mockHistory.single['score'], 67.5);
+      expect(c.mockHistory.single['thresholdMet'], false);
+    },
+  );
+  test('Hann uses original variable points rather than a normalized question count', () async {
+    final h = buildTimedExams(bank)
+        .firstWhere((p) => p.profile == 'hann-advanced');
+    expect(h.minutes, 80);
+    expect(h.expected, 50);
+    expect(h.available, true);
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.startMock(h);
+    final index = h.questions.indexWhere((q) => q.data['points'] == 3);
+    await c.moveMock(index);
+    await c.chooseMockAnswer(h.questions[index].key.first);
+    await c.finishMock();
+    expect(c.mockHistory.single['score'], 3);
+  });
+  test(
+    'active mock stays local during merge and finished history deduplicates',
+    () async {
+      final a = await StudyController.load(MemoryStorage(), bank);
+      await a.startMock(paper);
+      await a.finishMock();
+      await a.startMock(paper);
+      final b = await StudyController.load(MemoryStorage(), bank);
+      await b.startMock(paper);
+      await b.finishMock();
+      final before = a.activeMock!['id'];
+      await a.mergeBackup(b.export());
+      await a.mergeBackup(b.export());
+      expect(a.activeMock!['id'], before);
+      expect(a.mockHistory, hasLength(2));
+      final portable = accountRecords(a.state);
+      expect(portable['mobileMock'], isNull);
+      expect(portable['mobileMockHistory'], hasLength(2));
+      final restored = await StudyController.load(MemoryStorage(), bank);
+      await restored.restore(a.export());
+      expect(restored.activeMock!['id'], before);
+      expect(restored.mockHistory, hasLength(2));
+    },
+  );
+  test('old backups migrate while corrupt drafts are rejected before replacing state', () async {
+    final old = initialState()
+      ..remove('mobileMock')
+      ..remove('mobileMockHistory');
+    expect(parseState(jsonEncode(old))['mobileMockHistory'], isEmpty);
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.startMock(paper);
+    for (final field in [
+      'remainingMs',
+      'answers',
+      'revisions',
+      'flags',
+      'index',
+    ]) {
+      final broken = jsonDecode(c.export()) as Map<String, dynamic>;
+      final m = broken['mobileMock'];
+      if (field == 'remainingMs') m[field] = -1;
+      if (field == 'answers') m[field] = {'unknown': 0};
+      if (field == 'revisions') m[field] = {};
+      if (field == 'flags') m[field] = ['unknown'];
+      if (field == 'index') m[field] = 80;
+      expect(
+        () => parseState(jsonEncode(broken)),
+        throwsFormatException,
+        reason: field,
+      );
+    }
+  });
+  test(
+    'changed grading revision blocks resume and preserves original answers',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.startMock(paper);
+      c.activeMock!['revisions'][paper.questions.first.id] = 9999;
+      expect(c.validMock, false);
+      await expectLater(c.finishMock(), throwsStateError);
+      expect(c.activeMock, isNotNull);
+      expect(c.mockHistory, isEmpty);
+      await c.archiveMock();
+      expect(c.activeMock, isNull);
+      expect(c.state['mobileMockArchive'], hasLength(1));
+      final restored = parseState(c.export());
+      expect(
+        restored['mobileMockArchive'].single['revisions'][paper
+            .questions
+            .first
+            .id],
+        9999,
+      );
+      await c.startMock(paper);
+      expect(c.validMock, true);
+    },
+  );
+  test(
+    'cold restart finalizes an elapsed running exam from persisted wall time',
+    () async {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.startMock(
+        paper,
+        now: DateTime.now().subtract(const Duration(minutes: 101)),
+      );
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock, isNull);
+      expect(reopened.mockHistory.single['expired'], true);
+      expect(reopened.attempts, hasLength(80));
+      final again = await StudyController.load(storage, bank);
+      expect(again.mockHistory, hasLength(1));
+      expect(again.attempts, hasLength(80));
+    },
+  );
+  test(
+    'merging a submitted copy of the active run never duplicates grading',
+    () async {
+      final local = await StudyController.load(MemoryStorage(), bank);
+      await local.startMock(paper);
+      await local.chooseMockAnswer(0);
+      final remote = await StudyController.load(MemoryStorage(), bank);
+      await remote.restore(local.export());
+      await remote.finishMock();
+      await local.chooseMockAnswer(1);
+      await local.mergeBackup(remote.export());
+      expect(local.activeMock, isNotNull);
+      expect(local.mockHistory, hasLength(1));
+      await local.finishMock();
+      expect(local.activeMock, isNull);
+      expect(local.mockHistory, hasLength(1));
+      expect(local.attempts, hasLength(80));
+      expect(
+        local.state['mobileMockArchive'].single['answers'][paper
+            .questions
+            .first
+            .id],
+        1,
+      );
+      expect(parseState(local.export())['mobileMockHistory'], hasLength(1));
+    },
+  );
+}

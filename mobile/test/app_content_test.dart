@@ -10,9 +10,15 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage1', ['realtor-stage1']);
-    expect(c.myPapers.length, 2);
-    expect(c.myPapers.map((p) => p.questions.length), everyElement(40));
-    expect(c.myPapers.expand((p) => p.questions).length, 80);
+    expect(c.myPapers.where((p) => p.year == 2026).length, 2);
+    expect(
+      c.myPapers.where((p) => p.year == 2026).map((p) => p.questions.length),
+      everyElement(40),
+    );
+    expect(
+      c.myPapers.where((p) => p.year == 2026).expand((p) => p.questions).length,
+      80,
+    );
     final civil = c.myPapers.firstWhere((p) => p.subject == 'realtor-civil');
     expect(civil.first.data['number'], 41);
     final q = bank.byId['realtor-37-stage1-79']!;
@@ -95,6 +101,12 @@ void main() {
     expect(reopened.paperCheckpoint(publicLaw)!['index'], 1);
     expect(reopened.paperCheckpoint(tax)!['index'], 1);
     await reopened.configureExam('realtor-stage1', ['realtor-stage1']);
-    expect(reopened.myPapers.expand((p) => p.questions).length, 80);
+    expect(
+      reopened.myPapers
+          .where((p) => p.year == 2026)
+          .expand((p) => p.questions)
+          .length,
+      80,
+    );
   });
 }

@@ -10,6 +10,7 @@ import 'study_merge.dart';
 export 'study_state.dart';
 export 'study_merge.dart';
 part 'study_library.dart';
+part 'study_mock.dart';
 
 String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -40,11 +41,13 @@ class QuestionBank {
     this.subjects,
     this.questions, {
     this.tracks = const [],
+    this.examRules = const {},
   });
   final String version;
   final List<Map<String, dynamic>> subjects;
   final List<Question> questions;
   final List<Map<String, dynamic>> tracks;
+  final Map<String, dynamic> examRules;
   late final List<StudyPaper> papers = buildStudyPapers(this);
   late final paperById = {for (final paper in papers) paper.id: paper};
   late final paperForQuestion = {
@@ -68,6 +71,7 @@ class QuestionBank {
           .map((q) => Question(q as Map<String, dynamic>))
           .toList(),
       tracks: ((raw['tracks'] as List?) ?? []).cast<Map<String, dynamic>>(),
+      examRules: (raw['examRules'] as Map?)?.cast<String, dynamic>() ?? {},
     );
   }
 }
@@ -206,6 +210,7 @@ class StudyController extends ChangeNotifier {
     }
     final controller = StudyController(storage, bank, parsed, guestId);
     controller.lastBackupAt = await storage.readLastBackupAt();
+    await controller.finishExpiredMock();
     return controller;
   }
 

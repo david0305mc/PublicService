@@ -6,7 +6,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1');const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4475);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4515);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -19,7 +19,7 @@ test('new app-only official additions cannot silently publish pending or unkeyed
 });
 
 test('all eighty app realtor originals and keys retain source provenance while new civil explanations remain honestly self reviewed',async()=>{
- const source=await mobileContentSource({check:true}),meta=(await read('mobile/content/realtor-papers.json')).papers[0],key=await read(meta.keyFile),own=(await Promise.all(meta.reviewFiles.map(read))).flatMap(r=>r.questions),rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1');
+ const source=await mobileContentSource({check:true}),meta=(await read('mobile/content/realtor-papers.json')).papers[0],key=await read(meta.keyFile),own=(await Promise.all(meta.reviewFiles.map(read))).flatMap(r=>r.questions),rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);
  assert.deepEqual(rows.map(q=>q.number),Array.from({length:80},(_,i)=>i+1));
  for(const q of rows){const o=own.find(r=>r.number===q.number);assert.equal(q.prompt,o.prompt.trim());assert.deepEqual(q.options,o.options);assert.equal(q.answer+1,key.answers[q.number-1]);assert.equal(q.sourceSha256,meta.sourceSha256);assert.equal(q.answerSha256,meta.answerSha256);assert.equal(o.publishReady,true);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.currentStandardReviewed,false);}
  const original=await read('data/realtor/2026-stage1-civil-41-80-review.json'),updated=await read('mobile/content/reviews/2026-stage1-civil-41-80-review.json');
@@ -49,4 +49,15 @@ test('second session preserves original keys, pending gap, source columns and ta
  for(const q of rows){const own=review.questions.find(r=>r.number===q.number);assert.equal(q.prompt,own.prompt);assert.deepEqual(q.options,own.options);assert.equal(q.answer+1,key.sessions[1].answers[q.number-1]);assert.equal(q.subjectNumber,q.number);assert.equal(q.sourceSha256,review.sourceSha256);assert.equal(q.answerPage,key.sessions[1].answerPage);assert.equal(q.verification.paperReviewStatus,'partial-review-pending');assert.equal(q.verification.subjectReviewStatus,'partial-review-pending');assert.equal(q.verification.expertReviewed,false);}
  for(const n of [4,20,27,32,37])assert.equal(rows.find(q=>q.number===n).sourceRegions.length,2);
  for(const n of [38,39]){const q=rows.find(q=>q.number===n),table=q.content.prompt.flat().find(t=>t.type==='table');assert.ok(table.sourceText);assert.ok(table.rows.length>=4);assert.equal(q.answer,3);}
+});
+
+
+test('2017 A booklet remains separate from 2026 and incomplete civil originals never enter mock coverage',async()=>{
+ const source=await mobileContentSource({check:true}),review=await read('mobile/content/reviews/2017-stage1-a-review.json'),key=await read('mobile/content/reviews/2017-stage1-a-key.json');
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.year===2017);
+ assert.equal(rows.length,40);assert.deepEqual(rows.map(q=>q.number),Array.from({length:40},(_,i)=>i+1));
+ for(const q of rows){assert.equal(q.booklet,'A');assert.match(q.id,/^realtor-28-stage1-A-/);assert.equal(q.subjectId,'realtor-realty');assert.equal(q.answer+1,key.answers[q.number-1]);assert.equal(q.sourceSha256,review.sourceSha256);assert.equal(q.verification.paperReviewStatus,'partial-review-pending');assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.choiceNotes.length,5);}
+ for(const n of [13,29]){const q=rows.find(q=>q.number===n);assert.ok(q.content.prompt.flat().find(t=>t.type==='table'));}
+ assert.equal(rows.find(q=>q.number===39).sourceRegions.length,2);
+ assert.equal(source.records.filter(q=>q.programId==='realtor'&&q.year===2026).length,199);
 });

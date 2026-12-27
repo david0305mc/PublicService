@@ -17,6 +17,8 @@ Map<String, dynamic> accountRecords(Map<String, dynamic> state) {
   result['session'] = null;
   result['mobileSession'] = null;
   result['mobilePaperSessions'] = <String, dynamic>{};
+  result['mobileMock'] = null;
+  result['mobileMockArchive'] = <dynamic>[];
   if (result['mock'] is! Map || result['mock']['finished'] == null) {
     result['mock'] = null;
   }
@@ -246,6 +248,21 @@ Map<String, dynamic> mergeStudyRecords(
       'studySpaces': spaces,
       'session': local['session'],
       'mobileSession': local['mobileSession'],
+      'mobileMock': local['mobileMock'],
+      'mobileMockArchive': {
+        for (final entry in [
+          ...remote['mobileMockArchive'] as List,
+          ...local['mobileMockArchive'] as List,
+        ])
+          entry['id']: entry,
+      }.values.toList(),
+      'mobileMockHistory': {
+        for (final entry in [
+          ...remote['mobileMockHistory'] as List,
+          ...local['mobileMockHistory'] as List,
+        ])
+          entry['id']: entry,
+      }.values.toList(),
       'mobileLibrary': library,
       'mobilePaperSessions': {
         ...remote['mobilePaperSessions'] as Map,
