@@ -60,11 +60,11 @@ void main() {
     expect(historicalPublic.partiallyReviewed, true);
     expect(
       historicalPublic.questions.map((q) => q.data['number']),
-      List.generate(12, (i) => i + 41),
+      List.generate(24, (i) => i + 41),
     );
     expect(
       historicalPublic.questions.map((q) => q.data['subjectNumber']),
-      List.generate(12, (i) => i + 1),
+      List.generate(24, (i) => i + 1),
     );
     await c.openPaper(historicalPublic);
     await c.next();
