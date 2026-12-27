@@ -44,7 +44,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 11);
+    expect(c.myPapers.length, 12);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
@@ -264,7 +264,10 @@ void main() {
     expect(reopened.attempts.last['questionId'], paper.first.id);
     expect(reopened.attempts.last['correct'], true);
     final timed = buildTimedExams(bank).singleWhere(
-      (p) => p.questions.first.year == 2019 && p.profile == 'realtor-stage2',
+      (p) =>
+          p.questions.first.year == 2019 &&
+          p.profile == 'realtor-stage2' &&
+          p.questions.first.id.startsWith('realtor-30-stage2-session1-A-'),
     );
     expect(timed.minutes, 100);
     expect(timed.expected, 80);
