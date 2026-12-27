@@ -8,8 +8,8 @@ class Realtor2023Tests(unittest.TestCase):
   self.r=m.common.read('mobile/content/reviews/2023-stage1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.rows={q['number']:q for q in self.r['questions']}
  def test_primary_hashes_pending_boundary_and_all_answer_keys(self):
   m.validate(self.r,self.k)
-  self.assertEqual(len(self.rows),39);self.assertNotIn(29,self.rows)
-  self.assertFalse(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[29,*range(41,81)])
+  self.assertEqual(len(self.rows),79);self.assertNotIn(29,self.rows)
+  self.assertFalse(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[29])
   for n in [15,27]:self.assertEqual(self.k['answers'][n-1],[1,2,3,4,5]);self.assertEqual(self.rows[n]['answer'],[1,2,3,4,5])
   self.assertFalse(self.r['pendingQuestions'][0]['publishReady']);self.assertIn('日몰'.replace('日','일'),self.r['pendingQuestions'][0]['pendingReason'])
   for path,sha in [(self.r['sourceFile'],self.r['sourceSha256']),(self.k['sourceFile'],self.k['sourceSha256'])]:m.common.preserved(path,sha,'data/originals/qnet/')

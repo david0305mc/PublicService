@@ -69,7 +69,7 @@ void main() {
       expect(mock.minutes, 100);
       expect(mock.available, mock.questions.length == 80);
       if (mock.questions.length < 80) {
-        expect(mock.questions, hasLength(39));
+        expect(mock.questions, hasLength(79));
         await expectLater(restored.startMock(mock), throwsStateError);
         expect(restored.activeMock, isNull);
       }
