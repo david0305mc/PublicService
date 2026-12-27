@@ -68,9 +68,9 @@ class HistoricalRealtorTests(unittest.TestCase):
    self.assertEqual(review['answerPage'],review['session']+1)
   self.assertEqual([len(m.common.read(r['keyFile'])['answers'])for r in reviews],[80,40])
   self.assertEqual(m.common.read(reviews[1]['keyFile'])['answers'][11],[1,2,3,4,5])
-  self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,65)))
-  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),56)
-  self.assertTrue(all(not r['fullPaperReviewed']for r in reviews))
+  self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,81)))
+  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),40)
+  self.assertEqual([r['fullPaperReviewed']for r in reviews],[True,False])
   for bad in [[],[1,1],[2,1],[True],0,[0,1],[1,6],None]:
    with self.subTest(bad=bad),self.assertRaises(ValueError):m.answer_choices(bad)
  def test_second_stage_original_prompts_and_options_match_independent_pdf(self):
@@ -91,7 +91,7 @@ class HistoricalRealtorTests(unittest.TestCase):
    if kind=='evidence':r['questions'][0]['legalEvidence']=[]
    if kind=='answer':r['questions'][0]['answer']=1
    if kind=='pending':r['pendingOriginalNumbers'].append(1)
-   if kind=='claim':r['fullPaperReviewed']=True
+   if kind=='claim':r['fullPaperReviewed']=False
    with self.subTest(kind=kind),self.assertRaises(ValueError):m.validate(r,key)
  def test_historical_form_and_split_commencement_are_preserved(self):
   review=m.common.read(m.REVIEW_FILES[1]);rows={q['number']:q for q in review['questions']}
@@ -128,8 +128,8 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual(evidence['formRevisionDate'],'2017-09-26')
   self.assertNotIn('공법상',norm(pdf[0].get_text()))
   self.assertIn('부가가치세를포함한금액',norm(pdf[1].get_text()))
-  self.assertEqual(review['pendingOriginalNumbers'],list(range(65,81)))
-  self.assertFalse(review['fullPaperReviewed'])
+  self.assertEqual(review['pendingOriginalNumbers'],[])
+  self.assertTrue(review['fullPaperReviewed'])
  def test_public_law_historical_numeric_limits_and_appendix_match_primary_evidence(self):
   review=m.common.read(m.REVIEW_FILES[1]);rows={q['number']:q for q in review['questions']}
   norm=lambda s:re.sub(r'\s','',s)
@@ -166,4 +166,18 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual(e['visuallyInspectedPages'],[1,2])
   path=m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
   self.assertIn('철거민이50세대이상',re.sub(r'\s','',m.fitz.open(path)[0].get_text()))
+ def test_remodel_permission_and_exam_date_temporary_building_exception_are_preserved(self):
+  review=m.common.read(m.REVIEW_FILES[1]);rows={q['number']:q for q in review['questions']}
+  e=next(e for e in rows[65]['legalEvidence']if e.get('sourceType')=='official-form-pdf')
+  self.assertEqual(e['formRevisionDate'],'2017-02-13')
+  path=m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
+  text=re.sub(r'\s','',m.fitz.open(path)[0].get_text())
+  self.assertIn('입주자전체의동의',text);self.assertIn('75퍼센트',text)
+  e=next(e for e in rows[77]['legalEvidence']if e['article']=='15')
+  path=m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
+  text=path.with_suffix('.txt').read_text()
+  self.assertIn('2016년 7월 1일부터 2019년 6월 30일까지',text)
+  self.assertIn('공장의 옥상',text)
+  self.assertEqual(rows[78]['continuationBounds'][0]['page'],12)
+  self.assertNotIn('공정거래',rows[80]['prompt'])
 if __name__=='__main__':unittest.main()

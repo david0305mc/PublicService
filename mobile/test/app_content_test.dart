@@ -57,14 +57,14 @@ void main() {
     final historicalPublic = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-public-law',
     );
-    expect(historicalPublic.partiallyReviewed, true);
+    expect(historicalPublic.partiallyReviewed, false);
     expect(
       historicalPublic.questions.map((q) => q.data['number']),
-      List.generate(24, (i) => i + 41),
+      List.generate(40, (i) => i + 41),
     );
     expect(
       historicalPublic.questions.map((q) => q.data['subjectNumber']),
-      List.generate(24, (i) => i + 1),
+      List.generate(40, (i) => i + 1),
     );
     await c.openPaper(historicalPublic);
     await c.next();

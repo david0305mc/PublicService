@@ -75,21 +75,59 @@ void main() {
       );
     },
   );
-  test('incomplete historical stage2 stays locked and every accepted alternative grades', () async {
+  test('complete 2017 stage2 session1 unlocks eighty questions and restores both subject answers', () async {
     final historical = buildTimedExams(bank).singleWhere(
       (p) => p.questions.first.year == 2017 && p.profile == 'realtor-stage2',
     );
-    expect(historical.available, false);
-    expect(historical.questions.length, 64);
-    final c = await StudyController.load(MemoryStorage(), bank);
-    await expectLater(c.startMock(historical), throwsStateError);
-    expect(c.activeMock, isNull);
+    expect(historical.available, true);
+    expect(historical.minutes, 100);
+    expect(historical.questions.length, 80);
+    expect(
+      historical.questions.take(40).every((q) => q.subject == 'realtor-broker'),
+      true,
+    );
+    expect(
+      historical.questions
+          .skip(40)
+          .every((q) => q.subject == 'realtor-public-law'),
+      true,
+    );
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    await c.startMock(historical);
+    final broker = historical.questions.first;
+    await c.chooseMockAnswer(broker.key.first);
+    await c.moveMock(40);
+    final publicLaw = historical.questions[40];
+    expect(publicLaw.id, 'realtor-28-stage2-session1-A-41');
+    await c.chooseMockAnswer(publicLaw.key.first);
+    await c.pauseMock();
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.activeMock!['answers'][broker.id], broker.key.first);
+    expect(reopened.activeMock!['answers'][publicLaw.id], publicLaw.key.first);
+    expect(reopened.attempts, isEmpty);
+    await reopened.finishMock();
+    final results = reopened.mockHistory.single['results'];
+    expect(results[broker.id]['correct'], true);
+    expect(results[publicLaw.id]['correct'], true);
+    expect(reopened.attempts, hasLength(80));
+    expect(
+      reopened.attempts.every(
+        (a) => a['questionId'].toString().startsWith(
+          'realtor-28-stage2-session1-A-',
+        ),
+      ),
+      true,
+    );
+  });
+  test('every accepted alternative grades without publishing unchecked all-answer originals', () async {
     final fixture = Question({
-      ...historical.questions.first.data,
+      ...bank.byId['realtor-28-stage2-session1-A-01']!.data,
       'answer': 0,
       'acceptedAnswers': [0, 1, 2, 3, 4],
     });
     expect(fixture.key, [0, 1, 2, 3, 4]);
+    final c = await StudyController.load(MemoryStorage(), bank);
     await c.start([fixture]);
     await c.answer(fixture, 4, 'sure');
     expect(c.attempts.single['correct'], true);
