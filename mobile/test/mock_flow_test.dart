@@ -33,11 +33,23 @@ void main() {
       expect(find.text('실전 모의고사'), findsOneWidget);
       final exams = buildTimedExams(bank);
       expect(
-        exams.where((p) => p.profile == 'realtor-stage2' && !p.available),
+        exams.where(
+          (p) =>
+              p.profile == 'realtor-stage2' &&
+              p.questions.first.year == 2026 &&
+              !p.available,
+        ),
         hasLength(1),
       );
       expect(
-        exams.where((p) => p.questions.first.year == 2017).single.available,
+        exams
+            .where(
+              (p) =>
+                  p.questions.first.year == 2017 &&
+                  p.profile == 'realtor-stage1',
+            )
+            .single
+            .available,
         true,
       );
       expect(tester.takeException(), isNull);

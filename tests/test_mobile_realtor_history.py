@@ -61,4 +61,36 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertAlmostEqual((1-0.1)/30,rows[34]['numericCheck']['annualDepreciationRate'])
   self.assertEqual((50_000_000*(1-0.05-0.03)-1_000_000)/0.05,rows[37]['numericCheck']['value'])
   self.assertAlmostEqual(80_000_000*125/100*0.7**2,rows[40]['numericCheck']['value'])
+ def test_second_stage_keys_keep_booklet_sessions_and_all_answer_ruling(self):
+  reviews=[m.common.read(p)for p in m.REVIEW_FILES[1:]]
+  for review in reviews:
+   key=m.common.read(review['keyFile']);m.validate(review,key)
+   self.assertEqual(review['answerPage'],review['session']+1)
+  self.assertEqual([len(m.common.read(r['keyFile'])['answers'])for r in reviews],[80,40])
+  self.assertEqual(m.common.read(reviews[1]['keyFile'])['answers'][11],[1,2,3,4,5])
+  self.assertEqual([q['number']for q in reviews[0]['questions']],[1,2,4,5,6])
+  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),115)
+  self.assertTrue(all(not r['fullPaperReviewed']for r in reviews))
+  for bad in [[],[1,1],[2,1],[True],0,[0,1],[1,6],None]:
+   with self.subTest(bad=bad),self.assertRaises(ValueError):m.answer_choices(bad)
+ def test_second_stage_original_prompts_and_options_match_independent_pdf(self):
+  review=m.common.read(m.REVIEW_FILES[1]);doc=m.fitz.open(ROOT/review['sourceFile'])
+  norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—]','',unicodedata.normalize('NFKC',s))
+  for q in review['questions']:
+   regions=[dict(page=q['page'],bounds=q['bounds'])]+q.get('continuationBounds',[])
+   text='\n'.join(doc[r['page']-1].get_text(clip=m.fitz.Rect(r['bounds']),sort=True)for r in regions)
+   parts=re.split('[①②③④⑤]',text);self.assertEqual(len(parts),6,q['number'])
+   self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
+   for i,(original,own)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(original),norm(own),(q['number'],i+1))
+ def test_second_stage_missing_key_page_wrong_session_and_missing_evidence_rejected(self):
+  base=m.common.read(m.REVIEW_FILES[1]);key=m.common.read(base['keyFile'])
+  for kind in ['session','page','evidence','answer','pending','claim']:
+   r=copy.deepcopy(base)
+   if kind=='session':r['session']=2
+   if kind=='page':r['answerPage']=3
+   if kind=='evidence':r['questions'][0]['legalEvidence']=[]
+   if kind=='answer':r['questions'][0]['answer']=1
+   if kind=='pending':r['pendingOriginalNumbers'].append(1)
+   if kind=='claim':r['fullPaperReviewed']=True
+   with self.subTest(kind=kind),self.assertRaises(ValueError):m.validate(r,key)
 if __name__=='__main__':unittest.main()

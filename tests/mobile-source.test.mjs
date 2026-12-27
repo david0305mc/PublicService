@@ -6,7 +6,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4555);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,4560);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -54,7 +54,7 @@ test('second session preserves original keys, pending gap, source columns and ta
 
 test('complete 2017 A booklet preserves distinct years, subjects and final keys',async()=>{
  const source=await mobileContentSource({check:true}),review=await read('mobile/content/reviews/2017-stage1-a-review.json'),key=await read('mobile/content/reviews/2017-stage1-a-key.json');
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.year===2017);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.year===2017&&q.profileId==='realtor-stage1');
  assert.equal(rows.length,80);assert.deepEqual(rows.map(q=>q.number),Array.from({length:80},(_,i)=>i+1));
  for(const q of rows){assert.equal(q.booklet,'A');assert.match(q.id,/^realtor-28-stage1-A-/);assert.equal(q.subjectId,q.number<=40?'realtor-realty':'realtor-civil');assert.equal(q.subjectNumber,q.number<=40?q.number:q.number-40);assert.equal(q.answer+1,key.answers[q.number-1]);assert.equal(q.sourceSha256,review.sourceSha256);assert.equal(q.verification.paperReviewStatus,'complete-self-reviewed');assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);assert.equal(q.choiceNotes.length,5);}
  for(const n of [13,29]){const q=rows.find(q=>q.number===n);assert.ok(q.content.prompt.flat().find(t=>t.type==='table'));}
@@ -62,4 +62,15 @@ test('complete 2017 A booklet preserves distinct years, subjects and final keys'
  for(const n of [51,65,72])assert.equal(rows.find(q=>q.number===n).sourceRegions.length,2);
  assert.deepEqual(review.pendingOriginalNumbers,[]);
  assert.equal(source.records.filter(q=>q.programId==='realtor'&&q.year===2026).length,199);
+});
+
+
+test('2017 stage2 intake preserves all-answer final key without publishing unchecked originals',async()=>{
+ const source=await mobileContentSource({check:true});
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.year===2017&&q.profileId==='realtor-stage2');
+ assert.deepEqual(rows.map(q=>q.number),[1,2,4,5,6]);
+ for(const q of rows){assert.equal(q.booklet,'A');assert.equal(q.subjectId,'realtor-broker');assert.equal(q.answerPage,2);assert.match(q.id,/^realtor-28-stage2-session1-A-/);assert.equal(q.verification.paperReviewStatus,'partial-review-pending');}
+ const key=await read('mobile/content/reviews/2017-stage2-session2-a-key.json');
+ assert.deepEqual(key.answers[11],[1,2,3,4,5]);
+ assert.ok(!rows.some(q=>q.examId===key.examId));
 });

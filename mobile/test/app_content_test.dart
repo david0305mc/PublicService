@@ -44,7 +44,11 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 3);
+    expect(c.myPapers.length, 4);
+    final historical = c.myPapers.singleWhere((p) => p.year == 2017);
+    expect(historical.booklet, 'A');
+    expect(historical.partiallyReviewed, true);
+    expect(historical.questions.map((q) => q.data['number']), [1, 2, 4, 5, 6]);
     final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
     final publicLaw = c.myPapers.firstWhere(
       (p) => p.subject == 'realtor-public-law',

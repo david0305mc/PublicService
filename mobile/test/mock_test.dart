@@ -42,8 +42,9 @@ void main() {
   test(
     '2017 A civil additions unlock a separate eighty question timed paper',
     () async {
-      final historical = buildTimedExams(bank)
-          .singleWhere((p) => p.questions.first.year == 2017);
+      final historical = buildTimedExams(bank).singleWhere(
+        (p) => p.questions.first.year == 2017 && p.profile == 'realtor-stage1',
+      );
       expect(historical.available, true);
       expect(historical.minutes, 100);
       expect(historical.questions.length, 80);
@@ -74,6 +75,25 @@ void main() {
       );
     },
   );
+  test('incomplete historical stage2 stays locked and every accepted alternative grades', () async {
+    final historical = buildTimedExams(bank).singleWhere(
+      (p) => p.questions.first.year == 2017 && p.profile == 'realtor-stage2',
+    );
+    expect(historical.available, false);
+    expect(historical.questions.length, 5);
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await expectLater(c.startMock(historical), throwsStateError);
+    expect(c.activeMock, isNull);
+    final fixture = Question({
+      ...historical.questions.first.data,
+      'answer': 0,
+      'acceptedAnswers': [0, 1, 2, 3, 4],
+    });
+    expect(fixture.key, [0, 1, 2, 3, 4]);
+    await c.start([fixture]);
+    await c.answer(fixture, 4, 'sure');
+    expect(c.attempts.single['correct'], true);
+  });
   test('editable draft, navigation, flags and paused time persist without grading practice', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
