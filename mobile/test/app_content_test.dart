@@ -180,7 +180,7 @@ void main() {
     await reopened.startMock(timed);
     expect(reopened.attempts, hasLength(2));
   });
-  test('2019 realty saves distinct checkpoints, keeps table cells and blocks the incomplete timed exam', () async {
+  test('2019 realty saves distinct checkpoints, keeps table cells and opens the complete timed exam', () async {
     final bank = await QuestionBank.load();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
@@ -201,7 +201,8 @@ void main() {
       expect(q.body, contains('<table'));
     }
     expect(bank.byId['realtor-30-stage1-A-39']!.body, contains('일반상업지역'));
-    expect(bank.byId.containsKey('realtor-30-stage1-A-41'), false);
+    expect(bank.byId['realtor-30-stage1-A-41']!.subject, 'realtor-civil');
+    expect(bank.byId['realtor-30-stage1-A-80']!.key, [0, 1, 2, 3, 4]);
     final older = c.myPapers.singleWhere(
       (p) => p.year == 2018 && p.subject == 'realtor-realty',
     );
@@ -221,10 +222,10 @@ void main() {
     );
     expect(timed.minutes, 100);
     expect(timed.expected, 80);
-    expect(timed.questions, hasLength(40));
-    expect(timed.available, false);
-    await expectLater(reopened.startMock(timed), throwsStateError);
-    expect(reopened.activeMock, isNull);
+    expect(timed.questions, hasLength(80));
+    expect(timed.available, true);
+    await reopened.startMock(timed);
+    expect(reopened.activeMock, isNotNull);
     expect(reopened.attempts, hasLength(2));
   });
 }
