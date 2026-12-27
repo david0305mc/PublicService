@@ -142,4 +142,39 @@ void main() {
       80,
     );
   });
+  test('2018 realty preserves its own checkpoint and keeps the eighty question timed exam locked', () async {
+    final bank = await QuestionBank.load();
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    await c.configureExam('realtor-stage1', ['realtor-stage1']);
+    final paper = c.myPapers.singleWhere(
+      (p) => p.year == 2018 && p.subject == 'realtor-realty',
+    );
+    expect(paper.questions, hasLength(40));
+    expect(paper.booklet, 'A');
+    expect(paper.partiallyReviewed, false);
+    expect(paper.coverageLabel, '40문항 수록');
+    final older = c.myPapers.singleWhere(
+      (p) => p.year == 2017 && p.subject == 'realtor-realty',
+    );
+    await c.openPaper(older);
+    await c.answer(older.first, older.first.key.first, 'sure');
+    await c.next();
+    await c.openPaper(paper);
+    expect(paper.first.id, 'realtor-29-stage1-A-01');
+    await c.answer(paper.first, 1, 'sure');
+    await c.next();
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.paperCheckpoint(paper)!['index'], 1);
+    expect(reopened.paperCheckpoint(older)!['index'], 1);
+    expect(reopened.attempts.last['questionId'], paper.first.id);
+    expect(reopened.attempts.last['correct'], true);
+    final timed = buildTimedExams(bank)
+        .singleWhere((p) => p.questions.first.year == 2018);
+    expect(timed.questions, hasLength(40));
+    expect(timed.expected, 80);
+    expect(timed.available, false);
+    await expectLater(reopened.startMock(timed), throwsStateError);
+    expect(reopened.attempts, hasLength(2));
+  });
 }

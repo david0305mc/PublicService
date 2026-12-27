@@ -62,7 +62,7 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual((50_000_000*(1-0.05-0.03)-1_000_000)/0.05,rows[37]['numericCheck']['value'])
   self.assertAlmostEqual(80_000_000*125/100*0.7**2,rows[40]['numericCheck']['value'])
  def test_second_stage_keys_keep_booklet_sessions_and_all_answer_ruling(self):
-  reviews=[m.common.read(p)for p in m.REVIEW_FILES[1:]]
+  reviews=[m.common.read(p)for p in m.REVIEW_FILES if m.common.read(p)['stage']==2]
   for review in reviews:
    key=m.common.read(review['keyFile']);m.validate(review,key)
    self.assertEqual(review['answerPage'],review['session']+1)

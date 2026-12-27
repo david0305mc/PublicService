@@ -15,6 +15,40 @@ void main() {
   });
 
   testWidgets(
+    '2018 cobweb choices retain A B and relationship columns on a narrow phone',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final q = bank.byId['realtor-29-stage1-A-07']!;
+      final choicesHtml = q.options.join();
+      final tables = html.parse(choicesHtml).querySelectorAll('table');
+      expect(tables, hasLength(5));
+      expect(tables.first.querySelectorAll('th,td').map((c) => c.text), [
+        'A',
+        'B',
+        'A와 B의 관계',
+        '수렴형',
+        '순환형',
+        '보완재',
+      ]);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(child: PaperHtml(q.body + choicesHtml)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('보완재', findRichText: true), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'realtor five source formula choices and exact case table render on a phone',
     (tester) async {
       tester.view.physicalSize = const Size(360, 800);
