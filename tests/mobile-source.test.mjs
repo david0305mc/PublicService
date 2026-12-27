@@ -6,7 +6,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,439);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,5235);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,5275);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,4140);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -144,4 +144,11 @@ test('2020 first session preserves both question8 answers and opens all80 questi
  assert.equal(rows.length,80);assert.equal(r.fullPaperReviewed,true);assert.equal(r.pendingOriginalNumbers.length,0);
  for(const q of rows){assert.equal(q.subjectId,q.number<=40?'realtor-broker':'realtor-public-law');assert.equal(q.year,2020);assert.match(q.id,/^realtor-31-stage2-session1-A-/);assert.deepEqual((q.acceptedAnswers??[q.answer]).map(a=>a+1),Array.isArray(k.answers[q.number-1])?k.answers[q.number-1]:[k.answers[q.number-1]]);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.subjectReviewStatus,'complete-self-reviewed');assert.equal(q.verification.paperReviewStatus,'complete-self-reviewed');assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);}
  assert.deepEqual(rows[7].acceptedAnswers,[2,3]);assert.equal(rows[36].sourceRegions.length,2);assert.match(rows[34].choiceNotes[1],/10月|10월/);
+});
+
+test('2020 second session completes the year and preserves every accepted question29 choice',async()=>{
+ const source=await mobileContentSource({check:true}),r=await read('mobile/content/reviews/2020-stage2-session2-a-review.json'),k=await read(r.keyFile),rows=source.records.filter(q=>q.examId===r.examId);
+ assert.equal(rows.length,40);assert.equal(r.fullPaperReviewed,true);assert.deepEqual(r.pendingOriginalNumbers,[]);assert.deepEqual(rows[28].acceptedAnswers,[0,1,2,3,4]);assert.equal(source.records.filter(q=>q.programId==='realtor'&&q.year===2020).length,200);
+ for(const q of rows){assert.equal(q.subjectId,'realtor-disclosure-tax');assert.equal(q.year,2020);assert.match(q.id,/^realtor-31-stage2-session2-A-/);assert.deepEqual((q.acceptedAnswers??[q.answer]).map(a=>a+1),Array.isArray(k.answers[q.number-1])?k.answers[q.number-1]:[k.answers[q.number-1]]);assert.equal(q.choiceNotes.length,5);assert.equal(q.verification.paperReviewStatus,'complete-self-reviewed');assert.equal(q.verification.expertReviewed,false);assert.equal(q.verification.currentStandardReviewed,false);}
+ for(const n of [18,32,38])assert.equal(rows[n-1].sourceRegions.length,2);
 });

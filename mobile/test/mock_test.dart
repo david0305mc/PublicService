@@ -15,6 +15,69 @@ void main() {
         .firstWhere((p) => p.profile == 'realtor-stage1' && p.available);
   });
 
+  test('2020 second session restores forty answers and accepts all question29 choices', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) =>
+          p.questions.first.year == 2020 &&
+          p.questions.first.id.startsWith('realtor-31-stage2-session2-A-'),
+    );
+    expect(exam.available, true);
+    expect(exam.minutes, 50);
+    expect(exam.expected, 40);
+    expect(exam.questions, hasLength(40));
+    expect(exam.questions[28].key, [0, 1, 2, 3, 4]);
+    expect(exam.questions[37].options[3], contains('논ㆍ밭'));
+    for (final alternative in [0, 1, 2, 3, 4]) {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage2', ['realtor-stage2']);
+      final current = c.myPapers.singleWhere(
+        (p) => p.year == 2020 && p.subject == 'realtor-disclosure-tax',
+      );
+      final older = c.myPapers.singleWhere(
+        (p) => p.year == 2019 && p.subject == 'realtor-disclosure-tax',
+      );
+      final broker = c.myPapers.singleWhere(
+        (p) => p.year == 2020 && p.subject == 'realtor-broker',
+      );
+      for (final p in [current, older, broker]) {
+        await c.openPaper(p);
+        await c.answer(p.first, p.first.key.first, 'sure');
+        await c.next();
+      }
+      await c.startMock(exam);
+      for (var i = 0; i < 40; i++) {
+        await c.moveMock(i);
+        await c.chooseMockAnswer(
+          i == 28 ? alternative : exam.questions[i].key.first,
+        );
+      }
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'].length, 40);
+      expect(
+        reopened.activeMock!['answers'][exam.questions[28].id],
+        alternative,
+      );
+      expect(reopened.activeMock!['answers'][exam.questions.last.id], 4);
+      await reopened.finishMock();
+      expect(reopened.mockHistory.single['score'], 100);
+      expect(
+        reopened.mockHistory.single['results'][exam
+            .questions[28]
+            .id]['correct'],
+        true,
+      );
+      expect(reopened.attempts, hasLength(43));
+      final restored = await StudyController.load(MemoryStorage(), bank);
+      await restored.restore(reopened.export());
+      expect(restored.mockHistory, hasLength(1));
+      for (final p in [current, older, broker]) {
+        expect(restored.paperCheckpoint(p)!['index'], 1);
+      }
+    }
+  });
+
   test('2019 second session restores forty answers and accepts all question35 choices', () async {
     final exam = buildTimedExams(bank).singleWhere(
       (p) =>
