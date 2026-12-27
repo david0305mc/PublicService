@@ -77,7 +77,10 @@ void main() {
   );
   test('complete 2017 stage2 session1 unlocks eighty questions and restores both subject answers', () async {
     final historical = buildTimedExams(bank).singleWhere(
-      (p) => p.questions.first.year == 2017 && p.profile == 'realtor-stage2',
+      (p) =>
+          p.questions.first.year == 2017 &&
+          p.profile == 'realtor-stage2' &&
+          p.questions.first.subject == 'realtor-broker',
     );
     expect(historical.available, true);
     expect(historical.minutes, 100);
@@ -120,17 +123,30 @@ void main() {
       true,
     );
   });
-  test('every accepted alternative grades without publishing unchecked all-answer originals', () async {
-    final fixture = Question({
-      ...bank.byId['realtor-28-stage2-session1-A-01']!.data,
-      'answer': 0,
-      'acceptedAnswers': [0, 1, 2, 3, 4],
-    });
-    expect(fixture.key, [0, 1, 2, 3, 4]);
+  test(
+    'real 2017 all-answer ruling accepts each of the five choices',
+    () async {
+      final q = bank.byId['realtor-28-stage2-session2-A-12']!;
+      expect(q.key, [0, 1, 2, 3, 4]);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      for (final choice in q.key) {
+        await c.start([q]);
+        await c.answer(q, choice, 'sure');
+        expect(c.attempts.last['correct'], true);
+      }
+      expect(c.attempts, hasLength(5));
+    },
+  );
+  test('incomplete 2017 disclosure and tax timed exam stays locked', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) =>
+          p.questions.first.year == 2017 &&
+          p.questions.first.subject == 'realtor-disclosure-tax',
+    );
+    expect(exam.available, false);
+    expect(exam.questions.length, 24);
     final c = await StudyController.load(MemoryStorage(), bank);
-    await c.start([fixture]);
-    await c.answer(fixture, 4, 'sure');
-    expect(c.attempts.single['correct'], true);
+    await expectLater(c.startMock(exam), throwsStateError);
   });
   test('editable draft, navigation, flags and paused time persist without grading practice', () async {
     final storage = MemoryStorage();

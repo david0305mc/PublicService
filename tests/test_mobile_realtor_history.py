@@ -69,7 +69,7 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual([len(m.common.read(r['keyFile'])['answers'])for r in reviews],[80,40])
   self.assertEqual(m.common.read(reviews[1]['keyFile'])['answers'][11],[1,2,3,4,5])
   self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,81)))
-  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),40)
+  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),16)
   self.assertEqual([r['fullPaperReviewed']for r in reviews],[True,False])
   for bad in [[],[1,1],[2,1],[True],0,[0,1],[1,6],None]:
    with self.subTest(bad=bad),self.assertRaises(ValueError):m.answer_choices(bad)
@@ -180,4 +180,17 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertIn('공장의 옥상',text)
   self.assertEqual(rows[78]['continuationBounds'][0]['page'],12)
   self.assertNotIn('공정거래',rows[80]['prompt'])
+ def test_second_session_originals_and_all_answer_ruling_match_independently(self):
+  review=m.common.read(m.REVIEW_FILES[2]);doc=m.fitz.open(ROOT/review['sourceFile'])
+  norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—]','',unicodedata.normalize('NFKC',s))
+  for q in review['questions']:
+   regions=[dict(page=q['page'],bounds=q['bounds'])]+q.get('continuationBounds',[])
+   text='\n'.join(doc[a['page']-1].get_text(clip=m.fitz.Rect(a['bounds']),sort=True)for a in regions)
+   parts=re.split('[①②③④⑤]',text);self.assertEqual(len(parts),6,q['number'])
+   self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
+   for i,(original,own)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(original),norm(own),(q['number'],i+1))
+  _,rows=m.paper_rows(review);q=next(q for q in rows if q['number']==12)
+  self.assertEqual(q['answer'],0);self.assertEqual(q['acceptedAnswers'],[0,1,2,3,4])
+  self.assertEqual(q['answerPage'],3);self.assertEqual(q['subjectId'],'realtor-disclosure-tax')
+  self.assertTrue(q['id'].startswith('realtor-28-stage2-session2-A-'))
 if __name__=='__main__':unittest.main()

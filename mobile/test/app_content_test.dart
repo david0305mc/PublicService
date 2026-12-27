@@ -44,7 +44,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 5);
+    expect(c.myPapers.length, 6);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
@@ -72,6 +72,12 @@ void main() {
     final restoredHistorical = await StudyController.load(storage, bank);
     expect(restoredHistorical.paperCheckpoint(historicalPublic)!['index'], 1);
     expect(restoredHistorical.paperCheckpoint(historical)!['index'], 0);
+    final historicalTax = c.myPapers.singleWhere(
+      (p) => p.year == 2017 && p.subject == 'realtor-disclosure-tax',
+    );
+    expect(historicalTax.questions.length, 24);
+    expect(historicalTax.partiallyReviewed, true);
+    expect(historicalTax.questions[11].key, [0, 1, 2, 3, 4]);
     final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
     final publicLaw = c.myPapers.firstWhere(
       (p) => p.subject == 'realtor-public-law',
