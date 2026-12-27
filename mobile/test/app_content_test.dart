@@ -123,7 +123,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 17);
+    expect(c.myPapers.length, 18);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
