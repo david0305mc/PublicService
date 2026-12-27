@@ -22,6 +22,19 @@ def api(path):
     return json.loads(gh('api', f'repos/{REPOSITORY}/{path}'))
 
 
+def find_release(tag):
+    # A draft may not have a Git tag yet; the by-tag endpoint can return 404.
+    # The authenticated list includes both drafts and published releases.
+    for page in range(1, 101):
+        rows = api(f'releases?per_page=100&page={page}')
+        match = next((row for row in rows if row['tag_name'] == tag), None)
+        if match:
+            return match
+        if len(rows) < 100:
+            return None
+    raise RuntimeError('Release list is too large to safely resolve the target.')
+
+
 def validate_report(report, run, folder):
     if (run.get('conclusion') != 'success' or run.get('event') != 'workflow_dispatch'
             or run.get('head_branch') != 'main' or run.get('path') != '.github/workflows/mobile.yml'
@@ -93,11 +106,8 @@ def main():
         (public / 'verification.json').write_text(json.dumps({**report, 'originalArtifactName': apk.name,
                                                             'apk': 'smart-gichul.apk'}, indent=2)+'\n')
         (public / 'SHA256SUMS.txt').write_text(f"{report['sha256']}  smart-gichul.apk\n")
-        existing = subprocess.run(['gh', 'api', f'repos/{REPOSITORY}/releases/tags/{tag}'],
-                                  capture_output=True, text=True)
-        if existing.returncode:
-            if 'HTTP 404' not in existing.stderr:
-                raise RuntimeError('Cannot check existing release.')
+        current = find_release(tag)
+        if current is None:
             notes = (f"검증된 Actions APK를 다시 빌드하지 않고 공개합니다.\n\n"
                      f"- 앱: {report['version']} ({report['versionCode']})\n"
                      f"- 콘텐츠: {report['questions']}문항 / 이미지 {report['images']}개\n"
@@ -109,9 +119,9 @@ def main():
             gh('release', 'create', tag, '--repo', REPOSITORY, '--target', run['head_sha'],
                '--draft', '--title', f"스마트 기출 {report['version']} · APK build {run['run_number']}",
                '--notes-file', str(notes_path))
-            current = api(f'releases/tags/{tag}')
-        else:
-            current = json.loads(existing.stdout)
+            current = find_release(tag)
+            if current is None:
+                raise RuntimeError('Created draft release was not found.')
         wanted = {p.name: p for p in public.iterdir()}
         assets = {a['name']: a for a in current['assets']}
         for name, path in wanted.items():

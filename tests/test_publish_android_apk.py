@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('publish_apk', ROOT / 'scripts/publish-android-apk.py')
@@ -11,6 +12,12 @@ spec.loader.exec_module(module)
 
 
 class PublishApkTests(unittest.TestCase):
+    def test_draft_without_git_tag_is_resolved_from_authenticated_list(self):
+        draft = dict(tag_name='android-v0.3.1-4-build33', draft=True, assets=[])
+        with patch.object(module, 'api', return_value=[draft]):
+            self.assertEqual(module.find_release(draft['tag_name']), draft)
+            self.assertIsNone(module.find_release('missing'))
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
