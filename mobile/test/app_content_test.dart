@@ -180,4 +180,51 @@ void main() {
     await reopened.startMock(timed);
     expect(reopened.attempts, hasLength(2));
   });
+  test('2019 realty saves distinct checkpoints, keeps table cells and blocks the incomplete timed exam', () async {
+    final bank = await QuestionBank.load();
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    await c.configureExam('realtor-stage1', ['realtor-stage1']);
+    final paper = c.myPapers.singleWhere(
+      (p) => p.year == 2019 && p.subject == 'realtor-realty',
+    );
+    expect(paper.questions, hasLength(40));
+    expect(paper.booklet, 'A');
+    expect(paper.partiallyReviewed, false);
+    expect(paper.coverageLabel, '40문항 수록');
+    expect(paper.first.id, 'realtor-30-stage1-A-01');
+    expect(paper.first.options[1], contains('<table'));
+    expect(paper.first.options[1], contains('물리적(기술적) 개념'));
+    for (final n in [6, 16, 26, 39]) {
+      final q =
+          bank.byId['realtor-30-stage1-A-${n.toString().padLeft(2, '0')}']!;
+      expect(q.body, contains('<table'));
+    }
+    expect(bank.byId['realtor-30-stage1-A-39']!.body, contains('일반상업지역'));
+    expect(bank.byId.containsKey('realtor-30-stage1-A-41'), false);
+    final older = c.myPapers.singleWhere(
+      (p) => p.year == 2018 && p.subject == 'realtor-realty',
+    );
+    await c.openPaper(older);
+    await c.answer(older.first, older.first.key.first, 'sure');
+    await c.next();
+    await c.openPaper(paper);
+    await c.answer(paper.first, 1, 'sure');
+    await c.next();
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.paperCheckpoint(paper)!['index'], 1);
+    expect(reopened.paperCheckpoint(older)!['index'], 1);
+    expect(reopened.attempts.last['questionId'], paper.first.id);
+    expect(reopened.attempts.last['correct'], true);
+    final timed = buildTimedExams(bank).singleWhere(
+      (p) => p.questions.first.year == 2019 && p.profile == 'realtor-stage1',
+    );
+    expect(timed.minutes, 100);
+    expect(timed.expected, 80);
+    expect(timed.questions, hasLength(40));
+    expect(timed.available, false);
+    await expectLater(reopened.startMock(timed), throwsStateError);
+    expect(reopened.activeMock, isNull);
+    expect(reopened.attempts, hasLength(2));
+  });
 }
