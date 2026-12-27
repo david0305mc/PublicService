@@ -1,5 +1,13 @@
 # 버튼으로 서명 APK 빌드하기
 
+## 검증한 APK를 GitHub Releases에 공개
+
+빌드가 성공하면 [Publish Android APK](https://github.com/david0305mc/PublicService/actions/workflows/publish-apk.yml)를 연다. **Run workflow**에서 `main`과 성공한 빌드의 숫자 Run ID를 입력한다. 처음 검증한 실행은 `52050890229`이다.
+
+이 작업은 해당 Actions의 APK를 그대로 가져와 원본 실행·커밋·파일 해시·패키지·버전·기존 인증서를 재검증한다. APK를 다시 빌드하거나 서명하지 않는다. 성공하면 `android-v버전-코드-build실행번호` 태그의 공개 릴리스에 `smart-gichul.apk`, `release.json`, `verification.json`, `SHA256SUMS.txt`를 등록한다. 기존에 공개한 파일은 덮어쓰지 않는다. 중단된 초안은 같은 파일 해시를 확인해 이어서 처리한다.
+
+최신 APK 주소는 `https://github.com/david0305mc/PublicService/releases/latest/download/smart-gichul.apk`이다. 공개 릴리스는 Actions 아티팩트의14일 만료와 별도로 유지된다. 게시 작업에만 GitHub의 실행용 토큰으로 contents 쓰기 권한을 주고, 서명키나 별도 PAT는 전달하지 않는다. 빌드와 공개 모두 수동 버튼이며 스토어 출시는 수행하지 않는다.
+
 [Android APK (manual)](https://github.com/david0305mc/PublicService/actions/workflows/mobile.yml)에서 **Run workflow → main → Run workflow**를 누른다. 기존 자동 push/PR Android·iOS 빌드는 이 수동 Android 워크플로로 교체했다. 예약 실행·스토어 업로드·다운로드 사이트 배포는 없다.
 
 ## 처음 한 번: 기존 서명 키 등록
