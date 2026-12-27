@@ -44,14 +44,34 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 4);
-    final historical = c.myPapers.singleWhere((p) => p.year == 2017);
+    expect(c.myPapers.length, 5);
+    final historical = c.myPapers.singleWhere(
+      (p) => p.year == 2017 && p.subject == 'realtor-broker',
+    );
     expect(historical.booklet, 'A');
     expect(historical.partiallyReviewed, false);
     expect(
       historical.questions.map((q) => q.data['number']),
       List.generate(40, (i) => i + 1),
     );
+    final historicalPublic = c.myPapers.singleWhere(
+      (p) => p.year == 2017 && p.subject == 'realtor-public-law',
+    );
+    expect(historicalPublic.partiallyReviewed, true);
+    expect(
+      historicalPublic.questions.map((q) => q.data['number']),
+      List.generate(12, (i) => i + 41),
+    );
+    expect(
+      historicalPublic.questions.map((q) => q.data['subjectNumber']),
+      List.generate(12, (i) => i + 1),
+    );
+    await c.openPaper(historicalPublic);
+    await c.next();
+    await c.openPaper(historical);
+    final restoredHistorical = await StudyController.load(storage, bank);
+    expect(restoredHistorical.paperCheckpoint(historicalPublic)!['index'], 1);
+    expect(restoredHistorical.paperCheckpoint(historical)!['index'], 0);
     final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
     final publicLaw = c.myPapers.firstWhere(
       (p) => p.subject == 'realtor-public-law',

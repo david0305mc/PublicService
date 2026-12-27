@@ -68,8 +68,8 @@ class HistoricalRealtorTests(unittest.TestCase):
    self.assertEqual(review['answerPage'],review['session']+1)
   self.assertEqual([len(m.common.read(r['keyFile'])['answers'])for r in reviews],[80,40])
   self.assertEqual(m.common.read(reviews[1]['keyFile'])['answers'][11],[1,2,3,4,5])
-  self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,41)))
-  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),80)
+  self.assertEqual([q['number']for q in reviews[0]['questions']],list(range(1,53)))
+  self.assertEqual(sum(len(r['pendingOriginalNumbers'])for r in reviews),68)
   self.assertTrue(all(not r['fullPaperReviewed']for r in reviews))
   for bad in [[],[1,1],[2,1],[True],0,[0,1],[1,6],None]:
    with self.subTest(bad=bad),self.assertRaises(ValueError):m.answer_choices(bad)
@@ -128,6 +128,29 @@ class HistoricalRealtorTests(unittest.TestCase):
   self.assertEqual(evidence['formRevisionDate'],'2017-09-26')
   self.assertNotIn('공법상',norm(pdf[0].get_text()))
   self.assertIn('부가가치세를포함한금액',norm(pdf[1].get_text()))
-  self.assertEqual(review['pendingOriginalNumbers'],list(range(41,81)))
+  self.assertEqual(review['pendingOriginalNumbers'],list(range(53,81)))
   self.assertFalse(review['fullPaperReviewed'])
+ def test_public_law_historical_numeric_limits_and_appendix_match_primary_evidence(self):
+  review=m.common.read(m.REVIEW_FILES[1]);rows={q['number']:q for q in review['questions']}
+  norm=lambda s:re.sub(r'\s','',s)
+  def article(n,a):
+   e=next(e for e in rows[n]['legalEvidence']if e['article']==a)
+   self.assertLessEqual(e['observedEffectiveDate'],review['examDate'])
+   path=m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
+   # Read the preserved primary text independently of the authoring script.
+   raw=path.read_text();text=norm(re.sub('<[^>]+>','',raw))
+   return text
+  self.assertIn('주차장설치기준을100퍼센트까지완화',article(45,'46'))
+  self.assertIn('고시일부터10년이내에',article(48,'47'))
+  self.assertIn('고시일부터20년이되는날의다음날',article(48,'48'))
+  e=next(e for e in rows[47]['legalEvidence']if e.get('sourceType')=='official-form-pdf')
+  self.assertEqual(e['formRevisionDate'],'2017-09-19')
+  self.assertEqual(e['visuallyInspectedPages'],[1])
+  path=m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/')
+  text=norm(m.fitz.open(path)[0].get_text())
+  self.assertIn('9.의료시설:0.9',text);self.assertIn('10.교육연구시설:0.7',text)
+  source=article(52,'85')
+  for label,limit in [('제3종일반주거지역','300'),('일반공업지역','350'),('준공업지역','400'),('준주거지역','500')]:
+   self.assertRegex(source,label+r'[^\n]{0,40}?'+limit+'퍼센트이하')
+  for n in [44,51]:self.assertEqual(len(rows[n]['continuationBounds']),1)
 if __name__=='__main__':unittest.main()
