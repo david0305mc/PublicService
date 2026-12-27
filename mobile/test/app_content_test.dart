@@ -5,6 +5,46 @@ import 'study_test.dart' show MemoryStorage;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('2020 broker restores both accepted question8 choices and separates practice years', () async {
+    final bank = await QuestionBank.load();
+    for (final answer in [2, 3]) {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage2', ['realtor-stage2']);
+      final paper = c.myPapers.singleWhere(
+        (p) => p.year == 2020 && p.subject == 'realtor-broker',
+      );
+      final older = c.myPapers.singleWhere(
+        (p) => p.year == 2019 && p.subject == 'realtor-broker',
+      );
+      expect(paper.questions, hasLength(40));
+      expect(paper.first.id, 'realtor-31-stage2-session1-A-01');
+      expect(paper.questions[7].key, [2, 3]);
+      await c.openPaper(older);
+      await c.answer(older.first, older.first.key.first, 'sure');
+      await c.next();
+      await c.openPaper(paper);
+      for (var i = 0; i < 7; i++) {
+        await c.next();
+      }
+      await c.answer(paper.questions[7], answer, 'sure');
+      await c.next();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.paperCheckpoint(paper)!['index'], 8);
+      expect(reopened.paperCheckpoint(older)!['index'], 1);
+      expect(reopened.attempts.last['correct'], true);
+      final timed = buildTimedExams(bank).singleWhere(
+        (p) =>
+            p.questions.first.year == 2020 &&
+            p.questions.first.id.startsWith('realtor-31-stage2-session1-A-'),
+      );
+      expect(timed.questions, hasLength(40));
+      expect(timed.expected, 80);
+      expect(timed.available, false);
+      await expectLater(reopened.startMock(timed), throwsStateError);
+      expect(reopened.activeMock, isNull);
+    }
+  });
   test(
     '2020 realty restores its own checkpoint and opens the complete timed exam',
     () async {
@@ -83,7 +123,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 12);
+    expect(c.myPapers.length, 13);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
