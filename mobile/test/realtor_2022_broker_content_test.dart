@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  test('2022 broker saves 39 original IDs and keeps unresolved question4 out of the mock', () async {
+  test('2022 broker saves all forty originals with reconciled official question4 key1', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
@@ -21,36 +21,36 @@ void main() {
     final older = c.myPapers.singleWhere(
       (p) => p.year == 2021 && p.subject == 'realtor-broker',
     );
-    expect(current.questions, hasLength(39));
-    expect(current.questions.any((q) => q.id.endsWith('-04')), false);
+    expect(current.questions, hasLength(40));
+    expect(current.questions.any((q) => q.id.endsWith('-04')), true);
     await c.openPaper(older);
     await c.answer(older.first, older.first.key.first, 'sure');
     await c.next();
     await c.openPaper(current);
-    for (var i = 0; i < 39; i++) {
+    for (var i = 0; i < 40; i++) {
       await c.answer(
         current.questions[i],
         current.questions[i].key.first,
         'sure',
       );
-      if (i < 38) await c.next();
+      if (i < 39) await c.next();
     }
     final reopened = await StudyController.load(storage, bank);
     final restored = await StudyController.load(MemoryStorage(), bank);
     await restored.restore(reopened.export());
-    expect(restored.attempts, hasLength(40));
+    expect(restored.attempts, hasLength(41));
     expect(restored.attempts.every((a) => a['correct'] == true), true);
-    expect(restored.paperCheckpoint(current)!['index'], 38);
+    expect(restored.paperCheckpoint(current)!['index'], 39);
     expect(restored.paperCheckpoint(older)!['index'], 1);
     final exam = buildTimedExams(bank).singleWhere(
       (p) => p.questions.first.id.startsWith('realtor-33-stage2-session1-A-'),
     );
     expect(exam.expected, 80);
     expect(exam.minutes, 100);
-    expect(exam.questions.length, lessThan(80));
-    expect(exam.available, false);
-    await expectLater(restored.startMock(exam), throwsStateError);
-    expect(restored.activeMock, isNull);
+    expect(exam.questions, hasLength(80));
+    expect(exam.available, true);
+    await restored.startMock(exam);
+    expect(restored.activeMock, isNotNull);
     expect(restored.mockHistory, isEmpty);
   });
   testWidgets('2022 broker continued originals and forms render at phone width', (

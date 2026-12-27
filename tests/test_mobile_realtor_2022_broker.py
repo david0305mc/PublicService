@@ -9,11 +9,10 @@ class Realtor2022BrokerTests(unittest.TestCase):
   self.r=m.common.read('mobile/content/reviews/2022-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']if q['number']<=40}
  def text(self,n,law,a):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==a);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
- def test_final_keys_and_missing_four_are_not_silently_repaired(self):
-  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[4,1,5,4,3,5,2,5,3,4,1,2,4,5,2,2,4,4,3,2,1,2,3,5,2,4,5,2,4,3,3,3,1,5,1,1,4,4,5,3]);self.assertEqual(len(self.q),39);self.assertNotIn(4,self.q);self.assertIn(4,self.r['pendingOriginalNumbers']);self.assertFalse(self.r['fullPaperReviewed']);d=self.r['pendingDetails']['4'];self.assertTrue(d['publicationBlocked']);self.assertEqual(d['officialAcceptedChoices'],[4]);self.assertIn('2개월',d['original']['options'][0]);self.assertEqual(d['original']['answer'],4)
-  e=d['legalEvidence'][0];self.assertIn('1개월이내',re.sub(r'\s','',(ROOT/e['textFile']).read_text()));e=d['legalEvidence'][1];self.assertIn('양도또는대여하여서는아니된다',re.sub(r'\s','',(ROOT/e['textFile']).read_text()))
- def test_source_prompts_195_choices_and_three_continuations(self):
-  norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—「」]','',unicodedata.normalize('NFKC',s));doc=m.fitz.open(ROOT/self.r['sourceFile']);self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[17,24,30])
+ def test_final_keys_and_original_four_are_reconciled_with_enlarged_source(self):
+  m.validate(self.r,self.k);self.assertEqual(self.k['answers'][:40],[4,1,5,1,3,5,2,5,3,4,1,2,4,5,2,2,4,4,3,2,1,2,3,5,2,4,5,2,4,3,3,3,1,5,1,1,4,4,5,3]);self.assertEqual(len(self.q),40);self.assertIn(4,self.q);self.assertTrue(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertEqual(self.r['pendingDetails'],{});self.assertEqual(self.q[4]['answer'],1);self.assertIn('2개월',self.q[4]['options'][0]);self.assertIn('1개월이내',self.text(4,'공인중개사법 시행규칙','3'));self.assertIn('양도또는대여하여서는아니된다',self.text(4,'공인중개사법','7'));self.assertEqual(self.r['keyTranscriptionCorrections'][0]['officialChoice'],1)
+ def test_source_prompts_200_choices_and_four_continuations(self):
+  norm=lambda s:re.sub(r'[\s,ㆍ·․/\-–—「」]','',unicodedata.normalize('NFKC',s));doc=m.fitz.open(ROOT/self.r['sourceFile']);self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[4,17,24,30])
   for q in self.q.values():
    regions=[dict(page=q['page'],bounds=q['bounds']),*q.get('continuationBounds',[])];t='\n'.join(doc[a['page']-1].get_text(clip=m.fitz.Rect(a['bounds']),sort=True)for a in regions);parts=re.split('[①②③④⑤]',t);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i+1))
@@ -39,7 +38,7 @@ class Realtor2022BrokerTests(unittest.TestCase):
  def test_false_completion_key_and_future_evidence_rejected(self):
   for change in ['complete','key','future','hash']:
    r=copy.deepcopy(self.r)
-   if change=='complete':r['fullPaperReviewed']=True
+   if change=='complete':r['fullPaperReviewed']=False
    if change=='key':r['questions'][0]['answer']=1
    if change=='future':r['questions'][0]['legalEvidence'][0]['observedEffectiveDate']='2022-10-30'
    if change=='hash':r['questions'][0]['legalEvidence'][0]['sha256']='0'*64
