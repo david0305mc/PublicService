@@ -65,18 +65,23 @@ void main() {
     },
   );
 
-  test('2018 stage2 broker practice restores while the half-complete timed paper stays locked', () async {
+  test('2018 stage2 subjects keep independent practice checkpoints', () async {
     final exam = buildTimedExams(bank).singleWhere(
       (p) => p.profile == 'realtor-stage2' && p.questions.first.year == 2018,
     );
-    expect(exam.available, false);
-    expect(exam.questions, hasLength(40));
+    expect(exam.available, true);
+    expect(exam.questions, hasLength(80));
     expect(exam.minutes, 100);
-    expect(exam.questions.every((q) => q.subject == 'realtor-broker'), true);
+    expect(
+      exam.questions.take(40).every((q) => q.subject == 'realtor-broker'),
+      true,
+    );
+    expect(
+      exam.questions.skip(40).every((q) => q.subject == 'realtor-public-law'),
+      true,
+    );
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
-    await expectLater(c.startMock(exam), throwsStateError);
-    expect(c.activeMock, isNull);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
     final paper = c.myPapers.singleWhere(
       (p) => p.year == 2018 && p.subject == 'realtor-broker',
@@ -94,11 +99,66 @@ void main() {
     await c.openPaper(paper);
     await c.answer(paper.first, 0, 'sure');
     await c.next();
+    final publicLaw = c.myPapers.singleWhere(
+      (p) => p.year == 2018 && p.subject == 'realtor-public-law',
+    );
+    expect(publicLaw.questions, hasLength(40));
+    expect(publicLaw.partiallyReviewed, false);
+    expect(publicLaw.first.id, 'realtor-29-stage2-session1-A-41');
+    expect(publicLaw.questions[11].key, [0, 1, 2, 3, 4]);
+    await c.openPaper(publicLaw);
+    await c.answer(publicLaw.first, 4, 'sure');
+    await c.next();
     final reopened = await StudyController.load(storage, bank);
     expect(reopened.paperCheckpoint(paper)!['index'], 1);
     expect(reopened.paperCheckpoint(older)!['index'], 1);
-    expect(reopened.attempts.last['questionId'], paper.first.id);
+    expect(reopened.paperCheckpoint(publicLaw)!['index'], 1);
+    expect(reopened.attempts.last['questionId'], publicLaw.first.id);
     expect(reopened.attempts.last['correct'], true);
+  });
+
+  test('2018 stage2 eighty-answer timed exam restores and accepts every official answer for question52', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) => p.profile == 'realtor-stage2' && p.questions.first.year == 2018,
+    );
+    expect(exam.available, true);
+    expect(exam.expected, 80);
+    expect(exam.minutes, 100);
+    final allAnswer = exam.questions[51];
+    expect(allAnswer.id, 'realtor-29-stage2-session1-A-52');
+    expect(allAnswer.key, [0, 1, 2, 3, 4]);
+    for (var answer = 0; answer < 5; answer++) {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.startMock(exam);
+      await c.chooseMockAnswer(0);
+      await c.moveMock(40);
+      await c.chooseMockAnswer(4);
+      await c.moveMock(51);
+      await c.chooseMockAnswer(answer);
+      await c.moveMock(79);
+      await c.chooseMockAnswer(0);
+      await c.pauseMock();
+      final reopened = await StudyController.load(storage, bank);
+      expect(reopened.activeMock!['answers'][allAnswer.id], answer);
+      expect(reopened.activeMock!['answers'][exam.questions.first.id], 0);
+      expect(reopened.activeMock!['answers'][exam.questions[40].id], 4);
+      await reopened.finishMock();
+      final result = reopened.mockHistory.single['results'];
+      expect(result[allAnswer.id]['correct'], true);
+      expect(result[exam.questions.first.id]['correct'], true);
+      expect(result[exam.questions[40].id]['correct'], true);
+      expect(result[exam.questions.last.id]['correct'], true);
+      expect(reopened.attempts, hasLength(80));
+      expect(
+        reopened.attempts.every(
+          (a) => a['questionId'].toString().startsWith(
+            'realtor-29-stage2-session1-A-',
+          ),
+        ),
+        true,
+      );
+    }
   });
 
   test('official sessions require complete distinct originals and preserve timings', () {
