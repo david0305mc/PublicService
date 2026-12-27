@@ -44,7 +44,7 @@ void main() {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
-    expect(c.myPapers.length, 6);
+    expect(c.myPapers.length, 7);
     final historical = c.myPapers.singleWhere(
       (p) => p.year == 2017 && p.subject == 'realtor-broker',
     );
@@ -78,9 +78,11 @@ void main() {
     expect(historicalTax.questions.length, 40);
     expect(historicalTax.partiallyReviewed, false);
     expect(historicalTax.questions[11].key, [0, 1, 2, 3, 4]);
-    final paper = c.myPapers.firstWhere((p) => p.subject == 'realtor-broker');
+    final paper = c.myPapers.firstWhere(
+      (p) => p.year == 2026 && p.subject == 'realtor-broker',
+    );
     final publicLaw = c.myPapers.firstWhere(
-      (p) => p.subject == 'realtor-public-law',
+      (p) => p.year == 2026 && p.subject == 'realtor-public-law',
     );
     expect(
       publicLaw.questions.map((q) => q.data['number']),
@@ -92,7 +94,7 @@ void main() {
     );
     expect(publicLaw.coverageLabel, '40문항 수록');
     final tax = c.myPapers.firstWhere(
-      (p) => p.subject == 'realtor-disclosure-tax',
+      (p) => p.year == 2026 && p.subject == 'realtor-disclosure-tax',
     );
     expect(tax.questions.length, 39);
     expect(tax.partiallyReviewed, true);
@@ -169,8 +171,9 @@ void main() {
     expect(reopened.paperCheckpoint(older)!['index'], 1);
     expect(reopened.attempts.last['questionId'], paper.first.id);
     expect(reopened.attempts.last['correct'], true);
-    final timed = buildTimedExams(bank)
-        .singleWhere((p) => p.questions.first.year == 2018);
+    final timed = buildTimedExams(bank).singleWhere(
+      (p) => p.questions.first.year == 2018 && p.profile == 'realtor-stage1',
+    );
     expect(timed.questions, hasLength(80));
     expect(timed.expected, 80);
     expect(timed.available, true);

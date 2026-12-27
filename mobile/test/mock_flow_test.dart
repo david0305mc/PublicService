@@ -53,7 +53,13 @@ void main() {
         true,
       );
       expect(
-        exams.singleWhere((p) => p.questions.first.year == 2018).available,
+        exams
+            .singleWhere(
+              (p) =>
+                  p.questions.first.year == 2018 &&
+                  p.profile == 'realtor-stage1',
+            )
+            .available,
         true,
       );
       expect(tester.takeException(), isNull);

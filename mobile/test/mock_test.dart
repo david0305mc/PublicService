@@ -18,8 +18,9 @@ void main() {
   test(
     'complete 2018 A paper restores both subjects and grades eighty answers',
     () async {
-      final exam = buildTimedExams(bank)
-          .singleWhere((p) => p.questions.first.year == 2018);
+      final exam = buildTimedExams(bank).singleWhere(
+        (p) => p.questions.first.year == 2018 && p.profile == 'realtor-stage1',
+      );
       expect(exam.available, true);
       expect(exam.minutes, 100);
       expect(exam.questions, hasLength(80));
@@ -63,6 +64,42 @@ void main() {
       );
     },
   );
+
+  test('2018 stage2 broker practice restores while the half-complete timed paper stays locked', () async {
+    final exam = buildTimedExams(bank).singleWhere(
+      (p) => p.profile == 'realtor-stage2' && p.questions.first.year == 2018,
+    );
+    expect(exam.available, false);
+    expect(exam.questions, hasLength(40));
+    expect(exam.minutes, 100);
+    expect(exam.questions.every((q) => q.subject == 'realtor-broker'), true);
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    await expectLater(c.startMock(exam), throwsStateError);
+    expect(c.activeMock, isNull);
+    await c.configureExam('realtor-stage2', ['realtor-stage2']);
+    final paper = c.myPapers.singleWhere(
+      (p) => p.year == 2018 && p.subject == 'realtor-broker',
+    );
+    expect(paper.booklet, 'A');
+    expect(paper.partiallyReviewed, false);
+    expect(paper.coverageLabel, '40문항 수록');
+    expect(paper.first.id, 'realtor-29-stage2-session1-A-01');
+    final older = c.myPapers.singleWhere(
+      (p) => p.year == 2017 && p.subject == 'realtor-broker',
+    );
+    await c.openPaper(older);
+    await c.answer(older.first, older.first.key.first, 'sure');
+    await c.next();
+    await c.openPaper(paper);
+    await c.answer(paper.first, 0, 'sure');
+    await c.next();
+    final reopened = await StudyController.load(storage, bank);
+    expect(reopened.paperCheckpoint(paper)!['index'], 1);
+    expect(reopened.paperCheckpoint(older)!['index'], 1);
+    expect(reopened.attempts.last['questionId'], paper.first.id);
+    expect(reopened.attempts.last['correct'], true);
+  });
 
   test('official sessions require complete distinct originals and preserve timings', () {
     final exams = buildTimedExams(bank);
