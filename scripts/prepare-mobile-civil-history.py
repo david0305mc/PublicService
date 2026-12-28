@@ -15,6 +15,7 @@ from hwp_math import convert, plain
 
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW = 'mobile/content/reviews/civil-national-2021-mechanics.json'
+DESIGN_REVIEW = 'mobile/content/reviews/civil-national-2021-design.json'
 
 
 def read(path):
@@ -25,8 +26,21 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build():
-    review = read(REVIEW)
+def build(review_path=REVIEW):
+    review = read(review_path)
+    subject = review['subjectId']
+    for standard in review.get('standardClauseChecks', []):
+        response = (ROOT / standard['responseFile']).read_bytes()
+        assert sha(response) == standard['responseSha256']
+        info = (ROOT / standard['revisionInfoFile']).read_bytes()
+        assert sha(info) == standard['revisionInfoSha256']
+        editions = json.loads(info)['result']['docInfo']
+        edition, = [r for r in editions if r['rvsn_ymd'] == standard['revisionDate']]
+        assert str(edition['doc_yr']) == standard['documentYear']
+        assert edition['doc_info_seq'] == standard['officialDocInfoSeq']
+        assert standard['revisionDate'] <= review['examDate']
+        contents = {r['doc_cont_seq'] for r in json.loads(response)['result']['document']}
+        assert set(standard['contentSeqs']) <= contents
     for file, digest in [('sourceFile', 'sourceSha256'), ('companionPdf', 'companionSha256'), ('answerFile', 'answerSha256')]:
         assert sha((ROOT / review[file]).read_bytes()) == review[digest], file
     with fitz.open(ROOT / review['answerFile']) as pdf:
@@ -35,7 +49,7 @@ def build():
         assert list(map(int, re.split(r'\s+나\s+', line)[1].split())) == review['answers']
     staged = extract_hwp(ROOT / review['sourceFile'], ROOT)
     assert staged['questionCount'] == 20
-    assert staged['issues'] == ['option-boundary-review-required:15']
+    assert staged['issues'] == review.get('stagingIssues', ['option-boundary-review-required:15'])
     assert len(staged['nativeObjects']) == 1
     title = ET.fromstring(staged['nativeObjects'][0]['sourceXml'])
     assert ''.join(n.text or '' for n in title.iter('Text')).strip() == review['subjectName']
@@ -76,7 +90,7 @@ def build():
                 cut = original
             width, height = cut.size
         digest = sha(data)
-        relative = 'images/national/2021/mechanics/' + digest + '.webp'
+        relative = f'images/national/2021/{subject}/' + digest + '.webp'
         destination = ROOT / 'mobile/content' / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
@@ -95,11 +109,17 @@ def build():
             continue
         solution, = [s for s in review['solutions'] if s['number'] == number]
         media = []
-        if number == 15:
+        if number == 15 and review.get('figure15'):
             member = review['figure15']['sourceMember']
             paths = [image_asset(member, crop) for crop in review['figure15']['regions']]
             figures[member] = paths[0]
             source['options'] = [dict(number=i, blocks=[[dict(type='image', sourceMember=member, path=path)]]) for i, path in enumerate(paths[1:], 1)]
+        table = next((t for t in review.get('tables', []) if t['number'] == number), None)
+        if table:
+            original = source['promptBlocks'][table['paragraph']]
+            assert all(t['type'] == 'text' for t in original)
+            assert sha(''.join(t['text'] for t in original).encode('utf8')) == table['sourceTextSha256']
+            source['promptBlocks'][table['paragraph']] = [dict(type='table', caption=table['caption'], rows=table['rows'])]
 
         def blocks(raw, target, option=None):
             result = copy.deepcopy(raw)
@@ -109,16 +129,22 @@ def build():
                         style = styles[token.pop('charStyle')]
                         token.update({k: token.get(k, False) or v for k, v in style.items()})
                     elif token['type'] == 'equation':
-                        token['math'] = convert(token['sourceScript'])
+                        normalization = next((r for r in review.get('equationNormalizations', []) if r['sourceScript'] == token['sourceScript'] and r['number'] == number), None)
+                        token['math'] = copy.deepcopy(normalization['math']) if normalization and 'math' in normalization else convert(normalization['conversionScript'] if normalization else token['sourceScript'])
                         token['label'] = plain(token['math'])
+                        if normalization:
+                            token['syntaxRepair'] = normalization['review']
                     elif token['type'] == 'image':
                         member = token['sourceMember']
                         if 'path' not in token:
                             if member not in figures:
                                 figures[member] = image_asset(member)
                             token['path'] = figures[member]
-                        token['alt'] = f'2021 국가직 응용역학 {number}번 ' + ('원본 도면' if option is None else f'선지 {option + 1} 원본 도면')
+                        label = '응용역학' if subject == 'mechanics' else review['subjectName']
+                        token['alt'] = f'2021 국가직 {label} {number}번 ' + ('원본 도면' if option is None else f'선지 {option + 1} 원본 도면')
                         media.append(dict(path=token['path'], alt=token['alt'], target=target, optionIndex=option, afterParagraph=index))
+                    elif token['type'] == 'table':
+                        pass
                     else:
                         raise ValueError('Unreviewed source token')
                     token.pop('status', None)
@@ -142,15 +168,19 @@ def build():
         option_blocks = [blocks(o['blocks'], 'option', i) for i, o in enumerate(source['options'])]
 
         def text(raw):
-            return '\n\n'.join(''.join(t.get('label', '[' + t['alt'] + ']' if t['type'] == 'image' else t.get('text', '')) for t in b).strip() for b in raw)
+            def token_text(t):
+                if t['type'] == 'table':
+                    return t['caption'] + '\n' + '\n'.join(' | '.join(row) for row in t['rows'])
+                return t.get('label', '[' + t['alt'] + ']' if t['type'] == 'image' else t.get('text', ''))
+            return '\n\n'.join(''.join(token_text(t) for t in b).strip() for b in raw)
 
         prompt, options = text(prompt_blocks), [text(o) for o in option_blocks]
         answer = review['answers'][number - 1]
         solution = dict(solution, answer=answer, authorship='공:부 자체 작성', reviewStatus='self-checked',
-                        symbols='기호와 길이·힘·응력의 단위는 원문 및 풀이의 표기를 따른다.', memory=solution['formula'],
-                        mistake='그림의 지점 조건과 치수, 요구한 물리량 및 단위를 함께 확인한다.',
-                        expertReviewed=False, currentStandardReviewed=False, steps=[solution['summary']], references=[])
-        records.append(dict(id=f'official-2021-national-mechanics-{number:02}', subjectId='mechanics', kind='official',
+                        symbols=solution.get('symbols', '기호와 길이·힘·응력의 단위는 원문 및 풀이의 표기를 따른다.'), memory=solution.get('memory', solution['formula']),
+                        mistake=solution.get('mistake', '그림의 지점 조건과 치수, 요구한 물리량 및 단위를 함께 확인한다.'),
+                        expertReviewed=False, currentStandardReviewed=False, steps=solution.get('steps', [solution['summary']]), references=solution.get('references', []))
+        records.append(dict(id=f'official-2021-national-{subject}-{number:02}', subjectId=subject, kind='official',
                             unit=solution['unit'], prompt=prompt, options=options, content=dict(prompt=prompt_blocks, options=option_blocks), media=media,
                             text=prompt + '\n' + '\n'.join(m + o for m, o in zip('①②③④', options)), answer=answer - 1,
                             explanation=solution['summary'], choiceNotes=solution['choiceNotes'], solution=solution,
@@ -162,8 +192,8 @@ def build():
                             original=dict(file=review['sourceFile'], sha256=review['sourceSha256'], format='hwp'),
                             verification=dict(officialAnswersVerified=True, transcriptionSelfChecked=True, fullPageVisualSelfChecked=True,
                                               answer='official-final-key-matched', figures='lossless-source-pixels-matched', equations='supported-subset-converted',
-                                              explanation='self-checked', paperReviewStatus='partial-review-pending',
-                                              publishedQuestionCount=19, originalQuestionCount=20, pendingOriginalNumbers=sorted(pending),
+                                              explanation='self-checked', paperReviewStatus='partial-review-pending' if pending else 'complete-self-reviewed',
+                                              publishedQuestionCount=20-len(pending), originalQuestionCount=20, pendingOriginalNumbers=sorted(pending),
                                               expertReviewed=False, currentStandardReviewed=False, checkedAt=review['checkedAt']), publishReady=True))
     return records, assets
 
@@ -171,20 +201,26 @@ def build():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--review', choices=[REVIEW, DESIGN_REVIEW])
     args = parser.parse_args()
-    records, assets = build()
-    for path, field, incoming, prefix in [('mobile/content/questions.json', 'questions', records, 'official-2021-national-mechanics-'),
-                                          ('mobile/content/assets.json', 'images', assets, 'images/national/2021/mechanics/')]:
+    reviews = [args.review] if args.review else [REVIEW, DESIGN_REVIEW]
+    built = [build(path) for path in reviews]
+    records = [q for rows, _ in built for q in rows]
+    assets = [a for _, images in built for a in images]
+    subjects = [read(path)['subjectId'] for path in reviews]
+    for path, field, incoming, prefixes in [('mobile/content/questions.json', 'questions', records, tuple(f'official-2021-national-{s}-' for s in subjects)),
+                                            ('mobile/content/assets.json', 'images', assets, tuple(f'images/national/2021/{s}/' for s in subjects))]:
         document = read(path)
         key = 'id' if field == 'questions' else 'path'
-        prior = [r for r in document[field] if r[key].startswith(prefix)]
+        prior = [r for r in document[field] if r[key].startswith(prefixes)]
         if args.check:
             assert prior == incoming, 'Regeneration needed: ' + path
         else:
-            assert not prior or prior == incoming, 'Existing records may not be overwritten silently'
-            document[field] = [r for r in document[field] if not r[key].startswith(prefix)] + incoming
+            by_key = {r[key]: r for r in incoming}
+            assert all(by_key.get(r[key]) == r for r in prior), 'Existing records may not be overwritten silently'
+            document[field] = [r for r in document[field] if not r[key].startswith(prefixes)] + incoming
             (ROOT / path).write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    print('App-only 2021 national mechanics:', len(records), 'questions,', len(assets), 'images; #7 pending')
+    print('App-only 2021 national civil history:', len(records), 'questions,', len(assets), 'images; pending preserved in reviews')
 
 
 if __name__ == '__main__':

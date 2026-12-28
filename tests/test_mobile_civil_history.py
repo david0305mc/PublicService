@@ -3,6 +3,8 @@ import json
 import math
 import sys
 import unittest
+import copy
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +57,58 @@ class MobileCivilHistoryTests(unittest.TestCase):
         self.assertEqual([q for q in rows if q['id'].startswith('official-2021-national-mechanics-')], self.records)
         assets = module.read('mobile/content/assets.json')['images']
         self.assertEqual([a for a in assets if a['path'].startswith('images/national/2021/mechanics/')], self.images)
+
+
+class MobileCivilDesignHistoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.records, cls.images = module.build(module.DESIGN_REVIEW)
+
+    def test_twenty_original_keys_and_loss_table_associations(self):
+        review = module.read(module.DESIGN_REVIEW)
+        self.assertEqual([q['number'] for q in self.records], list(range(1, 21)))
+        self.assertEqual([q['answer'] + 1 for q in self.records], review['answers'])
+        self.assertEqual(len(self.images), 9)
+        for q in self.records:
+            self.assertEqual(q['verification']['paperReviewStatus'], 'complete-self-reviewed')
+            self.assertEqual(q['verification']['pendingOriginalNumbers'], [])
+            self.assertFalse(q['solution']['expertReviewed'])
+        table, = [t for b in self.records[6]['content']['prompt'] for t in b if t['type'] == 'table']
+        self.assertEqual(table['rows'][1], ['도입 중', '콘크리트의 탄성수축 손실', '27.0'])
+        self.assertEqual([r[-1] for r in table['rows'][2:]], ['34.0', '49.0', '25.0'])
+        equations = [t for b in self.records[5]['content']['prompt'] for t in b if t['type'] == 'equation']
+        self.assertEqual(next(t['label'] for t in equations if t['sourceScript'] == 'SigmaW'), 'ΣW')
+
+    def test_independent_design_calculations_and_stage_of_prestress_loss(self):
+        self.assertAlmostEqual(15 * 2 / (1 + 50 * 600 / (200 * 300)), 20)
+        self.assertEqual((720 - 34 - 49 - 25) / 720 * 100, 85)
+        self.assertNotEqual((720 - 27 - 34 - 49 - 25) / 720 * 100, 85)
+        self.assertEqual(300 / 3 * (1 + 6 * .5 / 3), 200)
+        threshold = .75 * 120 / 2
+        edge = (45 * 6 / 2 - threshold) / 45
+        self.assertEqual(6 - 2 * edge, 2)
+        self.assertAlmostEqual(.8 * .65 * (.85 * 30 * (500**2 - 50000) + 400 * 50000) / 1000, 13052)
+        self.assertEqual(360000 / (12 * 400), 75)
+        self.assertAlmostEqual(200 / math.sin(math.pi / 4), 200 * math.sqrt(2))
+        self.assertEqual(20 * 20**2 / (8 * 2500), .4)
+        self.assertEqual(600 * 1000**2 / 4, 1.5e8)
+        self.assertEqual((.5 / 3 * 18 * 6**2) * 2 + (10 / 3 * 6) * 3, 276)
+
+    def test_wrong_standard_hash_edition_or_clause_is_rejected(self):
+        original_read = module.read
+        for field, value in [('responseSha256', '0' * 64), ('documentYear', '2099'), ('revisionDate', '2099-01-01'), ('contentSeqs', ['missing'])]:
+            review = copy.deepcopy(original_read(module.DESIGN_REVIEW))
+            review['standardClauseChecks'][0][field] = value
+            def read(path):
+                return review if path == module.DESIGN_REVIEW else original_read(path)
+            with self.subTest(field=field), patch.object(module, 'read', side_effect=read), self.assertRaises((AssertionError, ValueError)):
+                module.build(module.DESIGN_REVIEW)
+
+    def test_both_app_authoring_outputs_match_reproducible_source(self):
+        rows = module.read('mobile/content/questions.json')['questions']
+        self.assertEqual([q for q in rows if q['id'].startswith('official-2021-national-civil-')], self.records)
+        assets = module.read('mobile/content/assets.json')['images']
+        self.assertEqual([a for a in assets if a['path'].startswith('images/national/2021/civil/')], self.images)
 
 
 if __name__ == '__main__':

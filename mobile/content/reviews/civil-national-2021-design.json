@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "id": "national-2021-civil",
+  "subjectId": "civil",
+  "subjectName": "토목설계",
+  "year": 2021,
+  "examType": "national",
+  "booklet": "나",
+  "examDate": "2021-04-17",
+  "answerPublished": "2021-04-25",
+  "sourceFile": "data/originals/archives/5058c4c138ebdbfc31f3cf97071b90bc2b8028bbd0c3471cfa2a363744bf53ee/049a1b3d1b0c96a651cbdff05030244478d73ba3f801d4e410113281c230d854.hwp",
+  "sourceSha256": "049a1b3d1b0c96a651cbdff05030244478d73ba3f801d4e410113281c230d854",
+  "companionPdf": "data/originals/archives/f60973f9054785c3cf9c1b06b0bc693fc1919baa2b72f07c521162c885efbe1c/65e58accfa1106ace7562a249650825b6db0685dd6e1b65746b7a67160d7ad4e.pdf",
+  "companionSha256": "65e58accfa1106ace7562a249650825b6db0685dd6e1b65746b7a67160d7ad4e",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931",
+  "answerFile": "public/exams/national-2021-answers.pdf",
+  "answerSha256": "7557d1028ff66fa8268afc13e4d89536d507c80d4481b315e7b1b64a5e34304e",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934",
+  "answerPage": 3,
+  "answers": [
+    2,
+    3,
+    4,
+    3,
+    3,
+    4,
+    2,
+    1,
+    2,
+    1,
+    4,
+    1,
+    4,
+    3,
+    1,
+    3,
+    4,
+    3,
+    2,
+    1
+  ],
+  "checkedAt": "2026-12-29",
+  "review": "HWP 텍스트·수식·도면과 동일 시험 PDF 3쪽, 최종정답3쪽 토목설계 행을 직접 대조. 자체 계산·핵심/선지 해설 검토. 전문감수 및 현행 기준 전체 검토 아님.",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pending": [],
+  "stagingIssues": [],
+  "limits": [
+    "공식 KCSC의 개정이력과 공개 HTML 조항·수식을 대조했다. 설계기준 전체 PDF의 인쇄 쪽 번호를 대조한 것은 아니다.",
+    "17번의 원문 KDS 14 31 25:2021 표기는 보존한다. 공식 개정이력의 출제 이전 최신 개별 문서는2017-12-20·문서연도2017이다. 이를2021년 개정판으로 표시하지 않고 해당 판본의 미끄럼강도 식과 인자를 확인했다.",
+    "9번은 문제에서 제시한 축방향 철근량50,000mm²로 설계축강도 식의 계산을 수행한다. 별도 철근비 한도 등 실제 기둥 상세 적합성 검토 완료를 뜻하지 않는다."
+  ],
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "철근콘크리트 · 철근의 종류",
+      "formula": "부모멘트 인장영역의 주철근: 부철근",
+      "summary": "부모멘트에 의한 인장응력에 저항하도록 배치하는 철근은 부철근이다. 보의 일반적인 부모멘트 구간에서는 상부가 인장측이다.",
+      "choiceNotes": [
+        "정철근은 정모멘트의 인장응력에 저항하는 철근이다.",
+        "부모멘트에 의해 생긴 인장응력에 대응하는 부철근이다.",
+        "전단철근은 전단균열과 전단력에 저항하기 위해 배치한다.",
+        "옵셋굽힘철근은 기둥 단면 변화 등에 맞춰 굽혀 배치하는 철근으로 질문의 분류와 다르다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "철근콘크리트 휨 · 변형률 한계",
+      "formula": "공칭강도에서 εt≥최소 허용변형률",
+      "summary": "인장철근이 충분히 변형할 수 있게 하여 콘크리트의 갑작스러운 압축파괴를 피하고 연성 거동을 확보하려는 규정이다. 따라서③이다.",
+      "choiceNotes": [
+        "균열 억제와 내구성 확보는 사용성·상세 규정과 관련되며 최소 극한 인장변형률의 직접 목적이 아니다.",
+        "처짐 제어는 사용성 검토이며 극한상태 연성 확보의 목적과 다르다.",
+        "철근의 충분한 인장변형과 연성파괴를 유도하여 안전성을 높인다.",
+        "가정한 콘크리트 극한 압축변형률을 이 규정으로 늘리는 것이 아니다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.1.2(2),(4),(5),(7)",
+          "scope": "최소 인장변형률·균형/인장지배와 나선/띠철근 최대 축강도 식을 대조했다."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "구조역학 · 부재내력과 응력",
+      "formula": "σ=N/A, σ휨=My/I, τ=VQ/(Ib)",
+      "summary": "전단응력은 일반적으로 단면 위치에 따라 변한다. 예를 들어 직사각형 보에서는 중립축에서 최대이고 위·아래 자유표면에서0이므로 균일하다는④가 틀리다.",
+      "choiceNotes": [
+        "도심축 인장력에 의한 평균 축응력은 N/A로 균일하게 분포한다는 기본 단면해석이다.",
+        "도심축 압축력의 축응력도 기본 가정 아래 균일하다.",
+        "통상적인 보의 순수 휨에서는 중립축 양쪽에 압축·인장응력이 생긴다.",
+        "전단력에 의한 응력분포를 단면 전체에 균일하다고 할 수 없다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "철근 정착 · 부착성능",
+      "formula": "같은 철근 단면적 As에서 총 부착둘레 ∝1/db",
+      "summary": "동일 철근량이면 작은 지름의 철근을 여러 개 배치할수록 콘크리트와 접하는 총 둘레가 커진다. 지름이 큰 철근이 부착에 유리하다는③이 틀리다.",
+      "choiceNotes": [
+        "콘크리트 강도가 높아지면 일반적으로 부착 저항에 유리하다.",
+        "다짐 부족은 공극·재료 분리 등으로 부착성능을 떨어뜨린다.",
+        "같은 철근량에서 큰 지름을 쓰면 총 표면적이 줄어 부착에 불리하다.",
+        "충분한 피복은 할렬균열에 저항하여 부착강도 발휘에 필요하다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "사용성 · 추가 장기처짐",
+      "formula": "ρc=As′/(bd), λΔ=ξ/(1+50ρc), Δ추가=λΔΔ순간",
+      "symbols": "As′: 압축철근량600mm², b=200mm, d=300mm, ξ: 지속기간 계수, ρc: 해설의 압축철근비 별칭",
+      "summary": "압축철근비는600/(200×300)=0.01이다. 6년은5년 이상이므로 ξ=2.0, 추가 장기처짐은15×2/(1+50×0.01)=20mm이다.",
+      "steps": [
+        "도면의 폭200mm와 유효깊이300mm를 사용한다.",
+        "압축철근량600mm²로 압축철근비0.01을 구한다. 인장철근1800mm²를 대신 쓰지 않는다.",
+        "추가 장기처짐계수는2/1.5=4/3이다.",
+        "순간처짐15mm에4/3을 곱해 추가량20mm를 얻는다. 순간처짐을 합한 총35mm와 구별한다."
+      ],
+      "choiceNotes": [
+        "시간계수2.0과 압축철근비0.01을 대입한 추가량은14mm가 아니다.",
+        "15mm는 측정한 순간처짐이다.",
+        "15×2/1.5=20mm로 공식③과 일치한다.",
+        "압축철근비에 의한 분모1.5를 정확히 적용해야 한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 30 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.2.1(5), 식(4.2-4)",
+          "scope": "장기처짐계수 ξ/(1+50ρ′)와5년 이상 시간계수2.0을 확인했다."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "확대기초 · 편심 지반반력",
+      "formula": "pmax=(W/B)(1+6e/B)",
+      "summary": "단위폭 기초에서 평균지지력은300/3=100kN/m²이다. e=B/6이므로 최소지지력은0이고 최대지지력은평균의2배인200kN/m²이다.",
+      "choiceNotes": [
+        "e=B/6인 삼각형 분포의 면적과 합력300kN이 맞지 않는다.",
+        "평균100에 편심 증가율1을 적용한 값이 아니다.",
+        "단위폭 삼각형의 면적300을 만족하지 않는다.",
+        "(1/2)×3×200=300kN으로 평형을 만족한다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "프리스트레스트콘크리트 · 유효율",
+      "formula": "Pe=Pi−ΔP도입후, R=Pe/Pi×100",
+      "summary": "초기 프리스트레스720kN에는 도입 중 탄성수축 손실이 이미 반영되어 있다. 도입 후 손실34+49+25=108kN만 빼면 Pe=612kN, 유효율은85.0%이다.",
+      "steps": [
+        "표에서 도입 중27kN과 도입 후34·49·25kN을 구별한다.",
+        "초기 힘Pi는 도입 중 즉시손실을 반영한 힘이며 긴장장치의 최초 힘과 구별한다.",
+        "Pe=720−(34+49+25)=612kN이다.",
+        "R=612/720×100=85.0%로②이다."
+      ],
+      "memory": "초기 힘에서 유효 힘으로 갈 때 시간에 따른 도입 후 손실을 뺀다.",
+      "mistake": "탄성수축27kN을 다시 빼서81.3%를 고르지 않는다.",
+      "choiceNotes": [
+        "81.3%는 도입 중 탄성수축27kN까지 중복 차감한 결과이다.",
+        "도입 후 손실108kN을 차감한612/720=0.85이다.",
+        "측정된 도입 후 손실의 합은100.8kN이 아니라108kN이다.",
+        "도입 후 크리프·건조수축·릴랙세이션을 모두 포함한 결과와 다르다."
+      ],
+      "references": [
+        {
+          "title": "KDS 24 14 20 : 2016 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2014%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.5.6,4.5.10",
+          "scope": "초기힘은 즉시손실 반영, 유효힘은 이후 시간손실 반영함을 확인했다. 부착 전 덕트 공극 제외와 그라우팅 후 환산단면을 구별했다."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "철근콘크리트 전단 · 전단철근 생략 폭",
+      "formula": "Vu≤φVc/2, V(x)=wu(L/2−x)",
+      "summary": "전단의 φ=0.75이므로 생략 한계는0.75×120/2=45kN이다. 지점에서135−45x=45인 x=2m부터 생략할 수 있어 중앙 구간 a=6−2×2=2m이다.",
+      "choiceNotes": [
+        "양쪽 끝2m씩을 제외한 중앙2m이다.",
+        "강도감소계수0.75와 설계전단강도의절반을 함께 적용해야 한다.",
+        "계수하중45kN/m에서 지점반력은135kN이다.",
+        "길이6m에서 좌우 생략 불가 구간을 각각 빼야 한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 10 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.2.3(2)②~③",
+          "scope": "압축지배 강도감소계수 나선0.70·그 외0.65 및 전단0.75를 대조했다."
+        },
+        {
+          "title": "KDS 14 20 22 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.3.3(1)",
+          "scope": "최소 전단보강 발동 기준이 φVc의1/2 초과임을 본문과 수식으로 확인했다."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "철근콘크리트 기둥 · 최대 축강도",
+      "formula": "Pd,max=0.80×0.65×[0.85fck(Ag−Ast)+fyAst]",
+      "summary": "Ag=250,000mm², Ast=50,000mm²이므로 대괄호 값은25,100kN이다. 띠철근의 상한계수0.80과 압축지배 강도감소계수0.65를 곱하면13,052kN이다.",
+      "steps": [
+        "콘크리트가 차지하는 면적은250,000−50,000=200,000mm²이다.",
+        "0.85×30×200,000+400×50,000=25,100,000N=25,100kN이다.",
+        "0.80×0.65×25,100=13,052kN이다.",
+        "문제에 주어진 철근량을 사용한 축강도 계산이다. 별도의 철근비·시공 상세 적합성을 보증하는 결과로 해석하지 않는다."
+      ],
+      "choiceNotes": [
+        "주어진 두 면적과 계수0.80·0.65를 적용한 값과 다르다.",
+        "띠철근 기둥의 최대 설계축강도13,052kN이다.",
+        "0.85×0.65×25,100으로 띠철근 상한0.80 대신 나선철근 상한0.85를 잘못 적용한 값이다.",
+        "0.80×0.70×25,100으로 띠철근에 나선철근용 강도감소계수0.70을 적용한 값이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 10 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.2.3(2)②~③",
+          "scope": "압축지배 강도감소계수 나선0.70·그 외0.65 및 전단0.75를 대조했다."
+        },
+        {
+          "title": "KDS 14 20 20 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.1.2(2),(4),(5),(7)",
+          "scope": "최소 인장변형률·균형/인장지배와 나선/띠철근 최대 축강도 식을 대조했다."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "교량 · 내진설계 개념",
+      "formula": "소성힌지 구간 나선철근 연결: 기계적 연결 또는 완전 용접이음",
+      "summary": "지정된2018년 문서의 심부구속 상세는 소성힌지 구간의 나선철근을 기계적 연결이나 완전 용접으로 잇도록 규정한다. 이를 허용하지 않는다는①이 틀리다.",
+      "choiceNotes": [
+        "금지 대상인 겹침이음과 기계적 연결·완전 용접이음을 혼동한 설명이다.",
+        "첫 횡방향철근은 기초 경계면에서 간격의1/2 위치에 둔다.",
+        "연속띠철근의135°갈고리·최대(6db,80mm) 연장 및 축방향철근 걸림 조건이다.",
+        "사각형 후프 또는 중복 폐합띠철근과 유사 크기의 보강띠철근을 허용하는 설명이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 24 17 11 : 2018 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2017%2011%3A2019-01-01",
+          "revisionDate": "2019-01-01",
+          "clause": "4.6.3.5(1)~(3),(8)",
+          "scope": "문제의2018 문서연도에 해당하는2019-01-01 개정본에서 연결·갈고리·첫 철근 상세를 확인했다."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "교량 · 강합성거더 하중 전달",
+      "formula": "바닥판 → 전단연결재 → 거더 → 받침",
+      "summary": "차량하중은 바닥판에 작용하며 합성작용을 위한 전단연결재를 거쳐 거더와 받침으로 전달된다. 따라서④이다.",
+      "choiceNotes": [
+        "합성 연결을 담당하는 전단연결재와 거더의 순서가 바뀌었다.",
+        "받침은 전달 경로의 마지막 쪽 지지요소이며 최초 하중 작용부가 아니다.",
+        "트럭하중이 먼저 작용하는 바닥판을 마지막에 두어 잘못됐다.",
+        "바닥판에서 전단연결재·거더를 거쳐 받침으로 전달되는 순서이다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "철근콘크리트 복철근보 · 압축철근의 역할",
+      "formula": "압축철근: 강성·연성 보완, 장기처짐 감소",
+      "summary": "압축철근은 사용하중 아래 단면 강성에 기여하고 장기변형을 구속한다. 강성을 감소시킨다는①이 배근 이유로 적절하지 않다.",
+      "choiceNotes": [
+        "압축철근을 배치하는 이유를 강성 감소라고 설명할 수 없다.",
+        "압축측 변형의 구속으로 지속하중의 장기처짐을 줄인다.",
+        "압축파괴 후 거동을 보완하고 연성 확보에 기여한다.",
+        "스터럽 등의 조립·지지를 돕는 시공상 역할도 있다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "강구조 접합 · 맞댐용접 응력",
+      "formula": "τ=P/Aw=P/(tl)",
+      "summary": "맞대기용접의 유효 전단면적은12×400=4,800mm²이다. τ=360,000/4,800=75N/mm²=75MPa이다.",
+      "choiceNotes": [
+        "이 맞대기용접 면적에는 필릿용접의 목두께 환산과 면적2배를 적용하지 않는다.",
+        "필릿 목두께와 관련된√2를 넣는 계산은 주어진 맞대기용접에 맞지 않는다.",
+        "용접 단면적을 두 배로 계산하면37.5MPa가 되지만 원본의 접합면은 하나이다.",
+        "12mm×400mm를 사용한75MPa이다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "철근콘크리트 · 스트럿-타이",
+      "formula": "NAB=F/sin45°, NBC=Fcot45°",
+      "summary": "B절점의 수직평형에서 경사 스트럿은200/sin45°=200√2kN의 압축력이다. 수평성분200kN을 수평 타이BC의 인장력이 평형시키므로③이다.",
+      "choiceNotes": [
+        "타이200kN 인장은 맞지만45°경사 스트럿의 축력은200√2kN이다.",
+        "스트럿은 인장이 아니라 압축이며 BC는200kN이다.",
+        "AB는200√2kN 압축, BC는200kN 인장이다.",
+        "경사 스트럿의 부호와 수평 타이의 크기가 모두 다르다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "프리스트레스트 콘크리트 · 하중평형법",
+      "formula": "Pe=wL²/8",
+      "summary": "포물선 긴장재에 의한 상향 등가하중과20kN/m가 평형을 이루려면 e=20×20²/(8×2500)=0.40m이다.",
+      "choiceNotes": [
+        "중앙 편심0.40m로 하중 모멘트1,000kN·m를 평형시킨다.",
+        "0.45m이면 Pe=1,125kN·m로 주어진 하중모멘트보다 크다.",
+        "0.55m이면 Pe=1,375kN·m이다.",
+        "0.60m이면 Pe=1,500kN·m이다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "프리스트레스트콘크리트 · 설계원칙",
+      "formula": "부착 전: 덕트 공극 제외 / 그라우팅 후: 부착된 보강재의 환산단면",
+      "summary": "그라우팅 전의 열린 덕트는 단면 손실을 고려하지만, 그라우팅으로 부착된 후에는 부착 보강재의 환산단면을 적용한다. 부착 후에도 덕트 손실을 그대로 적용한다는③이 틀리다.",
+      "choiceNotes": [
+        "프리스트레스에 의한 국부 응력집중을 고려해야 한다.",
+        "완전균열등급의 사용하중 응력은 균열 환산단면으로 계산한다.",
+        "그라우팅 전 공극 제외와 그라우팅 후 부착 단면해석을 구별해야 한다.",
+        "도입부터 수명기간의 각 재하단계에서 강도와 사용성을 검토한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 60 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2060%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.1.1(2)~(3),4.1.2(4)",
+          "scope": "수명기간 모든 단계·응력집중 및 완전균열단면의 균열환산단면 사용을 확인했다."
+        },
+        {
+          "title": "KDS 24 14 20 : 2016 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2014%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.5.6,4.5.10",
+          "scope": "초기힘은 즉시손실 반영, 유효힘은 이후 시간손실 반영함을 확인했다. 부착 전 덕트 공극 제외와 그라우팅 후 환산단면을 구별했다."
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "강구조 · 마찰접합",
+      "formula": "Rn=μhfToNs; 설계강도=φRn",
+      "summary": "미끄럼강도는 마찰면 계수, 볼트 장력, 미끄럼면 수와 구멍 종류에 따른 계수 등에 좌우된다. 피접합재 공칭인장강도는 지압·파단 강도 검토와 관련되며 미끄럼강도 식의 직접 인자가 아니다.",
+      "choiceNotes": [
+        "설계볼트장력은 접촉면을 누르는 힘에 해당하여 미끄럼강도에 영향을 준다.",
+        "표준구멍·과대구멍·슬롯에 따라 저항계수가 달라진다.",
+        "미끄럼계수μ는 마찰면 상태에 따라 달라지는 직접 인자이다.",
+        "피접합재 공칭인장강도는 미끄럼강도 식에 직접 들어가지 않는다."
+      ],
+      "mistake": "원문은2021로 표기하지만 공식 개정이력에서 확인한 출제 이전 개별 문서는2017판이다. 미끄럼 강도와 별도로 검토하는 지압·파단 강도를 혼동하지 않는다.",
+      "references": [
+        {
+          "title": "KDS 14 31 25 : 2017 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2025%3A2017-12-20",
+          "revisionDate": "2017-12-20",
+          "clause": "4.1.3.6(3), 식(4.1-10)",
+          "scope": "미끄럼강도 식의 μ·hf·To·Ns와 구멍별 저항계수를 확인했다. 원문2021 표기는 유지하되 이 조회 판본은2017 문서이다."
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "강구조 · 단면 성질",
+      "formula": "rx=h/√12, Sx=bh²/6, Zx=bh²/4, f=Zx/Sx",
+      "summary": "도면은 b=600mm, h=1000mm이다. rx=500√3/3mm, Sx=10⁸mm³, Zx=1.5×10⁸mm³, 형상계수1.5이므로③만 맞다.",
+      "choiceNotes": [
+        "회전반경은500√3mm가 아니라500√3/3mm이다.",
+        "탄성단면계수는10⁹이 아니라10⁸mm³이다.",
+        "600×1000²/4=1.5×10⁸mm³이다.",
+        "직사각형 형상계수는1.5이며0.85가 아니다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "옹벽 · 전도 안정",
+      "formula": "MO=(kaγh²/2)(h/3)+(kaqh)(h/2)",
+      "summary": "흙 자중에 의한 삼각형 주동토압은108kN/m로216kN·m/m를 만든다. 상재하중의 직사각형 토압은20kN/m로60kN·m/m를 더하므로 합계276kN·m/m이다.",
+      "choiceNotes": [
+        "216은 흙 자중에 의한 모멘트만 계산하고 상재하중을 빠뜨린 값이다.",
+        "216+60=276kN·m/m이다.",
+        "상재하중의 횡토압은ka를 곱한 값이며 작용높이는h/2이다.",
+        "삼각형 토압은하부에서h/3, 직사각형 토압은h/2에 작용한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 11 80 05 : 2020 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2011%2080%2005%3A2020-12-03",
+          "revisionDate": "2020-12-03",
+          "clause": "1.7.1(2),4.4.3(1)~(2)",
+          "scope": "안정검토는 사용하중, 앞굽을 중심으로 배면 횡토압의 모멘트를 검토함을 확인했다."
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "철근콘크리트 기둥 · 구속과 파괴",
+      "formula": "띠철근:0.80×0.65Po, 나선철근:0.85×0.70Po",
+      "summary": "작은 편심의 띠철근 기둥에는 압축지배 강도감소계수0.65를 적용하므로①의0.70이 틀리다. 나선철근은0.70이며 큰 편심에서는 인장, 균형편심보다 작은 구간에서는 압축 거동이 지배한다.",
+      "choiceNotes": [
+        "띠철근의 강도감소계수는0.65이므로0.80×0.65Po이다.",
+        "나선철근은 상한계수0.85와 강도감소계수0.70을 적용한다.",
+        "균형편심보다 큰 편심은 인장측 철근 거동이 지배하는 영역이다.",
+        "최소편심보다 크고 균형편심보다 작은 구간은 조합하중을 고려하는 압축지배 영역이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 10 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.2.3(2)②~③",
+          "scope": "압축지배 강도감소계수 나선0.70·그 외0.65 및 전단0.75를 대조했다."
+        },
+        {
+          "title": "KDS 14 20 20 : 2021 공식 출제 이전 문서",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2021-02-18",
+          "revisionDate": "2021-02-18",
+          "clause": "4.1.2(2),(4),(5),(7)",
+          "scope": "최소 인장변형률·균형/인장지배와 나선/띠철근 최대 축강도 식을 대조했다."
+        }
+      ]
+    }
+  ],
+  "standardClauseChecks": [
+    {
+      "code": "KDS 14 20 10",
+      "numbers": [
+        8,
+        9,
+        20
+      ],
+      "revisionDate": "2021-02-18",
+      "documentYear": "2021",
+      "officialDocInfoSeq": 3998,
+      "clause": "4.2.3(2)②~③",
+      "contentSeqs": [
+        "1097428",
+        "1097429",
+        "1097431"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2021-02-18",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/142010-2021-02-18.json",
+      "responseSha256": "83f89871b690bfb015769a085a24c27e064dda1bb6fc13f4be12857d811df939",
+      "responseBytes": 278378,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/142010-revisions.json",
+      "revisionInfoSha256": "e988d37ba2c584a6f20f06ef330ddb61a84674907ed67f92a48a20b10985881f",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 10",
+        "ymd": "2021-02-18"
+      },
+      "result": "압축지배 강도감소계수 나선0.70·그 외0.65 및 전단0.75를 대조했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 20",
+      "numbers": [
+        2,
+        9,
+        20
+      ],
+      "revisionDate": "2021-02-18",
+      "documentYear": "2021",
+      "officialDocInfoSeq": 3999,
+      "clause": "4.1.2(2),(4),(5),(7)",
+      "contentSeqs": [
+        "1097718",
+        "1097720",
+        "1097721",
+        "1097723",
+        "1097724",
+        "1097725",
+        "1097726",
+        "1097727"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2021-02-18",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/142020-2021-02-18.json",
+      "responseSha256": "4073bfc8a30ba9af3cfc1ca9e54b4af24b8f736f117446cf2cbc0c2a526e4399",
+      "responseBytes": 623113,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/142020-revisions.json",
+      "revisionInfoSha256": "57b4a5f0c1e0e7fd2dbb0f6a85bb2e97f7c33772728958a89af9cb6bc3a91d09",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 20",
+        "ymd": "2021-02-18"
+      },
+      "result": "최소 인장변형률·균형/인장지배와 나선/띠철근 최대 축강도 식을 대조했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        8
+      ],
+      "revisionDate": "2021-02-18",
+      "documentYear": "2021",
+      "officialDocInfoSeq": 4000,
+      "clause": "4.3.3(1)",
+      "contentSeqs": [
+        "1098121"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2021-02-18",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/142022-2021-02-18.json",
+      "responseSha256": "dc5a89da6bc925d6fae7b26c6b3ba1128eacd2a920bf56d08d3c728fd55a32b9",
+      "responseBytes": 1047641,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2021-02-18"
+      },
+      "result": "최소 전단보강 발동 기준이 φVc의1/2 초과임을 본문과 수식으로 확인했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 30",
+      "numbers": [
+        5
+      ],
+      "revisionDate": "2021-02-18",
+      "documentYear": "2021",
+      "officialDocInfoSeq": 4003,
+      "clause": "4.2.1(5), 식(4.2-4)",
+      "contentSeqs": [
+        "1098649",
+        "1098650",
+        "1098651",
+        "1098652"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2021-02-18",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/142030-2021-02-18.json",
+      "responseSha256": "1e46056d2e074935b2d0f7f57cb15aca959c8d43e16f38fe26987632e5c66f20",
+      "responseBytes": 334947,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/142030-revisions.json",
+      "revisionInfoSha256": "b969af3f943cac96faa6071256456db673e0d11c40f6d1e31d0f2bc02f185cd2",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 30",
+        "ymd": "2021-02-18"
+      },
+      "result": "장기처짐계수 ξ/(1+50ρ′)와5년 이상 시간계수2.0을 확인했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 60",
+      "numbers": [
+        16
+      ],
+      "revisionDate": "2021-02-18",
+      "documentYear": "2021",
+      "officialDocInfoSeq": 4008,
+      "clause": "4.1.1(2)~(3),4.1.2(4)",
+      "contentSeqs": [
+        "1100108",
+        "1100109",
+        "1100123"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2060%3A2021-02-18",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/142060-2021-02-18.json",
+      "responseSha256": "c6f96b8f1a55296d184ce9793e23a432d16484bf4fd990fb61ca854b07afbf1f",
+      "responseBytes": 286815,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/142060-revisions.json",
+      "revisionInfoSha256": "4a71cc5aa7f59cd1e456812a4f119e22d30458077a9145791594afd5b0a98efc",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 60",
+        "ymd": "2021-02-18"
+      },
+      "result": "수명기간 모든 단계·응력집중 및 완전균열단면의 균열환산단면 사용을 확인했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 24 17 11",
+      "numbers": [
+        10
+      ],
+      "revisionDate": "2019-01-01",
+      "documentYear": "2018",
+      "officialDocInfoSeq": 3178,
+      "clause": "4.6.3.5(1)~(3),(8)",
+      "contentSeqs": [
+        "1145089",
+        "1145090",
+        "1145091",
+        "1145096"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2017%2011%3A2019-01-01",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/241711-2019-01-01.json",
+      "responseSha256": "796119973257690ea44956bc5f76a2b1b2928705446616f9f20c9029ca7129d9",
+      "responseBytes": 825704,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/241711-revisions.json",
+      "revisionInfoSha256": "7506016061e23b7dee18b022a8ddb02657ed691e1e34536f9f818faa844d9740",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 24 17 11",
+        "ymd": "2019-01-01"
+      },
+      "result": "문제의2018 문서연도에 해당하는2019-01-01 개정본에서 연결·갈고리·첫 철근 상세를 확인했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 24 14 20",
+      "numbers": [
+        7,
+        16
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 656,
+      "clause": "4.5.6,4.5.10",
+      "contentSeqs": [
+        "1121582",
+        "1121583",
+        "1121584",
+        "1121585",
+        "1121586",
+        "1121587",
+        "1121588",
+        "1121589",
+        "1121762"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2014%2020%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/241420-2016-06-30.json",
+      "responseSha256": "54aa7f9b08b0be2ae6f4ec7a9a64fea7911d8dc40eb640d39044abe785b8e3d7",
+      "responseBytes": 2826326,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/241420-revisions.json",
+      "revisionInfoSha256": "3b037cdc7eab54c57689d4bd2067b5c1d89a615816a48639ac3a2579e40acbee",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 24 14 20",
+        "ymd": "2016-06-30"
+      },
+      "result": "초기힘은 즉시손실 반영, 유효힘은 이후 시간손실 반영함을 확인했다. 부착 전 덕트 공극 제외와 그라우팅 후 환산단면을 구별했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 31 25",
+      "numbers": [
+        17
+      ],
+      "revisionDate": "2017-12-20",
+      "documentYear": "2017",
+      "officialDocInfoSeq": 1015,
+      "clause": "4.1.3.6(3), 식(4.1-10)",
+      "contentSeqs": [
+        "1089641",
+        "1089642",
+        "1089643",
+        "1089644",
+        "1089645",
+        "1089646",
+        "1089652"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2025%3A2017-12-20",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/143125-2017-12-20.json",
+      "responseSha256": "9cc4556df23a7e6f2f2cd5366e5dc85063a2c049eb9fdf0ff55d926d4e61e8d6",
+      "responseBytes": 1393921,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/143125-revisions.json",
+      "revisionInfoSha256": "bebfdcce4685e6da966194d0eb5a2ab6f170a31f11b019653c4ac8e572a5f5cc",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 31 25",
+        "ymd": "2017-12-20"
+      },
+      "result": "미끄럼강도 식의 μ·hf·To·Ns와 구멍별 저항계수를 확인했다. 원문2021 표기는 유지하되 이 조회 판본은2017 문서이다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 11 80 05",
+      "numbers": [
+        19
+      ],
+      "revisionDate": "2020-12-03",
+      "documentYear": "2020",
+      "officialDocInfoSeq": 3447,
+      "clause": "1.7.1(2),4.4.3(1)~(2)",
+      "contentSeqs": [
+        "1067886",
+        "1068012",
+        "1068013"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2011%2080%2005%3A2020-12-03",
+      "responseFile": "data/staging/mobile-civil-2021-design/standards/118005-2020-12-03.json",
+      "responseSha256": "e3240171557f3b0246faf4cb341a973035eba7df99c1d86ca50271678ce355bb",
+      "responseBytes": 179989,
+      "revisionInfoFile": "data/staging/mobile-civil-2021-design/standards/118005-revisions.json",
+      "revisionInfoSha256": "e30de7a476a44b9eb69881cb8734dbac424e0f38fedc9f6f7346cff72b10b565",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 11 80 05",
+        "ymd": "2020-12-03"
+      },
+      "result": "안정검토는 사용하중, 앞굽을 중심으로 배면 횡토압의 모멘트를 검토함을 확인했다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    }
+  ],
+  "tables": [
+    {
+      "number": 7,
+      "paragraph": 1,
+      "sourceTextSha256": "ced8ba92bb35dc2562a6ca52dd86fabc7a3f7d5c961bc1bbfb394cf85c0693c3",
+      "caption": "<프리스트레스의 손실값 측정치>",
+      "rows": [
+        [
+          "",
+          "감소 원인",
+          "손실값(kN)"
+        ],
+        [
+          "도입 중",
+          "콘크리트의 탄성수축 손실",
+          "27.0"
+        ],
+        [
+          "도입 후",
+          "콘크리트의 건조수축 손실",
+          "34.0"
+        ],
+        [
+          "도입 후",
+          "콘크리트의 크리프 손실",
+          "49.0"
+        ],
+        [
+          "도입 후",
+          "강재의 릴랙세이션 손실",
+          "25.0"
+        ]
+      ],
+      "review": "원본의 도입 후 병합 셀은 각 행에서 반복 표시한다. 원문 표 수치와 원인을 PDF1쪽에 대조했으며 새로운 손실 항목을 추가하지 않는다."
+    }
+  ],
+  "equationNormalizations": [
+    {
+      "sourceScript": "SigmaW",
+      "conversionScript": "Σ W",
+      "number": 6,
+      "review": "PDF1쪽의 합력 표기ΣW를 대조했다. HWP의 이어 쓴 명령 이름을 지원 기호로 분리하며 원본sourceScript는 보존한다.",
+      "math": [
+        "mrow",
+        [
+          "mi",
+          "Σ"
+        ],
+        [
+          "mi",
+          "W"
+        ]
+      ]
+    },
+    {
+      "sourceScript": "1.5 times 10^8",
+      "conversionScript": "1.5 TIMES 10^8",
+      "number": 18,
+      "review": "PDF3쪽③의1.5×10⁸을 대조했다. 곱셈 명령 대소문자만 변환기 지원 형태로 맞추고 원본sourceScript는 보존한다."
+    }
+  ]
+}
