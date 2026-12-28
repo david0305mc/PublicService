@@ -16,6 +16,8 @@ import 'study.dart';
 import 'login_screen.dart';
 import 'google_account.dart';
 import 'google_account_card.dart';
+import 'support_purchase.dart';
+import 'support_page.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 
@@ -28,68 +30,95 @@ void main() {
 }
 
 class GongbuApp extends StatefulWidget {
-  const GongbuApp({super.key, this.controller, this.googleGateway});
+  const GongbuApp({
+    super.key,
+    this.controller,
+    this.googleGateway,
+    this.supportStore,
+  });
   final StudyController? controller;
   final GoogleAccountGateway? googleGateway;
+  final SupportStore? supportStore;
   @override
   State<GongbuApp> createState() => _GongbuAppState();
 }
 
-class _GongbuAppState extends State<GongbuApp> {
+class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
+  late final supportPurchase = SupportPurchase(
+    widget.supportStore ?? GooglePlaySupportStore(),
+  );
   late final GoogleAccountSession googleSession = GoogleAccountSession(
     widget.googleGateway ?? NativeGoogleAccountGateway(),
   );
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && supportPurchase.store.supported) {
+      unawaited(supportPurchase.load());
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     googleSession.dispose();
+    supportPurchase.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) => GoogleAccountScope(
     session: googleSession,
-    child: MaterialApp(
-      title: '스마트 기출',
-      debugShowCheckedModeBanner: false,
-      locale: const Locale('ko'),
-      supportedLocales: const [Locale('ko')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: paper,
-        colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: paper,
-          surfaceTintColor: Colors.transparent,
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          margin: const EdgeInsets.only(bottom: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+    child: SupportScope(
+      purchase: supportPurchase,
+      child: MaterialApp(
+        title: '스마트 기출',
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('ko'),
+        supportedLocales: const [Locale('ko')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: ThemeData(
+          useMaterial3: true,
+          scaffoldBackgroundColor: paper,
+          colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: paper,
+            surfaceTintColor: Colors.transparent,
           ),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(48, 52),
+          cardTheme: CardThemeData(
+            color: Colors.white,
+            elevation: 0,
+            margin: const EdgeInsets.only(bottom: 12),
             shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+          ),
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(48, 52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
+              borderSide: BorderSide.none,
             ),
           ),
         ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide.none,
-          ),
-        ),
+        home: widget.controller == null
+            ? const Bootstrap()
+            : LoginGate(controller: widget.controller!),
       ),
-      home: widget.controller == null
-          ? const Bootstrap()
-          : LoginGate(controller: widget.controller!),
     ),
   );
 }
@@ -323,19 +352,47 @@ class _HomeState extends State<Home> {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Chip(
-              avatar: const Icon(
-                Icons.offline_bolt_outlined,
-                size: 17,
-                color: pine,
+            padding: const EdgeInsets.only(right: 4),
+            child:
+                MediaQuery.sizeOf(context).width < 480 ||
+                    MediaQuery.textScalerOf(context).scale(1) > 1.2
+                ? SizedBox(
+                    width: 72,
+                    child: Text(
+                      (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
+                          ? 'Google · 기기 저장'
+                          : '게스트 · 기기 저장',
+                      style: const TextStyle(fontSize: 10, color: pine),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  )
+                : Chip(
+                    avatar: const Icon(
+                      Icons.offline_bolt_outlined,
+                      size: 17,
+                      color: pine,
+                    ),
+                    label: Text(
+                      (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
+                          ? 'Google · 기기 저장'
+                          : '게스트 · 기기 저장',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      SupportPage(purchase: SupportScope.of(context)),
+                ),
               ),
-              label: Text(
-                (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
-                    ? 'Google · 기기 저장'
-                    : '게스트 · 기기 저장',
-                style: const TextStyle(fontSize: 12),
-              ),
+              icon: const Icon(Icons.favorite_outline, size: 18),
+              label: const Text('후원'),
             ),
           ),
         ],
