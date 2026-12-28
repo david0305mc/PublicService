@@ -4,14 +4,14 @@ ROOT=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location('history',ROOT/'scripts/prepare-mobile-realtor-history.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Realtor2024BrokerTests(unittest.TestCase):
  def setUp(self):
-  self.r=m.common.read('mobile/content/reviews/2024-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']}
+  self.r=m.common.read('mobile/content/reviews/2024-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']if q['number']<=40}
  def text(self,n,law,article):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==article);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
  def test_exact_official_keys_partial_subject_and_locked_paper(self):
-  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),39);self.assertEqual(list(self.q),[n for n in range(1,41)if n!=33]);self.assertEqual(self.k['answers'][:40],[5,1,2,5,3,3,1,1,2,2,4,2,3,1,4,3,1,2,5,3,4,4,2,4,5,2,5,1,4,3,1,3,5,4,4,5,3,5,4,2]);self.assertEqual(self.r['pendingOriginalNumbers'],[33,*range(41,81)]);self.assertFalse(self.r['fullPaperReviewed'])
+  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),79);rows=[q for q in rows if q['number']<=40];self.assertEqual(list(self.q),[n for n in range(1,41)if n!=33]);self.assertEqual(self.k['answers'][:40],[5,1,2,5,3,3,1,1,2,2,4,2,3,1,4,3,1,2,5,3,4,4,2,4,5,2,5,1,4,3,1,3,5,4,4,5,3,5,4,2]);self.assertEqual(self.r['pendingOriginalNumbers'],[33]);self.assertFalse(self.r['fullPaperReviewed'])
   for q in rows:self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['subjectReviewStatus'],'partial-review-pending');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
  def test_independent_pdf_prompts_choices_and_page_seven_boundary(self):
-  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'\s','',unicodedata.normalize('NFKC',s));allrows=[*self.q.values(),*self.r['pendingQuestions']];self.assertEqual(len(allrows),40);self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,8)));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[10,17,36])
+  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'\s','',unicodedata.normalize('NFKC',s));allrows=[*self.q.values(),*self.r['pendingQuestions']];self.assertEqual(len(allrows),40);self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[10,17,36])
   for q in allrows:
    t='\n'.join(doc[x['page']-1].get_text(clip=m.fitz.Rect(x['bounds']),sort=True)for x in [dict(page=q['page'],bounds=q['bounds']),*q.get('continuationBounds',[])]);parts=re.split('[①②③④⑤]',t);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i+1))

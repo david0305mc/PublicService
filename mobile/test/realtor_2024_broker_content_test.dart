@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  test('2024 broker restores thirty nine answers and never unlocks a paper with pending33 and public law', () async {
+  test('2024 broker restores thirty nine answers and never unlocks a paper with pending33', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
@@ -50,7 +50,7 @@ void main() {
     );
     expect(partial.expected, 80);
     expect(partial.minutes, 100);
-    expect(partial.questions, hasLength(39));
+    expect(partial.questions, hasLength(79));
     expect(partial.available, false);
     await expectLater(restored.startMock(partial), throwsStateError);
     expect(restored.activeMock, isNull);
