@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  test('2023 civil forty restore separately while unresolved realty29 locks the timed exam', () async {
+  test('2023 civil forty restore separately with the completed first-stage timed exam', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage1', ['realtor-stage1']);
@@ -27,8 +27,8 @@ void main() {
     expect(paper.questions, hasLength(40));
     expect(paper.first.id, 'realtor-34-stage1-A-41');
     expect(paper.partiallyReviewed, false);
-    expect(realty.questions, hasLength(39));
-    expect(realty.partiallyReviewed, true);
+    expect(realty.questions, hasLength(40));
+    expect(realty.partiallyReviewed, false);
     for (final p in [realty, older]) {
       await c.openPaper(p);
       await c.answer(p.first, p.first.key.first, 'sure');
@@ -53,13 +53,13 @@ void main() {
     final mock = buildTimedExams(bank).singleWhere(
       (p) => p.questions.first.id.startsWith('realtor-34-stage1-A-'),
     );
-    expect(mock.questions, hasLength(79));
+    expect(mock.questions, hasLength(80));
     expect(mock.expected, 80);
     expect(mock.minutes, 100);
-    expect(mock.available, false);
-    await expectLater(restored.startMock(mock), throwsStateError);
-    expect(restored.activeMock, isNull);
-    expect(bank.byId.containsKey('realtor-34-stage1-A-29'), false);
+    expect(mock.available, true);
+    await restored.startMock(mock);
+    expect(restored.activeMock, isNotNull);
+    expect(bank.byId['realtor-34-stage1-A-29']!.key, [3]);
   });
   testWidgets(
     '2023 continued civil clauses and high-deposit indefinite tenancy render at phone width',

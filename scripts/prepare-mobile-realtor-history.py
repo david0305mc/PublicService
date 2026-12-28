@@ -126,7 +126,7 @@ def paper_rows(review):
             license='공공누리 제1유형 · 한국산업인력공단 출처표시',media=[],
             verification=dict(officialAnswersVerified=True,transcriptionSelfChecked=True,
                 choiceAnalysisSelfChecked=True,expertReviewed=False,currentStandardReviewed=False,
-                explanationStatus='self-authored-draft',checkedAt=review['checkedAt'],
+                explanationStatus='self-authored-draft',checkedAt=row.get('checkedAt',review['checkedAt']),
                 paperReviewStatus='complete-self-reviewed' if review['fullPaperReviewed'] else 'partial-review-pending',
                 subjectReviewStatus='complete-self-reviewed' if set(range(start,start+40))<=numbers else 'partial-review-pending'))
         if len(choices) > 1:

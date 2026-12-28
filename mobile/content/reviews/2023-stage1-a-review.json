@@ -31,16 +31,12 @@
     11,
     12
   ],
-  "fullPaperReviewed": false,
+  "fullPaperReviewed": true,
   "professionalReviewComplete": false,
   "currentLawFullyReviewed": false,
-  "pendingOriginalNumbers": [
-    29
-  ],
-  "pendingReason": "2023년 전체199/200 자체검토 수록. 학개론29번은 공식정답④를 보존하고,⑤의 배당특례 적용기간과 시험일2023-10-28의 관계가 해설로 확정되지 않아 수록 보류한다. 나머지4과목 각40문항 수록 완료. 전문감수·현행 전체 검토는 미완료.",
-  "pendingDetails": {
-    "29": "공식④는 확인했지만⑤의 배당특례 기간과2021-12-31 일몰·2024-02-17 개정 시행 사이 적용을 확정하지 못했다. 당시 법률 제28조제2항·부칙 및 출제기준 확인 전 수록 보류."
-  },
+  "pendingOriginalNumbers": [],
+  "pendingReason": "",
+  "pendingDetails": {},
   "questions": [
     {
       "number": 1,
@@ -2324,6 +2320,167 @@
         "additionalRentManWon": 4500,
         "additionalRate": "0.15"
       }
+    },
+    {
+      "number": 29,
+      "page": 4,
+      "bounds": [
+        368.0,
+        588.7656860351562,
+        716.0,
+        995.0
+      ],
+      "prompt": "부동산투자회사 법상‘자기 관리 부동산투자회사’(REITs, 이하“회사”라 한다)에 관한 설명으로 틀린 것은?",
+      "options": [
+        "국토 교통부 장관은 회사가 최저 자본금을 준비하였음을 확인한 때에는 지체 없이 주요 출자자(발행 주식 총수의 100분의 5를 초과하여 주식을 소유하는 자)의 적격성을 심사하여야한다.",
+        "최저 자본금 준비 기간이 지난 회사의 최저 자본금은 70 억 원 이상이 되어야한다.",
+        "주요 주주는 미공개 자산 운용 정보를 이용하여 부동산을 매매하거나 타인에게 이용하게하여서는 아니 된다.",
+        "회사는 그 자산을 투자 ㆍ운용할 때에는 전문성을 높이고 주주를 보호하기 위하여 자산 관리 회사에 위탁하여야한다.",
+        "주주 총회의 특별 결의에 따른 경우, 회사는 해당 연도 이익 배당 한도의 100분의 50 이상 100분의 90 미만으로 이익 배당을 정한다."
+      ],
+      "answer": 4,
+      "unit": "부동산금융론",
+      "choiceNotes": [
+        "최저자본금 확인 후 주요출자자 적격성을 심사한다.",
+        "자기관리 부동산투자회사의 최저자본금은70억원이다.",
+        "주요주주의 미공개 자산운용정보 이용을 금지한다.",
+        "자기관리회사는 자산을 직접 운용한다. 자산관리회사에 위탁해야 한다는 부분이 위탁관리회사와 혼동한 설명이다.",
+        "2023-08-16 공포된 법률 제19681호는 제28조제2항의2021년 말 일몰 문구를 삭제했고, 부칙 제1조 단서에 따라 해당 개정은 공포일부터 시행됐다. 따라서 시험일에는50% 이상90% 미만 배당을 정할 때 주주총회 특별결의가 필요하다."
+      ],
+      "explanation": "자기관리회사는 자산을 직접 운용한다. 자산관리회사에 위탁해야 한다는 부분이 위탁관리회사와 혼동한 설명이다.",
+      "legalEvidence": [
+        {
+          "schemaVersion": 1,
+          "law": "부동산투자회사법",
+          "article": "10",
+          "asOf": "2023-10-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001000&efYd=20231028&mode=11",
+          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001000&efYd=20231028&mode=11",
+          "observedEffectiveDate": "2021-04-13",
+          "sha256": "0219d010e13e2c219b9830816f1bffa6c061081333f5f0d95960ea6d6fa2d572",
+          "bytes": 5198,
+          "rawFile": "data/staging/law-review/1912adb234251c72ebb3920f62480568e21dac6172ad09eba7899760030a56b9.html",
+          "textFile": "data/staging/law-review/1912adb234251c72ebb3920f62480568e21dac6172ad09eba7899760030a56b9.txt",
+          "status": "official-article-retrieved-manual-review-required",
+          "versionSelectionVerified": false,
+          "currentStandardReviewed": false,
+          "answerApproved": false
+        },
+        {
+          "schemaVersion": 1,
+          "law": "부동산투자회사법",
+          "article": "22",
+          "asOf": "2023-10-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002200&efYd=20231028&mode=11",
+          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002200&efYd=20231028&mode=11",
+          "observedEffectiveDate": "2021-04-13",
+          "sha256": "320065074121340422f65b6c869f9b1da52215d6825e97564b0a16a485588967",
+          "bytes": 5487,
+          "rawFile": "data/staging/law-review/40ba65c9cb8f643d99d01f24158b4a6d602bed6043dca92e93d0fd399e3ce248.html",
+          "textFile": "data/staging/law-review/40ba65c9cb8f643d99d01f24158b4a6d602bed6043dca92e93d0fd399e3ce248.txt",
+          "status": "official-article-retrieved-manual-review-required",
+          "versionSelectionVerified": false,
+          "currentStandardReviewed": false,
+          "answerApproved": false
+        },
+        {
+          "schemaVersion": 1,
+          "law": "부동산투자회사법",
+          "article": "28",
+          "asOf": "2023-10-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002800&efYd=20231028&mode=11",
+          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002800&efYd=20231028&mode=11",
+          "observedEffectiveDate": "2021-04-13",
+          "sha256": "f40fa279d7daab1a694614283845becff897e4fb4d99534ad7e036b2a0f7527a",
+          "bytes": 6888,
+          "rawFile": "data/staging/law-review/9e0f424460e42914762bb1091096acad8ac15b4cce1679742c5809ced4a3fe49.html",
+          "textFile": "data/staging/law-review/9e0f424460e42914762bb1091096acad8ac15b4cce1679742c5809ced4a3fe49.txt",
+          "status": "official-article-retrieved-manual-review-required",
+          "versionSelectionVerified": false,
+          "currentStandardReviewed": false,
+          "answerApproved": false
+        },
+        {
+          "law": "부동산투자회사법 일부개정법률 제19681호",
+          "article": "제28조제2항 개정문 및 부칙 제1조·제7조",
+          "asOf": "2023-10-28",
+          "sourceType": "official-amending-law",
+          "publicationDate": "2023-08-16",
+          "generalEffectiveDate": "2024-02-17",
+          "observedEffectiveDate": "2023-08-16",
+          "provisionEffectiveDate": "2023-08-16",
+          "sourceUrl": "https://www.law.go.kr/lsRvsDocInfoR.do?lsiSeq=254113",
+          "sha256": "9282bd4d3bb99455d1edad78fae543d298a5df890ff62e487fbcd624a5561e24",
+          "rawFile": "data/staging/law-review/9282bd4d3bb99455d1edad78fae543d298a5df890ff62e487fbcd624a5561e24.html",
+          "textFile": "data/staging/law-review/9282bd4d3bb99455d1edad78fae543d298a5df890ff62e487fbcd624a5561e24.txt",
+          "versionSelectionVerified": true,
+          "reviewScope": "법 전체 일반시행일과 제28조제2항 예외시행일을 구별했다. 제28조제2항의2021-12-31 문구 삭제·부칙1조 단서·7조 적용례만 검토했다.2024년 일반시행 조항을2023년에 소급 적용한 것이 아니다."
+        },
+        {
+          "law": "부동산투자회사법",
+          "article": "11",
+          "asOf": "2023-10-28",
+          "observedEffectiveDate": "2021-04-13",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001100&efYd=20231028&mode=11",
+          "sha256": "1915e1879793911c68294cc9d747bf4169101ef52046d5775e9b74134e3513b3",
+          "rawFile": "data/staging/law-review/1915e1879793911c68294cc9d747bf4169101ef52046d5775e9b74134e3513b3.html",
+          "textFile": "data/staging/law-review/1915e1879793911c68294cc9d747bf4169101ef52046d5775e9b74134e3513b3.txt"
+        },
+        {
+          "law": "부동산투자회사법",
+          "article": "14",
+          "asOf": "2023-10-28",
+          "observedEffectiveDate": "2021-04-13",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001400&efYd=20231028&mode=11",
+          "sha256": "78e32372c2e3b8e77a3d0a84abfc71df09a13c5e62cf9f704827a15b989003f2",
+          "rawFile": "data/staging/law-review/78e32372c2e3b8e77a3d0a84abfc71df09a13c5e62cf9f704827a15b989003f2.html",
+          "textFile": "data/staging/law-review/78e32372c2e3b8e77a3d0a84abfc71df09a13c5e62cf9f704827a15b989003f2.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "부동산투자회사법 10 (2023년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001000&efYd=20231028&mode=11"
+        },
+        {
+          "title": "부동산투자회사법 22 (2023년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002200&efYd=20231028&mode=11"
+        },
+        {
+          "title": "부동산투자회사법 28 (2023년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002800&efYd=20231028&mode=11"
+        },
+        {
+          "title": "부동산투자회사법 일부개정법률 제19681호 제28조제2항 개정문 및 부칙 제1조·제7조 (2023년 출제 기준)",
+          "url": "https://www.law.go.kr/lsRvsDocInfoR.do?lsiSeq=254113"
+        },
+        {
+          "title": "부동산투자회사법 제11조 (2023년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001100&efYd=20231028&mode=11"
+        },
+        {
+          "title": "부동산투자회사법 제14조 (2023년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001400&efYd=20231028&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ],
+      "legalBasisSelfChecked": true,
+      "effectiveDateCheck": {
+        "amendmentAct": "19681",
+        "publicationDate": "2023-08-16",
+        "generalEffectiveDate": "2024-02-17",
+        "dividendProvisionEffectiveDate": "2023-08-16",
+        "exceptionVerified": true,
+        "applicationProvision": "부칙 제7조",
+        "priorHoldResolved": true
+      },
+      "checkedAt": "2026-12-28"
     },
     {
       "number": 30,
@@ -7757,172 +7914,13 @@
       "legalBasisSelfChecked": true
     }
   ],
-  "pendingQuestions": [
+  "resolutionNotes": [
     {
       "number": 29,
-      "page": 4,
-      "bounds": [
-        368.0,
-        588.7656860351562,
-        716.0,
-        995.0
-      ],
-      "prompt": "부동산투자회사 법상‘자기 관리 부동산투자회사’(REITs, 이하“회사”라 한다)에 관한 설명으로 틀린 것은?",
-      "options": [
-        "국토 교통부 장관은 회사가 최저 자본금을 준비하였음을 확인한 때에는 지체 없이 주요 출자자(발행 주식 총수의 100분의 5를 초과하여 주식을 소유하는 자)의 적격성을 심사하여야한다.",
-        "최저 자본금 준비 기간이 지난 회사의 최저 자본금은 70 억 원 이상이 되어야한다.",
-        "주요 주주는 미공개 자산 운용 정보를 이용하여 부동산을 매매하거나 타인에게 이용하게하여서는 아니 된다.",
-        "회사는 그 자산을 투자 ㆍ운용할 때에는 전문성을 높이고 주주를 보호하기 위하여 자산 관리 회사에 위탁하여야한다.",
-        "주주 총회의 특별 결의에 따른 경우, 회사는 해당 연도 이익 배당 한도의 100분의 50 이상 100분의 90 미만으로 이익 배당을 정한다."
-      ],
-      "answer": 4,
-      "unit": "부동산금융론",
-      "choiceNotes": [
-        "최저자본금 확인 후 주요출자자 적격성을 심사한다.",
-        "자기관리 부동산투자회사의 최저자본금은70억원이다.",
-        "주요주주의 미공개 자산운용정보 이용을 금지한다.",
-        "자기관리회사는 자산을 직접 운용한다. 자산관리회사에 위탁해야 한다는 부분이 위탁관리회사와 혼동한 설명이다.",
-        "검토 대기: 당시 제28조제2항의2021-12-31 일몰과2024-02-17 개정 시행 사이 적용을 추가 확인해야 한다."
-      ],
-      "explanation": "자기관리회사는 자산을 직접 운용한다. 자산관리회사에 위탁해야 한다는 부분이 위탁관리회사와 혼동한 설명이다.",
-      "legalEvidence": [
-        {
-          "schemaVersion": 1,
-          "law": "부동산투자회사법",
-          "article": "9-2",
-          "asOf": "2023-10-28",
-          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=000902&efYd=20231028&mode=11",
-          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=000902&efYd=20231028&mode=11",
-          "observedEffectiveDate": "2021-04-13",
-          "sha256": "39515051568eea8427074e5958b404d278a8b6955980f96a6d90cb84bb6b1e7d",
-          "bytes": 7325,
-          "rawFile": "data/staging/law-review/155ca526fd7c3230e6f59568ee77136bd7e4b60bd86336269d101aaf1a019de4.html",
-          "textFile": "data/staging/law-review/155ca526fd7c3230e6f59568ee77136bd7e4b60bd86336269d101aaf1a019de4.txt",
-          "status": "official-article-retrieved-manual-review-required",
-          "versionSelectionVerified": false,
-          "currentStandardReviewed": false,
-          "answerApproved": false
-        },
-        {
-          "schemaVersion": 1,
-          "law": "부동산투자회사법",
-          "article": "10",
-          "asOf": "2023-10-28",
-          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001000&efYd=20231028&mode=11",
-          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001000&efYd=20231028&mode=11",
-          "observedEffectiveDate": "2021-04-13",
-          "sha256": "0219d010e13e2c219b9830816f1bffa6c061081333f5f0d95960ea6d6fa2d572",
-          "bytes": 5198,
-          "rawFile": "data/staging/law-review/1912adb234251c72ebb3920f62480568e21dac6172ad09eba7899760030a56b9.html",
-          "textFile": "data/staging/law-review/1912adb234251c72ebb3920f62480568e21dac6172ad09eba7899760030a56b9.txt",
-          "status": "official-article-retrieved-manual-review-required",
-          "versionSelectionVerified": false,
-          "currentStandardReviewed": false,
-          "answerApproved": false
-        },
-        {
-          "schemaVersion": 1,
-          "law": "부동산투자회사법",
-          "article": "11-2",
-          "asOf": "2023-10-28",
-          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001102&efYd=20231028&mode=11",
-          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001102&efYd=20231028&mode=11",
-          "observedEffectiveDate": "2021-04-13",
-          "sha256": "25cb900199288bab24221c081486e8aabd07523d8bb6387eb2efe6255d2a5a83",
-          "bytes": 4584,
-          "rawFile": "data/staging/law-review/7e264125959ac5e2ad1046754ad95ae15e38207c6e8f0b4a0a11138b21ef1add.html",
-          "textFile": "data/staging/law-review/7e264125959ac5e2ad1046754ad95ae15e38207c6e8f0b4a0a11138b21ef1add.txt",
-          "status": "official-article-retrieved-manual-review-required",
-          "versionSelectionVerified": false,
-          "currentStandardReviewed": false,
-          "answerApproved": false
-        },
-        {
-          "schemaVersion": 1,
-          "law": "부동산투자회사법",
-          "article": "14-8",
-          "asOf": "2023-10-28",
-          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001408&efYd=20231028&mode=11",
-          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001408&efYd=20231028&mode=11",
-          "observedEffectiveDate": "2021-04-13",
-          "sha256": "f1a5ae7d5ca4ad87c4c48c99520dda9e6a6dd11c98dae8724947144dd8288920",
-          "bytes": 6859,
-          "rawFile": "data/staging/law-review/572997475c29d8d7940b2f3a095cf25c2f27e0c8cb10f66f6b3350562bfe6483.html",
-          "textFile": "data/staging/law-review/572997475c29d8d7940b2f3a095cf25c2f27e0c8cb10f66f6b3350562bfe6483.txt",
-          "status": "official-article-retrieved-manual-review-required",
-          "versionSelectionVerified": false,
-          "currentStandardReviewed": false,
-          "answerApproved": false
-        },
-        {
-          "schemaVersion": 1,
-          "law": "부동산투자회사법",
-          "article": "22",
-          "asOf": "2023-10-28",
-          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002200&efYd=20231028&mode=11",
-          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002200&efYd=20231028&mode=11",
-          "observedEffectiveDate": "2021-04-13",
-          "sha256": "320065074121340422f65b6c869f9b1da52215d6825e97564b0a16a485588967",
-          "bytes": 5487,
-          "rawFile": "data/staging/law-review/40ba65c9cb8f643d99d01f24158b4a6d602bed6043dca92e93d0fd399e3ce248.html",
-          "textFile": "data/staging/law-review/40ba65c9cb8f643d99d01f24158b4a6d602bed6043dca92e93d0fd399e3ce248.txt",
-          "status": "official-article-retrieved-manual-review-required",
-          "versionSelectionVerified": false,
-          "currentStandardReviewed": false,
-          "answerApproved": false
-        },
-        {
-          "schemaVersion": 1,
-          "law": "부동산투자회사법",
-          "article": "28",
-          "asOf": "2023-10-28",
-          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002800&efYd=20231028&mode=11",
-          "resolvedUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002800&efYd=20231028&mode=11",
-          "observedEffectiveDate": "2021-04-13",
-          "sha256": "f40fa279d7daab1a694614283845becff897e4fb4d99534ad7e036b2a0f7527a",
-          "bytes": 6888,
-          "rawFile": "data/staging/law-review/9e0f424460e42914762bb1091096acad8ac15b4cce1679742c5809ced4a3fe49.html",
-          "textFile": "data/staging/law-review/9e0f424460e42914762bb1091096acad8ac15b4cce1679742c5809ced4a3fe49.txt",
-          "status": "official-article-retrieved-manual-review-required",
-          "versionSelectionVerified": false,
-          "currentStandardReviewed": false,
-          "answerApproved": false
-        }
-      ],
-      "references": [
-        {
-          "title": "부동산투자회사법 제9-2조 (2023년 출제 기준)",
-          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=000902&efYd=20231028&mode=11"
-        },
-        {
-          "title": "부동산투자회사법 제10조 (2023년 출제 기준)",
-          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001000&efYd=20231028&mode=11"
-        },
-        {
-          "title": "부동산투자회사법 제11-2조 (2023년 출제 기준)",
-          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001102&efYd=20231028&mode=11"
-        },
-        {
-          "title": "부동산투자회사법 제14-8조 (2023년 출제 기준)",
-          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=001408&efYd=20231028&mode=11"
-        },
-        {
-          "title": "부동산투자회사법 제22조 (2023년 출제 기준)",
-          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002200&efYd=20231028&mode=11"
-        },
-        {
-          "title": "부동산투자회사법 제28조 (2023년 출제 기준)",
-          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%ED%88%AC%EC%9E%90%ED%9A%8C%EC%82%AC%EB%B2%95&joNo=002800&efYd=20231028&mode=11"
-        }
-      ],
-      "publishReady": false,
-      "transcriptionSelfChecked": true,
-      "choiceAnalysisSelfChecked": false,
-      "explanationSelfChecked": false,
-      "underlines": [
-        "틀린"
-      ],
-      "pendingReason": "공식④는 확인했지만⑤의 배당특례 기간과2021-12-31 일몰·2024-02-17 개정 시행 사이 적용을 확정하지 못했다. 당시 법률 제28조제2항·부칙 및 출제기준 확인 전 수록 보류."
+      "checkedAt": "2026-12-28",
+      "officialAnswer": 4,
+      "reason": "법률 제19681호 부칙 제1조 단서·제7조를 직접 대조해 제28조제2항은2023-08-16 즉시시행임을 확인했다. 기존 일반시행일 기준 보류를 해소했다.",
+      "evidenceSha256": "9282bd4d3bb99455d1edad78fae543d298a5df890ff62e487fbcd624a5561e24"
     }
   ]
 }

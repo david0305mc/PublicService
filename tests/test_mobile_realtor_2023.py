@@ -8,10 +8,10 @@ class Realtor2023Tests(unittest.TestCase):
   self.r=m.common.read('mobile/content/reviews/2023-stage1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.rows={q['number']:q for q in self.r['questions']}
  def test_primary_hashes_pending_boundary_and_all_answer_keys(self):
   m.validate(self.r,self.k)
-  self.assertEqual(len(self.rows),79);self.assertNotIn(29,self.rows)
-  self.assertFalse(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[29])
+  self.assertEqual(len(self.rows),80);self.assertEqual(self.rows[29]['answer'],4)
+  self.assertTrue(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[])
   for n in [15,27]:self.assertEqual(self.k['answers'][n-1],[1,2,3,4,5]);self.assertEqual(self.rows[n]['answer'],[1,2,3,4,5])
-  self.assertFalse(self.r['pendingQuestions'][0]['publishReady']);self.assertIn('日몰'.replace('日','일'),self.r['pendingQuestions'][0]['pendingReason'])
+  self.assertNotIn('pendingQuestions',self.r);self.assertTrue(self.rows[29]['effectiveDateCheck']['exceptionVerified'])
   for path,sha in [(self.r['sourceFile'],self.r['sourceSha256']),(self.k['sourceFile'],self.k['sourceSha256'])]:m.common.preserved(path,sha,'data/originals/qnet/')
  def test_all_options_match_independent_original_extraction_without_footer(self):
   doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda t:re.sub(r'\s','',unicodedata.normalize('NFKC',t))
@@ -44,3 +44,6 @@ class Realtor2023Tests(unittest.TestCase):
   for n in [15,27]:
    r=copy.deepcopy(self.r);next(q for q in r['questions']if q['number']==n)['answer']=1
    with self.assertRaises(ValueError):m.validate(r,self.k)
+
+ def test_reit_dividend_amendment_uses_immediate_provision_not_general_effective_date(self):
+  q=self.rows[29];e=next(e for e in q['legalEvidence']if e.get('sourceType')=='official-amending-law');m.common.preserved(e['rawFile'],e['sha256'],'data/staging/law-review/');t=re.sub(r'\s','',Path(e['textFile']).read_text());self.assertIn('제28조제2항의개정규정은공포한날부터시행한다',t);self.assertIn('같은개정규정시행이후자기관리부동산투자회사가이익배당을정하는경우부터적용',t);self.assertEqual(e['publicationDate'],'2023-08-16');self.assertEqual(e['provisionEffectiveDate'],'2023-08-16');self.assertEqual(e['generalEffectiveDate'],'2024-02-17');self.assertLessEqual(e['provisionEffectiveDate'],self.r['examDate']);self.assertGreater(e['generalEffectiveDate'],self.r['examDate']);self.assertIn('주주총회 특별결의',q['choiceNotes'][4]);self.assertEqual(q['checkedAt'],'2026-12-28')
