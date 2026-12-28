@@ -18,6 +18,7 @@ import 'google_account.dart';
 import 'google_account_card.dart';
 import 'support_purchase.dart';
 import 'support_page.dart';
+import 'privacy_links.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 
@@ -1066,24 +1067,7 @@ class _HomeState extends State<Home> {
               style: TextStyle(height: 1.7),
             ),
             const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () async {
-                try {
-                  await openSource(
-                    'https://david0305mc.github.io/smart-gichul-privacy/',
-                  );
-                } catch (_) {
-                  if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('개인정보처리방침을 열지 못했습니다. 잠시 후 다시 시도해 주세요.'),
-                    ),
-                  );
-                }
-              },
-              icon: const Icon(Icons.privacy_tip_outlined),
-              label: const Text('개인정보처리방침'),
-            ),
+            const PrivacyLinks(),
           ],
         ),
       ),

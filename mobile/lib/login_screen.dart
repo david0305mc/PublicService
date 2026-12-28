@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'study.dart';
 import 'google_account.dart';
+import 'privacy_links.dart';
 
 /// Android offers Google, iOS offers Apple; both offer guest entry.
 /// Learning records stay device-local until a separate server migration flow.
@@ -225,6 +226,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 13, height: 1.6),
                     ),
+                    const SizedBox(height: 18),
+                    const PrivacyLinks(),
                   ],
                 ),
               ),

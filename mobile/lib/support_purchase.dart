@@ -157,9 +157,11 @@ class SupportPurchase extends ChangeNotifier {
   Future<void> _handle(List<PurchaseDetails> events) async {
     for (final purchase in events) {
       if (purchase.productID != supportProductId) continue;
-      final key =
-          purchase.purchaseID ??
-          purchase.verificationData.serverVerificationData;
+      // Play recommends purchaseToken: order IDs can be absent or reused for
+      // different purchase processing events. Never log or persist this value.
+      final key = purchase.verificationData.serverVerificationData.isNotEmpty
+          ? purchase.verificationData.serverVerificationData
+          : purchase.purchaseID ?? '';
       if (key.isNotEmpty && _finished.contains(key)) continue;
       if (purchase.status == PurchaseStatus.pending) {
         busy = true;

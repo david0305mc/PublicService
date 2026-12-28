@@ -59,18 +59,22 @@ class FakeSupportStore implements SupportStore {
   }
 }
 
-PurchaseDetails event(PurchaseStatus status, {String id = supportProductId}) =>
-    PurchaseDetails(
-      purchaseID: 'order-1',
-      productID: id,
-      verificationData: PurchaseVerificationData(
-        localVerificationData: '',
-        serverVerificationData: '',
-        source: 'google_play',
-      ),
-      transactionDate: null,
-      status: status,
-    );
+PurchaseDetails event(
+  PurchaseStatus status, {
+  String id = supportProductId,
+  String? orderId = 'order-1',
+  String token = '',
+}) => PurchaseDetails(
+  purchaseID: orderId,
+  productID: id,
+  verificationData: PurchaseVerificationData(
+    localVerificationData: '',
+    serverVerificationData: token,
+    source: 'google_play',
+  ),
+  transactionDate: null,
+  status: status,
+);
 
 Future<void> settle() => Future<void>.delayed(Duration.zero);
 
@@ -111,6 +115,36 @@ void main() {
       store.updates.add([event(PurchaseStatus.purchased)]);
       await settle();
       expect(store.completions, 1);
+    },
+  );
+
+  test(
+    'distinct purchase tokens are processed even with the same order ID',
+    () async {
+      store.updates.add([
+        event(PurchaseStatus.purchased, token: 'test-token-a'),
+        event(PurchaseStatus.purchased, token: 'test-token-b'),
+      ]);
+      await settle();
+      expect(store.completions, 2);
+      expect(purchase.canBuy, isTrue);
+    },
+  );
+
+  test(
+    'one purchase token is completed once across order ID variants',
+    () async {
+      store.updates.add([
+        event(PurchaseStatus.purchased, orderId: null, token: 'test-token-a'),
+        event(
+          PurchaseStatus.restored,
+          orderId: 'later-order',
+          token: 'test-token-a',
+        ),
+      ]);
+      await settle();
+      expect(store.completions, 1);
+      expect(purchase.canBuy, isTrue);
     },
   );
 
