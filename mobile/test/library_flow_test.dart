@@ -56,6 +56,108 @@ void main() {
   }
 
   testWidgets(
+    'exam type groups realtor stages and preserves draft and saved settings',
+    (tester) async {
+      phone(tester, scale: 1.5);
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('civil-9', ['local']);
+      await c.star(bank.questions.first.id);
+      await tester.pumpWidget(GongbuApp(controller: c));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('9급 일반토목').first);
+      await tester.pumpAndSettle();
+      expect(find.text('시험 구분'), findsOneWidget);
+      expect(find.byType(ChoiceChip), findsNWidgets(4));
+      expect(find.widgetWithText(ChoiceChip, '공인중개사 1차'), findsNothing);
+      expect(find.widgetWithText(ChoiceChip, '공인중개사 2차'), findsNothing);
+      expect(find.text('시험 차수'), findsNothing);
+      for (final label in ['공인중개사', '한국사능력검정시험', '공무원 국가직 7급']) {
+        final choice = find.widgetWithText(ChoiceChip, label);
+        await tester.ensureVisible(choice);
+        await tester.pumpAndSettle();
+        await tester.tap(choice);
+        await tester.pumpAndSettle();
+        expect(tester.widget<ChoiceChip>(choice).selected, isTrue);
+        expect(tester.takeException(), isNull);
+      }
+      final realtor = find.widgetWithText(ChoiceChip, '공인중개사');
+      await tester.ensureVisible(realtor);
+      await tester.pumpAndSettle();
+      await tester.tap(realtor);
+      await tester.pumpAndSettle();
+      expect(find.text('시험 차수'), findsOneWidget);
+      expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+      final stage2 = find.widgetWithText(ChoiceChip, '2차');
+      await tester.ensureVisible(stage2);
+      await tester.pumpAndSettle();
+      await tester.tap(stage2);
+      await tester.pumpAndSettle();
+      // Switching the parent exam preserves its selected stage in this draft.
+      await tester.tap(find.widgetWithText(ChoiceChip, '공무원 9급'));
+      await tester.pumpAndSettle();
+      await tester.tap(realtor);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoiceChip>(stage2).selected, isTrue);
+      // Closing without saving preserves the stored civil exam and sources.
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      expect(c.examTrack!['id'], 'civil-9');
+      expect(c.state['settings']['mobileExamSources'], ['local']);
+      await tester.tap(find.text('9급 일반토목').first);
+      await tester.pumpAndSettle();
+      await tester.tap(realtor);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(stage2);
+      await tester.pumpAndSettle();
+      await tester.tap(stage2);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('내 시험 저장'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('내 시험 저장'));
+      await tester.pumpAndSettle();
+      final restored = await StudyController.load(storage, bank);
+      expect(restored.examTrack!['id'], 'realtor-stage2');
+      expect(restored.state['settings']['mobileExamSources'], [
+        'realtor-stage2',
+      ]);
+      expect(restored.bookmarks, contains(bank.questions.first.id));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  for (final stage in ['1', '2']) {
+    testWidgets('saved realtor stage $stage reopens under one exam type', (
+      tester,
+    ) async {
+      phone(tester, scale: 1.5);
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam('realtor-stage$stage', ['realtor-stage$stage']);
+      final saved = c.export();
+      await tester.pumpWidget(GongbuApp(controller: c));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('$stage차 공인중개사').first);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '공인중개사'))
+            .selected,
+        isTrue,
+      );
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '$stage차'))
+            .selected,
+        isTrue,
+      );
+      expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+      expect(c.export(), saved);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
     'choose civil exam, save a real paper, study, and resume from home',
     (tester) async {
       phone(tester);
@@ -70,7 +172,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('내 시험 설정'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(DropdownButtonFormField<String>).at(1));
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();
       await tester.tap(find.text('일반토목').last);
       await tester.pumpAndSettle();

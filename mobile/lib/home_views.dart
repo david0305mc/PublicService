@@ -1100,9 +1100,18 @@ class _ExamSetupSheet extends StatefulWidget {
 class _ExamSetupState extends State<_ExamSetupSheet> {
   late String trackId;
   late Set<String> sources;
+  final Map<String, String> draftTracks = {};
   List<Map<String, dynamic>> get tracks => widget.controller.bank.tracks;
   Map<String, dynamic> get track =>
       tracks.firstWhere((t) => t['id'] == trackId);
+  String groupOf(Map<String, dynamic> item) =>
+      item['programId'] == 'realtor' ? 'realtor' : item['grade'] as String;
+  void selectTrack(String id) {
+    trackId = id;
+    draftTracks[groupOf(track)] = id;
+    sources = allowed.toSet();
+  }
+
   List<String> get allowed => track['source'] is String
       ? [track['source'] as String]
       : ['national', 'local'];
@@ -1119,11 +1128,13 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
             .where(allowed.contains)
             .toSet();
     if (sources.isEmpty) sources = allowed.toSet();
+    draftTracks[groupOf(track)] = trackId;
   }
 
   @override
   Widget build(BuildContext context) {
     final grade = track['grade'] as String;
+    final group = groupOf(track);
     final ids = {
       ...(track['subjectIds'] as List).cast<String>(),
       if (grade == '9급') 'history',
@@ -1153,58 +1164,100 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
               style: TextStyle(color: Colors.black54),
             ),
             const SizedBox(height: 22),
-            DropdownButtonFormField<String>(
-              initialValue: grade,
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: '시험 구분'),
-              items: tracks
-                  .map((t) => t['grade'] as String)
-                  .toSet()
-                  .map((g) => DropdownMenuItem(value: g, child: Text(g)))
-                  .toList(),
-              onChanged: (value) => setState(() {
-                trackId =
-                    tracks.firstWhere((t) => t['grade'] == value)['id']
-                        as String;
-                sources = allowed.toSet();
-              }),
-            ),
-            const SizedBox(height: 14),
-            DropdownButtonFormField<String>(
-              key: ValueKey(grade),
-              initialValue: trackId,
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: '직렬·과정'),
-              items: tracks
-                  .where((t) => t['grade'] == grade)
-                  .map(
-                    (t) => DropdownMenuItem(
-                      value: t['id'] as String,
-                      child: Text(t['name'] as String),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (value) => setState(() {
-                trackId = value!;
-                sources = allowed.toSet();
-              }),
-            ),
-            const SizedBox(height: 18),
-            const Text('시행처', style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text('시험 구분', style: TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
-              children: allowed
+              runSpacing: 8,
+              children: tracks
+                  .map(groupOf)
+                  .toSet()
                   .map(
-                    (s) => FilterChip(
-                      label: Text(sourceLabelV2(s)),
-                      selected: sources.contains(s),
-                      onSelected: (selected) => setState(() {
-                        selected ? sources.add(s) : sources.remove(s);
+                    (g) => ChoiceChip(
+                      label: Text(switch (g) {
+                        '9급' => '공무원 9급',
+                        '국가직 7급' => '공무원 국가직 7급',
+                        '한능검' => '한국사능력검정시험',
+                        'realtor' => '공인중개사',
+                        _ => g,
                       }),
+                      selected: g == group,
+                      onSelected: (selected) {
+                        if (!selected) return;
+                        setState(() {
+                          selectTrack(
+                            draftTracks[g] ??
+                                tracks.firstWhere((t) => groupOf(t) == g)['id']
+                                    as String,
+                          );
+                        });
+                      },
                     ),
                   )
                   .toList(),
             ),
+            const SizedBox(height: 14),
+            if (group == 'realtor') ...[
+              const Text(
+                '시험 차수',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: tracks
+                    .where((t) => groupOf(t) == group)
+                    .map(
+                      (t) => ChoiceChip(
+                        label: Text(t['grade'] as String),
+                        selected: t['id'] == trackId,
+                        onSelected: (selected) {
+                          if (selected) {
+                            setState(() => selectTrack(t['id'] as String));
+                          }
+                        },
+                      ),
+                    )
+                    .toList(),
+              ),
+            ] else
+              DropdownButtonFormField<String>(
+                key: ValueKey(grade),
+                menuMaxHeight: 300,
+                borderRadius: BorderRadius.circular(14),
+                initialValue: trackId,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: '직렬·과정'),
+                items: tracks
+                    .where((t) => t['grade'] == grade)
+                    .map(
+                      (t) => DropdownMenuItem(
+                        value: t['id'] as String,
+                        child: Text(t['name'] as String),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) => setState(() => selectTrack(value!)),
+              ),
+            if (group != 'realtor') ...[
+              const SizedBox(height: 18),
+              const Text('시행처', style: TextStyle(fontWeight: FontWeight.w700)),
+              Wrap(
+                spacing: 8,
+                children: allowed
+                    .map(
+                      (s) => FilterChip(
+                        label: Text(sourceLabelV2(s)),
+                        selected: sources.contains(s),
+                        onSelected: (selected) => setState(() {
+                          selected ? sources.add(s) : sources.remove(s);
+                        }),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
             const SizedBox(height: 14),
             Text(
               '현재 수록 ${included.length}권 · ${included.fold<int>(0, (n, p) => n + p.questions.length)}문항',
