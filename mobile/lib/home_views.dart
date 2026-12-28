@@ -1101,15 +1101,29 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
   late String trackId;
   late Set<String> sources;
   final Map<String, String> draftTracks = {};
+  final Map<String, Set<String>> draftSources = {};
   List<Map<String, dynamic>> get tracks => widget.controller.bank.tracks;
   Map<String, dynamic> get track =>
       tracks.firstWhere((t) => t['id'] == trackId);
-  String groupOf(Map<String, dynamic> item) =>
-      item['programId'] == 'realtor' ? 'realtor' : item['grade'] as String;
+  String groupOf(Map<String, dynamic> item) {
+    if (item['programId'] == 'realtor') return 'realtor';
+    if (item['grade'] == '9급' || item['grade'] == '국가직 7급') {
+      return 'civil-service';
+    }
+    return item['grade'] as String;
+  }
+
+  String gradeKey(String grade) => 'civil-service:$grade';
   void selectTrack(String id) {
+    draftSources[trackId] = sources.toSet();
     trackId = id;
     draftTracks[groupOf(track)] = id;
-    sources = allowed.toSet();
+    if (groupOf(track) == 'civil-service') {
+      draftTracks[gradeKey(track['grade'] as String)] = id;
+    }
+    sources = (draftSources[id] ?? allowed.toSet())
+        .where(allowed.contains)
+        .toSet();
   }
 
   List<String> get allowed => track['source'] is String
@@ -1129,6 +1143,9 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
             .toSet();
     if (sources.isEmpty) sources = allowed.toSet();
     draftTracks[groupOf(track)] = trackId;
+    if (groupOf(track) == 'civil-service') {
+      draftTracks[gradeKey(track['grade'] as String)] = trackId;
+    }
   }
 
   @override
@@ -1175,8 +1192,7 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
                   .map(
                     (g) => ChoiceChip(
                       label: Text(switch (g) {
-                        '9급' => '공무원 9급',
-                        '국가직 7급' => '공무원 국가직 7급',
+                        'civil-service' => '공무원',
                         '한능검' => '한국사능력검정시험',
                         'realtor' => '공인중개사',
                         _ => g,
@@ -1197,6 +1213,47 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
                   .toList(),
             ),
             const SizedBox(height: 14),
+            if (group == 'civil-service') ...[
+              const Text('급수', style: TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: ['국가직 7급', '9급']
+                    .where((g) => tracks.any((t) => t['grade'] == g))
+                    .map(
+                      (g) => ChoiceChip(
+                        label: Text(g == '국가직 7급' ? '7급' : g),
+                        selected: g == grade,
+                        onSelected: (selected) {
+                          if (!selected) return;
+                          final choices = tracks.where((t) => t['grade'] == g);
+                          final sameJob = choices.where(
+                            (t) => t['name'] == track['name'],
+                          );
+                          setState(
+                            () => selectTrack(
+                              draftTracks[gradeKey(g)] ??
+                                  (sameJob.isNotEmpty
+                                          ? sameJob.first
+                                          : choices.first)['id']
+                                      as String,
+                            ),
+                          );
+                        },
+                      ),
+                    )
+                    .toList(),
+              ),
+              if (grade == '국가직 7급') ...[
+                const SizedBox(height: 8),
+                const Text(
+                  '7급은 현재 국가직 자료를 제공합니다.',
+                  style: TextStyle(color: Colors.black54),
+                ),
+              ],
+              const SizedBox(height: 14),
+            ],
             if (group == 'realtor') ...[
               const Text(
                 '시험 차수',
@@ -1228,7 +1285,9 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
                 borderRadius: BorderRadius.circular(14),
                 initialValue: trackId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: '직렬·과정'),
+                decoration: InputDecoration(
+                  labelText: group == 'civil-service' ? '직렬' : '과정',
+                ),
                 items: tracks
                     .where((t) => t['grade'] == grade)
                     .map(

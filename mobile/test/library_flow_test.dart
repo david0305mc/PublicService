@@ -68,11 +68,15 @@ void main() {
       await tester.tap(find.text('9급 일반토목').first);
       await tester.pumpAndSettle();
       expect(find.text('시험 구분'), findsOneWidget);
-      expect(find.byType(ChoiceChip), findsNWidgets(4));
+      expect(find.widgetWithText(ChoiceChip, '공무원'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, '7급'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, '9급'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, '공무원 9급'), findsNothing);
+      expect(find.widgetWithText(ChoiceChip, '공무원 국가직 7급'), findsNothing);
       expect(find.widgetWithText(ChoiceChip, '공인중개사 1차'), findsNothing);
       expect(find.widgetWithText(ChoiceChip, '공인중개사 2차'), findsNothing);
       expect(find.text('시험 차수'), findsNothing);
-      for (final label in ['공인중개사', '한국사능력검정시험', '공무원 국가직 7급']) {
+      for (final label in ['공인중개사', '한국사능력검정시험', '공무원']) {
         final choice = find.widgetWithText(ChoiceChip, label);
         await tester.ensureVisible(choice);
         await tester.pumpAndSettle();
@@ -94,7 +98,7 @@ void main() {
       await tester.tap(stage2);
       await tester.pumpAndSettle();
       // Switching the parent exam preserves its selected stage in this draft.
-      await tester.tap(find.widgetWithText(ChoiceChip, '공무원 9급'));
+      await tester.tap(find.widgetWithText(ChoiceChip, '공무원'));
       await tester.pumpAndSettle();
       await tester.tap(realtor);
       await tester.pumpAndSettle();
