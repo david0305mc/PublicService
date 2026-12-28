@@ -31,6 +31,7 @@ REVIEW_FILES = [
     'mobile/content/reviews/2023-stage1-a-review.json',
     'mobile/content/reviews/2023-stage2-session1-a-review.json',
     'mobile/content/reviews/2023-stage2-session2-a-review.json',
+    'mobile/content/reviews/2024-stage1-a-review.json',
 ]
 
 def paper_size(review):
