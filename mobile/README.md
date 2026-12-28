@@ -1,6 +1,6 @@
 # 스마트 기출 Flutter 앱
 
-앱 우상단 후원 페이지와 Google Play 일회성 후원 상품 `support_usd_1` 연결 코드를 추가했다. 미국 기준 가격은 USD 1.00으로 등록할 예정이며 앱에서는 스토어의 현지 가격을 표시한다. Play Console에 판매자 계정 설정 안내가 표시되어 실제 상품 등록·활성화와 기기 결제 검증은 미완료다. [상품 설정 및 남은 작업](SUPPORT_SETUP.md)을 참고한다. 기존 APK는 유지한다.
+앱 `0.3.2 (5)`를 기존 키로 서명해 Google Play 내부 테스트에 게시했다. 후원 상품 `support_usd_1`과 구매 옵션 `support-once`를 활성화했으며 사용자 지정으로 대한민국에서만 판매한다. 1달러를 기준으로 Google Play가 계산한 한국 가격은1,300원이며 앱은 스토어의 현지 가격을 표시한다. 실제 기기 결제 검증은 남아 있다. [상품·배포 결과](SUPPORT_SETUP.md)를 참고한다. 공개 다운로드 APK와 웹은 유지한다.
 
 2026-12-28 현재 앱 `mobile-d6b3c84db612a82a2074` · 공식6,257+예제36=6,293문항 · 이미지457개/7,168,714B. 2021년 국가직 응용역학 나책형19/20을 앱 전용으로 추가했다. 기존6,274문항과 채점 원장은 그대로 보존했다. 7번은 공식②를 보존하되 정지마찰의 한계평형 가정 확인 전 보류한다. 2025년 공인중개사200/200 및 기존 보류2문항 상태를 유지한다. 전문감수·현행 전체·실기기 검증은 미완료이며 APK와 웹은 변경하지 않는다.
 
@@ -101,9 +101,11 @@ flutter build ios --simulator --debug --no-codesign
 
 ## 로컬 서명 APK 및 향후 스토어 제출 참고
 
+후원 결제를 포함하는 `0.3.2+5`의 내부 테스트용 AAB는 기존 업로드 키로 빌드한다. 현재 Android 검사 도구는 Java 21 런타임이 필요하다. Java 17에서는 결제 플러그인의 lint 검사 중 `List.removeLast()` 오류가 발생하므로 이 빌드는 `JAVA_HOME`과 PATH를 JDK21로 지정한다. 앱의 Java/Kotlin 타깃은17을 유지하며 검사 항목을 비활성화하지 않는다. 미커밋 사용자 편집을 제외한 독립 소스의 Flutter150개 테스트를 통과했다.
+
 무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 기존 APK에는 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. Android Google SDK 연결은 앱 소스에만 반영했으며 APK를 새로 만들지 않았습니다. 기본 런처 아이콘은 임시이므로 정식 공개 전 별도 확정이 필요합니다.
 
-macOS에서는 저장소 루트에서 Flutter SDK를 PATH에 넣고 JDK 17의 `JAVA_HOME`, Android SDK 경로를 설정한 뒤 실행합니다.
+macOS에서는 저장소 루트에서 Flutter SDK를 PATH에 넣고 JDK 21의 `JAVA_HOME`, Android SDK 경로를 설정한 뒤 실행합니다.
 
 ```sh
 npm run mobile:content
