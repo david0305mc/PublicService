@@ -1000,6 +1000,41 @@ class _HomeState extends State<Home> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
+              '개인정보 보호',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              '개인정보 처리와 학습 기록 보관·삭제 방법을 확인할 수 있어요. 현재 방침은 출시 전 초안이며, 온라인에서 열립니다.',
+              style: TextStyle(height: 1.7),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () async {
+                try {
+                  await openSource(
+                    'https://david0305mc.github.io/smart-gichul-privacy/',
+                  );
+                } catch (_) {
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('개인정보처리방침을 열지 못했습니다. 잠시 후 다시 시도해 주세요.'),
+                    ),
+                  );
+                }
+              },
+              icon: const Icon(Icons.privacy_tip_outlined),
+              label: const Text('개인정보처리방침'),
+            ),
+          ],
+        ),
+      ),
+      panel(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
               '자료 안내',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
