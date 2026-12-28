@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  test('2024 realty restores forty practice answers independently and keeps partial timed paper locked', () async {
+  test('2024 realty restores forty practice answers independently and opens the complete timed paper', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage1', ['realtor-stage1']);
@@ -45,18 +45,18 @@ void main() {
     final current = exams.singleWhere(
       (e) => e.questions.first.id.startsWith('realtor-35-stage1-A-'),
     );
-    expect(current.questions, hasLength(40));
+    expect(current.questions, hasLength(80));
     expect(current.expected, 80);
     expect(current.minutes, 100);
-    expect(current.available, false);
-    await expectLater(restored.startMock(current), throwsStateError);
-    expect(restored.activeMock, isNull);
+    expect(current.available, true);
+    await restored.startMock(current);
+    expect(restored.activeMock, isNotNull);
+    await restored.pauseMock();
     final complete = exams.singleWhere(
       (e) => e.questions.first.id.startsWith('realtor-34-stage1-A-'),
     );
     expect(complete.available, true);
     expect(complete.questions, hasLength(80));
-    await restored.startMock(complete);
     expect(restored.activeMock, isNotNull);
   });
   testWidgets(

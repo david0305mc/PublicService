@@ -23,54 +23,19 @@
     3,
     4,
     5,
-    6
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
   ],
-  "fullPaperReviewed": false,
+  "fullPaperReviewed": true,
   "professionalReviewComplete": false,
   "currentLawFullyReviewed": false,
-  "pendingOriginalNumbers": [
-    41,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
-    69,
-    70,
-    71,
-    72,
-    73,
-    74,
-    75,
-    76,
-    77,
-    78,
-    79,
-    80
-  ],
-  "pendingReason": "2024년 학개론40/40 자체검토 수록. 민법41~80번은 아직 수록 전이다. 전문감수·현행 전체·실기기 검증은 미완료.",
+  "pendingOriginalNumbers": [],
+  "pendingReason": "",
   "pendingDetails": {},
   "questions": [
     {
@@ -2804,6 +2769,3711 @@
       "transcriptionSelfChecked": true,
       "choiceAnalysisSelfChecked": true,
       "explanationSelfChecked": true
+    },
+    {
+      "number": 41,
+      "page": 7,
+      "bounds": [
+        12,
+        104.80088806152344,
+        359.0,
+        318.6039733886719
+      ],
+      "prompt": "반사회 질서의 법률 행위에 해당하는 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "법령에서 정한 한도를 초과하는 부동산 중개 수수료 약정",
+        "강제 집행을 면할 목적으로 허위의 근저당권을 설정하는 행위",
+        "다수의 보험 계약을 통해 보험금을 부정 취득할 목적으로 체결한 보험 계약",
+        "반사회적 행위에 의하여 조성된 비자금을 소극적으로 은닉하기 위한 임치 계약",
+        "양도 소득세를 회피할 목적으로 실제 거래 가액보다 낮은 금액을 대금으로 기재한 매매 계약"
+      ],
+      "answer": 3,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "법정 한도 초과 중개보수 약정은 강행규정 위반으로 초과부분이 무효인 문제다. 이를 곧 반사회질서행위로 분류하지 않는다.",
+        "집행면탈 목적의 가장 근저당권은 통정허위표시의 무효 문제다.",
+        "다수의 보험계약으로 보험금을 부정취득할 목적으로 체결한 보험계약은 민법 제103조에 반하여 무효다.",
+        "비자금의 소극적 은닉을 위한 임치 자체만으로 반사회질서행위가 되는 것은 아니다.",
+        "양도세 회피를 위한 낮은 대금 기재만으로 매매계약 자체가 반사회질서행위가 되지는 않는다."
+      ],
+      "explanation": "다수의 보험계약으로 보험금을 부정취득할 목적으로 체결한 보험계약은 민법 제103조에 반하여 무효다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "103",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010300&efYd=20241026&mode=11",
+          "sha256": "7f3affa41a10aae393cf6b4c4c6139d9805599aca8683c909a94de36cc197e29",
+          "rawFile": "data/staging/law-review/7f3affa41a10aae393cf6b4c4c6139d9805599aca8683c909a94de36cc197e29.html",
+          "textFile": "data/staging/law-review/7f3affa41a10aae393cf6b4c4c6139d9805599aca8683c909a94de36cc197e29.txt"
+        },
+        {
+          "law": "민법",
+          "article": "108",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010800&efYd=20241026&mode=11",
+          "sha256": "6beae97481551f09ee3f7c6a52058d185fdcb68ab301cbd4edcc247d542285a4",
+          "rawFile": "data/staging/law-review/6beae97481551f09ee3f7c6a52058d185fdcb68ab301cbd4edcc247d542285a4.html",
+          "textFile": "data/staging/law-review/6beae97481551f09ee3f7c6a52058d185fdcb68ab301cbd4edcc247d542285a4.txt"
+        },
+        {
+          "law": "[대법원 2005. 7. 28. 선고 2005다23858 판결]",
+          "caseNumber": "2005다23858",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2005-07-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2005%EB%8B%A423858&mode=0",
+          "sha256": "d6cc139f05f81b2d074ee6cbb0ded11ddc6cbf9adebd9d82b3f86c1213639b31",
+          "rawFile": "data/staging/law-review/d6cc139f05f81b2d074ee6cbb0ded11ddc6cbf9adebd9d82b3f86c1213639b31.html",
+          "textFile": "data/staging/law-review/d6cc139f05f81b2d074ee6cbb0ded11ddc6cbf9adebd9d82b3f86c1213639b31.txt"
+        },
+        {
+          "law": "[대법원 2001. 4. 10. 선고 2000다49343 판결]",
+          "caseNumber": "2000다49343",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2001-04-10",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A449343&mode=0",
+          "sha256": "0aa6aa49ddbdb82e163b9c1a86895d2e665a4b9041a6b32afcc0761e172044fc",
+          "rawFile": "data/staging/law-review/0aa6aa49ddbdb82e163b9c1a86895d2e665a4b9041a6b32afcc0761e172044fc.html",
+          "textFile": "data/staging/law-review/0aa6aa49ddbdb82e163b9c1a86895d2e665a4b9041a6b32afcc0761e172044fc.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제103조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제108조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2005. 7. 28. 선고 2005다23858 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2005%EB%8B%A423858&mode=0"
+        },
+        {
+          "title": "[대법원 2001. 4. 10. 선고 2000다49343 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A449343&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 42,
+      "page": 7,
+      "bounds": [
+        12,
+        318.6039733886719,
+        359.0,
+        565.982421875
+      ],
+      "prompt": "甲은 강제 집행을 피하기 위해 자신의 X 부동산을 乙에게 가장 매도하여 소유권 이전 등기를 해 주었는데, 乙이 이를 丙에게 매도하고 소유권 이전 등기를 해 주었다. 다음 설명 중 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲과 乙 사이의 계약은 무효이다.",
+        "甲과 乙 사이의 계약은 채권자 취소권의 대상이 될 수 있다.",
+        "丙이 선의인 경우, 선의에 대한 과실의 유무를 묻지 않고 丙이 소유권을 취득한다.",
+        "丙이 악의라는 사실에 관한 증명 책임은 허위표시의 무효를 주장하는 자에게 있다.",
+        "만약 악의의 丙이 선의의 丁에게 X 부동산을 매도하고 소유권 이전 등기를 해 주더라도 丁은 소유권을 취득하지 못한다."
+      ],
+      "answer": 5,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "甲·乙의 가장매매는 당사자 사이에서 무효다.",
+        "통정허위표시로 무효인 행위도 채권자취소권의 대상이 될 수 있다.",
+        "선의의 제3자는 과실 유무를 묻지 않고 보호된다.",
+        "선의는 추정되므로 제3자의 악의는 허위표시의 무효를 주장하는 쪽이 증명한다.",
+        "악의의丙에게서 취득해도 선의의 전득자丁은 보호된다. 丁이 소유권을 취득하지 못한다는 설명이 틀렸다."
+      ],
+      "explanation": "악의의丙에게서 취득해도 선의의 전득자丁은 보호된다. 丁이 소유권을 취득하지 못한다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "108",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010800&efYd=20241026&mode=11",
+          "sha256": "6beae97481551f09ee3f7c6a52058d185fdcb68ab301cbd4edcc247d542285a4",
+          "rawFile": "data/staging/law-review/6beae97481551f09ee3f7c6a52058d185fdcb68ab301cbd4edcc247d542285a4.html",
+          "textFile": "data/staging/law-review/6beae97481551f09ee3f7c6a52058d185fdcb68ab301cbd4edcc247d542285a4.txt"
+        },
+        {
+          "law": "민법",
+          "article": "406",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=040600&efYd=20241026&mode=11",
+          "sha256": "c808d2336298da6ff2d2e260128592a7d5cd0f82bc225e2e2a38024e3bb7343e",
+          "rawFile": "data/staging/law-review/c808d2336298da6ff2d2e260128592a7d5cd0f82bc225e2e2a38024e3bb7343e.html",
+          "textFile": "data/staging/law-review/c808d2336298da6ff2d2e260128592a7d5cd0f82bc225e2e2a38024e3bb7343e.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제108조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제406조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=040600&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 43,
+      "page": 7,
+      "bounds": [
+        12,
+        565.982421875,
+        359.0,
+        824.0330200195312
+      ],
+      "prompt": "착오로 인한 의사 표시에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 착오로 인한 의사 표시의 취소는 선의의 제3자에게 대항하지 못한다.\n\nㄴ. 의사 표시의 상대방이 의사 표시자의 착오를 알고 이용한 경우, 착오가 중대한 과실로 인한 것이라도 의사 표시자는 의사 표시를 취소할 수 있다.\n\nㄷ. X 토지를 계약의 목적물로 삼은 당사자가 모두 지번에 착오를 일으켜 계약서에 목적물을 Y 토지로 표시한 경우, 착오를 이유로 의사 표시를 취소할 수 있다.",
+      "options": [
+        "ㄱ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "answer": 3,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "ㄱ은 옳지만 ㄴ도 옳다.",
+        "당사자 모두 X토지를 의도한 표시상의 오기는 X토지 매매로 해석한다. ㄷ이 틀렸다.",
+        "착오취소는 선의의 제3자에게 대항하지 못한다. 상대방이 착오를 알고 이용했다면 표의자에게 중대한 과실이 있어도 취소할 수 있어 ㄱ·ㄴ이 옳다.",
+        "ㄷ은 계약해석으로 해결할 표시상의 오기다.",
+        "ㄷ이 포함되어 틀렸다."
+      ],
+      "explanation": "착오취소는 선의의 제3자에게 대항하지 못한다. 상대방이 착오를 알고 이용했다면 표의자에게 중대한 과실이 있어도 취소할 수 있어 ㄱ·ㄴ이 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "109",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010900&efYd=20241026&mode=11",
+          "sha256": "61997aa8c6d990ccba7c8baa876c92073012db1631840ede061d550c35bb87da",
+          "rawFile": "data/staging/law-review/61997aa8c6d990ccba7c8baa876c92073012db1631840ede061d550c35bb87da.html",
+          "textFile": "data/staging/law-review/61997aa8c6d990ccba7c8baa876c92073012db1631840ede061d550c35bb87da.txt"
+        },
+        {
+          "law": "[대법원 2014. 11. 27. 선고 2013다49794 판결]",
+          "caseNumber": "2013다49794",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2014-11-27",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2013%EB%8B%A449794&mode=0",
+          "sha256": "a34e34de9bafedc125372f94cb778b240cec348d6fc702bb18c738451936eb8a",
+          "rawFile": "data/staging/law-review/a34e34de9bafedc125372f94cb778b240cec348d6fc702bb18c738451936eb8a.html",
+          "textFile": "data/staging/law-review/a34e34de9bafedc125372f94cb778b240cec348d6fc702bb18c738451936eb8a.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제109조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2014. 11. 27. 선고 2013다49794 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2013%EB%8B%A449794&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 44,
+      "page": 7,
+      "bounds": [
+        12,
+        824.0330200195312,
+        359.0,
+        995.0
+      ],
+      "prompt": "사기 ㆍ강박에 의한 의사 표시에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 아파트 분양자가 아파트 단지 인근에 대규모 공동묘지가 조성된 사실을 알면서 수 분양자에게 고지하지 않은 경우, 이는 기망 행위에 해당한다.\n\nㄴ. 교환 계약의 당사자가 목적물의 시가를 묵비한 것은 원칙적으로 기망 행위에 해당한다.\n\nㄷ. ‘제3자의 강박’에 의한 의사 표시에서 상대방의 대리인은 제3자에 포함되지 않는다.",
+      "options": [
+        "ㄱ",
+        "ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "answer": 3,
+      "continuationBounds": [
+        {
+          "page": 7,
+          "bounds": [
+            368.0,
+            0,
+            716.0,
+            85.85479736328125
+          ]
+        }
+      ],
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "ㄱ은 옳고 ㄷ도 옳다.",
+        "교환 당사자가 원칙적으로 목적물 시가를 고지할 의무를 지는 것은 아니다. ㄴ이 틀렸다.",
+        "분양자가 아는 인근 대규모 공동묘지의 미고지는 고지의무 위반에 따른 기망에 해당한다. 상대방 대리인은 제3자의 강박에서 말하는 제3자가 아니므로 ㄱ·ㄷ이 옳다.",
+        "ㄴ은 시가를 묵비했다는 사정만으로 원칙적 기망이라 하여 틀렸다.",
+        "ㄴ이 포함되어 틀렸다."
+      ],
+      "explanation": "분양자가 아는 인근 대규모 공동묘지의 미고지는 고지의무 위반에 따른 기망에 해당한다. 상대방 대리인은 제3자의 강박에서 말하는 제3자가 아니므로 ㄱ·ㄷ이 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "110",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011000&efYd=20241026&mode=11",
+          "sha256": "61f4db09b4136c5bb4f0845856de6918b54a554269b29a7db3524e471f8edcfd",
+          "rawFile": "data/staging/law-review/61f4db09b4136c5bb4f0845856de6918b54a554269b29a7db3524e471f8edcfd.html",
+          "textFile": "data/staging/law-review/61f4db09b4136c5bb4f0845856de6918b54a554269b29a7db3524e471f8edcfd.txt"
+        },
+        {
+          "law": "[대법원 2007. 6. 1. 선고 2005다5812, 5829, 5836 판결]",
+          "caseNumber": "2005다5812, 5829, 5836",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2007-06-01",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2005%EB%8B%A45812%2C5829%2C5836&mode=0",
+          "sha256": "92d286c135831639df47d3517ad0f9326f6dacd9b82ec1155ae3318a062e4513",
+          "rawFile": "data/staging/law-review/92d286c135831639df47d3517ad0f9326f6dacd9b82ec1155ae3318a062e4513.html",
+          "textFile": "data/staging/law-review/92d286c135831639df47d3517ad0f9326f6dacd9b82ec1155ae3318a062e4513.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제110조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2007. 6. 1. 선고 2005다5812, 5829, 5836 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2005%EB%8B%A45812%2C5829%2C5836&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 45,
+      "page": 7,
+      "bounds": [
+        368.0,
+        85.85479736328125,
+        716.0,
+        312.48846435546875
+      ],
+      "prompt": "의사 표시의 취소에 관한 설명으로 옳은 것을 모두 고른 것은?\n\nㄱ. 취소권은 추인할 수 있는 날로부터 10년이 경과하더라도 행사할 수 있다.\n\nㄴ. 강박에 의한 의사 표시를 한 자는 강박 상태를 벗어나기 전에도 이를 취소할 수 있다.\n\nㄷ. 취소할 수 있는 법률 행위의 상대방이 확정되었더라도 상대방이 그 법률 행위로부터 취득한 권리를 제3자에게 양도하였다면 취소의 의사 표시는 그 제3자에게 해야한다.",
+      "options": [
+        "ㄱ",
+        "ㄴ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ"
+      ],
+      "answer": 2,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "취소권은 추인할 수 있는 날부터3년, 법률행위일부터10년의 제척기간에 걸린다. ㄱ이 틀렸다.",
+        "강박이 계속되는 동안에도 취소권을 행사할 수 있다. 권리양수인에게 취소해야 한다는 ㄷ은 틀려 ㄴ만 옳다.",
+        "상대방이 확정되어 있으면 원래의 상대방에게 취소 의사표시를 한다.",
+        "ㄱ의10년 기산점과 행사 가능 주장이 틀렸다.",
+        "ㄷ은 취소의 상대방을 권리양수인으로 잘못 정했다."
+      ],
+      "explanation": "강박이 계속되는 동안에도 취소권을 행사할 수 있다. 권리양수인에게 취소해야 한다는 ㄷ은 틀려 ㄴ만 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "140",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014000&efYd=20241026&mode=11",
+          "sha256": "e63e8a585ed5d6e8d0b78b4ecf451c8c59a29eaf493c301f16edc5119ad29d02",
+          "rawFile": "data/staging/law-review/e63e8a585ed5d6e8d0b78b4ecf451c8c59a29eaf493c301f16edc5119ad29d02.html",
+          "textFile": "data/staging/law-review/e63e8a585ed5d6e8d0b78b4ecf451c8c59a29eaf493c301f16edc5119ad29d02.txt"
+        },
+        {
+          "law": "민법",
+          "article": "142",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014200&efYd=20241026&mode=11",
+          "sha256": "7d8ec102891092d0dbe574dcb656b616abcf77a48171218b045ae4114bce95a2",
+          "rawFile": "data/staging/law-review/7d8ec102891092d0dbe574dcb656b616abcf77a48171218b045ae4114bce95a2.html",
+          "textFile": "data/staging/law-review/7d8ec102891092d0dbe574dcb656b616abcf77a48171218b045ae4114bce95a2.txt"
+        },
+        {
+          "law": "민법",
+          "article": "144",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014400&efYd=20241026&mode=11",
+          "sha256": "d989ed05ef2f2e8afe6ca40ef12a3023c2cb67ad8f1ba1e258bceac4c7456d48",
+          "rawFile": "data/staging/law-review/d989ed05ef2f2e8afe6ca40ef12a3023c2cb67ad8f1ba1e258bceac4c7456d48.html",
+          "textFile": "data/staging/law-review/d989ed05ef2f2e8afe6ca40ef12a3023c2cb67ad8f1ba1e258bceac4c7456d48.txt"
+        },
+        {
+          "law": "민법",
+          "article": "146",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014600&efYd=20241026&mode=11",
+          "sha256": "f31ed6fc5f73814ed6b4c8c6348aaa607c4268652f64d78eb21e9022ba84070d",
+          "rawFile": "data/staging/law-review/f31ed6fc5f73814ed6b4c8c6348aaa607c4268652f64d78eb21e9022ba84070d.html",
+          "textFile": "data/staging/law-review/f31ed6fc5f73814ed6b4c8c6348aaa607c4268652f64d78eb21e9022ba84070d.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제140조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제142조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제144조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제146조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014600&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 46,
+      "page": 7,
+      "bounds": [
+        368.0,
+        312.48846435546875,
+        716.0,
+        584.5687866210938
+      ],
+      "prompt": "甲의 乙에 대한 의사 표시에 관한 설명으로 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲이 부동산 매수 청약의 의사 표시를 발송한 후 사망하였다면 그 효력은 발생하지 않는다.",
+        "乙이 의사 표시를 받은 때에 제한 능력자이더라도 甲은 원칙적으로 그 의사 표시의 효력을 주장할 수 있다.",
+        "甲의 의사 표시가 乙에게 도달되었다고 보기 위해서는 乙이 그 내용을 알았을 것을 요한다.",
+        "甲의 의사 표시가 등기 우편의 방법으로 발송된 경우, 상당한 기간 내에 도달되었다고 추정할 수 없다.",
+        "乙이 정당한 사유 없이 계약 해지 통지의 수령을 거절한 경우, 乙이 그 통지의 내용을 알 수 있는 객관적 상태에 놓여 있는 때에 의사 표시의 효력이 생긴다."
+      ],
+      "answer": 5,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "발신 후 표의자가 사망해도 의사표시의 효력에는 영향을 미치지 않는다.",
+        "수령 당시 제한능력자에게는 원칙적으로 의사표시로 대항하지 못한다. 법정대리인이 도달을 안 경우는 예외다.",
+        "도달은 내용을 알 수 있는 객관적 상태를 뜻하며 실제로 읽었을 필요는 없다.",
+        "등기우편은 특별한 사정이 없으면 상당한 기간 내 도달한 것으로 추정할 수 있다.",
+        "정당한 이유 없이 수령을 거절해도 내용을 알 수 있는 객관적 상태에 이르면 도달하여 효력이 생긴다."
+      ],
+      "explanation": "정당한 이유 없이 수령을 거절해도 내용을 알 수 있는 객관적 상태에 이르면 도달하여 효력이 생긴다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "111",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011100&efYd=20241026&mode=11",
+          "sha256": "d8a398f63bdc1448f1245c517774fffda8ad4186f2fbcbacae9f967fb0f44d5f",
+          "rawFile": "data/staging/law-review/d8a398f63bdc1448f1245c517774fffda8ad4186f2fbcbacae9f967fb0f44d5f.html",
+          "textFile": "data/staging/law-review/d8a398f63bdc1448f1245c517774fffda8ad4186f2fbcbacae9f967fb0f44d5f.txt"
+        },
+        {
+          "law": "민법",
+          "article": "112",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011200&efYd=20241026&mode=11",
+          "sha256": "96f3239444b4e12add5bfcf4167257cb388ccc9ba7d924d61789e849d8b05d46",
+          "rawFile": "data/staging/law-review/96f3239444b4e12add5bfcf4167257cb388ccc9ba7d924d61789e849d8b05d46.html",
+          "textFile": "data/staging/law-review/96f3239444b4e12add5bfcf4167257cb388ccc9ba7d924d61789e849d8b05d46.txt"
+        },
+        {
+          "law": "[대법원 1997. 2. 25. 선고 96다38322 판결]",
+          "caseNumber": "96다38322",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "1997-02-25",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=96%EB%8B%A438322&mode=0",
+          "sha256": "9811ca0c6cc8952b102633ab159489297b32b6b6c263665d19855dd0e600cbbb",
+          "rawFile": "data/staging/law-review/9811ca0c6cc8952b102633ab159489297b32b6b6c263665d19855dd0e600cbbb.html",
+          "textFile": "data/staging/law-review/9811ca0c6cc8952b102633ab159489297b32b6b6c263665d19855dd0e600cbbb.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제111조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제112조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 1997. 2. 25. 선고 96다38322 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=96%EB%8B%A438322&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 47,
+      "page": 7,
+      "bounds": [
+        368.0,
+        584.5687866210938,
+        716.0,
+        995.0
+      ],
+      "prompt": "계약의 무권대리에 관한 설명으로 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "본인이 추인하면 특별한 사정이 없는 한 그 때부터 계약의 효력이 생긴다.",
+        "본인의 추인의 의사 표시는 무권대리 행위로 인한 권리의 승계인에 대하여는 할 수 없다.",
+        "계약 당시 무권 대리 행위임을 알았던 상대방은 본인의 추인이 있을 때까지 의사 표시를 철회할 수 있다.",
+        "무권대리의 상대방은 상당한 기간을 정하여 본인에게 추인 여부의 확답을 최고할 수 있고, 본인이 그 기간 내에 확답을 발하지 않으면 추인한 것으로 본다.",
+        "본인이 무권대리 행위를 안 후 그 것이 자기에게 효력이 없다고 이의를 제기하지 않고 이를 장시간 방치한 사실만으로는 추인하였다고 볼 수 없다."
+      ],
+      "answer": 5,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "추인은 특별한 의사표시가 없으면 계약 시로 소급하여 효력이 생긴다.",
+        "무권대리행위로 인한 권리의 승계인에게도 추인할 수 있다.",
+        "계약 당시 무권대리임을 안 상대방은 철회하지 못한다.",
+        "상당기간 내 확답을 발하지 않으면 추인한 것이 아니라 추인을 거절한 것으로 본다.",
+        "무권대리행위를 안 뒤 장기간 이의를 제기하지 않았다는 사정만으로 추인을 인정할 수 없다."
+      ],
+      "explanation": "무권대리행위를 안 뒤 장기간 이의를 제기하지 않았다는 사정만으로 추인을 인정할 수 없다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "130",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013000&efYd=20241026&mode=11",
+          "sha256": "2eaf843e5c60b7f4228e20d635b280ed7e492d17425c36b8387a2b99b94212c9",
+          "rawFile": "data/staging/law-review/2eaf843e5c60b7f4228e20d635b280ed7e492d17425c36b8387a2b99b94212c9.html",
+          "textFile": "data/staging/law-review/2eaf843e5c60b7f4228e20d635b280ed7e492d17425c36b8387a2b99b94212c9.txt"
+        },
+        {
+          "law": "민법",
+          "article": "131",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013100&efYd=20241026&mode=11",
+          "sha256": "6abc6a0152e4d1d561549f5dffdc1183cc6fedcb4ed08550b6e368dc39514466",
+          "rawFile": "data/staging/law-review/6abc6a0152e4d1d561549f5dffdc1183cc6fedcb4ed08550b6e368dc39514466.html",
+          "textFile": "data/staging/law-review/6abc6a0152e4d1d561549f5dffdc1183cc6fedcb4ed08550b6e368dc39514466.txt"
+        },
+        {
+          "law": "민법",
+          "article": "132",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013200&efYd=20241026&mode=11",
+          "sha256": "7d5b9c9b133401df6658eb676fb74441309bbc5268c5f97adb4230bd0d580fd2",
+          "rawFile": "data/staging/law-review/7d5b9c9b133401df6658eb676fb74441309bbc5268c5f97adb4230bd0d580fd2.html",
+          "textFile": "data/staging/law-review/7d5b9c9b133401df6658eb676fb74441309bbc5268c5f97adb4230bd0d580fd2.txt"
+        },
+        {
+          "law": "민법",
+          "article": "133",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013300&efYd=20241026&mode=11",
+          "sha256": "5d68853a61ca821a54d9f6ac1c9a3bd9dd6c303e217257beccec586f3206c6f5",
+          "rawFile": "data/staging/law-review/5d68853a61ca821a54d9f6ac1c9a3bd9dd6c303e217257beccec586f3206c6f5.html",
+          "textFile": "data/staging/law-review/5d68853a61ca821a54d9f6ac1c9a3bd9dd6c303e217257beccec586f3206c6f5.txt"
+        },
+        {
+          "law": "민법",
+          "article": "134",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013400&efYd=20241026&mode=11",
+          "sha256": "bb69f87b67ac3e7fb0f319895db8d272bb3ac84e94ceda5f064457e0941992b9",
+          "rawFile": "data/staging/law-review/bb69f87b67ac3e7fb0f319895db8d272bb3ac84e94ceda5f064457e0941992b9.html",
+          "textFile": "data/staging/law-review/bb69f87b67ac3e7fb0f319895db8d272bb3ac84e94ceda5f064457e0941992b9.txt"
+        },
+        {
+          "law": "[대법원 2017. 6. 29. 선고 2017다213838 판결]",
+          "caseNumber": "2017다213838",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2017-06-29",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=185260",
+          "sha256": "1326e8eb0e48cc8f53160916c08a09540219069ca7cdd7ab6d65e57c47dec2d2",
+          "rawFile": "data/staging/law-review/1326e8eb0e48cc8f53160916c08a09540219069ca7cdd7ab6d65e57c47dec2d2.html",
+          "textFile": "data/staging/law-review/1326e8eb0e48cc8f53160916c08a09540219069ca7cdd7ab6d65e57c47dec2d2.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제130조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제131조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제132조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제133조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제134조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=013400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2017. 6. 29. 선고 2017다213838 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=185260"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 48,
+      "page": 8,
+      "bounds": [
+        12,
+        25.778881072998047,
+        359.0,
+        280.35205078125
+      ],
+      "prompt": "甲은 자신의 토지에 관한 매매 계약 체결을 위해 乙에게 대리권을 수여하였고, 乙은 甲의 대리인으로서 丙과 매매 계약을 체결하였다. 다음 설명 중 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 乙은 원칙적으로 복 대리인을 선임할 수 있다.\n\nㄴ. 乙은 특별한 사정이 없는 한 계약을 해제할 권한이 없다.\n\nㄷ. 乙이 丙에게 甲의 위임장을 제시하고 계약을 체결하면서 계약서상 매도인을 乙로 기재한 경우, 특별한 사정이 없는 한 甲에게 그 계약의 효력이 미치지 않는다.",
+      "options": [
+        "ㄴ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ"
+      ],
+      "answer": 1,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "임의대리인은 본인의 승낙이나 부득이한 사유가 있어야 복대리인을 선임한다. 매매 체결대리권에 해제권은 원칙적으로 포함되지 않아 ㄴ만 옳다.",
+        "위임장을 제시해 본인을 위한 행위임이 드러나면 계약서에 대리인을 매도인으로 적었어도 본인에게 효과가 귀속될 수 있다. ㄷ이 틀렸다.",
+        "ㄱ은 복대리인 선임의 원칙을 거꾸로 적었다.",
+        "ㄷ이 틀렸다.",
+        "ㄷ은 위임장 제시 등으로 본인을 위한 행위임이 드러난 사정을 빠뜨렸다."
+      ],
+      "explanation": "임의대리인은 본인의 승낙이나 부득이한 사유가 있어야 복대리인을 선임한다. 매매 체결대리권에 해제권은 원칙적으로 포함되지 않아 ㄴ만 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "114",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011400&efYd=20241026&mode=11",
+          "sha256": "ec3e6df729addb2b3c06d713740b75576543513273e6dbbd98680b3855c44454",
+          "rawFile": "data/staging/law-review/ec3e6df729addb2b3c06d713740b75576543513273e6dbbd98680b3855c44454.html",
+          "textFile": "data/staging/law-review/ec3e6df729addb2b3c06d713740b75576543513273e6dbbd98680b3855c44454.txt"
+        },
+        {
+          "law": "민법",
+          "article": "115",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011500&efYd=20241026&mode=11",
+          "sha256": "4febd037e52ba5a63e1d854351b31c47d0e574d034dc9b31502901b7f64ce9d0",
+          "rawFile": "data/staging/law-review/4febd037e52ba5a63e1d854351b31c47d0e574d034dc9b31502901b7f64ce9d0.html",
+          "textFile": "data/staging/law-review/4febd037e52ba5a63e1d854351b31c47d0e574d034dc9b31502901b7f64ce9d0.txt"
+        },
+        {
+          "law": "민법",
+          "article": "120",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=012000&efYd=20241026&mode=11",
+          "sha256": "f97b8222b77ae34466761d5794f4280269f6c287b9be9229027c282ee6dcd02b",
+          "rawFile": "data/staging/law-review/f97b8222b77ae34466761d5794f4280269f6c287b9be9229027c282ee6dcd02b.html",
+          "textFile": "data/staging/law-review/f97b8222b77ae34466761d5794f4280269f6c287b9be9229027c282ee6dcd02b.txt"
+        },
+        {
+          "law": "[대법원 2011. 12. 22. 선고 2011다64669 판결]",
+          "caseNumber": "primary-abuse",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2011-12-22",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=159902",
+          "sha256": "352fe1e9587f58d0add4bb14e57d5a8d617222c3e68ddc3c18f9f9e578a4183e",
+          "rawFile": "data/staging/law-review/352fe1e9587f58d0add4bb14e57d5a8d617222c3e68ddc3c18f9f9e578a4183e.html",
+          "textFile": "data/staging/law-review/352fe1e9587f58d0add4bb14e57d5a8d617222c3e68ddc3c18f9f9e578a4183e.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제114조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제115조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=011500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제120조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=012000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2011. 12. 22. 선고 2011다64669 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=159902"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 49,
+      "page": 8,
+      "bounds": [
+        12,
+        280.35205078125,
+        359.0,
+        435.6380920410156
+      ],
+      "prompt": "취소할 수 있는 법률 행위의 법정 추인 사유가 아닌 것은?",
+      "options": [
+        "혼동",
+        "경개",
+        "취소권자의 이행 청구",
+        "취소권자의 강제 집행",
+        "취소권자인 채무자의 담보 제공"
+      ],
+      "answer": 1,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "혼동은 민법 제145조가 열거한 법정추인 사유가 아니다.",
+        "경개는 법정추인 사유다.",
+        "취소권자의 이행청구는 법정추인 사유다.",
+        "취소권자의 강제집행은 법정추인 사유다.",
+        "취소권자가 채무자로서 담보를 제공하는 것은 법정추인 사유다."
+      ],
+      "explanation": "혼동은 민법 제145조가 열거한 법정추인 사유가 아니다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "145",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014500&efYd=20241026&mode=11",
+          "sha256": "53ca5d02a02d61fe64cf598b888fac81d743ea345a751c1806c24b76cd7725af",
+          "rawFile": "data/staging/law-review/53ca5d02a02d61fe64cf598b888fac81d743ea345a751c1806c24b76cd7725af.html",
+          "textFile": "data/staging/law-review/53ca5d02a02d61fe64cf598b888fac81d743ea345a751c1806c24b76cd7725af.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제145조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=014500&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 50,
+      "page": 8,
+      "bounds": [
+        12,
+        435.6380920410156,
+        359.0,
+        736.7371215820312
+      ],
+      "prompt": "법률 행위의 부관에 관한 설명으로 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "조건 의사가 있더라도 외부에 표시되지 않으면 그 것만으로는 조건이 되지 않는다.",
+        "기한 이익 상실 특약은 특별한 사정이 없는 한 정지 조건부 기한 이익 상실 특약으로 추정한다.",
+        "조건을 붙일 수 없는 법률 행위에 조건을 붙인 경우, 다른 정함이 없으면 그 법률 행위 전부가 무효로 된다.",
+        "‘정지 조건부 법률 행위에 해당한다는 사실’에 대한 증명 책임은 그 법률 행위로 인한 법률 효과의 발생을 다투는 자에게 있다.",
+        "불확정한 사실이 발생한 때를 이행 기한으로 정한 경우, 그 사실의 발생이 불가능하게 된 때에도 기한이 도래한 것으로 보아야한다."
+      ],
+      "answer": 2,
+      "unit": "민법총칙",
+      "choiceNotes": [
+        "조건의 의사는 법률행위의 내용으로 외부에 표시되어야 한다.",
+        "특별한 사정이 없으면 기한이익 상실특약은 형성권적 특약으로 추정한다. 정지조건부로 추정한다는 부분이 틀렸다.",
+        "조건을 붙일 수 없는 행위에 조건을 붙이면 다른 정함이 없는 한 행위 전체가 무효다.",
+        "정지조건부라는 사실은 그에 따른 법률효과의 발생을 다투는 자가 증명한다.",
+        "불확정 사실을 이행기로 삼으면 그 발생이 불가능하게 된 때에도 기한이 도래한 것으로 본다."
+      ],
+      "explanation": "특별한 사정이 없으면 기한이익 상실특약은 형성권적 특약으로 추정한다. 정지조건부로 추정한다는 부분이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "151",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=015100&efYd=20241026&mode=11",
+          "sha256": "1effdb62520e796ae69988f3bb0113cc128dd8cf2b339e7230fe88562fce86ef",
+          "rawFile": "data/staging/law-review/1effdb62520e796ae69988f3bb0113cc128dd8cf2b339e7230fe88562fce86ef.html",
+          "textFile": "data/staging/law-review/1effdb62520e796ae69988f3bb0113cc128dd8cf2b339e7230fe88562fce86ef.txt"
+        },
+        {
+          "law": "민법",
+          "article": "152",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=015200&efYd=20241026&mode=11",
+          "sha256": "1514e2e802762efefb2f1714675fb875430234c3f3656dfa173983e9b9c19b9c",
+          "rawFile": "data/staging/law-review/1514e2e802762efefb2f1714675fb875430234c3f3656dfa173983e9b9c19b9c.html",
+          "textFile": "data/staging/law-review/1514e2e802762efefb2f1714675fb875430234c3f3656dfa173983e9b9c19b9c.txt"
+        },
+        {
+          "law": "민법",
+          "article": "153",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=015300&efYd=20241026&mode=11",
+          "sha256": "3c8aa842b30829e284302d5eec78ff32e0d4171d1c88b67efbe2967f16bb7822",
+          "rawFile": "data/staging/law-review/3c8aa842b30829e284302d5eec78ff32e0d4171d1c88b67efbe2967f16bb7822.html",
+          "textFile": "data/staging/law-review/3c8aa842b30829e284302d5eec78ff32e0d4171d1c88b67efbe2967f16bb7822.txt"
+        },
+        {
+          "law": "[대법원 2002. 9. 4. 선고 2002다28340 판결]",
+          "caseNumber": "2002다28340",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2002-09-04",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2002%EB%8B%A428340&mode=0",
+          "sha256": "19583407a1fd90736a0f9c8750e090085cc38b845b6573086488eed043d38e13",
+          "rawFile": "data/staging/law-review/19583407a1fd90736a0f9c8750e090085cc38b845b6573086488eed043d38e13.html",
+          "textFile": "data/staging/law-review/19583407a1fd90736a0f9c8750e090085cc38b845b6573086488eed043d38e13.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제151조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=015100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제152조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=015200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제153조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=015300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2002. 9. 4. 선고 2002다28340 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2002%EB%8B%A428340&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 51,
+      "page": 8,
+      "bounds": [
+        12,
+        736.7371215820312,
+        359.0,
+        995.0
+      ],
+      "prompt": "물권에 관한 설명으로 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "관습법에 의한 물권은 인정되지 않는다.",
+        "저당권은 법률 규정에 의해 성립할 수 없다.",
+        "부동산 물권 변동에 관해서 공신의 원칙이 인정된다.",
+        "1필 토지의 일부에 대해서는 저당권이 성립할 수 없다.",
+        "물건의 집단에 대해서는 하나의 물권이 성립하는 경우가 없다."
+      ],
+      "answer": 4,
+      "unit": "물권법",
+      "choiceNotes": [
+        "물권은 법률 또는 관습법에 따라 인정될 수 있다.",
+        "법정저당권처럼 법률규정에 따라 성립하는 저당권도 있다.",
+        "우리 부동산 등기에는 공신력이 인정되지 않는다.",
+        "한 필지 토지의 일부를 독립한 저당권의 객체로 삼을 수 없다.",
+        "법률이 인정하는 집합물에 하나의 물권이 성립하는 예외가 있다."
+      ],
+      "explanation": "한 필지 토지의 일부를 독립한 저당권의 객체로 삼을 수 없다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "185",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018500&efYd=20241026&mode=11",
+          "sha256": "6b26df378c0e5fee43a08191a5d2e62a724329e213223eab6b4d30b0430ce793",
+          "rawFile": "data/staging/law-review/6b26df378c0e5fee43a08191a5d2e62a724329e213223eab6b4d30b0430ce793.html",
+          "textFile": "data/staging/law-review/6b26df378c0e5fee43a08191a5d2e62a724329e213223eab6b4d30b0430ce793.txt"
+        },
+        {
+          "law": "민법",
+          "article": "186",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018600&efYd=20241026&mode=11",
+          "sha256": "6a431679070248268f7db181c50a13198e801053990ec5ec780284e18173f0d7",
+          "rawFile": "data/staging/law-review/6a431679070248268f7db181c50a13198e801053990ec5ec780284e18173f0d7.html",
+          "textFile": "data/staging/law-review/6a431679070248268f7db181c50a13198e801053990ec5ec780284e18173f0d7.txt"
+        },
+        {
+          "law": "민법",
+          "article": "649",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=064900&efYd=20241026&mode=11",
+          "sha256": "efdba1792e12b97c0be7b54f896092eb58a01638efa7f6c42165e4fdfa296055",
+          "rawFile": "data/staging/law-review/efdba1792e12b97c0be7b54f896092eb58a01638efa7f6c42165e4fdfa296055.html",
+          "textFile": "data/staging/law-review/efdba1792e12b97c0be7b54f896092eb58a01638efa7f6c42165e4fdfa296055.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제185조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제186조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제649조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=064900&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 52,
+      "page": 8,
+      "bounds": [
+        368.0,
+        25.778881072998047,
+        716.0,
+        220.03631591796875
+      ],
+      "prompt": "등기 없이도 부동산 물권 취득의 효력이 있는 경우를 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 매매\n\nㄴ. 건물 신축\n\nㄷ. 점유 시효 취득\n\nㄹ. 공유 물의 현물 분할 판결",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ",
+        "ㄷ, ㄹ",
+        "ㄱ, ㄷ, ㄹ"
+      ],
+      "answer": 3,
+      "unit": "물권법",
+      "choiceNotes": [
+        "매매에 따른 물권변동은 등기가 필요하다.",
+        "건물신축은 등기 없이 원시취득하지만 점유취득시효는 등기를 요한다.",
+        "건물신축과 공유물 현물분할의 형성판결인 ㄴ·ㄹ은 등기 없이 물권취득의 효력이 생긴다.",
+        "ㄷ의 점유취득시효는 등기까지 해야 소유권을 취득한다.",
+        "매매와 점유취득시효인 ㄱ·ㄷ은 등기를 요한다."
+      ],
+      "explanation": "건물신축과 공유물 현물분할의 형성판결인 ㄴ·ㄹ은 등기 없이 물권취득의 효력이 생긴다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "186",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018600&efYd=20241026&mode=11",
+          "sha256": "6a431679070248268f7db181c50a13198e801053990ec5ec780284e18173f0d7",
+          "rawFile": "data/staging/law-review/6a431679070248268f7db181c50a13198e801053990ec5ec780284e18173f0d7.html",
+          "textFile": "data/staging/law-review/6a431679070248268f7db181c50a13198e801053990ec5ec780284e18173f0d7.txt"
+        },
+        {
+          "law": "민법",
+          "article": "187",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018700&efYd=20241026&mode=11",
+          "sha256": "70eceb9870eb634028362253cce763a3881cd260a01e9e861fc1f4c93b513208",
+          "rawFile": "data/staging/law-review/70eceb9870eb634028362253cce763a3881cd260a01e9e861fc1f4c93b513208.html",
+          "textFile": "data/staging/law-review/70eceb9870eb634028362253cce763a3881cd260a01e9e861fc1f4c93b513208.txt"
+        },
+        {
+          "law": "민법",
+          "article": "245",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=024500&efYd=20241026&mode=11",
+          "sha256": "a96565bc77412f115885cc4af3526dc73d61751a53c855ff4ad1690d37133ecf",
+          "rawFile": "data/staging/law-review/a96565bc77412f115885cc4af3526dc73d61751a53c855ff4ad1690d37133ecf.html",
+          "textFile": "data/staging/law-review/a96565bc77412f115885cc4af3526dc73d61751a53c855ff4ad1690d37133ecf.txt"
+        },
+        {
+          "law": "민법",
+          "article": "269",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026900&efYd=20241026&mode=11",
+          "sha256": "fb4c66ae4bf73376c2866758134004408a41b31cd6f7350d4cc98281ba6af4f3",
+          "rawFile": "data/staging/law-review/fb4c66ae4bf73376c2866758134004408a41b31cd6f7350d4cc98281ba6af4f3.html",
+          "textFile": "data/staging/law-review/fb4c66ae4bf73376c2866758134004408a41b31cd6f7350d4cc98281ba6af4f3.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제186조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제187조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018700&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제245조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=024500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제269조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026900&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 53,
+      "page": 8,
+      "bounds": [
+        368.0,
+        220.03631591796875,
+        716.0,
+        466.4554748535156
+      ],
+      "prompt": "점유보호청구권에 관한 설명으로 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "점유권에 기인한 소는 본 권에 관한 이유로 재판하지 못한다.",
+        "과실 없이 점유를 방해하는 자에 대해서도 방해 배제를 청구할 수 있다.",
+        "점유자가 사기를 당해 점유를 이전한 경우, 점 유물 반환을 청구할 수 없다.",
+        "공사로 인하여 점유의 방해를 받은 경우, 그 공사가 완성한 때에는 방해의 제거를 청구하지 못한다.",
+        "타인의 점유를 침탈한 뒤 제3자에 의해 점유를 침탈당한 자는 점 유물 반환 청구권의 상대방이 될 수 있다."
+      ],
+      "answer": 5,
+      "unit": "물권법",
+      "choiceNotes": [
+        "점유의 소는 본권에 관한 이유로 재판하지 못한다.",
+        "점유방해배제청구는 상대방의 과실을 요하지 않는다.",
+        "사기로 스스로 점유를 넘긴 것은 점유침탈이 아니므로 점유회수청구를 할 수 없다.",
+        "공사가 완성된 경우에는 점유보호청구로 그 공사의 제거를 청구하지 못한다.",
+        "제3자에게 다시 점유를 빼앗겨 현재 점유하지 않는 사람은 원칙적으로 점유물반환청구의 상대방이 아니다."
+      ],
+      "explanation": "제3자에게 다시 점유를 빼앗겨 현재 점유하지 않는 사람은 원칙적으로 점유물반환청구의 상대방이 아니다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "204",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020400&efYd=20241026&mode=11",
+          "sha256": "59cd73ea4a53252ab96910c34030ad86d663ee954dbb836b3ad9db8ab12cd592",
+          "rawFile": "data/staging/law-review/59cd73ea4a53252ab96910c34030ad86d663ee954dbb836b3ad9db8ab12cd592.html",
+          "textFile": "data/staging/law-review/59cd73ea4a53252ab96910c34030ad86d663ee954dbb836b3ad9db8ab12cd592.txt"
+        },
+        {
+          "law": "민법",
+          "article": "205",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020500&efYd=20241026&mode=11",
+          "sha256": "f61b9c76335fecdcc9413b296fb27acc8c6b8b6887a5e91e43f93bb670ab3ce8",
+          "rawFile": "data/staging/law-review/f61b9c76335fecdcc9413b296fb27acc8c6b8b6887a5e91e43f93bb670ab3ce8.html",
+          "textFile": "data/staging/law-review/f61b9c76335fecdcc9413b296fb27acc8c6b8b6887a5e91e43f93bb670ab3ce8.txt"
+        },
+        {
+          "law": "민법",
+          "article": "206",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020600&efYd=20241026&mode=11",
+          "sha256": "f2f4c292bbef7a9c3bb387fdf340e577b46d26f36f85e8f6112798b537d2e3a9",
+          "rawFile": "data/staging/law-review/f2f4c292bbef7a9c3bb387fdf340e577b46d26f36f85e8f6112798b537d2e3a9.html",
+          "textFile": "data/staging/law-review/f2f4c292bbef7a9c3bb387fdf340e577b46d26f36f85e8f6112798b537d2e3a9.txt"
+        },
+        {
+          "law": "민법",
+          "article": "208",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020800&efYd=20241026&mode=11",
+          "sha256": "08752283b4602e82f4740dbab32123a87dd2c336575fc740e383644546bebc17",
+          "rawFile": "data/staging/law-review/08752283b4602e82f4740dbab32123a87dd2c336575fc740e383644546bebc17.html",
+          "textFile": "data/staging/law-review/08752283b4602e82f4740dbab32123a87dd2c336575fc740e383644546bebc17.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제204조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제205조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제206조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제208조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=020800&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 54,
+      "page": 8,
+      "bounds": [
+        368.0,
+        466.4554748535156,
+        716.0,
+        731.1012573242188
+      ],
+      "prompt": "甲은 자신의 토지를 乙에게 매도하여 인도하였고, 乙은 그 토지를 점유 ․사용하다가 다시 丙에게 매도하여 인도하였다. 甲과 乙은 모두 대금 전부를 수령하였고, 甲 ㆍ乙 ㆍ丙 사이에 중간 생략 등기의 합의가 있었다. 다음 설명 중 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲은 丙을 상대로 소유물 반환을 청구할 수 있다.",
+        "甲은 乙을 상대로 소유물 반환을 청구할 수 없다.",
+        "丙은 직접 甲을 상대로 소유권 이전 등기를 청구할 수 없다.",
+        "丙은 乙을 대위하여 甲을 상대로 소유권 이전 등기를 청구할 수 없다.",
+        "만약 乙이 인도받은 후 현재 10년이 지났다면, 乙은 甲에 대해 소유권 이전 등기를 청구할 수 없다."
+      ],
+      "answer": 2,
+      "unit": "물권법",
+      "choiceNotes": [
+        "대금을 받고 인도한 매도인은 매수인의 적법한 사용·수익을 이어받은 전득자에게도 반환을 청구하지 못한다.",
+        "대금 전부를 받고 인도한甲은 매수인乙에게 소유물반환을 청구할 수 없다.",
+        "3자간 중간생략등기 합의에 따라丙은甲에게 직접 이전등기를 청구할 수 있다.",
+        "丙은乙의甲에 대한 등기청구권을 대위행사할 수 있다.",
+        "인도받아 점유·사용을 계속하는乙의 이전등기청구권은10년 경과만으로 시효소멸하지 않는다."
+      ],
+      "explanation": "대금 전부를 받고 인도한甲은 매수인乙에게 소유물반환을 청구할 수 없다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "162",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=016200&efYd=20241026&mode=11",
+          "sha256": "afae9ce82185dc4810f010a805e51b254bf61a24e7752b4d6b7cd0b0ed4b5dc6",
+          "rawFile": "data/staging/law-review/afae9ce82185dc4810f010a805e51b254bf61a24e7752b4d6b7cd0b0ed4b5dc6.html",
+          "textFile": "data/staging/law-review/afae9ce82185dc4810f010a805e51b254bf61a24e7752b4d6b7cd0b0ed4b5dc6.txt"
+        },
+        {
+          "law": "민법",
+          "article": "213",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021300&efYd=20241026&mode=11",
+          "sha256": "385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282",
+          "rawFile": "data/staging/law-review/385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282.html",
+          "textFile": "data/staging/law-review/385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282.txt"
+        },
+        {
+          "law": "민법",
+          "article": "404",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=040400&efYd=20241026&mode=11",
+          "sha256": "19f1898a0341556794dc2436b9807bdf17619b7cd8e8295a6134aad7fea42ae6",
+          "rawFile": "data/staging/law-review/19f1898a0341556794dc2436b9807bdf17619b7cd8e8295a6134aad7fea42ae6.html",
+          "textFile": "data/staging/law-review/19f1898a0341556794dc2436b9807bdf17619b7cd8e8295a6134aad7fea42ae6.txt"
+        },
+        {
+          "law": "민법",
+          "article": "563",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=056300&efYd=20241026&mode=11",
+          "sha256": "ca559bba365e9012f5174170ad7e95a336b156510440c2ebe1f0a81d54d909b5",
+          "rawFile": "data/staging/law-review/ca559bba365e9012f5174170ad7e95a336b156510440c2ebe1f0a81d54d909b5.html",
+          "textFile": "data/staging/law-review/ca559bba365e9012f5174170ad7e95a336b156510440c2ebe1f0a81d54d909b5.txt"
+        },
+        {
+          "law": "[대법원 2018. 7. 12. 선고 2015다36167 판결]",
+          "caseNumber": "2015다36167",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2018-07-12",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2015%EB%8B%A436167&mode=0",
+          "sha256": "42a67f369bea2bef772bf537606019762c83f2d0528620ef1dc83f4f22019930",
+          "rawFile": "data/staging/law-review/42a67f369bea2bef772bf537606019762c83f2d0528620ef1dc83f4f22019930.html",
+          "textFile": "data/staging/law-review/42a67f369bea2bef772bf537606019762c83f2d0528620ef1dc83f4f22019930.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제162조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=016200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제213조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제404조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=040400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제563조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=056300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2018. 7. 12. 선고 2015다36167 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2015%EB%8B%A436167&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 55,
+      "page": 8,
+      "bounds": [
+        368.0,
+        731.1012573242188,
+        716.0,
+        995.0
+      ],
+      "prompt": "부동산 공유에 관한 설명으로 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "공유 물의 보존 행위는 공유자 각자가 할 수 있다.",
+        "공유자는 공유 물 전부를 지분의 비율로 사용 ㆍ수익할 수 있다.",
+        "공유자는 다른 공유자의 동의 없이 공유 물을 처분하거나 변경하지 못한다.",
+        "공유자는 자신의 지분에 관하여 단독으로 제3자의 취득 시효를 중단시킬 수 없다.",
+        "공유물 무단 점유자에 대한 차임 상당 부당 이득 반환 청구권은 특별한 사정이 없는 한 각 공유자에게 지분 비율만큼 귀속된다."
+      ],
+      "answer": 4,
+      "unit": "물권법",
+      "choiceNotes": [
+        "공유물의 보존행위는 각 공유자가 할 수 있다.",
+        "공유자는 공유물 전부를 지분 비율로 사용·수익한다.",
+        "공유물의 처분·변경에는 다른 공유자의 동의가 필요하다.",
+        "공유자는 자기 지분에 관하여 단독으로 취득시효를 중단시킬 수 있다. 할 수 없다는 설명이 틀렸다.",
+        "차임 상당 부당이득반환채권은 특별한 사정이 없으면 지분 비율에 따라 각 공유자에게 귀속된다."
+      ],
+      "explanation": "공유자는 자기 지분에 관하여 단독으로 취득시효를 중단시킬 수 있다. 할 수 없다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "245",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=024500&efYd=20241026&mode=11",
+          "sha256": "a96565bc77412f115885cc4af3526dc73d61751a53c855ff4ad1690d37133ecf",
+          "rawFile": "data/staging/law-review/a96565bc77412f115885cc4af3526dc73d61751a53c855ff4ad1690d37133ecf.html",
+          "textFile": "data/staging/law-review/a96565bc77412f115885cc4af3526dc73d61751a53c855ff4ad1690d37133ecf.txt"
+        },
+        {
+          "law": "민법",
+          "article": "247",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=024700&efYd=20241026&mode=11",
+          "sha256": "2b2508881048f5239a6be8d0bbf35b6ca339daf6dda8a744ff8a8a6be1c0c1ee",
+          "rawFile": "data/staging/law-review/2b2508881048f5239a6be8d0bbf35b6ca339daf6dda8a744ff8a8a6be1c0c1ee.html",
+          "textFile": "data/staging/law-review/2b2508881048f5239a6be8d0bbf35b6ca339daf6dda8a744ff8a8a6be1c0c1ee.txt"
+        },
+        {
+          "law": "민법",
+          "article": "263",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026300&efYd=20241026&mode=11",
+          "sha256": "74a9fb9e6a286a49833af7215e98201861dc55da0b95b26988d8b19111495ebf",
+          "rawFile": "data/staging/law-review/74a9fb9e6a286a49833af7215e98201861dc55da0b95b26988d8b19111495ebf.html",
+          "textFile": "data/staging/law-review/74a9fb9e6a286a49833af7215e98201861dc55da0b95b26988d8b19111495ebf.txt"
+        },
+        {
+          "law": "민법",
+          "article": "264",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026400&efYd=20241026&mode=11",
+          "sha256": "1f400fa7384a38d70d4e3fd29419387d06b44645a66d5a28add86c358ed20ce5",
+          "rawFile": "data/staging/law-review/1f400fa7384a38d70d4e3fd29419387d06b44645a66d5a28add86c358ed20ce5.html",
+          "textFile": "data/staging/law-review/1f400fa7384a38d70d4e3fd29419387d06b44645a66d5a28add86c358ed20ce5.txt"
+        },
+        {
+          "law": "민법",
+          "article": "265",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026500&efYd=20241026&mode=11",
+          "sha256": "3503bf4140fc8bd79d58838e34e7c5db71cbde551ce32642469e95bfaec475b9",
+          "rawFile": "data/staging/law-review/3503bf4140fc8bd79d58838e34e7c5db71cbde551ce32642469e95bfaec475b9.html",
+          "textFile": "data/staging/law-review/3503bf4140fc8bd79d58838e34e7c5db71cbde551ce32642469e95bfaec475b9.txt"
+        },
+        {
+          "law": "민법",
+          "article": "741",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11",
+          "sha256": "6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795",
+          "rawFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.html",
+          "textFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제245조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=024500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제247조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=024700&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제263조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제264조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제265조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제741조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 56,
+      "page": 9,
+      "bounds": [
+        12,
+        25.778881072998047,
+        359.0,
+        356.9757995605469
+      ],
+      "prompt": "공유물 분할에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 재판상 분할에서 분할을 원하는 공유자의 지분만큼은 현물 분할하고, 분할을 원하지 않는 공유자는 계속 공유로 남게할 수 있다.\n\nㄴ. 토지의 협의 분할은 등기를 마치면 그 등기가 접수된 때 물권 변동의 효력이 있다.\n\nㄷ. 공유자는 다른 공유자가 분할로 인하여 취득한 물건에 대하여 그 지분의 비율로 매도인과 동일한 담보 책임이 있다.\n\nㄹ. 공유자 사이에 이미 분할 협의가 성립하였는데 일부 공유자가 분할에 따른 이전 등기에 협조하지 않은 경우, 공유물 분할 소송을 제기할 수 없다.",
+      "options": [
+        "ㄱ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ",
+        "ㄱ, ㄴ, ㄹ",
+        "ㄱ, ㄴ, ㄷ, ㄹ"
+      ],
+      "answer": 5,
+      "unit": "물권법",
+      "choiceNotes": [
+        "ㄱ은 옳지만 나머지도 옳다.",
+        "ㄴ·ㄷ 외에 ㄱ·ㄹ도 옳다.",
+        "ㄷ·ㄹ 외에 ㄱ·ㄴ도 옳다.",
+        "ㄴ·ㄹ 외에 ㄱ·ㄷ도 옳다.",
+        "일부 지분만 현물분할하고 나머지를 공유로 둘 수 있다. 협의분할 등기는 접수 시 효력이 생기며 각자는 지분비율로 담보책임을 진다. 분할협의가 이미 성립하면 분할소송 대신 합의에 따른 이전등기를 구하므로 ㄱ·ㄴ·ㄷ·ㄹ 모두 옳다."
+      ],
+      "explanation": "일부 지분만 현물분할하고 나머지를 공유로 둘 수 있다. 협의분할 등기는 접수 시 효력이 생기며 각자는 지분비율로 담보책임을 진다. 분할협의가 이미 성립하면 분할소송 대신 합의에 따른 이전등기를 구하므로 ㄱ·ㄴ·ㄷ·ㄹ 모두 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "268",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026800&efYd=20241026&mode=11",
+          "sha256": "f33640b6b7795b579fbe0534ab0f9354a379887dc6bc03172f67f6449ba2b679",
+          "rawFile": "data/staging/law-review/f33640b6b7795b579fbe0534ab0f9354a379887dc6bc03172f67f6449ba2b679.html",
+          "textFile": "data/staging/law-review/f33640b6b7795b579fbe0534ab0f9354a379887dc6bc03172f67f6449ba2b679.txt"
+        },
+        {
+          "law": "민법",
+          "article": "269",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026900&efYd=20241026&mode=11",
+          "sha256": "fb4c66ae4bf73376c2866758134004408a41b31cd6f7350d4cc98281ba6af4f3",
+          "rawFile": "data/staging/law-review/fb4c66ae4bf73376c2866758134004408a41b31cd6f7350d4cc98281ba6af4f3.html",
+          "textFile": "data/staging/law-review/fb4c66ae4bf73376c2866758134004408a41b31cd6f7350d4cc98281ba6af4f3.txt"
+        },
+        {
+          "law": "민법",
+          "article": "270",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=027000&efYd=20241026&mode=11",
+          "sha256": "dd91d6254bab5032e2ec6a1fbdcf84a7e0647e80b0bdc78af12ef50ba3efca22",
+          "rawFile": "data/staging/law-review/dd91d6254bab5032e2ec6a1fbdcf84a7e0647e80b0bdc78af12ef50ba3efca22.html",
+          "textFile": "data/staging/law-review/dd91d6254bab5032e2ec6a1fbdcf84a7e0647e80b0bdc78af12ef50ba3efca22.txt"
+        },
+        {
+          "law": "부동산등기법",
+          "article": "6",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2020-08-05",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95&joNo=000600&efYd=20241026&mode=11",
+          "sha256": "cc2f551372432bfb2fefd94a6ec85d82359b6df64dd5ea9d545cc96e40a7eda8",
+          "rawFile": "data/staging/law-review/cc2f551372432bfb2fefd94a6ec85d82359b6df64dd5ea9d545cc96e40a7eda8.html",
+          "textFile": "data/staging/law-review/cc2f551372432bfb2fefd94a6ec85d82359b6df64dd5ea9d545cc96e40a7eda8.txt"
+        },
+        {
+          "law": "[대법원 2015. 7. 23. 선고 2014다88888 판결]",
+          "caseNumber": "2014다88888",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2015-07-23",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=178848",
+          "sha256": "62056163b9811e5edf6e4c615b22fd097c2880d767f0877c6f9af613ba04ff5b",
+          "rawFile": "data/staging/law-review/62056163b9811e5edf6e4c615b22fd097c2880d767f0877c6f9af613ba04ff5b.html",
+          "textFile": "data/staging/law-review/62056163b9811e5edf6e4c615b22fd097c2880d767f0877c6f9af613ba04ff5b.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제268조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제269조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=026900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제270조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=027000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "부동산등기법 제6조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95&joNo=000600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2015. 7. 23. 선고 2014다88888 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=178848"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 57,
+      "page": 9,
+      "bounds": [
+        12,
+        356.9757995605469,
+        359.0,
+        631.9340209960938
+      ],
+      "prompt": "甲 소유 토지에 乙이 무단으로 건물을 신축한 뒤 丙에게 임대하여 丙이 현재 그 건물을 점유하고 있다. 다음 설명 중 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲은 丙을 상대로 건물에서의 퇴거를 청구할 수 없다.",
+        "甲은 乙을 상대로 건물의 철거 및 토지의 인도를 청구할 수 있다.",
+        "甲은 乙을 상대로 토지의 무단 사용을 이유로 부당 이득 반환 청구권을 행사할 수 있다.",
+        "만약 乙이 임대하지 않고 스스로 점유하고 있다면, 甲은 乙을 상대로 건물에서의 퇴거를 청구할 수 없다.",
+        "만약 丙이 무단으로 건물을 점유하고 있다면, 乙은 丙을 상대로 건물의 인도를 청구할 수 있다."
+      ],
+      "answer": 1,
+      "unit": "물권법",
+      "choiceNotes": [
+        "토지소유자는 무단건물의 임차인에게 건물에서 퇴거할 것을 청구할 수 있다. 할 수 없다는 설명이 틀렸다.",
+        "토지소유자는 무단으로 건축·소유하는乙에게 건물철거와 토지인도를 청구할 수 있다.",
+        "乙은 건물 소유를 통해 토지를 점유하므로甲은 토지사용의 부당이득 반환을 구할 수 있다.",
+        "乙 자신이 건물을 점유한다면 철거·토지인도로 방해를 제거할 수 있어 별도의 건물퇴거청구는 인정되지 않는다.",
+        "무단건물이라도 소유자인乙은 권원 없이 침입한丙에게 건물인도를 청구할 수 있다."
+      ],
+      "explanation": "토지소유자는 무단건물의 임차인에게 건물에서 퇴거할 것을 청구할 수 있다. 할 수 없다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "213",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021300&efYd=20241026&mode=11",
+          "sha256": "385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282",
+          "rawFile": "data/staging/law-review/385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282.html",
+          "textFile": "data/staging/law-review/385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282.txt"
+        },
+        {
+          "law": "민법",
+          "article": "214",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021400&efYd=20241026&mode=11",
+          "sha256": "6088482603ff06ae7bd9f8b35e25af485464eab9e80d0c85288d0183412a3b73",
+          "rawFile": "data/staging/law-review/6088482603ff06ae7bd9f8b35e25af485464eab9e80d0c85288d0183412a3b73.html",
+          "textFile": "data/staging/law-review/6088482603ff06ae7bd9f8b35e25af485464eab9e80d0c85288d0183412a3b73.txt"
+        },
+        {
+          "law": "민법",
+          "article": "741",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11",
+          "sha256": "6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795",
+          "rawFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.html",
+          "textFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제213조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제214조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제741조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 58,
+      "page": 9,
+      "bounds": [
+        12,
+        631.9340209960938,
+        359.0,
+        995.0
+      ],
+      "prompt": "분묘기지권에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 분묘기지권은 봉분 등 외부에서 분묘의 존재를 인식할 수 있는 형태를 갖추고 등기하여야 성립한다.\n\nㄴ. 토지 소유자의 승낙을 얻어 분묘를 설치함으로써 분묘기지권을 취득한 경우, 설치할 당시 토지 소유자와의 합의에 의하여 정한 지료 지급 의무의 존부나 범위의 효력은 그 토지의 승계인에게는 미치지 않는다.\n\nㄷ. 자기 소유 토지에 분묘를 설치한 사람이 그 토지를 양도하면서 분묘를 이장하겠다는 특약을 하지 않음으로써 분묘기지권을 취득한 경우, 분묘기지권자는 특별한 사정이 없는 한 분묘기지권이 성립한 때부터 지 료를 지급할 의무가 있다.",
+      "options": [
+        "ㄱ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "answer": 2,
+      "unit": "물권법",
+      "choiceNotes": [
+        "분묘기지권은 외부에서 분묘를 인식할 수 있어야 하지만 등기를 요하지 않는다. ㄱ이 틀렸다.",
+        "ㄴ의 약정 효력은 토지 승계인에게도 미치므로 ㄴ이 틀렸다. 자기 토지에 분묘를 두고 양도하여 성립한 경우 원칙적으로 성립 때부터 지료를 지급하므로 ㄷ만 옳다.",
+        "ㄱ·ㄴ이 모두 틀렸다.",
+        "ㄴ은 승계인에게 효력이 미치지 않는다고 하여 틀렸다.",
+        "ㄱ·ㄴ이 틀렸다."
+      ],
+      "explanation": "ㄴ의 약정 효력은 토지 승계인에게도 미치므로 ㄴ이 틀렸다. 자기 토지에 분묘를 두고 양도하여 성립한 경우 원칙적으로 성립 때부터 지료를 지급하므로 ㄷ만 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "185",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018500&efYd=20241026&mode=11",
+          "sha256": "6b26df378c0e5fee43a08191a5d2e62a724329e213223eab6b4d30b0430ce793",
+          "rawFile": "data/staging/law-review/6b26df378c0e5fee43a08191a5d2e62a724329e213223eab6b4d30b0430ce793.html",
+          "textFile": "data/staging/law-review/6b26df378c0e5fee43a08191a5d2e62a724329e213223eab6b4d30b0430ce793.txt"
+        },
+        {
+          "law": "[대법원 2017. 1. 19. 선고 2013다17292 전원합의체 판결]",
+          "caseNumber": "2013다17292",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2017-01-19",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=215857",
+          "sha256": "7936ccd801fcc391c7b499ca9e0397d1b5fc9a8c8d8d99869030d2baef1c3c0c",
+          "rawFile": "data/staging/law-review/7936ccd801fcc391c7b499ca9e0397d1b5fc9a8c8d8d99869030d2baef1c3c0c.html",
+          "article": "판시사항 및 이유",
+          "textFile": "data/staging/law-review/7936ccd801fcc391c7b499ca9e0397d1b5fc9a8c8d8d99869030d2baef1c3c0c.txt"
+        },
+        {
+          "law": "[대법원 2021. 9. 16. 선고 2017다271834, 271841 판결]",
+          "caseNumber": "2017다271834,271841",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2021-09-16",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=217789",
+          "sha256": "fdfa93e61a687768f5158c9b03812d1e48d857bc0fd276b173b1f4d891636035",
+          "rawFile": "data/staging/law-review/fdfa93e61a687768f5158c9b03812d1e48d857bc0fd276b173b1f4d891636035.html",
+          "textFile": "data/staging/law-review/fdfa93e61a687768f5158c9b03812d1e48d857bc0fd276b173b1f4d891636035.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제185조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=018500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2017. 1. 19. 선고 2013다17292 전원합의체 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=215857"
+        },
+        {
+          "title": "[대법원 2021. 9. 16. 선고 2017다271834, 271841 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=217789"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 59,
+      "page": 9,
+      "bounds": [
+        368.0,
+        25.778881072998047,
+        716.0,
+        239.58197021484375
+      ],
+      "prompt": "지역권에 관한 설명으로 틀린 것은?",
+      "options": [
+        "지역권은 요역 지와 분리하여 양도할 수 없다.",
+        "지역권은 표현된 것이 아니더라도 시효 취득할 수 있다.",
+        "요역 지의 소유권이 이전되면 다른 약정이 없는 한 지역권도 이전된다.",
+        "요역 지의 공유자 1 인은 그 토지 지분에 관한 지역권을 소멸시킬 수 없다.",
+        "공유자의 1 인이 지역권을 취득한 때에는 다른 공유자도 지역권을 취득한다."
+      ],
+      "answer": 2,
+      "unit": "물권법",
+      "choiceNotes": [
+        "지역권은 요역지와 분리하여 양도하지 못한다.",
+        "지역권의 시효취득에는 계속되고 표현된 지역권이라는 요건이 필요하다. 표현되지 않아도 된다는 부분이 틀렸다.",
+        "다른 약정이 없으면 요역지 소유권 이전에 따라 지역권도 이전된다.",
+        "공유자1인은 자기 지분에 관해서도 지역권을 소멸시키지 못한다.",
+        "공유자1인의 지역권 취득은 다른 공유자에게도 효력이 있다."
+      ],
+      "explanation": "지역권의 시효취득에는 계속되고 표현된 지역권이라는 요건이 필요하다. 표현되지 않아도 된다는 부분이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "291",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029100&efYd=20241026&mode=11",
+          "sha256": "d6767f18071bf8dba14f66a14cf9e45619bde3490b8e85f346c1fd74579b1f08",
+          "rawFile": "data/staging/law-review/d6767f18071bf8dba14f66a14cf9e45619bde3490b8e85f346c1fd74579b1f08.html",
+          "textFile": "data/staging/law-review/d6767f18071bf8dba14f66a14cf9e45619bde3490b8e85f346c1fd74579b1f08.txt"
+        },
+        {
+          "law": "민법",
+          "article": "292",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029200&efYd=20241026&mode=11",
+          "sha256": "a61c1b93458b04086ff2b0192b69aad0ed94c6a5ff3519a9137ccbe0c2acd12b",
+          "rawFile": "data/staging/law-review/a61c1b93458b04086ff2b0192b69aad0ed94c6a5ff3519a9137ccbe0c2acd12b.html",
+          "textFile": "data/staging/law-review/a61c1b93458b04086ff2b0192b69aad0ed94c6a5ff3519a9137ccbe0c2acd12b.txt"
+        },
+        {
+          "law": "민법",
+          "article": "293",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029300&efYd=20241026&mode=11",
+          "sha256": "d4cc4531207d3a43526b06bf0f3ddf85b8ad8fddfa14e56778bb6fb4345b12d0",
+          "rawFile": "data/staging/law-review/d4cc4531207d3a43526b06bf0f3ddf85b8ad8fddfa14e56778bb6fb4345b12d0.html",
+          "textFile": "data/staging/law-review/d4cc4531207d3a43526b06bf0f3ddf85b8ad8fddfa14e56778bb6fb4345b12d0.txt"
+        },
+        {
+          "law": "민법",
+          "article": "294",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029400&efYd=20241026&mode=11",
+          "sha256": "6e7b00f21304016c522a85149b4c82c24c55a62f883feb0c32495a9ef9b577f1",
+          "rawFile": "data/staging/law-review/6e7b00f21304016c522a85149b4c82c24c55a62f883feb0c32495a9ef9b577f1.html",
+          "textFile": "data/staging/law-review/6e7b00f21304016c522a85149b4c82c24c55a62f883feb0c32495a9ef9b577f1.txt"
+        },
+        {
+          "law": "민법",
+          "article": "295",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029500&efYd=20241026&mode=11",
+          "sha256": "b9396fdf5569af1dd1670476daa257a0684b4eae69c4ed59d24d5b33d26d436b",
+          "rawFile": "data/staging/law-review/b9396fdf5569af1dd1670476daa257a0684b4eae69c4ed59d24d5b33d26d436b.html",
+          "textFile": "data/staging/law-review/b9396fdf5569af1dd1670476daa257a0684b4eae69c4ed59d24d5b33d26d436b.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제291조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제292조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제293조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제294조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제295조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=029500&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 60,
+      "page": 9,
+      "bounds": [
+        368.0,
+        239.58197021484375,
+        716.0,
+        580.4917602539062
+      ],
+      "prompt": "전세권에 관한 설명으로 틀린 것은?",
+      "options": [
+        "전세금의 반환은 전세권 말소 등기에 필요한 서류를 교부하기 전에 이루어져야한다.",
+        "전세권 자는 전세권 설정자에 대하여 통상의 수선에 필요한 비용의 상환을 청구할 수 없다.",
+        "전 전세한 목적물에 불가항력으로 인한 손해가 발생한 경우, 그 손해가 전 전세하지 않았으면 면할 수 있는 것이었던 때에는 전세권 자는 그 책임을 부담한다.",
+        "대지와 건물을 소유한 자가 건물에 대해서만 전세권을 설정한 후 대지를 제3자에게 양도한 경우, 제3자는 전세권 설정자에 대하여 대지에 대한 지상권을 설정한 것으로 본다.",
+        "타인의 토지에 지상권을 설정한 자가 그 위에 건물을 신축하여 그 건물에 전세권을 설정한 경우, 그 건물 소유자는 전세권자의 동의 없이 지상권을 소멸하게하는 행위를 할 수 없다."
+      ],
+      "answer": 1,
+      "unit": "물권법",
+      "choiceNotes": [
+        "전세금 반환은 목적물 인도 및 전세권 말소등기에 필요한 서류 교부와 동시이행관계다. 서류 교부보다 먼저 해야 한다는 부분이 틀렸다.",
+        "전세권자는 통상의 관리에 필요한 수선비를 부담한다.",
+        "전전세하지 않았더라면 면할 손해는 불가항력이더라도 전세권자가 책임진다.",
+        "대지·건물 동일소유자가 건물에만 전세권을 설정한 뒤 대지를 양도하면 법정지상권을 설정한 것으로 본다.",
+        "건물 전세권의 효력이 건물 소유를 위한 지상권에 미치므로 전세권자를 해하는 지상권 소멸행위는 동의를 요한다."
+      ],
+      "explanation": "전세금 반환은 목적물 인도 및 전세권 말소등기에 필요한 서류 교부와 동시이행관계다. 서류 교부보다 먼저 해야 한다는 부분이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "304",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030400&efYd=20241026&mode=11",
+          "sha256": "65ba674296f53fac473ef7da07b9c379e55e326f65d9b9173ca188aac6e4cc4e",
+          "rawFile": "data/staging/law-review/65ba674296f53fac473ef7da07b9c379e55e326f65d9b9173ca188aac6e4cc4e.html",
+          "textFile": "data/staging/law-review/65ba674296f53fac473ef7da07b9c379e55e326f65d9b9173ca188aac6e4cc4e.txt"
+        },
+        {
+          "law": "민법",
+          "article": "305",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030500&efYd=20241026&mode=11",
+          "sha256": "ddf8085515019a96ff8bb5e9fbc3d2c57de2338a174657804267ce405832d3d7",
+          "rawFile": "data/staging/law-review/ddf8085515019a96ff8bb5e9fbc3d2c57de2338a174657804267ce405832d3d7.html",
+          "textFile": "data/staging/law-review/ddf8085515019a96ff8bb5e9fbc3d2c57de2338a174657804267ce405832d3d7.txt"
+        },
+        {
+          "law": "민법",
+          "article": "306",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030600&efYd=20241026&mode=11",
+          "sha256": "9027323dab86a15d8c5462fa3283968d31c30d232265b611c7c7fd33c6ed424a",
+          "rawFile": "data/staging/law-review/9027323dab86a15d8c5462fa3283968d31c30d232265b611c7c7fd33c6ed424a.html",
+          "textFile": "data/staging/law-review/9027323dab86a15d8c5462fa3283968d31c30d232265b611c7c7fd33c6ed424a.txt"
+        },
+        {
+          "law": "민법",
+          "article": "308",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030800&efYd=20241026&mode=11",
+          "sha256": "d30cb222a8e60c863df8e453832287377c42e106a5e7b0dd7ec53411037faa2c",
+          "rawFile": "data/staging/law-review/d30cb222a8e60c863df8e453832287377c42e106a5e7b0dd7ec53411037faa2c.html",
+          "textFile": "data/staging/law-review/d30cb222a8e60c863df8e453832287377c42e106a5e7b0dd7ec53411037faa2c.txt"
+        },
+        {
+          "law": "민법",
+          "article": "309",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030900&efYd=20241026&mode=11",
+          "sha256": "349ae57405227810654ccda9ae594be92644686e5b2dd78d37cad4d12d50c23b",
+          "rawFile": "data/staging/law-review/349ae57405227810654ccda9ae594be92644686e5b2dd78d37cad4d12d50c23b.html",
+          "textFile": "data/staging/law-review/349ae57405227810654ccda9ae594be92644686e5b2dd78d37cad4d12d50c23b.txt"
+        },
+        {
+          "law": "민법",
+          "article": "317",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=031700&efYd=20241026&mode=11",
+          "sha256": "d9f5a8a956647ebb2019e07cfdfa7ccbe936c8a954feae0a262daacaa16b551a",
+          "rawFile": "data/staging/law-review/d9f5a8a956647ebb2019e07cfdfa7ccbe936c8a954feae0a262daacaa16b551a.html",
+          "textFile": "data/staging/law-review/d9f5a8a956647ebb2019e07cfdfa7ccbe936c8a954feae0a262daacaa16b551a.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제304조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제305조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제306조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제308조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제309조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=030900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제317조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=031700&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 61,
+      "page": 9,
+      "bounds": [
+        368.0,
+        580.4917602539062,
+        716.0,
+        995.0
+      ],
+      "prompt": "민법상 유치권에 관한 설명으로 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "권리금 반환 청구권은 유치권의 피담보 채권이 될 수 없다.",
+        "유치권의 행사는 피담보 채권 소멸 시효의 진행에 영향을 미치지 않는다.",
+        "공사 대금 채권에 기하여 유치권을 행사하는 자가 스스로 유치 물인 주택에 거주하며 사용하는 것은 특별한 사정이 없는 한 유치 물의 보존에 필요한 사용에 해당한다.",
+        "유치권에 의한 경매가 목적 부동산 위의 부담을 소멸시키는 법정 매각 조건으로 실시된 경우, 그 경매에서 유치권 자는 일반 채권자보다 우선하여 배당을 받을 수 있다.",
+        "건물 신축 공사를 도급 받은 수급인이 사회 통념상 독립한 건물이 되지 못한 정착 물을 토지에 설치한 상태에서 공사가 중단된 경우, 수급인은 그 정착 물에 대하여 유치권을 행사할 수 없다."
+      ],
+      "answer": 4,
+      "unit": "물권법",
+      "choiceNotes": [
+        "권리금반환채권은 목적물 자체와의 견련성이 없어 유치권의 피담보채권이 되지 않는다.",
+        "유치권의 행사만으로 피담보채권의 소멸시효 진행을 막지 못한다.",
+        "공사대금채권자가 유치하는 주택에 직접 거주하는 것은 특별한 사정이 없으면 보존에 필요한 사용이다.",
+        "부담을 소멸시키는 조건의 유치권 경매에서도 유치권자는 일반채권자와 같은 순위다. 우선배당을 받는다는 설명이 틀렸다.",
+        "독립한 건물에 이르지 못한 정착물 자체에는 건물로서 유치권을 행사하지 못한다."
+      ],
+      "explanation": "부담을 소멸시키는 조건의 유치권 경매에서도 유치권자는 일반채권자와 같은 순위다. 우선배당을 받는다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "320",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032000&efYd=20241026&mode=11",
+          "sha256": "1e37f3b63e3d429b6b2ca4c478371bdf404e5149fe42f435b7138131b52fec7b",
+          "rawFile": "data/staging/law-review/1e37f3b63e3d429b6b2ca4c478371bdf404e5149fe42f435b7138131b52fec7b.html",
+          "textFile": "data/staging/law-review/1e37f3b63e3d429b6b2ca4c478371bdf404e5149fe42f435b7138131b52fec7b.txt"
+        },
+        {
+          "law": "민법",
+          "article": "322",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032200&efYd=20241026&mode=11",
+          "sha256": "26be2951d918dc0b2bc9d4fd8ae988db5e6791534ce5e886888e7fd1bcee1874",
+          "rawFile": "data/staging/law-review/26be2951d918dc0b2bc9d4fd8ae988db5e6791534ce5e886888e7fd1bcee1874.html",
+          "textFile": "data/staging/law-review/26be2951d918dc0b2bc9d4fd8ae988db5e6791534ce5e886888e7fd1bcee1874.txt"
+        },
+        {
+          "law": "민법",
+          "article": "324",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032400&efYd=20241026&mode=11",
+          "sha256": "9b09776e7adfea6616a2a55e5cc420dd02059228772b4aa2975f17a224b2f8d7",
+          "rawFile": "data/staging/law-review/9b09776e7adfea6616a2a55e5cc420dd02059228772b4aa2975f17a224b2f8d7.html",
+          "textFile": "data/staging/law-review/9b09776e7adfea6616a2a55e5cc420dd02059228772b4aa2975f17a224b2f8d7.txt"
+        },
+        {
+          "law": "민법",
+          "article": "326",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032600&efYd=20241026&mode=11",
+          "sha256": "a1713e9aed82329fb84669f8e9d9a61fbde773be26f137b870d4e4029459003a",
+          "rawFile": "data/staging/law-review/a1713e9aed82329fb84669f8e9d9a61fbde773be26f137b870d4e4029459003a.html",
+          "textFile": "data/staging/law-review/a1713e9aed82329fb84669f8e9d9a61fbde773be26f137b870d4e4029459003a.txt"
+        },
+        {
+          "law": "[대법원 2011. 6. 15. 자 2010마1059 결정]",
+          "caseNumber": "2010마1059",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2011-06-15",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2010%EB%A7%881059&mode=0",
+          "sha256": "b922a3999d7e55a5a8f97ffd31bf4fe912fa83b1c7f9bb0d1d2986b735da2d0a",
+          "rawFile": "data/staging/law-review/b922a3999d7e55a5a8f97ffd31bf4fe912fa83b1c7f9bb0d1d2986b735da2d0a.html",
+          "textFile": "data/staging/law-review/b922a3999d7e55a5a8f97ffd31bf4fe912fa83b1c7f9bb0d1d2986b735da2d0a.txt"
+        },
+        {
+          "law": "[대법원 2018. 1. 24. 선고 2016다234043 판결]",
+          "caseNumber": "2016다234043",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2018-01-24",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2016%EB%8B%A4234043&mode=0",
+          "sha256": "4be6a3765d2cf12fcff40ffc6a123714ddc11fa4069aeb5a61e68a608c92dd65",
+          "rawFile": "data/staging/law-review/4be6a3765d2cf12fcff40ffc6a123714ddc11fa4069aeb5a61e68a608c92dd65.html",
+          "textFile": "data/staging/law-review/4be6a3765d2cf12fcff40ffc6a123714ddc11fa4069aeb5a61e68a608c92dd65.txt"
+        },
+        {
+          "law": "[대법원 2008. 5. 30. 자 2007마98 결정]",
+          "caseNumber": "2007마98",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2008-05-30",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2007%EB%A7%8898&mode=0",
+          "sha256": "d250a2c4b2f1bbd7c296dcc774dcbf6d0a539c0c78a60c9110b05c46ecbbf84b",
+          "rawFile": "data/staging/law-review/d250a2c4b2f1bbd7c296dcc774dcbf6d0a539c0c78a60c9110b05c46ecbbf84b.html",
+          "textFile": "data/staging/law-review/d250a2c4b2f1bbd7c296dcc774dcbf6d0a539c0c78a60c9110b05c46ecbbf84b.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제320조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제322조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제324조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제326조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2011. 6. 15. 자 2010마1059 결정]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2010%EB%A7%881059&mode=0"
+        },
+        {
+          "title": "[대법원 2018. 1. 24. 선고 2016다234043 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2016%EB%8B%A4234043&mode=0"
+        },
+        {
+          "title": "[대법원 2008. 5. 30. 자 2007마98 결정]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2007%EB%A7%8898&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 62,
+      "page": 10,
+      "bounds": [
+        12,
+        25.778881072998047,
+        359.0,
+        321.002197265625
+      ],
+      "prompt": "저당 물의 경매로 토지와 건물의 소유자가 달라지는 경우에 성립하는 법정 지상권에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 토지에 관한 저당권 설정 당시 해당 토지에 일시 사용을 위한 가설 건축물이 존재하였던 경우, 법정지상권은 성립하지 않는다.\n\nㄴ. 토지에 관한 저당권 설정 당시 존재하였던 건물이 무허가 건물인 경우, 법정지상권은 성립하지 않는다.\n\nㄷ. 지상 건물이 없는 토지에 저당권을 설정받으면서 저당권자가 신축 개시 전에 건축을 동의한 경우, 법정지상권은 성립하지 않는다.",
+      "options": [
+        "ㄴ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "answer": 4,
+      "unit": "물권법",
+      "choiceNotes": [
+        "가설건축물은 법정지상권이 인정되는 건물에 해당하지 않아 ㄱ이 옳다. ㄷ도 옳다.",
+        "나대지 저당 후 신축을 동의했어도 법정지상권은 성립하지 않는다. ㄷ은 옳지만 ㄱ도 옳다.",
+        "무허가건물도 법정지상권 대상이 될 수 있으므로 ㄴ이 틀렸다.",
+        "임시사용 가설건축물은 제외되고 나대지 저당 후 건축에 사전 동의했어도 법정지상권이 생기지 않으므로 ㄱ·ㄷ이 옳다.",
+        "무허가라는 이유만으로 성립하지 않는다는 ㄴ이 틀렸다."
+      ],
+      "explanation": "임시사용 가설건축물은 제외되고 나대지 저당 후 건축에 사전 동의했어도 법정지상권이 생기지 않으므로 ㄱ·ㄷ이 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "366",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=036600&efYd=20241026&mode=11",
+          "sha256": "fa2cecaab958f27aeaabbd24a2915cee612bd994a360450b85da15ed7ac3eba8",
+          "rawFile": "data/staging/law-review/fa2cecaab958f27aeaabbd24a2915cee612bd994a360450b85da15ed7ac3eba8.html",
+          "textFile": "data/staging/law-review/fa2cecaab958f27aeaabbd24a2915cee612bd994a360450b85da15ed7ac3eba8.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제366조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=036600&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 63,
+      "page": 10,
+      "bounds": [
+        12,
+        321.002197265625,
+        359.0,
+        601.7161865234375
+      ],
+      "prompt": "甲은 2020.  1.  1. 乙에게 1 억 원을 대여하면서 변제기2020.12.31., 이율 연 5 %, 이자는 매달 말일 지급하기로 약정하였고, 그 담보로 당일 乙 소유 토지에 저당권을 취득하였다. 乙이 차용 일 이후부터 한 번도 이자를 지급하지 않았고, 甲은 2023.  7.  1. 저당권 실행을 위한 경매를 신청하였다. 2023.12.31. 배당 절차에서 배당 재원 3 억 원으로 배당을 실시하게 되었는데, 甲은 총 1 억 2,000 만 원의 채권 신고서를 제출하였다. 甲의 배당 금액은?(甲보다 우선하는 채권자는 없으나 2 억 원의 후순위 저당권자가 있고, 공휴일 및 소멸 시효와 이자에 대한 지연 손해 금 등은 고려하지 않음)",
+      "options": [
+        "1 억 500 만 원",
+        "1 억 1,000 만 원",
+        "1 억 1,500 만 원",
+        "1 억 1,750 만 원",
+        "1 억 2,000 만 원"
+      ],
+      "answer": 2,
+      "unit": "물권법",
+      "choiceNotes": [
+        "원금1억원과 약정이자500만원 외에 민법 제360조의 제한 내 지연배상500만원도 담보된다.",
+        "원금1억원+2020년 약정이자500만원+이행기 후1년분 지연배상500만원=1억1000만원이다. 나머지 신고채권1000만원은 후순위저당권자2억원에 앞서 배당받지 못한다.",
+        "지연배상은 저당권에 대하여 이행기 경과 후1년분으로 제한한다.",
+        "3년분 지연배상 전부가 선순위로 담보되는 것은 아니다.",
+        "신고액1억2000만원 전체가 선순위 저당권으로 담보되지 않는다."
+      ],
+      "explanation": "원금1억원+2020년 약정이자500만원+이행기 후1년분 지연배상500만원=1억1000만원이다. 나머지 신고채권1000만원은 후순위저당권자2억원에 앞서 배당받지 못한다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "360",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=036000&efYd=20241026&mode=11",
+          "sha256": "2f7cdfeeb7b0ff2169b9c1bafce0aba6799de358e427a25a43ddf4589ad094ab",
+          "rawFile": "data/staging/law-review/2f7cdfeeb7b0ff2169b9c1bafce0aba6799de358e427a25a43ddf4589ad094ab.html",
+          "textFile": "data/staging/law-review/2f7cdfeeb7b0ff2169b9c1bafce0aba6799de358e427a25a43ddf4589ad094ab.txt"
+        },
+        {
+          "law": "민법",
+          "article": "397",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=039700&efYd=20241026&mode=11",
+          "sha256": "5f2a4cd6db44b8519afada5db652c6c71c2f672fa756be4772703b99f3a96893",
+          "rawFile": "data/staging/law-review/5f2a4cd6db44b8519afada5db652c6c71c2f672fa756be4772703b99f3a96893.html",
+          "textFile": "data/staging/law-review/5f2a4cd6db44b8519afada5db652c6c71c2f672fa756be4772703b99f3a96893.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제360조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=036000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제397조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=039700&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "numericCheck": {
+        "principalWon": 100000000,
+        "annualRate": "0.05",
+        "ordinaryInterestYears": 1,
+        "securedDelayYears": 1,
+        "claimedWon": 120000000,
+        "proceedsWon": 300000000,
+        "juniorClaimWon": 200000000,
+        "securedDividendWon": 110000000
+      }
+    },
+    {
+      "number": 64,
+      "page": 10,
+      "bounds": [
+        12,
+        601.7161865234375,
+        359.0,
+        833.3861694335938
+      ],
+      "prompt": "근저당권에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 채무자가 아닌 제3자도 근저당권을 설정할 수 있다.\n\nㄴ. 피담보 채무 확정 전에는 채무자를 변경할 수 있다.\n\nㄷ. 근저당권에 의해 담보될 채권 최고액에 채무의 이자는 포함되지 않는다.",
+      "options": [
+        "ㄱ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "answer": 3,
+      "unit": "물권법",
+      "choiceNotes": [
+        "제3자도 물상보증인으로 근저당권을 설정할 수 있어 ㄱ이 옳다. ㄴ도 옳다.",
+        "ㄷ은 이자를 채권최고액에 포함하지 않는다고 하여 틀렸다.",
+        "제3자의 근저당권 설정과 피담보채무 확정 전 채무자 변경이 가능하여 ㄱ·ㄴ이 옳다.",
+        "ㄷ의 이자 제외가 틀렸다.",
+        "근저당권 채권최고액에는 이자도 포함되므로 ㄷ이 틀렸다."
+      ],
+      "explanation": "제3자의 근저당권 설정과 피담보채무 확정 전 채무자 변경이 가능하여 ㄱ·ㄴ이 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "357",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=035700&efYd=20241026&mode=11",
+          "sha256": "70d8b7a4d6470b0a61e5f4f6903778e33dcc173959df47241ba2e83c8f7687b3",
+          "rawFile": "data/staging/law-review/70d8b7a4d6470b0a61e5f4f6903778e33dcc173959df47241ba2e83c8f7687b3.html",
+          "textFile": "data/staging/law-review/70d8b7a4d6470b0a61e5f4f6903778e33dcc173959df47241ba2e83c8f7687b3.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제357조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=035700&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 65,
+      "page": 10,
+      "bounds": [
+        12,
+        833.3861694335938,
+        359.0,
+        995.0
+      ],
+      "prompt": "민법상 계약에 관한 설명으로 옳은 것은?",
+      "options": [
+        "매매 계약은 요물 계약이다.",
+        "도급 계약은 편무계약이다.",
+        "교환 계약은 무상 계약이다.",
+        "증여 계약은 요식 계약이다.",
+        "임대차 계약은 유상 계약이다."
+      ],
+      "answer": 5,
+      "unit": "계약총론",
+      "choiceNotes": [
+        "매매는 인도를 성립요건으로 하는 요물계약이 아니라 합의로 성립하는 낙성계약이다.",
+        "도급은 보수와 일의 완성이 대가관계인 쌍무계약이다.",
+        "교환은 서로 재산권을 이전하는 유상계약이다.",
+        "증여는 별도 방식을 성립요건으로 하지 않는다. 서면 없는 증여의 해제와 구별한다.",
+        "임대차는 사용·수익과 차임이 대가관계인 유상계약이다."
+      ],
+      "explanation": "임대차는 사용·수익과 차임이 대가관계인 유상계약이다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "554",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=055400&efYd=20241026&mode=11",
+          "sha256": "f9dbf18c894140c425266e9e422f09133a4ebc4bb37b9c3aa46895563e11099b",
+          "rawFile": "data/staging/law-review/f9dbf18c894140c425266e9e422f09133a4ebc4bb37b9c3aa46895563e11099b.html",
+          "textFile": "data/staging/law-review/f9dbf18c894140c425266e9e422f09133a4ebc4bb37b9c3aa46895563e11099b.txt"
+        },
+        {
+          "law": "민법",
+          "article": "555",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=055500&efYd=20241026&mode=11",
+          "sha256": "6140362b022015d6ef35ba44a40a635f4a00263a84befab805c119104d750bb7",
+          "rawFile": "data/staging/law-review/6140362b022015d6ef35ba44a40a635f4a00263a84befab805c119104d750bb7.html",
+          "textFile": "data/staging/law-review/6140362b022015d6ef35ba44a40a635f4a00263a84befab805c119104d750bb7.txt"
+        },
+        {
+          "law": "민법",
+          "article": "563",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=056300&efYd=20241026&mode=11",
+          "sha256": "ca559bba365e9012f5174170ad7e95a336b156510440c2ebe1f0a81d54d909b5",
+          "rawFile": "data/staging/law-review/ca559bba365e9012f5174170ad7e95a336b156510440c2ebe1f0a81d54d909b5.html",
+          "textFile": "data/staging/law-review/ca559bba365e9012f5174170ad7e95a336b156510440c2ebe1f0a81d54d909b5.txt"
+        },
+        {
+          "law": "민법",
+          "article": "596",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=059600&efYd=20241026&mode=11",
+          "sha256": "dbc714aaaaf910add54406328f330c3834c68e8462f44ba0f309d2fcb667e62e",
+          "rawFile": "data/staging/law-review/dbc714aaaaf910add54406328f330c3834c68e8462f44ba0f309d2fcb667e62e.html",
+          "textFile": "data/staging/law-review/dbc714aaaaf910add54406328f330c3834c68e8462f44ba0f309d2fcb667e62e.txt"
+        },
+        {
+          "law": "민법",
+          "article": "618",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=061800&efYd=20241026&mode=11",
+          "sha256": "53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d",
+          "rawFile": "data/staging/law-review/53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d.html",
+          "textFile": "data/staging/law-review/53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d.txt"
+        },
+        {
+          "law": "민법",
+          "article": "664",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=066400&efYd=20241026&mode=11",
+          "sha256": "746965283f5b20ab6d4b8fd524f9bbd115ec5e55f2d228c59e8eef095cba36f3",
+          "rawFile": "data/staging/law-review/746965283f5b20ab6d4b8fd524f9bbd115ec5e55f2d228c59e8eef095cba36f3.html",
+          "textFile": "data/staging/law-review/746965283f5b20ab6d4b8fd524f9bbd115ec5e55f2d228c59e8eef095cba36f3.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제554조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=055400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제555조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=055500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제563조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=056300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제596조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=059600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제618조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=061800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제664조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=066400&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 66,
+      "page": 10,
+      "bounds": [
+        368.0,
+        25.778881072998047,
+        716.0,
+        311.5291748046875
+      ],
+      "prompt": "계약의 성립과 내용에 관한 설명으로 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "격지자 간의 계약은 승낙의 통지를 발송한 때에 성립한다.",
+        "관습에 의하여 승낙의 통지가 필요하지 않는 경우, 계약은 승낙의 의사 표시로 인정되는 사실이 있는 때에 성립한다.",
+        "당사자 간에 동일한 내용의 청약이 상호 교차된 경우, 양 청약이 상대방에게 도달한 때에 계약이 성립한다.",
+        "승낙자가 청약에 대하여 변경을 가하여 승낙한 때에는 그 청약의 거절과 동시에 새로 청약한 것으로 본다.",
+        "선 시공 ㆍ후 분양이 되는 아파트의 경우, 준공 전 그 외형 ㆍ재질에 관하여 분양 광고에만 표현된 내용은 특별한 사정이 없는 한 분양 계약의 내용이 된다."
+      ],
+      "answer": 5,
+      "unit": "계약총론",
+      "choiceNotes": [
+        "출제 당시 민법 제531조는 격지자간 승낙의 통지를 발송한 때 계약이 성립한다고 규정한다.",
+        "승낙통지가 불필요한 경우에는 승낙의 의사표시로 인정되는 사실이 있으면 성립한다.",
+        "동일 내용의 청약이 서로 교차하면 양 청약이 상대방에게 도달한 때 성립한다.",
+        "청약 내용을 변경한 승낙은 원청약의 거절과 새 청약이다.",
+        "선시공·후분양에서는 완공된 현황이 목적물이 된다. 별도 재시공 약정 등의 사정 없이 광고만으로 다른 외형·재질이 계약내용이 된다는 설명이 틀렸다."
+      ],
+      "explanation": "선시공·후분양에서는 완공된 현황이 목적물이 된다. 별도 재시공 약정 등의 사정 없이 광고만으로 다른 외형·재질이 계약내용이 된다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "531",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053100&efYd=20241026&mode=11",
+          "sha256": "73d82c3c05b8297fdf88dfa1f05ed39b414ba02228f6566b5a4f2124f3255f2c",
+          "rawFile": "data/staging/law-review/73d82c3c05b8297fdf88dfa1f05ed39b414ba02228f6566b5a4f2124f3255f2c.html",
+          "textFile": "data/staging/law-review/73d82c3c05b8297fdf88dfa1f05ed39b414ba02228f6566b5a4f2124f3255f2c.txt"
+        },
+        {
+          "law": "민법",
+          "article": "532",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053200&efYd=20241026&mode=11",
+          "sha256": "375c4c8a908d1fc03e5fd4e6dac2dc0b39b982cd102d671db8e22200e355345b",
+          "rawFile": "data/staging/law-review/375c4c8a908d1fc03e5fd4e6dac2dc0b39b982cd102d671db8e22200e355345b.html",
+          "textFile": "data/staging/law-review/375c4c8a908d1fc03e5fd4e6dac2dc0b39b982cd102d671db8e22200e355345b.txt"
+        },
+        {
+          "law": "민법",
+          "article": "533",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053300&efYd=20241026&mode=11",
+          "sha256": "ecbeac4d31145ea2d1efe61e05b21dc3cdb407949a82bed240d66c1099d8dfe0",
+          "rawFile": "data/staging/law-review/ecbeac4d31145ea2d1efe61e05b21dc3cdb407949a82bed240d66c1099d8dfe0.html",
+          "textFile": "data/staging/law-review/ecbeac4d31145ea2d1efe61e05b21dc3cdb407949a82bed240d66c1099d8dfe0.txt"
+        },
+        {
+          "law": "민법",
+          "article": "534",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053400&efYd=20241026&mode=11",
+          "sha256": "51f1a35698f1886885a83313c39d7fc2b74b98c4ddad626272653466df288395",
+          "rawFile": "data/staging/law-review/51f1a35698f1886885a83313c39d7fc2b74b98c4ddad626272653466df288395.html",
+          "textFile": "data/staging/law-review/51f1a35698f1886885a83313c39d7fc2b74b98c4ddad626272653466df288395.txt"
+        },
+        {
+          "law": "[대법원 2014. 11. 13. 선고 2012다29601 판결]",
+          "caseNumber": "2012다29601",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2014-11-13",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2012%EB%8B%A429601&mode=0",
+          "sha256": "623d6b6dd730ec7f5f91228e3b6145ca18b4c5550828e7731772f98d5a637632",
+          "rawFile": "data/staging/law-review/623d6b6dd730ec7f5f91228e3b6145ca18b4c5550828e7731772f98d5a637632.html",
+          "textFile": "data/staging/law-review/623d6b6dd730ec7f5f91228e3b6145ca18b4c5550828e7731772f98d5a637632.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제531조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제532조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제533조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제534조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2014. 11. 13. 선고 2012다29601 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2012%EB%8B%A429601&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 67,
+      "page": 10,
+      "bounds": [
+        368.0,
+        311.5291748046875,
+        716.0,
+        642.72607421875
+      ],
+      "prompt": "계약 체결상의 과실 책임에 관한 설명으로 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 계약이 의사의 불합치로 성립하지 않는다는 사실을 알지 못하여 손해를 입은 당사자는 계약 체결 당시 그 계약이 불성립될 수 있다는 것을 안 상대방에게 계약 체결상의 과실 책임을 물을 수 있다.\n\nㄴ. 부동산 수량 지정 매매에서 실제 면적이 계약 면적에 미달하는 경우, 그 부분의 원시적 불능을 이유로 계약 체결상의 과실 책임을 물을 수 없다.\n\nㄷ. 계약 체결 전에 이미 매매 목적물이 전부 멸실된 사실을 알지 못하여 손해를 입은 계약 당사자는 계약 체결 당시 그 사실을 안 상대방에게 계약 체결상의 과실 책임을 물을 수 있다.",
+      "options": [
+        "ㄱ",
+        "ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": "계약총론",
+      "choiceNotes": [
+        "공식 최종정답은①~⑤모두 정답이다. ㄱ의 불합의로 계약이 불성립한 경우와 민법 제535조의 원시적 불능을 구별하며 공식 처리 사유는 추정하지 않는다.",
+        "공식 최종정답은①~⑤모두 정답이다. ㄴ의 수량부족 담보책임과 제535조의 원시적 불능을 구별하며 공식 처리 사유는 추정하지 않는다.",
+        "공식 최종정답은①~⑤모두 정답이다. ㄷ의 원시적 전부멸실과 상대방의 악의·과실 등 제535조 요건은 별도 법리다.",
+        "공식 최종정답은①~⑤모두 정답이다. 원시적 불능의 인식 가능성과 계약 유효 신뢰에 관한 제535조 요건을 함께 살펴야 한다.",
+        "공식 최종정답은①~⑤모두 정답이다. 이를 제시된 세 명제 모두의 법리적 타당성을 확정한 것으로 해석하지 않는다."
+      ],
+      "explanation": "공식 최종정답에서①~⑤모두 정답으로 처리한 문항이다. 선택지 조합 하나로 축소하지 않는다. 민법 제535조는 불능인 계약목적에 관하여 악의·과실이 있는 자의 신뢰이익 배상과 상대방의 악의·과실에 따른 배제를 정한다. 공식 자료에 처리 사유가 제시되어 있지 않으므로 그 이유나 모든 명제의 타당성을 추정하지 않는다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "535",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053500&efYd=20241026&mode=11",
+          "sha256": "da9af6dab0f25a4120915e06b566e6a43bd84973c863b35c8b8da35e17f0b0d9",
+          "rawFile": "data/staging/law-review/da9af6dab0f25a4120915e06b566e6a43bd84973c863b35c8b8da35e17f0b0d9.html",
+          "textFile": "data/staging/law-review/da9af6dab0f25a4120915e06b566e6a43bd84973c863b35c8b8da35e17f0b0d9.txt"
+        },
+        {
+          "law": "민법",
+          "article": "572",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=057200&efYd=20241026&mode=11",
+          "sha256": "c5a86e3ebf7de14603dc357e6444ae52cad02f553aa615e2f082f17ce7d522b2",
+          "rawFile": "data/staging/law-review/c5a86e3ebf7de14603dc357e6444ae52cad02f553aa615e2f082f17ce7d522b2.html",
+          "textFile": "data/staging/law-review/c5a86e3ebf7de14603dc357e6444ae52cad02f553aa615e2f082f17ce7d522b2.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제535조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제572조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=057200&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "officialDecisionCheck": {
+        "allChoicesAccepted": true,
+        "officialReasonProvided": false,
+        "inferDecisionReason": false
+      }
+    },
+    {
+      "number": 68,
+      "page": 10,
+      "bounds": [
+        368.0,
+        642.72607421875,
+        716.0,
+        995.0
+      ],
+      "prompt": "동시 이행의 항변권에 관한 설명으로 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "서로 이행이 완료된 쌍무 계약이 무효로 된 경우, 당사자 사이의 반환 의무는 동시 이행 관계에 있다.",
+        "구분 소유적 공유 관계가 해소된 경우, 공유 지분권자 상호 간의 지분 이전 등기 의무는 동시 이행 관계에 있다.",
+        "동시 이행의 항변권이 붙어 있는 채권은 특별한 사정이 없는 한 이를 자동 채권으로 하여 상계하지 못한다.",
+        "양 채무의 변제기가 도래한 쌍무 계약에서 수령 지체에 빠진 자는 이후 상대방이 자기 채무의 이행 제공 없이 이행을 청구하는 경우, 동시 이행의 항변권을 행사할 수 있다.",
+        "채무를 담보하기 위해 채권자 명의의 소유권 이전 등기가 된 경우, 피담보 채무의 변제 의무와 그 소유권 이전 등기의 말소 의무는 동시 이행 관계에 있다."
+      ],
+      "answer": 5,
+      "unit": "계약총론",
+      "choiceNotes": [
+        "이행이 끝난 쌍무계약이 무효이면 양쪽 급부의 반환의무는 동시이행관계다.",
+        "구분소유적 공유 해소에 따른 상호 지분이전등기는 동시이행관계다.",
+        "동시이행 항변권이 붙은 채권은 특별한 사정 없이 자동채권으로 삼아 상계하지 못한다.",
+        "일단 수령지체에 빠졌어도 상대방이 나중에 이행제공 없이 청구하면 동시이행 항변을 할 수 있다.",
+        "양도담보의 피담보채무 변제가 이전등기 말소보다 선이행이다. 동시이행관계라는 설명이 틀렸다."
+      ],
+      "explanation": "양도담보의 피담보채무 변제가 이전등기 말소보다 선이행이다. 동시이행관계라는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "492",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=049200&efYd=20241026&mode=11",
+          "sha256": "f0806cbf9278a8dd2b72757743c8171806e40a24d348ddf9458ccdf7971c1531",
+          "rawFile": "data/staging/law-review/f0806cbf9278a8dd2b72757743c8171806e40a24d348ddf9458ccdf7971c1531.html",
+          "textFile": "data/staging/law-review/f0806cbf9278a8dd2b72757743c8171806e40a24d348ddf9458ccdf7971c1531.txt"
+        },
+        {
+          "law": "민법",
+          "article": "536",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053600&efYd=20241026&mode=11",
+          "sha256": "3c65c1c10869c5000e95d0598984c541bb5d1ce98d10536e85c173abae4c03ae",
+          "rawFile": "data/staging/law-review/3c65c1c10869c5000e95d0598984c541bb5d1ce98d10536e85c173abae4c03ae.html",
+          "textFile": "data/staging/law-review/3c65c1c10869c5000e95d0598984c541bb5d1ce98d10536e85c173abae4c03ae.txt"
+        },
+        {
+          "law": "민법",
+          "article": "741",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11",
+          "sha256": "6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795",
+          "rawFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.html",
+          "textFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제492조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=049200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제536조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053600&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제741조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 69,
+      "page": 11,
+      "bounds": [
+        12,
+        25.778881072998047,
+        359.0,
+        243.41917419433594
+      ],
+      "prompt": "甲은 X 건물을 乙에게 매도하고 乙로부터 계약금을 지급 받았는데, 그 후 甲과 乙의 귀책사유 없이 X 건물이 멸실되었다. 다음 설명 중 옳은 것을 모두 고른 것은?(다툼이 있으면 판례에 따름)\n\nㄱ. 甲은 乙에게 잔 대금의 지급을 청구할 수 있다.\n\nㄴ. 乙은 甲에게 계약금의 반환을 청구할 수 있다.\n\nㄷ. 만약 乙의 수령 지체 중에 甲과 乙의 귀책사유 없이 X 건물이 멸실된 경우, 乙은 甲에게 계약금의 반환을 청구할 수 있다.",
+      "options": [
+        "ㄴ",
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ"
+      ],
+      "answer": 1,
+      "unit": "계약총론",
+      "choiceNotes": [
+        "쌍방 무책임의 멸실이면甲은 잔대금을 청구하지 못한다. 이미 지급한 계약금은 원인 없는 급부가 되어乙이 반환청구할 수 있어 ㄴ만 옳다.",
+        "乙의 수령지체 중 무책임 멸실이면 제538조에 따라 계약금 반환을 구할 수 없다. ㄷ이 틀렸다.",
+        "ㄱ은 쌍방 무책임의 위험부담을 반대로 적었다.",
+        "ㄱ·ㄷ 모두 틀렸다.",
+        "ㄷ은 채권자 수령지체 중의 위험부담을 반대로 적었다."
+      ],
+      "explanation": "쌍방 무책임의 멸실이면甲은 잔대금을 청구하지 못한다. 이미 지급한 계약금은 원인 없는 급부가 되어乙이 반환청구할 수 있어 ㄴ만 옳다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "537",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053700&efYd=20241026&mode=11",
+          "sha256": "cd124c55065a4dde88cca242c9a44487211f5dc3de99f156e0e5971a1ee7cd94",
+          "rawFile": "data/staging/law-review/cd124c55065a4dde88cca242c9a44487211f5dc3de99f156e0e5971a1ee7cd94.html",
+          "textFile": "data/staging/law-review/cd124c55065a4dde88cca242c9a44487211f5dc3de99f156e0e5971a1ee7cd94.txt"
+        },
+        {
+          "law": "민법",
+          "article": "538",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053800&efYd=20241026&mode=11",
+          "sha256": "e41e7e7bbe6caf080b1ad9117b3dba9ed6e4ccbf00b29fbd328eda7a09f1e166",
+          "rawFile": "data/staging/law-review/e41e7e7bbe6caf080b1ad9117b3dba9ed6e4ccbf00b29fbd328eda7a09f1e166.html",
+          "textFile": "data/staging/law-review/e41e7e7bbe6caf080b1ad9117b3dba9ed6e4ccbf00b29fbd328eda7a09f1e166.txt"
+        },
+        {
+          "law": "민법",
+          "article": "741",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11",
+          "sha256": "6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795",
+          "rawFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.html",
+          "textFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제537조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053700&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제538조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제741조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 70,
+      "page": 11,
+      "bounds": [
+        12,
+        243.41917419433594,
+        359.0,
+        585.528076171875
+      ],
+      "prompt": "매도인甲과매수인 乙 사이에 매매 대금을 丙에게 지급하기로 하는 제3자를 위한 계약을 체결하였고, 丙이 乙에게 수익의 의사 표시를 하였다. 다음 설명 중 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "乙의 대금 채무 불이행이 있는 경우, 甲은 丙의 동의 없이 乙과의 계약을 해제할 수 없다.",
+        "乙의 기망 행위로 甲과 乙의 계약이 체결된 경우, 丙은 사기를 이유로 그 계약을 취소할 수 있다.",
+        "甲과 丙의 법률 관계가 무효인 경우, 특별한 사정이 없는 한 乙 은 丙에게 대금 지급을 거절할 수 있다.",
+        "乙이 매매 대금을 丙에게 지급한 후에 甲과 乙의 계약이 취소된 경우, 乙은 丙에게 부당 이득 반환을 청구할 수 있다.",
+        "甲과 乙이 계약을 체결할 때 丙의 권리를 변경시킬 수 있음을 유보한 경우, 甲과 乙은 丙의 권리를 변경시킬 수 있다."
+      ],
+      "answer": 5,
+      "unit": "계약총론",
+      "choiceNotes": [
+        "계약 당사자인甲은乙의 불이행을 이유로丙의 동의 없이 해제할 수 있다.",
+        "수익자인丙은甲·乙 계약의 당사자가 아니므로 그 계약을 사기로 취소할 권한이 없다.",
+        "甲·丙의 대가관계 무효는 특별한 사정 없이乙이丙에게 대항할 사유가 아니다.",
+        "계약이 취소되면乙은 원칙적으로甲을 상대로 반환을 구하며丙에게 직접 부당이득 반환을 구하지 못한다.",
+        "계약 체결 때 제3자의 권리를 변경할 권리를 유보했다면 그 유보에 따라甲·乙이丙의 권리를 변경할 수 있다."
+      ],
+      "explanation": "계약 체결 때 제3자의 권리를 변경할 권리를 유보했다면 그 유보에 따라甲·乙이丙의 권리를 변경할 수 있다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "539",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053900&efYd=20241026&mode=11",
+          "sha256": "d05e787cff19554316f3732d7dda40976aa3646d236a7d27f342d059337e338c",
+          "rawFile": "data/staging/law-review/d05e787cff19554316f3732d7dda40976aa3646d236a7d27f342d059337e338c.html",
+          "textFile": "data/staging/law-review/d05e787cff19554316f3732d7dda40976aa3646d236a7d27f342d059337e338c.txt"
+        },
+        {
+          "law": "민법",
+          "article": "541",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054100&efYd=20241026&mode=11",
+          "sha256": "7c432f617846053bc88ead3f71a96c6cb68c8b1006fa47b5cd6558c63aa277d1",
+          "rawFile": "data/staging/law-review/7c432f617846053bc88ead3f71a96c6cb68c8b1006fa47b5cd6558c63aa277d1.html",
+          "textFile": "data/staging/law-review/7c432f617846053bc88ead3f71a96c6cb68c8b1006fa47b5cd6558c63aa277d1.txt"
+        },
+        {
+          "law": "민법",
+          "article": "542",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054200&efYd=20241026&mode=11",
+          "sha256": "42222122a884c98f6ba4f963ff925af047f11b5060735fd399a0b2e0d3760870",
+          "rawFile": "data/staging/law-review/42222122a884c98f6ba4f963ff925af047f11b5060735fd399a0b2e0d3760870.html",
+          "textFile": "data/staging/law-review/42222122a884c98f6ba4f963ff925af047f11b5060735fd399a0b2e0d3760870.txt"
+        },
+        {
+          "law": "민법",
+          "article": "548",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054800&efYd=20241026&mode=11",
+          "sha256": "0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a",
+          "rawFile": "data/staging/law-review/0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a.html",
+          "textFile": "data/staging/law-review/0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a.txt"
+        },
+        {
+          "law": "민법",
+          "article": "741",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11",
+          "sha256": "6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795",
+          "rawFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.html",
+          "textFile": "data/staging/law-review/6b86c3ceab0e226615c36e6c7aaf1d06af905b1b0f571a198b5ddc92020ab795.txt"
+        },
+        {
+          "law": "[대법원 1994. 8. 12. 선고 92다41559 판결]",
+          "caseNumber": "92다41559",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "1994-08-12",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=92%EB%8B%A441559&mode=0",
+          "sha256": "2fb7ad541ba9463782eb8d40026bbc2349b927258060ff487a7c9b999233d7a5",
+          "rawFile": "data/staging/law-review/2fb7ad541ba9463782eb8d40026bbc2349b927258060ff487a7c9b999233d7a5.html",
+          "textFile": "data/staging/law-review/2fb7ad541ba9463782eb8d40026bbc2349b927258060ff487a7c9b999233d7a5.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제539조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=053900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제541조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제542조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054200&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제548조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제741조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=074100&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 1994. 8. 12. 선고 92다41559 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=92%EB%8B%A441559&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 71,
+      "page": 11,
+      "bounds": [
+        12,
+        585.528076171875,
+        359.0,
+        855.6898193359375
+      ],
+      "prompt": "매도인甲과매수인 乙 사이의 X 주택에 관한 계약이 적법하게 해제된 경우, 해제 전에 이해관계를 맺은 자로서‘계약 해제로부터 보호되는 제3자’에 해당하지 않는 자는?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "乙의 소유권 이전 등기 청구권을 압류한 자",
+        "乙의 책임 재산이 된 X 주택을 가압류한 자",
+        "乙 명의로 소유권 이전 등기가 된 X 주택에 관하여 저당권을 취득한 자",
+        "乙과 매매예약에 따라 소유권 이전 등기 청구권 보전을 위한 가등기를 마친 자",
+        "乙 명의로 소유권 이전 등기가 된 X 주택에 관하여 주택 임대차 보호법상 대항 요건을 갖춘 자"
+      ],
+      "answer": 1,
+      "unit": "계약총론",
+      "choiceNotes": [
+        "매수인의 소유권이전등기청구권을 압류한 자는 완전한 물권을 취득한 제3자가 아니어서 해제의 효과로부터 보호되지 않는다.",
+        "목적주택 자체를 가압류한 자는 보호되는 제3자에 해당한다.",
+        "매수인 명의 등기 후 저당권을 취득한 자는 보호되는 제3자다.",
+        "이전등기청구권 보전 가등기를 마친 권리자는 보호되는 제3자에 해당한다.",
+        "매수인 명의 등기 후 주택임대차법상 대항요건을 갖춘 임차인도 보호된다."
+      ],
+      "explanation": "매수인의 소유권이전등기청구권을 압류한 자는 완전한 물권을 취득한 제3자가 아니어서 해제의 효과로부터 보호되지 않는다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "548",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054800&efYd=20241026&mode=11",
+          "sha256": "0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a",
+          "rawFile": "data/staging/law-review/0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a.html",
+          "textFile": "data/staging/law-review/0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a.txt"
+        },
+        {
+          "law": "주택임대차보호법",
+          "article": "3",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-07-11",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000300&efYd=20241026&mode=11",
+          "sha256": "649fc2df43161357bc3e2bd99d007888fdb9f8feaf786ebe73e64b0f3910e9ed",
+          "rawFile": "data/staging/law-review/649fc2df43161357bc3e2bd99d007888fdb9f8feaf786ebe73e64b0f3910e9ed.html",
+          "textFile": "data/staging/law-review/649fc2df43161357bc3e2bd99d007888fdb9f8feaf786ebe73e64b0f3910e9ed.txt"
+        },
+        {
+          "law": "[대법원 2003. 1. 24. 선고 2000다22850 판결]",
+          "caseNumber": "2000다22850",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2003-01-24",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A422850&mode=0",
+          "sha256": "89819dffa53f8bb9796bb1e2bf93ffd6e3e11c0179ba865f1c2c2ee041b6b4bb",
+          "rawFile": "data/staging/law-review/89819dffa53f8bb9796bb1e2bf93ffd6e3e11c0179ba865f1c2c2ee041b6b4bb.html",
+          "textFile": "data/staging/law-review/89819dffa53f8bb9796bb1e2bf93ffd6e3e11c0179ba865f1c2c2ee041b6b4bb.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제548조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "주택임대차보호법 제3조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2003. 1. 24. 선고 2000다22850 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A422850&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "해당하지 않는"
+      ]
+    },
+    {
+      "number": 72,
+      "page": 11,
+      "bounds": [
+        12,
+        855.6898193359375,
+        359.0,
+        995.0
+      ],
+      "prompt": "乙은 甲 소유 X 토지를 매수하고 계약금을 지급한 후 X 토지를 인도받아 사용 ․수익하고 있다. 다음 설명 중 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "계약이 채무 불이행으로 해제된 경우, 乙은 甲에게 X 토지와 그 사용 이익을 반환할 의무가 있다.",
+        "계약이 채무 불이행으로 해제된 경우, 甲은 乙로부터 받은 계약금에 이자를 가산하여 반환할 의무를 진다.",
+        "甲이 乙의 중도금 지급 채무 불이행을 이유로 계약을 해제한 이후에도 乙은 착오를 이유로 계약을 취소할 수 있다.",
+        "만약 甲의 채권자가 X 토지를 가압류하면, 乙은 이를 이유로 계약을 즉시 해제할 수 있다.",
+        "만약 乙 명의로 소유권 이전 등기가 된 후 계약이 합의 해제되면, X 토지의 소유권은 甲에게 당연히 복귀한다."
+      ],
+      "answer": 4,
+      "continuationBounds": [
+        {
+          "page": 11,
+          "bounds": [
+            368.0,
+            0,
+            716.0,
+            232.98681640625
+          ]
+        }
+      ],
+      "unit": "계약총론",
+      "choiceNotes": [
+        "해제에 따른 원상회복에는 토지와 그 사용이익의 반환이 포함된다.",
+        "반환할 계약금에는 받은 날부터 이자를 가산한다.",
+        "계약해제 후에도 착오취소 요건이 있으면 착오를 이유로 취소할 수 있다.",
+        "매도인 채권자의 가압류만으로 등기이전이 곧 이행불능이 되거나 무최고 즉시해제 사유가 생기는 것은 아니다.",
+        "소유권이전 후 합의해제로 원상회복하기로 하면 당사자 사이에서는 소유권이 당연히 복귀한다."
+      ],
+      "explanation": "매도인 채권자의 가압류만으로 등기이전이 곧 이행불능이 되거나 무최고 즉시해제 사유가 생기는 것은 아니다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "109",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010900&efYd=20241026&mode=11",
+          "sha256": "61997aa8c6d990ccba7c8baa876c92073012db1631840ede061d550c35bb87da",
+          "rawFile": "data/staging/law-review/61997aa8c6d990ccba7c8baa876c92073012db1631840ede061d550c35bb87da.html",
+          "textFile": "data/staging/law-review/61997aa8c6d990ccba7c8baa876c92073012db1631840ede061d550c35bb87da.txt"
+        },
+        {
+          "law": "민법",
+          "article": "543",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054300&efYd=20241026&mode=11",
+          "sha256": "f5c02a3b9ce8525a3c6d6a50641d7ce339217ba74cdc6ee240c9044a01d99ecb",
+          "rawFile": "data/staging/law-review/f5c02a3b9ce8525a3c6d6a50641d7ce339217ba74cdc6ee240c9044a01d99ecb.html",
+          "textFile": "data/staging/law-review/f5c02a3b9ce8525a3c6d6a50641d7ce339217ba74cdc6ee240c9044a01d99ecb.txt"
+        },
+        {
+          "law": "민법",
+          "article": "544",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054400&efYd=20241026&mode=11",
+          "sha256": "8553538aa30cbf9fbdc48b572634c75dd35aa443953e247c78d165d4043d86af",
+          "rawFile": "data/staging/law-review/8553538aa30cbf9fbdc48b572634c75dd35aa443953e247c78d165d4043d86af.html",
+          "textFile": "data/staging/law-review/8553538aa30cbf9fbdc48b572634c75dd35aa443953e247c78d165d4043d86af.txt"
+        },
+        {
+          "law": "민법",
+          "article": "548",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054800&efYd=20241026&mode=11",
+          "sha256": "0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a",
+          "rawFile": "data/staging/law-review/0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a.html",
+          "textFile": "data/staging/law-review/0cb1699ee7e189e6181ce18423d8d897f6589fd810dd3aa194341c73a2bacf8a.txt"
+        },
+        {
+          "law": "민법",
+          "article": "549",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054900&efYd=20241026&mode=11",
+          "sha256": "893755acdbfe930fc11096b50d5809de7c8ea2a7596d7fb051539dfbf0e8fe61",
+          "rawFile": "data/staging/law-review/893755acdbfe930fc11096b50d5809de7c8ea2a7596d7fb051539dfbf0e8fe61.html",
+          "textFile": "data/staging/law-review/893755acdbfe930fc11096b50d5809de7c8ea2a7596d7fb051539dfbf0e8fe61.txt"
+        },
+        {
+          "law": "[대법원 2003. 1. 24. 선고 2000다22850 판결]",
+          "caseNumber": "2000다22850",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2003-01-24",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A422850&mode=0",
+          "sha256": "89819dffa53f8bb9796bb1e2bf93ffd6e3e11c0179ba865f1c2c2ee041b6b4bb",
+          "rawFile": "data/staging/law-review/89819dffa53f8bb9796bb1e2bf93ffd6e3e11c0179ba865f1c2c2ee041b6b4bb.html",
+          "textFile": "data/staging/law-review/89819dffa53f8bb9796bb1e2bf93ffd6e3e11c0179ba865f1c2c2ee041b6b4bb.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제109조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=010900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제543조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제544조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제548조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제549조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=054900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2003. 1. 24. 선고 2000다22850 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A422850&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 73,
+      "page": 11,
+      "bounds": [
+        368.0,
+        232.98681640625,
+        716.0,
+        573.8966064453125
+      ],
+      "prompt": "건물 소유를 목적으로 하는 토지 임차인의 지상 물 매수 청구권에 관한 설명으로 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "지상 건물을 타인에게 양도한 임차인도 매수 청구권을 행사할 수 있다.",
+        "임차인은 저당권이 설정된 건물에 대해서는 매수 청구권을 행사할 수 없다.",
+        "토지 소유자가 아닌 제3자가 토지를 임대한 경우, 임대인은 특별한 사정이 없는 한 매수 청구권의 상대방이 될 수 없다.",
+        "임대인이 임차권 소멸 당시에 이미 토지 소유권을 상실하였더라도 임차인은 그에게 매수 청구권을 행사할 수 있다.",
+        "기간의 정함이 없는 임대차에서 임대인의 해지 통고에 의하여 임차권이 소멸된 경우, 임차인은 매수 청구권을 행사할 수 없다."
+      ],
+      "answer": 3,
+      "unit": "계약각론",
+      "choiceNotes": [
+        "건물 소유를 잃은 종전 임차인은 자기 건물의 매수를 구할 수 없다.",
+        "건물에 저당권이 설정되어 있어도 매수청구권을 행사할 수 있다.",
+        "토지소유자가 아닌 제3자가 임대한 경우 그 임대인은 특별한 사정이 없으면 지상물매수청구의 상대방이 되지 못한다.",
+        "임차권 소멸 당시 이미 소유권을 상실한 종전 임대인은 원칙적으로 상대방이 아니다.",
+        "기간 없는 임대차가 임대인의 해지통고로 종료되어도 매수청구권을 행사할 수 있다."
+      ],
+      "explanation": "토지소유자가 아닌 제3자가 임대한 경우 그 임대인은 특별한 사정이 없으면 지상물매수청구의 상대방이 되지 못한다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "643",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=064300&efYd=20241026&mode=11",
+          "sha256": "439396ca179ce5710c553670dfd70105c251241ea47c23a7cb6e60a577df86c5",
+          "rawFile": "data/staging/law-review/439396ca179ce5710c553670dfd70105c251241ea47c23a7cb6e60a577df86c5.html",
+          "textFile": "data/staging/law-review/439396ca179ce5710c553670dfd70105c251241ea47c23a7cb6e60a577df86c5.txt"
+        },
+        {
+          "law": "[대법원 2017. 4. 26. 선고 2014다72449, 72456 판결]",
+          "caseNumber": "2014다72449, 72456",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2017-04-26",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=184753",
+          "sha256": "b4e0c46bb9ff5f80c820f28a46317cffd11dfb300d1b1cfe741795341350d85b",
+          "rawFile": "data/staging/law-review/b4e0c46bb9ff5f80c820f28a46317cffd11dfb300d1b1cfe741795341350d85b.html",
+          "textFile": "data/staging/law-review/b4e0c46bb9ff5f80c820f28a46317cffd11dfb300d1b1cfe741795341350d85b.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제643조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=064300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2017. 4. 26. 선고 2014다72449, 72456 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=184753"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 74,
+      "page": 11,
+      "bounds": [
+        368.0,
+        573.8966064453125,
+        716.0,
+        995.0
+      ],
+      "prompt": "甲은 자신의 X 주택을 보증금 2 억 원, 월 차임 50 만 원으로 乙에게 임대하였는데, 乙이 전입 신고 후 X 주택을 점유 ․사용하면서 차임을 연체하다가 계약이 종료되었다. 계약 종료 전에 X 주택의 소유권이 매매를 원인으로 丙에게 이전되었다. 다음 설명 중 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "특별한 사정이 없는 한 丙이 임대인의 지위를 승계한 것으로 본다.",
+        "연체 차임에 대한 지연 손해 금의 발생 종기는 특별한 사정이 없는 한 X 주택이 반환되는 때이다.",
+        "丙은 甲의 차임 채권을 양수하지 않았다면 X 주택을 반환 받을 때 보증금에서 이를 공제할 수 없다.",
+        "X 주택을 반환할 때까지 잔존하는 甲의 차임 채권은 압류가 되었더라도 보증금에서 당연히 공제된다.",
+        "X 주택을 반환하지 않으면, 특별한 사정이 없는 한 乙은 보증금이 있음을 이유로 연체 차임의 지급을 거절할 수 없다."
+      ],
+      "answer": 3,
+      "unit": "계약각론",
+      "choiceNotes": [
+        "대항력 있는 임대차의 주택양수인丙은 임대인의 지위를 승계한다.",
+        "연체차임 지연손해금은 특별한 사정 없이 주택 반환 시까지 발생한다.",
+        "주택양수인은 종전 임대인의 연체차임채권을 별도로 양수하지 않아도 목적물 반환 때 보증금에서 이를 공제할 수 있다. 공제할 수 없다는 설명이 틀렸다.",
+        "반환 때까지 담보되는 연체차임은 압류되었더라도 보증금에서 당연히 공제된다.",
+        "보증금이 있다는 사정만으로 임차인이 차임 지급을 거절할 수 없다."
+      ],
+      "explanation": "주택양수인은 종전 임대인의 연체차임채권을 별도로 양수하지 않아도 목적물 반환 때 보증금에서 이를 공제할 수 있다. 공제할 수 없다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "민법",
+          "article": "618",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=061800&efYd=20241026&mode=11",
+          "sha256": "53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d",
+          "rawFile": "data/staging/law-review/53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d.html",
+          "textFile": "data/staging/law-review/53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d.txt"
+        },
+        {
+          "law": "주택임대차보호법",
+          "article": "3",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-07-11",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000300&efYd=20241026&mode=11",
+          "sha256": "649fc2df43161357bc3e2bd99d007888fdb9f8feaf786ebe73e64b0f3910e9ed",
+          "rawFile": "data/staging/law-review/649fc2df43161357bc3e2bd99d007888fdb9f8feaf786ebe73e64b0f3910e9ed.html",
+          "textFile": "data/staging/law-review/649fc2df43161357bc3e2bd99d007888fdb9f8feaf786ebe73e64b0f3910e9ed.txt"
+        },
+        {
+          "law": "[대법원 2014. 2. 27. 선고 2009다39233 판결]",
+          "caseNumber": "2009다39233",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2014-02-27",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2009%EB%8B%A439233&mode=0",
+          "sha256": "9757c1db51868cc513c222a79598a806ff92c381c9c6d91d1fcee9cf2cd7a4dc",
+          "rawFile": "data/staging/law-review/9757c1db51868cc513c222a79598a806ff92c381c9c6d91d1fcee9cf2cd7a4dc.html",
+          "textFile": "data/staging/law-review/9757c1db51868cc513c222a79598a806ff92c381c9c6d91d1fcee9cf2cd7a4dc.txt"
+        },
+        {
+          "law": "[대법원 2017. 3. 22. 선고 2016다218874 판결]",
+          "caseNumber": "2016다218874",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2017-03-22",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2016%EB%8B%A4218874&mode=0",
+          "sha256": "adedcc204e85e42a1a404a6490fae43072f8bd14244c4e8a192ef64574b57c1d",
+          "rawFile": "data/staging/law-review/adedcc204e85e42a1a404a6490fae43072f8bd14244c4e8a192ef64574b57c1d.html",
+          "textFile": "data/staging/law-review/adedcc204e85e42a1a404a6490fae43072f8bd14244c4e8a192ef64574b57c1d.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "민법 제618조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=061800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "주택임대차보호법 제3조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2014. 2. 27. 선고 2009다39233 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2009%EB%8B%A439233&mode=0"
+        },
+        {
+          "title": "[대법원 2017. 3. 22. 선고 2016다218874 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2016%EB%8B%A4218874&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 75,
+      "page": 12,
+      "bounds": [
+        12,
+        25.778881072998047,
+        359.0,
+        240.54127502441406
+      ],
+      "prompt": "임차인 乙은 임대인 甲에게 2024.  3.10.로 기간이 만료되는 X 주택의 임대차 계약에 대해 주택 임대차 보호법에 따라 갱신 요구 통지를 하여 그 통지가2024.1.5. 甲에게 도달하였고, 甲이 갱신 거절 통지를 하지 않아 계약이 갱신되었다. 그 후 乙이 갱신된 계약 기간이 개시되기 전인 2024.  1.29. 갱신된 임대차 계약의 해지를 통지하여2024.1.30. 甲에게 도달하였다. 임대차 계약의 종료일은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "2024.1.30.",
+        "2024.3.10.",
+        "2024.4.30.",
+        "2024.6.10.",
+        "2026.3.10."
+      ],
+      "answer": 3,
+      "unit": "민사특별법",
+      "choiceNotes": [
+        "해지통지 도달일 즉시 종료되는 것은 아니다.",
+        "종전 계약기간 만료일을 기준으로 종료일을 정하지 않는다.",
+        "갱신요구에 따른 갱신은 그 요구의 도달로 효력이 생긴다. 갱신기간 개시 전 해지통지도 유효하며2024년1월30일 도달일부터3개월 후인4월30일에 종료한다.",
+        "갱신기간이 시작되는3월10일부터3개월을 세는 것이 아니다.",
+        "갱신 후2년을 채워야만 해지할 수 있는 것은 아니다."
+      ],
+      "explanation": "갱신요구에 따른 갱신은 그 요구의 도달로 효력이 생긴다. 갱신기간 개시 전 해지통지도 유효하며2024년1월30일 도달일부터3개월 후인4월30일에 종료한다.",
+      "legalEvidence": [
+        {
+          "law": "주택임대차보호법",
+          "article": "6-2",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-07-11",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000602&efYd=20241026&mode=11",
+          "sha256": "44848e164017853e3d950ba36a4601c07715e4c56fb95ea180629b4ba2825fef",
+          "rawFile": "data/staging/law-review/44848e164017853e3d950ba36a4601c07715e4c56fb95ea180629b4ba2825fef.html",
+          "textFile": "data/staging/law-review/44848e164017853e3d950ba36a4601c07715e4c56fb95ea180629b4ba2825fef.txt"
+        },
+        {
+          "law": "주택임대차보호법",
+          "article": "6-3",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-07-11",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000603&efYd=20241026&mode=11",
+          "sha256": "9c14b04764f94de916816175f8b90c7fde2b38034037ced2984f9b82ceba609f",
+          "rawFile": "data/staging/law-review/9c14b04764f94de916816175f8b90c7fde2b38034037ced2984f9b82ceba609f.html",
+          "textFile": "data/staging/law-review/9c14b04764f94de916816175f8b90c7fde2b38034037ced2984f9b82ceba609f.txt"
+        },
+        {
+          "law": "[대법원 2024. 1. 11. 선고 2023다258672 판결]",
+          "caseNumber": "2023다258672",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2024-01-11",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%8B%A4258672&mode=0",
+          "sha256": "5529ab0995033f2be9637d1bcf269bb9eedd3c9e89e0de5019f27d1b69c67503",
+          "rawFile": "data/staging/law-review/5529ab0995033f2be9637d1bcf269bb9eedd3c9e89e0de5019f27d1b69c67503.html",
+          "textFile": "data/staging/law-review/5529ab0995033f2be9637d1bcf269bb9eedd3c9e89e0de5019f27d1b69c67503.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "주택임대차보호법 제6-2조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000602&efYd=20241026&mode=11"
+        },
+        {
+          "title": "주택임대차보호법 제6-3조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000603&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2024. 1. 11. 선고 2023다258672 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%8B%A4258672&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "dateCheck": {
+        "renewalRequestReceived": "2024-01-05",
+        "noticeSent": "2024-01-29",
+        "noticeReceived": "2024-01-30",
+        "monthsAfterReceipt": 3,
+        "terminationDate": "2024-04-30"
+      }
+    },
+    {
+      "number": 76,
+      "page": 12,
+      "bounds": [
+        12,
+        240.54127502441406,
+        359.0,
+        456.7425842285156
+      ],
+      "prompt": "집합 건물의 소유 및 관리에 관한 법률상 관리인에 관한 설명으로 틀린 것은?",
+      "options": [
+        "관리인은 구분 소유자여야한다.",
+        "관리인은 공용 부분의 보존 행위를 할 수 있다.",
+        "관리인의 임기는 2년의 범위에서 규약으로 정한다.",
+        "관리인은 규약에 달리 정한 바가 없으면 관리 위원회의 위원이 될 수 없다.",
+        "관리인의 대표권은 제한할 수 있지만, 이를 선의의 제3자에게 대항할 수 없다."
+      ],
+      "answer": 1,
+      "unit": "민사특별법",
+      "choiceNotes": [
+        "관리인은 구분소유자일 필요가 없다. 구분소유자여야 한다는 설명이 틀렸다.",
+        "관리인은 공용부분 보존행위를 할 수 있다.",
+        "임기는 규약으로2년의 범위에서 정한다.",
+        "규약에 달리 정한 바 없으면 관리인은 관리위원이 되지 못한다.",
+        "대표권 제한은 선의의 제3자에게 대항하지 못한다."
+      ],
+      "explanation": "관리인은 구분소유자일 필요가 없다. 구분소유자여야 한다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "집합건물의 소유 및 관리에 관한 법률",
+          "article": "24",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-09-29",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A7%91%ED%95%A9%EA%B1%B4%EB%AC%BC%EC%9D%98+%EC%86%8C%EC%9C%A0+%EB%B0%8F+%EA%B4%80%EB%A6%AC%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=002400&efYd=20241026&mode=11",
+          "sha256": "8c5feb49b30a1b0a2f72b497ec0afd25616cc7f92c6e4823a91965d29389fcf4",
+          "rawFile": "data/staging/law-review/8c5feb49b30a1b0a2f72b497ec0afd25616cc7f92c6e4823a91965d29389fcf4.html",
+          "textFile": "data/staging/law-review/8c5feb49b30a1b0a2f72b497ec0afd25616cc7f92c6e4823a91965d29389fcf4.txt"
+        },
+        {
+          "law": "집합건물의 소유 및 관리에 관한 법률",
+          "article": "25",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-09-29",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A7%91%ED%95%A9%EA%B1%B4%EB%AC%BC%EC%9D%98+%EC%86%8C%EC%9C%A0+%EB%B0%8F+%EA%B4%80%EB%A6%AC%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=002500&efYd=20241026&mode=11",
+          "sha256": "7bf4c556271b9e6bdeed4bf5cc818b48f5f83ea2e5aa364d70ee7a9f821207db",
+          "rawFile": "data/staging/law-review/7bf4c556271b9e6bdeed4bf5cc818b48f5f83ea2e5aa364d70ee7a9f821207db.html",
+          "textFile": "data/staging/law-review/7bf4c556271b9e6bdeed4bf5cc818b48f5f83ea2e5aa364d70ee7a9f821207db.txt"
+        },
+        {
+          "law": "집합건물의 소유 및 관리에 관한 법률",
+          "article": "26-3",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2023-09-29",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A7%91%ED%95%A9%EA%B1%B4%EB%AC%BC%EC%9D%98+%EC%86%8C%EC%9C%A0+%EB%B0%8F+%EA%B4%80%EB%A6%AC%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=002603&efYd=20241026&mode=11",
+          "sha256": "780434eddac11c292e3cb735b0b5ac07bfc3c7dbe3119f9e04254b9518a87808",
+          "rawFile": "data/staging/law-review/780434eddac11c292e3cb735b0b5ac07bfc3c7dbe3119f9e04254b9518a87808.html",
+          "textFile": "data/staging/law-review/780434eddac11c292e3cb735b0b5ac07bfc3c7dbe3119f9e04254b9518a87808.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "집합건물의 소유 및 관리에 관한 법률 제24조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A7%91%ED%95%A9%EA%B1%B4%EB%AC%BC%EC%9D%98+%EC%86%8C%EC%9C%A0+%EB%B0%8F+%EA%B4%80%EB%A6%AC%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=002400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "집합건물의 소유 및 관리에 관한 법률 제25조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A7%91%ED%95%A9%EA%B1%B4%EB%AC%BC%EC%9D%98+%EC%86%8C%EC%9C%A0+%EB%B0%8F+%EA%B4%80%EB%A6%AC%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=002500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "집합건물의 소유 및 관리에 관한 법률 제26-3조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A7%91%ED%95%A9%EA%B1%B4%EB%AC%BC%EC%9D%98+%EC%86%8C%EC%9C%A0+%EB%B0%8F+%EA%B4%80%EB%A6%AC%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=002603&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 77,
+      "page": 12,
+      "bounds": [
+        12,
+        456.7425842285156,
+        359.0,
+        818.0374145507812
+      ],
+      "prompt": "甲은 乙에게 무이자로 빌려 준 1 억 원을 담보하기 위해, 丙 명의의 저당권(피담보 채권 5,000 만 원)이 설정된 乙 소유의 X 건물(시가 2 억 원)에 관하여 담보가 등기를 마쳤고, 乙은 변제기가 도래한 甲에 대한 차용 금을 지급하지 않고 있다. 다음 설명 중 틀린 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲이 귀속 정산 절차에 따라 적법하게 X 건물의 소유권을 취득하면 丙의 저당권은 소멸한다.",
+        "甲이 乙에게 청산 금을 지급하지 않고 자신의 명의로 본 등기를 마친 경우, 그 등기는 무효이다.",
+        "甲의 청산 금 지급 채무와 乙의 가등기에 기한 본 등기 및 X 건물 인도 채무는 동시 이행 관계에 있다.",
+        "경매 절차에서 丁이 X 건물의 소유권을 취득하면 특별한 사정이 없는 한 甲의 가등기 담보권은 소멸한다.",
+        "만약 청산 금이 없는 경우, 적법하게 실행 통지를 하여 2개월의 청산 기간이 지나면 청산 절차의 종료와 함께 X 건물에 대한 사용 ㆍ수익권은 甲에게 귀속된다."
+      ],
+      "answer": 1,
+      "unit": "민사특별법",
+      "choiceNotes": [
+        "귀속정산으로甲이 소유권을 취득해도 선순위丙의 저당권은 소멸하지 않는다. 소멸한다는 설명이 틀렸다.",
+        "청산금이 있는데 이를 지급하지 않고 한 본등기는 청산절차를 거치지 않아 무효다.",
+        "청산금 지급과 가등기에 기한 본등기·목적물 인도는 동시이행관계다.",
+        "경매로 제3자가 소유권을 취득하면 특별한 사정 없이 담보가등기권은 소멸한다.",
+        "청산금이 없다는 적법한 실행통지 후2개월의 청산기간이 지나 정산이 끝나면 사용·수익권이 귀속된다."
+      ],
+      "explanation": "귀속정산으로甲이 소유권을 취득해도 선순위丙의 저당권은 소멸하지 않는다. 소멸한다는 설명이 틀렸다.",
+      "legalEvidence": [
+        {
+          "law": "가등기담보 등에 관한 법률",
+          "article": "3",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2017-03-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000300&efYd=20241026&mode=11",
+          "sha256": "c34a6dc599da686984f11871cf8b1ebd34a0f8712563ddd2f730aa8724254b30",
+          "rawFile": "data/staging/law-review/c34a6dc599da686984f11871cf8b1ebd34a0f8712563ddd2f730aa8724254b30.html",
+          "textFile": "data/staging/law-review/c34a6dc599da686984f11871cf8b1ebd34a0f8712563ddd2f730aa8724254b30.txt"
+        },
+        {
+          "law": "가등기담보 등에 관한 법률",
+          "article": "4",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2017-03-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000400&efYd=20241026&mode=11",
+          "sha256": "bba3e56a7512f575c9c245e4fd4f9f16e744c52fa356827cbb063591bd937757",
+          "rawFile": "data/staging/law-review/bba3e56a7512f575c9c245e4fd4f9f16e744c52fa356827cbb063591bd937757.html",
+          "textFile": "data/staging/law-review/bba3e56a7512f575c9c245e4fd4f9f16e744c52fa356827cbb063591bd937757.txt"
+        },
+        {
+          "law": "가등기담보 등에 관한 법률",
+          "article": "5",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2017-03-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000500&efYd=20241026&mode=11",
+          "sha256": "06910437dd7b988675f2d919d02f97aa2d4257f12d2b7e28afc370b5d73fe6ae",
+          "rawFile": "data/staging/law-review/06910437dd7b988675f2d919d02f97aa2d4257f12d2b7e28afc370b5d73fe6ae.html",
+          "textFile": "data/staging/law-review/06910437dd7b988675f2d919d02f97aa2d4257f12d2b7e28afc370b5d73fe6ae.txt"
+        },
+        {
+          "law": "가등기담보 등에 관한 법률",
+          "article": "14",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2017-03-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=001400&efYd=20241026&mode=11",
+          "sha256": "34b77961a7a18b93e8b777d25f9d58707eb841ff06bb670cca703db28fb14ffd",
+          "rawFile": "data/staging/law-review/34b77961a7a18b93e8b777d25f9d58707eb841ff06bb670cca703db28fb14ffd.html",
+          "textFile": "data/staging/law-review/34b77961a7a18b93e8b777d25f9d58707eb841ff06bb670cca703db28fb14ffd.txt"
+        },
+        {
+          "law": "가등기담보 등에 관한 법률",
+          "article": "15",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2017-03-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=001500&efYd=20241026&mode=11",
+          "sha256": "9eccd4fc2946d8e7602d79e91d97aa27ad3f26a497709e63fa525da3db9b11b6",
+          "rawFile": "data/staging/law-review/9eccd4fc2946d8e7602d79e91d97aa27ad3f26a497709e63fa525da3db9b11b6.html",
+          "textFile": "data/staging/law-review/9eccd4fc2946d8e7602d79e91d97aa27ad3f26a497709e63fa525da3db9b11b6.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "가등기담보 등에 관한 법률 제3조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "가등기담보 등에 관한 법률 제4조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "가등기담보 등에 관한 법률 제5조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000500&efYd=20241026&mode=11"
+        },
+        {
+          "title": "가등기담보 등에 관한 법률 제14조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=001400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "가등기담보 등에 관한 법률 제15조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%80%EB%93%B1%EA%B8%B0%EB%8B%B4%EB%B3%B4+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=001500&efYd=20241026&mode=11"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "underlines": [
+        "틀린"
+      ]
+    },
+    {
+      "number": 78,
+      "page": 12,
+      "bounds": [
+        12,
+        818.0374145507812,
+        359.0,
+        995.0
+      ],
+      "prompt": "甲은 친구 乙과의 명의 신탁 약정에 따라 2024.  3.  5. 자신의 X 부동산을 乙 명의로 소유권 이전 등기를 해 주었고, 그 후 乙은 丙에게 이를 매도하고 丙 명의로 소유권 이전 등기를 해 주었다. 다음 설명 중 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲은 乙을 상대로 불법 행위로 인한 손해 배상을 청구할 수 있다.",
+        "甲과 乙의 명의 신탁 약정으로 인해 乙과 丙의 매매 계약은 무효이다.",
+        "甲은 丙을 상대로 X 부동산에 관한 소유권 이전 등기 말소를 청구할 수 있다.",
+        "甲은 乙을 상대로 명의 신탁 약정 해지를 원인으로 하는 소유권 이전 등기를 청구할 수 있다.",
+        "만약 乙이 X 부동산의 소유권을 丙으로부터 다시 취득한다면, 甲은 乙을 상대로 소유권에 기하여 이전 등기를 청구할 수 있다."
+      ],
+      "answer": 1,
+      "continuationBounds": [
+        {
+          "page": 12,
+          "bounds": [
+            368.0,
+            0,
+            716.0,
+            187.77999877929688
+          ]
+        }
+      ],
+      "unit": "민사특별법",
+      "choiceNotes": [
+        "양자간 명의신탁에서 수탁자의 임의처분으로 신탁자가 소유권을 잃으면 수탁자에 대한 불법행위 손해배상을 청구할 수 있다.",
+        "명의신탁약정이 무효여도乙·丙의 매매가 그 이유로 무효가 되지 않는다.",
+        "제3자丙은 유효하게 소유권을 취득하므로甲은丙에게 등기말소를 구하지 못한다.",
+        "무효인 명의신탁약정의 해지를 원인으로 이전등기를 구할 수 없다.",
+        "수탁자가 제3자에게서 다시 소유권을 취득해도 신탁자의 종전 소유권이 회복되지는 않는다. 소유권에 기한 이전등기를 구할 수 없다는 점을 구별한다."
+      ],
+      "explanation": "양자간 명의신탁에서 수탁자의 임의처분으로 신탁자가 소유권을 잃으면 수탁자에 대한 불법행위 손해배상을 청구할 수 있다.",
+      "legalEvidence": [
+        {
+          "law": "부동산 실권리자명의 등기에 관한 법률",
+          "article": "4",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2020-03-24",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%8B%A4%EA%B6%8C%EB%A6%AC%EC%9E%90%EB%AA%85%EC%9D%98+%EB%93%B1%EA%B8%B0%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000400&efYd=20241026&mode=11",
+          "sha256": "fc7ade89a060fc648e4c1c9214e2c44eeb3fd511644a6a40775f884046315d2d",
+          "rawFile": "data/staging/law-review/fc7ade89a060fc648e4c1c9214e2c44eeb3fd511644a6a40775f884046315d2d.html",
+          "textFile": "data/staging/law-review/fc7ade89a060fc648e4c1c9214e2c44eeb3fd511644a6a40775f884046315d2d.txt"
+        },
+        {
+          "law": "민법",
+          "article": "213",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021300&efYd=20241026&mode=11",
+          "sha256": "385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282",
+          "rawFile": "data/staging/law-review/385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282.html",
+          "textFile": "data/staging/law-review/385c5bf1aa96a710fa3881ce921cc8c753aa0f436e6732e317608feedf059282.txt"
+        },
+        {
+          "law": "[대법원 2013. 2. 28. 선고 2010다89814 판결]",
+          "caseNumber": "2010다89814",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2013-02-28",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2010%EB%8B%A489814&mode=0",
+          "sha256": "5d93de049f91e08468c80300f5894b971c9742c4bb5fcac159a4ff800055d721",
+          "rawFile": "data/staging/law-review/5d93de049f91e08468c80300f5894b971c9742c4bb5fcac159a4ff800055d721.html",
+          "textFile": "data/staging/law-review/5d93de049f91e08468c80300f5894b971c9742c4bb5fcac159a4ff800055d721.txt"
+        },
+        {
+          "law": "[대법원 2014. 2. 13. 선고 2012다97864 판결]",
+          "caseNumber": "primary-trust",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2014-02-13",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=176226",
+          "sha256": "f119d4675792fbcb33dc5007760d60fc89f278f8960968893db21604f4a0da5c",
+          "rawFile": "data/staging/law-review/f119d4675792fbcb33dc5007760d60fc89f278f8960968893db21604f4a0da5c.html",
+          "textFile": "data/staging/law-review/f119d4675792fbcb33dc5007760d60fc89f278f8960968893db21604f4a0da5c.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "부동산 실권리자명의 등기에 관한 법률 제4조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%8B%A4%EA%B6%8C%EB%A6%AC%EC%9E%90%EB%AA%85%EC%9D%98+%EB%93%B1%EA%B8%B0%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=000400&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제213조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=021300&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2013. 2. 28. 선고 2010다89814 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2010%EB%8B%A489814&mode=0"
+        },
+        {
+          "title": "[대법원 2014. 2. 13. 선고 2012다97864 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=176226"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
+    },
+    {
+      "number": 79,
+      "page": 12,
+      "bounds": [
+        368.0,
+        187.77999877929688,
+        716.0,
+        366.6886901855469
+      ],
+      "prompt": "임차인 乙은 甲 소유의 X 상가 건물에 관하여 월 차임 200 만 원, 기간2023.5.24. ～2024.5.23.로하는 임대차 계약을 甲과 체결하였고, 기간 만료 14일 전인 2024.  5.  9. 갱신 거절의 통지를 하여 다음날 甲에게 도달하였다. 임대차 계약의 종료일은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "2024.5.10.",
+        "2024.5.23.",
+        "2024.8.23.",
+        "2024.11.23.",
+        "2025.5.23."
+      ],
+      "answer": 2,
+      "unit": "민사특별법",
+      "choiceNotes": [
+        "갱신거절 통지가 도달한 날 즉시 종료되는 것은 아니다.",
+        "상가임대차법은 임차인의 갱신거절 통지기간을 임대인처럼 제한하지 않는다. 만료14일 전 발송하여13일 전 도달한 거절도 유효하므로 원래 만료일인2024년5월23일에 종료한다.",
+        "묵시적 갱신 후 해지의3개월 규정을 적용할 사안이 아니다.",
+        "6개월 후 종료로 볼 근거가 없다.",
+        "기간만료 전 임차인의 갱신거절로 묵시갱신되지 않는다."
+      ],
+      "explanation": "상가임대차법은 임차인의 갱신거절 통지기간을 임대인처럼 제한하지 않는다. 만료14일 전 발송하여13일 전 도달한 거절도 유효하므로 원래 만료일인2024년5월23일에 종료한다.",
+      "legalEvidence": [
+        {
+          "law": "상가건물 임대차보호법",
+          "article": "10",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2022-01-04",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%83%81%EA%B0%80%EA%B1%B4%EB%AC%BC+%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=001000&efYd=20241026&mode=11",
+          "sha256": "a708fa287ed176708bf1b3e3caea6e69564450f548fc7406e6f0d1654f9e44b2",
+          "rawFile": "data/staging/law-review/a708fa287ed176708bf1b3e3caea6e69564450f548fc7406e6f0d1654f9e44b2.html",
+          "textFile": "data/staging/law-review/a708fa287ed176708bf1b3e3caea6e69564450f548fc7406e6f0d1654f9e44b2.txt"
+        },
+        {
+          "law": "[대법원 2024. 6. 27. 선고 2023다307024 판결]",
+          "caseNumber": "2023다307024",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2024-06-27",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%8B%A4307024&mode=0",
+          "sha256": "7319cb1d6a9b33e3a821db3b50082572db9159cc6b721ae77313b30bf370cebd",
+          "rawFile": "data/staging/law-review/7319cb1d6a9b33e3a821db3b50082572db9159cc6b721ae77313b30bf370cebd.html",
+          "textFile": "data/staging/law-review/7319cb1d6a9b33e3a821db3b50082572db9159cc6b721ae77313b30bf370cebd.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "상가건물 임대차보호법 제10조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%83%81%EA%B0%80%EA%B1%B4%EB%AC%BC+%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=001000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2024. 6. 27. 선고 2023다307024 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%8B%A4307024&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true,
+      "dateCheck": {
+        "noticeSent": "2024-05-09",
+        "noticeReceived": "2024-05-10",
+        "originalExpiry": "2024-05-23",
+        "terminationDate": "2024-05-23"
+      }
+    },
+    {
+      "number": 80,
+      "page": 12,
+      "bounds": [
+        368.0,
+        366.6886901855469,
+        716.0,
+        995.0
+      ],
+      "prompt": "상가 건물 임대차 보호법이 적용되는 X 건물에 관하여 임대인 甲과 임차인 乙이 보증금 3 억 원, 월 차임 60 만 원으로 정하여 체결한 임대차가 기간 만료로 종료되었다. 그런데 甲이 乙에게 보증금을 반환하지 않아서 乙이 현재 X 건물을 점유 ㆍ사용하고 있다. 다음 설명 중 옳은 것은?(다툼이 있으면 판례에 따름)",
+      "options": [
+        "甲은 乙에게 불법 행위로 인한 손해 배상을 청구할 수 있다.",
+        "乙은 甲에 대해 채무 불이행으로 인한 손해 배상 의무를 진다.",
+        "甲은 乙에게 차임에 상당하는 부당 이득 반환을 청구할 수 있다.",
+        "甲은 乙에게 종전 임대차 계약에서 정한 차임의 지급을 청구할 수 있다.",
+        "乙은 보증금을 반환 받을 때까지 X 건물에 대해 유치권을 행사할 수 있다."
+      ],
+      "answer": 4,
+      "unit": "민사특별법",
+      "choiceNotes": [
+        "보증금 반환 전 임대차관계가 존속하는 것으로 의제되어 점유·사용 자체가 불법행위가 아니다.",
+        "이 사안은 차임 지급의 문제이며 정당한 점유 자체에 채무불이행 손해배상책임을 물을 수 없다.",
+        "임대차 존속의제에 따른 사용이므로 차임 상당 부당이득 반환의 문제가 아니다.",
+        "보증금 반환 전 임대차관계가 존속하는 것으로 보므로 계속 사용·수익한乙에게甲은 종전 약정 차임 월60만원을 청구할 수 있다.",
+        "임대차보증금 반환채권은 목적물과의 견련성이 없어 유치권의 피담보채권이 되지 않는다."
+      ],
+      "explanation": "보증금 반환 전 임대차관계가 존속하는 것으로 보므로 계속 사용·수익한乙에게甲은 종전 약정 차임 월60만원을 청구할 수 있다.",
+      "legalEvidence": [
+        {
+          "law": "상가건물 임대차보호법",
+          "article": "9",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2022-01-04",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%83%81%EA%B0%80%EA%B1%B4%EB%AC%BC+%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000900&efYd=20241026&mode=11",
+          "sha256": "419369949f6b981828e27994a302e8fd97e8c50031615093f9c933f4d15feaaa",
+          "rawFile": "data/staging/law-review/419369949f6b981828e27994a302e8fd97e8c50031615093f9c933f4d15feaaa.html",
+          "textFile": "data/staging/law-review/419369949f6b981828e27994a302e8fd97e8c50031615093f9c933f4d15feaaa.txt"
+        },
+        {
+          "law": "민법",
+          "article": "320",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032000&efYd=20241026&mode=11",
+          "sha256": "1e37f3b63e3d429b6b2ca4c478371bdf404e5149fe42f435b7138131b52fec7b",
+          "rawFile": "data/staging/law-review/1e37f3b63e3d429b6b2ca4c478371bdf404e5149fe42f435b7138131b52fec7b.html",
+          "textFile": "data/staging/law-review/1e37f3b63e3d429b6b2ca4c478371bdf404e5149fe42f435b7138131b52fec7b.txt"
+        },
+        {
+          "law": "민법",
+          "article": "618",
+          "asOf": "2024-10-26",
+          "observedEffectiveDate": "2024-05-17",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=061800&efYd=20241026&mode=11",
+          "sha256": "53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d",
+          "rawFile": "data/staging/law-review/53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d.html",
+          "textFile": "data/staging/law-review/53642c29fdb6d649b076837374d9bb8d31443da7aaa111188208125663c1f99d.txt"
+        },
+        {
+          "law": "[대법원 2023. 11. 9. 선고 2023다257600 판결]",
+          "caseNumber": "2023다257600",
+          "article": "판시사항 및 이유",
+          "sourceType": "court-decision",
+          "asOf": "2024-10-26",
+          "decisionDate": "2023-11-09",
+          "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%8B%A4257600&mode=0",
+          "sha256": "383373e6080aa574d2daf9c9e2dfea9d036dcf8216ccb514179bcfc0780104b6",
+          "rawFile": "data/staging/law-review/383373e6080aa574d2daf9c9e2dfea9d036dcf8216ccb514179bcfc0780104b6.html",
+          "textFile": "data/staging/law-review/383373e6080aa574d2daf9c9e2dfea9d036dcf8216ccb514179bcfc0780104b6.txt"
+        }
+      ],
+      "references": [
+        {
+          "title": "상가건물 임대차보호법 제9조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%83%81%EA%B0%80%EA%B1%B4%EB%AC%BC+%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000900&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제320조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=032000&efYd=20241026&mode=11"
+        },
+        {
+          "title": "민법 제618조 (2024년 출제 기준)",
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EB%B2%95&joNo=061800&efYd=20241026&mode=11"
+        },
+        {
+          "title": "[대법원 2023. 11. 9. 선고 2023다257600 판결]",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%8B%A4257600&mode=0"
+        }
+      ],
+      "publishReady": true,
+      "transcriptionSelfChecked": true,
+      "choiceAnalysisSelfChecked": true,
+      "explanationSelfChecked": true,
+      "legalBasisSelfChecked": true
     }
   ]
 }

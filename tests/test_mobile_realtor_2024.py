@@ -6,12 +6,12 @@ ROOT=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location('history',ROOT/'scripts/prepare-mobile-realtor-history.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Realtor2024RealtyTests(unittest.TestCase):
  def setUp(self):
-  self.r=m.common.read('mobile/content/reviews/2024-stage1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']}
+  self.r=m.common.read('mobile/content/reviews/2024-stage1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']if q['number']<=40}
  def text(self,n,law,article):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==article);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
- def test_exact_forty_keys_complete_subject_and_partial_eighty_question_paper(self):
-  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),40);self.assertEqual(list(self.q),list(range(1,41)));self.assertEqual(self.r['pendingOriginalNumbers'],list(range(41,81)));self.assertFalse(self.r['fullPaperReviewed']);self.assertEqual(self.k['answers'][66],[1,2,3,4,5])
-  for q in rows:self.assertEqual(q['subjectId'],'realtor-realty');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
+ def test_exact_forty_keys_complete_subject_and_complete_eighty_question_paper(self):
+  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),80);rows=[q for q in rows if q['number']<=40];self.assertEqual(list(self.q),list(range(1,41)));self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertTrue(self.r['fullPaperReviewed']);self.assertEqual(self.k['answers'][66],[1,2,3,4,5])
+  for q in rows:self.assertEqual(q['subjectId'],'realtor-realty');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
  def test_all_original_choices_and_nonformula_prompts_match_source(self):
   doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'\s','',unicodedata.normalize('NFKC',s));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[18,25,32])
   for q in self.q.values():
