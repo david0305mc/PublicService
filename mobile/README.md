@@ -222,7 +222,7 @@ flutter build ios --simulator --debug --no-codesign
 - Android·iOS 실기기의 비행기 모드·강제 종료·버전 업데이트·백업 파일 선택/공유·접근성 검증이 필요합니다.
 - 전 문항 수식·도면의 모바일 시각 검수와 자체 해설 전문 감수는 별개이며 완료하지 않았습니다.
 - Android 표시 이름은 `스마트 기출`, Application ID·namespace는 소유자가 확정한 `kr.smartgichul.app`입니다. iOS 표시 이름도 같으며 기존 Bundle ID `kr.gongbu.gongbuMobile`은 유지합니다.
-- 정식 아이콘·스플래시·개인정보처리방침·지원 URL·스크린샷·연령 등급·콘텐츠 이용 권한 검토를 준비합니다. 현재 기본 Flutter 런처 아이콘은 출시용이 아닙니다.
+- 스플래시·개인정보처리방침·지원 URL·스크린샷·연령 등급·콘텐츠 이용 권한 검토를 준비합니다. Android 런처와 iOS AppIcon은 Google Play에 등록한 초록색 시험지와 체크 표시 디자인을 사용합니다.
 - 한능검 자료의 상업 이용 권한은 미확인 상태입니다. 무료/유료 배포 범위에 대한 확인 없이 상업 이용 가능으로 표시하지 않습니다.
 - Google Play 제출용 AAB는 아래 서명 빌드 절차로 준비합니다. Play Console 실제 업로드·출시 상태는 콘솔에서 별도로 확인합니다. Apple 개발자 팀·스토어 서명·심사는 아직 진행하지 않았습니다. 테스트 APK·시뮬레이터 앱은 스토어 제출물이 아닙니다.
 
@@ -233,7 +233,7 @@ flutter build ios --simulator --debug --no-codesign
 
 후원 결제를 포함하는 `0.3.2+5`의 내부 테스트용 AAB는 기존 업로드 키로 빌드한다. 현재 Android 검사 도구는 Java 21 런타임이 필요하다. Java 17에서는 결제 플러그인의 lint 검사 중 `List.removeLast()` 오류가 발생하므로 이 빌드는 `JAVA_HOME`과 PATH를 JDK21로 지정한다. 앱의 Java/Kotlin 타깃은17을 유지하며 검사 항목을 비활성화하지 않는다. 미커밋 사용자 편집을 제외한 독립 소스의 Flutter150개 테스트를 통과했다.
 
-무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 기존 APK에는 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. Android Google SDK 연결은 앱 소스에만 반영했으며 APK를 새로 만들지 않았습니다. 기본 런처 아이콘은 임시이므로 정식 공개 전 별도 확정이 필요합니다.
+무료 앱 `스마트 기출` / Android App ID `kr.smartgichul.app`로 준비합니다. 기존 APK에는 광고·결제 SDK와 로그인·자동 업로드 기능이 없습니다. Android Google SDK 연결은 앱 소스에만 반영했으며 APK를 새로 만들지 않았습니다. 기존 설치본에는 새 아이콘이 반영되지 않습니다.
 
 macOS에서는 저장소 루트에서 Flutter SDK를 PATH에 넣고 JDK 21의 `JAVA_HOME`, Android SDK 경로를 설정한 뒤 실행합니다.
 
