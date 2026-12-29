@@ -2,6 +2,7 @@ import json
 import re
 import sys
 import unittest
+import zipfile
 from pathlib import Path
 
 import fitz
@@ -90,3 +91,35 @@ class GuideTests(unittest.TestCase):
                 pairs = sorted(zip(values[::2], values[1::2]))
                 self.assertEqual([n for n, _ in pairs], expected)
                 self.assertEqual(''.join(str(v) for _, v in pairs), answers)
+
+    def test_postal_archive_booklet_and_answer_columns(self):
+        for key, guide in self.guides.items():
+            if guide['agency'] != '우정사업본부':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            paper = original(src['paper'])
+            with zipfile.ZipFile(original(src['archive'])) as archive:
+                member, = archive.namelist()
+                self.assertEqual(archive.read(member), paper.read_bytes())
+            self.assertEqual(guide['booklet'], '가')
+            title = re.sub(r'\s+', '', guide['subject'])
+            with fitz.open(paper) as pdf:
+                pages = [pdf[i].get_text() for i in range(src['startPage'] - 1, src['endPage'])]
+            self.assertEqual(len(pages), 4)
+            for page in pages:
+                compact = re.sub(r'\s+', '', page)
+                self.assertIn('가책형', compact)
+                self.assertIn(title, compact)
+            numbers = re.findall(r'^\s*([1-9]\d*)\s*\.', '\n'.join(pages), re.M)
+            self.assertEqual(list(map(int, numbers)), list(range(1, 21)))
+            for version in ('provisional', 'final'):
+                with fitz.open(original(src[version])) as pdf:
+                    text = pdf[src['answerPage'] - 1].get_text()
+                self.assertIn(title, re.sub(r'\s+', '', text))
+                rows = re.findall(r'^(\d+)\n([①②③④])$', text, re.M)
+                self.assertEqual(len(rows), 80)
+                column = rows[src['column'] - 1::4]
+                self.assertEqual([n for n, _ in column], numbers)
+                answers = ''.join(str('①②③④'.index(v) + 1) for _, v in column)
+                self.assertEqual(answers, record['answers'])

@@ -31,6 +31,16 @@ void main() {
     expect(guide['items'].last['number'], 40);
   });
 
+  test('postal guides keep separate answer columns', () async {
+    final guides = await loadExamGuides();
+    final postal = guides.where((g) => g['agency'] == '우정사업본부');
+    expect(postal, isNotEmpty);
+    for (final guide in postal) {
+      expect(guide['booklet'], '가');
+      expect(guide['items'].length + guide['pending'].length, 20);
+    }
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
