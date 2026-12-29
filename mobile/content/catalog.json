@@ -956,6 +956,33 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "archplan",
+        "name": "건축계획학",
+        "short": "건축",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "archstructure",
+        "name": "건축구조학",
+        "short": "건축",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "archwork",
+        "name": "건축시공학",
+        "short": "건축",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1779,6 +1806,18 @@
           "algorithms",
           "artificialintelligence",
           "security"
+        ]
+      },
+      {
+        "id": "architecture-7",
+        "grade": "국가직 7급",
+        "name": "건축",
+        "source": "national7",
+        "subjectIds": [
+          "physics",
+          "archplan",
+          "archstructure",
+          "archwork"
         ]
       }
     ],
@@ -25856,6 +25895,206 @@
         "label": "전이 학습",
         "sourceLabels": [
           "전이 학습"
+        ]
+      },
+      {
+        "id": "unit-7060fc9538a2",
+        "subjectId": "archplan",
+        "label": "설계 단계",
+        "sourceLabels": [
+          "설계 단계"
+        ]
+      },
+      {
+        "id": "unit-7e139e824e44",
+        "subjectId": "archplan",
+        "label": "전시 방법",
+        "sourceLabels": [
+          "전시 방법"
+        ]
+      },
+      {
+        "id": "unit-2c7a77420ec4",
+        "subjectId": "archplan",
+        "label": "공동주택 평면",
+        "sourceLabels": [
+          "공동주택 평면"
+        ]
+      },
+      {
+        "id": "unit-2e03705aa13f",
+        "subjectId": "archplan",
+        "label": "사무소 코어",
+        "sourceLabels": [
+          "사무소 코어"
+        ]
+      },
+      {
+        "id": "unit-c10ed860e67f",
+        "subjectId": "archplan",
+        "label": "극장 무대",
+        "sourceLabels": [
+          "극장 무대"
+        ]
+      },
+      {
+        "id": "unit-d78e5ddb960b",
+        "subjectId": "archplan",
+        "label": "서양 건축사",
+        "sourceLabels": [
+          "서양 건축사"
+        ]
+      },
+      {
+        "id": "unit-d5dc87483e93",
+        "subjectId": "archplan",
+        "label": "학교 교실",
+        "sourceLabels": [
+          "학교 교실"
+        ]
+      },
+      {
+        "id": "unit-f7b741ae97fd",
+        "subjectId": "archplan",
+        "label": "근대 건축가",
+        "sourceLabels": [
+          "근대 건축가"
+        ]
+      },
+      {
+        "id": "unit-4513cf48b628",
+        "subjectId": "archplan",
+        "label": "급탕 설비",
+        "sourceLabels": [
+          "급탕 설비"
+        ]
+      },
+      {
+        "id": "unit-0f336d95667a",
+        "subjectId": "archplan",
+        "label": "패시브 설계",
+        "sourceLabels": [
+          "패시브 설계"
+        ]
+      },
+      {
+        "id": "unit-f736f4a613e9",
+        "subjectId": "archplan",
+        "label": "스프링클러",
+        "sourceLabels": [
+          "스프링클러"
+        ]
+      },
+      {
+        "id": "unit-dd9b8e4943aa",
+        "subjectId": "archplan",
+        "label": "건축면적",
+        "sourceLabels": [
+          "건축면적"
+        ]
+      },
+      {
+        "id": "unit-ce98a6a602a6",
+        "subjectId": "archplan",
+        "label": "근린생활시설",
+        "sourceLabels": [
+          "근린생활시설"
+        ]
+      },
+      {
+        "id": "unit-dd57b947e388",
+        "subjectId": "archplan",
+        "label": "거주 후 평가",
+        "sourceLabels": [
+          "거주 후 평가"
+        ]
+      },
+      {
+        "id": "unit-76462e12c192",
+        "subjectId": "archplan",
+        "label": "구조 안전 확인",
+        "sourceLabels": [
+          "구조 안전 확인"
+        ]
+      },
+      {
+        "id": "unit-63f45486d990",
+        "subjectId": "archplan",
+        "label": "민가 평면",
+        "sourceLabels": [
+          "민가 평면"
+        ]
+      },
+      {
+        "id": "unit-3e7533fe24b9",
+        "subjectId": "archplan",
+        "label": "방화지구",
+        "sourceLabels": [
+          "방화지구"
+        ]
+      },
+      {
+        "id": "unit-e7ab43168ea4",
+        "subjectId": "archplan",
+        "label": "건축 외부공간",
+        "sourceLabels": [
+          "건축 외부공간"
+        ]
+      },
+      {
+        "id": "unit-ccadb1d60c08",
+        "subjectId": "archplan",
+        "label": "학교 계단",
+        "sourceLabels": [
+          "학교 계단"
+        ]
+      },
+      {
+        "id": "unit-fbfaf3271a5d",
+        "subjectId": "archplan",
+        "label": "목조 가구",
+        "sourceLabels": [
+          "목조 가구"
+        ]
+      },
+      {
+        "id": "unit-f280fb5d2a45",
+        "subjectId": "archplan",
+        "label": "범죄예방 기준",
+        "sourceLabels": [
+          "범죄예방 기준"
+        ]
+      },
+      {
+        "id": "unit-155f455e8e05",
+        "subjectId": "archplan",
+        "label": "의료시설",
+        "sourceLabels": [
+          "의료시설"
+        ]
+      },
+      {
+        "id": "unit-6cbb108e92fc",
+        "subjectId": "archplan",
+        "label": "점자블록",
+        "sourceLabels": [
+          "점자블록"
+        ]
+      },
+      {
+        "id": "unit-e4ec37d00edb",
+        "subjectId": "archplan",
+        "label": "승강기 수송량",
+        "sourceLabels": [
+          "승강기 수송량"
+        ]
+      },
+      {
+        "id": "unit-b2696d525050",
+        "subjectId": "archplan",
+        "label": "근대 건축 단체",
+        "sourceLabels": [
+          "근대 건축 단체"
         ]
       }
     ],
