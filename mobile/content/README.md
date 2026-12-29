@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 국가직 7급 행정학 25문항 (2026-12-30)
+
+9월 19일 국가직 7급 2차 행정학 나책형 1~25번을 수록했다. 앱 `mobile-e4c4704f102ac1b0bf56`는 공식 9,729문항과 예제 36문항을 합쳐 9,765문항, 이미지 3,029개다. 기존 9,740문항의 채점 원장을 유지했다.
+
+[인사혁신처 문제 원본](https://www.data.go.kr/data/15127702/fileData.do)과 [9월 30일 최종정답 공고](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024)를 확인했다. 인사혁신처가 가안을 변경 없이 확정했다. 공식 최종정답 붙임 2 PDF를 직접 대조하고 SHA-256을 기록했다. 자체 해설 25개와 선지별 풀이 100개, 원본과 픽셀을 대조한 WebP 25개를 추가했다. 19번은 예산 제출 120일(국가재정법 제33조)과 의결 30일(헌법 제54조)의 근거를 구별했다. 12번은 OECD Government at a Glance 2025의 2023년 한국 35.2%, 평균 42.6%를 대조했다. 전문감수·현행 전체 검토·실기기 확인은 남았다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --subject publicadmin --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 행정법 24문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 행정법 나책형 3번을 제외한 24문항을 수록했다. 앱 `mobile-d62050796f86fa8deb71`는 공식 9,704문항과 예제 36문항을 합쳐 9,740문항, 이미지 3,004개다. 기존 9,716문항의 채점 원장을 유지했다.

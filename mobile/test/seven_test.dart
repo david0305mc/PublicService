@@ -56,6 +56,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('publicadmin', 'admin-7'),
     ('publiclaw', 'admin-7'),
     ('publiclaw', 'correction-7'),
     ('personnel', 'personnel-7'),
