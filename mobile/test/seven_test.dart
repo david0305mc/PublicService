@@ -56,6 +56,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('enveng', 'environment-7'),
     ('reactions', 'chemical-7'),
     ('transport', 'chemical-7'),
     ('chemthermo', 'chemical-7'),

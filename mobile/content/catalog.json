@@ -1046,6 +1046,33 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "enveng",
+        "name": "환경공학",
+        "short": "환경",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "envplan",
+        "name": "환경계획",
+        "short": "환경",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "ecology",
+        "name": "생태학",
+        "short": "생태",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1905,6 +1932,18 @@
           "chemthermo",
           "transport",
           "reactions"
+        ]
+      },
+      {
+        "id": "environment-7",
+        "grade": "국가직 7급",
+        "name": "일반환경",
+        "source": "national7",
+        "subjectIds": [
+          "chemintro",
+          "enveng",
+          "envplan",
+          "ecology"
         ]
       }
     ],
@@ -27974,6 +28013,206 @@
         "label": "최적 반응기 조합",
         "sourceLabels": [
           "최적 반응기 조합"
+        ]
+      },
+      {
+        "id": "unit-64931585c6c4",
+        "subjectId": "enveng",
+        "label": "오존 산화",
+        "sourceLabels": [
+          "오존 산화"
+        ]
+      },
+      {
+        "id": "unit-e7ba5a932211",
+        "subjectId": "enveng",
+        "label": "흡착 등온식",
+        "sourceLabels": [
+          "흡착 등온식"
+        ]
+      },
+      {
+        "id": "unit-d08bec37d1de",
+        "subjectId": "enveng",
+        "label": "탄소 순환",
+        "sourceLabels": [
+          "탄소 순환"
+        ]
+      },
+      {
+        "id": "unit-6f293ef133aa",
+        "subjectId": "enveng",
+        "label": "바이오가스법",
+        "sourceLabels": [
+          "바이오가스법"
+        ]
+      },
+      {
+        "id": "unit-0a35f9c78d5a",
+        "subjectId": "enveng",
+        "label": "분진 농도",
+        "sourceLabels": [
+          "분진 농도"
+        ]
+      },
+      {
+        "id": "unit-0674aa441b1b",
+        "subjectId": "enveng",
+        "label": "방향족 오염물질",
+        "sourceLabels": [
+          "방향족 오염물질"
+        ]
+      },
+      {
+        "id": "unit-8e13a5f0a582",
+        "subjectId": "enveng",
+        "label": "집진 설계",
+        "sourceLabels": [
+          "집진 설계"
+        ]
+      },
+      {
+        "id": "unit-631376bd992b",
+        "subjectId": "enveng",
+        "label": "해수 조성",
+        "sourceLabels": [
+          "해수 조성"
+        ]
+      },
+      {
+        "id": "unit-88dcea6bab14",
+        "subjectId": "enveng",
+        "label": "에너지 회수",
+        "sourceLabels": [
+          "에너지 회수"
+        ]
+      },
+      {
+        "id": "unit-def6072049b7",
+        "subjectId": "enveng",
+        "label": "인 처리",
+        "sourceLabels": [
+          "인 처리"
+        ]
+      },
+      {
+        "id": "unit-cf78d0957a66",
+        "subjectId": "enveng",
+        "label": "호소 영양염",
+        "sourceLabels": [
+          "호소 영양염"
+        ]
+      },
+      {
+        "id": "unit-b56913a7e3e5",
+        "subjectId": "enveng",
+        "label": "하천 재포기",
+        "sourceLabels": [
+          "하천 재포기"
+        ]
+      },
+      {
+        "id": "unit-bce58e9d999d",
+        "subjectId": "enveng",
+        "label": "방진 재료",
+        "sourceLabels": [
+          "방진 재료"
+        ]
+      },
+      {
+        "id": "unit-6d25a82342ed",
+        "subjectId": "enveng",
+        "label": "방사성 붕괴",
+        "sourceLabels": [
+          "방사성 붕괴"
+        ]
+      },
+      {
+        "id": "unit-828d7deca466",
+        "subjectId": "enveng",
+        "label": "폐플라스틱 재활용",
+        "sourceLabels": [
+          "폐플라스틱 재활용"
+        ]
+      },
+      {
+        "id": "unit-6c77b43771ec",
+        "subjectId": "enveng",
+        "label": "슬러지 체류시간",
+        "sourceLabels": [
+          "슬러지 체류시간"
+        ]
+      },
+      {
+        "id": "unit-ba350ca97f5f",
+        "subjectId": "enveng",
+        "label": "다공매질 흐름",
+        "sourceLabels": [
+          "다공매질 흐름"
+        ]
+      },
+      {
+        "id": "unit-f94878d7da10",
+        "subjectId": "enveng",
+        "label": "투수성 반응벽",
+        "sourceLabels": [
+          "투수성 반응벽"
+        ]
+      },
+      {
+        "id": "unit-77a29b97abb5",
+        "subjectId": "enveng",
+        "label": "희석 생물화학적 산소요구량",
+        "sourceLabels": [
+          "희석 생물화학적 산소요구량"
+        ]
+      },
+      {
+        "id": "unit-3ee776a245e2",
+        "subjectId": "enveng",
+        "label": "합리식",
+        "sourceLabels": [
+          "합리식"
+        ]
+      },
+      {
+        "id": "unit-ae203940da0d",
+        "subjectId": "enveng",
+        "label": "점성과 온도",
+        "sourceLabels": [
+          "점성과 온도"
+        ]
+      },
+      {
+        "id": "unit-7c05bcb207e9",
+        "subjectId": "enveng",
+        "label": "과잉공기",
+        "sourceLabels": [
+          "과잉공기"
+        ]
+      },
+      {
+        "id": "unit-37317a740528",
+        "subjectId": "enveng",
+        "label": "전기집진",
+        "sourceLabels": [
+          "전기집진"
+        ]
+      },
+      {
+        "id": "unit-89dc83ca948e",
+        "subjectId": "enveng",
+        "label": "슬러지 비중",
+        "sourceLabels": [
+          "슬러지 비중"
+        ]
+      },
+      {
+        "id": "unit-3edadd3293ee",
+        "subjectId": "enveng",
+        "label": "환경소음 측정",
+        "sourceLabels": [
+          "환경소음 측정"
         ]
       }
     ],
