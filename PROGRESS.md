@@ -1,5 +1,15 @@
 # 개발 진행 상황
 
+## 2026년 국가직 7급 1차 상황판단 공식 문항 (2026-12-30)
+
+7월 18일 사책형 1~25번과 7월 27일 확정 정답 2쪽을 대조했다. 지문 속 규정만 적용했고 19·20번에는 공통 자료를 각각 연결했다. 21번 순열과 22번 정수 조합을 별도로 검산했다. 25문항과 무손실 WebP 25개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6015) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6016) · [공공데이터포털](https://www.data.go.kr/data/15060913/fileData.do).
+
+앱 10,070문항(공식 10,034개, 예제 36개), 이미지 3,334개, `mobile-8f780b50e9e99b5e8fc4`. 전문 감수와 실기기 확인은 남았다.
+
+Python 12개, Node 151개, Flutter 308개 테스트와 정적 분석, 웹 고정 파일 4,291개 검사를 통과했다. 별도 체크아웃에서 앱 자료 생성·검사를 마쳤다. 웹과 APK/AAB는 변경하지 않았다.
+
+채점용 공식 문항이 없는 15과목은 별도 추적한다. 다음은 국가직 7급 1차 자료해석 검토다.
+
 ## 2026년 국가직 7급 1차 언어논리 공식 문항 (2026-12-30)
 
 7월 18일 사책형 1~25번을 7월 27일 최종정답 1쪽과 대조했다. 국가직·민경채 공통 문제 PDF와 정답 PDF가 공공데이터포털 자료와 일치한다. 21·22번은 공통 지문과 각 문제를 연결했다. 5지선다 채점과 ⑤ 답안·즐겨찾기 복원을 검증했다. 25문항과 무손실 WebP 25개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6015) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6016) · [공공데이터포털](https://www.data.go.kr/data/15060913/fileData.do).

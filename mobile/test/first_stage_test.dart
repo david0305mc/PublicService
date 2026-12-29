@@ -12,7 +12,10 @@ void main() {
       final controller = await StudyController.load(MemoryStorage(), bank);
       await controller.configureExam('psat7', ['psat7']);
       final papers = controller.myPapers;
-      expect(papers.map((p) => p.subject), unorderedEquals(['verbal']));
+      expect(
+        papers.map((p) => p.subject),
+        unorderedEquals(['verbal', 'judgment']),
+      );
       for (final paper in papers) {
         expect(paper.questions, hasLength(25));
         expect(paper.booklet, '사');
