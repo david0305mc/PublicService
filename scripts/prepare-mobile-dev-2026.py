@@ -61,7 +61,9 @@ HEALTH = ['mobile/content/reviews/health-2026-local-health.json']
 TAX = ['mobile/content/reviews/tax-2026-national-tax.json']
 ALGORITHMS = ['mobile/content/reviews/algorithms-2026-national-algorithms.json']
 SYSTEMSECURITY = ['mobile/content/reviews/systemsecurity-2026-national-systemsecurity.json']
+LANDSCAPEPLAN = ['mobile/content/reviews/landscapeplan-2026-national-landscapeplan.json']
 TRACKS = {
+    'landscapeplan': LANDSCAPEPLAN,
     'systemsecurity': SYSTEMSECURITY,
     'algorithms': ALGORITHMS,
     'tax': TAX,
@@ -103,6 +105,24 @@ def validate(r):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'landscapeplan':
+        for number, count in {4: 1, 5: 1, 8: 5, 10: 2, 11: 1, 13: 2}.items():
+            if len(r['solutions'][number-1].get('legalEvidence', [])) != count:
+                raise ValueError('조경계획 법령 근거 누락')
+        for number, date, term in [(9, '2024-12-10', '심근성 교목'), (12, '2024-12-10', '적정파종량'),
+                                   (14, '2024-10-23', '다층식재'), (18, '2025-10-23', '생태면적률')]:
+            standard = r['solutions'][number-1]['standard']
+            body = verified(standard['rawFile'], standard['sha256']).read_text()
+            if (standard['asOf'] != r['examDate'] or standard['observedEffectiveDate'] != date
+                    or term not in body):
+                raise ValueError('조경설계 기준 원문 불일치')
+        annex = r['solutions'][17]['supplement']
+        if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != r['solutions'][17]['references'][1]['url']:
+            raise ValueError('생태면적률 별표 불일치')
+        with fitz.open(verified(annex['rawFile'], annex['sha256'])) as pdf:
+            body = normalize(''.join(page.get_text() for page in pdf))
+            if '30이상구도심개발사업' not in body or '50이상매립시설' not in body:
+                raise ValueError('생태면적률 권장달성목표 불일치')
     if subject == 'tax':
         if exam != 'national' or r['answerPage'] != 2:
             raise ValueError('세법개론 국가직 정답표 불일치')
@@ -142,8 +162,8 @@ def validate(r):
                         raise ValueError('주휴일 적용 근거 누락')
             if n == 12 and [x['article'] for x in laws] != ['004303', '004304', '004307', '004308']:
                 raise ValueError('개정 임금체불 조문 불일치')
-    if subject in ('network', 'systemsecurity') and (exam != 'national' or y != 2026
-            or r['answerPage'] != {'network': 1, 'systemsecurity': 3}[subject]
+    if subject in ('network', 'systemsecurity', 'landscapeplan') and (exam != 'national' or y != 2026
+            or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
     if subject == 'international':
@@ -245,7 +265,7 @@ def validate(r):
         raise ValueError('최종정답 출처 불일치')
     with fitz.open(verified(r['answerFile'], r['answerSha256'])) as doc:
         words = doc[r['answerPage']-1].get_text('words')
-        if subject in ('network', 'systemsecurity'):
+        if subject in ('network', 'systemsecurity', 'landscapeplan'):
             label, = [w for w in words if w[4] == r['subjectName'].split()[0]]
             names = [w[4] for w in sorted(words) if 60 < w[0] < 170 and abs(w[1]-label[1]) < 4]
             if ' '.join(names) != r['subjectName']:
@@ -343,6 +363,11 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if rows[0] == ['개발사업 유형', '권장달성목표', '세부내용']:
+        assert [len(row) for row in rows] == [3, 3, 2, 3, 2]
+        for i in (2, 4):
+            rows[i].insert(0, rows[i-1][0])
+        return dict(type='table', caption='생태면적률 적용기준', rows=rows)
     if algorithms and len(rows) > 1:
         if rows[0][0] == '배열':
             assert rows[0] == ['배열', '65', '40', '80', '15'] and len(rows[1]) == 2
@@ -729,6 +754,10 @@ def hwpx_paper(r, name):
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
+        if r['subjectId'] == 'landscapeplan' and n == 19:
+            first = q['promptBlocks'][0]
+            assert (ord(first[3]['text']), ord(first[5]['text'])) == (0xf0854, 0xf0855)
+            first[3]['text'], first[5]['text'] = '『', '』'
         if r['subjectId'] in ('network', 'systemsecurity'):
             first = q['promptBlocks'][0]
             if r['subjectId'] == 'network' and n == 17:
@@ -820,6 +849,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'landscapeplan': (('landscapeplan', 'landscape'), '조경'),
         'wireless': (('wireless', 'electronics'), '전송기술'),
         'database': (('database', 'algorithms'), '데이터'),
         'laborintro': (('laborintro',), '고용노동'),
@@ -834,7 +864,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track == 'nursing' else 9
-        track_id = {'economics': 'statistics-9', 'laborintro': 'labor-9'}.get(track, f'{track}-{grade}')
+        track_id = {'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -848,7 +878,7 @@ def main(check, year, track='dev'):
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])
                 curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
                     source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'], available=True))
-            if track in ('network', 'database', 'wireless'):
+            if track in ('network', 'database', 'wireless', 'landscapeplan'):
                 entry.update(source='national')
             if track == 'election':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'election'])

@@ -28,6 +28,7 @@ void main() {
     (2026, 'counseling-9'),
     (2026, 'database-9'),
     (2026, 'wireless-9'),
+    (2026, 'landscape-9'),
     (2026, 'network-9'),
     (2026, 'migration-9'),
     (2026, 'corrections-9'),
@@ -40,6 +41,7 @@ void main() {
       'labor-9' || 'counseling-9' => ['laborintro'],
       'database-9' => ['database', 'algorithms'],
       'wireless-9' => ['wireless', 'electronics'],
+      'landscape-9' => ['landscapeplan'],
       'network-9' => ['network', 'systemsecurity'],
       'migration-9' => ['international'],
       'corrections-9' => ['corrections'],
@@ -61,7 +63,7 @@ void main() {
       _ => ['computer', 'security'],
     };
     final exams = switch (track) {
-      'wireless-9' => ['national'],
+      'landscape-9' || 'wireless-9' => ['national'],
       'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
       'librarian-9' || 'nursing-8' || 'health-9' => ['local'],
@@ -172,6 +174,8 @@ void main() {
         'wireless-14',
         'systemsecurity-18',
         'systemsecurity-20',
+        'landscapeplan-18',
+        'landscapeplan-19',
         'network-04',
         'network-17',
         'international-03',

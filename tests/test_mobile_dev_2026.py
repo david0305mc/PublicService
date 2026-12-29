@@ -198,6 +198,15 @@ class DevPapers(unittest.TestCase):
         self.assertIn('HTTPS', rows[18]['explanation'])
         self.assertIn(':(가):(나):(다):(라)::', rows[19]['prompt'])
 
+    def test_landscapeplan(self):
+        rows, = self.check_papers(dev.LANDSCAPEPLAN, (0,), (3, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '13223221424434332131')
+        self.assertIn('『산림경제』', rows[18]['prompt'])
+        table, = [t for line in rows[17]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual([len(row) for row in table['rows']], [3]*5)
+        self.assertEqual(table['rows'][4][0], table['rows'][3][0])
+        self.assertIn('60cm', rows[8]['choiceNotes'][3])
+
     def test_network(self):
         rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')
