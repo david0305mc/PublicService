@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mob
 civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
-LOCAL = {'publiclaw': ('행정법', 9), 'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
+LOCAL = {'constitution': ('헌법', 11), 'publiclaw': ('행정법', 9), 'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
     'personnel-7': ('인사조직', ['constitution', 'publiclaw', 'publicadmin', 'personnel']),
     'protection-7': ('보호', ['constitution', 'procedure', 'psychology', 'penology']),

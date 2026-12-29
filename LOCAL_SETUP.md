@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 지방직 7급 헌법 20문항 (2026-12-30)
+
+10월 31일 지방직 7급 헌법 A책형 1~20번을 수록했다. 앱 `mobile-ad44e5e632210f1b93ce`는 공식 9,864문항과 예제 36문항을 합쳐 9,900문항, 이미지 3,164개다. 기존 9,880문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --local --subject constitution --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 지방직 7급 행정법 20문항 (2026-12-30)
 
 10월 31일 지방직 7급 행정법 A책형 1~20번을 수록했다. 앱 `mobile-e6d04d10e5ee331875d0`는 공식 9,844문항과 예제 36문항을 합쳐 9,880문항, 이미지 3,144개다. 기존 9,860문항의 채점 원장을 유지했다.

@@ -55,6 +55,7 @@ void main() {
   });
   for (final (subject, track) in [
     ('regional', 'local7'),
+    ('constitution', 'local7'),
     ('publiclaw', 'local7'),
     ('publicadmin', 'local7'),
     ('physics', 'electric-local7'),
@@ -71,7 +72,8 @@ void main() {
       expect(paper.questions.first.id, 'official-2026-local7-$subject-01');
       await controller.openPaper(paper);
       await controller.star(paper.questions.first.id);
-      await controller.answer(paper.questions.first, 1, 'sure');
+      final first = paper.questions.first;
+      await controller.answer(first, first.key.single, 'sure');
       final restored = await StudyController.load(MemoryStorage(), bank);
       await restored.restore(controller.export());
       expect(restored.paperCorrect(paper), 1);
