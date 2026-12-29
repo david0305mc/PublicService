@@ -43,7 +43,7 @@ void main() {
     (2026, 'customs-9'),
   ]) {
     final subjects = switch (track) {
-      'prosecution-9' || 'narcotics-9' => ['criminal'],
+      'prosecution-9' || 'narcotics-9' => ['criminal', 'procedure'],
       'railway-9' => ['criminalgeneral'],
       'labor-9' => ['laborintro'],
       'counseling-9' => ['laborintro', 'counseling'],
@@ -178,6 +178,8 @@ void main() {
         'economicsintro-18',
         'economicsintro-19',
         'criminalgeneral-18',
+        'procedure-09',
+        'procedure-13',
         'criminal-12',
         'criminal-17',
         'counseling-17',

@@ -394,6 +394,16 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '관측 기준표'):
             dev.validate(bad)
 
+    def test_procedure(self):
+        rows, = self.check_papers(dev.PROCEDURE, (0,), (4, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32132344441412231131')
+        self.assertIn('단독판사', rows[8]['prompt'])
+        self.assertIn('제120조', rows[14]['choiceNotes'][2])
+        bad = dev.read(dev.PROCEDURE[0])
+        bad['solutions'][7]['legalEvidence'][-1]['observedEffectiveDate'] = '2024-01-01'
+        with self.assertRaisesRegex(ValueError, '형사소송법 시험일'):
+            dev.validate(bad)
+
     def test_criminal_general(self):
         rows, = self.check_papers(dev.CRIMINAL_GENERAL, (0,), (4, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '43141334124221414323')

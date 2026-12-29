@@ -72,7 +72,9 @@ STATISTICS = ['mobile/content/reviews/statisticsintro-2026-national-statisticsin
 COMMUNICATIONS = ['mobile/content/reviews/communications-2026-local-communications.json']
 CRIMINAL = ['mobile/content/reviews/criminal-2026-national-criminal.json']
 CRIMINAL_GENERAL = ['mobile/content/reviews/criminalgeneral-2026-national-criminalgeneral.json']
+PROCEDURE = ['mobile/content/reviews/procedure-2026-national-procedure.json']
 TRACKS = {
+    'procedure': PROCEDURE,
     'criminalgeneral': CRIMINAL_GENERAL,
     'criminal': CRIMINAL,
     'communications': COMMUNICATIONS,
@@ -220,6 +222,22 @@ def validate(r):
             or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
+    if subject == 'procedure':
+        if (y != 2026 or exam != 'national' or r['answerPage'] != 4
+                or original(source) != (r['subjectName'], r['booklet'])):
+            raise ValueError('형사소송법 원본 불일치')
+        versions = {'형사소송법': '2025-09-19', '형사소송규칙': '2025-09-19', '소년법': '2021-04-21',
+                    '국민의 형사재판 참여에 관한 법률': '2017-07-26', '검찰청법': '2022-09-10',
+                    '통신비밀보호법': '2025-08-01'}
+        for item in r['solutions']:
+            if not item.get('legalEvidence') or any(
+                    versions.get(a['law']) != a['observedEffectiveDate'] for a in item['legalEvidence']):
+                raise ValueError('형사소송법 시험일 조문 불일치')
+            if (item['number'] != 8 and not item.get('cases')) or any(
+                    not c.get('decided') or c['decided'] > r['examDate']
+                    or not c['url'].startswith('https://www.law.go.kr/LSW/')
+                    for c in item.get('cases', [])):
+                raise ValueError('형사소송법 판례 불일치')
     if subject in ('criminal', 'criminalgeneral'):
         if (y != 2026 or exam != 'national' or r['answerPage'] != 4
                 or original(source) != (r['subjectName'], r['booklet'])):
