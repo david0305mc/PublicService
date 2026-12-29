@@ -14,10 +14,13 @@ void main() {
   for (final (year, track) in [
     for (final y in [2026, 2025, 2024, 2023]) (y, 'computer-9'),
     (2026, 'building-9'),
+    (2026, 'electric-9'),
   ]) {
-    final subjects = track == 'building-9'
-        ? ['construction', 'structure']
-        : ['computer', 'security'];
+    final subjects = switch (track) {
+      'building-9' => ['construction', 'structure'],
+      'electric-9' => ['electrical', 'machines'],
+      _ => ['computer', 'security'],
+    };
     test(
       '$year $track national and local papers restore all 80 graded answers',
       () async {
@@ -126,6 +129,11 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     for (final id in [
+      'national-machines-06',
+      'national-electrical-09',
+      'national-electrical-11',
+      'local-electrical-16',
+      'local-machines-20',
       'national-structure-09',
       'national-construction-20',
       'local-structure-15',
@@ -165,7 +173,7 @@ void main() {
         findsNWidgets(
           id.endsWith('computer-09')
               ? 5
-              : id.endsWith('computer-20')
+              : id.endsWith('computer-20') || id == 'national-machines-06'
               ? 4
               : 1,
         ),

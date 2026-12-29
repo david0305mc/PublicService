@@ -1,4 +1,4 @@
-"""Rebuild the reviewed computer and building papers in the Flutter bank."""
+"""Rebuild the reviewed computer, building and electrical papers in the Flutter bank."""
 import argparse
 import hashlib
 import importlib.util
@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 import fitz
 from PIL import Image
 
+from hwp_math import convert, plain as math_label
 from hwpx import extract_hwpx, inline_text
 from mobile_subject_gaps import ROOT, read, verified, normalize, original
 
@@ -23,6 +24,9 @@ REVIEWS = [f'mobile/content/reviews/dev-2026-{exam}-{subject}.json'
            for exam in ('national', 'local') for subject in ('computer', 'security')]
 BUILDING = [f'mobile/content/reviews/building-2026-{exam}-{subject}.json'
             for exam in ('national', 'local') for subject in ('construction', 'structure')]
+ELECTRIC_SUBJECTS = ('electrical', 'machines')
+ELECTRIC = [f'mobile/content/reviews/electric-2026-{exam}-{subject}.json'
+            for exam in ('national', 'local') for subject in ELECTRIC_SUBJECTS]
 NUMBERS = list(range(1, 21))
 
 
@@ -46,6 +50,8 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
+    if subject in ELECTRIC_SUBJECTS and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+        raise ValueError('전기 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
     verified(r['sourceFile'], r['sourceSha256'])
@@ -123,13 +129,16 @@ def table(xml):
     return dict(type='text', text='  '.join(rows[0]))
 
 
-def blocks(source, prefix, image, styles):
+def blocks(source, prefix, image, styles, *, native_math=False):
     result = []
     for paragraph in source:
         line = []
         for t in paragraph:
             if t['type'] == 'text':
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
+            elif t['type'] == 'equation' and native_math:
+                tree = convert(t['sourceScript'])
+                line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
             elif t['type'] == 'equation':
                 line.append(dict(type='text', text=equation(t['sourceScript'])))
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
@@ -161,7 +170,7 @@ def plain(lines):
     def text(t):
         if t['type'] == 'table':
             return '\n'.join(' '.join(row) for row in t['rows'])
-        return t.get('text', t.get('alt'))
+        return t.get('text', t.get('label', t.get('alt')))
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
 
 
@@ -232,9 +241,11 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
+    electric = r['subjectId'] in ELECTRIC_SUBJECTS
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
-        prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])), styles)
+        prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
+                        styles, native_math=electric)
         printed = queue and n == 9
         if printed:
             # All four circled labels are already printed inside the TIFFs.
@@ -246,9 +257,13 @@ def hwpx_paper(r, name):
             options = [[[dict(type='text', text=m)]] for m in '①②③④']
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
-            options = [blocks(o['blocks'], mark, None, styles) for o, mark in zip(q['options'], '①②③④')]
+            options = [blocks(o['blocks'], mark, dict(paths, alt=mark+' 반도체 기호'),
+                              styles, native_math=electric) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
+        media.extend(dict(path=t['path'], alt=t['alt'], target='option', optionIndex=index, afterParagraph=i)
+                     for index, option in enumerate(options) for i, line in enumerate(option)
+                     for t in line if t['type'] == 'image')
         rows.append(civil.make_record(r, name, n, s, plain(prompt), list(map(plain, options)),
                                       prompt, options, media, set()))
         if printed:
@@ -268,7 +283,8 @@ def build(path):
     for row, s in zip(rows, r['solutions']):
         # Use the normal explanation and four notes, without civil design headings.
         row.pop('solution')
-        row['verification'].pop('equations')
+        if r['subjectId'] not in ELECTRIC_SUBJECTS:
+            row['verification'].pop('equations')
         row['verification'].pop('fullPageVisualSelfChecked')
         row['verification']['sourceFormat'] = r['format']
         row['answerPage'] = r['answerPage']
@@ -282,9 +298,9 @@ def build(path):
 
 
 def main(check, year, track='dev'):
-    if track == 'building' and year != 2026:
-        raise ValueError('건축은 2026년만 지원합니다.')
-    reviews = BUILDING if track == 'building' else REVIEWS
+    if track != 'dev' and year != 2026:
+        raise ValueError('신규 직렬은 2026년만 지원합니다.')
+    reviews = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC}[track]
     built = [build(path.replace('2026', str(year))) for path in reviews]
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
@@ -318,6 +334,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--year', type=int, default=2026)
-    parser.add_argument('--track', choices=['dev', 'building'], default='dev')
+    parser.add_argument('--track', choices=['dev', 'building', 'electric'], default='dev')
     args = parser.parse_args()
     main(args.check, args.year, args.track)

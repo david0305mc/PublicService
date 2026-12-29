@@ -1,11 +1,11 @@
-"""Strict converter for the reviewed equation subset in civil papers.
+"""Strict converter for the reviewed equation subset in exam papers.
 
 Unknown commands and malformed groups fail closed. Keep the HWP source beside
 the MathML tree; this is deliberately not a general HWP equation interpreter.
 """
 import re
 
-SYMBOLS = dict(nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
+SYMBOLS = dict(INF='∞', omega='ω', Th='Th', eq='eq', nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
                beta='β', epsilon='ε', varepsilon='ε', phi='φ', LEQ='≤', alpha='α',
                mu='μ', theta='θ', gamma='γ', lambda_='λ', SIMEQ='≃', APPROX='≈', TIMES='×', DELTA='Δ', delta='δ', upsilon='υ', xi='ξ', prime='′', SIM='∼', downarrow='↓', uparrow='↑')
 SYMBOLS['lambda'] = SYMBOLS.pop('lambda_')

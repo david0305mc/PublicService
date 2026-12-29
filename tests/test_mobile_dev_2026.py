@@ -105,11 +105,36 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
-    def test_building_papers(self):
+    def test_electric_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'electric')
+        theory, motors, local_theory, local_motors = self.check_papers(dev.ELECTRIC, (13, 7, 20, 20), (3, 2))
+        equations = [t for q in theory + motors
+                     for blocks in [q['content']['prompt'], *q['content']['options']]
+                     for line in blocks for t in line if t['type'] == 'equation']
+        self.assertEqual(len(equations), 128)
+        for t in equations:
+            self.assertEqual(t['math'], dev.convert(t['sourceScript']))
+            self.assertEqual(t['label'], dev.math_label(t['math']))
+        symbols = motors[5]
+        self.assertEqual([m['optionIndex'] for m in symbols['media']], list(range(4)))
+        self.assertEqual([m['path'] for m in symbols['media']],
+                         [t['path'] for o in symbols['content']['options'] for line in o
+                          for t in line if t['type'] == 'image'])
+        self.assertEqual(symbols['answer'], 2)
+        for paper, number, value in [
+                (theory, 2, 2*3**2), (theory, 18, 220/4),
+                (motors, 12, 333/(4.44*50*50)), (motors, 14, 5/(7250/145)),
+                (local_theory, 5, 4.2/(4*9)**0.5), (local_theory, 19, 96-72*0.75),
+                (local_motors, 2, 120*60*0.95/855), (local_motors, 17, 1000*0.005)]:
+            q = paper[number-1]
+            self.assertAlmostEqual(float(q['options'][q['answer']]), value)
+
+    def check_papers(self, reviews, counts, pages):
         stored = {q['id']: q for q in dev.read('mobile/content/questions.json')['questions']}
         assets = {a['path']: a for a in dev.read('mobile/content/assets.json')['images']}
         papers = []
-        for path, count in zip(dev.BUILDING, (1, 6, 20, 20)):
+        for path, count in zip(reviews, counts):
             rows, images = dev.build(path)
             papers.append(rows)
             self.assertEqual([q['number'] for q in rows], dev.NUMBERS)
@@ -119,11 +144,15 @@ class DevPapers(unittest.TestCase):
                 self.assertTrue(image['lossless'])
             for q in rows:
                 self.assertEqual(stored[q['id']], q)
-                self.assertEqual(q['answerPage'], 1)
+                self.assertEqual(q['answerPage'], pages[q['examType'] == 'local'])
                 self.assertEqual(len(q['options']), 4)
                 self.assertTrue(all(q['options']))
                 self.assertFalse(q['verification']['expertReviewed'])
                 self.assertEqual(len(q['choiceNotes']), 4)
+        return papers
+
+    def test_building_papers(self):
+        papers = self.check_papers(dev.BUILDING, (1, 6, 20, 20), (1, 1))
         plan, structure, local_plan, local_structure = papers
         self.assertEqual(plan[13]['prompt'].count('(다)미터'), 1)
         self.assertIn('0.75 × 2 × 126.7 × 400 × 500', structure[8]['options'][2])
