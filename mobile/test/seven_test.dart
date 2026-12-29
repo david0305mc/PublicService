@@ -56,6 +56,8 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('publiclaw', 'admin-7'),
+    ('publiclaw', 'correction-7'),
     ('personnel', 'personnel-7'),
     ('psychology', 'protection-7'),
     ('pedagogy', 'education-7'),
@@ -125,8 +127,12 @@ void main() {
         );
         expect(paper.coverTitle, '국가직\n7급');
         expect(paper.booklet, '나');
-        final count = {'hydraulics', 'silviculture'}.contains(subject) ? 24 : 25;
+        final count = {'hydraulics', 'silviculture', 'publiclaw'}.contains(subject) ? 24 : 25;
         expect(paper.questions, hasLength(count));
+        if (subject == 'publiclaw') {
+          expect(paper.questions[1].id, 'official-2026-national7-publiclaw-02');
+          expect(paper.questions[2].id, 'official-2026-national7-publiclaw-04');
+        }
         if (subject == 'silviculture') {
           expect(paper.questions[22].id, 'official-2026-national7-silviculture-23');
           expect(paper.questions[23].id, 'official-2026-national7-silviculture-25');

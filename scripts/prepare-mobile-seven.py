@@ -66,6 +66,7 @@ TECH_SUBJECTS = {
     'personnel': '인사ㆍ조직론',
 }
 PAPERS = {
+    'publiclaw': ('행정법', 51),
     'personnel': ('인사ㆍ조직론', 34),
     'psychology': ('심리학', 29),
     'pedagogy': ('교육학', 8),
@@ -171,7 +172,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         expected_digest = (
@@ -344,6 +345,13 @@ def main(subject, check, local=False):
             curriculum['tracks'].append(expected)
         elif existing != [expected]:
             raise ValueError('전기 직렬 과목 불일치')
+    if subject == 'publiclaw':
+        correction, = [t for t in catalog['curriculum']['tracks'] if t['id'] == 'correction-7']
+        ids = correction['subjectIds']
+        if ids == ['constitution', 'correctionfull', 'criminal', 'procedure']:
+            ids[:] = ['constitution', 'correctionfull', 'procedure', 'publiclaw']
+        if ids != ['constitution', 'correctionfull', 'procedure', 'publiclaw'] or correction['source'] != NATIONAL:
+            raise ValueError('교정 직렬 과목 불일치')
     if subject == 'trade':
         subjects = catalog['curriculum']['subjects']
         expected = dict(id='trade', name='무역학', short='무역', icon='book',

@@ -20,6 +20,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'publiclaw': '1343241341322324243234431',
             'personnel': '2134343221412142343123113',
             'psychology': '4431432343233213411241231',
             'pedagogy': '2324143141113124432323341',
@@ -89,8 +90,11 @@ class Seven(unittest.TestCase):
             with self.subTest(subject=subject, local=local):
                 rows, assets = seven.build(subject, local)
                 numbers = [i for i in range(1, len(answers) + 1)
-                           if (subject, i) not in {('hydraulics', 21), ('silviculture', 24)}]
+                           if (subject, i) not in {('hydraulics', 21), ('silviculture', 24), ('publiclaw', 3)}]
                 self.assertEqual([q['number'] for q in rows], numbers)
+                if subject == 'publiclaw':
+                    self.assertNotIn('official-2026-national7-publiclaw-03', stored)
+                    self.assertTrue(all(q['verification']['pendingOriginalNumbers'] == [3] for q in rows))
                 if subject == 'silviculture':
                     self.assertNotIn('official-2026-national7-silviculture-24', stored)
                     self.assertTrue(all(q['verification']['pendingOriginalNumbers'] == [24] for q in rows))
