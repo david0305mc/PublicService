@@ -676147,6 +676147,2984 @@
       "publishReady": true,
       "answerPage": 2,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-security-01",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "ARP의 주소 대응",
+      "prompt": "ARP 주소 대응 정보에서 IP 주소에 연결되는 네트워크 인터페이스 식별자는?",
+      "options": [
+        "MAC 주소",
+        "IP 주소",
+        "Port 주소",
+        "email 주소"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/a73f78c54a824329c1ca7bb3eac59e1df271d44a5c4e5cbe71d8c991bce7b7cd.webp",
+              "alt": "2026년 국가직 7급 정보보호론 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "MAC 주소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "IP 주소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Port 주소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "email 주소"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/a73f78c54a824329c1ca7bb3eac59e1df271d44a5c4e5cbe71d8c991bce7b7cd.webp",
+          "alt": "2026년 국가직 7급 정보보호론 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "ARP 주소 대응 정보에서 IP 주소에 연결되는 네트워크 인터페이스 식별자는?\n①MAC 주소\n②IP 주소\n③Port 주소\n④email 주소",
+      "answer": 0,
+      "explanation": "ARP는 로컬 네트워크에서 IPv4 주소에 대응하는 링크 계층 주소를 알아내는 역할을 한다.",
+      "choiceNotes": [
+        "이더넷 인터페이스의 주소는 MAC 주소이므로 ARP 대응표의 물리 주소에 해당한다.",
+        "IP 주소는 이 대응 관계에서 네트워크 계층의 논리 주소다.",
+        "포트는 전송계층에서 응용 서비스를 구별한다.",
+        "전자우편 주소는 응용계층의 사용자 식별자다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-02",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "공개키 방식의 구분",
+      "prompt": "다음에서 설명하는 알고리즘은? ○이산대수 문제를 기반으로 암ㆍ복호화를 지원하고 전자서명에 활용될 수 있는 방식이다. ○디피헬만(Diffie-Hellman)의 공용키 분배법의 확장형으로 암호문 길이가 평문 길이의 2배가 되는 단점이 있다.",
+      "options": [
+        "RSA",
+        "ElGamal",
+        "LEA",
+        "KCDSA"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/01fc35365024a0d049726d7e97232e9988da3ded1e47becea0c1b4347abec2dc.webp",
+              "alt": "2026년 국가직 7급 정보보호론 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "RSA"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ElGamal"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "LEA"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "KCDSA"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/01fc35365024a0d049726d7e97232e9988da3ded1e47becea0c1b4347abec2dc.webp",
+          "alt": "2026년 국가직 7급 정보보호론 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음에서 설명하는 알고리즘은? ○이산대수 문제를 기반으로 암ㆍ복호화를 지원하고 전자서명에 활용될 수 있는 방식이다. ○디피헬만(Diffie-Hellman)의 공용키 분배법의 확장형으로 암호문 길이가 평문 길이의 2배가 되는 단점이 있다.\n①RSA\n②ElGamal\n③LEA\n④KCDSA",
+      "answer": 1,
+      "explanation": "디피헬만과 관련된 공개키 방식 가운데 암호화와 서명 방식이 알려져 있고 기본 암호문이 두 성분으로 표현되는 계열을 찾는다.",
+      "choiceNotes": [
+        "RSA는 문제에 제시된 디피헬만 계열의 방식과 구별된다.",
+        "엘가말은 기본 암호문을 두 군 원소로 나타낸다. 두 배라는 설명은 원소 단위의 비교다.",
+        "LEA는 대칭키 블록 암호다.",
+        "KCDSA는 전자서명을 목적으로 하는 국내 표준이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-03",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "정보보호 컴플라이언스",
+      "prompt": "정보보호 컴플라이언스에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "정보보호 관련 법률과 규정을 준수하는 활동이다.",
+        "조직의 비즈니스 연속성과 투명성을 높이기 위한 활동의 일환이다.",
+        "기술적 조치를 중심으로 구성되며, 인적ㆍ제도적 요소는 포함하지 않는다.",
+        "외부 규제뿐만 아니라 내부 통제 기능을 대상으로 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/ed84c8cabf95759eb3e178d9c140e970b88d8dcf2ea6ca9a6e0a01fa975e311d.webp",
+              "alt": "2026년 국가직 7급 정보보호론 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "정보보호 관련 법률과 규정을 준수하는 활동이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "조직의 비즈니스 연속성과 투명성을 높이기 위한 활동의 일환이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기술적 조치를 중심으로 구성되며, 인적ㆍ제도적 요소는 포함하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "외부 규제뿐만 아니라 내부 통제 기능을 대상으로 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/ed84c8cabf95759eb3e178d9c140e970b88d8dcf2ea6ca9a6e0a01fa975e311d.webp",
+          "alt": "2026년 국가직 7급 정보보호론 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정보보호 컴플라이언스에 대한 설명으로 옳지 않은 것은?\n①정보보호 관련 법률과 규정을 준수하는 활동이다.\n②조직의 비즈니스 연속성과 투명성을 높이기 위한 활동의 일환이다.\n③기술적 조치를 중심으로 구성되며, 인적ㆍ제도적 요소는 포함하지 않는다.\n④외부 규제뿐만 아니라 내부 통제 기능을 대상으로 한다.",
+      "answer": 2,
+      "explanation": "법과 내부 규칙을 지키려면 기술뿐 아니라 사람, 업무 절차, 관리 체계를 함께 점검해야 한다.",
+      "choiceNotes": [
+        "관련 법규 준수는 기본적인 목적이다.",
+        "표준화된 통제와 기록은 투명성과 업무 연속성 확보에 도움이 된다.",
+        "담당자 교육과 책임 분담, 내부 규정 같은 관리 요소를 제외할 수 없다.",
+        "내부 감사와 자체 통제도 준수 여부를 확인하는 수단이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-04",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "고정형 영상정보처리기기",
+      "prompt": "개인정보 보호법상 고정형 영상정보처리기기의 설치ㆍ운영 제한에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "교통단속을 위하여 정당한 권한을 가진 경우 공개된 장소에 고정형 영상정보처리기기를 설치ㆍ운영할 수 있다.",
+        "누구든지 불특정 다수가 이용하는 목욕실, 화장실, 발한실, 탈의실 등 개인의 사생활을 현저히 침해할 우려가 있는 장소의 내부를 볼 수 있도록 고정형 영상정보처리기기를 설치ㆍ운영 하여서는 아니 된다. 다만 대통령령으로 정하는 시설에 대하여는 그러지 아니하다.",
+        "고정형영상정보처리기기운영자는 고정형 영상정보처리기기의 설치 목적과 다른 목적으로 고정형 영상정보처리기기를 임의로 조작 하거나 다른 곳을 비춰서는 아니 되나, 녹음기능은 사용할 수 있다.",
+        "고정형영상정보처리기기운영자는 대통령령으로 정하는 바에 따라 고정형 영상정보처리기기 운영ㆍ관리 방침을 마련하여야 한다. 다만 개인정보 보호법에 따라 개인정보 처리방침을 정할 때 고정형 영상정보처리기기 운영ㆍ관리에 관한 사항을 포함시킨 경우에는 고정형 영상정보처리기기 운영ㆍ관리 방침을 마련하지 아니할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/30e3e868a2f2aebfd7d0a177a3457ace597a9bf801493a0613724f332d02dd9d.webp",
+              "alt": "2026년 국가직 7급 정보보호론 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "교통단속을 위하여 정당한 권한을 가진 경우 공개된 장소에 고정형 영상정보처리기기를 설치ㆍ운영할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "누구든지 불특정 다수가 이용하는 목욕실, 화장실, 발한실, 탈의실 등 개인의 사생활을 현저히 침해할 우려가 있는 장소의 내부를 볼 수 있도록 고정형 영상정보처리기기를 설치ㆍ운영 하여서는 아니 된다. 다만 대통령령으로 정하는 시설에 대하여는 그러지 아니하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "고정형영상정보처리기기운영자는 고정형 영상정보처리기기의 설치 목적과 다른 목적으로 고정형 영상정보처리기기를 임의로 조작 하거나 다른 곳을 비춰서는 아니 되나, 녹음기능은 사용할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "고정형영상정보처리기기운영자는 대통령령으로 정하는 바에 따라 고정형 영상정보처리기기 운영ㆍ관리 방침을 마련하여야 한다. 다만 개인정보 보호법에 따라 개인정보 처리방침을 정할 때 고정형 영상정보처리기기 운영ㆍ관리에 관한 사항을 포함시킨 경우에는 고정형 영상정보처리기기 운영ㆍ관리 방침을 마련하지 아니할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/30e3e868a2f2aebfd7d0a177a3457ace597a9bf801493a0613724f332d02dd9d.webp",
+          "alt": "2026년 국가직 7급 정보보호론 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "개인정보 보호법상 고정형 영상정보처리기기의 설치ㆍ운영 제한에 대한 설명으로 옳지 않은 것은?\n①교통단속을 위하여 정당한 권한을 가진 경우 공개된 장소에 고정형 영상정보처리기기를 설치ㆍ운영할 수 있다.\n②누구든지 불특정 다수가 이용하는 목욕실, 화장실, 발한실, 탈의실 등 개인의 사생활을 현저히 침해할 우려가 있는 장소의 내부를 볼 수 있도록 고정형 영상정보처리기기를 설치ㆍ운영 하여서는 아니 된다. 다만 대통령령으로 정하는 시설에 대하여는 그러지 아니하다.\n③고정형영상정보처리기기운영자는 고정형 영상정보처리기기의 설치 목적과 다른 목적으로 고정형 영상정보처리기기를 임의로 조작 하거나 다른 곳을 비춰서는 아니 되나, 녹음기능은 사용할 수 있다.\n④고정형영상정보처리기기운영자는 대통령령으로 정하는 바에 따라 고정형 영상정보처리기기 운영ㆍ관리 방침을 마련하여야 한다. 다만 개인정보 보호법에 따라 개인정보 처리방침을 정할 때 고정형 영상정보처리기기 운영ㆍ관리에 관한 사항을 포함시킨 경우에는 고정형 영상정보처리기기 운영ㆍ관리 방침을 마련하지 아니할 수 있다.",
+      "answer": 2,
+      "explanation": "시험일의 개인정보 보호법 제25조는 용도를 벗어난 임의 조작과 함께 녹음기능 사용도 금지한다.",
+      "choiceNotes": [
+        "정당한 권한을 가진 교통단속은 공개 장소의 설치 제한에 대한 예외다.",
+        "사생활 침해 우려가 현저한 공간은 내부 촬영을 금지하되 법령상 특정 시설의 예외를 둔다.",
+        "촬영 목적을 지키더라도 녹음기능 사용이 허용되는 것은 아니다.",
+        "개인정보 처리방침에 필요한 운영·관리 사항을 포함하면 별도 방침을 두지 않을 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": [
+        {
+          "label": "개인정보 보호법 제25조",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260911&lsiSeq=283839"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-national7-security-05",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "해시의 역할",
+      "prompt": "해시(Hash) 함수에 대한 설명으로 옳은 것은?",
+      "options": [
+        "해시 함수는 결과값(해시값)으로부터 원래 입력을 쉽게 복원할 수 있다.",
+        "같은 입력에 대해서는 같은 해시값이 생성된다.",
+        "네트워크로 메시지와 메시지의 해시값을 전송하면 메시지의 무결성이 보호된다.",
+        "해시 함수는 임의 길이의 입력을 받아 입력마다 서로 다른 길이의 결과값을 만든다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/61d3376c0f5beef3fb92ef77f7bd9f2b7e169fd019c848261b3b0250d01602d0.webp",
+              "alt": "2026년 국가직 7급 정보보호론 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "해시 함수는 결과값(해시값)으로부터 원래 입력을 쉽게 복원할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "같은 입력에 대해서는 같은 해시값이 생성된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "네트워크로 메시지와 메시지의 해시값을 전송하면 메시지의 무결성이 보호된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "해시 함수는 임의 길이의 입력을 받아 입력마다 서로 다른 길이의 결과값을 만든다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/61d3376c0f5beef3fb92ef77f7bd9f2b7e169fd019c848261b3b0250d01602d0.webp",
+          "alt": "2026년 국가직 7급 정보보호론 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "해시(Hash) 함수에 대한 설명으로 옳은 것은?\n①해시 함수는 결과값(해시값)으로부터 원래 입력을 쉽게 복원할 수 있다.\n②같은 입력에 대해서는 같은 해시값이 생성된다.\n③네트워크로 메시지와 메시지의 해시값을 전송하면 메시지의 무결성이 보호된다.\n④해시 함수는 임의 길이의 입력을 받아 입력마다 서로 다른 길이의 결과값을 만든다.",
+      "answer": 1,
+      "explanation": "정해진 해시 알고리즘과 설정에서는 동일한 바이트열이 항상 같은 요약값을 낸다.",
+      "choiceNotes": [
+        "요약값을 원래 데이터로 복호화하는 기능을 제공하지 않는다.",
+        "같은 입력에 대한 결과의 재현성이 파일 비교 등에 쓰인다.",
+        "함께 보내는 값 자체의 신뢰가 보장되지 않으면 무결성을 보장하기 어렵다. 인증된 검증값이 필요하다.",
+        "일반적인 고정 출력 해시에서 결과 길이는 입력 길이에 따라 바뀌지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-06",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "보안 이벤트 통합 관리",
+      "prompt": "다음에서 설명하는 보안 시스템은? 조직의 IT 인프라 전체에서 발생하는 로그와 이벤트 데이터를 실시간으로 수집ㆍ분석하여 보안 위협을 탐지하는 통합 보안 솔루션이다.",
+      "options": [
+        "NAC",
+        "DLP",
+        "VPN",
+        "SIEM"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/e2e1d74d180ba0edd458798f18f204fa1becd120eff50440438d153cbfa2c324.webp",
+              "alt": "2026년 국가직 7급 정보보호론 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "NAC"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DLP"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "VPN"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SIEM"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/e2e1d74d180ba0edd458798f18f204fa1becd120eff50440438d153cbfa2c324.webp",
+          "alt": "2026년 국가직 7급 정보보호론 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음에서 설명하는 보안 시스템은? 조직의 IT 인프라 전체에서 발생하는 로그와 이벤트 데이터를 실시간으로 수집ㆍ분석하여 보안 위협을 탐지하는 통합 보안 솔루션이다.\n①NAC\n②DLP\n③VPN\n④SIEM",
+      "answer": 3,
+      "explanation": "여러 시스템의 기록을 모으고 연관성을 분석하여 관리자가 사건을 탐지하게 하는 체계를 찾는다.",
+      "choiceNotes": [
+        "NAC는 단말의 네트워크 접속 허용을 관리한다.",
+        "DLP는 중요 데이터의 외부 유출을 줄이는 데 초점을 둔다.",
+        "VPN은 통신을 보호하기 위한 가상 사설망이다.",
+        "SIEM은 여러 출처의 보안 정보와 이벤트를 통합 분석한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-07",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "악성코드의 범주",
+      "prompt": "악성코드(Malware)의 종류로만 옳게 짝지어진 것은?",
+      "options": [
+        "Worm, Trojan Horse",
+        "IDS, APT",
+        "SET, IPsec",
+        "DDoS, IP 스푸핑"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/6163a7f65317e2f3de94559dc5f1dfa40db25379beb8ed613132aa39b98d0e3a.webp",
+              "alt": "2026년 국가직 7급 정보보호론 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Worm, Trojan Horse"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "IDS, APT"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SET, IPsec"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DDoS, IP 스푸핑"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/6163a7f65317e2f3de94559dc5f1dfa40db25379beb8ed613132aa39b98d0e3a.webp",
+          "alt": "2026년 국가직 7급 정보보호론 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "악성코드(Malware)의 종류로만 옳게 짝지어진 것은?\n①Worm, Trojan Horse\n②IDS, APT\n③SET, IPsec\n④DDoS, IP 스푸핑",
+      "answer": 0,
+      "explanation": "악성 프로그램 자체의 종류와 방어 장비 또는 공격 행위의 이름을 구분한다.",
+      "choiceNotes": [
+        "웜과 트로이목마는 모두 악성 소프트웨어의 분류다.",
+        "IDS는 침입 탐지 시스템이고 APT는 지속적인 위협 활동을 가리킨다.",
+        "SET와 IPsec은 보안 통신에 관련된 기술이다.",
+        "서비스 거부와 주소 위장은 행위나 기법의 이름이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-08",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "파일 권한의 대상",
+      "prompt": "리눅스 운영체제에서 허가권을 변경하는 명령어 사용 형식이 옳지 않은 것은?",
+      "options": [
+        "그룹에 쓰기 권한 부여: chmod g+w",
+        "사용자의 실행 권한 제거: chmod o-x",
+        "사용자, 그룹, 타인의 실행 권한 제거: chmod a-x",
+        "타인에게 읽기, 쓰기 권한만 부여: chmod o+rw"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/3e680ce7ffeb3ba94300d5360aa91d7082a7bbc5d8203e088c6a68f70c43515e.webp",
+              "alt": "2026년 국가직 7급 정보보호론 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "그룹에 쓰기 권한 부여: chmod g+w"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "사용자의 실행 권한 제거: chmod o-x"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "사용자, 그룹, 타인의 실행 권한 제거: chmod a-x"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "타인에게 읽기, 쓰기 권한만 부여: chmod o+rw"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/3e680ce7ffeb3ba94300d5360aa91d7082a7bbc5d8203e088c6a68f70c43515e.webp",
+          "alt": "2026년 국가직 7급 정보보호론 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "리눅스 운영체제에서 허가권을 변경하는 명령어 사용 형식이 옳지 않은 것은?\n①그룹에 쓰기 권한 부여: chmod g+w\n②사용자의 실행 권한 제거: chmod o-x\n③사용자, 그룹, 타인의 실행 권한 제거: chmod a-x\n④타인에게 읽기, 쓰기 권한만 부여: chmod o+rw",
+      "answer": 1,
+      "explanation": "기호식에서 u는 소유자, g는 그룹, o는 그 밖의 사용자, a는 전체다. 연산 기호가 가리키는 대상과 효과를 따로 확인한다.",
+      "choiceNotes": [
+        "g와 +w는 그룹의 기존 권한에 쓰기를 더한다.",
+        "o는 소유자를 뜻하지 않는다. 소유자의 실행 권한 제거에는 u를 사용한다.",
+        "a와 −x는 세 범주에서 실행 권한을 제거한다.",
+        "o+rw는 타인에게 읽기와 쓰기를 추가한다. 기존 실행 권한까지 없애려면 별도로 제한해야 하며 공식 답은 추가 권한의 종류로 해석한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-09",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "정보 무결성",
+      "prompt": "다음은 정보보호의 요구사항에 대한 설명이다. (가)에 들어갈 용어는? (가) 은 비인가된 자에 의한 정보의 변경, 삭제, 생성 등으로부터 보호되어 정보의 정확성, 완전성이 보장되어야 한다는 원칙이다.",
+      "options": [
+        "기밀성",
+        "인증성",
+        "무결성",
+        "가용성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/900e7cd70065440a31a87e22d3284585d961c50d976ba51d2a99bd48d7510d9f.webp",
+              "alt": "2026년 국가직 7급 정보보호론 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "기밀성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "인증성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "무결성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "가용성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/900e7cd70065440a31a87e22d3284585d961c50d976ba51d2a99bd48d7510d9f.webp",
+          "alt": "2026년 국가직 7급 정보보호론 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음은 정보보호의 요구사항에 대한 설명이다. (가)에 들어갈 용어는? (가) 은 비인가된 자에 의한 정보의 변경, 삭제, 생성 등으로부터 보호되어 정보의 정확성, 완전성이 보장되어야 한다는 원칙이다.\n①기밀성\n②인증성\n③무결성\n④가용성",
+      "answer": 2,
+      "explanation": "허용되지 않은 변경으로부터 정보의 정확성과 완전성을 지키려는 요구다.",
+      "choiceNotes": [
+        "기밀성은 권한 없는 공개나 열람을 방지한다.",
+        "인증성은 대상이나 정보의 출처가 진짜인지 확인하는 성질이다.",
+        "무결성은 변경이나 삭제 등으로 데이터가 손상되지 않도록 한다.",
+        "가용성은 필요할 때 권한을 가진 사용자가 이용할 수 있게 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-10",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "책임 추적성",
+      "prompt": "책임 추적성(Accountability)을 보장하기 위한 주요 수단은?",
+      "options": [
+        "암호화",
+        "백업 및 복구",
+        "감사 로그",
+        "침입 방지 시스템"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/96a6457d990a6194f990f682ec7587b76f7ac729aedfcf85f9b1b6f973a2d7f8.webp",
+              "alt": "2026년 국가직 7급 정보보호론 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "암호화"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "백업 및 복구"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "감사 로그"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "침입 방지 시스템"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/96a6457d990a6194f990f682ec7587b76f7ac729aedfcf85f9b1b6f973a2d7f8.webp",
+          "alt": "2026년 국가직 7급 정보보호론 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "책임 추적성(Accountability)을 보장하기 위한 주요 수단은?\n①암호화\n②백업 및 복구\n③감사 로그\n④침입 방지 시스템",
+      "answer": 2,
+      "explanation": "사건 이후 어떤 주체가 언제 어떤 동작을 했는지 확인하려면 식별 정보와 시각, 처리 결과가 기록되어야 한다.",
+      "choiceNotes": [
+        "암호화만으로 누가 언제 행동했는지 남지는 않는다.",
+        "백업은 장애나 손상 이후의 데이터 복구에 쓰인다.",
+        "보호된 감사 로그는 계정과 이벤트를 연결해 사후 검토할 근거를 제공한다.",
+        "침입 방지는 차단이 주목적이며 전체 사용자 행위를 증명하는 수단과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-11",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "SSL과 TLS의 위치",
+      "prompt": "SSL(Secure Socket Layer)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "TCP/IP 4계층 모델의 네트워크 계층에서 동작하는 프로토콜이다.",
+        "암호화된 웹 서핑을 가능하게 한다.",
+        "서버 인증, 클라이언트 인증, 암호화 세션 기능을 제공한다.",
+        "SSL을 지원하는 웹 사이트 URL은 ‘https://’로 시작한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/427667a90219ea0d86b345942da6ac96709c7145467d5b5395ecec1c35957963.webp",
+              "alt": "2026년 국가직 7급 정보보호론 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "TCP/IP 4계층 모델의 네트워크 계층에서 동작하는 프로토콜이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "암호화된 웹 서핑을 가능하게 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "서버 인증, 클라이언트 인증, 암호화 세션 기능을 제공한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SSL을 지원하는 웹 사이트 URL은 ‘https://’로 시작한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/427667a90219ea0d86b345942da6ac96709c7145467d5b5395ecec1c35957963.webp",
+          "alt": "2026년 국가직 7급 정보보호론 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "SSL(Secure Socket Layer)에 대한 설명으로 옳지 않은 것은?\n①TCP/IP 4계층 모델의 네트워크 계층에서 동작하는 프로토콜이다.\n②암호화된 웹 서핑을 가능하게 한다.\n③서버 인증, 클라이언트 인증, 암호화 세션 기능을 제공한다.\n④SSL을 지원하는 웹 사이트 URL은 ‘https://’로 시작한다.",
+      "answer": 0,
+      "explanation": "전통적인 HTTPS 연결에서 전송 보안은 TCP가 제공하는 연결 위에서 응용 데이터를 보호한다. 현재는 SSL의 후속인 TLS를 사용한다.",
+      "choiceNotes": [
+        "IP 패킷을 처리하는 네트워크 계층의 프로토콜로 분류하지 않는다.",
+        "웹 통신 내용을 암호화된 채널로 교환할 수 있다.",
+        "일반적으로 서버를 인증하고 필요하면 클라이언트 인증도 수행한다.",
+        "보안 웹 연결은 HTTPS 스킴을 쓴다. 주소만으로 구체적인 프로토콜 버전을 확정할 수는 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-12",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "웹 애플리케이션 보호",
+      "prompt": "웹 취약점과 대응 방안에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "업로드 취약점 공격: 파일 고유의 데이터인 시그니처를 분석하여 특정 파일에 대한 접근제어를 수행한다.",
+        "인젝션 공격: 파일 확장자를 검증한다.",
+        "XSS 공격: 웹 브라우저를 업데이트하여 악성 스크립트 실행을 차단하거나 사용자의 입력에 대한 유효성을 검사한다.",
+        "CSRF 공격: 위조 방지 토큰(요청 검증 토큰)을 추가한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/290d4b55e075476f6aaa4301c215ba9154292db6807c7999d84a5da1c59fa494.webp",
+              "alt": "2026년 국가직 7급 정보보호론 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "업로드 취약점 공격: 파일 고유의 데이터인 시그니처를 분석하여 특정 파일에 대한 접근제어를 수행한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "인젝션 공격: 파일 확장자를 검증한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "XSS 공격: 웹 브라우저를 업데이트하여 악성 스크립트 실행을 차단하거나 사용자의 입력에 대한 유효성을 검사한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "CSRF 공격: 위조 방지 토큰(요청 검증 토큰)을 추가한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/290d4b55e075476f6aaa4301c215ba9154292db6807c7999d84a5da1c59fa494.webp",
+          "alt": "2026년 국가직 7급 정보보호론 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "웹 취약점과 대응 방안에 대한 설명으로 옳지 않은 것은?\n①업로드 취약점 공격: 파일 고유의 데이터인 시그니처를 분석하여 특정 파일에 대한 접근제어를 수행한다.\n②인젝션 공격: 파일 확장자를 검증한다.\n③XSS 공격: 웹 브라우저를 업데이트하여 악성 스크립트 실행을 차단하거나 사용자의 입력에 대한 유효성을 검사한다.\n④CSRF 공격: 위조 방지 토큰(요청 검증 토큰)을 추가한다.",
+      "answer": 1,
+      "explanation": "요청 내용이 실행할 명령이나 질의의 구조와 섞이지 않도록 데이터와 명령을 분리하는 것이 핵심이다.",
+      "choiceNotes": [
+        "파일 서명 검사는 업로드 형식 검증의 일부이며 권한과 저장 정책도 필요하다.",
+        "확장자 확인은 파일 형식과 관련된다. 질의 입력은 매개변수화 등으로 처리해야 한다.",
+        "입력 검증은 보조 수단이다. 출력 문맥에 맞는 인코딩과 안전한 렌더링도 필요하다.",
+        "요청 검증 토큰은 사용자의 의도와 무관한 요청을 구별하는 방어 수단이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-13",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "전송 프로토콜의 차이",
+      "prompt": "전송계층 프로토콜과 서비스 상태 점검에 관한 설명 중 틀린 것은?",
+      "options": [
+        "운영체제 특성 추정 가능",
+        "서비스 포트 상태 구분",
+        "여러 유형의 점검 방식 존재",
+        "UDP가 3단계 연결 수립 절차를 사용"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/56c95d9689c1e78b3cf87de3778cb369f6b0cff12463b1d3001c76ab121067d5.webp",
+              "alt": "2026년 국가직 7급 정보보호론 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "운영체제 특성 추정 가능"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "서비스 포트 상태 구분"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "여러 유형의 점검 방식 존재"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "UDP가 3단계 연결 수립 절차를 사용"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/56c95d9689c1e78b3cf87de3778cb369f6b0cff12463b1d3001c76ab121067d5.webp",
+          "alt": "2026년 국가직 7급 정보보호론 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "전송계층 프로토콜과 서비스 상태 점검에 관한 설명 중 틀린 것은?\n①운영체제 특성 추정 가능\n②서비스 포트 상태 구분\n③여러 유형의 점검 방식 존재\n④UDP가 3단계 연결 수립 절차를 사용",
+      "answer": 3,
+      "explanation": "TCP는 연결을 설정하지만 UDP는 데이터그램 단위로 동작해 연결을 설정하는 세 단계 절차가 없다.",
+      "choiceNotes": [
+        "통신 동작에서 운영체제의 특성을 추정할 수 있지만 항상 확정되는 것은 아니다.",
+        "서비스의 노출 상태는 관리자가 점검하는 항목 가운데 하나다.",
+        "프로토콜과 통신 특성에 따라 여러 점검 유형으로 분류한다.",
+        "세 단계로 연결을 수립하는 특성은 TCP에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-14",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "OECD 개인정보 원칙",
+      "prompt": "OECD의 ‘개인정보보호 원칙’이 아닌 것은?",
+      "options": [
+        "책임의 원칙(Accountability Principle)",
+        "이용 제한의 원칙(Use Limitation Principle)",
+        "정보 정확성의 원칙(Data Quality Principle)",
+        "비공개의 원칙(Closeness Principle)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/704f6cbc11cc8db6f15505931be7b1556176c980ee05485652ab8cddaf5b2676.webp",
+              "alt": "2026년 국가직 7급 정보보호론 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "책임의 원칙(Accountability Principle)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "이용 제한의 원칙(Use Limitation Principle)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정보 정확성의 원칙(Data Quality Principle)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비공개의 원칙(Closeness Principle)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/704f6cbc11cc8db6f15505931be7b1556176c980ee05485652ab8cddaf5b2676.webp",
+          "alt": "2026년 국가직 7급 정보보호론 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "OECD의 ‘개인정보보호 원칙’이 아닌 것은?\n①책임의 원칙(Accountability Principle)\n②이용 제한의 원칙(Use Limitation Principle)\n③정보 정확성의 원칙(Data Quality Principle)\n④비공개의 원칙(Closeness Principle)",
+      "answer": 3,
+      "explanation": "정책과 처리 관행을 알 수 있도록 하는 공개 원칙과 개인정보 자체를 보호하는 조치는 양립한다.",
+      "choiceNotes": [
+        "개인정보를 관리하는 주체에게 준수 책임을 요구한다.",
+        "수집 목적 등을 벗어난 이용을 제한하는 원칙이 있다.",
+        "정보의 관련성·정확성·완전성을 다루는 데이터 품질 원칙이 있다.",
+        "처리 방침의 투명성을 뜻하는 공개 원칙이 있으며 비공개를 명칭으로 삼지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-15",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "네트워크 보호 장비",
+      "prompt": "네트워크 접속 통제, 경계 트래픽 통제, 침입 실시간 자동 차단에 맞는 세 장비 순서는?",
+      "options": [
+        "NAC, 방화벽, IPS",
+        "IPS, DRM, 방화벽",
+        "NAC, IPS, IDS",
+        "DRM, IDS, NAC"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/02101f2d8bd18e7db3145ed857a9584d4f80546ff3b139d85d1078f2df287ad6.webp",
+              "alt": "2026년 국가직 7급 정보보호론 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "NAC, 방화벽, IPS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "IPS, DRM, 방화벽"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "NAC, IPS, IDS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DRM, IDS, NAC"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/02101f2d8bd18e7db3145ed857a9584d4f80546ff3b139d85d1078f2df287ad6.webp",
+          "alt": "2026년 국가직 7급 정보보호론 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "네트워크 접속 통제, 경계 트래픽 통제, 침입 실시간 자동 차단에 맞는 세 장비 순서는?\n①NAC, 방화벽, IPS\n②IPS, DRM, 방화벽\n③NAC, IPS, IDS\n④DRM, IDS, NAC",
+      "answer": 0,
+      "explanation": "접속 허용 여부, 경계 정책 집행, 진행 중인 침입의 탐지와 차단이 서로 다른 역할이다.",
+      "choiceNotes": [
+        "NAC는 접속 단말, 방화벽은 경계 통신, IPS는 침입의 탐지와 능동적 차단을 담당한다.",
+        "DRM은 디지털 콘텐츠의 권리를 관리한다.",
+        "IDS는 탐지와 알림이 중심이어서 마지막의 능동 차단과 다르다.",
+        "단말의 망 접속을 다루는 첫 항목에 DRM을 넣을 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-16",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "서비스 거부 유형의 구분",
+      "prompt": "문제에 제시된 비정상 주소 조합이 특징인 네트워크 위협의 명칭은?",
+      "options": [
+        "Teardrop",
+        "Smurf",
+        "Ping of Death",
+        "Land"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/10866f5794a37d19b8134897d0210bf318c5e6f7cafa170664f48a51c7630dc5.webp",
+              "alt": "2026년 국가직 7급 정보보호론 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Teardrop"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Smurf"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Ping of Death"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Land"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/10866f5794a37d19b8134897d0210bf318c5e6f7cafa170664f48a51c7630dc5.webp",
+          "alt": "2026년 국가직 7급 정보보호론 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "문제에 제시된 비정상 주소 조합이 특징인 네트워크 위협의 명칭은?\n①Teardrop\n②Smurf\n③Ping of Death\n④Land",
+      "answer": 3,
+      "explanation": "문항에서 제시한 주소의 자기 참조 특성을 기준으로 분류한다. 다른 선택지의 구분 기준은 단편, 반사, 크기다.",
+      "choiceNotes": [
+        "Teardrop은 네트워크 단편 재조립과 관련된 유형이다.",
+        "Smurf는 반사와 증폭에 관련된 유형이다.",
+        "Ping of Death는 허용 크기를 벗어난 데이터 처리와 관련된다.",
+        "Land가 문제의 비정상적인 주소 관계에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-17",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "암호 방식의 분류",
+      "prompt": "암호에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "공개키 암호 알고리즘은 트랩도어 단방향 함수에 기반을 둔다.",
+        "대칭키 암호 알고리즘은 공개키 암호 시스템에 비해서 암호화 및 복호화 속도가 빠르다.",
+        "공개키 암호 알고리즘의 대표적인 알고리즘은 DES이다.",
+        "공개키 암호는 전자서명에 사용된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/759ad91f1e68a1640b1fdd6c31e9a496973861dde22595091ba9f5832df2611d.webp",
+              "alt": "2026년 국가직 7급 정보보호론 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "공개키 암호 알고리즘은 트랩도어 단방향 함수에 기반을 둔다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "대칭키 암호 알고리즘은 공개키 암호 시스템에 비해서 암호화 및 복호화 속도가 빠르다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공개키 암호 알고리즘의 대표적인 알고리즘은 DES이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공개키 암호는 전자서명에 사용된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/759ad91f1e68a1640b1fdd6c31e9a496973861dde22595091ba9f5832df2611d.webp",
+          "alt": "2026년 국가직 7급 정보보호론 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "암호에 대한 설명으로 옳지 않은 것은?\n①공개키 암호 알고리즘은 트랩도어 단방향 함수에 기반을 둔다.\n②대칭키 암호 알고리즘은 공개키 암호 시스템에 비해서 암호화 및 복호화 속도가 빠르다.\n③공개키 암호 알고리즘의 대표적인 알고리즘은 DES이다.\n④공개키 암호는 전자서명에 사용된다.",
+      "answer": 2,
+      "explanation": "데이터 암호화에 같은 비밀키를 공유하는지, 공개키와 개인키의 쌍을 사용하는지로 구분한다.",
+      "choiceNotes": [
+        "비밀정보로 역연산을 할 수 있는 트랩도어 개념은 전통적인 공개키 암호의 설명에 쓰인다.",
+        "대량 데이터 처리에는 일반적으로 대칭키 방식이 효율적이다.",
+        "DES는 하나의 비밀키를 사용하는 대칭키 블록 암호다.",
+        "개인키로 서명하고 대응하는 공개키로 확인하는 체계에 활용된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-18",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "정보보호 공시",
+      "prompt": "정보보호산업의 진흥에 관한 법률 시행령에 따른 정보보호 공시에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "정보기술부문 투자 현황 대비 정보보호부문 투자 현황은 정보보호 공시 내용에 포함된다.",
+        "공공기관은 정보보호공시의무자에서 제외된다.",
+        "공시 주체의 정보보호 최고책임자가 주관하여 공시하여야 한다.",
+        "전자금융거래법에 따른 금융회사는 정보보호공시의무자에 포함된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/d1f2daa417bf9cb227285fb8b35cb1ce69b81c949a53f78c55ba9e7e981a2d0d.webp",
+              "alt": "2026년 국가직 7급 정보보호론 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "정보기술부문 투자 현황 대비 정보보호부문 투자 현황은 정보보호 공시 내용에 포함된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공공기관은 정보보호공시의무자에서 제외된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공시 주체의 정보보호 최고책임자가 주관하여 공시하여야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "전자금융거래법에 따른 금융회사는 정보보호공시의무자에 포함된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/d1f2daa417bf9cb227285fb8b35cb1ce69b81c949a53f78c55ba9e7e981a2d0d.webp",
+          "alt": "2026년 국가직 7급 정보보호론 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정보보호산업의 진흥에 관한 법률 시행령에 따른 정보보호 공시에 대한 설명으로 옳지 않은 것은?\n①정보기술부문 투자 현황 대비 정보보호부문 투자 현황은 정보보호 공시 내용에 포함된다.\n②공공기관은 정보보호공시의무자에서 제외된다.\n③공시 주체의 정보보호 최고책임자가 주관하여 공시하여야 한다.\n④전자금융거래법에 따른 금융회사는 정보보호공시의무자에 포함된다.",
+      "answer": 3,
+      "explanation": "시험일의 정보보호산업법 시행령 제8조는 공시 의무의 기준과 제외 대상을 따로 규정한다.",
+      "choiceNotes": [
+        "IT 투자와 대비한 정보보호 투자 현황을 포함한다.",
+        "제2항은 공공기관을 의무 대상에서 제외한다.",
+        "정보보호 최고책임자가 주관하고 최고경영자의 사전 확인을 거친다.",
+        "전자금융거래법상 금융회사는 제2항 제3호의 제외 대상이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": [
+        {
+          "label": "정보보호산업의 진흥에 관한 법률 시행령 제8조",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20251001&lsiSeq=278237"
+        },
+        {
+          "label": "정보보호산업의 진흥에 관한 법률 제13조",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20240710&lsiSeq=258523"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-national7-security-19",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "신원 인증",
+      "prompt": "다음에서 설명하는 접근제어 과정은? ○자신의 신분 또는 위변조를 증명하는 과정 ○지문, 홍채, 정맥을 이용한 확인 과정",
+      "options": [
+        "Identification",
+        "Authorization",
+        "Authentication",
+        "One-Time Password"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/0147932685be6cbf1330f84fccf823f63ea9bc9f25c3d720510b9ea676da207b.webp",
+              "alt": "2026년 국가직 7급 정보보호론 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Identification"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Authorization"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Authentication"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "One-Time Password"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/0147932685be6cbf1330f84fccf823f63ea9bc9f25c3d720510b9ea676da207b.webp",
+          "alt": "2026년 국가직 7급 정보보호론 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음에서 설명하는 접근제어 과정은? ○자신의 신분 또는 위변조를 증명하는 과정 ○지문, 홍채, 정맥을 이용한 확인 과정\n①Identification\n②Authorization\n③Authentication\n④One-Time Password",
+      "answer": 2,
+      "explanation": "주장한 신원을 생체 특성 같은 증거와 대조하여 실제로 그 사람인지 확인하는 과정이다.",
+      "choiceNotes": [
+        "식별은 사용자 이름 등을 제시해 대상을 구분하는 단계다.",
+        "인가는 특정 활동이나 자원에 대한 권한을 결정한다.",
+        "인증은 신분을 뒷받침하는 증거를 검증하는 절차다.",
+        "일회용 비밀번호는 인증에 쓰이는 수단 중 하나다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-20",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "블록 암호 표준",
+      "prompt": "암호 알고리즘에 대한 설명으로 옳은 것은?",
+      "options": [
+        "AES는 다에먼(Daemen)과 레이먼(Rijmen)이 제안한 Rijndael을 기반으로 제정된 미국 표준 알고리즘이다.",
+        "SEED는 미국 NIST가 표준으로 선정한 대칭키 알고리즘이다.",
+        "ARIA는 스트림 암호 방식으로 동작하는 알고리즘이다.",
+        "IDEA는 리베스트(Rivest)가 개발한 알고리즘으로 블록, 키, 라운드 크기가 모두 가변적이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/65523bdaf2e4bb28de29e624455f98ac33ce049251bfb6c5b85a1aefd3b74115.webp",
+              "alt": "2026년 국가직 7급 정보보호론 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "AES는 다에먼(Daemen)과 레이먼(Rijmen)이 제안한 Rijndael을 기반으로 제정된 미국 표준 알고리즘이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SEED는 미국 NIST가 표준으로 선정한 대칭키 알고리즘이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ARIA는 스트림 암호 방식으로 동작하는 알고리즘이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "IDEA는 리베스트(Rivest)가 개발한 알고리즘으로 블록, 키, 라운드 크기가 모두 가변적이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/65523bdaf2e4bb28de29e624455f98ac33ce049251bfb6c5b85a1aefd3b74115.webp",
+          "alt": "2026년 국가직 7급 정보보호론 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "암호 알고리즘에 대한 설명으로 옳은 것은?\n①AES는 다에먼(Daemen)과 레이먼(Rijmen)이 제안한 Rijndael을 기반으로 제정된 미국 표준 알고리즘이다.\n②SEED는 미국 NIST가 표준으로 선정한 대칭키 알고리즘이다.\n③ARIA는 스트림 암호 방식으로 동작하는 알고리즘이다.\n④IDEA는 리베스트(Rivest)가 개발한 알고리즘으로 블록, 키, 라운드 크기가 모두 가변적이다.",
+      "answer": 0,
+      "explanation": "AES의 기반 알고리즘과 국내 블록 암호의 종류를 구분한다.",
+      "choiceNotes": [
+        "미국 NIST는 다에먼과 레이먼이 제안한 Rijndael을 바탕으로 AES를 표준화했다.",
+        "SEED는 국내에서 개발된 대칭키 블록 암호다.",
+        "ARIA는 정해진 크기의 블록을 처리한다.",
+        "문항의 개발자와 가변 매개변수에 관한 설명은 IDEA의 특징이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-21",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "사이버보안 실태 평가",
+      "prompt": "국가정보원장이 중앙행정기관의 사이버보안 업무 수행을 위한 조직, 인력, 예산, 직무교육 및 사이버보안에 대한 자체 진단ㆍ점검 등을 평가하는 제도는?",
+      "options": [
+        "개인정보 보호수준 평가",
+        "보안적합성 검증",
+        "사이버보안 실태평가",
+        "개인정보 침해요인 평가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/7d86f068afbc37f9f40a6f69957b409a38b5957a75f102f565410162d35ff7ff.webp",
+              "alt": "2026년 국가직 7급 정보보호론 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "개인정보 보호수준 평가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "보안적합성 검증"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "사이버보안 실태평가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "개인정보 침해요인 평가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/7d86f068afbc37f9f40a6f69957b409a38b5957a75f102f565410162d35ff7ff.webp",
+          "alt": "2026년 국가직 7급 정보보호론 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "국가정보원장이 중앙행정기관의 사이버보안 업무 수행을 위한 조직, 인력, 예산, 직무교육 및 사이버보안에 대한 자체 진단ㆍ점검 등을 평가하는 제도는?\n①개인정보 보호수준 평가\n②보안적합성 검증\n③사이버보안 실태평가\n④개인정보 침해요인 평가",
+      "answer": 2,
+      "explanation": "사이버안보 업무규정 제13조는 국가정보원장이 중앙행정기관 등의 보안 업무 체계와 자체 점검 상황을 평가할 수 있도록 한다.",
+      "choiceNotes": [
+        "개인정보 보호수준 평가는 기관의 개인정보 보호 업무에 초점을 둔다.",
+        "보안적합성 검증은 도입하려는 제품 등의 적합성 확인과 관련된다.",
+        "조직·인력·예산·직무교육 및 자체 점검이라는 평가 항목이 일치한다.",
+        "개인정보 침해요인 평가는 법령 등의 개인정보 침해 가능성을 검토하는 제도다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": [
+        {
+          "label": "사이버안보 업무규정 제13조",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20240305&lsiSeq=261003"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-national7-security-22",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "공통평가기준 보증등급",
+      "prompt": "CC 인증은 시스템에 대한 보안을 평가하기 위하여 EAL(Evaluation Assurance Level)의 1 ～7단계를 두어 평가한다. ‘정형화된 설계 검증 및 시험’ 단계에 해당하는 것은?",
+      "options": [
+        "EAL4",
+        "EAL5",
+        "EAL6",
+        "EAL7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/ea4e026c8e1901cd36b3710ed869813e1d75f6890ee1961f753df559971076af.webp",
+              "alt": "2026년 국가직 7급 정보보호론 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "EAL4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "EAL5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "EAL6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "EAL7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/ea4e026c8e1901cd36b3710ed869813e1d75f6890ee1961f753df559971076af.webp",
+          "alt": "2026년 국가직 7급 정보보호론 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "CC 인증은 시스템에 대한 보안을 평가하기 위하여 EAL(Evaluation Assurance Level)의 1 ～7단계를 두어 평가한다. ‘정형화된 설계 검증 및 시험’ 단계에 해당하는 것은?\n①EAL4\n②EAL5\n③EAL6\n④EAL7",
+      "answer": 3,
+      "explanation": "준정형적인 단계와 정형적인 단계, 설계에 대한 검증까지 요구하는 단계를 구별한다.",
+      "choiceNotes": [
+        "EAL4는 체계적인 설계와 시험 및 검토 수준이다.",
+        "EAL5는 준정형 설계와 시험 수준이다.",
+        "EAL6에서는 준정형 설계의 검증과 시험을 다룬다.",
+        "EAL7은 정형적 설계 검증과 시험을 요구하는 등급이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-23",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "제로 트러스트",
+      "prompt": "기업망을 보호하기 위해 네트워크 경계를 신뢰 판단의 전제로 삼지 않고, 위치와 관계없이 모든 접근을 지속적으로 검증하고, 최소 권한만 부여하는 보안 방식은?",
+      "options": [
+        "다중 인증(Multi-factor Authentication)",
+        "챌린지 핸드셰이크 인증 프로토콜(Challenge Handshake Authentication Protocol)",
+        "제로 트러스트 보안 모델(Zero Trust Security Model)",
+        "임의적 접근 통제 모델(Discretionary Access Control Model)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/5e1835a7aed5bd5e7f9678bfd55143e80baa5f59940b181bfd0817c035d55083.webp",
+              "alt": "2026년 국가직 7급 정보보호론 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "다중 인증(Multi-factor Authentication)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "챌린지 핸드셰이크 인증 프로토콜(Challenge Handshake Authentication Protocol)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "제로 트러스트 보안 모델(Zero Trust Security Model)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "임의적 접근 통제 모델(Discretionary Access Control Model)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/5e1835a7aed5bd5e7f9678bfd55143e80baa5f59940b181bfd0817c035d55083.webp",
+          "alt": "2026년 국가직 7급 정보보호론 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "기업망을 보호하기 위해 네트워크 경계를 신뢰 판단의 전제로 삼지 않고, 위치와 관계없이 모든 접근을 지속적으로 검증하고, 최소 권한만 부여하는 보안 방식은?\n①다중 인증(Multi-factor Authentication)\n②챌린지 핸드셰이크 인증 프로토콜(Challenge Handshake Authentication Protocol)\n③제로 트러스트 보안 모델(Zero Trust Security Model)\n④임의적 접근 통제 모델(Discretionary Access Control Model)",
+      "answer": 2,
+      "explanation": "내부망에 있다는 사실만으로 접근을 허용하지 않고 사용자와 기기 상태, 자원과 요청 맥락을 계속 평가한다.",
+      "choiceNotes": [
+        "다중 인증은 서로 다른 인증 요소를 결합하는 수단이다.",
+        "CHAP은 질문과 응답을 교환하는 인증 프로토콜이다.",
+        "제로 트러스트는 지속적인 검증과 최소 권한을 자원 접근의 기본으로 둔다.",
+        "임의적 접근 통제는 소유자가 접근 권한을 지정하는 방식이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-24",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "암호모듈 검증 대상",
+      "prompt": "검증필 암호모듈(KCMVP)의 검증대상 암호알고리즘이 아닌 것은?",
+      "options": [
+        "ARIA",
+        "RC5",
+        "AES",
+        "LEA"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/ce33328a1b947c4d2c44ca71063b03738e9344d696f76719ed7b67abb0ec0b99.webp",
+              "alt": "2026년 국가직 7급 정보보호론 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ARIA"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "RC5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "AES"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "LEA"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/ce33328a1b947c4d2c44ca71063b03738e9344d696f76719ed7b67abb0ec0b99.webp",
+          "alt": "2026년 국가직 7급 정보보호론 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "검증필 암호모듈(KCMVP)의 검증대상 암호알고리즘이 아닌 것은?\n①ARIA\n②RC5\n③AES\n④LEA",
+      "answer": 1,
+      "explanation": "국내 암호모듈 검증 제도의 대상 목록에서 알고리즘 명칭을 확인한다. 표준의 존재와 검증 대상 포함 여부를 구분한다.",
+      "choiceNotes": [
+        "ARIA는 검증 대상 블록 암호 목록에 있다.",
+        "RC5는 제시된 네 방식 가운데 해당 목록에 없는 항목이다.",
+        "AES는 국제적으로 사용되는 방식으로 국내 검증 대상에도 포함된다.",
+        "LEA도 검증 목록에 포함되는 블록 암호다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-security-25",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "클라우드 보안인증의 권한",
+      "prompt": "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 시행령에 따른 클라우드컴퓨팅서비스의 보안인증 절차 등에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "한국인터넷진흥원은 클라우드컴퓨팅서비스에 대한 보안인증 기관의 하나이다.",
+        "국가기관 등이 이용하는 클라우드컴퓨팅서비스의 보안인증 기준은 국가정보원장이 정한다.",
+        "보안인증의 유효기간은 5년이다.",
+        "보안인증의 유효기간은 연장할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/security/996d71a16a9b5865d256fabf61fd16a5aa9d91b6be3d7206f185b11afbf9d68c.webp",
+              "alt": "2026년 국가직 7급 정보보호론 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "한국인터넷진흥원은 클라우드컴퓨팅서비스에 대한 보안인증 기관의 하나이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "국가기관 등이 이용하는 클라우드컴퓨팅서비스의 보안인증 기준은 국가정보원장이 정한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "보안인증의 유효기간은 5년이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "보안인증의 유효기간은 연장할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/security/996d71a16a9b5865d256fabf61fd16a5aa9d91b6be3d7206f185b11afbf9d68c.webp",
+          "alt": "2026년 국가직 7급 정보보호론 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 시행령에 따른 클라우드컴퓨팅서비스의 보안인증 절차 등에 대한 설명으로 옳지 않은 것은?\n①한국인터넷진흥원은 클라우드컴퓨팅서비스에 대한 보안인증 기관의 하나이다.\n②국가기관 등이 이용하는 클라우드컴퓨팅서비스의 보안인증 기준은 국가정보원장이 정한다.\n③보안인증의 유효기간은 5년이다.\n④보안인증의 유효기간은 연장할 수 있다.",
+      "answer": 1,
+      "explanation": "보안인증기준을 정해 고시하는 주체와 국가기관용 기준에 대해 사전 협의하는 상대는 구별해야 한다.",
+      "choiceNotes": [
+        "시행령 제15조의6에 따라 한국인터넷진흥원 또는 지정된 인증기관이 신청을 받는다.",
+        "기준은 과학기술정보통신부장관이 정해 고시한다. 국가기관 등이 쓰는 서비스의 기준에 대해 국가정보원장과 미리 협의한다.",
+        "시행령 제15조의7은 유효기간을 5년으로 정한다.",
+        "만료 6개월 전까지 연장을 신청할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30.pdf",
+        "sha256": "374544a280c59322665f1612a85fc767c0bcf41261237be91e65f4c316ca1d30",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": [
+        {
+          "label": "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 시행령 제15조의6·제15조의7",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260102&lsiSeq=280955"
+        },
+        {
+          "label": "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 제23조",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20251001&lsiSeq=277387"
+        }
+      ]
     }
   ]
 }
