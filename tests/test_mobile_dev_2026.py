@@ -108,6 +108,16 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_international(self):
+        rows, = self.check_papers(dev.INTERNATIONAL, (0,), (1, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '21241331424343224421')
+        self.assertIn('윔블던호', rows[7]['references'][1]['label'])
+        self.assertEqual(rows[12]['references'][-1]['label'], '국적법')
+        bad = dev.read(dev.INTERNATIONAL[0])
+        del bad['solutions'][7]['references']
+        with self.assertRaisesRegex(ValueError, '국제법 근거'):
+            dev.validate(bad)
+
     def test_corrections(self):
         rows, = self.check_papers(dev.CORRECTIONS, (0,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '43144211333122312342')

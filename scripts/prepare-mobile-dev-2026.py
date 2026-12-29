@@ -52,7 +52,9 @@ PUBLIC_HEALTH = ['mobile/content/reviews/publichealth-2026-local-publichealth.js
 ELECTION = ['mobile/content/reviews/election-2026-national-election.json']
 CUSTOMS = ['mobile/content/reviews/customs-2026-national-customs.json']
 CORRECTIONS = ['mobile/content/reviews/corrections-2026-national-corrections.json']
+INTERNATIONAL = ['mobile/content/reviews/international-2026-national-international.json']
 TRACKS = {
+    'international': INTERNATIONAL,
     'corrections': CORRECTIONS, 'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
@@ -81,10 +83,22 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'international':
+        if exam != 'national' or r['answerPage'] != 1:
+            raise ValueError('국제법개론 국가직 정답표 불일치')
+        domestic = {9: ('형법', '000400', '2025-12-31'), 13: ('국적법', '001500', '2022-10-01')}
+        for item in r['solutions']:
+            refs = item.get('references', [])
+            if not refs or any(not ref['label'] or not ref['url'].startswith('https://') for ref in refs):
+                raise ValueError('국제법 근거 누락')
+            if item['number'] in domestic:
+                if [(x['law'], x['article'], x['observedEffectiveDate'])
+                    for x in item.get('legalEvidence', [])] != [domestic[item['number']]]:
+                    raise ValueError('국제법 국내 조문 불일치')
     if subject == 'corrections':
         base = '형의 집행 및 수용자의 처우에 관한 법률'
         versions = {base: '2022-12-27', base + ' 시행령': '2026-01-02',
@@ -609,6 +623,8 @@ def build(path):
         row['answerPage'] = r['answerPage']
         if 'acceptedAnswers' in s:
             row['acceptedAnswers'] = [v-1 for v in s['acceptedAnswers']]
+        if 'references' in s:
+            row['references'] = list(s['references'])
         if 'cases' in s:
             row['references'] = list(s['cases'])
         if 'reference' in s:
