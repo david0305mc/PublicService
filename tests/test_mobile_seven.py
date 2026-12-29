@@ -20,6 +20,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'circuits': '3431323131422124412132432',
             'electromagnetism': '3322232232114243314441424',
             'physics': '3243443413221243331414214',
             'regional': '24431224313322113134',

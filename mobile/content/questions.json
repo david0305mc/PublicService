@@ -644171,6 +644171,2956 @@
       "publishReady": true,
       "answerPage": 3,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-01",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "연산증폭기",
+      "prompt": "이상적인 전압 팔로어에 2 V를 가하고 비반전 증폭기에 연결했다. 접지 저항 40 kΩ, 피드백 저항 80 kΩ일 때 출력 Vₒ(V)는?",
+      "options": [
+        "−6",
+        "0",
+        "6",
+        "12"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/110ee672a748876ef2a6f1e5fc3d299e7faa9a21a07ca4ffb2e9f8faf4e4ca67.webp",
+              "alt": "2026년 국가직 7급 회로이론 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "−6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/110ee672a748876ef2a6f1e5fc3d299e7faa9a21a07ca4ffb2e9f8faf4e4ca67.webp",
+          "alt": "2026년 국가직 7급 회로이론 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이상적인 전압 팔로어에 2 V를 가하고 비반전 증폭기에 연결했다. 접지 저항 40 kΩ, 피드백 저항 80 kΩ일 때 출력 Vₒ(V)는?\n①−6\n②0\n③6\n④12",
+      "answer": 2,
+      "explanation": "첫 단은 전압 팔로어로 2 V를 유지한다. 다음 비반전 단의 이득은 1+80/40=3이므로 출력은 6 V다.",
+      "choiceNotes": [
+        "비반전 입력에 신호를 가하므로 극성이 유지된다.",
+        "두 입력의 전위차가 0이어도 출력 자체가 0이 되지는 않는다.",
+        "2 V에 3을 곱한 전압이다.",
+        "첫 단의 이득은 1이어서 추가로 두 배가 되지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-02",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "연산증폭기",
+      "prompt": "이상적 반전 증폭기에서 입력 저항이 3 kΩ이고 출력 Vₒ=−5Vᵢ일 때 귀환 저항 R(kΩ)은?",
+      "options": [
+        "3",
+        "5",
+        "10",
+        "15"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/2909ad8158ad1e968ab75767ec3aae2ca9a6a436976ea3b347c79f544b65e258.webp",
+              "alt": "2026년 국가직 7급 회로이론 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/2909ad8158ad1e968ab75767ec3aae2ca9a6a436976ea3b347c79f544b65e258.webp",
+          "alt": "2026년 국가직 7급 회로이론 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이상적 반전 증폭기에서 입력 저항이 3 kΩ이고 출력 Vₒ=−5Vᵢ일 때 귀환 저항 R(kΩ)은?\n①3\n②5\n③10\n④15",
+      "answer": 3,
+      "explanation": "반전 단자가 가상접지이므로 Vₒ/Vᵢ=−R/(3 kΩ)이다. 이득 −5에 필요한 R은 15 kΩ이다.",
+      "choiceNotes": [
+        "3 kΩ이면 이득은 −1이다.",
+        "5 kΩ을 쓰면 이득은 −5/3이다.",
+        "10 kΩ으로는 −10/3까지 얻는다.",
+        "귀환 저항이 입력 저항의 다섯 배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-03",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "2포트 회로",
+      "prompt": "좌우 직렬 임피던스가 Z₁, Z₃이고 중앙 병렬 가지가 Z₂인 T형 2포트의 임피던스 행렬식은?",
+      "options": [
+        "Z₁Z₂Z₃+Z₁Z₃",
+        "Z₁²Z₂+Z₂²Z₃",
+        "Z₁Z₂+Z₂Z₃+Z₁Z₃",
+        "Z₁Z₃²+Z₂Z₃²+Z₁Z₂²"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/428625b8cb1506210f28ee3a30261e94baeb171e06879b2981106f3e31ff9f32.webp",
+              "alt": "2026년 국가직 7급 회로이론 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Z₁Z₂Z₃+Z₁Z₃"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Z₁²Z₂+Z₂²Z₃"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Z₁Z₂+Z₂Z₃+Z₁Z₃"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Z₁Z₃²+Z₂Z₃²+Z₁Z₂²"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/428625b8cb1506210f28ee3a30261e94baeb171e06879b2981106f3e31ff9f32.webp",
+          "alt": "2026년 국가직 7급 회로이론 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "좌우 직렬 임피던스가 Z₁, Z₃이고 중앙 병렬 가지가 Z₂인 T형 2포트의 임피던스 행렬식은?\n①Z₁Z₂Z₃+Z₁Z₃\n②Z₁²Z₂+Z₂²Z₃\n③Z₁Z₂+Z₂Z₃+Z₁Z₃\n④Z₁Z₃²+Z₂Z₃²+Z₁Z₂²",
+      "answer": 2,
+      "explanation": "대각 원소는 Z₁+Z₂, Z₃+Z₂이고 비대각 원소는 둘 다 Z₂다. 대각 곱에서 Z₂²을 뺀다.",
+      "choiceNotes": [
+        "임피던스 세 개의 곱과 두 개의 곱은 차원이 달라 더할 수 없다.",
+        "2차 행렬식에 3차 항이 남을 수 없다.",
+        "(Z₁+Z₂)(Z₂+Z₃)−Z₂²을 전개한 결과다.",
+        "각 항이 모두 임피던스의 세제곱 단위다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-04",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "2포트 회로",
+      "prompt": "2포트의 왼쪽부터 오른쪽이 +인 종속전압원 I₂ V, 2 Ω, 병렬 1 H, 직렬 3 Ω이 있다. z₁₂(Ω)는?",
+      "options": [
+        "s−1",
+        "s",
+        "s+2",
+        "s+3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/99390d5936588bb1fa1802cc3af550cc3211f38b788dd98e4d384bcb1cf22dfa.webp",
+              "alt": "2026년 국가직 7급 회로이론 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "s−1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "s"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "s+2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "s+3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/99390d5936588bb1fa1802cc3af550cc3211f38b788dd98e4d384bcb1cf22dfa.webp",
+          "alt": "2026년 국가직 7급 회로이론 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "2포트의 왼쪽부터 오른쪽이 +인 종속전압원 I₂ V, 2 Ω, 병렬 1 H, 직렬 3 Ω이 있다. z₁₂(Ω)는?\n①s−1\n②s\n③s+2\n④s+3",
+      "answer": 0,
+      "explanation": "I₁=0에서 코일에 I₂가 흘러 중앙 전위는 sI₂다. 종속전원의 오른쪽이 +이므로 V₁=sI₂−I₂다.",
+      "choiceNotes": [
+        "V₁을 I₂로 나누면 s−1이다.",
+        "코일 전압만 고려해 종속전압원을 빠뜨렸다.",
+        "개방된 1번 포트 쪽 2 Ω에는 전류가 흐르지 않는다.",
+        "s+3은 2번 포트에서 본 z₂₂다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-05",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "자기결합",
+      "prompt": "점 규약을 위반하는 자기결합회로의 전류·전압 관계는? 전류는 윗단으로 들어가고 상대 전압은 위가 +이다.",
+      "options": [
+        "두 점 위, v₂=M di₁/dt",
+        "왼쪽 위·오른쪽 아래 점, v₂=−M di₁/dt",
+        "왼쪽 위·오른쪽 아래 점, v₁=M di₂/dt",
+        "두 점 아래, v₁=M di₂/dt"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/6815b70b4c45b7f4c3d281783e04f4cb248cdcdc9eb3dd6b26f415ddd439c89f.webp",
+              "alt": "2026년 국가직 7급 회로이론 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "두 점 위, v₂=M di₁/dt"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "왼쪽 위·오른쪽 아래 점, v₂=−M di₁/dt"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "왼쪽 위·오른쪽 아래 점, v₁=M di₂/dt"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "두 점 아래, v₁=M di₂/dt"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/6815b70b4c45b7f4c3d281783e04f4cb248cdcdc9eb3dd6b26f415ddd439c89f.webp",
+          "alt": "2026년 국가직 7급 회로이론 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "점 규약을 위반하는 자기결합회로의 전류·전압 관계는? 전류는 윗단으로 들어가고 상대 전압은 위가 +이다.\n①두 점 위, v₂=M di₁/dt\n②왼쪽 위·오른쪽 아래 점, v₂=−M di₁/dt\n③왼쪽 위·오른쪽 아래 점, v₁=M di₂/dt\n④두 점 아래, v₁=M di₂/dt",
+      "answer": 2,
+      "explanation": "기준 전류가 무점 단자로 들어가면 상대 코일의 점 단자를 +로 잡은 상호유도 항에는 음의 부호가 붙는다.",
+      "choiceNotes": [
+        "점으로 들어가고 상대 점을 +로 잡아 양의 부호가 맞다.",
+        "상대 전압을 무점 쪽 기준으로 잡았으므로 음의 부호가 맞다.",
+        "i₂는 무점인 위로 들어가고 v₁의 +는 점 쪽이라 −M di₂/dt가 맞다.",
+        "양쪽 모두 무점인 윗단이 기준이므로 두 부호가 상쇄된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-06",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "변압기",
+      "prompt": "내부 저항 10 Ω인 10 V 실효값 전원에서 1:n 이상 변압기로 10 kΩ 부하에 최대전력을 전달할 때 n은?",
+      "options": [
+        "10",
+        "10√10",
+        "100",
+        "100√10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/c9d2d9d515f5a30c8a4ef7fc778c08c3edff05b5b03b764e650e73af0c5ad5f7.webp",
+              "alt": "2026년 국가직 7급 회로이론 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10√10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100√10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/c9d2d9d515f5a30c8a4ef7fc778c08c3edff05b5b03b764e650e73af0c5ad5f7.webp",
+          "alt": "2026년 국가직 7급 회로이론 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "내부 저항 10 Ω인 10 V 실효값 전원에서 1:n 이상 변압기로 10 kΩ 부하에 최대전력을 전달할 때 n은?\n①10\n②10√10\n③100\n④100√10",
+      "answer": 1,
+      "explanation": "1차측 환산 부하 10000/n² Ω이 내부 저항 10 Ω과 같아야 한다. n²=1000이다.",
+      "choiceNotes": [
+        "1차 환산 부하가 100 Ω이다.",
+        "10√10의 제곱은 1000으로 저항 정합이 된다.",
+        "환산 부하가 1 Ω에 그친다.",
+        "환산 부하가 0.1 Ω이라 내부 저항보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-07",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "주파수 응답",
+      "prompt": "저주파 40 dB에서 출발하여 50, 500, 2000 rad/s에서 기울기가 각각 −20, 0, −20 dB/decade로 바뀌는 보드선도의 전달함수는?",
+      "options": [
+        "2000(s+500)/[(s+50)(s+2000)]",
+        "8000(s+50)/[(s+500)(s+2000)]",
+        "20000(s+500)/[(s+50)(s+2000)]",
+        "40000(s+50)/[(s+500)(s+2000)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/a22e1d24ff7c6dca9f2c8c6ee25d8a6f8dde536011a80f2cf73eeba70d37f321.webp",
+              "alt": "2026년 국가직 7급 회로이론 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2000(s+500)/[(s+50)(s+2000)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8000(s+50)/[(s+500)(s+2000)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20000(s+500)/[(s+50)(s+2000)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40000(s+50)/[(s+500)(s+2000)]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/a22e1d24ff7c6dca9f2c8c6ee25d8a6f8dde536011a80f2cf73eeba70d37f321.webp",
+          "alt": "2026년 국가직 7급 회로이론 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "저주파 40 dB에서 출발하여 50, 500, 2000 rad/s에서 기울기가 각각 −20, 0, −20 dB/decade로 바뀌는 보드선도의 전달함수는?\n①2000(s+500)/[(s+50)(s+2000)]\n②8000(s+50)/[(s+500)(s+2000)]\n③20000(s+500)/[(s+50)(s+2000)]\n④40000(s+50)/[(s+500)(s+2000)]",
+      "answer": 2,
+      "explanation": "공식 답 ③은 50과 2000의 극점, 500의 영점과 저주파 이득 100을 만족한다. 50에서 500까지 한 decade에 20 dB만 내려가므로 중간 평탄부의 계산값은 20 dB다. 그림에서 이 구간이 가로축과 겹치는 점에 유의한다.",
+      "choiceNotes": [
+        "절점은 맞지만 직류 이득 10은 20 dB다.",
+        "50에 영점이 있어 처음 기울기가 양수가 된다.",
+        "직류 이득이 20000×500/(50×2000)=100이고 절점에서 기울기 변화도 일치한다.",
+        "직류 이득이 2에 불과하고 50에서 증가하기 시작한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-08",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "과도응답",
+      "prompt": "개방 상태의 1 Ω, 1 H 직렬회로에 t=0부터 단위계단 전압을 인가한다. 전류의 라플라스 변환 I(s)는?",
+      "options": [
+        "1/s−1/(s+1)",
+        "1/s+1/(s−1)",
+        "1/(s−1)",
+        "1/s"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/65ac7683121e76a0d7b398dbe59e77d7db45eb27506746198d03ace6bb8765ef.webp",
+              "alt": "2026년 국가직 7급 회로이론 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/s−1/(s+1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/s+1/(s−1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/(s−1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/s"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/65ac7683121e76a0d7b398dbe59e77d7db45eb27506746198d03ace6bb8765ef.webp",
+          "alt": "2026년 국가직 7급 회로이론 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "개방 상태의 1 Ω, 1 H 직렬회로에 t=0부터 단위계단 전압을 인가한다. 전류의 라플라스 변환 I(s)는?\n①1/s−1/(s+1)\n②1/s+1/(s−1)\n③1/(s−1)\n④1/s",
+      "answer": 0,
+      "explanation": "초기전류는 0이다. 계단전압 1/s를 직렬 임피던스 1+s로 나누어 부분분수로 분해한다.",
+      "choiceNotes": [
+        "1/[s(s+1)]을 올바르게 분리했다.",
+        "양의 극점 +1은 수동 RL 회로의 감쇠와 맞지 않는다.",
+        "시간에 따라 지수적으로 커지며 초기전류도 0이 아니다.",
+        "전류가 즉시 1 A가 되면 인덕터의 전류 연속성을 위반한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-09",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "교류전력",
+      "prompt": "실효값 100 V 교류전압원이 Z=10+j10 Ω 부하에 전달하는 평균전력(W)은?",
+      "options": [
+        "100",
+        "250",
+        "500",
+        "1000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/efbcc0f5a3129956f7dd11cd7f2dee58e52fa4334b9757ae8fa5d8503e8c3ecf.webp",
+              "alt": "2026년 국가직 7급 회로이론 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "250"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "500"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/efbcc0f5a3129956f7dd11cd7f2dee58e52fa4334b9757ae8fa5d8503e8c3ecf.webp",
+          "alt": "2026년 국가직 7급 회로이론 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "실효값 100 V 교류전압원이 Z=10+j10 Ω 부하에 전달하는 평균전력(W)은?\n①100\n②250\n③500\n④1000",
+      "answer": 2,
+      "explanation": "P=V²R/(R²+X²)=100²×10/(100+100)=500 W다.",
+      "choiceNotes": [
+        "이 전력에는 저항에 흐르는 전류 제곱이 10 A²이어야 하지만 실제는 50 A²이다.",
+        "전압이 이미 실효값이므로 다시 2로 나누지 않는다.",
+        "전류 실효값의 제곱에 실수 저항을 곱한다.",
+        "리액턴스까지 고려하면 전류가 줄어 순저항일 때의 절반이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-10",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "변압기",
+      "prompt": "실효값 50 V 전원에 100 Ω과 1:10 이상 변압기를 연결했을 때 2차 10 kΩ 부하의 평균전력(W)은?",
+      "options": [
+        "6.25",
+        "12.5",
+        "25.0",
+        "50.0"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/83034d145002dea0a8fcfa6f12917cbe3a9f407fb051d58712fc0b5fb7f3a26e.webp",
+              "alt": "2026년 국가직 7급 회로이론 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "6.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "25.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50.0"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/83034d145002dea0a8fcfa6f12917cbe3a9f407fb051d58712fc0b5fb7f3a26e.webp",
+          "alt": "2026년 국가직 7급 회로이론 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "실효값 50 V 전원에 100 Ω과 1:10 이상 변압기를 연결했을 때 2차 10 kΩ 부하의 평균전력(W)은?\n①6.25\n②12.5\n③25.0\n④50.0",
+      "answer": 0,
+      "explanation": "부하를 1차로 환산하면 100 Ω이다. 두 저항이 50 V를 반씩 나누므로 부하전력은 25²/100 W다.",
+      "choiceNotes": [
+        "1차 전류 0.25 A의 제곱에 환산 저항 100 Ω을 곱한다.",
+        "전원에서 공급하는 전체 전력으로 직렬저항 손실도 포함한다.",
+        "직렬저항의 전압강하를 빼지 않은 값이다.",
+        "부하 소비전력이 전원 공급전력 12.5 W보다 클 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-11",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "라플라스 변환",
+      "prompt": "입력전류가 1 H와 1 Ω의 직렬 가지 및 2 Ω과 0.5 F의 직렬 가지로 분기한다. 커패시터 전압 Vₒ(s)/Iₛ(s)의 임펄스 응답은?",
+      "options": [
+        "(e^(−t)+e^(−2t))u(t)",
+        "2(e^(−t)+e^(−2t))u(t)",
+        "e^(−2t)u(t)",
+        "2e^(−2t)u(t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/295f5e1c7ded1a9a6a630e3311dc2b5b6c8619586b7e9d78d9f5b0dac473e36c.webp",
+              "alt": "2026년 국가직 7급 회로이론 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(e^(−t)+e^(−2t))u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2(e^(−t)+e^(−2t))u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "e^(−2t)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2e^(−2t)u(t)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/295f5e1c7ded1a9a6a630e3311dc2b5b6c8619586b7e9d78d9f5b0dac473e36c.webp",
+          "alt": "2026년 국가직 7급 회로이론 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입력전류가 1 H와 1 Ω의 직렬 가지 및 2 Ω과 0.5 F의 직렬 가지로 분기한다. 커패시터 전압 Vₒ(s)/Iₛ(s)의 임펄스 응답은?\n①(e^(−t)+e^(−2t))u(t)\n②2(e^(−t)+e^(−2t))u(t)\n③e^(−2t)u(t)\n④2e^(−2t)u(t)",
+      "answer": 3,
+      "explanation": "두 가지 임피던스는 s+1과 2+2/s다. 전류분배로 커패시터 가지 전류는 Iₛs/(s+2)이고 여기에 2/s를 곱하면 H=2/(s+2)다.",
+      "choiceNotes": [
+        "분자와 분모에서 s+1이 약분되어 e^(−t) 항이 없다.",
+        "두 지수항을 더하면 소거되는 극점 −1을 남기게 된다.",
+        "극점은 맞지만 커패시터 임피던스의 계수 2를 빠뜨렸다.",
+        "2/(s+2)를 역변환한 인과적 응답이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-12",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "다상회로",
+      "prompt": "선간전압 120 V의 평형 3상 Δ 부하가 18+j12 Ω, 선로 임피던스가 2+j2 Ω이다. 선전류 크기(A)는?",
+      "options": [
+        "4",
+        "4√3",
+        "12",
+        "12√3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/8c71a63fd8ed8a1db313ed09fbacf94b15515cb2fa3fe1a03e0bb9a65a464ca2.webp",
+              "alt": "2026년 국가직 7급 회로이론 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4√3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12√3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/8c71a63fd8ed8a1db313ed09fbacf94b15515cb2fa3fe1a03e0bb9a65a464ca2.webp",
+          "alt": "2026년 국가직 7급 회로이론 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "선간전압 120 V의 평형 3상 Δ 부하가 18+j12 Ω, 선로 임피던스가 2+j2 Ω이다. 선전류 크기(A)는?\n①4\n②4√3\n③12\n④12√3",
+      "answer": 1,
+      "explanation": "Δ를 Y로 바꾸면 상당 부하가 6+j4 Ω이다. 선로를 더하면 8+j6 Ω으로 크기는 10 Ω이다.",
+      "choiceNotes": [
+        "상전압은 40 V가 아니라 120/√3 V다.",
+        "상전압 120/√3을 10으로 나누면 4√3 A다.",
+        "선간전압을 그대로 상당 임피던스로 나눴다.",
+        "Y 등가회로에서 얻은 상전류가 이미 선전류다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-13",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "연산증폭기",
+      "prompt": "이상 연산증폭기의 반전 단자에 V₁과 5 V가 각각 R로 연결되고 귀환은 3R이다. 비반전 단자에 V₂를 R과 6R로 분압하고 Vₒ=−15 V일 때 V₂/V₁은?",
+      "options": [
+        "2",
+        "1/2",
+        "3",
+        "1/3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/e4761c460d1f568fcce0b5f6e733dbb453c5b27d5b6b5e465aafb6f881d064d9.webp",
+              "alt": "2026년 국가직 7급 회로이론 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/e4761c460d1f568fcce0b5f6e733dbb453c5b27d5b6b5e465aafb6f881d064d9.webp",
+          "alt": "2026년 국가직 7급 회로이론 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이상 연산증폭기의 반전 단자에 V₁과 5 V가 각각 R로 연결되고 귀환은 3R이다. 비반전 단자에 V₂를 R과 6R로 분압하고 Vₒ=−15 V일 때 V₂/V₁은?\n①2\n②1/2\n③3\n④1/3",
+      "answer": 1,
+      "explanation": "두 입력 전위를 x라 하면 x=6V₂/7이다. 반전 노드에 전류법칙을 쓰면 3V₁+15−15=7x이므로 3V₁=6V₂다.",
+      "choiceNotes": [
+        "구하는 전압비를 뒤집은 값이다.",
+        "V₂는 V₁의 절반이다.",
+        "귀환저항과 입력저항의 비만 적용하고 비반전 쪽을 누락했다.",
+        "비반전 단자의 6R 분압 효과까지 반영해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-14",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "과도응답",
+      "prompt": "12 V 전원에서 6 kΩ을 거쳐 100 μF와 3 kΩ 병렬부를 충전한 뒤 t=0에 전원 쪽을 접지한다. 3 kΩ의 전류(mA)는?",
+      "options": [
+        "(4/3)e^(−t/0.2)",
+        "(4/3)e^(−0.2t)",
+        "(4/3)e^(−t/0.05)",
+        "(4/3)e^(−0.05t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/b9d29d5f8e42b63ded7e073f7756cb7aae13f5900a6dacb90df97c280a49746f.webp",
+              "alt": "2026년 국가직 7급 회로이론 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(4/3)e^(−t/0.2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(4/3)e^(−0.2t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(4/3)e^(−t/0.05)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(4/3)e^(−0.05t)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/b9d29d5f8e42b63ded7e073f7756cb7aae13f5900a6dacb90df97c280a49746f.webp",
+          "alt": "2026년 국가직 7급 회로이론 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "12 V 전원에서 6 kΩ을 거쳐 100 μF와 3 kΩ 병렬부를 충전한 뒤 t=0에 전원 쪽을 접지한다. 3 kΩ의 전류(mA)는?\n①(4/3)e^(−t/0.2)\n②(4/3)e^(−0.2t)\n③(4/3)e^(−t/0.05)\n④(4/3)e^(−0.05t)",
+      "answer": 0,
+      "explanation": "처음 커패시터 전압은 12×3/9=4 V다. 전환 뒤 등가저항은 6 kΩ과 3 kΩ의 병렬 2 kΩ이므로 시정수는 0.2초다.",
+      "choiceNotes": [
+        "초깃값 4/3 mA와 감쇠율 5 s⁻¹을 모두 만족한다.",
+        "0.2는 시정수이므로 지수의 분모에 넣는다.",
+        "시정수 0.05초라면 등가저항은 500 Ω이어야 한다.",
+        "감쇠율 0.05 s⁻¹은 시정수 20초를 뜻한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-15",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "과도응답",
+      "prompt": "25 mH, 0.1 μF의 병렬 RLC 회로가 임계감쇠할 때 필요한 저항(Ω)은?",
+      "options": [
+        "125",
+        "250",
+        "500",
+        "1000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/658af0f64088d72fa6353c4d5f3bdc5feb6dd57bbb2fc3336db38250ea0bf2cf.webp",
+              "alt": "2026년 국가직 7급 회로이론 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "125"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "250"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "500"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/658af0f64088d72fa6353c4d5f3bdc5feb6dd57bbb2fc3336db38250ea0bf2cf.webp",
+          "alt": "2026년 국가직 7급 회로이론 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "25 mH, 0.1 μF의 병렬 RLC 회로가 임계감쇠할 때 필요한 저항(Ω)은?\n①125\n②250\n③500\n④1000",
+      "answer": 1,
+      "explanation": "병렬 RLC의 임계조건은 1/(2RC)=1/√(LC)이다. R=√(L/C)/2=500/2 Ω이다.",
+      "choiceNotes": [
+        "저항이 임계값보다 작아 과감쇠한다.",
+        "√(0.025/10⁻⁷)의 절반이다.",
+        "√(L/C) 그대로라 감쇠가 부족하다.",
+        "직렬 RLC의 임계저항 2√(L/C)을 쓴 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-16",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "등가회로",
+      "prompt": "8u(t) A 전류원에 2.5 Ω이 병렬이며 17.5 Ω을 거쳐 20 H 코일이 연결된다. 코일 양단에서 본 테브난 전압 V_TH(s)는?",
+      "options": [
+        "5/(s+1)",
+        "10/(s+1)",
+        "15/(s+1)",
+        "20/(s+1)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/15f4f503a0ab2ea08f6093cf27e5da55d43be385f654f1a2c996e8f36c2ab0b7.webp",
+              "alt": "2026년 국가직 7급 회로이론 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5/(s+1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10/(s+1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15/(s+1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20/(s+1)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/15f4f503a0ab2ea08f6093cf27e5da55d43be385f654f1a2c996e8f36c2ab0b7.webp",
+          "alt": "2026년 국가직 7급 회로이론 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "8u(t) A 전류원에 2.5 Ω이 병렬이며 17.5 Ω을 거쳐 20 H 코일이 연결된다. 코일 양단에서 본 테브난 전압 V_TH(s)는?\n①5/(s+1)\n②10/(s+1)\n③15/(s+1)\n④20/(s+1)",
+      "answer": 3,
+      "explanation": "8u(t) A와 2.5 Ω을 20u(t) V 전압원과 직렬저항으로 바꾼다. 코일과 직렬인 총저항은 20 Ω이므로 V_TH=(20/s)×20s/(20+20s)다.",
+      "choiceNotes": [
+        "초기에는 코일 전류가 0이라 단자에 5 V보다 큰 20 V가 걸린다.",
+        "초기 코일은 전압을 절반으로 나누지 않는다.",
+        "초기 전압은 8 A와 2.5 Ω의 곱이다.",
+        "분모를 정리하면 20/(s+1)이며 정상 전압은 0이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-17",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "직류회로",
+      "prompt": "아래 방향 18 mA 전류원에 좌측 10·15 kΩ, 우측 3·12 kΩ 직렬 가지가 병렬이다. 양 중점에서 개방 단자로 2·4 kΩ을 거칠 때 왼쪽 기준 차전압 Vₒ(V)는?",
+      "options": [
+        "−101.25",
+        "15.5",
+        "24.5",
+        "33.75"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/1832fb5a1e44adc8fd513f06ec42c980956768bc288681bf4a67c2bbc47f9732.webp",
+              "alt": "2026년 국가직 7급 회로이론 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "−101.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "24.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "33.75"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/1832fb5a1e44adc8fd513f06ec42c980956768bc288681bf4a67c2bbc47f9732.webp",
+          "alt": "2026년 국가직 7급 회로이론 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "아래 방향 18 mA 전류원에 좌측 10·15 kΩ, 우측 3·12 kΩ 직렬 가지가 병렬이다. 양 중점에서 개방 단자로 2·4 kΩ을 거칠 때 왼쪽 기준 차전압 Vₒ(V)는?\n①−101.25\n②15.5\n③24.5\n④33.75",
+      "answer": 3,
+      "explanation": "개방된 2·4 kΩ에 전압강하가 없다. 아래 노드를 0 V로 놓으면 위는 −18×(25∥15)=−168.75 V이고 중점은 −101.25 V와 −135 V다.",
+      "choiceNotes": [
+        "왼쪽 중점의 대지 전위만 구했다.",
+        "두 중점의 분압비 차이는 0.2라 이 값보다 크다.",
+        "개방된 가지의 저항은 분압에 포함되지 않는다.",
+        "왼쪽 값에서 오른쪽 값을 빼면 33.75 V다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-18",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "직류회로",
+      "prompt": "왼쪽 5 A 전류원과 20 Ω, 오른쪽 10 A 전류원과 10 Ω이 각각 병렬이다. 두 위 노드를 잇는 30 Ω에서 오른쪽으로 흐르는 전류 Iₓ(A)는?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/a15a58219bfcbdc9a21ea113cca7f51aec6c2bca0f357cbb6f1575cd8fdda22f.webp",
+              "alt": "2026년 국가직 7급 회로이론 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/a15a58219bfcbdc9a21ea113cca7f51aec6c2bca0f357cbb6f1575cd8fdda22f.webp",
+          "alt": "2026년 국가직 7급 회로이론 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "왼쪽 5 A 전류원과 20 Ω, 오른쪽 10 A 전류원과 10 Ω이 각각 병렬이다. 두 위 노드를 잇는 30 Ω에서 오른쪽으로 흐르는 전류 Iₓ(A)는?\n①0\n②1\n③2\n④3",
+      "answer": 0,
+      "explanation": "30 Ω을 떼고 본 두 단자의 전압은 각각 5×20=100 V, 10×10=100 V이다. 다시 연결해도 전위차가 없다.",
+      "choiceNotes": [
+        "두 노드가 등전위라 전류가 흐르지 않는다.",
+        "1 A가 흐르려면 30 V 차이가 필요하다.",
+        "왼쪽 15 Ω과 5 Ω을 직렬 합성하면 균형을 이룬다.",
+        "3 A를 만들 90 V의 노드 차가 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-19",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "과도응답",
+      "prompt": "20 V, 3 Ω, 9 Ω 직렬 분압 회로에 1 Ω을 거쳐 연결된 20 mF 커패시터가 있다. 스위치를 열기 직전 정상상태의 저장 에너지(J)는?",
+      "options": [
+        "2.20",
+        "2.25",
+        "2.30",
+        "2.35"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/4e7f52bc13684069d6fbcb457ac117f18f640e67bc6048a180b9397cb41e0ea0.webp",
+              "alt": "2026년 국가직 7급 회로이론 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.35"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/4e7f52bc13684069d6fbcb457ac117f18f640e67bc6048a180b9397cb41e0ea0.webp",
+          "alt": "2026년 국가직 7급 회로이론 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "20 V, 3 Ω, 9 Ω 직렬 분압 회로에 1 Ω을 거쳐 연결된 20 mF 커패시터가 있다. 스위치를 열기 직전 정상상태의 저장 에너지(J)는?\n①2.20\n②2.25\n③2.30\n④2.35",
+      "answer": 1,
+      "explanation": "정상상태 커패시터는 개방처럼 동작한다. 전압은 20×9/(3+9)=15 V이며 저장 에너지는 CV²/2이다.",
+      "choiceNotes": [
+        "1 Ω에는 정상 전류가 없어 추가 전압강하가 없다.",
+        "0.5×0.020×15²=2.25 J이다.",
+        "20 mF를 0.02 F로 바꾸고 계산하면 반올림이 필요 없다.",
+        "스위치가 열리는 순간 전압은 연속이므로 저장량이 더 커지지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-20",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "라플라스 변환",
+      "prompt": "7 V 전원과 1 H, 2 Ω, 5 Ω 직렬 회로가 정상상태다. t=0에 2 Ω을 단락하면 전류의 라플라스 변환 I(s)는?",
+      "options": [
+        "(s+7)/[s(s+5)]",
+        "2s/(s+3)",
+        "7/[s(s+7)]",
+        "s/[s(s+2)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/95f52054f8b3e092983fd33a70fadfb1c1f4d55fc3aebfbb1b74370c071fa581.webp",
+              "alt": "2026년 국가직 7급 회로이론 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(s+7)/[s(s+5)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2s/(s+3)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7/[s(s+7)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "s/[s(s+2)]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/95f52054f8b3e092983fd33a70fadfb1c1f4d55fc3aebfbb1b74370c071fa581.webp",
+          "alt": "2026년 국가직 7급 회로이론 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "7 V 전원과 1 H, 2 Ω, 5 Ω 직렬 회로가 정상상태다. t=0에 2 Ω을 단락하면 전류의 라플라스 변환 I(s)는?\n①(s+7)/[s(s+5)]\n②2s/(s+3)\n③7/[s(s+7)]\n④s/[s(s+2)]",
+      "answer": 0,
+      "explanation": "초기전류 7/(2+5)=1 A를 반영하면 sI−1+5I=7/s이다. 전환 뒤 2 Ω은 우회된다.",
+      "choiceNotes": [
+        "양변을 정리하면 (s+7)/[s(s+5)]이다.",
+        "전환 뒤 저항은 5 Ω이며 분모에 계단 전원의 s도 필요하다.",
+        "7 Ω을 그대로 쓰고 초기전류까지 0으로 간주했다.",
+        "초깃값만 1 A이며 최종값이 0으로 되어 직류 전원과 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-21",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "교류전력",
+      "prompt": "10cos20t A 전류원에 1/40 F와 R=2 Ω이 병렬이다. 2 Ω을 거쳐 24cos40t V 전압원도 연결된다. R에서 소비되는 평균전력(W)은?",
+      "options": [
+        "18",
+        "28",
+        "38",
+        "48"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/de8e607e42b73ba3e26258493316e53f3d044300393202a02c7bee0347bd1340.webp",
+              "alt": "2026년 국가직 7급 회로이론 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "18"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "28"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "38"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "48"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/de8e607e42b73ba3e26258493316e53f3d044300393202a02c7bee0347bd1340.webp",
+          "alt": "2026년 국가직 7급 회로이론 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "10cos20t A 전류원에 1/40 F와 R=2 Ω이 병렬이다. 2 Ω을 거쳐 24cos40t V 전압원도 연결된다. R에서 소비되는 평균전력(W)은?\n①18\n②28\n③38\n④48",
+      "answer": 2,
+      "explanation": "서로 다른 각주파수의 평균전력은 합산한다. 저항 양단 전압의 첨두값 제곱은 20 rad/s에서 100/(1+0.5²)=80, 40 rad/s에서 12²/(1+1²)=72다.",
+      "choiceNotes": [
+        "전압원만 작동할 때의 72/(2×2)=18 W이다.",
+        "전류원만의 전력은 80/4=20 W이므로 18 W에 더하면 28 W를 넘는다.",
+        "전체는 (80+72)/4=38 W이다. 다른 주파수의 교차항 평균은 0이다.",
+        "두 저항이 병렬로 보이는 효과와 주파수별 용량성 전류를 함께 반영해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-22",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "주파수 응답",
+      "prompt": "병렬 공진회로에서 L=62.5 mH, C=1 μF, Q=10일 때 H(s)=V(s)/I(s)는?",
+      "options": [
+        "10⁶s/(s²+200s+4×10⁶)",
+        "10⁶s/(s²+400s+16×10⁶)",
+        "10⁶/(s²+200s+4×10⁶)",
+        "10⁶/(s²+400s+16×10⁶)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/c0fdabec65f830d22bfdd72848f6f6eb5187afff23b3008583bd1a26d1d6744f.webp",
+              "alt": "2026년 국가직 7급 회로이론 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10⁶s/(s²+200s+4×10⁶)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10⁶s/(s²+400s+16×10⁶)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10⁶/(s²+200s+4×10⁶)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10⁶/(s²+400s+16×10⁶)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/c0fdabec65f830d22bfdd72848f6f6eb5187afff23b3008583bd1a26d1d6744f.webp",
+          "alt": "2026년 국가직 7급 회로이론 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "병렬 공진회로에서 L=62.5 mH, C=1 μF, Q=10일 때 H(s)=V(s)/I(s)는?\n①10⁶s/(s²+200s+4×10⁶)\n②10⁶s/(s²+400s+16×10⁶)\n③10⁶/(s²+200s+4×10⁶)\n④10⁶/(s²+400s+16×10⁶)",
+      "answer": 1,
+      "explanation": "병렬 어드미턴스를 역수로 바꾸면 (s/C)/(s²+ω₀s/Q+ω₀²)이다. ω₀=1/√(LC)=4000 rad/s이다.",
+      "choiceNotes": [
+        "고유각주파수가 2000으로 절반이다.",
+        "s의 계수 400과 상수항 16×10⁶, 분자 10⁶s를 모두 만족한다.",
+        "분자 s가 빠지고 고유각주파수도 다르다.",
+        "직류에서 인덕터가 단락되므로 전달함수는 s=0에서 0이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-23",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "라플라스 변환",
+      "prompt": "직렬 R, 병렬 C, 직렬 L, 출력 병렬 R의 사다리 회로에서 전달함수 V₂(s)/V₁(s)는?",
+      "options": [
+        "1/[2CR+(L/R)s+LCs²]",
+        "1/[2+(RL+C/R)s+LCs²]",
+        "1/[2+(RL+CR)s+LCs²]",
+        "1/[2+(L/R+CR)s+LCs²]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/447c26950fafa873663f26b1f909c6a58e9d14e7bd86d041bfb4faad175f02f6.webp",
+              "alt": "2026년 국가직 7급 회로이론 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/[2CR+(L/R)s+LCs²]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/[2+(RL+C/R)s+LCs²]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/[2+(RL+CR)s+LCs²]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/[2+(L/R+CR)s+LCs²]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/447c26950fafa873663f26b1f909c6a58e9d14e7bd86d041bfb4faad175f02f6.webp",
+          "alt": "2026년 국가직 7급 회로이론 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직렬 R, 병렬 C, 직렬 L, 출력 병렬 R의 사다리 회로에서 전달함수 V₂(s)/V₁(s)는?\n①1/[2CR+(L/R)s+LCs²]\n②1/[2+(RL+C/R)s+LCs²]\n③1/[2+(RL+CR)s+LCs²]\n④1/[2+(L/R+CR)s+LCs²]",
+      "answer": 3,
+      "explanation": "중간 노드 전압을 Vₘ이라 하면 Vₘ=(1+sL/R)V₂이다. V₁=Vₘ+R(sCVₘ+V₂/R)에 대입해 정리한다.",
+      "choiceNotes": [
+        "직류에서는 두 저항이 분압하므로 분모의 상수항은 2여야 한다.",
+        "시정수 항은 RL과 C/R의 합으로 표현할 수 없다.",
+        "인덕터와 저항이 만드는 시간 단위는 L/R이다.",
+        "전개 결과 V₁/V₂=2+(L/R+CR)s+LCs²이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-24",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "등가회로",
+      "prompt": "2 kΩ 두 개의 분압 중점과 a 사이에 10 kΩ 및 전류원 Gv₀가 병렬이다. v₀는 위 2 kΩ 전압, G=10⁻³ S이다. a와 접지 b에서 본 테브난 저항(kΩ)은?",
+      "options": [
+        "11",
+        "12",
+        "21",
+        "22"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/48b51672254f3705b15557c7278775a7ddc652e40b931882e67942e025d326bc.webp",
+              "alt": "2026년 국가직 7급 회로이론 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "21"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "22"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/48b51672254f3705b15557c7278775a7ddc652e40b931882e67942e025d326bc.webp",
+          "alt": "2026년 국가직 7급 회로이론 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "2 kΩ 두 개의 분압 중점과 a 사이에 10 kΩ 및 전류원 Gv₀가 병렬이다. v₀는 위 2 kΩ 전압, G=10⁻³ S이다. a와 접지 b에서 본 테브난 저항(kΩ)은?\n①11\n②12\n③21\n④22",
+      "answer": 2,
+      "explanation": "독립 전압원을 단락한 뒤 1 mA를 a에 넣으면 중점은 1 V, v₀는 −1 V이다. 종속원 전류가 −1 mA라 10 kΩ에 2 mA가 흐른다.",
+      "choiceNotes": [
+        "종속원을 제거하면 나오는 값이다. 시험 전원을 걸 때도 종속원은 유지한다.",
+        "접지 쪽 두 2 kΩ은 병렬이고 종속원도 기여한다.",
+        "a의 전위가 1+20=21 V이므로 1 mA로 나누면 21 kΩ이다.",
+        "중점에서 접지까지의 합성저항은 2 kΩ이 아니라 1 kΩ이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-circuits-25",
+      "subjectId": "circuits",
+      "kind": "official",
+      "unit": "과도응답",
+      "prompt": "스위치 S₁은 닫히고 S₂는 열린다. 3 V, 0.5 Ω 전원에 2 H와 4 Ω·0.5 F 직렬 가지가 병렬로 연결된다. 전환 전 2 V 전원으로 정상상태였을 때 코일 전압은?",
+      "options": [
+        "[(22/9)t+8/27]e^(−t/3)u(t)",
+        "[(8/27)t+22/9]e^(−t/3)u(t)",
+        "[(8/3)t+1/3]e^(−t/3)u(t)",
+        "[(1/3)t+8/3]e^(−t/3)u(t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/circuits/a45fe44209a51fcbc5cc63456f0e8e8291b3d839fdfad87b34a3eef06d73073e.webp",
+              "alt": "2026년 국가직 7급 회로이론 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "[(22/9)t+8/27]e^(−t/3)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[(8/27)t+22/9]e^(−t/3)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[(8/3)t+1/3]e^(−t/3)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[(1/3)t+8/3]e^(−t/3)u(t)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/circuits/a45fe44209a51fcbc5cc63456f0e8e8291b3d839fdfad87b34a3eef06d73073e.webp",
+          "alt": "2026년 국가직 7급 회로이론 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "스위치 S₁은 닫히고 S₂는 열린다. 3 V, 0.5 Ω 전원에 2 H와 4 Ω·0.5 F 직렬 가지가 병렬로 연결된다. 전환 전 2 V 전원으로 정상상태였을 때 코일 전압은?\n①[(22/9)t+8/27]e^(−t/3)u(t)\n②[(8/27)t+22/9]e^(−t/3)u(t)\n③[(8/3)t+1/3]e^(−t/3)u(t)\n④[(1/3)t+8/3]e^(−t/3)u(t)",
+      "answer": 1,
+      "explanation": "전환 전 i_L=1 A, v_C=2 V다. 전환 후 2(3−vₒ)=i_L+(vₒ−v_C)/4에서 vₒ(0+)=22/9다. i_L′=vₒ/2, v_C′=(vₒ−v_C)/2를 대입하면 9vₒ″+6vₒ′+vₒ=0이다.",
+      "choiceNotes": [
+        "상수항 8/27은 전환 직후 전압이 아니다.",
+        "중근 −1/3이고 초깃기울기 −14/27에서 t의 계수는 −14/27+22/27=8/27이다.",
+        "초기 커패시터 전압과 코일 전류를 모두 유지하면 1/3 V가 될 수 없다.",
+        "초기 단자전압 8/3을 대입하면 전원 가지 전류와 두 분기 전류의 합이 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5.pdf",
+        "sha256": "0028e92dd1de7ddabb391bc3ca19a81002fde5f2d6ac933de9ead878fa20c7f5",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 5,
+      "references": []
     }
   ]
 }
