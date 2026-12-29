@@ -152,3 +152,25 @@ class GuideTests(unittest.TestCase):
             label, = [w for w in words if w[4] == title]
             row = [w[4] for w in sorted(words) if abs(w[1] - label[1]) < 4]
             self.assertEqual(row, [title, guide['booklet'], *record['answers']])
+
+    def test_biology_graduate_paper_and_final_key(self):
+        guide = self.guides['biology']
+        record = self.records['biology']
+        src, = record['originals']
+        paper = original(src['paper'])
+        with zipfile.ZipFile(original(src['archive'])) as archive:
+            member, = [n for n in archive.namelist() if archive.read(n) == paper.read_bytes()]
+            self.assertEqual(member.encode('cp437').decode('cp949'), '261031 고졸 경임 생물-A.pdf')
+        with fitz.open(paper) as pdf:
+            pages = [page.get_text() for page in pdf]
+        self.assertEqual(len(pages), 3)
+        for page in pages:
+            self.assertIn('생물책형', re.sub(r'\s+', '', page))
+        numbers = re.findall(r'^(\d+)\.', '\n'.join(pages), re.M)
+        self.assertEqual(list(map(int, numbers)), list(range(1, 21)))
+        with fitz.open(original(src['final'])) as doc:
+            text = doc[src['answerPage'] - 1].get_text()
+        self.assertIn('고졸(예정)자', text)
+        self.assertEqual(guide['booklet'], 'A')
+        self.assertIn(f"\n{src['serial']}\n{guide['subject']}\nⒶ\n" +
+                      '\n'.join(record['answers']) + '\n', text)
