@@ -32,6 +32,7 @@ void main() {
     expect(restored.paperCorrect(paper), 1);
   });
   for (final (subject, track) in [
+    ('correctionfull', 'correction-7'),
     ('trade', 'customs-7'),
     ('customsfull', 'customs-7'),
     ('taxfull', 'tax-7'),

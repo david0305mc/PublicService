@@ -15,6 +15,7 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 PAPERS = {
+    'correctionfull': ('교정학', 9),
     'trade': ('무역학', 17),
     'customsfull': ('관세법', 7),
     'taxfull': ('세법', 25),
@@ -101,6 +102,9 @@ def validate(r):
                 raise ValueError('선지 또는 해설 누락')
             if r['subjectId'] in ('constitution', 'labor', 'internationalfull', 'civillaw', 'civilprocedure', 'taxfull', 'customsfull') and not a['evidence']:
                 raise ValueError('법령·판례 검토 근거 누락')
+            if (r['subjectId'] == 'correctionfull' and a['number'] in {*range(4, 11), *range(16, 26)}
+                    and not a['evidence']):
+                raise ValueError('교정학 법령·결정례 누락')
             if r['subjectId'] == 'accounting' and a['number'] in (4, 5, 19) and not a['evidence']:
                 raise ValueError('정부회계 근거 누락')
             for ref in a['evidence']:
