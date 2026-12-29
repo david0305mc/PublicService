@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 국가직 7급 알고리즘 25문항 (2026-12-30)
+
+9월 19일 국가직 7급 2차 알고리즘 나책형 1~25번을 수록했다. 앱 `mobile-a8a43c111c05dc4eaabb`는 공식 8,957문항과 예제 36문항을 합쳐 8,993문항, 이미지 2,257개다. 기존 8,968문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --subject algorithms --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 정보보호론 25문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 정보보호론 나책형 1~25번을 수록했다. 앱 `mobile-680d38ea22cc9eaa071b`는 공식 8,932문항과 예제 36문항을 합쳐 8,968문항, 이미지 2,232개다. 기존 8,943문항의 채점 원장을 유지했다.

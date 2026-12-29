@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'data-7': ('데이터', ['database', 'algorithms', 'artificialintelligence', 'security']),
     'development-7': ('전산개발', ['structures', 'database', 'software', 'security']),
     'transmission-7': ('전송기술', ['physics', 'communications', 'electromagnetism', 'electroniccircuits']),
     'mechanical-7': ('일반기계', ['physics', 'machining', 'design', 'control']),
@@ -26,8 +27,10 @@ TECH_SUBJECTS = {
     'electroniccircuits': '전자회로',
     'structures': '자료구조론',
     'software': '소프트웨어공학',
+    'artificialintelligence': '인공지능',
 }
 PAPERS = {
+    'algorithms': ('알고리즘', 31),
     'security': ('정보보호론', 44),
     'software': ('소프트웨어공학', 26),
     'database': ('데이터베이스론', 15),
@@ -103,7 +106,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -138,6 +141,9 @@ def validate(r):
         for a, region in zip(r['solutions'], r['regions']):
             x, y, right, bottom = [v/r['pdfRenderScale'] for v in region['pixels']]
             text = doc[region['page']-1].get_text(clip=fitz.Rect(x, y, right, bottom)).strip()
+            if 'continuation' in region:
+                box = fitz.Rect(*[v/r['pdfRenderScale'] for v in region['continuation']])
+                text += '\n' + doc[region['page']-1].get_text(clip=box).strip()
             if (not text.startswith(str(a['number'])+'.') or any(mark not in text for mark in '①②③④')
                     or hashlib.sha256(text.encode()).hexdigest() != a['indexSha256']):
                 raise ValueError('문항 영역 불일치')
@@ -215,6 +221,8 @@ def main(subject, check, local=False):
     catalog = read('mobile/content/catalog.json')
     if subject == 'structures':
         include_tech_track(catalog['curriculum'], 'development-7')
+    if subject == 'algorithms':
+        include_tech_track(catalog['curriculum'], 'data-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':

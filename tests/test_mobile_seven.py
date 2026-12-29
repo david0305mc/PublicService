@@ -20,6 +20,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'algorithms': '2144314321131432232432143',
             'security': '1233241233124414343134322',
             'software': '3221233441213442422143323',
             'database': '4432114241122231432233144',
@@ -69,6 +70,12 @@ class Seven(unittest.TestCase):
                     self.assertEqual(q['answer'] + 1, int(answers[q['number'] - 1]))
                     self.assertEqual(len(q['choiceNotes']), 4)
                     self.assertFalse(q['verification']['expertReviewed'])
+
+    def test_missing_continuation_rejected(self):
+        r = seven.read('mobile/content/reviews/algorithms-2026-national7-algorithms.json')
+        del r['regions'][18]['continuation']
+        with self.assertRaisesRegex(ValueError, '문항 영역'):
+            seven.validate(r)
 
     def test_constitution_evidence(self):
         r = seven.read('mobile/content/reviews/constitution-2026-national7-constitution.json')

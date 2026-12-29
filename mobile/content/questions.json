@@ -679125,6 +679125,2956 @@
           "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20251001&lsiSeq=277387"
         }
       ]
+    },
+    {
+      "id": "official-2026-national7-algorithms-01",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "레드 블랙 트리",
+      "prompt": "레드 블랙 트리의 색 규칙 중 옳은 조합",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/2933648c79b884cc80c64a4b4a4c6b9da07c2a668b046bfcaf5b5847e9dc735e.webp",
+              "alt": "2026년 국가직 7급 알고리즘 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/2933648c79b884cc80c64a4b4a4c6b9da07c2a668b046bfcaf5b5847e9dc735e.webp",
+          "alt": "2026년 국가직 7급 알고리즘 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "레드 블랙 트리의 색 규칙 중 옳은 조합\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "모든 노드는 두 색 중 하나이며 붉은 노드가 연속하지 않는다. ㄱ과 ㄷ이 맞다.",
+      "choiceNotes": [
+        "루트는 검정이므로 ㄴ이 틀린다.",
+        "색의 범위와 붉은 노드의 자식 조건이 모두 맞다.",
+        "ㄷ은 맞지만 붉은 루트를 전제했다.",
+        "외부 NIL 노드도 검정이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-02",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "동적 계획법",
+      "prompt": "동적 계획법(dynamic programming)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "부분 문제들 사이에는 의존적 관계가 없다.",
+        "동일한 부분 문제들을 다시 풀지 않도록 하기 위해 부분 문제들의 해를 저장한다.",
+        "주어진 문제를 작은 문제로 나누어 해결하고 이를 이용하여 원래 문제의 해를 도출한다.",
+        "이 기법을 적용할 수 있으려면 최적성의 원리(principle of optimality)가 성립하여야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/0e58c6cc1d0a28f1af6585cc56f75c90c1c642734fae8c96c4924702f4700214.webp",
+              "alt": "2026년 국가직 7급 알고리즘 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "부분 문제들 사이에는 의존적 관계가 없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "동일한 부분 문제들을 다시 풀지 않도록 하기 위해 부분 문제들의 해를 저장한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "주어진 문제를 작은 문제로 나누어 해결하고 이를 이용하여 원래 문제의 해를 도출한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "이 기법을 적용할 수 있으려면 최적성의 원리(principle of optimality)가 성립하여야 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/0e58c6cc1d0a28f1af6585cc56f75c90c1c642734fae8c96c4924702f4700214.webp",
+          "alt": "2026년 국가직 7급 알고리즘 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "동적 계획법(dynamic programming)에 대한 설명으로 옳지 않은 것은?\n①부분 문제들 사이에는 의존적 관계가 없다.\n②동일한 부분 문제들을 다시 풀지 않도록 하기 위해 부분 문제들의 해를 저장한다.\n③주어진 문제를 작은 문제로 나누어 해결하고 이를 이용하여 원래 문제의 해를 도출한다.\n④이 기법을 적용할 수 있으려면 최적성의 원리(principle of optimality)가 성립하여야 한다.",
+      "answer": 0,
+      "explanation": "작은 문제의 결과를 저장해 더 큰 문제를 계산하므로 의존 관계가 존재한다.",
+      "choiceNotes": [
+        "점화식이 작은 문제의 값을 참조하므로 독립이라는 말이 틀린다.",
+        "이미 계산한 값을 표에 저장해 재사용한다.",
+        "부분 해를 결합해 전체 해를 얻는다.",
+        "최적화 문제에서는 최적 부분 구조를 이용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-03",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "스택",
+      "prompt": "스택(stack)의 특징에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "나중에 들어온 데이터가 먼저 나가는 후입 선출 구조(LIFO, Last-In First-Out)로 입출력이 일어난다.",
+        "제일 먼저 입력된 데이터가 맨 아래에 쌓이고 가장 최근에 입력된 데이터가 가장 위에 쌓이는 구조로 되어 있다.",
+        "함수 호출에서 복귀주소를 기억하는 데 스택을 사용하고, 함수는 수행이 끝나면 최근에 자신을 호출한 함수로 돌아간다.",
+        "push 연산은 스택에서 하나의 요소를 제거하는 연산으로 top이 가리키는 요소를 스택에서 꺼내서 외부로 건네주는 연산이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/803aa626bdd8716f49011a7f78b7477935e47a369056e2d9e7e9511edd6eac39.webp",
+              "alt": "2026년 국가직 7급 알고리즘 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "나중에 들어온 데이터가 먼저 나가는 후입 선출 구조(LIFO, Last-In First-Out)로 입출력이 일어난다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "제일 먼저 입력된 데이터가 맨 아래에 쌓이고 가장 최근에 입력된 데이터가 가장 위에 쌓이는 구조로 되어 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "함수 호출에서 복귀주소를 기억하는 데 스택을 사용하고, 함수는 수행이 끝나면 최근에 자신을 호출한 함수로 돌아간다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "push 연산은 스택에서 하나의 요소를 제거하는 연산으로 top이 가리키는 요소를 스택에서 꺼내서 외부로 건네주는 연산이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/803aa626bdd8716f49011a7f78b7477935e47a369056e2d9e7e9511edd6eac39.webp",
+          "alt": "2026년 국가직 7급 알고리즘 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "스택(stack)의 특징에 대한 설명으로 옳지 않은 것은?\n①나중에 들어온 데이터가 먼저 나가는 후입 선출 구조(LIFO, Last-In First-Out)로 입출력이 일어난다.\n②제일 먼저 입력된 데이터가 맨 아래에 쌓이고 가장 최근에 입력된 데이터가 가장 위에 쌓이는 구조로 되어 있다.\n③함수 호출에서 복귀주소를 기억하는 데 스택을 사용하고, 함수는 수행이 끝나면 최근에 자신을 호출한 함수로 돌아간다.\n④push 연산은 스택에서 하나의 요소를 제거하는 연산으로 top이 가리키는 요소를 스택에서 꺼내서 외부로 건네주는 연산이다.",
+      "answer": 3,
+      "explanation": "push는 맨 위에 넣고 pop은 맨 위에서 꺼낸다.",
+      "choiceNotes": [
+        "마지막에 들어온 값부터 나간다.",
+        "먼저 넣은 값이 새 값 아래에 놓인다.",
+        "함수 호출 정보를 쌓았다가 복귀 시 꺼낸다.",
+        "제거하고 반환하는 연산은 pop이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-04",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "안정 정렬",
+      "prompt": "안정 정렬에 해당하는 알고리즘의 조합",
+      "options": [
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ",
+        "ㄱ, ㄴ, ㄷ",
+        "ㄱ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/352ddb79796a12928846a8fd801a70c53ef6ef85e010b1687f292dda4c0d59bc.webp",
+              "alt": "2026년 국가직 7급 알고리즘 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/352ddb79796a12928846a8fd801a70c53ef6ef85e010b1687f292dda4c0d59bc.webp",
+          "alt": "2026년 국가직 7급 알고리즘 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "안정 정렬에 해당하는 알고리즘의 조합\n①ㄴ, ㄷ\n②ㄴ, ㄹ\n③ㄱ, ㄴ, ㄷ\n④ㄱ, ㄷ, ㄹ",
+      "answer": 3,
+      "explanation": "같은 키의 원래 순서를 보존하는 표준 버블·삽입·계수 정렬을 고른다.",
+      "choiceNotes": [
+        "힙에서 멀리 떨어진 원소를 교환하면 동순위가 뒤바뀐다.",
+        "안정적인 계수 정렬과 달리 힙 정렬은 불안정하다.",
+        "힙을 포함하고 계수를 제외했다.",
+        "엄격한 역전만 교환·이동하고 계수의 누적 위치를 순서에 맞게 쓰면 안정적이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-05",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "이진 트리",
+      "prompt": "이진 트리에서 단말 노드 수와 간선 수",
+      "options": [
+        "3, 7",
+        "3, 8",
+        "4, 7",
+        "4, 8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/d7502b554df6b1fb92742b9da3932a136b47f633b57728c56d2bbdca1bead380.webp",
+              "alt": "2026년 국가직 7급 알고리즘 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4, 7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4, 8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/d7502b554df6b1fb92742b9da3932a136b47f633b57728c56d2bbdca1bead380.webp",
+          "alt": "2026년 국가직 7급 알고리즘 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이진 트리에서 단말 노드 수와 간선 수\n①3, 7\n②3, 8\n③4, 7\n④4, 8",
+      "answer": 2,
+      "explanation": "자식이 없는 D, F, G, H가 단말이다. 루트를 뺀 일곱 노드마다 부모 간선 하나가 있다.",
+      "choiceNotes": [
+        "단말 네 개 중 하나가 빠졌다.",
+        "단말은 넷이며 간선은 노드 수보다 하나 적다.",
+        "단말 넷과 간선 일곱이 일치한다.",
+        "루트에는 부모 간선이 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-06",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "탐색 기법",
+      "prompt": "깊이 우선으로 탐색하고 실패하면 되돌아가는 기법",
+      "options": [
+        "백트래킹",
+        "k-NN",
+        "그리디",
+        "분할 정복"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/d6e9bb7fd6d042c96d956d18fbf8f2c221bac6a398284fbc9b060dd38b4e843e.webp",
+              "alt": "2026년 국가직 7급 알고리즘 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "백트래킹"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "k-NN"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "그리디"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "분할 정복"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/d6e9bb7fd6d042c96d956d18fbf8f2c221bac6a398284fbc9b060dd38b4e843e.webp",
+          "alt": "2026년 국가직 7급 알고리즘 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "깊이 우선으로 탐색하고 실패하면 되돌아가는 기법\n①백트래킹\n②k-NN\n③그리디\n④분할 정복",
+      "answer": 0,
+      "explanation": "깊이 우선으로 후보를 만들다가 불가능한 경로에서 이전 선택으로 돌아가는 과정이 백트래킹이다.",
+      "choiceNotes": [
+        "유망하지 않은 가지를 버리고 다른 선택을 탐색한다.",
+        "가까운 표본으로 예측하는 방법이다.",
+        "현재의 최선 선택을 확정하는 방식이다.",
+        "하위 문제를 나누어 풀고 결합하는 전략이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-07",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "문자열 매칭",
+      "prompt": "문자열 매칭 알고리즘인 것은?",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/3aa36c98be9b9b56f1dc8c7245ccc0a2d7f6adf10a5957db1caa4a9d7fbe84e8.webp",
+              "alt": "2026년 국가직 7급 알고리즘 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/3aa36c98be9b9b56f1dc8c7245ccc0a2d7f6adf10a5957db1caa4a9d7fbe84e8.webp",
+          "alt": "2026년 국가직 7급 알고리즘 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "문자열 매칭 알고리즘인 것은?\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄴ, ㄹ",
+      "answer": 3,
+      "explanation": "보이어 무어는 불일치 시 패턴을 건너뛰고 KMP는 접두·접미 정보를 재활용한다.",
+      "choiceNotes": [
+        "벨만 포드는 단일 출발점 최단 경로를 구한다.",
+        "둘 다 그래프 최단 경로 기법이다.",
+        "다익스트라는 음이 아닌 가중치의 최단 경로 기법이다.",
+        "ㄴ과 ㄹ이 문자열에서 패턴을 찾는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-08",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "깊이 우선 탐색",
+      "prompt": "A부터 가능한 깊이 우선 탐색 순서",
+      "options": [
+        "A B E F D C",
+        "A B D C E F",
+        "A D B E F C",
+        "A D F E B C"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/6383fe807ca8c160b961d3998ed40c9d39f84f900cc0de9f3cb6c8f3772dc1ec.webp",
+              "alt": "2026년 국가직 7급 알고리즘 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "A B E F D C"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A B D C E F"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A D B E F C"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A D F E B C"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/6383fe807ca8c160b961d3998ed40c9d39f84f900cc0de9f3cb6c8f3772dc1ec.webp",
+          "alt": "2026년 국가직 7급 알고리즘 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "A부터 가능한 깊이 우선 탐색 순서\n①A B E F D C\n②A B D C E F\n③A D B E F C\n④A D F E B C",
+      "answer": 2,
+      "explanation": "A에서 D, B, E로 내려간 뒤 D로 되돌아가 F, C를 방문할 수 있다.",
+      "choiceNotes": [
+        "E에서 B로 복귀하면 미방문 D가 남아 있다.",
+        "D에서는 C로 직접 갈 수 없고 F가 남아 있다.",
+        "E에서 되짚은 B와 D는 다시 기록하지 않는다.",
+        "F에서 아직 방문하지 않은 C를 먼저 처리해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-09",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "최소 신장 트리",
+      "prompt": "프림 알고리즘으로 얻은 최소 신장 트리의 간선 수",
+      "options": [
+        "4개",
+        "5개",
+        "6개",
+        "7개"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/b65b4149bbb10e9433055c8f4fd3d0ae16e240fe00143ec50d645388ed8945cf.webp",
+              "alt": "2026년 국가직 7급 알고리즘 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "4개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7개"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/b65b4149bbb10e9433055c8f4fd3d0ae16e240fe00143ec50d645388ed8945cf.webp",
+          "alt": "2026년 국가직 7급 알고리즘 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "프림 알고리즘으로 얻은 최소 신장 트리의 간선 수\n①4개\n②5개\n③6개\n④7개",
+      "answer": 1,
+      "explanation": "정점이 여섯인 연결 그래프의 신장 트리는 항상 간선 다섯 개를 갖는다.",
+      "choiceNotes": [
+        "네 간선으로는 여섯 정점을 모두 연결할 수 없다.",
+        "시작 정점 외에 정점 다섯 개를 하나씩 붙인다.",
+        "여섯 간선을 넣어 연결하면 사이클이 생긴다.",
+        "필요한 간선 수보다 두 개 많다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-10",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "삽입 정렬",
+      "prompt": "정렬 구간을 확장하며 최선 선형, 최악 제곱 시간이 드는 정렬",
+      "options": [
+        "삽입",
+        "버블",
+        "병합",
+        "선택"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/3814600699f0c33a95c21d218a88d16a5cb2fed2fa64f531316db997b254fbf4.webp",
+              "alt": "2026년 국가직 7급 알고리즘 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "삽입"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "버블"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "병합"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "선택"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/3814600699f0c33a95c21d218a88d16a5cb2fed2fa64f531316db997b254fbf4.webp",
+          "alt": "2026년 국가직 7급 알고리즘 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정렬 구간을 확장하며 최선 선형, 최악 제곱 시간이 드는 정렬\n①삽입\n②버블\n③병합\n④선택",
+      "answer": 0,
+      "explanation": "정렬된 앞부분에 다음 값을 끼워 넣는다. 이미 정렬됐으면 한 번씩 비교하고 역순이면 앞부분 전체를 옮긴다.",
+      "choiceNotes": [
+        "최선 Θ(n), 최악 Θ(n²)과 구간 확장 방식이 맞다.",
+        "인접 교환으로 큰 값을 끝으로 보내는 방식이다.",
+        "부분 배열을 병합하며 통상 Θ(n log n)이 걸린다.",
+        "매번 최솟값을 찾으므로 최선에도 비교가 제곱 규모다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-11",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "B 트리",
+      "prompt": "다음 B－트리에 “50”을 삽입할 때의 설명으로 옳지 않은 것은? (단, 각 노드는 최대 4개의 키를 가질 수 있다)",
+      "options": [
+        "50이 루트 노드가 된다.",
+        "모든 리프 노드의 레벨은 동일하다.",
+        "50을 삽입하면 오버플로우가 발생한다.",
+        "50을 삽입할 때 분할(split) 연산이 필요하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/30ebc8f89f9d7079860e277bf906b154ff0dcdf66f41d6e49faddbfe748bc48e.webp",
+              "alt": "2026년 국가직 7급 알고리즘 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "50이 루트 노드가 된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "모든 리프 노드의 레벨은 동일하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50을 삽입하면 오버플로우가 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50을 삽입할 때 분할(split) 연산이 필요하다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/30ebc8f89f9d7079860e277bf906b154ff0dcdf66f41d6e49faddbfe748bc48e.webp",
+          "alt": "2026년 국가직 7급 알고리즘 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 B－트리에 “50”을 삽입할 때의 설명으로 옳지 않은 것은? (단, 각 노드는 최대 4개의 키를 가질 수 있다)\n①50이 루트 노드가 된다.\n②모든 리프 노드의 레벨은 동일하다.\n③50을 삽입하면 오버플로우가 발생한다.\n④50을 삽입할 때 분할(split) 연산이 필요하다.",
+      "answer": 0,
+      "explanation": "50을 넣은 리프에서 30이 올라가고 루트에서도 분할이 일어나 중앙 키 20이 새 루트가 된다.",
+      "choiceNotes": [
+        "50은 45와 함께 리프에 남는다.",
+        "분할 후에도 모든 잎의 깊이는 같다.",
+        "키 네 개가 있던 리프에 다섯 번째 키가 들어간다.",
+        "리프를 나누고 가득 찬 부모도 분할한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-12",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "재귀 호출",
+      "prompt": "재귀 함수 rec(5)의 반환값",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/7f027e0c8eba5a2414ab9ff5e42ca02f65cdbf39876da213fcf3c9b309492612.webp",
+              "alt": "2026년 국가직 7급 알고리즘 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "9"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/7f027e0c8eba5a2414ab9ff5e42ca02f65cdbf39876da213fcf3c9b309492612.webp",
+          "alt": "2026년 국가직 7급 알고리즘 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "재귀 함수 rec(5)의 반환값\n①9\n②10\n③12\n④15",
+      "answer": 2,
+      "explanation": "rec(4)는 0+1+2+3=6이다. rec(5)는 1+2+3+6=12다.",
+      "choiceNotes": [
+        "마지막 합에서 3을 빼면 9가 된다.",
+        "rec(2)의 기여분 2도 합산한다.",
+        "직전 네 항을 모두 더한 값이다.",
+        "rec(3)을 두 번 더하면 15가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-13",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "삽입 정렬 비교",
+      "prompt": "삽입 정렬에서 key와 원소의 비교 횟수",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/7a43d8cbd72e0742ff507655e9aeadd45c126d7dcf29458380b8fb533e2025b4.webp",
+              "alt": "2026년 국가직 7급 알고리즘 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "13"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "14"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/7a43d8cbd72e0742ff507655e9aeadd45c126d7dcf29458380b8fb533e2025b4.webp",
+          "alt": "2026년 국가직 7급 알고리즘 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "삽입 정렬에서 key와 원소의 비교 횟수\n①12\n②13\n③14\n④15",
+      "answer": 0,
+      "explanation": "2, 4, 6, 1, 3의 키 비교가 차례로 1, 2, 1, 4, 4회다.",
+      "choiceNotes": [
+        "합계 12회이며 경계 검사는 제외한다.",
+        "맨 앞을 벗어난 뒤에는 키를 비교하지 않는다.",
+        "두 번의 경계 종료를 키 비교에 넣지 않는다.",
+        "모든 차례가 최장 이동을 하는 역순 배열이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-14",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "위상 정렬",
+      "prompt": "위상 정렬(topological sort)에 대한 설명으로 옳은 것은?",
+      "options": [
+        "깊이 우선 탐색 방식을 이용해서는 구현할 수 없다.",
+        "하나의 그래프에 한 개의 위상 정렬만 존재한다.",
+        "사이클이 없는 모든 종류의 그래프에 적용할 수 있다.",
+        "간선 <i, j>를 가질 때 정점 i는 정점 j를 선행한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/a38961a14f05dff9fe330a43606232d64adad786a7387be7fb78b326f7fa8b2c.webp",
+              "alt": "2026년 국가직 7급 알고리즘 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "깊이 우선 탐색 방식을 이용해서는 구현할 수 없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "하나의 그래프에 한 개의 위상 정렬만 존재한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "사이클이 없는 모든 종류의 그래프에 적용할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "간선 <i, j>를 가질 때 정점 i는 정점 j를 선행한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/a38961a14f05dff9fe330a43606232d64adad786a7387be7fb78b326f7fa8b2c.webp",
+          "alt": "2026년 국가직 7급 알고리즘 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "위상 정렬(topological sort)에 대한 설명으로 옳은 것은?\n①깊이 우선 탐색 방식을 이용해서는 구현할 수 없다.\n②하나의 그래프에 한 개의 위상 정렬만 존재한다.\n③사이클이 없는 모든 종류의 그래프에 적용할 수 있다.\n④간선 <i, j>를 가질 때 정점 i는 정점 j를 선행한다.",
+      "answer": 3,
+      "explanation": "유향 비순환 그래프의 간선 출발점은 도착점보다 앞에 배치한다.",
+      "choiceNotes": [
+        "깊이 우선 탐색의 종료 역순도 가능하다.",
+        "진입 차수가 0인 후보가 여럿이면 순서가 달라질 수 있다.",
+        "방향이 있어야 선후 관계가 정의된다.",
+        "i에서 j로 가는 간선은 i가 먼저라는 제약이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-15",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "이진 검색",
+      "prompt": "이진 검색에서 23을 찾은 인덱스",
+      "options": [
+        "−1",
+        "4",
+        "5",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/0906e1faa511ab9c370937123b77378fc1baf3eae07a5040c59273c7e070704d.webp",
+              "alt": "2026년 국가직 7급 알고리즘 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "−1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/0906e1faa511ab9c370937123b77378fc1baf3eae07a5040c59273c7e070704d.webp",
+          "alt": "2026년 국가직 7급 알고리즘 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이진 검색에서 23을 찾은 인덱스\n①−1\n②4\n③5\n④6",
+      "answer": 2,
+      "explanation": "중앙 인덱스 4의 16, 6의 38을 거치면 인덱스 5에 23이 있다.",
+      "choiceNotes": [
+        "목표값이 배열 안에 있다.",
+        "인덱스 4의 값은 16이다.",
+        "여섯 번째 원소의 0 기준 인덱스다.",
+        "인덱스 6의 값은 38이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-16",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "허프만 부호",
+      "prompt": "허프만 부호로 인코딩한 비트 수",
+      "options": [
+        "98",
+        "202",
+        "300",
+        "331"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/08e2d813a5bb69fbe2850ee4ed77816e732b038b2bcfb88694c9a3cfcb58b07c.webp",
+              "alt": "2026년 국가직 7급 알고리즘 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "98"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "202"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "300"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "331"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/08e2d813a5bb69fbe2850ee4ed77816e732b038b2bcfb88694c9a3cfcb58b07c.webp",
+          "alt": "2026년 국가직 7급 알고리즘 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "허프만 부호로 인코딩한 비트 수\n①98\n②202\n③300\n④331",
+      "answer": 1,
+      "explanation": "최소 빈도 둘씩 합친 11, 17, 28, 48, 98을 더한다. 병합마다 해당 문자들의 부호 길이가 1 증가한다.",
+      "choiceNotes": [
+        "98은 전체 문자 수다.",
+        "병합 가중치의 합은 202비트다.",
+        "최빈 문자가 한 비트로 표현되어 이보다 짧다.",
+        "모든 문자에 긴 부호가 필요한 것은 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-17",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "기수 정렬",
+      "prompt": "기수 정렬의 특성으로 옳은 조합",
+      "options": [
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/3c276158aed9c41f6dd9f552f9c16dcf1e0adc3e9054b532e5feb2a66235f5e9.webp",
+              "alt": "2026년 국가직 7급 알고리즘 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/3c276158aed9c41f6dd9f552f9c16dcf1e0adc3e9054b532e5feb2a66235f5e9.webp",
+          "alt": "2026년 국가직 7급 알고리즘 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "기수 정렬의 특성으로 옳은 조합\n①ㄱ, ㄷ\n②ㄴ, ㄷ\n③ㄴ, ㄹ\n④ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "표준 LSD 기수 정렬은 보조 공간과 안정적인 자릿수 분배를 사용한다.",
+      "choiceNotes": [
+        "키끼리 대소를 비교하지 않고 자리별로 분류한다.",
+        "버킷이나 출력 배열을 쓰며 같은 자리 내 순서를 지킨다.",
+        "d자리와 기수 b에 대해 통상 O(d(n+b))다.",
+        "비교 정렬의 시간식을 일률적으로 적용할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-18",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "재귀 종료",
+      "prompt": "0 이상의 정수의 팩토리얼을 구할 때 적절하지 않은 종료 조건",
+      "options": [
+        "n == 0",
+        "n <= 0",
+        "n == 1",
+        "n <= 1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/7085b206c37c37416119956e5e03e2dd8f14728fe5d65716ab94bfc4b9f8062e.webp",
+              "alt": "2026년 국가직 7급 알고리즘 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "n == 0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "n <= 0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "n == 1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "n <= 1"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/7085b206c37c37416119956e5e03e2dd8f14728fe5d65716ab94bfc4b9f8062e.webp",
+          "alt": "2026년 국가직 7급 알고리즘 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "0 이상의 정수의 팩토리얼을 구할 때 적절하지 않은 종료 조건\n①n == 0\n②n <= 0\n③n == 1\n④n <= 1",
+      "answer": 2,
+      "explanation": "0!도 1이어야 한다. n이 1인 경우에만 종료하면 0에서 음수로 계속 내려간다.",
+      "choiceNotes": [
+        "0이 되면 1을 반환한다.",
+        "허용된 입력에서는 0에서 멈춘다.",
+        "0으로 호출하면 종료 조건을 만나지 못한다.",
+        "0과 1 모두 결과가 1이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-19",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "AVL 회전",
+      "prompt": "균형 이진 탐색 트리 삽입 후 cnt 출력값",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/1d5fdc7ad7b6b066593992d881d9c9c0d8dee25e62a8f2e12e331cfede809c06.webp",
+              "alt": "2026년 국가직 7급 알고리즘 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/1d5fdc7ad7b6b066593992d881d9c9c0d8dee25e62a8f2e12e331cfede809c06.webp",
+          "alt": "2026년 국가직 7급 알고리즘 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "균형 이진 탐색 트리 삽입 후 cnt 출력값\n①1\n②2\n③3\n④4",
+      "answer": 1,
+      "explanation": "19를 넣으면 22의 왼쪽 자식 14의 오른쪽에 붙는다. 14에서 좌회전하고 22에서 우회전한다.",
+      "choiceNotes": [
+        "꺾인 경로라 한 번으로 균형을 회복하지 못한다.",
+        "두 회전에서 cnt가 각각 1 증가한다.",
+        "19 삽입 이전에는 회전이 없다.",
+        "19가 부분 트리의 뿌리가 되면 추가 회전이 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-20",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "순회 최적화",
+      "prompt": "그래프의 임의의 한 점에서 출발하여 다른 모든 점을 한 번씩만 방문하고, 다시 시작점으로 돌아오는 경로 중 최단 경로를 찾는 문제는?",
+      "options": [
+        "통 채우기(bin packing) 문제",
+        "정점 커버(vertex cover) 문제",
+        "그래프 색칠하기(graph coloring) 문제",
+        "여행자 문제(TSP, Traveling Salesman Problem)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/6e24564097978acef5382a9f56655534427cc401990e3c7f76d0d3b786c9dfeb.webp",
+              "alt": "2026년 국가직 7급 알고리즘 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "통 채우기(bin packing) 문제"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정점 커버(vertex cover) 문제"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "그래프 색칠하기(graph coloring) 문제"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "여행자 문제(TSP, Traveling Salesman Problem)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/6e24564097978acef5382a9f56655534427cc401990e3c7f76d0d3b786c9dfeb.webp",
+          "alt": "2026년 국가직 7급 알고리즘 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그래프의 임의의 한 점에서 출발하여 다른 모든 점을 한 번씩만 방문하고, 다시 시작점으로 돌아오는 경로 중 최단 경로를 찾는 문제는?\n①통 채우기(bin packing) 문제\n②정점 커버(vertex cover) 문제\n③그래프 색칠하기(graph coloring) 문제\n④여행자 문제(TSP, Traveling Salesman Problem)",
+      "answer": 3,
+      "explanation": "각 도시를 한 번씩 거쳐 출발지로 돌아오는 최소 비용 순회를 찾는 여행자 문제다.",
+      "choiceNotes": [
+        "용량 제약 아래 물건을 통에 배치한다.",
+        "모든 간선에 닿는 정점 집합을 찾는다.",
+        "인접 정점에 서로 다른 색을 배정한다.",
+        "방문 조건과 순회 길이 최소화가 모두 맞다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-21",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "수행 시간",
+      "prompt": "수행 시간 분석(run time analysis)에 관한 설명으로 옳지 않은 것은?",
+      "options": [
+        "최악 경우(worst case) 분석은 상한의 의미가 있다.",
+        "최선 경우(best case) 분석은 수행 시간이 가장 적은 경우를 의미한다.",
+        "평균 경우(average case) 분석은 모든 입력에 대한 수행 시간을 알고 계산하기 때문에 시간 복잡도의 척도로 많이 사용한다.",
+        "상각(amortized) 분석은 일련의 연산을 수행하는 데 걸리는 총 시간을 연산 수로 나누어 계산한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/f1a7725b2bf704f8f7b1f0483a6b9f8268b19aec3097eb393c3040c268f83939.webp",
+              "alt": "2026년 국가직 7급 알고리즘 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "최악 경우(worst case) 분석은 상한의 의미가 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "최선 경우(best case) 분석은 수행 시간이 가장 적은 경우를 의미한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "평균 경우(average case) 분석은 모든 입력에 대한 수행 시간을 알고 계산하기 때문에 시간 복잡도의 척도로 많이 사용한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "상각(amortized) 분석은 일련의 연산을 수행하는 데 걸리는 총 시간을 연산 수로 나누어 계산한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/f1a7725b2bf704f8f7b1f0483a6b9f8268b19aec3097eb393c3040c268f83939.webp",
+          "alt": "2026년 국가직 7급 알고리즘 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "수행 시간 분석(run time analysis)에 관한 설명으로 옳지 않은 것은?\n①최악 경우(worst case) 분석은 상한의 의미가 있다.\n②최선 경우(best case) 분석은 수행 시간이 가장 적은 경우를 의미한다.\n③평균 경우(average case) 분석은 모든 입력에 대한 수행 시간을 알고 계산하기 때문에 시간 복잡도의 척도로 많이 사용한다.\n④상각(amortized) 분석은 일련의 연산을 수행하는 데 걸리는 총 시간을 연산 수로 나누어 계산한다.",
+      "answer": 2,
+      "explanation": "평균 시간은 입력 분포에 의존하므로 확률과 비용을 알아야 하며 일반적으로 산출이 쉽지 않다.",
+      "choiceNotes": [
+        "같은 크기의 입력에 대해 가장 오래 걸리는 시간이다.",
+        "가장 짧게 끝나는 입력의 비용이다.",
+        "입력 분포를 모르거나 경우가 많으면 평균을 쉽게 알 수 없다.",
+        "연산열의 총비용을 횟수로 나눠 개별 비용을 평가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-22",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "알고리즘 개발",
+      "prompt": "알고리즘 개발 단계의 순서",
+      "options": [
+        "나 다 라 가",
+        "나 라 다 가",
+        "다 나 라 가",
+        "다 라 나 가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/4632f0efad0dbccd6452f1e1dc0ff0ec8bea27e3a739472b5f5b2a7c6fecc939.webp",
+              "alt": "2026년 국가직 7급 알고리즘 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "나 다 라 가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "나 라 다 가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "다 나 라 가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "다 라 나 가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/4632f0efad0dbccd6452f1e1dc0ff0ec8bea27e3a739472b5f5b2a7c6fecc939.webp",
+          "alt": "2026년 국가직 7급 알고리즘 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "알고리즘 개발 단계의 순서\n①나 다 라 가\n②나 라 다 가\n③다 나 라 가\n④다 라 나 가",
+      "answer": 1,
+      "explanation": "먼저 설계하고 정확성을 증명한 뒤 자원 소요를 분석하고 구현하는 순서다.",
+      "choiceNotes": [
+        "분석이 정확성 검증보다 앞에 놓였다.",
+        "설계, 검증, 분석, 구현의 순서다.",
+        "설계할 대상이 정해지기 전에 분석했다.",
+        "분석과 검증이 모두 설계에 앞선다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-23",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "그리디",
+      "prompt": "그리디 알고리즘에 해당하는 것은?",
+      "options": [
+        "크루스칼(Kruskal) 알고리즘",
+        "0/1 배낭(knapsack) 문제 풀이",
+        "플로이드－워셜(Floyd-Warshall) 알고리즘",
+        "최장 공통 부분 수열(LCS, Longest Common Subsequence) 구하기"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/2f20c5b6f711be856ae4386712355c343cf9202b3e5b811c827918afe62d47dd.webp",
+              "alt": "2026년 국가직 7급 알고리즘 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "크루스칼(Kruskal) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0/1 배낭(knapsack) 문제 풀이"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "플로이드－워셜(Floyd-Warshall) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "최장 공통 부분 수열(LCS, Longest Common Subsequence) 구하기"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/2f20c5b6f711be856ae4386712355c343cf9202b3e5b811c827918afe62d47dd.webp",
+          "alt": "2026년 국가직 7급 알고리즘 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그리디 알고리즘에 해당하는 것은?\n①크루스칼(Kruskal) 알고리즘\n②0/1 배낭(knapsack) 문제 풀이\n③플로이드－워셜(Floyd-Warshall) 알고리즘\n④최장 공통 부분 수열(LCS, Longest Common Subsequence) 구하기",
+      "answer": 0,
+      "explanation": "크루스칼은 매 단계 사이클을 만들지 않는 최소 비용 간선을 확정한다.",
+      "choiceNotes": [
+        "현재 가능한 가장 가벼운 간선을 택한다.",
+        "0/1 배낭은 단위 가치 순 선택으로 최적성이 보장되지 않는다.",
+        "경유점을 늘려 최단 거리를 갱신하는 동적 계획법이다.",
+        "두 접두열의 부분 해를 이용하는 동적 계획법이 대표적이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-24",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "정렬 과정",
+      "prompt": "정렬의 시간 복잡도와 분할 과정에 대한 옳은 설명",
+      "options": [
+        "힙 정렬의 제곱 시간",
+        "퀵 정렬의 분할 시점",
+        "삽입 정렬의 최선과 최악",
+        "병합 정렬의 분할 및 병합"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/5757490b283f28f81600dee0ed0e0cad7830f99c92515199075c445ebcb5deb2.webp",
+              "alt": "2026년 국가직 7급 알고리즘 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "힙 정렬의 제곱 시간"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "퀵 정렬의 분할 시점"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "삽입 정렬의 최선과 최악"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "병합 정렬의 분할 및 병합"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/5757490b283f28f81600dee0ed0e0cad7830f99c92515199075c445ebcb5deb2.webp",
+          "alt": "2026년 국가직 7급 알고리즘 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정렬의 시간 복잡도와 분할 과정에 대한 옳은 설명\n①힙 정렬의 제곱 시간\n②퀵 정렬의 분할 시점\n③삽입 정렬의 최선과 최악\n④병합 정렬의 분할 및 병합",
+      "answer": 3,
+      "explanation": "병합 정렬은 절반씩 나누어 각각 정렬한 뒤 두 결과를 합친다.",
+      "choiceNotes": [
+        "힙 정렬의 표준 최악 시간은 Θ(n log n)이다.",
+        "퀵 정렬은 피벗으로 먼저 분할한 다음 각 부분을 정렬한다.",
+        "삽입 정렬은 거의 정렬된 입력이 빠르고 역순이 느리다.",
+        "분할과 재귀 정렬, 병합 순서가 맞다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-algorithms-25",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "전위 순회",
+      "prompt": "이진 탐색 트리의 order 출력 순서",
+      "options": [
+        "6 4 2 1 3 8 5 7 9 10",
+        "6 4 2 1 5 8 3 7 9 10",
+        "6 4 2 1 3 5 8 7 9 10",
+        "6 4 2 1 5 3 8 7 9 10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/algorithms/53171e149964e9792b4be48525dd2651723edbe9163e419da7076fb70ad88828.webp",
+              "alt": "2026년 국가직 7급 알고리즘 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "6 4 2 1 3 8 5 7 9 10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6 4 2 1 5 8 3 7 9 10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6 4 2 1 3 5 8 7 9 10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6 4 2 1 5 3 8 7 9 10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/algorithms/53171e149964e9792b4be48525dd2651723edbe9163e419da7076fb70ad88828.webp",
+          "alt": "2026년 국가직 7급 알고리즘 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이진 탐색 트리의 order 출력 순서\n①6 4 2 1 3 8 5 7 9 10\n②6 4 2 1 5 8 3 7 9 10\n③6 4 2 1 3 5 8 7 9 10\n④6 4 2 1 5 3 8 7 9 10",
+      "answer": 2,
+      "explanation": "처음 만날 때 기록하고 왼쪽부터 내려간다. 6 다음 왼쪽 4, 2, 1, 3, 5를 마치고 오른쪽 8, 7, 9, 10으로 간다.",
+      "choiceNotes": [
+        "4의 오른쪽 5를 8보다 먼저 방문한다.",
+        "2의 오른쪽 3은 8보다 앞이다.",
+        "뿌리, 왼쪽, 오른쪽 순서다.",
+        "2의 부분 트리를 끝내고 5로 가므로 3이 먼저다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934.pdf",
+        "sha256": "d30a786650afaba9a80e49047b5931073ceb548e40cca0e01e297ca9ec66b934",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
     }
   ]
 }

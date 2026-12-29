@@ -48,6 +48,15 @@ def render_regions(review, drawings, file_key, hash_key):
                 x, y, right, bottom = drawing['pixels']
                 assert 0 <= x < right <= page.width and 0 <= y < bottom <= page.height
                 cut = page.crop(drawing['pixels'])
+                if 'continuation' in drawing:
+                    # Keep both columns at native scale in reading order.
+                    x2, y2, r2, b2 = drawing['continuation']
+                    assert 0 <= x2 < r2 <= page.width and 0 <= y2 < b2 <= page.height
+                    tail = page.crop(drawing['continuation'])
+                    joined = Image.new('RGB', (max(cut.width, tail.width), cut.height + tail.height), 'white')
+                    joined.paste(cut)
+                    joined.paste(tail, (0, cut.height))
+                    cut = joined
                 raw = sha(cut.tobytes())
                 assert raw == drawing['pixelSha256']
                 output = io.BytesIO()
@@ -72,6 +81,8 @@ def render_regions(review, drawings, file_key, hash_key):
                                    sourceSha256=pdf_hash, page=page_no, renderScale=scale,
                                    sourceCropPixels=drawing['pixels'], pixelSha256=raw,
                                    lossless=True, resized=False, reviewedAt=review['checkedAt']))
+                if 'continuation' in drawing:
+                    assets[-1]['continuationCropPixels'] = drawing['continuation']
 
     return figures, assets
 
