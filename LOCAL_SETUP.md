@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 지방직 7급 행정학 20문항 (2026-12-30)
+
+10월 31일 지방직 7급 행정학 A책형 1~20번을 수록했다. 앱 `mobile-fcecdc07579ab9388bde`는 공식 9,824문항과 예제 36문항을 합쳐 9,860문항, 이미지 3,124개다. 기존 9,840문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --local --subject publicadmin --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 형사정책 25문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 형사정책 나책형 1~25번을 수록했다. 앱 `mobile-993b6b88e54abdece543`는 공식 9,804문항과 예제 36문항을 합쳐 9,840문항, 이미지 3,104개다. 기존 9,815문항의 채점 원장을 유지했다.

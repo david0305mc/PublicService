@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 지방직 7급 행정학 20문항 (2026-12-30)
+
+10월 31일 지방직 7급 행정학 A책형 1~20번을 수록했다. 앱 `mobile-fcecdc07579ab9388bde`는 공식 9,824문항과 예제 36문항을 합쳐 9,860문항, 이미지 3,124개다. 기존 9,840문항의 채점 원장을 유지했다.
+
+[인사혁신처 문제 원본](https://www.data.go.kr/data/15060916/fileData.do)과 [11월 9일 최종정답 공고](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6026)를 확인했다. 인사혁신처가 가안을 변경 없이 확정했다. 공식 최종정답 붙임 1 PDF를 직접 대조하고 SHA-256을 기록했다. 자체 해설 20개와 선지별 풀이 80개, 원본과 픽셀을 대조한 WebP 20개를 추가했다. 10월 2일 시행 공무원임용령 별표 1의 회계 직류와 정부조직법상 기획예산처·각 청의 소속을 확인했다. 전문감수·현행 전체 검토·실기기 확인은 남았다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --local --subject publicadmin --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 형사정책 25문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 형사정책 나책형 1~25번을 수록했다. 앱 `mobile-993b6b88e54abdece543`는 공식 9,804문항과 예제 36문항을 합쳐 9,840문항, 이미지 3,104개다. 기존 9,815문항의 채점 원장을 유지했다.

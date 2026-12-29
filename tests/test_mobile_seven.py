@@ -84,7 +84,7 @@ class Seven(unittest.TestCase):
             'constitution': '2341214133443231322314442',
         }
         self.assertEqual(set(keys), set(seven.PAPERS))
-        local_keys = {'regional': '24431224313322113134', 'physics': '22312143434213421443'}
+        local_keys = {'publicadmin': '23424114114324332124', 'regional': '24431224313322113134', 'physics': '22312143434213421443'}
         self.assertEqual(set(local_keys), set(seven.LOCAL))
         for local, subject, answers in [
             (flag, key, value)
