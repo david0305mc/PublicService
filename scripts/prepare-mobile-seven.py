@@ -1,0 +1,155 @@
+"""Reproduce reviewed 2026 grade-seven papers from the public archive and confirmed answer sheet."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import re
+import zipfile
+from pathlib import Path
+
+import fitz
+from mobile_subject_gaps import ROOT, normalize, read, verified
+
+spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mobile-civil-history.py')
+civil = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(civil)
+NATIONAL = 'national7'
+PAPERS = {
+    'constitution': ('헌법', 53),
+}
+ARCHIVE = '1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292'
+SHEET = '6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6'
+NOTICE = 'https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId='
+
+
+def final_answers(r, serial):
+    # The September 30 official decision adopted the provisional sheet without changes.
+    # Preserve the actual copy provenance separately from the official decision.
+    notice = verified(r['decisionFile'], r['decisionSha256']).read_text()
+    metadata = json.loads(verified(r['attachmentsFile'], r['attachmentsSha256']).read_text())
+    if ('2026-09-30' not in notice or '정답가안을 최종정답으로 확정' not in notice
+            or '2026년 9월 19일' not in notice or r['answerSourceUrl'] != NOTICE+'6024'
+            or not r['sheetCopyUrl'].startswith('https://')):
+        raise ValueError('최종정답 확정 공고 불일치')
+    pdf, = [a for a in metadata if a['fileExtnNm'] == 'pdf' and '최종정답' in a['strgFileNm']]
+    sheet = verified(r['answerFile'], SHEET)
+    if (r['answerSha256'] != SHEET or pdf['atchFileSz'] != sheet.stat().st_size
+            or pdf['atchFileId'] not in notice or pdf['regYmd'] != '20260930'):
+        raise ValueError('정답표 첨부 정보 불일치')
+    with fitz.open(sheet) as doc:
+        page = doc[r['answerPage']-1]
+        words = page.get_text('words')
+        label, = [w for w in words if w[0] < 55 and w[4] == str(serial)]
+        cells = [w[4] for w in words if abs(w[1]-label[1]) < 2]
+        names = [w[4] for w in words if 55 <= w[0] < 130 and abs(w[1]-label[1]) < 14]
+        if (normalize(''.join(names)) != normalize(r['subjectName'])
+                or cells[-26] != r['booklet'] or len(cells) < 27
+                or list(map(int, cells[-25:])) != r['answers']):
+            raise ValueError('정답표 과목·책형·25개 정답 불일치')
+
+
+def validate(r):
+    subject, serial = PAPERS[r['subjectId']]
+    if ((r['subjectName'], r['year'], r['examType'], r['examDate'], r['answerPublished'],
+         r['booklet'], r['sourceUrl'], r['examId']) !=
+            (subject, 2026, NATIONAL, '2026-09-19', '2026-09-30', '나', NOTICE+'6020', 'national-7-2026')):
+        raise ValueError('7급 시험정보 불일치')
+    final_answers(r, serial)
+    source = verified(r['sourceFile'], r['sourceSha256'])
+    with zipfile.ZipFile(verified(r['archiveFile'], ARCHIVE)) as z:
+        member, = [m for m in z.namelist() if m.encode('cp437').decode('cp949') ==
+                   f'260919 국가 7급 2차 {subject}-나.pdf']
+        if z.read(member) != source.read_bytes() or r['archiveSha256'] != ARCHIVE:
+            raise ValueError('공공데이터포털 원본 불일치')
+    pending = {p['number'] for p in r['pending']}
+    if any(p['officialAnswer'] != r['answers'][p['number']-1] or not p['reason'] for p in r['pending']):
+        raise ValueError('보류 근거 불일치')
+    numbers = [n for n in range(1, 26) if n not in pending]
+    for field in ('solutions', 'regions'):
+        if [a['number'] for a in r[field]] != numbers:
+            raise ValueError('7급 원본 번호 불일치')
+    with fitz.open(source) as doc:
+        header = normalize(doc[0].get_text())
+        if ('2026년도국가공무원7급공개경쟁채용제2차시험'+normalize(subject) not in header
+                or normalize(r['instructions']) not in header):
+            raise ValueError('표제 또는 지시문 불일치')
+        for a, region in zip(r['solutions'], r['regions']):
+            x, y, right, bottom = [v/r['pdfRenderScale'] for v in region['pixels']]
+            text = doc[region['page']-1].get_text(clip=fitz.Rect(x, y, right, bottom)).strip()
+            if (not text.startswith(str(a['number'])+'.') or any(mark not in text for mark in '①②③④')
+                    or hashlib.sha256(text.encode()).hexdigest() != a['indexSha256']):
+                raise ValueError('문항 영역 불일치')
+            if (len(a['choiceNotes']) != 4 or len(a['options']) != 4
+                    or not all(v.strip() for v in [*a['choiceNotes'], *a['options'], a['summary'], a['prompt']])):
+                raise ValueError('선지 또는 해설 누락')
+            if r['subjectId'] == 'constitution' and not a['evidence']:
+                raise ValueError('헌법 검토 근거 누락')
+            for ref in a['evidence']:
+                if ref['date'] > r['examDate'] or ref['asOf'] != r['examDate']:
+                    raise ValueError('시험일 이후 근거')
+                verified(ref['rawFile'], ref['sha256'])
+    return pending
+
+
+def build(subject):
+    r = read(f'mobile/content/reviews/{subject}-2026-national7-{subject}.json')
+    if r['subjectId'] != subject:
+        raise ValueError('과목 ID 불일치')
+    pending = validate(r)
+    images, assets = civil.render_regions(r, r['regions'], 'sourceFile', 'sourceSha256')
+    rows = []
+    for s in r['solutions']:
+        n = s['number']
+        alt = f"2026년 국가직 7급 {r['subjectName']} {n}번 문제와 선지 원본"
+        token = dict(type='image', path=images[n], alt=alt)
+        blocks = [[token]]
+        if r['instructions']:
+            blocks.insert(0, [dict(type='text', text=r['instructions'])])
+        prompt = '\n'.join(filter(None, [r['instructions'], s['prompt']]))
+        media = [dict(path=images[n], alt=alt, target='prompt', optionIndex=None, afterParagraph=len(blocks)-1)]
+        row = civil.make_record(r, '국가직', n, dict(s, formula=''), prompt, s['options'], blocks,
+                                [[[dict(type='text', text=v)]] for v in s['options']], media, pending)
+        row.pop('solution')
+        row.update(examId=r['examId'], examName='국가직 7급', answerPage=r['answerPage'],
+                   references=[dict(label=e['label'], url=e['url']) for e in s['evidence']])
+        row['original']['includesChoices'] = True
+        row['verification'].update(sourceFormat='pdf', publishedQuestionCount=25-len(pending),
+                                   originalQuestionCount=25, equations='preserved-in-original-pdf-crop',
+                                   answerBasis='provisional-sheet-confirmed-unchanged', answerCopyUrl=r['sheetCopyUrl'])
+        rows.append(row)
+    return rows, assets
+
+
+def main(subject, check):
+    rows, assets = build(subject)
+    catalog = read('mobile/content/catalog.json')
+    units = catalog['curriculum']['units']
+    for q in rows:
+        if not any(u['subjectId'] == subject and u['label'] == q['unit'] for u in units):
+            digest = hashlib.sha256((subject+'-'+q['unit']).encode()).hexdigest()[:12]
+            units.append(dict(id='unit-'+digest, subjectId=subject, label=q['unit'], sourceLabels=[q['unit']]))
+    outputs = {'catalog': catalog}
+    for name, field, key, additions in [('questions', 'questions', 'id', rows), ('assets', 'images', 'path', assets)]:
+        doc = read('mobile/content/'+name+'.json')
+        existing = {item[key]: item for item in doc[field]}
+        for item in additions:
+            if item[key] not in existing:
+                doc[field].append(item)
+            elif item != existing[item[key]]:
+                raise ValueError('기존 항목 변경 감지 '+item[key])
+        outputs[name] = doc
+    for name, doc in outputs.items():
+        path = ROOT/f'mobile/content/{name}.json'
+        if doc != read(path):
+            if check:
+                raise ValueError('재생성 필요 '+name)
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=2)+'\n')
+    print(subject, len(rows), '문항', len(assets), '이미지 대조 완료')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--subject', choices=PAPERS, required=True)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    main(args.subject, args.check)

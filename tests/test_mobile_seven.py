@@ -1,0 +1,47 @@
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
+spec = importlib.util.spec_from_file_location('seven', ROOT/'scripts/prepare-mobile-seven.py')
+seven = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(seven)
+
+
+class Seven(unittest.TestCase):
+    def test_answer_and_crop(self):
+        stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
+        images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
+        keys = {
+            'constitution': '2341214133443231322314442',
+        }
+        self.assertEqual(set(keys), set(seven.PAPERS))
+        for subject, answers in keys.items():
+            with self.subTest(subject=subject):
+                rows, assets = seven.build(subject)
+                self.assertEqual(len(rows), 25)
+                self.assertEqual(len(assets), len(rows))
+                for a in assets:
+                    self.assertTrue(a['lossless'])
+                    self.assertEqual(images[a['path']], a)
+                for q in rows:
+                    self.assertEqual(q, stored[q['id']])
+                    self.assertEqual(q['verification']['originalQuestionCount'], 25)
+                    self.assertEqual(q['answer'] + 1, int(answers[q['number'] - 1]))
+                    self.assertEqual(len(q['choiceNotes']), 4)
+                    self.assertFalse(q['verification']['expertReviewed'])
+
+    def test_constitution_evidence(self):
+        r = seven.read('mobile/content/reviews/constitution-2026-national7-constitution.json')
+        self.assertEqual(r['solutions'][19]['evidence'][0]['date'], '2026-01-02')
+        r['solutions'][3]['evidence'][0]['date'] = '2026-09-20'
+        with self.assertRaisesRegex(ValueError, '시험일 이후'):
+            seven.validate(r)
+
+    def test_modified_key_rejected(self):
+        r = seven.read('mobile/content/reviews/constitution-2026-national7-constitution.json')
+        r['answers'][0] = 1
+        with self.assertRaisesRegex(ValueError, '25개 정답'):
+            seven.validate(r)

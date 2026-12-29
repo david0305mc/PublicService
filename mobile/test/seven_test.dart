@@ -1,0 +1,38 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gongbu_mobile/study.dart';
+
+import 'study_test.dart' show MemoryStorage;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late QuestionBank bank;
+  setUpAll(() async {
+    bank = await QuestionBank.load();
+  });
+  for (final (subject, track) in [
+    ('constitution', 'admin-7'),
+  ]) {
+    test('national7 2026 $subject preserves answers and bookmarks', () async {
+      final controller = await StudyController.load(MemoryStorage(), bank);
+      await controller.configureExam(track, ['national7']);
+      final paper = controller.myPapers.singleWhere(
+        (p) => p.year == 2026 && p.subject == subject,
+      );
+      expect(paper.coverTitle, '국가직\n7급');
+      expect(paper.booklet, '나');
+      expect(paper.questions, hasLength(25));
+      expect(paper.questions.last.id, 'official-2026-national7-$subject-25');
+      await controller.openPaper(paper);
+      await controller.star(paper.questions.last.id);
+      for (final q in paper.questions) {
+        await controller.answer(q, q.key.single, 'sure');
+        if (q != paper.questions.last) await controller.next();
+      }
+      final restored = await StudyController.load(MemoryStorage(), bank);
+      await restored.restore(controller.export());
+      expect(restored.paperCorrect(paper), 25);
+      expect(restored.paperCheckpoint(paper)!['index'], 24);
+      expect(restored.state['bookmarks'], contains(paper.questions.last.id));
+    });
+  }
+}
