@@ -20,6 +20,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'envplan': '1431142313324422343442131',
             'enveng': '4442221421441343221322131',
             'reactions': '4332341222123142241143331',
             'transport': '2131432342423134224432311',

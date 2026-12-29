@@ -47,6 +47,7 @@ TECH_SUBJECTS = {
     'ecology': '생태학',
 }
 PAPERS = {
+    'envplan': ('환경계획', 59),
     'enveng': ('환경공학', 60),
     'reactions': ('반응공학', 21),
     'transport': ('전달현상', 42),
