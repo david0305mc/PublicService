@@ -191,6 +191,13 @@ class DevPapers(unittest.TestCase):
             self.assertEqual(q['options'][q['answer']].rstrip('배'), str(result))
         self.assertIn('철회', rows[19]['references'][0]['label'])
 
+    def test_systemsecurity(self):
+        rows, = self.check_papers(dev.SYSTEMSECURITY, (0,), (3, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32111234324442424313')
+        self.assertTrue(rows[14]['prompt'].startswith('SET('))
+        self.assertIn('HTTPS', rows[18]['explanation'])
+        self.assertIn(':(가):(나):(다):(라)::', rows[19]['prompt'])
+
     def test_network(self):
         rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')

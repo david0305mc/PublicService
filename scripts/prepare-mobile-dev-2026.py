@@ -60,7 +60,9 @@ WIRELESS = ['mobile/content/reviews/wireless-2026-national-wireless.json']
 HEALTH = ['mobile/content/reviews/health-2026-local-health.json']
 TAX = ['mobile/content/reviews/tax-2026-national-tax.json']
 ALGORITHMS = ['mobile/content/reviews/algorithms-2026-national-algorithms.json']
+SYSTEMSECURITY = ['mobile/content/reviews/systemsecurity-2026-national-systemsecurity.json']
 TRACKS = {
+    'systemsecurity': SYSTEMSECURITY,
     'algorithms': ALGORITHMS,
     'tax': TAX,
     'health': HEALTH,
@@ -140,9 +142,10 @@ def validate(r):
                         raise ValueError('주휴일 적용 근거 누락')
             if n == 12 and [x['article'] for x in laws] != ['004303', '004304', '004307', '004308']:
                 raise ValueError('개정 임금체불 조문 불일치')
-    if subject == 'network' and (exam != 'national' or y != 2026 or r['answerPage'] != 1
+    if subject in ('network', 'systemsecurity') and (exam != 'national' or y != 2026
+            or r['answerPage'] != {'network': 1, 'systemsecurity': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
-        raise ValueError('네트워크 보안 원본 불일치')
+        raise ValueError(r['subjectName']+' 원본 불일치')
     if subject == 'international':
         if exam != 'national' or r['answerPage'] != 1:
             raise ValueError('국제법개론 국가직 정답표 불일치')
@@ -242,11 +245,11 @@ def validate(r):
         raise ValueError('최종정답 출처 불일치')
     with fitz.open(verified(r['answerFile'], r['answerSha256'])) as doc:
         words = doc[r['answerPage']-1].get_text('words')
-        if subject == 'network':
-            label, = [w for w in words if w[4] == '네트워크']
+        if subject in ('network', 'systemsecurity'):
+            label, = [w for w in words if w[4] == r['subjectName'].split()[0]]
             names = [w[4] for w in sorted(words) if 60 < w[0] < 170 and abs(w[1]-label[1]) < 4]
             if ' '.join(names) != r['subjectName']:
-                raise ValueError('네트워크 보안 정답표 과목 불일치')
+                raise ValueError(r['subjectName']+' 정답표 과목 불일치')
         else:
             label, = [w for w in words if w[4] == r['subjectName']]
         if subject == 'accounting':
@@ -726,14 +729,14 @@ def hwpx_paper(r, name):
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
-        if r['subjectId'] == 'network':
+        if r['subjectId'] in ('network', 'systemsecurity'):
             first = q['promptBlocks'][0]
-            if n == 17:
+            if r['subjectId'] == 'network' and n == 17:
                 # HWP private-use double corner brackets.
                 assert (first[1]['text'], first[3]['text']) == ('\U000f0854', '\U000f0855')
                 first[1]['text'], first[3]['text'] = '『', '』'
-            if n == 18:
-                assert first[0]['text'] == '18' and first[1]['text'].startswith('.')
+            if (r['subjectId'], n) in (('network', 18), ('systemsecurity', 15)):
+                assert first[0]['text'] == str(n) and first[1]['text'].startswith('.')
                 first[0]['text'] += '.'
                 first[1]['text'] = first[1]['text'][1:]
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),

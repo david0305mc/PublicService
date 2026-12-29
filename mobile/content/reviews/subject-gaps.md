@@ -2,7 +2,7 @@
 
 신규 과목 작업 대상은 2026년 시행 시험에 한정한다. 기존 수록 자료는 보존한다.
 
-앱 `mobile-3591a40d8f8cbf23fd89` 기준. 공식 문항이 없는 45과목은 기존 77과목에서 갱신한 결과다. 이 중 17과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
+앱 `mobile-75ce46a429e957c4c439` 기준. 공식 문항이 없는 44과목은 기존 77과목에서 갱신한 결과다. 이 중 16과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
 
 ## 2026년 전산개발 80문항 수록 완료
 
@@ -21,27 +21,26 @@
 
 전산개발 → 건축 → 전기 → 일반기계 순으로 전문과목을 묶고, 농업·산림자원·사서는 기존 수록 과목의 짝을 먼저 채운다. 이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년 국가직부터 진행한다.
 
-아래 18건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
+아래 17건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
 
 |순서|과목|앱 ID|국가직|지방직|조합 수|
 |---:|---|---|---|---|---:|
 |1|임업경영|`management`|2026|2026|2|
-|2|정보시스템 보안|`systemsecurity`|2026|—|1|
-|3|조경계획 및 설계|`landscapeplan`|2026|—|1|
-|4|조경학|`landscape`|2026|—|1|
-|5|지방세법|`localtax`|—|2026|1|
-|6|지역사회간호|`communitynursing`|—|2026|1|
-|7|지적전산학개론|`cadastralcomputing`|—|2026|1|
-|8|지적측량|`cadastralsurvey`|—|2026|1|
-|9|직업상담ㆍ심리학개론|`counseling`|2026|—|1|
-|10|통계학개론|`statisticsintro`|2026|—|1|
-|11|통신이론|`communications`|—|2026|1|
-|12|형법|`criminal`|2026|—|1|
-|13|형법총론|`criminalgeneral`|2026|—|1|
-|14|형사소송법|`procedure`|2026|—|1|
-|15|형사소송법개론|`procedureintro`|2026|—|1|
-|16|형사정책개론|`criminology`|2026|—|1|
-|17|회계원리|`accountingprinciples`|2026|—|1|
+|2|조경계획 및 설계|`landscapeplan`|2026|—|1|
+|3|조경학|`landscape`|2026|—|1|
+|4|지방세법|`localtax`|—|2026|1|
+|5|지역사회간호|`communitynursing`|—|2026|1|
+|6|지적전산학개론|`cadastralcomputing`|—|2026|1|
+|7|지적측량|`cadastralsurvey`|—|2026|1|
+|8|직업상담ㆍ심리학개론|`counseling`|2026|—|1|
+|9|통계학개론|`statisticsintro`|2026|—|1|
+|10|통신이론|`communications`|—|2026|1|
+|11|형법|`criminal`|2026|—|1|
+|12|형법총론|`criminalgeneral`|2026|—|1|
+|13|형사소송법|`procedure`|2026|—|1|
+|14|형사소송법개론|`procedureintro`|2026|—|1|
+|15|형사정책개론|`criminology`|2026|—|1|
+|16|회계원리|`accountingprinciples`|2026|—|1|
 
 ## 시험지별 검토 대기 목록
 
@@ -51,7 +50,6 @@
 |---|---|---|---|---|
 |임업경영|국가직 가|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`32233221333311144124`|`b1868098aef0104b55de08842d2ef4f134d040da0764794470535a504f0e82ff`|
 |임업경영|지방직 D|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`14143231234441233234`|`d9f9b8b64c6c0ec263afeb5cc09ed61e46439229ee844a8303f5e6b9cf9bb6bb`|
-|정보시스템 보안|국가직 가|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`32111234324442424313`|`a35642055834ae33bcd8c299f9ab2414a56c5b181496095e3474d94d07eef99f`|
 |조경계획 및 설계|국가직 가|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`13223221424434332131`|`2cc276f1ff4cd307c1217d4b1db5aa39b086086e56bb524bcbc9ee7f4bf6f1f2`|
 |조경학|국가직 가|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`44244312411143213433`|`5d1006717f1b7ffa3d133ca4f59786ac3af466525f1cc44d24e976a70db6c1b2`|
 |지방세법|지방직 D|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`12421124433433142343`|`92b4e797bd486a24234e8ec1d1ac75ff0aafa7d50a19d1b48fb76a0b6d594029`|
