@@ -41,6 +41,15 @@ void main() {
     }
   });
 
+  test('Seoul finance guide follows the confirmed A row', () async {
+    final guides = await loadExamGuides();
+    final guide = guides.singleWhere((g) => g['subject'] == '지방재정론');
+    expect(guide['booklet'], 'A');
+    expect(guide['items'].length, 20);
+    expect(guide['items'].first['answer'], 3);
+    expect(guide['items'].last['answer'], 1);
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));

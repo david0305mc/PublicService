@@ -123,3 +123,32 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual([n for n, _ in column], numbers)
                 answers = ''.join(str('①②③④'.index(v) + 1) for _, v in column)
                 self.assertEqual(answers, record['answers'])
+
+    def test_seoul_scans_and_confirmed_answer_rows(self):
+        self.assertIn('localfinance', self.guides)
+        for key, guide in self.guides.items():
+            if guide['agency'] != '서울특별시':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            paper = original(src['paper'])
+            title = guide['subject'] + '(7급)'
+            with zipfile.ZipFile(original(src['archive'])) as archive:
+                matches = [name for name in archive.namelist() if archive.read(name) == paper.read_bytes()]
+                member, = matches
+                if title not in member:
+                    member = member.encode('cp437').decode('cp949')
+                self.assertEqual(member, title + '.pdf')
+            with fitz.open(paper) as pdf:
+                self.assertEqual(len(pdf), len(src['pageNumbers']))
+                self.assertTrue(all(page.get_images() for page in pdf))
+            numbers = [n for lo, hi in src['pageNumbers'] for n in range(lo, hi + 1)]
+            self.assertEqual(numbers, list(range(1, 21)))
+            notice = original(src['notice']).read_text()
+            self.assertIn('정답가안을 최종정답으로 확정', notice)
+            self.assertIn(guide['answerPublished'].replace('-', '.'), notice)
+            with fitz.open(original(src['final'])) as doc:
+                words = doc[src['answerPage'] - 1].get_text('words')
+            label, = [w for w in words if w[4] == title]
+            row = [w[4] for w in sorted(words) if abs(w[1] - label[1]) < 4]
+            self.assertEqual(row, [title, guide['booklet'], *record['answers']])
