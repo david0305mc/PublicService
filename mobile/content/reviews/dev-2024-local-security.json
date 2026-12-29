@@ -1,0 +1,322 @@
+{
+  "year": 2024,
+  "examDate": "2024-06-22",
+  "answerPublished": "2024-07-01",
+  "examType": "local",
+  "examId": "local-9-2024",
+  "booklet": "C",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+  "subjectId": "security",
+  "subjectName": "정보보호론",
+  "sourceFile": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/1b1ff8619364158aeaf4f0667889e11ef2fd149db9eb069d2eb25cd74bd55ced.hwpx",
+  "sourceSha256": "1b1ff8619364158aeaf4f0667889e11ef2fd149db9eb069d2eb25cd74bd55ced",
+  "catalogUrl": "https://www.data.go.kr/data/15060917/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "answerFile": "public/exams/local-2024-answers.pdf",
+  "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+  "answerPage": 2,
+  "answers": [
+    1,
+    3,
+    4,
+    3,
+    2,
+    4,
+    1,
+    4,
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    1,
+    2,
+    2,
+    1,
+    4,
+    4
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "hwpx",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "암호와 인증",
+      "summary": "공유키로 보호한 해시를 확인하면 메시지 변경 여부를 판단할 수 있다.",
+      "choiceNotes": [
+        "변경 시 검증 결과가 달라진다.",
+        "본문 M이 그대로 전달된다.",
+        "서비스 지속을 보장하지 않는다.",
+        "두 사람이 같은 키를 쓰므로 서명자를 구분할 수 없다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "네트워크 보안",
+      "summary": "파밍은 사용자를 거짓 사이트로 유도하는 유형이다.",
+      "choiceNotes": [
+        "네트워크 가용성을 위협한다.",
+        "웹 서비스 자원 고갈과 관련된다.",
+        "접속 대상의 신뢰성 문제다.",
+        "요청 과부하와 관련된다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "네트워크 보안",
+      "summary": "Linux의 traceroute는 중간 경로 확인에 ICMP 시간 초과 응답을 활용한다. 기본 탐사 패킷은 흔히 UDP다.",
+      "choiceNotes": [
+        "IGMP는 그룹 관리용이다.",
+        "Windows의 기본 명령 이름은 tracert다.",
+        "HTTP는 웹 규약이다.",
+        "탐사 방식과 경로 응답을 구별한다."
+      ],
+      "reference": "https://man7.org/linux/man-pages/man8/traceroute.8.html"
+    },
+    {
+      "number": 4,
+      "unit": "암호와 인증",
+      "summary": "하이브리드 방식에서 본문 암호화에는 대칭 세션키를 사용한다.",
+      "choiceNotes": [
+        "두 키 체계를 조합한다.",
+        "본문과 키 모두 보호한다.",
+        "송신자의 공개키로 본문을 암호화한다는 부분이 틀렸다.",
+        "키 전달에 수신자의 공개키를 쓸 수 있다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "암호와 인증",
+      "summary": "암호학적 해시의 역상 저항성을 묻는다.",
+      "choiceNotes": [
+        "일반적인 해시는 출력 길이가 정해져 있다.",
+        "주어진 출력의 원래 입력을 찾기 어려워야 한다.",
+        "정방향 계산은 효율적이어야 한다.",
+        "서로 다른 입력에 같은 출력이 존재할 수 있다."
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "암호와 인증",
+      "summary": "Kerberos 버전 5는 요청과 응답을 연결하는 nonce를 사용한다.",
+      "choiceNotes": [
+        "네트워크 인증을 지원한다.",
+        "티켓과 함께 세션키를 제공한다.",
+        "세션키로 통신을 보호할 수 있다.",
+        "nonce를 사용하지 않는다는 전제가 틀렸다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "네트워크 보안",
+      "summary": "문제의 명칭은 TCP Half Open이다. 연결 미완료가 로그 미기록을 보장하지는 않는다.",
+      "choiceNotes": [
+        "TCP 연결이 완성되지 않은 상태를 가리킨다.",
+        "제시된 전송 계층과 다르다.",
+        "문제의 명칭과 구별된다.",
+        "제시된 연결 상태를 뜻하지 않는다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "시스템 보안",
+      "summary": "솔트는 계정마다 검증값을 다르게 해 저장된 비밀번호를 보호한다.",
+      "choiceNotes": [
+        "서로 다른 솔트로 동일성 노출을 줄인다.",
+        "사전 계산 결과의 재사용을 제한한다.",
+        "시스템 사이의 단순 대조도 어려워진다.",
+        "솔트의 비밀 유지나 처리 시간 단축이 목적이 아니다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "시스템 보안",
+      "summary": "질의 구조와 외부 입력을 분리하지 못한 SQL 삽입 문제다.",
+      "choiceNotes": [
+        "메모리 경계 오류다.",
+        "매개변수화된 질의로 예방한다.",
+        "브라우저의 스크립트 실행 문제다.",
+        "인증된 요청의 의도 확인 문제다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "정보보호 법규",
+      "summary": "시행령 제18조는 특정 개인을 알아볼 목적으로 기술적으로 생성한 정보를 열거한다.",
+      "choiceNotes": [
+        "유전정보는 제1호다.",
+        "범죄경력자료는 제2호다.",
+        "식별 목적을 반대로 적었다.",
+        "인종·민족 정보는 제4호다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "개인정보 보호법 시행령",
+          "article": "001800",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&joNo=001800&efYd=20240622&mode=11",
+          "asOf": "2024-06-22",
+          "observedEffectiveDate": "2024-03-15",
+          "sha256": "cd4328a9525d9a6e452bd734c4a2d4987efde6a35f6b49148a3b4e99ca8049d9",
+          "rawFile": "data/staging/law-review/cd4328a9525d9a6e452bd734c4a2d4987efde6a35f6b49148a3b4e99ca8049d9.html"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "네트워크 보안",
+      "summary": "일반적인 DNS 질의에는 UDP도 널리 사용된다.",
+      "choiceNotes": [
+        "잘못된 이름 해석으로 연결이 달라진다.",
+        "반드시 TCP 세션이 필요하다는 전제가 틀렸다.",
+        "오류 정보가 캐시에 남을 수 있다.",
+        "DNSSEC는 서명 검증을 제공한다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "시스템 보안",
+      "summary": "OpenSSL의 과거 TLS 구현에서 길이 검증이 불충분했던 사례다.",
+      "choiceNotes": [
+        "SSH와 TLS는 구별된다.",
+        "프로토콜과 검증 항목 모두 다르다.",
+        "길이 검증과 보안 업데이트가 중요하다.",
+        "유형 확인과 길이 확인은 다르다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "정보보호 관리",
+      "summary": "CC 평가보증등급은 EAL1에서 EAL7로 갈수록 높아진다.",
+      "choiceNotes": [
+        "지능정보화 기본법 제58조에 기준 고시 근거가 있다.",
+        "문항의 국내 인증기관에 해당한다.",
+        "최고와 최저를 뒤바꾸었다.",
+        "보호 프로파일은 공통 보안 요구사항을 기술한다."
+      ],
+      "reference": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029774749"
+    },
+    {
+      "number": 14,
+      "unit": "네트워크 보안",
+      "summary": "TCP 통신 한쪽 끝은 IP 주소와 포트로 나타낸다.",
+      "choiceNotes": [
+        "프로세스 구분에 필요한 포트가 빠졌다.",
+        "호스트와 서비스를 식별한다.",
+        "URL은 응용 계층 자원 식별자다.",
+        "링크 주소와 URL만으로 지정하지 않는다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "암호와 인증",
+      "summary": "암호문 연산 결과를 복호화하면 평문 연산 결과가 되는 성질이 동형성이다.",
+      "choiceNotes": [
+        "허용된 연산 관계가 유지된다.",
+        "제시된 성질의 명칭이 다르다.",
+        "대소 관계를 보존한다.",
+        "데이터 형식을 유지한다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "정보보호 법규",
+      "summary": "개인위치정보 제공에 관한 별도 규정은 위치정보법에 있다.",
+      "choiceNotes": [
+        "제15조가 수집과 이용을 다룬다.",
+        "위치정보법의 규율 사항이다.",
+        "제25조가 설치와 운영을 제한한다.",
+        "제30조가 방침과 공개를 다룬다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "개인정보 보호법",
+          "article": "001500",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=001500&efYd=20240622&mode=11",
+          "asOf": "2024-06-22",
+          "observedEffectiveDate": "2023-09-15",
+          "sha256": "a2882415ff99a21d7ffaae2abac672139f8d14d2db7342881ca1e103d8a6c2ca",
+          "rawFile": "data/staging/law-review/a2882415ff99a21d7ffaae2abac672139f8d14d2db7342881ca1e103d8a6c2ca.html"
+        },
+        {
+          "law": "개인정보 보호법",
+          "article": "002500",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=002500&efYd=20240622&mode=11",
+          "asOf": "2024-06-22",
+          "observedEffectiveDate": "2023-09-15",
+          "sha256": "8e579567b6b80d2ebda748cd6f74df4527be8e65b2f32bfbbb59fea46e090b4c",
+          "rawFile": "data/staging/law-review/8e579567b6b80d2ebda748cd6f74df4527be8e65b2f32bfbbb59fea46e090b4c.html"
+        },
+        {
+          "law": "개인정보 보호법",
+          "article": "003000",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=003000&efYd=20240622&mode=11",
+          "asOf": "2024-06-22",
+          "observedEffectiveDate": "2023-09-15",
+          "sha256": "ebcfbe7d8c90a2fffdd1e06aa7ce5a3d5dc2097399edd0e96d885cdfcebf18a3",
+          "rawFile": "data/staging/law-review/ebcfbe7d8c90a2fffdd1e06aa7ce5a3d5dc2097399edd0e96d885cdfcebf18a3.html"
+        },
+        {
+          "law": "위치정보의 보호 및 이용 등에 관한 법률",
+          "article": "001900",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9C%84%EC%B9%98%EC%A0%95%EB%B3%B4%EC%9D%98%20%EB%B3%B4%ED%98%B8%20%EB%B0%8F%20%EC%9D%B4%EC%9A%A9%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0&joNo=001900&efYd=20240622&mode=11",
+          "asOf": "2024-06-22",
+          "observedEffectiveDate": "2022-04-20",
+          "sha256": "0c826193e58be0195ff994329f0d487101474e9addcea2669fb05121efe5b2b6",
+          "rawFile": "data/staging/law-review/0c826193e58be0195ff994329f0d487101474e9addcea2669fb05121efe5b2b6.html"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "정보보호 관리",
+      "summary": "수집 제한은 A, 목적 관련성과 정확성 등 데이터 품질은 C다.",
+      "choiceNotes": [
+        "B는 목적을 명시하는 원칙이다.",
+        "적법한 수집과 최신성에 대응한다.",
+        "D는 본인의 열람과 참여 등에 해당한다.",
+        "첫 설명은 수집 조건이다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "정보보호 관리",
+      "summary": "보호 구역 지정은 물리 보안 항목이다.",
+      "choiceNotes": [
+        "시설 공간을 구분한다.",
+        "외부자 목록과 현황을 관리한다.",
+        "외부자의 보안 준수 여부를 점검한다.",
+        "계약 종료에 따른 권한 회수 등을 다룬다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "암호와 인증",
+      "summary": "문제가 전제한 종전 DSA에서는 메시지 해시를 포함해 검증한 결과와 서명 요소를 대조한다.",
+      "choiceNotes": [
+        "기존 DSS의 서명 방식이다. FIPS 186-5에서는 DSA를 기존 서명 검증용으로만 허용한다.",
+        "개인키와 공개 검증 정보를 구분한다.",
+        "DSA 서명은 두 값으로 구성된다.",
+        "서명에서 해시를 꺼내 직접 비교하는 구조가 아니다."
+      ],
+      "reference": "https://csrc.nist.gov/pubs/fips/186-5/final"
+    },
+    {
+      "number": 20,
+      "unit": "정보보호 법규",
+      "summary": "제31조의 보호책임자는 내부 보호 계획과 관리 업무를 담당한다.",
+      "choiceNotes": [
+        "계획 수립과 시행은 수행 업무다.",
+        "정기 조사와 개선도 담당한다.",
+        "내부통제시스템을 구축한다.",
+        "권리 침해에 대한 행정처분은 내부 보호책임자의 직무가 아니다."
+      ],
+      "reference": "https://www.law.go.kr/법령/개인정보보호법/(20240315,19234,20230314)/제31조"
+    }
+  ],
+  "stagingFile": "data/staging/1b1ff8619364158aeaf4f0667889e11ef2fd149db9eb069d2eb25cd74bd55ced/questions.json",
+  "stagingSha256": "d21da554356b0031f91509edd8d58701cf3334c88202034a69c413558167a9fd"
+}

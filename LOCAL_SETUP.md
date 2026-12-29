@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2024년 전산개발 80문항 (2026-12-29)
+
+앱 `mobile-4c5346759c3c2335b455`에 [국가직 가책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464)과 [지방직 C책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531)의 컴퓨터일반·정보보호론 각 20문항을 추가했다. 전체 6,914문항(공식 6,878개, 예제 36개), 이미지 865개다. 기존 6,834개 문항의 채점 원장을 유지했다.
+
+원본 복원과 대조는 `.venv/bin/python scripts/prepare-mobile-dev-2026.py --year 2024 --check` 후 `npm run mobile:content`를 사용한다. 원본과 검토 자료가 로컬에 있어야 한다.
+
 ## 2025년 전산개발 80문항 (2026-12-29)
 
 앱 `mobile-c64a1d7748b2b0a83f33`에 [국가직 나책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704)과 [지방직 B책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742)의 컴퓨터일반·정보보호론 각 20문항을 추가했다. 전체 6,834문항(공식 6,798개, 예제 36개), 이미지 820개다. 기존 6,754개 문항의 채점 원장을 유지했다.

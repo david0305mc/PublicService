@@ -1,0 +1,630 @@
+{
+  "year": 2024,
+  "examDate": "2024-03-23",
+  "answerPublished": "2024-04-01",
+  "examType": "national",
+  "examId": "national-9-2024",
+  "booklet": "가",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+  "subjectId": "computer",
+  "subjectName": "컴퓨터일반",
+  "sourceFile": "data/originals/archives/015b3a87c2e7e98056d55987a232dd553b25707e42d37ba588e07a5a2e221132/bb19d0ff0ededb2da8711fb51126bf8c66076384eae1d07198161add30c3f06c.pdf",
+  "sourceSha256": "bb19d0ff0ededb2da8711fb51126bf8c66076384eae1d07198161add30c3f06c",
+  "catalogUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+  "termsNote": "Official publicly released exam PDF archive; reuse conditions recorded separately from source collection",
+  "answerFile": "public/exams/national-2024-answers.pdf",
+  "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+  "answerPage": 3,
+  "answers": [
+    4,
+    3,
+    3,
+    4,
+    3,
+    4,
+    2,
+    2,
+    2,
+    3,
+    2,
+    1,
+    2,
+    3,
+    2,
+    1,
+    4,
+    1,
+    1,
+    4
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "pdf",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "자료 표현",
+      "summary": "접두어는 기가, 테라, 페타, 엑사 순으로 커진다.",
+      "choiceNotes": [
+        "EB가 가장 크다.",
+        "PB는 GB보다 크다.",
+        "EB와 PB가 뒤바뀌었다.",
+        "GB부터 EB까지 오름차순이다."
+      ],
+      "indexPrompt": "컴퓨터에서 사용하는 정보량의 단위를 크기가 작은 것부터 큰 것 순서대로 바르게 나열한 것은?",
+      "indexOptions": [
+        "EB, GB, PB, TB",
+        "EB, PB, GB, TB",
+        "GB, TB, EB, PB",
+        "GB, TB, PB, EB"
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "컴퓨터 구조",
+      "summary": "X OR (Y XOR Z)가 0이려면 X가 0이고 Y와 Z가 같아야 한다.",
+      "choiceNotes": [
+        "0과 1의 XOR은 1이다.",
+        "1과 0의 XOR은 1이다.",
+        "두 1의 XOR은 0이고 X도 0이다.",
+        "X만으로 출력이 1이다."
+      ],
+      "indexPrompt": "다음 논리회로도에서 출력 F가 0이 되는 입력 조합을 바르게 연결한 것은?",
+      "indexOptions": [
+        "0 0 1",
+        "0 1 0",
+        "0 1 1",
+        "1 0 0"
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "암호와 인증",
+      "summary": "RSA는 서로 대응하는 공개키와 개인키를 쓴다.",
+      "choiceNotes": [
+        "대칭 블록 암호다.",
+        "공통 비밀키를 쓴다.",
+        "비대칭 방식이다.",
+        "국내 대칭 블록 암호다."
+      ],
+      "indexPrompt": "암호화 및 복호화를 위하여 개인키와 공개키가 필요한 비대칭키 암호화 기법은?",
+      "indexOptions": [
+        "AES",
+        "DES",
+        "RSA",
+        "SEED"
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "네트워크",
+      "summary": "SLIP은 직렬 회선에서 IP 패킷을 운반하는 링크 계층 규약이다.",
+      "choiceNotes": [
+        "오류와 제어 정보를 전달한다.",
+        "멀티캐스트 그룹을 관리한다.",
+        "네트워크 계층의 대표 규약이다.",
+        "IP보다 하위에서 프레임을 구분한다."
+      ],
+      "indexPrompt": "OSI 모형의 네트워크 계층 프로토콜에 속하지 않는 것은?",
+      "indexOptions": [
+        "ICMP",
+        "IGMP",
+        "IP",
+        "SLIP"
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "소프트웨어 공학",
+      "summary": "애플리케이션 개발과 실행을 위한 플랫폼 제공은 PaaS다.",
+      "choiceNotes": [
+        "가상 서버 등 기반 시설을 제공한다.",
+        "네트워크 연결 저장소다.",
+        "테스트와 배포 환경을 제공한다.",
+        "완성된 소프트웨어를 제공한다."
+      ],
+      "indexPrompt": "클라우드 컴퓨팅 서비스에서 애플리케이션을 구축, 테스트, 설치할 수 있도록 통합환경을 제공하는 것은?",
+      "indexOptions": [
+        "IaaS",
+        "NAS",
+        "PaaS",
+        "SaaS"
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "자료 표현",
+      "summary": "7－12＝－5이다. 00000101을 반전하고 1을 더한다.",
+      "choiceNotes": [
+        "양의 4다.",
+        "양의 5다.",
+        "－11을 표현한다.",
+        "11111010에 1을 더한 값이다."
+      ],
+      "indexPrompt": "10진수 뺄셈 (7 －12)를 2의 보수를 이용하여 계산한 결과는?",
+      "indexOptions": [
+        "0000 0100",
+        "0000 0101",
+        "1111 0101",
+        "1111 1011"
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "컴퓨터 구조",
+      "summary": "RAID 1은 미러링으로 복제본을 둔다.",
+      "choiceNotes": [
+        "RAID 0은 패리티 없이 분산한다.",
+        "복제와 패리티 검사를 혼동했다.",
+        "RAID 2는 해밍 코드를 쓴다.",
+        "RAID 5는 분산 패리티를 사용한다."
+      ],
+      "indexPrompt": "RAID(Redundant Array of Inexpensive Disks) 레벨에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "RAID 레벨 0: 패리티 없이 데이터를 분산 저장한다.",
+        "RAID 레벨 1: 패리티 비트를 사용하여 오류를 검출한다.",
+        "RAID 레벨 2: 해밍 코드를 사용하여 오류 검출 및 정정이 가능하다.",
+        "RAID 레벨 5: 데이터와 함께 패리티 정보를 블록 단위로 분산 저장한다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "컴퓨터 구조",
+      "summary": "전통적인 CISC는 명령 길이가 다양하다.",
+      "choiceNotes": [
+        "복잡한 기능을 포함한다.",
+        "고정 길이는 전형적인 RISC 특성이다.",
+        "명령별 처리 차이가 단계 구성을 어렵게 한다.",
+        "해독과 제어 회로가 복잡해진다."
+      ],
+      "indexPrompt": "RISC와 비교하여 CISC의 특징으로 옳지 않은 것은?",
+      "indexOptions": [
+        "명령어의 종류가 많다.",
+        "명령어의 길이가 고정적이다.",
+        "명령어 파이프라인이 비효율적이다.",
+        "회로 구성이 복잡하다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "자료구조와 알고리즘",
+      "summary": "작으면 상한을 mid－1로, 크면 하한을 mid＋1로 바꾼다.",
+      "choiceNotes": [
+        "하한을 올려야 한다.",
+        "확인한 중간 원소를 제외한다.",
+        "양쪽 갱신 방향이 틀렸다.",
+        "상한에서 중간 원소를 제외하지 못한다."
+      ],
+      "indexPrompt": "다음 파이썬 코드는 이진 탐색을 이용하여 자연수 데이터를 탐색하는 함수이다. (가), (나)에 들어갈 내용을 바르게 연결한 것은?",
+      "indexOptions": [
+        "high = mid - 1 low = mid - 1",
+        "high = mid - 1 low = mid + 1",
+        "high = mid + 1 low = mid - 1",
+        "high = mid + 1 low = mid + 1"
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "운영체제",
+      "summary": "LRU는 1, 2, 4, 6, 7, 10번째에만 부재가 발생한다.",
+      "choiceNotes": [
+        "먼저 들어온 1이 빠져 재참조에 실패한다.",
+        "빈도가 낮은 4를 일찍 내보낸다.",
+        "최근 쓴 1과 4가 재사용된다.",
+        "자주 쓴 1도 교체 대상이 된다."
+      ],
+      "indexPrompt": "3개의 페이지 프레임으로 구성된 기억장치에서 다음과 같은 참조열 순으로 페이지가 참조될 때, 페이지 부재 발생 횟수가 가장 적은 교체 방법은?",
+      "indexOptions": [
+        "FIFO(First In First Out)",
+        "LFU(Least Frequently Used)",
+        "LRU(Least Recently Used)",
+        "MFU(Most Frequently Used)"
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "운영체제",
+      "summary": "교착의 필요조건은 비선점이다.",
+      "choiceNotes": [
+        "한 자원을 동시에 공유할 수 없다.",
+        "강제로 회수할 수 있으면 대기를 끊을 수 있다.",
+        "대기 관계가 고리를 이룬다.",
+        "보유한 채 추가 자원을 기다린다."
+      ],
+      "indexPrompt": "교착상태(deadlock)가 발생하기 위한 필요조건에 해당하지 않는 것은?",
+      "indexOptions": [
+        "상호 배제(mutual exclusion)",
+        "선점(preemption)",
+        "순환 대기(circular wait)",
+        "점유와 대기(hold and wait)"
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "운영체제",
+      "summary": "FCFS와 HRN은 실행 중인 작업의 CPU를 강제로 회수하지 않는다.",
+      "choiceNotes": [
+        "도착 순서와 응답률로 각각 선택한다.",
+        "SRT는 선점형이다.",
+        "RR은 할당량 만료 시 선점한다.",
+        "둘 다 선점형이다."
+      ],
+      "indexPrompt": "다음 CPU 스케줄링 알고리즘 중 비선점형 알고리즘만을 모두 고르면?",
+      "indexOptions": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "네트워크",
+      "summary": "트리의 상위 링크에 통신이 몰리면 병목이 생긴다.",
+      "choiceNotes": [
+        "하위 가지를 추가할 수 있다.",
+        "병목이 전혀 없다는 보장이 없다.",
+        "하위 노드별 처리가 가능하다.",
+        "중앙 장애의 영향 범위가 크다."
+      ],
+      "indexPrompt": "네트워크 접속 형태 중 트리형 토폴로지(topology)에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "네트워크의 확장이 용이하다.",
+        "병목 현상이 나타나지 않는다.",
+        "분산처리 방식을 구현할 수 있다.",
+        "중앙의 서버 컴퓨터에 장애가 발생하면 전체 네트워크에 영향을 준다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "네트워크",
+      "summary": "클래스 B의 첫 옥텟 범위는 128~191이다.",
+      "choiceNotes": [
+        "12는 A다.",
+        "111은 A다.",
+        "128은 B의 시작값이다.",
+        "222는 C다."
+      ],
+      "indexPrompt": "IPv4 주소를 클래스별로 분류했을 때, B 클래스에 해당하는 것은?",
+      "indexOptions": [
+        "12.23.34.45",
+        "111.111.11.11",
+        "128.128.128.128",
+        "222.111.222.111"
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "소프트웨어 공학",
+      "summary": "모듈 내부 자료나 제어 흐름에 직접 들어가는 내용 결합이다.",
+      "choiceNotes": [
+        "공통 영역 공유다.",
+        "내부 구현까지 의존한다.",
+        "외부 형식이나 규약을 공유한다.",
+        "필요한 값만 전달한다."
+      ],
+      "indexPrompt": "다음 설명에 해당하는 모듈의 결합도는?",
+      "indexOptions": [
+        "공통 결합도(common coupling)",
+        "내용 결합도(content coupling)",
+        "외부 결합도(external coupling)",
+        "자료 결합도(data coupling)"
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "자료구조와 알고리즘",
+      "summary": "T와 Q가 차례로 제거되어 바닥부터 S, R, P가 남는다.",
+      "choiceNotes": [
+        "세 원소의 top은 2다.",
+        "바닥과 꼭대기가 바뀌었다.",
+        "3은 다음 빈 위치다.",
+        "순서와 top 모두 틀렸다."
+      ],
+      "indexPrompt": "다음 <정보>를 이용하여 아래에 주어진 <연산>을 차례대로 수행한 후의 스택 상태는?",
+      "indexOptions": [
+        "배열 인덱스 3 top P 2 R 1 S 0",
+        "배열 인덱스 3 top S 2 R 1 P 0",
+        "배열 인덱스 top 3 P 2 R 1 S 0",
+        "배열 인덱스 top 3 S 2 R 1 P 0"
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "자료구조와 알고리즘",
+      "summary": "12, 33, 13, 55가 각각 1, 0, 2, 3을 차지한다. 23은 1에서 시작해 4에 저장된다.",
+      "choiceNotes": [
+        "12가 있다.",
+        "13이 있다.",
+        "55가 있다.",
+        "선형 조사에서 처음 만나는 빈칸이다."
+      ],
+      "indexPrompt": "다음은 전체 버킷 개수가 11개이고 버킷당 1개의 슬롯을 가지는 빈 해시 테이블이다. 입력키 12, 33, 13, 55, 23, 83, 11을 순서대로 저장하였을 때, 입력키 23이 저장된 버킷 번호는?",
+      "indexOptions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "프로그래밍 언어",
+      "summary": "self.sum()을 2로 나누고 std의 각 객체 to에서 id와 avg()를 읽는다.",
+      "choiceNotes": [
+        "인스턴스 메서드가 자동으로 바인딩된다.",
+        "클래스 자체는 학생 목록이 아니다.",
+        "sum(self)는 정의한 메서드 호출이 아니다.",
+        "클래스와 인스턴스를 혼동했다."
+      ],
+      "indexPrompt": "다음 파이썬 코드는 std 변수에 저장된 각각의 Student 객체에 대해 학생 id 및 국어, 영어 성적의 평균을 출력한다. (가) ～(다)에 들어갈 내용을 바르게 연결한 것은?",
+      "indexOptions": [
+        "self.sum() / 2 std to.id, to.avg()",
+        "self.sum() / 2 Student Student.id, Student.avg()",
+        "sum(self) / 2 std to.id, to.avg(self)",
+        "sum(self) / 2 Student Student.id, Student.avg(self)"
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "데이터베이스",
+      "summary": "2단계 로킹은 충돌 직렬 가능성을 보장해도 순환 대기가 생길 수 있다.",
+      "choiceNotes": [
+        "잠금 획득과 해제 단계를 나눈다.",
+        "공유 잠금만으로 쓰지 못한다.",
+        "일관성 없는 조회에 관한 설명이다.",
+        "연쇄 복귀에 관한 설명이다."
+      ],
+      "indexPrompt": "DBMS에서의 병행 수행 및 병행 제어에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "2단계 로킹 규약을 적용하면 트랜잭션 스케줄의 직렬 가능성을 보장할 수 있으나 교착상태가 발생할 수도 있다.",
+        "트랜잭션이 데이터에 공용 lock 연산을 수행하면 해당 데이터에 read, write 연산을 모두 수행할 수 있다.",
+        "연쇄 복귀는 하나의 트랜잭션이 여러 개의 데이터 변경 연산을 수행할 때 일관성 없는 상태의 데이터베이스에서 데이터를 가져와 연산을 수행함으로써 모순된 결과가 발생하는 것이다.",
+        "갱신 분실은 트랜잭션이 완료되기 전에 장애가 발생하여 rollback 연산을 수행하면, 이 트랜잭션이 장애 발생 전에 변경한 데이터를 가져가 변경 연산을 수행한 또 다른 트랜잭션에도 rollback 연산을 수행하여야 한다는 것이다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "프로그래밍 언어",
+      "summary": "공식 ④는 왼쪽 호출부터 계산해 3, 5, 3, 8을 출력하고 main에서 8을 다시 출력한다. C는 두 피연산자의 평가 순서를 일반적으로 보장하지 않는다.",
+      "choiceNotes": [
+        "기저 호출은 출력하지 않는다.",
+        "최종 반환값이 9가 아니다.",
+        "5와 3을 더하면 8이다.",
+        "마지막 두 8은 각각 함수와 main 출력이다."
+      ],
+      "indexPrompt": "다음 C 프로그램의 출력 결과는?",
+      "indexOptions": [
+        "1 2 3 5 7",
+        "1 3 5 7 9",
+        "3 3 5 9 9",
+        "3 5 3 8 8"
+      ]
+    }
+  ],
+  "pdfRenderScale": 3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        33,
+        303,
+        1086,
+        819
+      ],
+      "pixelSha256": "bcb410aae3f40dcf2d3b5c65f1b67d69ea1b6e813add4b9311374435c57b2d89"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        33,
+        822,
+        1086,
+        1656
+      ],
+      "pixelSha256": "6af25bf039e276a7727aff41f4536bee7c23a0ccaf2afb1369a73fa2f69aaf8a"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        33,
+        1659,
+        1086,
+        2178
+      ],
+      "pixelSha256": "1b39fac91c73662ef721e1c18466fb53084aa3cfc37ec148c3b31c06974b997a"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        33,
+        2181,
+        1086,
+        2631
+      ],
+      "pixelSha256": "f4bca2d596ac321da84a1ade32bc6835238fff6382f4a3df36da47fc9ec2334c"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        33,
+        2634,
+        1086,
+        3042
+      ],
+      "pixelSha256": "17ee804bd843b08c466b028e1413f3bda8957b368eef642bf0072830e0c1b786"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        612
+      ],
+      "pixelSha256": "d0f078f5ade0bc84d36bc8c0c4dd617991d8606354fe28acc5a555b57f89f24e"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        1098,
+        615,
+        2154,
+        1155
+      ],
+      "pixelSha256": "6ed9897416088a2c2d30c4aee1377128fa19efbacf730be2183b775123850951"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "pixels": [
+        1098,
+        1158,
+        2154,
+        1560
+      ],
+      "pixelSha256": "ad2c08b858ae5da41b20e00d7ec2192b855ab747dcf6270b57c51d2bfc77803b"
+    },
+    {
+      "number": 9,
+      "page": 1,
+      "pixels": [
+        1098,
+        1563,
+        2154,
+        3051
+      ],
+      "pixelSha256": "3e505b07b09ea5a147fbdaa216a5beaf18d71340f937b251c30cd360781ddc73"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        33,
+        144,
+        1086,
+        933
+      ],
+      "pixelSha256": "4356232bf599384be413d5957d535909d63d19d0132605c780e23ca3e6838934"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        33,
+        936,
+        1086,
+        1401
+      ],
+      "pixelSha256": "6c1d42be869d2f5fca2e7498c5b1ee476e5e2ed1990dc2a87dcfea133808fe9e"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        33,
+        1404,
+        1086,
+        2142
+      ],
+      "pixelSha256": "f45accac9278eed3f0ffe931efda50ed24adc613820cb775044ae9107b74c426"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        33,
+        2145,
+        1086,
+        2727
+      ],
+      "pixelSha256": "65bc38778be7c843ee8909370d2e5ce10f454321fcf53936d246ff3886897aae"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        33,
+        2730,
+        1086,
+        3045
+      ],
+      "pixelSha256": "ad0833d01b22da5610ff39508c9af5a79574d412d61db96243e72026b867911c"
+    },
+    {
+      "number": 15,
+      "page": 2,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        702
+      ],
+      "pixelSha256": "61ec471831fd2fee363ba96953437cf7f7a205b139ac260dc0f7d7153c2caabc"
+    },
+    {
+      "number": 16,
+      "page": 2,
+      "pixels": [
+        1098,
+        705,
+        2154,
+        3039
+      ],
+      "pixelSha256": "f74fc983fc4bc35f7afb1219988c22245298863961da674c599e0fd1d319c1dd"
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        33,
+        144,
+        1086,
+        1014
+      ],
+      "pixelSha256": "398fba265d0ba718fdb18c849307c68062fa3deca712fac5bcca72eba2e6a15e"
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        33,
+        1017,
+        1086,
+        2865
+      ],
+      "pixelSha256": "4d2efdd7ba05852665d583feac69633581bfe88eb843cf7308484302d4ccf3e3"
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        1014
+      ],
+      "pixelSha256": "8c315b58039f4ba88a784b92ef2b548da4587c76dd13ab9fc519dd7c961d09ef"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        1098,
+        1017,
+        2154,
+        2583
+      ],
+      "pixelSha256": "d6f73cdf4a098b1bde9d84e00e30c69466d1f888f94490bcc06ba40e9dd53800"
+    }
+  ]
+}

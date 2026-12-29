@@ -1,0 +1,663 @@
+{
+  "year": 2024,
+  "examDate": "2024-03-23",
+  "answerPublished": "2024-04-01",
+  "examType": "national",
+  "examId": "national-9-2024",
+  "booklet": "가",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+  "subjectId": "security",
+  "subjectName": "정보보호론",
+  "sourceFile": "data/originals/archives/015b3a87c2e7e98056d55987a232dd553b25707e42d37ba588e07a5a2e221132/31b21256312cbf13e4c54d154e47e154e926fe7a941c588f9c312efb9b4fd76f.pdf",
+  "sourceSha256": "31b21256312cbf13e4c54d154e47e154e926fe7a941c588f9c312efb9b4fd76f",
+  "catalogUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+  "termsNote": "Official publicly released exam PDF archive; reuse conditions recorded separately from source collection",
+  "answerFile": "public/exams/national-2024-answers.pdf",
+  "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+  "answerPage": 3,
+  "answers": [
+    1,
+    4,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    4,
+    3,
+    2,
+    2,
+    4,
+    4,
+    1,
+    1,
+    2,
+    1,
+    1,
+    3
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "pdf",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "암호와 인증",
+      "summary": "송신자 A가 자신의 개인키로 서명한다.",
+      "choiceNotes": [
+        "A만 관리하는 서명키다.",
+        "A의 서명을 검증한다.",
+        "B가 서명할 때 사용한다.",
+        "B에게 보낼 자료의 암호화에 쓸 수 있다."
+      ],
+      "indexPrompt": "사용자 A가 사용자 B에게 보낼 메시지에 대한 전자서명을 생성하는 데 필요한 키는?",
+      "indexOptions": [
+        "사용자 A의 개인키",
+        "사용자 A의 공개키",
+        "사용자 B의 개인키",
+        "사용자 B의 공개키"
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "시스템 보안",
+      "summary": "메시지 존재 자체를 감추는 기술은 스테가노그래피다.",
+      "choiceNotes": [
+        "입력에 대한 프로그램 동작을 시험한다.",
+        "대상의 상태를 점검한다.",
+        "정보의 내용을 보호한다.",
+        "매체에 정보를 숨기는 기술이다."
+      ],
+      "indexPrompt": "원본 파일에 숨기고자 하는 정보를 삽입하고 숨겨진 정보의 존재 여부를 알기 어렵게 하는 기술은?",
+      "indexOptions": [
+        "퍼징(Fuzzing)",
+        "스캐닝(Scanning)",
+        "크립토그래피(Cryptography)",
+        "스테가노그래피(Steganography)"
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "정보보호 관리",
+      "summary": "신뢰와 심리를 이용하는 사회공학이다.",
+      "choiceNotes": [
+        "기존 통신의 반복과 관련된다.",
+        "후보의 반복 시도와 관련된다.",
+        "상대 신원 확인이 중요하다.",
+        "통신 중개 상황과 구별된다."
+      ],
+      "indexPrompt": "다음에서 설명하는 공격 방법은?",
+      "indexOptions": [
+        "재전송 공격(Replay Attack)",
+        "무차별 대입 공격(Brute-Force Attack)",
+        "사회공학 공격(Social Engineering Attack)",
+        "중간자 공격(Man-in-the-Middle Attack)"
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "암호와 인증",
+      "summary": "ECB는 같은 키와 같은 입력에 같은 출력을 낸다.",
+      "choiceNotes": [
+        "블록 독립성이 안전성을 보장하지 않는다.",
+        "각 블록에 동일한 변환을 적용한다.",
+        "연결 영향의 방향이 반대다.",
+        "CBC 암호화에는 직전 결과가 필요하다."
+      ],
+      "indexPrompt": "블록 암호의 운영 모드 중 ECB 모드와 CBC 모드에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "ECB 모드는 블록의 변화가 다른 블록에 영향을 주지 않아 안전 하다.",
+        "ECB 모드는 암호화할 때, 같은 데이터 블록에 대해 같은 암호문 블록을 생성한다.",
+        "CBC 모드는 블록의 변화가 이전 블록에 영향을 주므로 패턴을 추적하기 어렵다.",
+        "CBC 모드는 암호화할 때, 이전 블록의 결과가 필요하지 않다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "정보보호 관리",
+      "summary": "보안의 세 요소는 기밀성·무결성·가용성이다.",
+      "choiceNotes": [
+        "변경으로부터 보호한다.",
+        "확장성은 규모 증가에 대한 대응 능력이다.",
+        "필요할 때 이용하게 한다.",
+        "인가된 대상만 읽게 한다."
+      ],
+      "indexPrompt": "컴퓨터 보안의 3요소가 아닌 것은?",
+      "indexOptions": [
+        "무결성(Integrity)",
+        "확장성(Scalability)",
+        "가용성(Availability)",
+        "기밀성(Confidentiality)"
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "네트워크 보안",
+      "summary": "같은 망에서 IP와 MAC의 대응이 잘못된 상황은 ARP 스푸핑이다.",
+      "choiceNotes": [
+        "연결 가용성 문제다.",
+        "이름 해석에 관련된다.",
+        "주소 대응 정보의 신뢰 문제다.",
+        "라우팅 경로와 관련된다."
+      ],
+      "indexPrompt": "로컬에서 통신하고 있는 서버와 클라이언트의 IP 주소에 대한 MAC 주소를 공격자의 MAC 주소로 속여, 클라이언트와 서버 간에 이동하는 패킷이 공격자로 전송되도록 하는 공격 기법은?",
+      "indexOptions": [
+        "SYN 플러딩",
+        "DNS 스푸핑",
+        "ARP 스푸핑",
+        "ICMP 리다이렉트 공격"
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "네트워크 보안",
+      "summary": "PSK에 기반한 PMK에서 PTK를 얻고 TK를 그 일부로 쓴다.",
+      "choiceNotes": [
+        "TK와 PTK가 뒤바뀌었다.",
+        "마스터 키에서 임시 키로 이어진다.",
+        "PMK가 먼저다.",
+        "PTK가 PMK에 의존한다."
+      ],
+      "indexPrompt": "IEEE 802.11i 키 관리의 쌍별 키 계층을 바르게 나열한 것은?",
+      "indexOptions": [
+        "PMK TK PTK",
+        "PMK PTK TK",
+        "PTK TK PMK",
+        "PTK PMK TK"
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "정보보호 관리",
+      "summary": "공통평가기준에서 개발은 보증 요구사항에 속한다.",
+      "choiceNotes": [
+        "설계와 구현에 관한 증거를 다룬다.",
+        "암호 지원은 기능 요구사항이다.",
+        "식별과 인증은 기능이다.",
+        "사용자 데이터 보호도 기능이다."
+      ],
+      "indexPrompt": "CC(Common Criteria)의 보증 요구사항(Assurance Requirements)에 해당하는 것은?",
+      "indexOptions": [
+        "개발",
+        "암호 지원",
+        "식별과 인증",
+        "사용자 데이터 보호"
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "시스템 보안",
+      "summary": "passwd의 마지막 필드는 로그인 셸 경로다.",
+      "choiceNotes": [
+        "root는 로그인 이름이다.",
+        "첫 0은 사용자 번호다.",
+        "/root는 홈 디렉터리다.",
+        "/bin/bash는 셸 실행 파일이다."
+      ],
+      "indexPrompt": "다음 /etc/passwd 파일 내용에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "㉠은 사용자 ID이다.",
+        "㉡은 UID 정보이다.",
+        "㉢은 사용자 홈 디렉터리 경로이다.",
+        "㉣은 패스워드가 암호화되어 /bin/bash 경로에 저장되어 있음을 의미한다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "접근 통제",
+      "summary": "디렉터리 기본 777에서 027에 해당하는 비트를 지우면 750이다.",
+      "choiceNotes": [
+        "소유자의 실행 비트가 빠졌다.",
+        "기타 사용자에게 권한이 남았다.",
+        "소유자 rwx, 그룹 r-x, 기타 ---다.",
+        "소유자와 기타 권한이 뒤바뀌었다."
+      ],
+      "indexPrompt": "리눅스에서 설정된 umask 값이 027일 때, 생성된 디렉터리의 기본 접근 권한으로 옳은 것은?",
+      "indexOptions": [
+        "drw-r-----",
+        "d---r--rw-",
+        "drwxr-x---",
+        "d---r-xrwx"
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "프로그래밍 언어",
+      "summary": "저수준 표현을 고수준 코드로 변환하는 도구는 디컴파일러다.",
+      "choiceNotes": [
+        "실행 상태를 관찰한다.",
+        "고수준 표현의 복원을 목적으로 한다.",
+        "프로그램을 묶거나 압축한다.",
+        "어셈블리어를 기계어로 번역한다."
+      ],
+      "indexPrompt": "역공학을 위해 로우레벨 언어에서 하이레벨 언어로 변환할 목적을 가진 도구는?",
+      "indexOptions": [
+        "디버거(Debugger)",
+        "디컴파일러(Decompiler)",
+        "패커(Packer)",
+        "어셈블러(Assembler)"
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "정보보호 관리",
+      "summary": "델파이와 시나리오 등은 문제에서 정성적 평가로 분류한다.",
+      "choiceNotes": [
+        "금액 산정이 어려울 때 유용하다.",
+        "열거한 방법의 분류가 틀렸다.",
+        "판단 기준에 따라 편차가 생긴다.",
+        "연간 기대 손실은 건당 손실과 연간 빈도의 곱이다."
+      ],
+      "indexPrompt": "위험 평가 방법에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "정성적 위험 평가는 자산에 대한 화폐가치 식별이 어려운 경우 이용한다.",
+        "정량적 분석법에는 델파이법, 시나리오법, 순위결정법, 브레인 스토밍 등이 있다.",
+        "정성적 분석법은 위험 평가 과정과 측정기준이 주관적이어서 사람에 따라 결과가 달라질 수 있다.",
+        "정량적 위험 평가 방법에 의하면 연간 기대 손실은 위협이 성공했을 경우의 예상 손실액에 그 위협의 연간 발생률을 곱한 값이다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "정보보호 법규",
+      "summary": "제30조는 보호책임자나 보호업무 및 고충 처리 부서의 연락처를 요구한다.",
+      "choiceNotes": [
+        "처리 목적을 명시한다.",
+        "처리·보유 기간을 알린다.",
+        "권리 행사 방법을 포함한다.",
+        "일반 처리자나 활용 부서로 바꿔 썼다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "개인정보 보호법",
+          "article": "003000",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=003000&efYd=20240323&mode=11",
+          "asOf": "2024-03-23",
+          "observedEffectiveDate": "2023-09-15",
+          "sha256": "66ed08dea491b89019d9843b626c927c34b4c711a115ab2e32436f1f9c74a8b5",
+          "rawFile": "data/staging/law-review/66ed08dea491b89019d9843b626c927c34b4c711a115ab2e32436f1f9c74a8b5.html"
+        }
+      ],
+      "indexPrompt": "개인정보 보호법 제30조(개인정보 처리방침의 수립 및 공개)에 따라 개인정보처리자가 정해야 하는 ‘개인정보 처리방침’에 포함되는 사항이 아닌 것은?",
+      "indexOptions": [
+        "개인정보의 처리 목적",
+        "개인정보의 처리 및 보유 기간",
+        "정보주체와 법정대리인의 권리ㆍ의무 및 그 행사방법에 관한 사항",
+        "개인정보처리자의 성명 또는 개인정보를 활용하는 부서의 명칭과 전화번호 등 연락처"
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "정보보호 법규",
+      "summary": "제4조 제6호는 자동화된 결정을 거부하거나 설명 등을 요구할 권리다.",
+      "choiceNotes": [
+        "제1호에 해당한다.",
+        "제4호에 해당한다.",
+        "제5호의 피해 구제권이다.",
+        "승인과 회복으로 바꾸면 조문과 다르다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "개인정보 보호법",
+          "article": "000400",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000400&efYd=20240323&mode=11",
+          "asOf": "2024-03-23",
+          "observedEffectiveDate": "2023-09-15",
+          "sha256": "b98b48eccb8a64f90e22fff25d69637dd342a7f8a56e5fc1fc2df79cc706321d",
+          "rawFile": "data/staging/law-review/b98b48eccb8a64f90e22fff25d69637dd342a7f8a56e5fc1fc2df79cc706321d.html"
+        }
+      ],
+      "indexPrompt": "개인정보 보호법 제4조(정보주체의 권리)에 따른 정보주체의 권리가 아닌 것은?",
+      "indexOptions": [
+        "개인정보의 처리에 관한 정보를 제공받을 권리",
+        "개인정보의 처리 정지, 정정ㆍ삭제 및 파기를 요구할 권리",
+        "개인정보의 처리로 인하여 발생한 피해를 신속하고 공정한 절차에 따라 구제받을 권리",
+        "완전히 자동화된 개인정보 처리에 따른 결정을 승인하거나 그에 대한 회복 등을 요구할 권리"
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "정보보호 관리",
+      "summary": "증거의 인계와 보관 이력을 추적하는 연계 보관성이다.",
+      "choiceNotes": [
+        "전 과정의 관리자를 기록한다.",
+        "적법한 수집과 관련된다.",
+        "같은 절차로 결과가 반복되는 성질이다.",
+        "증거가 변경되지 않았음을 뜻한다."
+      ],
+      "indexPrompt": "증거물의 “획득→이송→분석→보관→법정 제출” 과정에 대한 추적성을 보장하기 위하여 준수해야 하는 원칙은?",
+      "indexOptions": [
+        "연계 보관성의 원칙",
+        "정당성의 원칙",
+        "재현의 원칙",
+        "무결성의 원칙"
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "암호와 인증",
+      "summary": "AES의 128비트 키는 10라운드다.",
+      "choiceNotes": [
+        "초기 키 덧셈은 별도로 센다.",
+        "192비트 키일 때다.",
+        "256비트 키일 때다.",
+        "128비트를 바이트로 환산한 값이다."
+      ],
+      "indexPrompt": "128비트 키를 이용한 AES 알고리즘 연산 수행에 필요한 내부 라운드 수는?",
+      "indexOptions": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "네트워크 보안",
+      "summary": "제시된 SSL의 단편화와 보호 처리는 레코드 계층의 기능이다.",
+      "choiceNotes": [
+        "경고를 전달한다.",
+        "데이터 단위를 구성하고 보호한다.",
+        "인증과 보안 매개변수를 협의한다.",
+        "협의한 암호 상태로 전환한다."
+      ],
+      "indexPrompt": "SSL에서 기밀성과 메시지 무결성을 제공하기 위해 단편화, 압축, MAC 첨부, 암호화를 수행하는 프로토콜은?",
+      "indexOptions": [
+        "경고 프로토콜",
+        "레코드 프로토콜",
+        "핸드셰이크 프로토콜",
+        "암호 명세 변경 프로토콜"
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "정보보호 법규",
+      "summary": "정보통신망법 제45조 제3항 제5호는 연결기기 등에 대한 기술적 보호조치를 규정한다.",
+      "choiceNotes": [
+        "물리적 조치로 바꾸었다.",
+        "제2호의 정보 변경·유출 방지다.",
+        "제3호의 지속적 이용 보장이다.",
+        "제4호의 관리적 보호조치다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
+          "article": "004500",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EB%A7%9D%20%EC%9D%B4%EC%9A%A9%EC%B4%89%EC%A7%84%20%EB%B0%8F%20%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0&joNo=004500&efYd=20240323&mode=11",
+          "asOf": "2024-03-23",
+          "observedEffectiveDate": "2023-07-04",
+          "sha256": "68be30aa5b1ca611dfc3b1a6e714ce5b9d202a798b21885d221c4e00601d4888",
+          "rawFile": "data/staging/law-review/68be30aa5b1ca611dfc3b1a6e714ce5b9d202a798b21885d221c4e00601d4888.html"
+        }
+      ],
+      "indexPrompt": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 제45조(정보 통신망의 안정성 확보 등)에서 정보보호지침에 포함되어야 하는 사항으로 명시적으로 규정한 것이 아닌 것은?",
+      "indexOptions": [
+        "정보통신망연결기기등의 정보보호를 위한 물리적 보호조치",
+        "정보의 불법 유출⋅위조⋅변조⋅삭제 등을 방지하기 위한 기술적 보호조치",
+        "정보통신망의 지속적인 이용이 가능한 상태를 확보하기 위한 기술적⋅물리적 보호조치",
+        "정보통신망의 안정 및 정보보호를 위한 인력⋅조직⋅경비의 확보 및 관련 계획수립 등 관리적 보호조치"
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "정보보호 관리",
+      "summary": "자산 식별, 흐름 분석, 위험 평가와 대책 선정은 위험 관리 과정이다.",
+      "choiceNotes": [
+        "위험에 따른 이행계획까지 포함한다.",
+        "운영은 계획을 실제 실행하는 단계다.",
+        "기반 마련은 범위와 조직 설정 등이다.",
+        "점검과 개선은 이행 후 검토다."
+      ],
+      "indexPrompt": "다음에서 설명하는 ISMS-P의 단계는?",
+      "indexOptions": [
+        "위험 관리",
+        "관리체계 운영",
+        "관리체계 기반 마련",
+        "관리체계 점검 및 개선"
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "시스템 보안",
+      "summary": "디지털 콘텐츠의 이용과 복제 권한을 관리하는 DRM이다.",
+      "choiceNotes": [
+        "메일 등 통신을 보호한다.",
+        "침입 탐지 체계다.",
+        "저작물 이용 조건을 통제한다.",
+        "개인정보 관리체계다."
+      ],
+      "indexPrompt": "디지털 콘텐츠의 불법 복제와 유포를 막고 저작권 보유자의 이익과 권리를 보호해 주는 기술은?",
+      "indexOptions": [
+        "PGP(Pretty Good Privacy)",
+        "IDS(Intrusion Detection System)",
+        "DRM(Digital Rights Management)",
+        "PIMS(Personal Information Management System)"
+      ]
+    }
+  ],
+  "pdfRenderScale": 3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        33,
+        303,
+        1086,
+        786
+      ],
+      "pixelSha256": "1096c9125b9f1418d0a4e2ca58955603b5c8b22db4ea64e10283d92811e07c09"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        33,
+        789,
+        1086,
+        1272
+      ],
+      "pixelSha256": "c5a8c7fd9135594061081cd6fb75aa804f4a494ec3f52fd8b55f6019af6c87e7"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        33,
+        1275,
+        1086,
+        1998
+      ],
+      "pixelSha256": "41ed3069a22a84516d363d226b1e1240cbb605963465dd74af524b03694e2349"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        33,
+        2001,
+        1086,
+        2691
+      ],
+      "pixelSha256": "4380c4c344990c333d77a3ae371a3e92848b761dc4752853e6f149d13c22a7be"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        33,
+        2694,
+        1086,
+        3054
+      ],
+      "pixelSha256": "6bee2beb4f5e810894015026d12fccd7acd03e91a88562585d07187110cbfb70"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        675
+      ],
+      "pixelSha256": "5ae59c3cabda1550f9245ed50542dd63cb55f1722379684c62994dbb2eaefa9c"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        1098,
+        678,
+        2154,
+        1527
+      ],
+      "pixelSha256": "75ca1edf977c976e342274a5fa433272d9afd2952dc41a8f27f34cc151c73100"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "pixels": [
+        1098,
+        1530,
+        2154,
+        1995
+      ],
+      "pixelSha256": "f707c5abeeb226cbd0f1683acafae6a5d132c71a20951644a1e5bb444d266395"
+    },
+    {
+      "number": 9,
+      "page": 1,
+      "pixels": [
+        1098,
+        1998,
+        2154,
+        2634
+      ],
+      "pixelSha256": "37de641d92d8ffa7cc371773ccea1c8b8f3ed05e5f6cfcca9169f538a145ce03"
+    },
+    {
+      "number": 10,
+      "page": 1,
+      "pixels": [
+        1098,
+        2637,
+        2154,
+        3054
+      ],
+      "pixelSha256": "505f270a1ad1babfcbe66b681e14275f1800b33f2f0d9209aeef9f4f6981f639"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        33,
+        144,
+        1086,
+        636
+      ],
+      "pixelSha256": "21e1cdedec8c04071591219742f2db217bab04b9cacdb15b0c849cf1278ffe56"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        33,
+        639,
+        1086,
+        1341
+      ],
+      "pixelSha256": "2eac775c1828f171812200477ce38cea5133bf0cd31457a8f6680ca2f3cf42d7"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        33,
+        1344,
+        1086,
+        1977
+      ],
+      "pixelSha256": "60af1196e2176617692ea01ed56ba39115f5c1022df1737a49e5fe512744166d"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        33,
+        1980,
+        1086,
+        2613
+      ],
+      "pixelSha256": "495dbe456c265bb320a43d2777b875446f21d6da7089ba3c863e1ff24d683c25"
+    },
+    {
+      "number": 15,
+      "page": 2,
+      "pixels": [
+        33,
+        2616,
+        1086,
+        3051
+      ],
+      "pixelSha256": "3a4e225b97ea70dadf0f2c91220e081969cb0bb5291d369379179dc7341983cc"
+    },
+    {
+      "number": 16,
+      "page": 2,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        471
+      ],
+      "pixelSha256": "d6e206433ad183c94fbceadb25683c23a919a60baac3c6d6bb86c8eb42602269"
+    },
+    {
+      "number": 17,
+      "page": 2,
+      "pixels": [
+        1098,
+        474,
+        2154,
+        930
+      ],
+      "pixelSha256": "cc900a4fb40ce54a6581b32e1be73b05a96e5f38165920959837d4b8240b9a6e"
+    },
+    {
+      "number": 18,
+      "page": 2,
+      "pixels": [
+        1098,
+        933,
+        2154,
+        1656
+      ],
+      "pixelSha256": "7c00a49ed51270601868cfa0156e449671b6a29a04269c5f8282be1d9a001d3a"
+    },
+    {
+      "number": 19,
+      "page": 2,
+      "pixels": [
+        1098,
+        1659,
+        2154,
+        2610
+      ],
+      "pixelSha256": "ef20b499412ad9092aeb5e2c78ab37db13ff7b16de9c757c16fec69a16081b3e"
+    },
+    {
+      "number": 20,
+      "page": 2,
+      "pixels": [
+        1098,
+        2613,
+        2154,
+        3024
+      ],
+      "pixelSha256": "fa3a483bebdbb98a0fd2a67466e9c872a8f22ebd93b39e1c88a9b9f42f99e90b"
+    }
+  ]
+}

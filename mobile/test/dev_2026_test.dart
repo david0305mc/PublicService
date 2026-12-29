@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  for (final year in [2026, 2025]) {
+  for (final year in [2026, 2025, 2024]) {
     test(
       '$year national and local papers restore all 80 graded answers',
       () async {
@@ -33,6 +33,7 @@ void main() {
             {
               2026: ['가', 'D'],
               2025: ['나', 'B'],
+              2024: ['가', 'C'],
             }[year]![p.questions.first.id.contains('-local-') ? 1 : 0],
           );
           await c.openPaper(p);
@@ -104,6 +105,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     for (final id in [
+      '2024-local-computer-09',
+      '2024-national-computer-16',
       '2025-local-computer-20',
       '2025-national-computer-10',
       'national-security-14',
@@ -133,7 +136,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.byType(Image),
-        findsNWidgets(id.endsWith('computer-20') ? 4 : 1),
+        findsNWidgets(
+          id.endsWith('computer-09')
+              ? 5
+              : id.endsWith('computer-20')
+              ? 4
+              : 1,
+        ),
       );
       expect(
         q.body.contains('paper-choices'),

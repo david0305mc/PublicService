@@ -29,6 +29,7 @@ def validate(r):
     exam, subject = r['examType'], r['subjectId']
     expected = {
         2026: [('가', '04-04', '04-13'), ('D', '06-20', '06-29')],
+        2024: [('가', '03-23', '04-01'), ('C', '06-22', '07-01')],
         2025: [('나', '04-05', '04-14'), ('B', '06-21', '06-30')],
     }[y][exam == 'local']
     if (r['booklet'], r['examDate'], r['answerPublished']) != (expected[0], f'{y}-{expected[1]}', f'{y}-{expected[2]}') or r['examId'] != f'{exam}-9-{y}':
@@ -65,6 +66,9 @@ def validate(r):
 
 
 def equation(script):
+    if 'THETA' in script:
+        return {'THETA(n)': 'Θ(n)', 'THETA (n^2})': 'Θ(n²)',
+                'THETA(logn)': 'Θ(log n)', 'THETA(n {rm log}n)': 'Θ(n log n)'}[script.strip()]
     value = script.strip().replace('`', '').replace('OPLUS', '⊕')
     value = re.sub(r' _\{([^}]+)\}', lambda m: {
         '1': '₁', 'K': 'ₖ', 'i': 'ᵢ', 'i-1': 'ᵢ₋₁', 'j': 'ⱼ', 'N': '₍N₎'
@@ -159,7 +163,9 @@ def hwpx_paper(r, name):
     folder = "images/{examType}/{year}/{subjectId}/".format(**r)
     draft = extract_hwpx(ROOT/r['sourceFile'], ROOT)
     verified(r['stagingFile'], r['stagingSha256'])
-    assert draft == read(r['stagingFile']) and not draft['issues']
+    queue = folder == 'images/local/2024/computer/'
+    expected = ['option-boundary-review-required:9'] if queue else []
+    assert draft == read(r['stagingFile']) and draft['issues'] == expected
     assert [q['number'] for q in draft['questions']] == NUMBERS
     styles = {}
     for xml in draft['charStylesXml']:
@@ -193,6 +199,7 @@ def hwpx_paper(r, name):
         figures.extend(native_graphs(r, folder))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['alt'] = {
+        'images/local/2024/computer/': '선형 큐',
         'images/national/2026/security/': '블록 암호 복호화 원본 그림',
         'images/national/2025/computer/': '소켓 호출 순서',
         'images/local/2025/computer/': '중위 순회 이진 트리',
@@ -202,12 +209,24 @@ def hwpx_paper(r, name):
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
         prompt = blocks(q['promptBlocks'], f'{n}.', paths, styles)
-        assert [o['number'] for o in q['options']] == [1,2,3,4]
-        options = [blocks(o['blocks'], mark, None, styles) for o, mark in zip(q['options'], '①②③④')]
+        printed = queue and n == 9
+        if printed:
+            # All four circled labels are already printed inside the TIFFs.
+            images = [t for line in prompt for t in line if t['type']=='image']
+            assert not q['options'] and len(images) == 5
+            assert [t['path'] for t in images] == [paths[f'BinData/image{i}.tif'] for i in range(2,7)]
+            for label, token in zip(['초기', *'①②③④'], images):
+                token['alt'] = label+' 선형 큐'
+            options = [[[dict(type='text', text=m)]] for m in '①②③④']
+        else:
+            assert [o['number'] for o in q['options']] == [1,2,3,4]
+            options = [blocks(o['blocks'], mark, None, styles) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
         rows.append(civil.make_record(r, name, n, s, plain(prompt), list(map(plain, options)),
                                       prompt, options, media, set()))
+        if printed:
+            rows[-1]['original']['includesChoices'] = True
     return rows, figures
 
 
