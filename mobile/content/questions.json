@@ -526116,6 +526116,2388 @@
           "url": "https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1755-0-200605-I%21%21PDF-E.pdf"
         }
       ]
+    },
+    {
+      "id": "official-2026-local-health-01",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "정부의 보건의료 역할",
+      "prompt": "다음에 해당하는 보건의료분야에서의 정부 역할은? ○진료비 심사평가 ○의료인 면허제도 관리 ○병원표준화 제도 운영",
+      "options": [
+        "규제자",
+        "보험자",
+        "정보제공자",
+        "재정지원자"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/0a3aec3d063fd2fba72e4320c854b10ac8e741f790325c091b4b8b8b6b478813.webp",
+              "alt": "2026 지방직 보건행정 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "규제자"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "보험자"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정보제공자"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "재정지원자"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/0a3aec3d063fd2fba72e4320c854b10ac8e741f790325c091b4b8b8b6b478813.webp",
+          "alt": "2026 지방직 보건행정 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음에 해당하는 보건의료분야에서의 정부 역할은? ○진료비 심사평가 ○의료인 면허제도 관리 ○병원표준화 제도 운영\n①규제자\n②보험자\n③정보제공자\n④재정지원자",
+      "answer": 0,
+      "explanation": "면허 기준을 세우고 진료비와 의료기관 운영을 심사하는 공통점은 기준 준수 여부를 관리한다는 데 있다.",
+      "choiceNotes": [
+        "면허와 심사·표준화는 공급자의 행위를 일정 기준에 맞추는 규제 기능이다.",
+        "보험자는 가입자의 위험을 모아 보험급여를 관리하는 주체다.",
+        "정보제공자는 국민이 선택할 수 있도록 자료를 알리는 기능에 초점을 둔다.",
+        "재정지원자는 보조금 등으로 비용을 지원한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-02",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "지역보건 기획",
+      "prompt": "PATCH(Planned Approach to Community Health) 모형 기획과정을 순서대로 바르게 나열한 것은? (가) 자료 수집과 분석 (나) 중재의 선택과 실행 (다) 지역사회 자원의 조직화 (라) 우선순위 결정 (마) 평가",
+      "options": [
+        "(가) →(나) →(다) →(라) →(마)",
+        "(나) →(라) →(가) →(마) →(다)",
+        "(다) →(가) →(라) →(나) →(마)",
+        "(다) →(라) →(가) →(마) →(나)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/becb9797c4e694b9c8090e7af50cc73a265918b948c0760d874cbeb56a66609b.webp",
+              "alt": "2026 지방직 보건행정 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(가) →(나) →(다) →(라) →(마)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(나) →(라) →(가) →(마) →(다)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(다) →(가) →(라) →(나) →(마)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(다) →(라) →(가) →(마) →(나)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/becb9797c4e694b9c8090e7af50cc73a265918b948c0760d874cbeb56a66609b.webp",
+          "alt": "2026 지방직 보건행정 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "PATCH(Planned Approach to Community Health) 모형 기획과정을 순서대로 바르게 나열한 것은? (가) 자료 수집과 분석 (나) 중재의 선택과 실행 (다) 지역사회 자원의 조직화 (라) 우선순위 결정 (마) 평가\n①(가) →(나) →(다) →(라) →(마)\n②(나) →(라) →(가) →(마) →(다)\n③(다) →(가) →(라) →(나) →(마)\n④(다) →(라) →(가) →(마) →(나)",
+      "answer": 2,
+      "explanation": "PATCH는 주민과 자원을 조직한 뒤 자료를 바탕으로 문제를 고르고 중재를 실행해 평가한다.",
+      "choiceNotes": [
+        "조직화가 중재 실행 뒤에 있고 평가 뒤에 우선순위를 정한다는 순서가 잘못됐다.",
+        "자료도 모으기 전에 중재를 실행할 수 없고 지역사회 조직화도 앞에 와야 한다.",
+        "지역사회 조직화, 자료 수집·분석, 우선순위 결정, 중재 선택·실행, 평가 순이다.",
+        "문제의 규모를 파악할 자료 분석이 우선순위 결정보다 앞서야 하며 중재 후에 평가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-03",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "직장 내 교육훈련",
+      "prompt": "직장 내 교육훈련(On the Job Training, OJT)에 대한 설명으로 옳은 것은?",
+      "options": [
+        "실제 업무 수행과 연계된 교육훈련이 가능하다.",
+        "교육훈련의 성과는 상사의 개인적 능력과 무관하다.",
+        "교육시설 확보 및 강사 초빙에 많은 비용이 필요하다.",
+        "다수의 인원을 대상으로 한번에 직무 관련 지식을 전달하기 쉽다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/a9f03320a1cbe4116199be1c265393fb32793b019d43c418011990f0ca4dc6b8.webp",
+              "alt": "2026 지방직 보건행정 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "실제 업무 수행과 연계된 교육훈련이 가능하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "교육훈련의 성과는 상사의 개인적 능력과 무관하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "교육시설 확보 및 강사 초빙에 많은 비용이 필요하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "다수의 인원을 대상으로 한번에 직무 관련 지식을 전달하기 쉽다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/a9f03320a1cbe4116199be1c265393fb32793b019d43c418011990f0ca4dc6b8.webp",
+          "alt": "2026 지방직 보건행정 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직장 내 교육훈련(On the Job Training, OJT)에 대한 설명으로 옳은 것은?\n①실제 업무 수행과 연계된 교육훈련이 가능하다.\n②교육훈련의 성과는 상사의 개인적 능력과 무관하다.\n③교육시설 확보 및 강사 초빙에 많은 비용이 필요하다.\n④다수의 인원을 대상으로 한번에 직무 관련 지식을 전달하기 쉽다.",
+      "answer": 0,
+      "explanation": "OJT는 실제 근무 현장에서 업무를 수행하며 상급자나 숙련자의 지도를 받는 방식이다.",
+      "choiceNotes": [
+        "배운 내용을 현장 작업에 곧바로 연결해 실습할 수 있다.",
+        "지도자의 숙련도와 설명 능력이 교육 성과에 영향을 준다.",
+        "기존 현장과 인력을 활용해 별도 시설과 외부 강사 비용 부담이 비교적 작다.",
+        "일대일 지도가 중심이어서 대규모 일괄 전달에는 집합교육이 더 적합하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-04",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "국민연금기금 운용",
+      "prompt": "우리나라 ｢국민연금기금 운용지침｣상 기금 운용 원칙으로 옳지 않은 것은?",
+      "options": [
+        "공공성",
+        "형평성",
+        "안정성",
+        "수익성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/9da3a200a5072bc6ef80465a30428c4768ff8878189d774ba45ce3d262c13b48.webp",
+              "alt": "2026 지방직 보건행정 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "공공성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "형평성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "안정성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "수익성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/9da3a200a5072bc6ef80465a30428c4768ff8878189d774ba45ce3d262c13b48.webp",
+          "alt": "2026 지방직 보건행정 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "우리나라 ｢국민연금기금 운용지침｣상 기금 운용 원칙으로 옳지 않은 것은?\n①공공성\n②형평성\n③안정성\n④수익성",
+      "answer": 1,
+      "explanation": "기금운용본부가 제시하는 여섯 원칙은 수익성·안정성·공공성·유동성·지속 가능성·운용 독립성이다.",
+      "choiceNotes": [
+        "공공성은 기금이 국가경제와 금융시장에 미치는 영향을 고려하는 원칙이다.",
+        "형평성은 제도 설계에서 고려할 수 있는 가치이나 이 운용지침의 여섯 원칙에는 없다.",
+        "안정성은 수익률 변동과 손실 위험을 허용 범위 안에서 관리한다는 뜻이다.",
+        "수익성은 장기 재정 안정에 필요한 수익을 추구하는 원칙이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://fund.nps.or.kr/oprtplcy/oprtcrtr/getOHEC0001M0.do",
+          "label": "검토 근거"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-05",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "보건사업 평가",
+      "prompt": "지역사회 보건사업에 투입되는 인력, 장비, 시설 등의 적절성을 판단하기 위한 평가는?",
+      "options": [
+        "구조평가",
+        "과정평가",
+        "결과평가",
+        "영향평가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/a615bf9ed7d4221c764f84a478a944593a88513b83f089e30cd9749a7f0c5499.webp",
+              "alt": "2026 지방직 보건행정 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "구조평가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "과정평가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "결과평가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "영향평가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/a615bf9ed7d4221c764f84a478a944593a88513b83f089e30cd9749a7f0c5499.webp",
+          "alt": "2026 지방직 보건행정 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "지역사회 보건사업에 투입되는 인력, 장비, 시설 등의 적절성을 판단하기 위한 평가는?\n①구조평가\n②과정평가\n③결과평가\n④영향평가",
+      "answer": 0,
+      "explanation": "사업을 시작할 여건과 투입 자원이 충분한지를 묻고 있다.",
+      "choiceNotes": [
+        "구조평가는 인력의 수와 자격, 시설과 장비의 적절성을 살핀다.",
+        "과정평가는 계획된 활동이 실제로 어떻게 수행됐는지 확인한다.",
+        "결과평가는 사업 이후 건강 수준 등 최종 성과의 변화를 살핀다.",
+        "영향평가는 중재로 지식이나 행동 등의 변화가 나타났는지 파악한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.ahrq.gov/talkingquality/measures/types.html",
+          "label": "검토 근거"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-06",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "보건정책 참여자",
+      "prompt": "보건정책과정의 공식적 참여자에 해당하지 않는 것은?",
+      "options": [
+        "국회",
+        "지방의회",
+        "언론기관",
+        "행정기관"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/7f86bfe4a51ca4d772332b3012b955486bf57d67acbb87ed4fcf536422a65cc5.webp",
+              "alt": "2026 지방직 보건행정 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "국회"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지방의회"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "언론기관"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "행정기관"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/7f86bfe4a51ca4d772332b3012b955486bf57d67acbb87ed4fcf536422a65cc5.webp",
+          "alt": "2026 지방직 보건행정 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "보건정책과정의 공식적 참여자에 해당하지 않는 것은?\n①국회\n②지방의회\n③언론기관\n④행정기관",
+      "answer": 2,
+      "explanation": "법적 권한을 가지고 정책을 심의·결정·집행하는지로 공식 참여자를 가른다.",
+      "choiceNotes": [
+        "국회는 입법과 예산 심의로 참여한다.",
+        "지방의회는 조례와 지방예산을 심의·의결한다.",
+        "언론은 여론을 형성해 정책에 영향을 주는 비공식 참여자다.",
+        "행정기관은 정책을 입안하고 집행하는 공식 주체다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-07",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "보건문제 우선순위",
+      "prompt": "건강문제의 우선순위 결정방식에 사용되는 BPRS(Basic Priority Rating System)에서 (가) ～(다)에 들어갈 용어를 바르게 연결한 것은? BPRS ＝( (가) ＋2 (나) ) × (다) (가) (나) (다)",
+      "options": [
+        "문제의 심각성 문제의 크기 개입의 효과성",
+        "개입의 효과성 문제의 크기 문제의 정확성",
+        "개입의 효과성 문제의 정확성 문제의 심각성",
+        "문제의 크기 문제의 심각성 개입의 효과성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/7da2976b9be7b9accf499f87afd58d0e0edb284e4d423f13e9fed08e2201c505.webp",
+              "alt": "2026 지방직 보건행정 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "문제의 심각성 문제의 크기 개입의 효과성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "개입의 효과성 문제의 크기 문제의 정확성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "개입의 효과성 문제의 정확성 문제의 심각성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "문제의 크기 문제의 심각성 개입의 효과성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/7da2976b9be7b9accf499f87afd58d0e0edb284e4d423f13e9fed08e2201c505.webp",
+          "alt": "2026 지방직 보건행정 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "건강문제의 우선순위 결정방식에 사용되는 BPRS(Basic Priority Rating System)에서 (가) ～(다)에 들어갈 용어를 바르게 연결한 것은? BPRS ＝( (가) ＋2 (나) ) × (다) (가) (나) (다)\n①문제의 심각성 문제의 크기 개입의 효과성\n②개입의 효과성 문제의 크기 문제의 정확성\n③개입의 효과성 문제의 정확성 문제의 심각성\n④문제의 크기 문제의 심각성 개입의 효과성",
+      "answer": 3,
+      "explanation": "BPRS는 문제의 크기에 심각성의 두 배를 더하고 그 합에 개입의 효과성을 곱한다.",
+      "choiceNotes": [
+        "크기와 심각성의 자리가 뒤바뀌어 크기에 두 배 가중치가 붙었다.",
+        "효과성은 전체 합에 곱하는 항이며 정확성은 이 식의 변수가 아니다.",
+        "정확성을 심각성 자리에 놓았고 효과성을 첫 항에 놓았다.",
+        "첫 항이 크기, 가중치 2가 붙는 항이 심각성, 마지막 곱셈 항이 효과성이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-08",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "관리자의 기능",
+      "prompt": "귤릭(Gulick)의 최고 관리자 기능에 해당하지 않는 것은?",
+      "options": [
+        "지휘(Directing)",
+        "지도(Coaching)",
+        "기획(Planning)",
+        "인사(Staffing)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/8f5aa359e85e331ddd7ffa70047ff919591d0cc540839fb8a9e2c5c2fd5e3362.webp",
+              "alt": "2026 지방직 보건행정 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "지휘(Directing)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지도(Coaching)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기획(Planning)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "인사(Staffing)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/8f5aa359e85e331ddd7ffa70047ff919591d0cc540839fb8a9e2c5c2fd5e3362.webp",
+          "alt": "2026 지방직 보건행정 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "귤릭(Gulick)의 최고 관리자 기능에 해당하지 않는 것은?\n①지휘(Directing)\n②지도(Coaching)\n③기획(Planning)\n④인사(Staffing)",
+      "answer": 1,
+      "explanation": "귤릭의 POSDCORB는 기획·조직·인사·지휘·조정·보고·예산을 뜻한다.",
+      "choiceNotes": [
+        "D는 지휘를 뜻하는 Directing이다.",
+        "Coaching은 별도 열거된 기능에 없다. C는 조정을 뜻하는 Coordinating이다.",
+        "P는 목표와 수행 계획을 세우는 Planning이다.",
+        "S는 인력을 확보하고 배치하는 Staffing이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-09",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "예방 단계",
+      "prompt": "예방서비스 유형 중 삼차예방에 해당하는 것은?",
+      "options": [
+        "질병 회복기에 제공되는 서비스이다.",
+        "예방접종을 통해 숙주의 면역력을 강화한다.",
+        "질병의 조기 발견을 위한 건강검진이 포함된다.",
+        "질병 발생 이전에 건강상태 향상을 위해 제공된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/16d8534219a2ca480d6f9f64a4b6d27b151d33af54e068b96b0c8f583bec54e7.webp",
+              "alt": "2026 지방직 보건행정 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "질병 회복기에 제공되는 서비스이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "예방접종을 통해 숙주의 면역력을 강화한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "질병의 조기 발견을 위한 건강검진이 포함된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "질병 발생 이전에 건강상태 향상을 위해 제공된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/16d8534219a2ca480d6f9f64a4b6d27b151d33af54e068b96b0c8f583bec54e7.webp",
+          "alt": "2026 지방직 보건행정 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "예방서비스 유형 중 삼차예방에 해당하는 것은?\n①질병 회복기에 제공되는 서비스이다.\n②예방접종을 통해 숙주의 면역력을 강화한다.\n③질병의 조기 발견을 위한 건강검진이 포함된다.\n④질병 발생 이전에 건강상태 향상을 위해 제공된다.",
+      "answer": 0,
+      "explanation": "삼차예방은 이미 발생한 질병의 후유증과 장애를 줄이고 기능 회복을 돕는다.",
+      "choiceNotes": [
+        "회복기의 재활과 사회 복귀 지원은 삼차예방의 대표 사례다.",
+        "면역력을 높여 발병을 막는 예방접종은 일차예방이다.",
+        "증상이 뚜렷해지기 전 질병을 발견하는 검진은 이차예방이다.",
+        "발병 전에 건강 수준을 높이는 활동은 일차예방이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-10",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "보건행정의 특성",
+      "prompt": "다음에 해당하는 보건행정의 특성은? ○자율성과 지방분권성 강조 ○지역사회 주민들의 자발적인 참여 ○질병예방과 건강증진을 위한 노력 유발",
+      "options": [
+        "봉사성",
+        "공공성 및 사회성",
+        "조장성 및 교육성",
+        "과학성 및 기술성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/eb0b74756c9eda35b07af2a5adae854af0c70120967992c19415c64075197437.webp",
+              "alt": "2026 지방직 보건행정 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "봉사성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공공성 및 사회성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "조장성 및 교육성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "과학성 및 기술성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/eb0b74756c9eda35b07af2a5adae854af0c70120967992c19415c64075197437.webp",
+          "alt": "2026 지방직 보건행정 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음에 해당하는 보건행정의 특성은? ○자율성과 지방분권성 강조 ○지역사회 주민들의 자발적인 참여 ○질병예방과 건강증진을 위한 노력 유발\n①봉사성\n②공공성 및 사회성\n③조장성 및 교육성\n④과학성 및 기술성",
+      "answer": 2,
+      "explanation": "주민 스스로 건강을 위한 행동을 하도록 동기를 부여한다는 표현에 주목한다.",
+      "choiceNotes": [
+        "봉사성은 주민의 요구에 맞는 서비스를 제공하는 성격이다.",
+        "공공성과 사회성은 공동체 전체의 이익과 사회적 책임을 강조한다.",
+        "참여를 북돋고 스스로 예방 활동을 하도록 교육하는 조장성·교육성에 해당한다.",
+        "과학성과 기술성은 전문 지식과 근거를 활용하는 성격이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-11",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "신의료기술평가",
+      "prompt": "(가), (나)에 들어갈 용어를 바르게 연결한 것은? ｢의료법｣상 신의료기술평가를 하여야 하는 신의료기술은 새로 개발된 의료기술로서 보건복지부장관이 (가) ㆍ (나) 을 평가할 필요성이 있다고 인정하는 것을 말한다. (가) (나)",
+      "options": [
+        "안전성 유효성",
+        "유효성 경제성",
+        "경제성 안전성",
+        "급여적정성 임상효과성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/bd149fa0a2760a47a931fb9df93d056ede7f39fce5eb365595d4ee159cbd7b11.webp",
+              "alt": "2026 지방직 보건행정 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "안전성 유효성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "유효성 경제성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "경제성 안전성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "급여적정성 임상효과성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/bd149fa0a2760a47a931fb9df93d056ede7f39fce5eb365595d4ee159cbd7b11.webp",
+          "alt": "2026 지방직 보건행정 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "(가), (나)에 들어갈 용어를 바르게 연결한 것은? ｢의료법｣상 신의료기술평가를 하여야 하는 신의료기술은 새로 개발된 의료기술로서 보건복지부장관이 (가) ㆍ (나) 을 평가할 필요성이 있다고 인정하는 것을 말한다. (가) (나)\n①안전성 유효성\n②유효성 경제성\n③경제성 안전성\n④급여적정성 임상효과성",
+      "answer": 0,
+      "explanation": "의료법 제53조는 새로 개발된 기술 가운데 장관이 안전성과 유효성을 평가할 필요가 있다고 인정한 기술을 대상으로 한다.",
+      "choiceNotes": [
+        "위해 위험과 기대하는 임상적 효과를 함께 평가하는 두 기준이다.",
+        "유효성은 맞지만 경제성을 두 번째 요건으로 두지 않는다.",
+        "경제성은 조문에서 요구하는 안전성·유효성의 조합에 포함되지 않는다.",
+        "보험 급여의 적정성 판단과 신의료기술평가의 법정 요건을 혼동했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%98%EB%A3%8C%EB%B2%95&joNo=005300&efYd=20260620&mode=11",
+          "label": "의료법"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-12",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "예산 원칙",
+      "prompt": "다음 설명에 해당하는 예산원칙은? ○예산 총계주의 원칙, 예산 포괄성 원칙이라고도 함 ○모든 세입과 세출이 빠짐없이 예산에 계상되어야 함",
+      "options": [
+        "한정성",
+        "명료성",
+        "공개성",
+        "완전성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/653036e2c4d8e4486bd94a105596b3453213c95c14123f3148466ad947848ae7.webp",
+              "alt": "2026 지방직 보건행정 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "한정성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "명료성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공개성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "완전성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/653036e2c4d8e4486bd94a105596b3453213c95c14123f3148466ad947848ae7.webp",
+          "alt": "2026 지방직 보건행정 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 설명에 해당하는 예산원칙은? ○예산 총계주의 원칙, 예산 포괄성 원칙이라고도 함 ○모든 세입과 세출이 빠짐없이 예산에 계상되어야 함\n①한정성\n②명료성\n③공개성\n④완전성",
+      "answer": 3,
+      "explanation": "세입과 세출을 서로 상계하거나 빠뜨리지 않고 각각 전액 계상하는 원칙을 묻는다.",
+      "choiceNotes": [
+        "한정성은 승인받은 목적과 금액, 기간의 한계를 지키는 원칙이다.",
+        "명료성은 예산을 알아보기 쉽게 분류하고 표시하는 데 초점을 둔다.",
+        "공개성은 국민이 예산 내용을 알 수 있게 공개하는 원칙이다.",
+        "완전성은 수입과 지출을 빠짐없이 포함하는 것으로 총계주의 또는 포괄성이라고도 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-13",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "건강보험 급여 방식",
+      "prompt": "건강보험의 급여형태 중 현금급여에 해당하는 것만을 모두 고르면? ㄱ. 피부양자의 건강검진 ㄴ. 임신ㆍ출산 진료비 ㄷ. 본인부담상한액 초과금액 ㄹ. 입원에 대한 요양급여",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/ee816fa362b23d1cc2e166a671641d01513bd5a540887d5feb312e29418cf450.webp",
+              "alt": "2026 지방직 보건행정 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/ee816fa362b23d1cc2e166a671641d01513bd5a540887d5feb312e29418cf450.webp",
+          "alt": "2026 지방직 보건행정 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "건강보험의 급여형태 중 현금급여에 해당하는 것만을 모두 고르면? ㄱ. 피부양자의 건강검진 ㄴ. 임신ㆍ출산 진료비 ㄷ. 본인부담상한액 초과금액 ㄹ. 입원에 대한 요양급여\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄷ, ㄹ",
+      "answer": 2,
+      "explanation": "이 문제는 서비스를 직접 제공하는 경우와 비용을 지원하거나 돌려주는 경우를 구별한다. 임신·출산 진료비는 실제로 이용권 방식으로 지원된다.",
+      "choiceNotes": [
+        "ㄱ의 건강검진은 검진 서비스를 제공한다. ㄴ은 진료비를 지원하는 부가급여다.",
+        "ㄱ의 검진과 ㄹ의 입원 진료는 모두 서비스를 제공하는 현물급여다.",
+        "ㄴ의 임신·출산 진료비 지원과 ㄷ의 상한액 초과금 지급을 비용 보전 급여로 분류한 조합이다.",
+        "ㄷ은 비용을 돌려주지만 ㄹ은 입원 진료를 받는 급여다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&joNo=004100&efYd=20260620&mode=11",
+          "label": "국민건강보험법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&joNo=004400&efYd=20260620&mode=11",
+          "label": "국민건강보험법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&joNo=005000&efYd=20260620&mode=11",
+          "label": "국민건강보험법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&joNo=005200&efYd=20260620&mode=11",
+          "label": "국민건강보험법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&joNo=001900&efYd=20260620&mode=11",
+          "label": "국민건강보험법 시행령"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&joNo=002300&efYd=20260620&mode=11",
+          "label": "국민건강보험법 시행령"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-14",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "전문병원 지정",
+      "prompt": "｢의료법｣상 전문병원에 대한 설명으로 옳은 것은?",
+      "options": [
+        "장기입원이 필요한 환자를 대상으로 의료행위를 하기 위하여 요양병상을 갖추어야 한다.",
+        "전문병원으로 지정받은 의료기관에 대하여 5년마다 평가를 실시하여 재지정이 가능하다.",
+        "특정 질환별ㆍ진료과목별 환자의 구성비율 등이 보건복지부령으로 정하는 기준에 해당해야 한다.",
+        "보건복지부령으로 정하는 20개 이상의 진료과목을 갖추고 각 진료과목마다 전속하는 전문의를 두어야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/63ecfe847bef388a1678a51df5b1d71a857acae45d0178169346fadf16e756b0.webp",
+              "alt": "2026 지방직 보건행정 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "장기입원이 필요한 환자를 대상으로 의료행위를 하기 위하여 요양병상을 갖추어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "전문병원으로 지정받은 의료기관에 대하여 5년마다 평가를 실시하여 재지정이 가능하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "특정 질환별ㆍ진료과목별 환자의 구성비율 등이 보건복지부령으로 정하는 기준에 해당해야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "보건복지부령으로 정하는 20개 이상의 진료과목을 갖추고 각 진료과목마다 전속하는 전문의를 두어야 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/63ecfe847bef388a1678a51df5b1d71a857acae45d0178169346fadf16e756b0.webp",
+          "alt": "2026 지방직 보건행정 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "｢의료법｣상 전문병원에 대한 설명으로 옳은 것은?\n①장기입원이 필요한 환자를 대상으로 의료행위를 하기 위하여 요양병상을 갖추어야 한다.\n②전문병원으로 지정받은 의료기관에 대하여 5년마다 평가를 실시하여 재지정이 가능하다.\n③특정 질환별ㆍ진료과목별 환자의 구성비율 등이 보건복지부령으로 정하는 기준에 해당해야 한다.\n④보건복지부령으로 정하는 20개 이상의 진료과목을 갖추고 각 진료과목마다 전속하는 전문의를 두어야 한다.",
+      "answer": 2,
+      "explanation": "의료법 제3조의5는 특정 질환이나 진료과목에서 난이도가 높은 진료를 하는 병원의 지정 요건을 정한다.",
+      "choiceNotes": [
+        "장기 입원을 위한 요양병상은 요양병원에 관한 요건이다.",
+        "지정 후 재평가 주기는 3년이다.",
+        "특정 질환별·진료과목별 환자 구성비율 등이 보건복지부령 기준에 맞아야 한다.",
+        "20개 이상 진료과목이라는 수치는 상급종합병원 요건이다. 전문병원은 부령으로 정한 수를 적용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%98%EB%A3%8C%EB%B2%95&joNo=000302&efYd=20260620&mode=11",
+          "label": "의료법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%98%EB%A3%8C%EB%B2%95&joNo=000304&efYd=20260620&mode=11",
+          "label": "의료법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%98%EB%A3%8C%EB%B2%95&joNo=000305&efYd=20260620&mode=11",
+          "label": "의료법"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-15",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "산업재해 예방과 보상",
+      "prompt": "산업안전 및 보건관리에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "정부는 산업재해에 관한 조사 및 통계관리에 대한 책무가 있다.",
+        "산업재해 예방활동에 필요한 사항은 지방자치단체가 조례로 정할 수 있다.",
+        "석면분진에 노출되는 업무에 종사하는 근로자는 특수건강진단 대상자이다.",
+        "근로자의 업무상 재해 보상 업무를 수행하기 위하여 설립된 기관은 한국산업안전보건공단이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/5e0dd8cba64756e05dcd2698a7e80e3fbd204074ffc63f18a0068bce1bf31a9c.webp",
+              "alt": "2026 지방직 보건행정 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "정부는 산업재해에 관한 조사 및 통계관리에 대한 책무가 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "산업재해 예방활동에 필요한 사항은 지방자치단체가 조례로 정할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "석면분진에 노출되는 업무에 종사하는 근로자는 특수건강진단 대상자이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "근로자의 업무상 재해 보상 업무를 수행하기 위하여 설립된 기관은 한국산업안전보건공단이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/5e0dd8cba64756e05dcd2698a7e80e3fbd204074ffc63f18a0068bce1bf31a9c.webp",
+          "alt": "2026 지방직 보건행정 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "산업안전 및 보건관리에 대한 설명으로 옳지 않은 것은?\n①정부는 산업재해에 관한 조사 및 통계관리에 대한 책무가 있다.\n②산업재해 예방활동에 필요한 사항은 지방자치단체가 조례로 정할 수 있다.\n③석면분진에 노출되는 업무에 종사하는 근로자는 특수건강진단 대상자이다.\n④근로자의 업무상 재해 보상 업무를 수행하기 위하여 설립된 기관은 한국산업안전보건공단이다.",
+      "answer": 3,
+      "explanation": "산업재해를 예방하는 기관과 산재보험을 통해 업무상 재해를 보상하는 기관을 구별한다.",
+      "choiceNotes": [
+        "산업안전보건법 제4조는 정부의 책무에 산업재해 조사와 통계 관리를 포함한다.",
+        "제4조의3은 지방자치단체의 예방 활동에 필요한 사항을 조례로 정할 수 있게 한다.",
+        "시행규칙 제201조와 별표 22는 석면분진을 특수건강진단 대상 유해인자로 열거한다.",
+        "보험급여의 결정·지급 등 산재 보상 업무는 근로복지공단이 담당한다. 한국산업안전보건공단은 예방 업무가 중심이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164566409&bylClsCd=110201",
+          "label": "검토 근거"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EB%B2%95&joNo=000400&efYd=20260620&mode=11",
+          "label": "산업안전보건법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EB%B2%95&joNo=000403&efYd=20260620&mode=11",
+          "label": "산업안전보건법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EB%B2%95&joNo=013000&efYd=20260620&mode=11",
+          "label": "산업안전보건법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&joNo=020100&efYd=20260620&mode=11",
+          "label": "산업안전보건법 시행규칙"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EB%B2%95&joNo=001000&efYd=20260620&mode=11",
+          "label": "산업재해보상보험법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EB%B2%95&joNo=001100&efYd=20260620&mode=11",
+          "label": "산업재해보상보험법"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-16",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "재가노인복지서비스",
+      "prompt": "｢노인복지법｣상 재가노인복지시설에서 제공하는 서비스가 아닌 것은?",
+      "options": [
+        "단기보호서비스",
+        "방문요양서비스",
+        "방문목욕서비스",
+        "간호간병통합서비스"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/4ab1b92499879183c77b28b5bbe7c748c4fdf06edf34fd6dd3cf89ded45b475a.webp",
+              "alt": "2026 지방직 보건행정 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "단기보호서비스"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "방문요양서비스"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "방문목욕서비스"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "간호간병통합서비스"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/4ab1b92499879183c77b28b5bbe7c748c4fdf06edf34fd6dd3cf89ded45b475a.webp",
+          "alt": "2026 지방직 보건행정 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "｢노인복지법｣상 재가노인복지시설에서 제공하는 서비스가 아닌 것은?\n①단기보호서비스\n②방문요양서비스\n③방문목욕서비스\n④간호간병통합서비스",
+      "answer": 3,
+      "explanation": "노인복지법 제38조에서 정한 재가서비스와 의료법상 입원 환자 대상 서비스를 구별한다.",
+      "choiceNotes": [
+        "단기보호는 일시적으로 보호가 필요한 노인을 시설에서 단기간 돌보는 재가서비스다.",
+        "방문요양은 가정에서 일상생활을 돕는다.",
+        "방문목욕은 목욕 장비를 갖추고 가정을 찾아가 제공한다.",
+        "간호·간병통합서비스는 의료법 제4조의2에 따른 입원 환자 대상 서비스다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%85%B8%EC%9D%B8%EB%B3%B5%EC%A7%80%EB%B2%95&joNo=003800&efYd=20260620&mode=11",
+          "label": "노인복지법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%98%EB%A3%8C%EB%B2%95&joNo=000402&efYd=20260620&mode=11",
+          "label": "의료법"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-17",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "인사평가 오류",
+      "prompt": "다음 설명에 해당하는 인사평가 오류는? ○평상시 동작이 느린 피평가자에 대해 동기부여가 없고 실행능력이 떨어지는 것으로 평가함 ○사교적인 성격인 피평가자에 대해 성실하고 기획능력이 뛰어난 것으로 평가함",
+      "options": [
+        "대비오류",
+        "후광효과",
+        "시간적 오류",
+        "중심화 경향"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/b4b6b8991ab9a759347a756ee210a068b34c0da35881956025fd0adb2bec1e2c.webp",
+              "alt": "2026 지방직 보건행정 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "대비오류"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "후광효과"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "시간적 오류"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "중심화 경향"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/b4b6b8991ab9a759347a756ee210a068b34c0da35881956025fd0adb2bec1e2c.webp",
+          "alt": "2026 지방직 보건행정 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 설명에 해당하는 인사평가 오류는? ○평상시 동작이 느린 피평가자에 대해 동기부여가 없고 실행능력이 떨어지는 것으로 평가함 ○사교적인 성격인 피평가자에 대해 성실하고 기획능력이 뛰어난 것으로 평가함\n①대비오류\n②후광효과\n③시간적 오류\n④중심화 경향",
+      "answer": 1,
+      "explanation": "동작이나 사교성에서 얻은 인상을 성실성·기획력 등 별개 항목에까지 확대했다.",
+      "choiceNotes": [
+        "대비오류는 다른 평가 대상과 비교한 탓에 판단이 달라지는 현상이다.",
+        "한 특성에서 받은 긍정적 또는 부정적 인상이 다른 항목의 평정까지 좌우하는 후광효과다.",
+        "시간적 오류는 최근 일이나 특정 시기의 실적에 과도한 비중을 두는 경우다.",
+        "중심화 경향은 높고 낮은 점수를 피하고 중간 점수에 몰아 주는 현상이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-18",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "공직 분류",
+      "prompt": "공직의 분류체계 중 계급제의 특징으로 옳지 않은 것은?",
+      "options": [
+        "일반행정가 양성에 유리",
+        "신분보장으로 인한 관료주의화 우려",
+        "강한 서열의식에 따른 의사소통의 어려움",
+        "장기간 동일직무 근무에 따른 행정의 전문화"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/fd924ff81fa64aa9ab9c6d2bc1f87cb810670647839b1a7872efe49d0162276f.webp",
+              "alt": "2026 지방직 보건행정 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "일반행정가 양성에 유리"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "신분보장으로 인한 관료주의화 우려"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "강한 서열의식에 따른 의사소통의 어려움"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "장기간 동일직무 근무에 따른 행정의 전문화"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/fd924ff81fa64aa9ab9c6d2bc1f87cb810670647839b1a7872efe49d0162276f.webp",
+          "alt": "2026 지방직 보건행정 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "공직의 분류체계 중 계급제의 특징으로 옳지 않은 것은?\n①일반행정가 양성에 유리\n②신분보장으로 인한 관료주의화 우려\n③강한 서열의식에 따른 의사소통의 어려움\n④장기간 동일직무 근무에 따른 행정의 전문화",
+      "answer": 3,
+      "explanation": "계급제는 사람의 계급을 중심으로 폭넓은 보직 이동을 허용한다.",
+      "choiceNotes": [
+        "다양한 업무 경험을 쌓을 수 있어 일반행정가 양성에 유리하다.",
+        "안정된 신분이 지나치면 조직이 경직될 수 있다.",
+        "서열을 중시하면 계급 사이에 자유로운 의견 전달이 어려워질 수 있다.",
+        "같은 직무의 장기 수행을 통한 전문화는 직무 중심의 직위분류제에 더 잘 맞는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1
+    },
+    {
+      "id": "official-2026-local-health-19",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "보건의료인 면허",
+      "prompt": "우리나라 보건의료인력과 관련 법률을 바르게 연결한 것은? 보건의료인력 관련 법률",
+      "options": [
+        "한약사 ｢약사법｣",
+        "조산사 ｢간호법｣",
+        "영양사 ｢국민건강증진법｣",
+        "응급구조사 ｢의료기사 등에 관한 법률｣"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/0262c0ae25939a6e006614efd23e10f3ac9397f95ad6245d4f4603ef6df9c5a5.webp",
+              "alt": "2026 지방직 보건행정 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "한약사 ｢약사법｣"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "조산사 ｢간호법｣"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "영양사 ｢국민건강증진법｣"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "응급구조사 ｢의료기사 등에 관한 법률｣"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/0262c0ae25939a6e006614efd23e10f3ac9397f95ad6245d4f4603ef6df9c5a5.webp",
+          "alt": "2026 지방직 보건행정 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "우리나라 보건의료인력과 관련 법률을 바르게 연결한 것은? 보건의료인력 관련 법률\n①한약사 ｢약사법｣\n②조산사 ｢간호법｣\n③영양사 ｢국민건강증진법｣\n④응급구조사 ｢의료기사 등에 관한 법률｣",
+      "answer": 0,
+      "explanation": "각 직종의 면허나 자격 부여를 직접 규정한 법률을 찾는다.",
+      "choiceNotes": [
+        "약사법 제4조가 한약사의 자격과 면허를 정한다.",
+        "조산사 면허는 의료법 제6조가 규정한다.",
+        "영양사 면허의 근거는 국민영양관리법 제15조다.",
+        "응급구조사의 자격은 응급의료에 관한 법률 제36조에서 정한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%95%BD%EC%82%AC%EB%B2%95&joNo=000400&efYd=20260620&mode=11",
+          "label": "약사법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%98%EB%A3%8C%EB%B2%95&joNo=000600&efYd=20260620&mode=11",
+          "label": "의료법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B5%AD%EB%AF%BC%EC%98%81%EC%96%91%EA%B4%80%EB%A6%AC%EB%B2%95&joNo=001500&efYd=20260620&mode=11",
+          "label": "국민영양관리법"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%9D%91%EA%B8%89%EC%9D%98%EB%A3%8C%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&joNo=003600&efYd=20260620&mode=11",
+          "label": "응급의료에 관한 법률"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-health-20",
+      "subjectId": "health",
+      "kind": "official",
+      "unit": "의료이용 행태 모형",
+      "prompt": "앤더슨(Andersen)의 보건의료서비스 이용에 대한 행태 모형에서 소인 요인(predisposing factor)에 해당하는 것은?",
+      "options": [
+        "교육수준",
+        "가구소득",
+        "건강보험",
+        "주치의 유무"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/health/e2fafc629a5c84cd486b0a92b9391676abb7946eb11c2c3c9950620a14f93c77.webp",
+              "alt": "2026 지방직 보건행정 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "교육수준"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "가구소득"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "건강보험"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "주치의 유무"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/health/e2fafc629a5c84cd486b0a92b9391676abb7946eb11c2c3c9950620a14f93c77.webp",
+          "alt": "2026 지방직 보건행정 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "앤더슨(Andersen)의 보건의료서비스 이용에 대한 행태 모형에서 소인 요인(predisposing factor)에 해당하는 것은?\n①교육수준\n②가구소득\n③건강보험\n④주치의 유무",
+      "answer": 0,
+      "explanation": "앤더슨 모형은 이용 성향을 형성하는 소인, 접근을 가능하게 하는 자원, 진료가 필요한 상태를 구별한다.",
+      "choiceNotes": [
+        "교육수준은 개인의 사회구조적 특성으로 소인 요인에 속한다.",
+        "가구소득은 의료비를 감당할 수 있게 하는 가능 요인이다.",
+        "건강보험도 경제적 접근성을 높이는 가능 요인이다.",
+        "평소 찾아갈 주치의의 유무는 이용 가능한 의료자원과 관련된 가능 요인이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e.pdf",
+        "sha256": "42b8ff2bcd92caf953f429b4e4773e0218eef66d8964dc139f617f99f720232e",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867150/",
+          "label": "검토 근거"
+        }
+      ]
     }
   ]
 }

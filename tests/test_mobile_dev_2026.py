@@ -221,6 +221,16 @@ class DevPapers(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '판례'):
                 dev.validate(bad)
 
+    def test_health_administration(self):
+        local, = self.check_papers(dev.HEALTH, (20,), (None, 1))
+        self.assertEqual(''.join(str(q['answer']+1) for q in local), '13121342131433442411')
+        self.check_pdf_crops(dev.HEALTH[0])
+        self.assertEqual(len(local[14]['references']), 7)
+        bad = dev.read(dev.HEALTH[0])
+        bad['solutions'][14]['supplement']['asOf'] = '2026-06-21'
+        with self.assertRaisesRegex(ValueError, '특수건강진단'):
+            dev.validate(bad)
+
     def test_public_health(self):
         local, = self.check_papers(dev.PUBLIC_HEALTH, (20,), (None, 1))
         self.assertEqual(''.join(str(q['answer']+1) for q in local), '42142444324133311243')

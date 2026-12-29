@@ -57,7 +57,9 @@ NETWORK = ['mobile/content/reviews/network-2026-national-network.json']
 LABORINTRO = ['mobile/content/reviews/laborintro-2026-national-laborintro.json']
 DATABASE = ['mobile/content/reviews/database-2026-national-database.json']
 WIRELESS = ['mobile/content/reviews/wireless-2026-national-wireless.json']
+HEALTH = ['mobile/content/reviews/health-2026-local-health.json']
 TRACKS = {
+    'health': HEALTH,
     'wireless': WIRELESS,
     'database': DATABASE,
     'laborintro': LABORINTRO,
@@ -91,7 +93,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -179,6 +181,19 @@ def validate(r):
                 raise ValueError('공직선거법 시험일 시행본 누락')
             if len(item.get('cases', [])) != {6: 3, 13: 1}.get(item['number'], 0):
                 raise ValueError('공직선거법 판례 불일치')
+    if subject == 'health':
+        if exam != 'local' or r['answerPage'] != 1:
+            raise ValueError('보건행정 지방직 정답표 불일치')
+        for n, count in {11: 1, 13: 6, 14: 3, 15: 6, 16: 2, 19: 4}.items():
+            if len(r['solutions'][n-1].get('legalEvidence', [])) != count:
+                raise ValueError('보건행정 조문 누락')
+        item = r['solutions'][14]
+        annex = item['supplement']
+        if annex['asOf'] != r['examDate'] or item['reference'] != annex['sourceUrl']:
+            raise ValueError('특수건강진단 별표 불일치')
+        with fitz.open(verified(annex['rawFile'], annex['sha256'])) as pdf:
+            if '석면분진' not in normalize(''.join(page.get_text() for page in pdf)):
+                raise ValueError('석면분진 근거 누락')
     if subject == 'publichealth':
         if exam != 'local' or r['answerPage'] != 1:
             raise ValueError('공중보건 지방직 정답표 불일치')
