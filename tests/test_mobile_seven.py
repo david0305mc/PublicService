@@ -11,10 +11,16 @@ spec.loader.exec_module(seven)
 
 
 class Seven(unittest.TestCase):
+    def test_review_preserves_existing_webp(self):
+        from unittest.mock import patch
+        with patch.object(Path, 'write_bytes', side_effect=AssertionError('기존 이미지 덮어쓰기')):
+            seven.build('taxfull')
+
     def test_answer_and_crop(self):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'taxfull': '2142244421132441323313233',
             'accounting': '1342422241132123243431231',
             'civilprocedure': '1142234223443141213213234',
             'civillaw': '2411434422124223344142312',

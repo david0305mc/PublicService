@@ -60,7 +60,12 @@ def render_regions(review, drawings, file_key, hash_key):
                 relative = f'images/{exam}/{year}/{subject}/{sha(data)}.webp'
                 destination = ROOT / 'mobile/content' / relative
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes(data)
+                # Concurrent bank readers must never see a truncated reviewed image.
+                if destination.exists():
+                    if destination.read_bytes() != data:
+                        raise ValueError(f'기존 검토 이미지 불일치: {relative}')
+                else:
+                    destination.write_bytes(data)
                 figures[drawing.get('nativeXmlSha256', drawing['number'])] = relative
                 assets.append(dict(path=relative, sha256=sha(data), bytes=len(data), width=cut.width,
                                    height=cut.height, sourceFile=pdf_file,
