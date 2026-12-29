@@ -10,6 +10,7 @@ void main() {
     bank = await QuestionBank.load();
   });
   for (final (subject, track) in [
+    ('economics', 'admin-7'),
     ('constitution', 'admin-7'),
   ]) {
     test('national7 2026 $subject preserves answers and bookmarks', () async {

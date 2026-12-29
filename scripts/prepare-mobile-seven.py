@@ -15,6 +15,7 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 PAPERS = {
+    'economics': ('경제학', 5),
     'constitution': ('헌법', 53),
 }
 ARCHIVE = '1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292'

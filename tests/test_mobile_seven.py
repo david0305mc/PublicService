@@ -15,6 +15,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'economics': '2213413233143243214234214',
             'constitution': '2341214133443231322314442',
         }
         self.assertEqual(set(keys), set(seven.PAPERS))
