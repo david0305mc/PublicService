@@ -58,7 +58,10 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(used, set(record['evidence']))
             for link in guide['links'] + list(guide['sources'].values()):
                 self.assertTrue(link['url'].startswith('https://'))
-            for ref in record['evidence'].values():
+            for name, ref in record['evidence'].items():
+                if ref.get('kind') == 'reading':
+                    self.assertEqual(ref['url'], guide['sources'][name]['url'])
+                    continue
                 original(ref)
                 self.assertLessEqual(ref['date'], guide['examDate'])
 

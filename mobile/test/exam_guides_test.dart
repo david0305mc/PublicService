@@ -23,6 +23,14 @@ void main() {
     expect(guide['items'][mapping.last - 1]['answer'], 2);
   });
 
+  test('unverified emergency answers stay outside the guide', () async {
+    final guides = await loadExamGuides();
+    final guide = guides.singleWhere((g) => g['subject'] == '응급처치학개론');
+    expect((guide['pending'] as List).map((q) => q['number']), [5, 16, 20, 30]);
+    expect((guide['items'] as List).length, 36);
+    expect(guide['items'].last['number'], 40);
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
