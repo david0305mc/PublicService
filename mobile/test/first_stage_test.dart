@@ -41,6 +41,24 @@ void main() {
       expect(restored.paperCorrect(paper), 4);
       expect(restored.state['bookmarks'], contains(q.id));
       expect(restored.examTrack!['id'], 'psat7');
+      await restored.configureExam('psat5', ['psat5']);
+      final fifth = restored.myPapers.singleWhere((p) => p.subject == 'verbal');
+      expect(fifth.booklet, '나');
+      expect(fifth.questions, hasLength(40));
+      expect(fifth.questions.first.id, isNot(paper.questions.first.id));
+      expect(restored.paperCorrect(fifth), 0);
+      await restored.openPaper(fifth);
+      await restored.answer(
+        fifth.questions.first,
+        fifth.questions.first.key.single,
+        'sure',
+      );
+      final copy = await StudyController.load(MemoryStorage(), bank);
+      await copy.restore(restored.export());
+      expect(copy.examTrack!['id'], 'psat5');
+      expect(copy.paperCorrect(fifth), 1);
+      expect(copy.paperCorrect(paper), 4);
+      expect(copy.state['bookmarks'], contains(q.id));
     },
   );
 }

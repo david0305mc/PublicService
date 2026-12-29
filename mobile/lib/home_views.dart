@@ -990,6 +990,7 @@ String sourceLabelV2(String source) =>
       'national': '국가직',
       'local': '지방직',
       'national7': '국가직 7급',
+      'psat5': '국가직 5급 1차',
       'psat7': '국가직 7급 1차',
       'local7': '지방직 7급',
       'hann': '한국사능력검정',
@@ -1256,7 +1257,7 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
       tracks.firstWhere((t) => t['id'] == trackId);
   String groupOf(Map<String, dynamic> item) {
     if (item['programId'] == 'realtor') return 'realtor';
-    if (const ['국가직 7급', '8급', '9급'].contains(item['grade'])) {
+    if (const ['국가직 5급', '국가직 7급', '8급', '9급'].contains(item['grade'])) {
       return 'civil-service';
     }
     return item['grade'] as String;
@@ -1368,11 +1369,11 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: ['국가직 7급', '8급', '9급']
+                children: ['국가직 5급', '국가직 7급', '8급', '9급']
                     .where((g) => tracks.any((t) => t['grade'] == g))
                     .map(
                       (g) => ChoiceChip(
-                        label: Text(g == '국가직 7급' ? '7급' : g),
+                        label: Text(g.replaceFirst('국가직 ', '')),
                         selected: g == grade,
                         onSelected: (selected) {
                           if (!selected) return;

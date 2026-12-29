@@ -1,10 +1,12 @@
 """Verify and append reviewed 2026 first-stage examination papers for Flutter."""
 import argparse
+import io
 import hashlib
 import json
 import re
 import runpy
 import zipfile
+import xml.etree.ElementTree as ET
 
 import fitz
 from mobile_subject_gaps import ROOT, read, verified
@@ -12,6 +14,14 @@ from mobile_subject_gaps import ROOT, read, verified
 seven = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-seven.py'))
 civil, NOTICE = seven['civil'], seven['NOTICE']
 PAPERS = {
+    'psat5': dict(name='국가직 5급 1차', grade='국가직 5급', track='1차 PSAT·헌법',
+                  date='2026-03-07', final='2026-03-16', booklet='나',
+                  problem=5980, decision=5982, portal='15060909', count=40,
+                  archive='d442988cfe528f2d16fb100c6b7d0d68f9fdf2d88704d5dd118c72b47cf449ea',
+                  public='5e1ca892615b441abfbce15ca3dd6ffbadb7781d1750fdfa13982ed85c827d91',
+                  key='d83a6c84786decb9dc1ffd7aa17e82df7e51259d4431070994dce98388921da5',
+                  subjects={'constitution': '헌법', 'verbal': '언어논리',
+                            'datainterpretation': '자료해석', 'judgment': '상황판단'}),
     'psat7': dict(name='국가직 7급 1차', grade='국가직 7급', track='1차 PSAT',
                   date='2026-07-18', final='2026-07-27', booklet='사',
                   problem=6015, decision=6016, portal='15060913', count=25,
@@ -26,11 +36,32 @@ def evidence(r, part):
     return verified(r[part+'File'], r[part+'Sha256'])
 
 
+def verify_parallel_text(path, pdf, subject):
+    # The portal supplies HWPX. Pin the official PDF separately and match each
+    # page against the corresponding HWPX, ignoring layout and typeset symbols.
+    def letters(text):
+        return re.sub('[^가-힣a-zA-Z0-9]', '', text)
+
+    with zipfile.ZipFile(path) as archive:
+        item, = [i for i in archive.namelist()
+                 if i.endswith('.hwpx') and i.encode('cp437').decode('cp949').startswith(subject)]
+        with zipfile.ZipFile(io.BytesIO(archive.read(item))) as z:
+            text = letters(''.join(''.join(el.itertext()) for k in z.namelist()
+                                   if re.fullmatch(r'Contents/section\d+.xml', k)
+                                   for el in ET.fromstring(z.read(k)).iter() if el.tag.endswith('}t')))
+    with fitz.open(pdf) as doc:
+        for p in doc:
+            content = letters(p.get_text())
+            chunks = [content[i:i+9] for i in range(0, len(content)-8, 9)]
+            if not chunks or sum(t in text for t in chunks) < len(chunks)*0.90:
+                raise ValueError('공공데이터 HWPX와 PDF 본문 불일치')
+
+
 def final_answers(path, spec, subject):
     page = list(spec['subjects']).index(subject) + 1
     with fitz.open(path) as doc:
         text = doc[page-1].get_text()
-    if spec['subjects'][subject] not in text or spec['booklet']+' 책형' not in text:
+    if spec['subjects'][subject] not in text or spec['booklet']+' 책형' not in text.replace('㉯', '나'):
         raise ValueError('최종정답 과목 또는 책형 불일치')
     cells = text.split('정답\n')[-1].split()
     if len(cells) != 2 * spec["count"]:
@@ -65,6 +96,9 @@ def validate(r):
             raise ValueError('공식 공고와 첨부 불일치')
     raw = evidence(r, 'source').read_bytes()
     for part in ['archive', 'public']:
+        if part == 'archive' and exam == 'psat5':
+            verify_parallel_text(evidence(r, part), evidence(r, 'source'), title)
+            continue
         with zipfile.ZipFile(evidence(r, part)) as z:
             if not any(z.read(i) == raw for i in z.namelist() if i.lower().endswith('.pdf')):
                 raise ValueError('공식 묶음에 없는 시험지')
@@ -77,6 +111,10 @@ def validate(r):
             or any([q['number'] for q in r[k]] != included for k in ('solutions', 'regions'))):
         raise ValueError('수록·보류 번호 불일치')
     for q in r['solutions']:
+        for e in q.get('evidence', []):
+            verified(e['rawFile'], e['sha256'])
+            if e['asOf'] != r['examDate'] or e['date'] > r['examDate'] or not e['label'] or not e['url'].startswith('https://www.law.go.kr/'):
+                raise ValueError('시험일 법령·판례 근거 불일치')
         opts, notes = q['options'], q['choiceNotes']
         if (len(opts) != 5 or len(notes) != 5 or len(set(notes)) != 5 or not 1 <= r['answers'][q['number']-1] <= 5
                 or not all(v.strip() for v in [q['unit'], q['summary'], q['prompt'], *notes, *opts])):
@@ -101,7 +139,8 @@ def build(r):
         row.update(examName=spec['name'], examId=r['examId'], answerPage=r['answerPage'],
                    profileId=r['examType']+'-choice', programId='civil-service',
                    text=s['prompt']+'\n'+'\n'.join(a+b for a, b in zip('①②③④⑤', options)),
-                   references=[dict(label='공공데이터포털 '+r['termsNote'], url=r['catalogUrl'])])
+                   references=[dict(label='공공데이터포털 '+r['termsNote'], url=r['catalogUrl'])] +
+                   [dict(label=e['label'], url=e['url']) for e in s.get('evidence', [])])
         row['original']['includesChoices'] = True
         row['verification'].update(sourceFormat='pdf', publishedQuestionCount=len(r['solutions']),
                                    originalQuestionCount=len(r['answers']), equations='preserved-in-original-pdf-crop',
@@ -131,6 +170,8 @@ def main(exam, subject, check):
     if catalog['examRules']['profiles'].setdefault(exam+'-choice', profile) != profile:
         raise ValueError('채점 규칙 변경 감지')
     for key, label in spec['subjects'].items():
+        if key == 'constitution':
+            continue
         append(c['subjects'], 'id', dict(id=key, name=label, short=label[:2], icon='book',
                                         description='공직적격성평가', tint='#eaf5ef', color='#187767'))
     append(c['tracks'], 'id', dict(id=exam, grade=spec['grade'], name=spec['track'],
