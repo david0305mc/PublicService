@@ -23,6 +23,7 @@ void main() {
     (2026, 'electronics-9'),
     (2026, 'environment-9'),
     (2026, 'communications-9'),
+    (2026, 'forest-9'),
     (2026, 'cadastral-9'),
     (2026, 'nursing-8'),
     (2026, 'health-9'),
@@ -58,6 +59,7 @@ void main() {
       'election-9' => ['election'],
       'statistics-9' => ['economicsintro', 'statisticsintro'],
       'communications-9' => ['communications', 'electronics'],
+      'forest-9' => ['management'],
       'cadastral-9' => ['cadastralcomputing', 'cadastralsurvey'],
       'nursing-8' => ['nursing', 'communitynursing'],
       'health-9' => ['publichealth', 'health'],
@@ -105,7 +107,12 @@ void main() {
       }
       for (final p in papers) {
         if (track == 'nursing-8') expect(p.coverTitle, '지방직\n8급');
-        final partial = p.subject == 'localtax';
+        final partial = p.subject == 'localtax' ||
+            p.questions.first.id == 'official-2026-national-management-01';
+        if (p.subject == 'management' && partial) {
+          expect(p.questions[13].id, 'official-2026-national-management-15');
+          expect(p.questions.last.id, 'official-2026-national-management-20');
+        }
         expect(p.questions, hasLength(partial ? 19 : 20));
         expect(p.partiallyReviewed, partial);
         expect(
@@ -130,7 +137,7 @@ void main() {
       }
       final restored = await StudyController.load(MemoryStorage(), bank);
       await restored.restore(c.export());
-      expect(restored.attempts, hasLength(papers.length * 20 - (track == 'tax-9' ? 1 : 0)));
+      expect(restored.attempts, hasLength(papers.expand((p) => p.questions).length));
       expect(restored.attempts.every((a) => a['correct'] == true), isTrue);
       for (final p in papers) {
         final total = p.questions.length;
@@ -201,6 +208,8 @@ void main() {
         'procedure-13',
         'criminal-12',
         'criminal-17',
+        'management-04',
+        'management-19',
         'counseling-17',
         'counseling-20',
         for (var i = 1; i <= 20; i++) 'statisticsintro-${i.toString().padLeft(2, '0')}',
@@ -322,6 +331,8 @@ void main() {
       'local-cadastralsurvey-15',
       'local-communications-02',
       'local-communications-18',
+      'local-management-06',
+      'local-management-19',
       'local-nursing-12',
       'local-nursing-17',
       'local-accounting-13',

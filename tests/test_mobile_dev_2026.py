@@ -458,6 +458,27 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '시험일 판례'):
             dev.validate(bad)
 
+    def test_management(self):
+        stored = {q['id']: q for q in dev.read('mobile/content/questions.json')['questions']}
+        images = {a['path']: a for a in dev.read('mobile/content/assets.json')['images']}
+        for path, count, answers in zip(dev.MANAGEMENT, [0, 20], ['32233221333311144124', '14143231234441233234']):
+            rows, assets = dev.build(path)
+            self.assertEqual(len(assets), count)
+            for a in assets:
+                self.assertEqual(images[a['path']], a)
+            self.assertEqual([q['number'] for q in rows], [n for n in dev.NUMBERS if count or n != 14])
+            for q in rows:
+                self.assertEqual(q, stored[q['id']])
+                self.assertEqual(q['answer']+1, int(answers[q['number']-1]))
+                self.assertEqual(q['verification']['pendingOriginalNumbers'], [] if count else [14])
+                self.assertEqual(len(q['choiceNotes']), 4)
+        self.assertNotIn('official-2026-national-management-14', stored)
+        self.assertIn('『산림기본통계』', rows[17]['prompt'])
+        bad = dev.read(dev.MANAGEMENT[0])
+        bad['solutions'][9]['supplements'].clear()
+        with self.assertRaisesRegex(ValueError, '별표'):
+            dev.validate(bad)
+
     def test_counseling(self):
         rows, = self.check_papers(dev.COUNSELING, (0,), (3, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32423432231431212313')

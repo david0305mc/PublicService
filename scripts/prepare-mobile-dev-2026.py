@@ -76,7 +76,10 @@ PROCEDURE = ['mobile/content/reviews/procedure-2026-national-procedure.json']
 PROCEDURE_INTRO = ['mobile/content/reviews/procedureintro-2026-national-procedureintro.json']
 CRIMINOLOGY = ['mobile/content/reviews/criminology-2026-national-criminology.json']
 ACCOUNTING_PRINCIPLES = ['mobile/content/reviews/accountingprinciples-2026-national-accountingprinciples.json']
+MANAGEMENT = [f'mobile/content/reviews/management-2026-{exam}-management.json'
+              for exam in ('national', 'local')]
 TRACKS = {
+    'management': MANAGEMENT,
     'accountingprinciples': ACCOUNTING_PRINCIPLES,
     'criminology': CRIMINOLOGY,
     'procedureintro': PROCEDURE_INTRO,
@@ -129,10 +132,37 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'accountingprinciples', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'accountingprinciples', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications', 'management') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'management':
+        national = exam == 'national'
+        pending = r.get('pending', [])
+        if (r['answerPage'] != 2 or [a['number'] for a in pending] != ([14] if national else [])
+                or any(not a['reason'] or a['officialAnswer'] != r['answers'][a['number']-1] for a in pending)):
+            raise ValueError('임업경영 보류 문항 또는 정답표 불일치')
+        articles = {9: ('000200', '2024-02-17'), 10: ('000700', '2026-02-01')} if national else {
+            17: ('000200', '2026-03-31')}
+        rules = {10: ['161284069'], 11: ['2100000263252'], 13: ['2100000220714'],
+                 14: ['2100000220714'], 18: ['2100000238836']} if national else {
+            15: ['2100000220714', '126083453']}
+        for item in [*r['solutions'], *pending]:
+            n = item['number']
+            if n in articles and [(a['article'], a['observedEffectiveDate'])
+                                  for a in item.get('legalEvidence', [])] != [articles[n]]:
+                raise ValueError('임업경영 시험일 조문 불일치')
+            if not national and n == 7 and [a['article'] for a in item.get('legalEvidence', [])] != [
+                    '001900', '000900', '001200']:
+                raise ValueError('탄소흡수원법 인용 누락')
+            files = item.get('supplements', [])
+            if len(files) != len(rules.get(n, [])):
+                raise ValueError('임업경영 별표 또는 예규 누락')
+            for a, seq in zip(files, rules.get(n, [])):
+                verified(a['rawFile'], a['sha256'])
+                if (a['asOf'] != r['examDate'] or a['observedEffectiveDate'] > a['asOf']
+                        or seq not in a['sourceUrl'] or a['sourceUrl'] not in [v['url'] for v in item['references']]):
+                    raise ValueError('임업경영 별표 또는 예규 불일치')
     if subject == 'landscape':
         if exam != 'national' or r['answerPage'] != 3:
             raise ValueError('조경학 국가직 정답표 불일치')
@@ -484,7 +514,7 @@ def validate(r):
             raise ValueError('복수정답 불일치')
         if book != r['booklet'] or len(key) != 20 or [int(cell.split(',')[0]) for cell in key] != r['answers']:
             raise ValueError('최종정답 행 불일치')
-    pending = r.get('pending', []) if subject == 'localtax' else []
+    pending = r.get('pending', []) if subject in ('localtax', 'management') else []
     numbers = [n for n in NUMBERS if n not in {p['number'] for p in pending}]
     if [s['number'] for s in r['solutions']] != numbers:
         raise ValueError('원본 번호 누락')
@@ -1032,7 +1062,11 @@ def hwpx_paper(r, name):
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
                  native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
-    for q, s in zip(draft['questions'], r['solutions']):
+    pending = {p['number'] for p in r.get('pending', [])}
+    included = [q for q in draft['questions'] if q['number'] not in pending]
+    assert len(included) == len(r['solutions'])
+    for q, s in zip(included, r['solutions']):
+        assert q['number'] == s['number']
         n = q['number']
         if r['subjectId'] == 'landscapeplan' and n == 19:
             first = q['promptBlocks'][0]
@@ -1074,7 +1108,7 @@ def hwpx_paper(r, name):
                      for index, option in enumerate(options) for i, line in enumerate(option)
                      for t in line if t['type'] == 'image')
         rows.append(civil.make_record(r, name, n, s, plain(prompt), list(map(plain, options)),
-                                      prompt, options, media, set()))
+                                      prompt, options, media, pending))
         if printed:
             rows[-1]['original']['includesChoices'] = True
     return rows, figures
