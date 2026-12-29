@@ -641221,6 +641221,2956 @@
       "publishReady": true,
       "answerPage": 2,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-01",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정전계",
+      "prompt": "유전율 ε₀인 공간에서 전위 V=3x²+2y²+z² V일 때 체적 전하밀도 ρᵥ(C/m³)는?",
+      "options": [
+        "−4ε₀",
+        "−8ε₀",
+        "−12ε₀",
+        "−16ε₀"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/3c6cf461b5a9652245ddc7cdc083b5bbba6a5830d069b32c72a10a5c7b254be7.webp",
+              "alt": "2026년 국가직 7급 전기자기학 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "−4ε₀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−8ε₀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−12ε₀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−16ε₀"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/3c6cf461b5a9652245ddc7cdc083b5bbba6a5830d069b32c72a10a5c7b254be7.webp",
+          "alt": "2026년 국가직 7급 전기자기학 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유전율 ε₀인 공간에서 전위 V=3x²+2y²+z² V일 때 체적 전하밀도 ρᵥ(C/m³)는?\n①−4ε₀\n②−8ε₀\n③−12ε₀\n④−16ε₀",
+      "answer": 2,
+      "explanation": "푸아송 방정식 ρᵥ=−ε₀∇²V에 세 방향의 이차 미분을 더하면 −ε₀(6+4+2)가 된다.",
+      "choiceNotes": [
+        "y항의 기여만 4이며 x와 z도 더해야 한다.",
+        "x와 z만 미분하면 y항에서 오는 4가 빠진다.",
+        "세 이차 미분의 합 12에 −ε₀을 곱한다.",
+        "각 제곱항의 계수 합은 6이므로 두 배는 12다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-02",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정전계",
+      "prompt": "정지한 10 nC 전하에 작용하는 힘의 직교 성분이 (2,4,−4) mN이다. 전계 크기(V/m)는?",
+      "options": [
+        "4×10⁵",
+        "5×10⁵",
+        "6×10⁵",
+        "7×10⁵"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/9e69781f9caa5b6ba996b3b6612c3e460e26e087e6316eed4c9286606940868e.webp",
+              "alt": "2026년 국가직 7급 전기자기학 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "4×10⁵"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5×10⁵"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6×10⁵"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7×10⁵"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/9e69781f9caa5b6ba996b3b6612c3e460e26e087e6316eed4c9286606940868e.webp",
+          "alt": "2026년 국가직 7급 전기자기학 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정지한 10 nC 전하에 작용하는 힘의 직교 성분이 (2,4,−4) mN이다. 전계 크기(V/m)는?\n①4×10⁵\n②5×10⁵\n③6×10⁵\n④7×10⁵",
+      "answer": 2,
+      "explanation": "힘의 크기는 √(2²+4²+4²)=6 mN이다. 이를 10⁻⁸ C로 나누면 6×10⁵ V/m이다.",
+      "choiceNotes": [
+        "한 축의 최대 성분만 사용했다.",
+        "x와 y 성분만으로도 √20 mN이고 z까지 제곱해 더해야 한다.",
+        "힘의 벡터 크기를 양전하량으로 나눈 값이다.",
+        "이 값에는 7 mN의 힘이 필요하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-03",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정전계",
+      "prompt": "전계 E=(4x,3y²,2z) V/m에서 P₁=(2,−2,1), P₂=(4,2,−2) 사이 전위차 V₁₂(V)는?",
+      "options": [
+        "86",
+        "43",
+        "−43",
+        "−86"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/3736653586255340207d35bda4c20c81d4fd67a717d018b7269fdc315c7d18ed.webp",
+              "alt": "2026년 국가직 7급 전기자기학 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "86"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "43"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−43"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−86"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/3736653586255340207d35bda4c20c81d4fd67a717d018b7269fdc315c7d18ed.webp",
+          "alt": "2026년 국가직 7급 전기자기학 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "전계 E=(4x,3y²,2z) V/m에서 P₁=(2,−2,1), P₂=(4,2,−2) 사이 전위차 V₁₂(V)는?\n①86\n②43\n③−43\n④−86",
+      "answer": 1,
+      "explanation": "E는 2x²+y³+z²의 기울기다. V₁−V₂는 이 함수의 P₂ 값 44에서 P₁ 값 1을 뺀 43 V다.",
+      "choiceNotes": [
+        "원시함수에서 이미 각 항의 적분계수를 반영했으므로 두 배로 할 필요가 없다.",
+        "경로 성분별 적분값 24, 16, 3을 합한다.",
+        "전위차 순서를 바꿔 V₂−V₁을 계산한 값이다.",
+        "전위차의 부호와 크기가 모두 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-04",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "자성체",
+      "prompt": "비투자율 400인 선형 등방성 자성체에서 H=10 A/m일 때 자화 세기 M(A/m)은?",
+      "options": [
+        "400",
+        "3990",
+        "4000",
+        "5030"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/805e057da460a283d786d2d2efc45471f2976266076c118935cadcea47164e03.webp",
+              "alt": "2026년 국가직 7급 전기자기학 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "400"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3990"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5030"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/805e057da460a283d786d2d2efc45471f2976266076c118935cadcea47164e03.webp",
+          "alt": "2026년 국가직 7급 전기자기학 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "비투자율 400인 선형 등방성 자성체에서 H=10 A/m일 때 자화 세기 M(A/m)은?\n①400\n②3990\n③4000\n④5030",
+      "answer": 1,
+      "explanation": "선형 매질의 자화율은 χₘ=μᵣ−1이므로 M=399×10=3990 A/m이다.",
+      "choiceNotes": [
+        "400은 무차원 비투자율이다.",
+        "비투자율에서 1을 빼고 자계의 세기를 곱한다.",
+        "μᵣH는 H+M에 해당한다.",
+        "주어진 H와 비투자율에는 별도의 투자율 환산계수가 필요 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-05",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정자계",
+      "prompt": "x=−a, b에 있는 무한 직선 도선에 각각 +y 방향 2 A, 3 A가 흐른다. 원점에서 자계가 0일 때 a/b는?",
+      "options": [
+        "4/9",
+        "2/3",
+        "3/2",
+        "9/4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/dc8e9f5f4b7b1344b27f0cc94e6261f1339edf1abe882f2d9b9b3641b7690d62.webp",
+              "alt": "2026년 국가직 7급 전기자기학 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "4/9"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9/4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/dc8e9f5f4b7b1344b27f0cc94e6261f1339edf1abe882f2d9b9b3641b7690d62.webp",
+          "alt": "2026년 국가직 7급 전기자기학 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x=−a, b에 있는 무한 직선 도선에 각각 +y 방향 2 A, 3 A가 흐른다. 원점에서 자계가 0일 때 a/b는?\n①4/9\n②2/3\n③3/2\n④9/4",
+      "answer": 1,
+      "explanation": "두 전류의 자기장은 중간에서 반대 방향이다. 2/(2πa)=3/(2πb)에서 a/b=2/3이다.",
+      "choiceNotes": [
+        "선전류의 자계는 거리에 반비례하므로 전류비를 제곱하지 않는다.",
+        "약한 전류에 더 가까워야 두 자계가 상쇄된다.",
+        "a가 b보다 크면 약한 전류가 더 멀어져 상쇄되지 않는다.",
+        "전류비를 뒤집고 제곱한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-06",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "자계 경계조건",
+      "prompt": "투자율 μ인 평행 자성체판 사이에 진공 틈이 있고 표면 전류가 없다. 판 안의 자속밀도 B₀가 경계에 평행할 때 진공의 자속밀도는?",
+      "options": [
+        "μ₀μB₀",
+        "B₀/(μμ₀)",
+        "(μ₀/μ)B₀",
+        "(μ/μ₀)B₀"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/1857b1a9b972935eebbbfd53caa285553ca3b26955bdc368c3567fb0ed84a6a6.webp",
+              "alt": "2026년 국가직 7급 전기자기학 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀μB₀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "B₀/(μμ₀)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(μ₀/μ)B₀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(μ/μ₀)B₀"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/1857b1a9b972935eebbbfd53caa285553ca3b26955bdc368c3567fb0ed84a6a6.webp",
+          "alt": "2026년 국가직 7급 전기자기학 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "투자율 μ인 평행 자성체판 사이에 진공 틈이 있고 표면 전류가 없다. 판 안의 자속밀도 B₀가 경계에 평행할 때 진공의 자속밀도는?\n①μ₀μB₀\n②B₀/(μμ₀)\n③(μ₀/μ)B₀\n④(μ/μ₀)B₀",
+      "answer": 2,
+      "explanation": "표면전류가 없으므로 접선 H가 연속이다. 진공 B/μ₀가 자성체 B₀/μ와 같다.",
+      "choiceNotes": [
+        "투자율 두 개의 곱은 무차원 비가 아니다.",
+        "두 투자율을 모두 분모에 놓으면 자속밀도 단위가 맞지 않는다.",
+        "자성체의 B₀를 μ로 나누고 진공의 μ₀를 곱한다.",
+        "두 매질의 투자율 비를 거꾸로 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-07",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전자유도",
+      "prompt": "+z 방향 자속밀도 1 T에서 x축과 30°인 길이 1 m 도선이 +x 방향으로 20 m/s로 움직인다. 양단 유도기전력 크기(V)는?",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/5f430e11bee7983652b7de24bd1d3a55670790f480ae48ad90933193b852959e.webp",
+              "alt": "2026년 국가직 7급 전기자기학 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/5f430e11bee7983652b7de24bd1d3a55670790f480ae48ad90933193b852959e.webp",
+          "alt": "2026년 국가직 7급 전기자기학 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "+z 방향 자속밀도 1 T에서 x축과 30°인 길이 1 m 도선이 +x 방향으로 20 m/s로 움직인다. 양단 유도기전력 크기(V)는?\n①5\n②10\n③15\n④20",
+      "answer": 1,
+      "explanation": "v×B는 −y 방향이다. 도선의 y축 투영 길이는 1×sin30°=0.5 m라 기전력 크기는 20×0.5=10 V다.",
+      "choiceNotes": [
+        "도선의 투영 길이를 다시 절반으로 줄일 이유가 없다.",
+        "속도와 자기장이 수직이고 유효 길이가 0.5 m다.",
+        "이 값은 투영 길이를 0.75 m로 잡은 경우다.",
+        "도선 전체가 y축과 평행할 때의 최댓값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-08",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정자계",
+      "prompt": "+x 방향 0.5 T 자기장에 놓인 xy평면의 한 변 10 cm, 10회 감은 정사각형 루프에 2 A를 흘린다. 토크(N·m)는?",
+      "options": [
+        "0.05",
+        "0.1",
+        "0.2",
+        "1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/88f3a052a6bea422375098a7a58cbd9d76b61147cdbff4a98df7cbd152c955ca.webp",
+              "alt": "2026년 국가직 7급 전기자기학 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.05"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/88f3a052a6bea422375098a7a58cbd9d76b61147cdbff4a98df7cbd152c955ca.webp",
+          "alt": "2026년 국가직 7급 전기자기학 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "+x 방향 0.5 T 자기장에 놓인 xy평면의 한 변 10 cm, 10회 감은 정사각형 루프에 2 A를 흘린다. 토크(N·m)는?\n①0.05\n②0.1\n③0.2\n④1",
+      "answer": 1,
+      "explanation": "루프 법선과 자계가 수직이므로 토크는 NIAB=10×2×0.1²×0.5=0.1 N·m다.",
+      "choiceNotes": [
+        "전류를 1 A로 적용한 값이다.",
+        "자기 모멘트 0.2 A·m²에 0.5 T를 곱한다.",
+        "자기 모멘트에 자속밀도를 곱하기 전의 수치다.",
+        "한 변 0.1 m를 제곱해야 면적 0.01 m²가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-09",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "맥스웰 방정식",
+      "prompt": "유전율 ε인 선형 매질에서 E=E₀sin(ωt−βz)aₓ일 때 변위전류밀도(A/m²)는?",
+      "options": [
+        "βεE₀cos(ωt−βz)aₓ",
+        "−βεE₀cos(ωt−βz)aₓ",
+        "ωεE₀cos(ωt−βz)aₓ",
+        "−ωεE₀cos(ωt−βz)aₓ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/3463172958e82ac1c8a6f7695d71dd46e559da7a8166f9b1d01755ff4b48819e.webp",
+              "alt": "2026년 국가직 7급 전기자기학 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "βεE₀cos(ωt−βz)aₓ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−βεE₀cos(ωt−βz)aₓ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ωεE₀cos(ωt−βz)aₓ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−ωεE₀cos(ωt−βz)aₓ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/3463172958e82ac1c8a6f7695d71dd46e559da7a8166f9b1d01755ff4b48819e.webp",
+          "alt": "2026년 국가직 7급 전기자기학 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유전율 ε인 선형 매질에서 E=E₀sin(ωt−βz)aₓ일 때 변위전류밀도(A/m²)는?\n①βεE₀cos(ωt−βz)aₓ\n②−βεE₀cos(ωt−βz)aₓ\n③ωεE₀cos(ωt−βz)aₓ\n④−ωεE₀cos(ωt−βz)aₓ",
+      "answer": 2,
+      "explanation": "변위전류밀도 ∂D/∂t=ε∂E/∂t이다. 위상의 시간 미분은 ω이므로 양의 ω 계수가 나온다.",
+      "choiceNotes": [
+        "β는 공간 변화율에 쓰인다.",
+        "−β는 위상을 z로 미분할 때 나온다.",
+        "시간에 대해 사인을 미분하면 ω가 곱해진 코사인이 된다.",
+        "주어진 위상에서 시간 항의 부호는 양수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-10",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전송선로",
+      "prompt": "특성 임피던스가 각각 50 Ω, 75 Ω인 무손실 선로가 z=0에서 연결된다. +z 방향으로 입사할 때 전압 반사계수는?",
+      "options": [
+        "0.5",
+        "0.2",
+        "−0.2",
+        "−0.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/e6e6cc0657b4fb9180d5a7bdab4a0de7abb7f72099071b66f18ad6e2cf0c1c87.webp",
+              "alt": "2026년 국가직 7급 전기자기학 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−0.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−0.5"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/e6e6cc0657b4fb9180d5a7bdab4a0de7abb7f72099071b66f18ad6e2cf0c1c87.webp",
+          "alt": "2026년 국가직 7급 전기자기학 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "특성 임피던스가 각각 50 Ω, 75 Ω인 무손실 선로가 z=0에서 연결된다. +z 방향으로 입사할 때 전압 반사계수는?\n①0.5\n②0.2\n③−0.2\n④−0.5",
+      "answer": 1,
+      "explanation": "전압 반사계수는 (Z₁−Z₀)/(Z₁+Z₀)=(75−50)/125=0.2다.",
+      "choiceNotes": [
+        "차를 50으로 나누지 않고 두 임피던스 합으로 나눈다.",
+        "더 큰 임피던스로 입사해 양의 반사가 생긴다.",
+        "전류 반사계수의 부호를 쓴 값이다.",
+        "부호가 반대이고 절댓값도 25/125보다 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-11",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정전계",
+      "prompt": "z=4, 1, −4인 무한 평면의 면전하밀도가 각각 −8, 6, 3 nC/m²일 때 진공에서 P(1,3,−3)의 전계(nV/m)는?",
+      "options": [
+        "5a_z/(2ε₀)",
+        "2ε₀a_z/5",
+        "−5a_z/(2ε₀)",
+        "−2ε₀a_z/5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/ea5c25e94d32fa8bbfc59febb06ef59f60de0be7cc661437ebf3902528bff6c8.webp",
+              "alt": "2026년 국가직 7급 전기자기학 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5a_z/(2ε₀)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2ε₀a_z/5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−5a_z/(2ε₀)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−2ε₀a_z/5"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/ea5c25e94d32fa8bbfc59febb06ef59f60de0be7cc661437ebf3902528bff6c8.webp",
+          "alt": "2026년 국가직 7급 전기자기학 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "z=4, 1, −4인 무한 평면의 면전하밀도가 각각 −8, 6, 3 nC/m²일 때 진공에서 P(1,3,−3)의 전계(nV/m)는?\n①5a_z/(2ε₀)\n②2ε₀a_z/5\n③−5a_z/(2ε₀)\n④−2ε₀a_z/5",
+      "answer": 0,
+      "explanation": "관측점은 위 두 면 아래, 맨 아래 면 위에 있다. +z 성분의 분자는 8−6+3=5이며 공통 분모는 2ε₀이다.",
+      "choiceNotes": [
+        "음전하 쪽으로 향하는 위쪽 성분과 두 양전하가 만드는 반대 성분을 합한 값이다.",
+        "무한 평면 전계는 유전율에 반비례한다.",
+        "세 면의 기여를 합하면 +z 방향이다.",
+        "방향도 반대이고 유전율 위치도 뒤집혔다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-12",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "로런츠 힘",
+      "prompt": "직교 성분 E=(1,−2,1) V/m, B=(1,3,2) T인 공간에서 v=(2,1,−1) m/s로 움직이는 −3 C 전하에 작용하는 힘(N)은?",
+      "options": [
+        "(−18,21,−18)",
+        "(18,−21,18)",
+        "(−18,9,−18)",
+        "(18,−9,18)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/2721e7ed3fdaebcea5f861d762212eec68cf1f967f8eb42d9fc31ce0d6acba4e.webp",
+              "alt": "2026년 국가직 7급 전기자기학 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(−18,21,−18)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(18,−21,18)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(−18,9,−18)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(18,−9,18)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/2721e7ed3fdaebcea5f861d762212eec68cf1f967f8eb42d9fc31ce0d6acba4e.webp",
+          "alt": "2026년 국가직 7급 전기자기학 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직교 성분 E=(1,−2,1) V/m, B=(1,3,2) T인 공간에서 v=(2,1,−1) m/s로 움직이는 −3 C 전하에 작용하는 힘(N)은?\n①(−18,21,−18)\n②(18,−21,18)\n③(−18,9,−18)\n④(18,−9,18)",
+      "answer": 0,
+      "explanation": "v×B=(5,−5,5)이다. E를 더한 (6,−7,6)에 전하량 −3을 곱한다.",
+      "choiceNotes": [
+        "세 성분은 −18, 21, −18 N이다.",
+        "전하가 양수일 때의 방향이다.",
+        "y 성분에는 전계 −2와 외적 −5가 함께 들어가므로 21 N이다.",
+        "음전하의 부호와 전계의 y 성분을 모두 확인해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-13",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정자계",
+      "prompt": "반지름 a와 2a인 동심 1/4 원호 두 개와 방사 방향 직선 두 개로 된 폐경로에 전류 I가 흐른다. 중심 O의 자속밀도 크기는?",
+      "options": [
+        "μ₀I/(2a)",
+        "μ₀I/(4a)",
+        "μ₀I/(8a)",
+        "μ₀I/(16a)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/acac6782148ddaac832b90acc17f6055e78d6331f6e27668166070a1afb7e526.webp",
+              "alt": "2026년 국가직 7급 전기자기학 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I/(2a)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I/(4a)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I/(8a)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I/(16a)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/acac6782148ddaac832b90acc17f6055e78d6331f6e27668166070a1afb7e526.webp",
+          "alt": "2026년 국가직 7급 전기자기학 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "반지름 a와 2a인 동심 1/4 원호 두 개와 방사 방향 직선 두 개로 된 폐경로에 전류 I가 흐른다. 중심 O의 자속밀도 크기는?\n①μ₀I/(2a)\n②μ₀I/(4a)\n③μ₀I/(8a)\n④μ₀I/(16a)",
+      "answer": 3,
+      "explanation": "방사상 직선 구간은 중심에서 자계를 만들지 않는다. 1/4 원호 두 개가 만드는 반대 방향의 장을 빼면 μ₀I/(16a)이다.",
+      "choiceNotes": [
+        "반지름 a인 온전한 원의 중심 값이다.",
+        "반지름 a인 반원에 해당한다.",
+        "안쪽 원호만 반영했고 바깥 원호 기여를 빼야 한다.",
+        "μ₀I/(8a)에서 μ₀I/(16a)를 뺀 크기다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-14",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "유전체",
+      "prompt": "유전율 2ε₀인 A와 3ε₀인 B의 경계에 자유전하가 없다. A의 전계가 경계면과 45°일 때 B 전계와 경계면이 이루는 θ_B의 탄젠트는?",
+      "options": [
+        "1/2",
+        "2/3",
+        "4/3",
+        "3/2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/585e7fc80d959a76f7fa58707c810837179129823acd4c246caac7205f66fc15.webp",
+              "alt": "2026년 국가직 7급 전기자기학 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3/2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/585e7fc80d959a76f7fa58707c810837179129823acd4c246caac7205f66fc15.webp",
+          "alt": "2026년 국가직 7급 전기자기학 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유전율 2ε₀인 A와 3ε₀인 B의 경계에 자유전하가 없다. A의 전계가 경계면과 45°일 때 B 전계와 경계면이 이루는 θ_B의 탄젠트는?\n①1/2\n②2/3\n③4/3\n④3/2",
+      "answer": 1,
+      "explanation": "경계면 기준 각의 탄젠트는 법선 전계/접선 전계다. 접선 전계와 법선 전속밀도가 연속이므로 tanθ_B=(2/3)tan45°이다.",
+      "choiceNotes": [
+        "A의 유전율만으로는 두 매질의 전계 비를 결정할 수 없다.",
+        "B의 법선 성분이 A의 2/3로 줄고 접선 성분은 같다.",
+        "유전율이 커진 B에서 법선 전계가 증가할 수 없다.",
+        "각을 경계의 법선 기준으로 해석하여 비를 뒤집었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-15",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "자성체",
+      "prompt": "자성체의 특성 중 옳지 않은 것은?",
+      "options": [
+        "상자성체는 양의 자화율을 가지며 비투자율이 1보다 약간 크다.",
+        "반자성체는 외부 자계 반대로 자화되고 자화율은 음수다.",
+        "강자성체는 자구 구조와 자기이력 특성을 보인다.",
+        "강자성체의 자화율은 퀴리 온도 이상에서 더 커진다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/bbd91299e17b9eb024cbebbbee2722653c0a2d25026d123a2a1494d5929d3b80.webp",
+              "alt": "2026년 국가직 7급 전기자기학 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "상자성체는 양의 자화율을 가지며 비투자율이 1보다 약간 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "반자성체는 외부 자계 반대로 자화되고 자화율은 음수다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "강자성체는 자구 구조와 자기이력 특성을 보인다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "강자성체의 자화율은 퀴리 온도 이상에서 더 커진다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/bbd91299e17b9eb024cbebbbee2722653c0a2d25026d123a2a1494d5929d3b80.webp",
+          "alt": "2026년 국가직 7급 전기자기학 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "자성체의 특성 중 옳지 않은 것은?\n①상자성체는 양의 자화율을 가지며 비투자율이 1보다 약간 크다.\n②반자성체는 외부 자계 반대로 자화되고 자화율은 음수다.\n③강자성체는 자구 구조와 자기이력 특성을 보인다.\n④강자성체의 자화율은 퀴리 온도 이상에서 더 커진다.",
+      "answer": 3,
+      "explanation": "퀴리 온도를 넘으면 강자성 질서가 사라지고 상자성을 보인다. 고온 쪽에서 자화율은 온도가 오를수록 감소한다.",
+      "choiceNotes": [
+        "작은 양의 자화율은 비투자율을 1보다 조금 크게 만든다.",
+        "반자성 자화는 가한 자계와 반대 방향이다.",
+        "자구 변화와 잔류자화 때문에 자화 과정에 이력이 나타난다.",
+        "퀴리 온도보다 높을수록 더 커진다는 서술이 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-16",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전송선로",
+      "prompt": "100 MHz 무손실 전송선로의 위상상수 β=0.8π rad/m, 특성 임피던스 50 Ω일 때 단위 길이당 정전용량(pF/m)은?",
+      "options": [
+        "20",
+        "40",
+        "80",
+        "160"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/2c014d33c1d88c6669c51deb27cba0f5e301626370e66b8e728ee746a087f5a2.webp",
+              "alt": "2026년 국가직 7급 전기자기학 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "80"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "160"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/2c014d33c1d88c6669c51deb27cba0f5e301626370e66b8e728ee746a087f5a2.webp",
+          "alt": "2026년 국가직 7급 전기자기학 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "100 MHz 무손실 전송선로의 위상상수 β=0.8π rad/m, 특성 임피던스 50 Ω일 때 단위 길이당 정전용량(pF/m)은?\n①20\n②40\n③80\n④160",
+      "answer": 2,
+      "explanation": "무손실 선로에서 β=ω√(L′C′), Z₀=√(L′/C′)이다. C′=β/(ωZ₀)=8×10⁻¹¹ F/m이다.",
+      "choiceNotes": [
+        "주어진 주파수와 임피던스에서 20 pF/m이면 β=0.2π이다.",
+        "40 pF/m이면 위상상수가 0.4π에 그친다.",
+        "0.8π를 2π×10⁸×50으로 나눈 뒤 pF로 환산한다.",
+        "각주파수에 들어가는 2를 생략하면 두 배가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-17",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "유전체",
+      "prompt": "간격 1 cm인 공기 평행판 커패시터를 100 V로 충전한 후 전원을 분리한다. 두께 0.5 cm, 비유전율 7인 판을 평행 삽입하면 판 내부 전계(kV/m)는?",
+      "options": [
+        "1/7",
+        "5/7",
+        "10/7",
+        "10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/f5c91791df44485d76d3d0bae06ba1a703b82cb810dcdc312b891dfde6e9954f.webp",
+              "alt": "2026년 국가직 7급 전기자기학 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5/7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10/7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/f5c91791df44485d76d3d0bae06ba1a703b82cb810dcdc312b891dfde6e9954f.webp",
+          "alt": "2026년 국가직 7급 전기자기학 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "간격 1 cm인 공기 평행판 커패시터를 100 V로 충전한 후 전원을 분리한다. 두께 0.5 cm, 비유전율 7인 판을 평행 삽입하면 판 내부 전계(kV/m)는?\n①1/7\n②5/7\n③10/7\n④10",
+      "answer": 2,
+      "explanation": "전원을 분리해 판의 자유전하가 보존되므로 D=ε₀V₀/d이다. 유전체 내부 E=D/(7ε₀)=10/7 kV/m이다.",
+      "choiceNotes": [
+        "처음 공기 중 전계는 1이 아니라 10 kV/m이다.",
+        "두께가 절반이라고 내부 전계까지 절반으로 줄지 않는다.",
+        "처음 전계 10 kV/m를 비유전율 7로 나눈다.",
+        "이 값은 남은 공기층의 전계다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-18",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정자계",
+      "prompt": "+z 방향 전류 I가 흐르는 무한 도선에서 거리 r의 벡터 자기퍼텐셜은? r=r₀에서 A=0이다.",
+      "options": [
+        "μ₀I ln(r₀/r)a_z/(2π)",
+        "μ₀I ln(r/r₀)a_z/(2π)",
+        "μ₀I ln(r₀/r)a_z/(2πr)",
+        "μ₀I ln(r/r₀)a_z/(2πr)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/27c92bb4f039789170a9235f694d4a0ab4d5e1d3b8a5cb05c9c7402e189e73bc.webp",
+              "alt": "2026년 국가직 7급 전기자기학 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I ln(r₀/r)a_z/(2π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I ln(r/r₀)a_z/(2π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I ln(r₀/r)a_z/(2πr)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀I ln(r/r₀)a_z/(2πr)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/27c92bb4f039789170a9235f694d4a0ab4d5e1d3b8a5cb05c9c7402e189e73bc.webp",
+          "alt": "2026년 국가직 7급 전기자기학 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "+z 방향 전류 I가 흐르는 무한 도선에서 거리 r의 벡터 자기퍼텐셜은? r=r₀에서 A=0이다.\n①μ₀I ln(r₀/r)a_z/(2π)\n②μ₀I ln(r/r₀)a_z/(2π)\n③μ₀I ln(r₀/r)a_z/(2πr)\n④μ₀I ln(r/r₀)a_z/(2πr)",
+      "answer": 0,
+      "explanation": "축 방향 퍼텐셜에 대해 Bφ=−dA_z/dr=μ₀I/(2πr)이다. 기준점 r₀부터 적분하면 ln(r₀/r)이 나온다.",
+      "choiceNotes": [
+        "r=r₀에서 0이고 음의 미분이 양의 원주 방향 자속밀도다.",
+        "로그의 비가 뒤집혀 자기장 방향이 바뀐다.",
+        "1/r를 적분했으므로 로그 밖에 1/r가 남지 않는다.",
+        "로그 부호와 외부 r 인자가 모두 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-19",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "정전계",
+      "prompt": "반지름 a, b인 동축선로의 안쪽 도체가 바깥보다 전위 V₀만큼 높다. 사이 유전율이 ε일 때 r=a의 면전하밀도는?",
+      "options": [
+        "a ln(a/b)/(εV₀)",
+        "a ln(b/a)/(εV₀)",
+        "εV₀/[a ln(a/b)]",
+        "εV₀/[a ln(b/a)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/413c43a20609bd2bf5dda7f4196dcf9cebce68921f049edb5209f836580e8791.webp",
+              "alt": "2026년 국가직 7급 전기자기학 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "a ln(a/b)/(εV₀)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "a ln(b/a)/(εV₀)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "εV₀/[a ln(a/b)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "εV₀/[a ln(b/a)]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/413c43a20609bd2bf5dda7f4196dcf9cebce68921f049edb5209f836580e8791.webp",
+          "alt": "2026년 국가직 7급 전기자기학 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "반지름 a, b인 동축선로의 안쪽 도체가 바깥보다 전위 V₀만큼 높다. 사이 유전율이 ε일 때 r=a의 면전하밀도는?\n①a ln(a/b)/(εV₀)\n②a ln(b/a)/(εV₀)\n③εV₀/[a ln(a/b)]\n④εV₀/[a ln(b/a)]",
+      "answer": 3,
+      "explanation": "동축선로의 전계는 V₀/[r ln(b/a)]이다. 안쪽 도체 표면에서 법선 전속밀도 εE가 면전하밀도다.",
+      "choiceNotes": [
+        "전압에 반비례하고 로그의 부호도 반대다.",
+        "면전하밀도와 역수 관계인 식이다.",
+        "b가 a보다 크므로 ln(a/b)는 음수가 되어 안쪽의 양전하와 모순된다.",
+        "r=a를 대입한 전계에 ε을 곱했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-20",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전자유도",
+      "prompt": "y축의 무한 직선 전류 I에서 거리 x₀에 가까운 변이 있는 한 변 a인 정사각형 루프가 +x 방향 속력 v로 움직인다. 유도기전력의 크기는?",
+      "options": [
+        "μ₀vaI ln[x₀/(x₀+a)]/(2π)",
+        "μ₀va²I ln[x₀/(x₀+a)]/(2π)",
+        "μ₀vaI/[2πx₀(x₀+a)]",
+        "μ₀va²I/[2πx₀(x₀+a)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/405d9c114d0ce0b52ff3327e5d279fd046c4c45607e88d95b4de40bb4e2ce2bd.webp",
+              "alt": "2026년 국가직 7급 전기자기학 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀vaI ln[x₀/(x₀+a)]/(2π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀va²I ln[x₀/(x₀+a)]/(2π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀vaI/[2πx₀(x₀+a)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "μ₀va²I/[2πx₀(x₀+a)]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/405d9c114d0ce0b52ff3327e5d279fd046c4c45607e88d95b4de40bb4e2ce2bd.webp",
+          "alt": "2026년 국가직 7급 전기자기학 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "y축의 무한 직선 전류 I에서 거리 x₀에 가까운 변이 있는 한 변 a인 정사각형 루프가 +x 방향 속력 v로 움직인다. 유도기전력의 크기는?\n①μ₀vaI ln[x₀/(x₀+a)]/(2π)\n②μ₀va²I ln[x₀/(x₀+a)]/(2π)\n③μ₀vaI/[2πx₀(x₀+a)]\n④μ₀va²I/[2πx₀(x₀+a)]",
+      "answer": 3,
+      "explanation": "두 세로변의 운동기전력 차는 μ₀Iva/(2π)×[1/x₀−1/(x₀+a)]이다. 분수 차에서 a가 하나 더 생긴다.",
+      "choiceNotes": [
+        "로그는 자속을 적분할 때 생기고 시간 미분하면 사라진다.",
+        "로그가 남아 있고 기전력 단위도 맞지 않는다.",
+        "두 역수의 차를 통분할 때 분자에 a가 필요하다.",
+        "두 변의 길이와 위치 차에서 각각 a가 한 번씩 곱해진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-21",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전자유도",
+      "prompt": "xy평면 원형 루프를 +z 방향으로 통과하는 자속이 Φ(t)=sin t Wb이다. 오른쪽 틈의 위 단자 a와 아래 단자 b 사이 V_ab 그래프는?",
+      "options": [
+        "sin t",
+        "−cos t",
+        "−sin t",
+        "cos t"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/74d2df7ba0f79ca16958c2117011981238486e357ded230e1709419c12c5e694.webp",
+              "alt": "2026년 국가직 7급 전기자기학 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "sin t"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−cos t"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−sin t"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "cos t"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/74d2df7ba0f79ca16958c2117011981238486e357ded230e1709419c12c5e694.webp",
+          "alt": "2026년 국가직 7급 전기자기학 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "xy평면 원형 루프를 +z 방향으로 통과하는 자속이 Φ(t)=sin t Wb이다. 오른쪽 틈의 위 단자 a와 아래 단자 b 사이 V_ab 그래프는?\n①sin t\n②−cos t\n③−sin t\n④cos t",
+      "answer": 3,
+      "explanation": "t=0에서 +z 자속이 증가하므로 위에서 볼 때 시계방향으로 전류를 유도한다. 틈에서는 a에서 b로 향하므로 V_ab=cos t이다.",
+      "choiceNotes": [
+        "자속 자체를 그린 곡선으로 처음 기전력이 0이 된다.",
+        "단자 순서를 뒤집었을 때 나오는 그래프다.",
+        "자속의 부호만 바꾸고 시간 미분을 생략했다.",
+        "처음에 +1이고 π/2에서 0, π에서 −1이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-22",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "페이저",
+      "prompt": "시정현 벡터장 페이저 Bₛ=(20/j)aₓ+10exp(j2π/3)aᵧ의 순시 표현을 (x,y) 성분으로 나타내면?",
+      "options": [
+        "(20sinωt, 10cos(ωt+2π/3))",
+        "(−20sinωt, 10cos(ωt+2π/3))",
+        "(20cosωt, 10sin(ωt−2π/3))",
+        "(−20cosωt, 10sin(ωt+2π/3))"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/8c804507f82bab9463115900a11b4f7471e7cd5a83d56d9f9d7ae90e3c69b840.webp",
+              "alt": "2026년 국가직 7급 전기자기학 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(20sinωt, 10cos(ωt+2π/3))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(−20sinωt, 10cos(ωt+2π/3))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(20cosωt, 10sin(ωt−2π/3))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(−20cosωt, 10sin(ωt+2π/3))"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/8c804507f82bab9463115900a11b4f7471e7cd5a83d56d9f9d7ae90e3c69b840.webp",
+          "alt": "2026년 국가직 7급 전기자기학 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "시정현 벡터장 페이저 Bₛ=(20/j)aₓ+10exp(j2π/3)aᵧ의 순시 표현을 (x,y) 성분으로 나타내면?\n①(20sinωt, 10cos(ωt+2π/3))\n②(−20sinωt, 10cos(ωt+2π/3))\n③(20cosωt, 10sin(ωt−2π/3))\n④(−20cosωt, 10sin(ωt+2π/3))",
+      "answer": 0,
+      "explanation": "페이저에 exp(jωt)를 곱한 실수부를 취한다. 1/j=−j이므로 x 성분은 20cos(ωt−π/2)이다.",
+      "choiceNotes": [
+        "x 성분은 양의 사인이고 y 성분은 위상이 2π/3 앞선 코사인이다.",
+        "−j의 실수부 변환에서 사인의 부호를 거꾸로 취했다.",
+        "x축의 −π/2 위상이 빠지고 y축 위상도 바뀌었다.",
+        "x축은 초기값이 0이어야 하며 y축은 코사인 기준이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-23",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "평면파",
+      "prompt": "무원천 자유공간에서 E=2cos(10⁸t−βz)aᵧ V/m, c=3×10⁸ m/s이다. 옳지 않은 것은?",
+      "options": [
+        "전계 페이저는 2exp(−jβz)aᵧ이다.",
+        "∇·Eₛ=0",
+        "∇·Hₛ=0",
+        "β=3/2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/ea2e4d76657732840f5f3505e273f1ddecad83e4512afadf16ef8297edb06e66.webp",
+              "alt": "2026년 국가직 7급 전기자기학 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "전계 페이저는 2exp(−jβz)aᵧ이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "∇·Eₛ=0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "∇·Hₛ=0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "β=3/2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/ea2e4d76657732840f5f3505e273f1ddecad83e4512afadf16ef8297edb06e66.webp",
+          "alt": "2026년 국가직 7급 전기자기학 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "무원천 자유공간에서 E=2cos(10⁸t−βz)aᵧ V/m, c=3×10⁸ m/s이다. 옳지 않은 것은?\n①전계 페이저는 2exp(−jβz)aᵧ이다.\n②∇·Eₛ=0\n③∇·Hₛ=0\n④β=3/2",
+      "answer": 3,
+      "explanation": "자유공간의 파수 β=ω/c=10⁸/(3×10⁸)=1/3 rad/m이다.",
+      "choiceNotes": [
+        "시간 인자를 분리하면 음의 z 위상 항이 남는다.",
+        "전계가 y 방향이고 z에만 의존하므로 발산이 0이다.",
+        "균일한 자유공간에서 자속밀도의 발산이 0이므로 자계의 발산도 0이다.",
+        "3/2는 주어진 각주파수와 광속의 비와 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-24",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전자기 에너지",
+      "prompt": "안쪽 반지름 a, 바깥 반지름 b인 동축선로에 전압 V₀를 인가해 내부 도체에 +z 방향 정전류 I가 흐른다. 두 도체 사이 포인팅 벡터는?",
+      "options": [
+        "V₀I a_z/[2πr ln(b/a)]",
+        "V₀I a_z/[2πr² ln(b/a)]",
+        "V₀I a_z/[2πr ln(a/b)]",
+        "V₀I a_z/[2πr² ln(a/b)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/b41743a812491b59d4f294289a591df9a99f360eea747da269fead773f4e7233.webp",
+              "alt": "2026년 국가직 7급 전기자기학 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "V₀I a_z/[2πr ln(b/a)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "V₀I a_z/[2πr² ln(b/a)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "V₀I a_z/[2πr ln(a/b)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "V₀I a_z/[2πr² ln(a/b)]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/b41743a812491b59d4f294289a591df9a99f360eea747da269fead773f4e7233.webp",
+          "alt": "2026년 국가직 7급 전기자기학 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "안쪽 반지름 a, 바깥 반지름 b인 동축선로에 전압 V₀를 인가해 내부 도체에 +z 방향 정전류 I가 흐른다. 두 도체 사이 포인팅 벡터는?\n①V₀I a_z/[2πr ln(b/a)]\n②V₀I a_z/[2πr² ln(b/a)]\n③V₀I a_z/[2πr ln(a/b)]\n④V₀I a_z/[2πr² ln(a/b)]",
+      "answer": 1,
+      "explanation": "Eᵣ=V₀/[r ln(b/a)], Hφ=I/(2πr)이다. E×H는 +z 방향이며 크기는 1/r²에 비례한다.",
+      "choiceNotes": [
+        "자계와 전계 양쪽의 거리 의존성을 반영해야 한다.",
+        "두 장을 곱하면 분모에 2πr² ln(b/a)가 온다.",
+        "거리의 지수와 로그 안의 반지름 순서가 모두 잘못됐다.",
+        "ln(a/b)는 음수라 전력 전달 방향을 거꾸로 만든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electromagnetism-25",
+      "subjectId": "electromagnetism",
+      "kind": "official",
+      "unit": "전송선로",
+      "prompt": "공기 중 길이 3 m, 특성 임피던스 120π Ω인 무손실 선로 끝을 단락했다. 37.5 MHz에서 입력 임피던스 특성은? 광속은 3×10⁸ m/s이다.",
+      "options": [
+        "개방",
+        "단락",
+        "유도성",
+        "용량성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electromagnetism/0a4ff5f46e656f343bc3f6c42ac62878399dd5109ed3a356c47fe2f29bc7a8be.webp",
+              "alt": "2026년 국가직 7급 전기자기학 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "개방"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "단락"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "유도성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "용량성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electromagnetism/0a4ff5f46e656f343bc3f6c42ac62878399dd5109ed3a356c47fe2f29bc7a8be.webp",
+          "alt": "2026년 국가직 7급 전기자기학 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "공기 중 길이 3 m, 특성 임피던스 120π Ω인 무손실 선로 끝을 단락했다. 37.5 MHz에서 입력 임피던스 특성은? 광속은 3×10⁸ m/s이다.\n①개방\n②단락\n③유도성\n④용량성",
+      "answer": 3,
+      "explanation": "파장은 8 m이고 전기 길이는 3π/4다. 단락 선로의 입력 임피던스는 jZ₀tan(3π/4)=−j120π Ω이다.",
+      "choiceNotes": [
+        "개방으로 보이려면 길이가 홀수배 1/4파장이어야 한다.",
+        "반파장의 정수배에서 단락이 반복된다.",
+        "유도성이라면 리액턴스가 양수여야 한다.",
+        "순허수 임피던스의 허수부가 음수이므로 용량성이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10.pdf",
+        "sha256": "25a4b83aabf49154834f71d329f782fcd5faa4c395743f205c9bd96954b0ca10",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
     }
   ]
 }
