@@ -94,7 +94,8 @@ extension LibraryStudy on StudyController {
         : ['national', 'local'];
     return examSubjects.contains(q.subject) &&
         allowed.contains(q.data['examType']) &&
-        (sources.isEmpty || sources.contains(q.data['examType']));
+        // A restored selection may predate a track's restriction to one source.
+        (!sources.any(allowed.contains) || sources.contains(q.data['examType']));
   }
 
   List<StudyPaper> get myPapers =>

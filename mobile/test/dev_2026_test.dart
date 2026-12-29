@@ -63,7 +63,7 @@ void main() {
       'health-9' => ['publichealth', 'health'],
       'building-9' => ['construction', 'structure'],
       'tax-9' => ['accounting', 'tax', 'localtax'],
-      'customs-9' => ['accounting', 'customs'],
+      'customs-9' => ['accountingprinciples', 'customs'],
       'environment-9' => ['chemistry', 'engineering'],
       'electronics-9' => ['electronics'],
       'safety-9' => ['safety', 'disaster'],
@@ -75,7 +75,7 @@ void main() {
       _ => ['computer', 'security'],
     };
     final exams = switch (track) {
-      'prosecution-9' || 'narcotics-9' => ['national'],
+      'customs-9' || 'prosecution-9' || 'narcotics-9' => ['national'],
       'protection-9' || 'railway-9' || 'landscape-9' || 'wireless-9' => ['national'],
       'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
@@ -96,7 +96,8 @@ void main() {
         final tax = papers.singleWhere((p) => p.subject == 'tax');
         expect(tax.questions.first.id, 'official-2026-national-tax-01');
       } else if (track == 'customs-9') {
-        expect(papers.where((p) => p.subject == 'accounting'), hasLength(2));
+        expect(c.examSubjects, isNot(contains('accounting')));
+        expect(papers.where((p) => p.subject == 'accountingprinciples'), hasLength(1));
         final customs = papers.singleWhere((p) => p.subject == 'customs');
         expect(customs.questions.first.id, 'official-2026-national-customs-01');
       } else {
@@ -141,6 +142,21 @@ void main() {
       }
     });
   }
+  test('legacy customs backup retains accounting progress and shows the national syllabus', () async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.configureExam('customs-9', ['national']);
+    c.state['settings']['mobileExamSources'] = ['local'];
+    final old = bank.byId['official-2026-local-accounting-01']!;
+    await c.start([old]);
+    await c.star(old.id);
+    await c.answer(old, old.key.first, 'sure');
+    final restored = await StudyController.load(MemoryStorage(), bank);
+    await restored.restore(c.export());
+    expect(restored.attempts.single['correct'], isTrue);
+    expect(restored.state['bookmarks'], contains(old.id));
+    expect(restored.myPapers.map((p) => p.subject), contains('accountingprinciples'));
+    expect(restored.myPapers.every((p) => p.source == 'national'), isTrue);
+  });
   test('database keys and join clauses survive the mobile export', () {
     final six = bank.byId['official-2026-national-database-06']!;
     expect(six.body, contains('<u>사번</u>'));
@@ -213,6 +229,8 @@ void main() {
         'customs-11',
         'customs-13',
         'customs-17',
+        'accountingprinciples-09',
+        'accountingprinciples-13',
         'accounting-06',
         'accounting-09',
         'accounting-20',
@@ -245,7 +263,7 @@ void main() {
           expect(q.body, contains('<table'));
           expect(q.body, contains('(다)'));
         }
-        if (id == 'accounting-09') {
+        if (id == 'accounting-09' || id == 'accountingprinciples-09') {
           expect('<table'.allMatches(q.body), hasLength(2));
           expect(q.body, contains('매출채권'));
           expect(q.body, contains('소모품비'));

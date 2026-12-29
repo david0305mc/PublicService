@@ -394,6 +394,17 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '관측 기준표'):
             dev.validate(bad)
 
+    def test_accounting_principles(self):
+        rows, = self.check_papers(dev.ACCOUNTING_PRINCIPLES, (0,), (4, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '43122134421423214331')
+        national, _ = dev.build(dev.ACCOUNTING[0])
+        for a, b in zip(rows, national):
+            self.assertNotEqual(a['id'], b['id'])
+            self.assertIn('한국채택국제회계기준', a['prompt'])
+            self.assertEqual(a['prompt'] == b['prompt'], a['number'] not in (6, 7, 16, 17, 18, 19, 20))
+        self.assertIn('220,000', rows[6]['options'][rows[6]['answer']])
+        self.assertIn('100,000', rows[18]['options'][rows[18]['answer']])
+
     def test_criminology(self):
         rows, = self.check_papers(dev.CRIMINOLOGY, (0,), (4, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12312432243322231314')

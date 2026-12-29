@@ -75,7 +75,9 @@ CRIMINAL_GENERAL = ['mobile/content/reviews/criminalgeneral-2026-national-crimin
 PROCEDURE = ['mobile/content/reviews/procedure-2026-national-procedure.json']
 PROCEDURE_INTRO = ['mobile/content/reviews/procedureintro-2026-national-procedureintro.json']
 CRIMINOLOGY = ['mobile/content/reviews/criminology-2026-national-criminology.json']
+ACCOUNTING_PRINCIPLES = ['mobile/content/reviews/accountingprinciples-2026-national-accountingprinciples.json']
 TRACKS = {
+    'accountingprinciples': ACCOUNTING_PRINCIPLES,
     'criminology': CRIMINOLOGY,
     'procedureintro': PROCEDURE_INTRO,
     'procedure': PROCEDURE,
@@ -127,7 +129,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'accountingprinciples', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -453,7 +455,9 @@ def validate(r):
             label, = [w for w in words if w[4] == r['subjectName'].replace('ㆍ', '·')]
         else:
             label, = [w for w in words if w[4] == r['subjectName']]
-        if subject == 'accounting':
+        if subject == 'accountingprinciples' and (exam != 'national' or r['answerPage'] != 4):
+            raise ValueError('회계원리 정답표 불일치')
+        if subject in ('accounting', 'accountingprinciples'):
             # The local answer row is aligned with the second of three title lines.
             if exam == 'local':
                 scope = normalize(r['scope'])
@@ -1027,7 +1031,7 @@ def hwpx_paper(r, name):
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
                  native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
-                 chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
+                 chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
         if r['subjectId'] == 'landscapeplan' and n == 19:
@@ -1088,7 +1092,7 @@ def build(path):
     for row, s in zip(rows, r['solutions']):
         if r['subjectId'] in ('nursing', 'communitynursing'):
             row.update(examId=r['examId'], examName='지방직 8급')
-        if r['subjectId'] in ('accounting', 'localtax'):
+        if r['subjectId'] in ('accounting', 'accountingprinciples', 'localtax'):
             # Keep the paper-wide assumptions available during single-question practice.
             notice = r['instructions']
             row['content']['prompt'].append([dict(type='text', text=notice)])
@@ -1145,6 +1149,12 @@ def main(check, year, track='dev'):
         'safety': (SAFETY_SUBJECTS, '방재안전'),
         'electronics': (('electronics',), '전자공학개론'),
     }
+    if track == 'accountingprinciples':
+        curriculum = catalog['curriculum']
+        customs, = [t for t in curriculum['tracks'] if t['id'] == 'customs-9']
+        customs.update(source='national', subjectIds=['korean', 'english', 'customs', 'accountingprinciples'])
+        subject, = [s for s in curriculum['subjects'] if s['id'] == track]
+        subject['description'] = '전문 과목'
     if track == 'criminal':
         tracks = catalog['curriculum']['tracks']
         if not any(t['id'] == 'narcotics-9' for t in tracks):
