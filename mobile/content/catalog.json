@@ -1127,6 +1127,24 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "urban",
+        "name": "도시계획",
+        "short": "도시",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "disasterlaw",
+        "name": "방재관계법규",
+        "short": "방재",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -2022,6 +2040,18 @@
           "silviculture",
           "forestry",
           "landscape"
+        ]
+      },
+      {
+        "id": "disaster-7",
+        "grade": "국가직 7급",
+        "name": "방재안전",
+        "source": "national7",
+        "subjectIds": [
+          "disaster",
+          "safety",
+          "urban",
+          "disasterlaw"
         ]
       }
     ],
@@ -30083,6 +30113,190 @@
         "label": "궁궐 후원",
         "sourceLabels": [
           "궁궐 후원"
+        ]
+      },
+      {
+        "id": "unit-92c1e8eb88a0",
+        "subjectId": "disaster",
+        "label": "고도신뢰조직",
+        "sourceLabels": [
+          "고도신뢰조직"
+        ]
+      },
+      {
+        "id": "unit-ef0dd08675af",
+        "subjectId": "disaster",
+        "label": "재난 유형",
+        "sourceLabels": [
+          "재난 유형"
+        ]
+      },
+      {
+        "id": "unit-219faab89e33",
+        "subjectId": "disaster",
+        "label": "관리 방식",
+        "sourceLabels": [
+          "관리 방식"
+        ]
+      },
+      {
+        "id": "unit-74a76a8eacf6",
+        "subjectId": "disaster",
+        "label": "자연재난 지표",
+        "sourceLabels": [
+          "자연재난 지표"
+        ]
+      },
+      {
+        "id": "unit-cca24e80d1c1",
+        "subjectId": "disaster",
+        "label": "황사경보",
+        "sourceLabels": [
+          "황사경보"
+        ]
+      },
+      {
+        "id": "unit-2b9f0a82230e",
+        "subjectId": "disaster",
+        "label": "존스 분류",
+        "sourceLabels": [
+          "존스 분류"
+        ]
+      },
+      {
+        "id": "unit-8a657f37a469",
+        "subjectId": "disaster",
+        "label": "위험구역 설정",
+        "sourceLabels": [
+          "위험구역 설정"
+        ]
+      },
+      {
+        "id": "unit-80d8d7b1c7eb",
+        "subjectId": "disaster",
+        "label": "폭발 분류",
+        "sourceLabels": [
+          "폭발 분류"
+        ]
+      },
+      {
+        "id": "unit-5e1b4e68e314",
+        "subjectId": "disaster",
+        "label": "산불의 형태",
+        "sourceLabels": [
+          "산불의 형태"
+        ]
+      },
+      {
+        "id": "unit-c9b29ab6f616",
+        "subjectId": "disaster",
+        "label": "지진파",
+        "sourceLabels": [
+          "지진파"
+        ]
+      },
+      {
+        "id": "unit-80c473bb0f99",
+        "subjectId": "disaster",
+        "label": "긴급구조 현장지휘",
+        "sourceLabels": [
+          "긴급구조 현장지휘"
+        ]
+      },
+      {
+        "id": "unit-5354a69b7496",
+        "subjectId": "disaster",
+        "label": "금속화재 분류",
+        "sourceLabels": [
+          "금속화재 분류"
+        ]
+      },
+      {
+        "id": "unit-9c8873e79c18",
+        "subjectId": "disaster",
+        "label": "소방조직 연혁",
+        "sourceLabels": [
+          "소방조직 연혁"
+        ]
+      },
+      {
+        "id": "unit-9ce299b4e030",
+        "subjectId": "disaster",
+        "label": "도시침수 연구",
+        "sourceLabels": [
+          "도시침수 연구"
+        ]
+      },
+      {
+        "id": "unit-67402a4fa40d",
+        "subjectId": "disaster",
+        "label": "산사태 대책",
+        "sourceLabels": [
+          "산사태 대책"
+        ]
+      },
+      {
+        "id": "unit-7fcf63288989",
+        "subjectId": "disaster",
+        "label": "최대 강우강도",
+        "sourceLabels": [
+          "최대 강우강도"
+        ]
+      },
+      {
+        "id": "unit-8fe0c9a68cb8",
+        "subjectId": "disaster",
+        "label": "재난문자 고려요건",
+        "sourceLabels": [
+          "재난문자 고려요건"
+        ]
+      },
+      {
+        "id": "unit-e978124e2a9e",
+        "subjectId": "disaster",
+        "label": "다중운집 실태조사",
+        "sourceLabels": [
+          "다중운집 실태조사"
+        ]
+      },
+      {
+        "id": "unit-eb7bb7499a4e",
+        "subjectId": "disaster",
+        "label": "감염병 신고",
+        "sourceLabels": [
+          "감염병 신고"
+        ]
+      },
+      {
+        "id": "unit-dc3316bd4ad8",
+        "subjectId": "disaster",
+        "label": "재난관리 평가",
+        "sourceLabels": [
+          "재난관리 평가"
+        ]
+      },
+      {
+        "id": "unit-8d2313d6694d",
+        "subjectId": "disaster",
+        "label": "급경사지 관리기관",
+        "sourceLabels": [
+          "급경사지 관리기관"
+        ]
+      },
+      {
+        "id": "unit-cfbb823e85ec",
+        "subjectId": "disaster",
+        "label": "자연재해저감계획",
+        "sourceLabels": [
+          "자연재해저감계획"
+        ]
+      },
+      {
+        "id": "unit-a79e42841764",
+        "subjectId": "disaster",
+        "label": "안전교육기본계획",
+        "sourceLabels": [
+          "안전교육기본계획"
         ]
       }
     ],
