@@ -59,7 +59,9 @@ DATABASE = ['mobile/content/reviews/database-2026-national-database.json']
 WIRELESS = ['mobile/content/reviews/wireless-2026-national-wireless.json']
 HEALTH = ['mobile/content/reviews/health-2026-local-health.json']
 TAX = ['mobile/content/reviews/tax-2026-national-tax.json']
+ALGORITHMS = ['mobile/content/reviews/algorithms-2026-national-algorithms.json']
 TRACKS = {
+    'algorithms': ALGORITHMS,
     'tax': TAX,
     'health': HEALTH,
     'wireless': WIRELESS,
@@ -95,7 +97,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -305,6 +307,13 @@ def equation(script):
         return 'log₂ n'
     if script.strip() in ('T  _{1}', 'T  _{2}', 'T  _{3}', 'T  _{i}', 'T  _{j}'):
         return 'T' + dict(zip('123ij', '₁₂₃ᵢⱼ'))[script.strip()[-2]]
+    complexity = {'O': 'O', 'O(nlogn)': 'O(n log n)', '3nlogn+2n+1': '3n log n + 2n + 1',
+                  '3n+logn+2': '3n + log n + 2', 'n^{2}+2nlogn+3': 'n² + 2n log n + 3',
+                  'THETA(2^{n})': 'Θ(2ⁿ)', 'THETA(n^{3})': 'Θ(n³)', 'THETA(n!)': 'Θ(n!)',
+                  'THETA(nlogn)': 'Θ(n log n)', 'h(x)=xmod13': 'h(x) = x mod 13'}
+    compact = ''.join(script.replace(chr(96), '').split())
+    if compact in complexity:
+        return complexity[compact]
     if 'THETA' in script:
         return {'THETA(n)': 'Θ(n)', 'THETA (n^2})': 'Θ(n²)',
                 'THETA(logn)': 'Θ(log n)', 'THETA(n {rm log}n)': 'Θ(n log n)'}[script.strip()]
@@ -315,7 +324,7 @@ def equation(script):
     return ' '.join(value.replace(' )', ')').replace('=D', '= D').replace('=E', '= E').split())
 
 
-def table(xml, accounting=False):
+def table(xml, accounting=False, algorithms=False):
     root = ET.fromstring(xml)
     # Nested blanks in security #17 are part of their parent paragraph.
     scripts = [e.text for e in root.iterfind('.//{*}script')]
@@ -331,6 +340,14 @@ def table(xml, accounting=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if algorithms and len(rows) > 1:
+        if rows[0][0] == '배열':
+            assert rows[0] == ['배열', '65', '40', '80', '15'] and len(rows[1]) == 2
+            return dict(type='text', text='  '.join(rows[0]) + '\n' + ''.join(rows[1]))
+        caption = {'분말 종류': '분말별 무게와 이익', '위치': '배열', '버킷 번호': '해시 테이블',
+                   '초기 상태': '정렬 단계', '문자': '문자별 빈도수'}[rows[0][0]]
+        assert all(len(row) == len(rows[0]) for row in rows)
+        return dict(type='table', caption=caption, rows=rows)
     if accounting:
         if '매출채권' in xml and '소모품비' in xml:
             ledgers = []
@@ -540,7 +557,7 @@ def database_box(xml, image, styles):
     return [dict(type='text', text='\n'.join(v for row in rows for v in row if v))]
 
 
-def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False):
+def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False, algorithms=False):
     result = []
     for paragraph in source:
         line = []
@@ -601,7 +618,7 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
                         line.extend([dict(type='text', text=mark+'.'),
                                      dict(type='image', path=image['BinData/'+member+'.tif'], alt=mark+' 그래프')])
                 else:
-                    box = table(xml, accounting)
+                    box = table(xml, accounting, algorithms)
                     if isinstance(box, list):
                         line.extend(box)
                         continue
@@ -703,7 +720,8 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    flags = dict(database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
+    flags = dict(algorithms=r['subjectId'] == 'algorithms',
+                 database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
                  native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
@@ -734,6 +752,8 @@ def hwpx_paper(r, name):
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
             if r['subjectId'] == 'database':
                 label = ' 선행 그래프'
+            if r['subjectId'] == 'algorithms':
+                label = ' 신장 트리'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)

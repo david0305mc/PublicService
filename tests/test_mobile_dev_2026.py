@@ -128,6 +128,21 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '시험일 시행본'):
             dev.validate(bad)
 
+    def test_algorithms(self):
+        rows, = self.check_papers(dev.ALGORITHMS, (8,), (2, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '43431344222133332121')
+        self.assertEqual(len(rows[4]['media']), 5)
+        self.assertIn('Θ(2ⁿ)', rows[5]['options'])
+        self.assertIn('totalVal += val[max_i] * (나);', rows[11]['prompt'])
+        self.assertIn('h(x) = x mod 13', rows[15]['prompt'])
+        costs = list(range(7))
+        for i, a in enumerate('algorithm', 1):
+            previous, costs = costs, [i]
+            for j, b in enumerate('anthem', 1):
+                costs.append(min(previous[j]+1, costs[-1]+1, previous[j-1]+(a != b)))
+        q = rows[16]
+        self.assertEqual(q['options'][q['answer']], str(costs[-1]))
+
     def test_database(self):
         import sqlite3
         rows, = self.check_papers(dev.DATABASE, (6,), (2, None))

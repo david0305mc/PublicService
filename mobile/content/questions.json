@@ -531472,6 +531472,3749 @@
           "label": "소득세법 시행령"
         }
       ]
+    },
+    {
+      "id": "official-2026-national-algorithms-01",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "재귀 호출",
+      "prompt": "다음은 1 이상인 x에 대해 1부터 x까지의 합을 계산하는 C 함수이다. (가)에 들어갈 코드는?\nint sum(int x)\n{\n    if (x <= 1) return 1;\n    return x + (가);\n}",
+      "options": [
+        "x + 1",
+        "x - 1",
+        "sum(x + 1)",
+        "sum(x - 1)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 1 이상인 x에 대해 1부터 x까지의 합을 계산하는 C 함수이다. "
+            },
+            {
+              "type": "text",
+              "text": "(가)에 들어갈 코드는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "int sum(int x)\n{\n    if (x <= 1) return 1;\n    return x + (가);\n}"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "x + 1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "x - 1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "sum(x + 1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "sum(x - 1)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 1 이상인 x에 대해 1부터 x까지의 합을 계산하는 C 함수이다. (가)에 들어갈 코드는?\nint sum(int x)\n{\n    if (x <= 1) return 1;\n    return x + (가);\n}\n①x + 1\n②x - 1\n③sum(x + 1)\n④sum(x - 1)",
+      "answer": 3,
+      "explanation": "합 S(x)는 x와 S(x−1)의 합이다. x가 1이면 1을 반환해 재귀를 끝낸다.",
+      "choiceNotes": [
+        "x에 x+1을 더하면 2x+1이 된다.",
+        "x와 직전 정수만 더하므로 그보다 작은 항들이 빠진다.",
+        "인수가 증가해 x가 2 이상일 때 종료 조건에 도달하지 못한다.",
+        "sum(x−1)이 나머지 합을 구하고 매 호출마다 인수가 1씩 줄어든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-02",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "문자열 검색",
+      "prompt": "다음 설명에 해당하는 알고리즘은?\n○  문자열 매칭 알고리즘이다.\n○  주어진 패턴과 텍스트에서 사용된 알파벳을 이용해 불일치 문자(bad character) 이동표를 만든다.\n○  패턴을 이용해서 일치 접미부(good suffix) 이동표를 만든다.",
+      "options": [
+        "다익스트라(Dijkstra) 알고리즘",
+        "라빈－카프(Rabin-Karp) 알고리즘",
+        "보이어-무어(Boyer-Moore) 알고리즘",
+        "플로이드－워셜(Floyd-Warshall) 알고리즘"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 설명에 해당하는 알고리즘은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "○  문자열 매칭 알고리즘이다.\n○  주어진 패턴과 텍스트에서 사용된 알파벳을 이용해 불일치 문자(bad character) 이동표를 만든다.\n○  패턴을 이용해서 일치 접미부(good suffix) 이동표를 만든다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다익스트라(Dijkstra) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  라빈－카프(Rabin-Karp) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "보이어-무어(Boyer-Moore) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "플로이드－워셜(Floyd-Warshall) 알고리즘"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 설명에 해당하는 알고리즘은?\n○  문자열 매칭 알고리즘이다.\n○  주어진 패턴과 텍스트에서 사용된 알파벳을 이용해 불일치 문자(bad character) 이동표를 만든다.\n○  패턴을 이용해서 일치 접미부(good suffix) 이동표를 만든다.\n①다익스트라(Dijkstra) 알고리즘\n②라빈－카프(Rabin-Karp) 알고리즘\n③보이어-무어(Boyer-Moore) 알고리즘\n④플로이드－워셜(Floyd-Warshall) 알고리즘",
+      "answer": 2,
+      "explanation": "패턴의 오른쪽부터 대조하다 실패하면 불일치 문자와 일치 접미부를 이용해 이동 폭을 정하는 방식은 보이어–무어다.",
+      "choiceNotes": [
+        "다익스트라는 음이 아닌 가중치 그래프에서 한 시작점의 최단 경로를 구한다.",
+        "라빈–카프는 이동하는 구간의 해시값을 패턴의 해시값과 비교한다.",
+        "불일치 문자와 일치 접미부 두 표가 모두 이 방식의 특징이다.",
+        "플로이드–워셜은 모든 정점 쌍의 최단 거리를 갱신한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-03",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "분할 정복 정렬",
+      "prompt": "분할 정복(divide and conquer) 방식의 정렬 알고리즘만을 모두 고르면?\nㄱ.  버블 정렬(bubble sort)\nㄴ.  병합 정렬(merge sort)\nㄷ.  퀵 정렬(quick sort)",
+      "options": [
+        "ㄴ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "분할 정복(divide and conquer) 방식의 정렬 알고리즘만을 모두 고르면?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ.  버블 정렬(bubble sort)\nㄴ.  병합 정렬(merge sort)\nㄷ.  퀵 정렬(quick sort)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "분할 정복(divide and conquer) 방식의 정렬 알고리즘만을 모두 고르면?\nㄱ.  버블 정렬(bubble sort)\nㄴ.  병합 정렬(merge sort)\nㄷ.  퀵 정렬(quick sort)\n①ㄴ\n②ㄱ, ㄴ\n③ㄱ, ㄷ\n④ㄴ, ㄷ",
+      "answer": 3,
+      "explanation": "병합 정렬은 나눠 정렬한 부분을 합치고, 퀵 정렬은 기준값을 중심으로 분할한 뒤 각 부분을 정렬한다.",
+      "choiceNotes": [
+        "ㄴ에 더해 퀵 정렬 ㄷ도 포함해야 한다.",
+        "인접 원소를 반복 교환하는 ㄱ은 분할 정복에 해당하지 않는다.",
+        "ㄱ을 빼고 두 부분의 결과를 병합하는 ㄴ을 넣어야 한다.",
+        "부분문제를 재귀적으로 푸는 ㄴ과 ㄷ을 모두 골랐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-04",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "점근적 상한",
+      "prompt": "빅오(O) 표기법에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "O(n log n)은 2를 포함한다.",
+        "O(n log n)은 3n log n + 2n + 1을 포함한다.",
+        "O(n log n)은 3n + log n + 2를 포함하지 않는다.",
+        "O(n log n)은 n² + 2n log n + 3을 포함하지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "빅오("
+            },
+            {
+              "type": "text",
+              "text": "O"
+            },
+            {
+              "type": "text",
+              "text": ") 표기법에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)"
+              },
+              {
+                "type": "text",
+                "text": "은 2를 포함한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)"
+              },
+              {
+                "type": "text",
+                "text": "은 "
+              },
+              {
+                "type": "text",
+                "text": "3n log n + 2n + 1"
+              },
+              {
+                "type": "text",
+                "text": "을 포함한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)"
+              },
+              {
+                "type": "text",
+                "text": "은 "
+              },
+              {
+                "type": "text",
+                "text": "3n + log n + 2"
+              },
+              {
+                "type": "text",
+                "text": "를 포함하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)"
+              },
+              {
+                "type": "text",
+                "text": "은 "
+              },
+              {
+                "type": "text",
+                "text": "n² + 2n log n + 3"
+              },
+              {
+                "type": "text",
+                "text": "을 포함하지 않는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "빅오(O) 표기법에 대한 설명으로 옳지 않은 것은?\n①O(n log n)은 2를 포함한다.\n②O(n log n)은 3n log n + 2n + 1을 포함한다.\n③O(n log n)은 3n + log n + 2를 포함하지 않는다.\n④O(n log n)은 n² + 2n log n + 3을 포함하지 않는다.",
+      "answer": 2,
+      "explanation": "빅오는 증가율의 상한이다. 3n+log n+2는 선형 크기이므로 n log n의 상수배로도 위에서 제한된다.",
+      "choiceNotes": [
+        "상수 2는 충분히 큰 n에서 n log n보다 작다.",
+        "최고 차수 항 3n log n에 선형항과 상수를 더해도 같은 상한이 성립한다.",
+        "선형 함수도 O(n log n)에 속하므로 포함하지 않는다는 설명이 틀렸다.",
+        "n²을 n log n으로 나눈 값 n/log n이 한없이 커져 이 상한을 벗어난다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-05",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "최소 신장 트리",
+      "prompt": "다음 그래프에서 크루스칼(Kruskal) 알고리즘을 사용하여 만든 최소 비용 신장 트리(minimum cost spanning tree)는?\n일곱 정점의 가중 무방향 그래프",
+      "options": [
+        "① 신장 트리",
+        "② 신장 트리",
+        "③ 신장 트리",
+        "④ 신장 트리"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 그래프에서 크루스칼(Kruskal) 알고리즘을 사용하여 만든 "
+            },
+            {
+              "type": "text",
+              "text": "최소 비용 신장 트리(minimum cost spanning tree)는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2026/algorithms/bc36625138311f149405e97c98b8b0182487552ea0a07765c2c6caea121184e5.webp",
+              "alt": "일곱 정점의 가중 무방향 그래프"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2026/algorithms/2dba59d8958008a58b21396a4657ee7098ab88eea78a761f61e5254eda1af404.webp",
+                "alt": "① 신장 트리"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2026/algorithms/bb2728e257eb9a70732ce9de9b345c87bc55ee7f1c593e1c950062b65ecd6522.webp",
+                "alt": "② 신장 트리"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2026/algorithms/c9a8b865c591abf7eecedb2241e703098f66e492bb20c063800397b91acf7740.webp",
+                "alt": "③ 신장 트리"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2026/algorithms/9cc09d2785364b684dd5ab5770c12c5697624f666feedfed1accf7f0d1dc2861.webp",
+                "alt": "④ 신장 트리"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2026/algorithms/bc36625138311f149405e97c98b8b0182487552ea0a07765c2c6caea121184e5.webp",
+          "alt": "일곱 정점의 가중 무방향 그래프",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        },
+        {
+          "path": "images/national/2026/algorithms/2dba59d8958008a58b21396a4657ee7098ab88eea78a761f61e5254eda1af404.webp",
+          "alt": "① 신장 트리",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2026/algorithms/bb2728e257eb9a70732ce9de9b345c87bc55ee7f1c593e1c950062b65ecd6522.webp",
+          "alt": "② 신장 트리",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2026/algorithms/c9a8b865c591abf7eecedb2241e703098f66e492bb20c063800397b91acf7740.webp",
+          "alt": "③ 신장 트리",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2026/algorithms/9cc09d2785364b684dd5ab5770c12c5697624f666feedfed1accf7f0d1dc2861.webp",
+          "alt": "④ 신장 트리",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 그래프에서 크루스칼(Kruskal) 알고리즘을 사용하여 만든 최소 비용 신장 트리(minimum cost spanning tree)는?\n일곱 정점의 가중 무방향 그래프\n①① 신장 트리\n②② 신장 트리\n③③ 신장 트리\n④④ 신장 트리",
+      "answer": 0,
+      "explanation": "EG(2), AB(3), EF(4), BD(5)를 선택한다. AD(6)는 순환을 만들어 건너뛰고 CF(8), DE(9)를 더하면 총비용은 31이다.",
+      "choiceNotes": [
+        "선택한 여섯 간선으로 일곱 정점이 모두 연결된다.",
+        "BD와 CF 대신 더 비싼 AD와 CE가 들어가 총비용이 34다.",
+        "AC(17)를 포함해서 총비용이 45에 이른다.",
+        "EG와 EF 같은 낮은 비용의 간선을 빼고 AC와 BG를 넣어 비용이 56이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-06",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "복잡도 비교",
+      "prompt": "충분히 큰 n에 대해서 수행 시간이 가장 많이 걸리는 시간 복잡도는?",
+      "options": [
+        "Θ(2ⁿ)",
+        "Θ(n³)",
+        "Θ(n!)",
+        "Θ(n log n)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "충분히 큰 n에 대해서 수행 시간이 가장 많이 걸리는 시간 복잡도는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(2ⁿ)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n³)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n!)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n log n)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "충분히 큰 n에 대해서 수행 시간이 가장 많이 걸리는 시간 복잡도는?\n①Θ(2ⁿ)\n②Θ(n³)\n③Θ(n!)\n④Θ(n log n)",
+      "answer": 2,
+      "explanation": "충분히 큰 n에서 n log n, n³, 2ⁿ, n! 순으로 증가율이 커진다.",
+      "choiceNotes": [
+        "2ⁿ은 매번 두 배가 되지만 n!은 다음 단계에서 n+1배가 된다.",
+        "세제곱의 증가율은 지수함수보다 작다.",
+        "n!/2ⁿ의 인접 항 비율이 (n+1)/2이므로 이 비율로 커지는 몫은 발산한다.",
+        "n log n은 네 후보 중 가장 천천히 증가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-07",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "메모이제이션",
+      "prompt": "다음 의사코드에 해당하는 알고리즘 설계기법은?\nf[ ]: 모든 값이 0으로 초기화된 정수 배열\nfib(n)\n{\n    if (f[n] == 0) {\n        if (n == 1 or n == 2) f[n] = 1;\n        else f[n] = fib(n - 1) + fib(n - 2);\n    }\n    return f[n];\n}",
+      "options": [
+        "그리디(greedy) 알고리즘",
+        "유전자(genetic) 알고리즘",
+        "분기 한정(branch and bound) 기법",
+        "동적 프로그래밍(dynamic programming)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 의사코드에 해당하는 알고리즘 설계기법은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "f[ ]: 모든 값이 0으로 초기화된 정수 배열\nfib(n)\n{\n    if (f[n] == 0) {\n        if (n == 1 or n == 2) f[n] = 1;\n        else f[n] = fib(n - 1) + fib(n - 2);\n    }\n    return f[n];\n}"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  그리디(greedy) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  유전자(genetic) 알고리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  분기 한정(branch and bound) 기법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동적 프로그래밍(dynamic programming)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 의사코드에 해당하는 알고리즘 설계기법은?\nf[ ]: 모든 값이 0으로 초기화된 정수 배열\nfib(n)\n{\n    if (f[n] == 0) {\n        if (n == 1 or n == 2) f[n] = 1;\n        else f[n] = fib(n - 1) + fib(n - 2);\n    }\n    return f[n];\n}\n①그리디(greedy) 알고리즘\n②유전자(genetic) 알고리즘\n③분기 한정(branch and bound) 기법\n④동적 프로그래밍(dynamic programming)",
+      "answer": 3,
+      "explanation": "처음 구한 피보나치 값을 배열에 저장하고 같은 인수의 호출에서는 즉시 꺼내 쓴다.",
+      "choiceNotes": [
+        "매 단계에서 하나의 유리한 선택만 확정하는 과정이 없다.",
+        "해 집단의 선택·교차·변이 과정이 없다.",
+        "목적함수의 한계값으로 탐색 가지를 제거하지 않는다.",
+        "중복되는 부분문제의 답을 저장하는 하향식 동적 계획법이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-08",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "너비 우선 탐색",
+      "prompt": "다음 그래프의 A 정점부터 너비 우선 탐색(BFS, breadth first search)을 할 때, 가능한 정점의 방문 순서가 아닌 것은?\nA부터 H까지 연결된 무방향 그래프",
+      "options": [
+        "A ⟶ B ⟶ C ⟶ D ⟶ F ⟶ G ⟶ E ⟶ H",
+        "A ⟶ B ⟶ D ⟶ C ⟶ E ⟶ F ⟶ G ⟶ H",
+        "A ⟶ C ⟶ B ⟶ D ⟶ F ⟶ G ⟶ E ⟶ H",
+        "A ⟶ C ⟶ D ⟶ E ⟶ B ⟶ F ⟶ H ⟶ G"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 그래프의 A 정점부터 너비 우선 탐색(BFS, breadth first "
+            },
+            {
+              "type": "text",
+              "text": "search)을 할 때, 가능한 정점의 방문 순서가 아닌 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2026/algorithms/21b05fc9a96968b388b0df6dc00c8ceb1b521f790aa6039d4cfe60ab1691d42d.webp",
+              "alt": "A부터 H까지 연결된 무방향 그래프"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "F"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "G"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "E"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "E"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "F"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "G"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "F"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "G"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "E"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "E"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "F"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⟶"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "G"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2026/algorithms/21b05fc9a96968b388b0df6dc00c8ceb1b521f790aa6039d4cfe60ab1691d42d.webp",
+          "alt": "A부터 H까지 연결된 무방향 그래프",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 그래프의 A 정점부터 너비 우선 탐색(BFS, breadth first search)을 할 때, 가능한 정점의 방문 순서가 아닌 것은?\nA부터 H까지 연결된 무방향 그래프\n①A ⟶ B ⟶ C ⟶ D ⟶ F ⟶ G ⟶ E ⟶ H\n②A ⟶ B ⟶ D ⟶ C ⟶ E ⟶ F ⟶ G ⟶ H\n③A ⟶ C ⟶ B ⟶ D ⟶ F ⟶ G ⟶ E ⟶ H\n④A ⟶ C ⟶ D ⟶ E ⟶ B ⟶ F ⟶ H ⟶ G",
+      "answer": 3,
+      "explanation": "A의 이웃 B, C, D는 거리 1이다. 거리 2인 E, F, G 중 하나를 방문하기 전에 이 세 정점을 모두 방문해야 한다.",
+      "choiceNotes": [
+        "C가 F와 G를 먼저 큐에 넣고 이어 D가 E를 넣을 수 있다.",
+        "D를 C보다 먼저 처리해 E와 F를 넣고 C가 G를 넣을 수 있다.",
+        "C를 먼저 처리하여 F와 G를 예약한 뒤 D에서 E를 추가할 수 있다.",
+        "거리 1인 B가 남았는데 거리 2인 E가 먼저 나와 층별 순서를 어긴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-09",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "벨만–포드",
+      "prompt": "다음 방향 그래프에 벨만－포드(Bellman-Ford) 알고리즘을 적용한 후, 각 정점과의 최단 거리 값을 바르게 연결한 것은? (단, 시작 정점은 A 정점이다)\n음수 가중치가 있는 방향 그래프\nA    B    C    D    E    F    G",
+      "options": [
+        "0  1  1  5  －1  －1  3",
+        "0  1  3  5  0  4  3",
+        "0  3  2  2  3  2  6",
+        "0  3  5  5  6  4  7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 방향 그래프에 벨만－포드(Bellman-Ford) 알고리즘을 적용한 후, "
+            },
+            {
+              "type": "text",
+              "text": "각 정점과의 최단 거리 값을 바르게 연결한 것은? (단, 시작 정점은 A 정점이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2026/algorithms/0eca7acace94affb1a3d1800333449f248ef964fd8b4f4c97844a1fc7df2004f.webp",
+              "alt": "음수 가중치가 있는 방향 그래프"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "C",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "D",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "E",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "G",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0  1  1  5  －1  －1  3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0  1  3  5  0  4  3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0  3  2  2  3  2  6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0  3  5  5  6  4  7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2026/algorithms/0eca7acace94affb1a3d1800333449f248ef964fd8b4f4c97844a1fc7df2004f.webp",
+          "alt": "음수 가중치가 있는 방향 그래프",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 방향 그래프에 벨만－포드(Bellman-Ford) 알고리즘을 적용한 후, 각 정점과의 최단 거리 값을 바르게 연결한 것은? (단, 시작 정점은 A 정점이다)\n음수 가중치가 있는 방향 그래프\nA    B    C    D    E    F    G\n①0  1  1  5  －1  －1  3\n②0  1  3  5  0  4  3\n③0  3  2  2  3  2  6\n④0  3  5  5  6  4  7",
+      "answer": 1,
+      "explanation": "A에서 D로 5, 이어 C로 −2, B로 −2, E로 −1을 더하면 D=5, C=3, B=1, E=0이다. F는 D에서 4, G는 E를 거쳐 3이다.",
+      "choiceNotes": [
+        "C는 A에서 바로 가면 5, D를 거치면 3이므로 1이 될 수 없다.",
+        "A부터 G까지 0, 1, 3, 5, 0, 4, 3이 된다.",
+        "D에 들어오는 유일한 간선은 비용 5인 AD이므로 2가 틀렸다.",
+        "C의 직접 거리 5를 D 경유로 줄이지 않았고 B와 E도 더 줄일 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-10",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "강한 연결 요소",
+      "prompt": "다음 방향 그래프에서 2개 이상의 정점이 포함되어 있는 강한 연결 요소(strongly connected component)의 개수는?\nA부터 H까지의 방향 그래프",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 방향 그래프에서 2개 이상의 정점이 포함되어 있는 강한 연결 요소(strongly connected component)의 개수는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2026/algorithms/8984d0c90601544a2d195c8ded56fe45f15c5d221350bd65d1af8e62b2d20e46.webp",
+              "alt": "A부터 H까지의 방향 그래프"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2026/algorithms/8984d0c90601544a2d195c8ded56fe45f15c5d221350bd65d1af8e62b2d20e46.webp",
+          "alt": "A부터 H까지의 방향 그래프",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 방향 그래프에서 2개 이상의 정점이 포함되어 있는 강한 연결 요소(strongly connected component)의 개수는?\nA부터 H까지의 방향 그래프\n①1\n②2\n③3\n④4",
+      "answer": 1,
+      "explanation": "서로 왕복 가능한 묶음은 A·E·B와 D·G·H다. F와 C는 한 방향으로만 다음 묶음에 이어진다.",
+      "choiceNotes": [
+        "A→E→B→A 외에 D→G→H→D도 순환한다.",
+        "두 순환 사이에 돌아오는 경로가 없어 두 묶음이 따로 남는다.",
+        "F에서 C로 갈 수 있지만 C에서 F로 돌아올 수 없어 둘은 한 묶음이 아니다.",
+        "단독인 F와 C까지 세면 네 개지만 문제는 크기 2 이상만 센다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-11",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "버블 정렬",
+      "prompt": "다음 배열에서 버블 정렬 알고리즘을 사용하여 오름차순 정렬했을 때, 자리바꿈의 총횟수는?\n배열  65  40  80  15\n오름차순 방향 →",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 배열에서 버블 정렬 알고리즘을 사용하여 오름차순 정렬했을 때, "
+            },
+            {
+              "type": "text",
+              "text": "자리바꿈의 총횟수는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "배열  65  40  80  15\n오름차순 방향 →"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 배열에서 버블 정렬 알고리즘을 사용하여 오름차순 정렬했을 때, 자리바꿈의 총횟수는?\n배열  65  40  80  15\n오름차순 방향 →\n①3\n②4\n③5\n④6",
+      "answer": 1,
+      "explanation": "인접한 역순 쌍을 한 번 바꿀 때마다 역전 수가 하나 줄어든다. 65 뒤에 작은 값 2개, 40 뒤에 1개, 80 뒤에 1개가 있다.",
+      "choiceNotes": [
+        "15가 앞의 세 값보다 작다는 사실 외에 65와 40의 역전도 있다.",
+        "65와 40, 65와 15, 40과 15, 80과 15의 네 쌍이다.",
+        "65와 80은 이미 오름차순이므로 이 쌍까지 바꾸지 않는다.",
+        "6회는 네 값이 완전 역순일 때의 최댓값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-12",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "분할 가능 배낭",
+      "prompt": "다음 표와 같이 분말이 있을 때, 40 kg 무게까지 허용가능한 배낭에 최대 이익을 얻을 수 있도록 분말을 넣는 알고리즘의 C 프로그램이 아래와 같다. (가), (나)에 들어갈 코드와 출력값을 바르게 연결한 것은? (단, 배낭에 각 분말 일부만 넣을 수도 있다)\n분말 종류 보유량(kg) 이익\nA 10 60\nB 18 90\nC 25 100\nD 15 120\n#include <stdio.h>\n\nint main() {\n    double wgt[] = {10, 18, 25, 15};\n    double val[] = {60, 90, 100, 120};\n    double ratio[4] = {}, W = 40, max_r, \n            totalVal = 0.0;\n    int i, max_i;\n    \n    for (i = 0; i < 4; i++) \n        ratio[i] = (가);\n    while (W > 0) {\n        max_r = -1.0; \n        max_i = -1;\n        \n        for (i = 0; i < 4; i++) {\n            if (wgt[i] > 0 && ratio[i] > max_r) {\n                max_r = ratio[i];\n                max_i = i;\n            }\n        }\n        if (max_i == -1) break;\n        if (W >= wgt[max_i]) {\n            W -= wgt[max_i];\n            totalVal += val[max_i];\n        } \n        else {\n            totalVal += val[max_i] * (나);\n            break;\n        }        \n        wgt[max_i] = 0;\n    }\n    printf(\"%.1f\\n\", totalVal);\n    return 0;\n}\n(가)    (나)    출력값",
+      "options": [
+        "val[i] / wgt[i]  W / wgt[max_i]  255.0",
+        "val[i] / wgt[i]  wgt[max_i] / W  255.0",
+        "val[i] / wgt[i]  W / wgt[max_i]  220.0",
+        "wgt[i] / val[i]  W / wgt[max_i]  220.0"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 표와 같이 분말이 있을 때, 40"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "kg 무게까지 허용가능한 배낭에 "
+            },
+            {
+              "type": "text",
+              "text": "최대 이익을 얻을 수 있도록 분말을 넣는 알고리즘의 C 프로그램이 아래와 같다. (가), (나)에 들어갈 코드와 출력값을 바르게 연결한 것은? (단, 배낭에 각 분말 일부만 넣을 수도 있다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "분말별 무게와 이익",
+              "rows": [
+                [
+                  "분말 종류",
+                  "보유량(kg)",
+                  "이익"
+                ],
+                [
+                  "A",
+                  "10",
+                  "60"
+                ],
+                [
+                  "B",
+                  "18",
+                  "90"
+                ],
+                [
+                  "C",
+                  "25",
+                  "100"
+                ],
+                [
+                  "D",
+                  "15",
+                  "120"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "#include <stdio.h>\n\nint main() {\n    double wgt[] = {10, 18, 25, 15};\n    double val[] = {60, 90, 100, 120};\n    double ratio[4] = {}, W = 40, max_r, \n            totalVal = 0.0;\n    int i, max_i;\n    \n    for (i = 0; i < 4; i++) \n        ratio[i] = (가);\n    while (W > 0) {\n        max_r = -1.0; \n        max_i = -1;\n        \n        for (i = 0; i < 4; i++) {\n            if (wgt[i] > 0 && ratio[i] > max_r) {\n                max_r = ratio[i];\n                max_i = i;\n            }\n        }\n        if (max_i == -1) break;\n        if (W >= wgt[max_i]) {\n            W -= wgt[max_i];\n            totalVal += val[max_i];\n        } \n        else {\n            totalVal += val[max_i] * (나);\n            break;\n        }        \n        wgt[max_i] = 0;\n    }\n    printf(\"%.1f\\n\", totalVal);\n    return 0;\n}"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "출력값",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "val[i] / wgt[i]  W / wgt[max_i]  255.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "val[i] / wgt[i]  wgt[max_i] / W  255.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "val[i] / wgt[i]  W / wgt[max_i]  220.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "wgt[i] / val[i]  W / wgt[max_i]  220.0"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 표와 같이 분말이 있을 때, 40 kg 무게까지 허용가능한 배낭에 최대 이익을 얻을 수 있도록 분말을 넣는 알고리즘의 C 프로그램이 아래와 같다. (가), (나)에 들어갈 코드와 출력값을 바르게 연결한 것은? (단, 배낭에 각 분말 일부만 넣을 수도 있다)\n분말 종류 보유량(kg) 이익\nA 10 60\nB 18 90\nC 25 100\nD 15 120\n#include <stdio.h>\n\nint main() {\n    double wgt[] = {10, 18, 25, 15};\n    double val[] = {60, 90, 100, 120};\n    double ratio[4] = {}, W = 40, max_r, \n            totalVal = 0.0;\n    int i, max_i;\n    \n    for (i = 0; i < 4; i++) \n        ratio[i] = (가);\n    while (W > 0) {\n        max_r = -1.0; \n        max_i = -1;\n        \n        for (i = 0; i < 4; i++) {\n            if (wgt[i] > 0 && ratio[i] > max_r) {\n                max_r = ratio[i];\n                max_i = i;\n            }\n        }\n        if (max_i == -1) break;\n        if (W >= wgt[max_i]) {\n            W -= wgt[max_i];\n            totalVal += val[max_i];\n        } \n        else {\n            totalVal += val[max_i] * (나);\n            break;\n        }        \n        wgt[max_i] = 0;\n    }\n    printf(\"%.1f\\n\", totalVal);\n    return 0;\n}\n(가)    (나)    출력값\n①val[i] / wgt[i]  W / wgt[max_i]  255.0\n②val[i] / wgt[i]  wgt[max_i] / W  255.0\n③val[i] / wgt[i]  W / wgt[max_i]  220.0\n④wgt[i] / val[i]  W / wgt[max_i]  220.0",
+      "answer": 0,
+      "explanation": "kg당 이익이 D 8, A 6, B 5, C 4다. D 15kg과 A 10kg을 전부 담고 B 15kg을 담으면 120+60+75=255다.",
+      "choiceNotes": [
+        "단위 이익을 최대로 하는 분말부터 담고 마지막에 남은 용량을 보유량으로 나눠 일부만 반영한다.",
+        "B에서 18/15를 곱하면 보유한 양보다 더 큰 이익을 계산한다.",
+        "두 식은 맞지만 B의 15/18만큼을 담은 이익이 75이므로 합계가 220이 될 수 없다.",
+        "무게를 이익으로 나누고 가장 큰 값을 고르면 단위 이익이 가장 낮은 C가 먼저 선택된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-13",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "재귀 호출 추적",
+      "prompt": "다음 C 프로그램의 실행 결과에 포함되지 않는 것은?\n#include <stdio.h>\n\nint count = 0;\n\nvoid f(int n, char from, char tmp, char to){\n    count++;\n    if (n == 1)\n        printf(\"%d: 원판 %d를(을) %c에서 %c로 이동\\n\", count, n, from, to);\n    else { \n        f(n - 1, from, to, tmp);\n        printf(\"%d: 원판 %d를(을) %c에서 %c로 이동\\n\", count, n, from, to);\n        f(n - 1, tmp, from, to);\n    }\n}\n\nint main() {\n    f(3, 'a', 'b', 'c');\n    return 0;\n}",
+      "options": [
+        "4: 원판 1를(을) c에서 b로 이동",
+        "4: 원판 3를(을) a에서 c로 이동",
+        "5: 원판 1를(을) b에서 a로 이동",
+        "7: 원판 1를(을) a에서 c로 이동"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 C 프로그램의 실행 결과에 포함되지 않는 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "#include <stdio.h>\n\nint count = 0;\n\nvoid f(int n, char from, char tmp, char to){\n    count++;\n    if (n == 1)\n        printf(\"%d: 원판 %d를(을) %c에서 %c로 이동\\n\", count, n, from, to);\n    else { \n        f(n - 1, from, to, tmp);\n        printf(\"%d: 원판 %d를(을) %c에서 %c로 이동\\n\", count, n, from, to);\n        f(n - 1, tmp, from, to);\n    }\n}\n\nint main() {\n    f(3, 'a', 'b', 'c');\n    return 0;\n}"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4: 원판 1를(을) c에서 b로 이동"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4: 원판 3를(을) a에서 c로 이동"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5: 원판 1를(을) b에서 a로 이동"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7: 원판 1를(을) a에서 c로 이동"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 C 프로그램의 실행 결과에 포함되지 않는 것은?\n#include <stdio.h>\n\nint count = 0;\n\nvoid f(int n, char from, char tmp, char to){\n    count++;\n    if (n == 1)\n        printf(\"%d: 원판 %d를(을) %c에서 %c로 이동\\n\", count, n, from, to);\n    else { \n        f(n - 1, from, to, tmp);\n        printf(\"%d: 원판 %d를(을) %c에서 %c로 이동\\n\", count, n, from, to);\n        f(n - 1, tmp, from, to);\n    }\n}\n\nint main() {\n    f(3, 'a', 'b', 'c');\n    return 0;\n}\n①4: 원판 1를(을) c에서 b로 이동\n②4: 원판 3를(을) a에서 c로 이동\n③5: 원판 1를(을) b에서 a로 이동\n④7: 원판 1를(을) a에서 c로 이동",
+      "answer": 2,
+      "explanation": "count는 함수를 호출할 때 증가하고 출력할 때는 그대로다. 일곱 출력의 번호는 순서대로 3, 3, 4, 4, 6, 6, 7이다.",
+      "choiceNotes": [
+        "첫 하위 문제의 마지막 호출에서 count가 4가 되고 원판 1이 c에서 b로 간다.",
+        "첫 하위 문제 직후 count가 여전히 4일 때 원판 3이 a에서 c로 간다.",
+        "두 번째 하위 문제에 들어가면 5가 되지만 첫 재귀 호출로 6이 된 뒤 원판 1이 b에서 a로 간다.",
+        "마지막 호출에서 7이 되고 원판 1이 a에서 c로 이동한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-14",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "이진 탐색 트리",
+      "prompt": "비어있는 이진 탐색 트리(binary search tree)에 다음 키값이 순서대로 입력되면, 15를 찾기 위해 방문해야 하는 노드의 개수는?\n50, 40, 30, 35, 20, 15, 25, 10",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비어있는 이진 탐색 트리(binary search tree)에 다음 키값이 순서대로 "
+            },
+            {
+              "type": "text",
+              "text": "입력되면, 15를 찾기 위해 방문해야 하는 노드의 개수는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "50, 40, 30, 35, 20, 15, 25, 10"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비어있는 이진 탐색 트리(binary search tree)에 다음 키값이 순서대로 입력되면, 15를 찾기 위해 방문해야 하는 노드의 개수는?\n50, 40, 30, 35, 20, 15, 25, 10\n①3\n②4\n③5\n④6",
+      "answer": 2,
+      "explanation": "50→40→30→20→15 순서로 왼쪽 자식을 따라가므로 방문한 노드는 5개다.",
+      "choiceNotes": [
+        "세 번째 노드 30에서 아직 왼쪽으로 두 번 더 내려가야 한다.",
+        "간선은 네 개지만 출발 노드도 방문 횟수에 포함한다.",
+        "루트에서 목표 노드까지 양 끝을 포함한 다섯 개다.",
+        "35나 25는 오른쪽 가지에 있어 15를 찾을 때 들르지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-15",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "보간 탐색",
+      "prompt": "다음 배열에서 보간 탐색(interpolation search)으로 58을 찾고자 할 때, 첫 번째 탐색 위치는? (단, 배열에서 위치의 차이는 값의 차이에 비례한다는 가정하에 탐색 위치를 계산하며 소수점 이하는 반올림한다)\n위치 0 1 2 3 4 5 6 7 8 9\n배열 3 7 12 22 32 58 67 80 87 89",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 배열에서 보간 탐색(interpolation search)으로 58을 찾고자 할 "
+            },
+            {
+              "type": "text",
+              "text": "때, 첫 번째 탐색 위치는? (단, 배열에서 위치의 차이는 값의 차이에 "
+            },
+            {
+              "type": "text",
+              "text": "비례한다는 가정하에 탐색 위치를 계산하며 소수점 이하는 반올림한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "배열",
+              "rows": [
+                [
+                  "위치",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9"
+                ],
+                [
+                  "배열",
+                  "3",
+                  "7",
+                  "12",
+                  "22",
+                  "32",
+                  "58",
+                  "67",
+                  "80",
+                  "87",
+                  "89"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 배열에서 보간 탐색(interpolation search)으로 58을 찾고자 할 때, 첫 번째 탐색 위치는? (단, 배열에서 위치의 차이는 값의 차이에 비례한다는 가정하에 탐색 위치를 계산하며 소수점 이하는 반올림한다)\n위치 0 1 2 3 4 5 6 7 8 9\n배열 3 7 12 22 32 58 67 80 87 89\n①2\n②4\n③6\n④8",
+      "answer": 2,
+      "explanation": "양 끝 위치가 0과 9이고 값이 3과 89이므로 첫 추정 위치는 0+9×(58−3)/(89−3)=5.756…이다.",
+      "choiceNotes": [
+        "위치 2는 전체 구간에서 목표값의 상대적 위치를 지나치게 작게 잡았다.",
+        "4는 중간을 내림한 값이다. 문제는 값의 비율을 쓰도록 했다.",
+        "5.756…을 반올림하면 6이다. 실제로 58이 들어 있는 위치 5와 첫 추정 위치는 다르다.",
+        "위치 8은 8/9 지점으로 목표의 상대 비율 55/86보다 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-16",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "선형 조사법",
+      "prompt": "다음과 같이 전체 버킷 개수가 13개이고 버킷당 1개의 슬롯을 가지는 비어있는 해시 테이블에 값 <7, 20, 28, 46, 81, 67, 4>를 순서대로 해시 함수를 사용하여 저장하였을 때, 버킷 번호 4에 저장되는 값은? (단, 해시 함수로 h(x) = x mod 13을 사용하며, 충돌 해결은 개방 주소 방법의 선형 조사법(linear probing)을 적용한다)\n버킷 번호 슬롯\n0 \n1 \n2 \n3 \n4 \n5 \n6 \n7 \n8 \n9 \n10 \n11 \n12",
+      "options": [
+        "4",
+        "46",
+        "67",
+        "81"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음과 같이 전체 버킷 개수가 13개이고 버킷당 1개의 슬롯을 가"
+            },
+            {
+              "type": "text",
+              "text": "지는"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "비어있는 해시 테이블에 값 <7, 20, 28, 46, 81, 67, 4>를 순서대로 해시 함수를 사용하여 저장하였을 때, 버킷 번호 4에 저장되는 값은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 해시 함수로 "
+            },
+            {
+              "type": "text",
+              "text": "h(x) = x mod 13"
+            },
+            {
+              "type": "text",
+              "text": "을 사용하며, 충돌 해결은 개방 주소 방법의 선형 조사법(linear probing)을 적용한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "해시 테이블",
+              "rows": [
+                [
+                  "버킷 번호",
+                  "슬롯"
+                ],
+                [
+                  "0",
+                  ""
+                ],
+                [
+                  "1",
+                  ""
+                ],
+                [
+                  "2",
+                  ""
+                ],
+                [
+                  "3",
+                  ""
+                ],
+                [
+                  "4",
+                  ""
+                ],
+                [
+                  "5",
+                  ""
+                ],
+                [
+                  "6",
+                  ""
+                ],
+                [
+                  "7",
+                  ""
+                ],
+                [
+                  "8",
+                  ""
+                ],
+                [
+                  "9",
+                  ""
+                ],
+                [
+                  "10",
+                  ""
+                ],
+                [
+                  "11",
+                  ""
+                ],
+                [
+                  "12",
+                  ""
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "46"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "67"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "81"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음과 같이 전체 버킷 개수가 13개이고 버킷당 1개의 슬롯을 가지는 비어있는 해시 테이블에 값 <7, 20, 28, 46, 81, 67, 4>를 순서대로 해시 함수를 사용하여 저장하였을 때, 버킷 번호 4에 저장되는 값은? (단, 해시 함수로 h(x) = x mod 13을 사용하며, 충돌 해결은 개방 주소 방법의 선형 조사법(linear probing)을 적용한다)\n버킷 번호 슬롯\n0 \n1 \n2 \n3 \n4 \n5 \n6 \n7 \n8 \n9 \n10 \n11 \n12\n①4\n②46\n③67\n④81",
+      "answer": 2,
+      "explanation": "7과 20은 7, 8번에 들어가고 28은 2번, 46은 9번, 81은 3번을 차지한다. 67은 2번부터 조사하여 4번에 들어간다.",
+      "choiceNotes": [
+        "마지막 입력 4는 이미 4번이 차서 5번으로 이동한다.",
+        "46의 나머지는 7이고 7과 8이 찼으므로 9번에 저장된다.",
+        "67을 13으로 나눈 나머지는 2다. 28과 81을 지나 처음 빈 4번을 찾는다.",
+        "81을 넣을 때 3번은 비어 있어 바로 저장된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-17",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "편집 거리",
+      "prompt": "다음 두 문자열 A와 B의 편집 거리(edit distance)는? (단, 허용하는 문자열 연산은 삽입, 삭제, 교체 연산이다)\n○  문자열 A: algorithm\n○  문자열 B: anthem",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 두 문자열 A와 B의 편집 거리(edit distance)는? (단, 허용하는 "
+            },
+            {
+              "type": "text",
+              "text": "문자열 연산은 삽입, 삭제, 교체 연산이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "○  문자열 A: algorithm\n○  문자열 B: anthem"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "9"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 두 문자열 A와 B의 편집 거리(edit distance)는? (단, 허용하는 문자열 연산은 삽입, 삭제, 교체 연산이다)\n○  문자열 A: algorithm\n○  문자열 B: anthem\n①5\n②6\n③7\n④9",
+      "answer": 1,
+      "explanation": "두 접두사의 최소 비용을 표에 기록한다. 삭제·삽입은 이웃 값에 1을, 교체는 대각선 값에 불일치 비용을 더해 최솟값을 취한다. 마지막 행은 9, 8, 8, 7, 6, 6, 6이다.",
+      "choiceNotes": [
+        "길이 차만으로 세 번이 필요하고 문자 순서까지 맞추면 표의 마지막 칸은 5보다 크다.",
+        "algorithm에서 l, g, o, r을 지운 뒤 i를 n으로 바꾸고 m 앞에 e를 넣으면 6회다.",
+        "네 번 삭제와 한 번씩의 교체·삽입으로 가능해 7회보다 적다.",
+        "앞의 a와 뒤의 t, h, m을 살릴 수 있어 원래 길이만큼의 연산이 필요하지 않다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-18",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "선택 정렬의 교환",
+      "prompt": "다음 배열에 대해 아래 알고리즘을 적용하여 정렬하고자 한다. 3번째 for 루프를 수행할 때, 배열 내에서 교환되는 두 값은?\n위치 0 1 2 3 4 5 6 7 8 9\n배열 9 21 54 32 77 45 19 83 12 3\nSort(A[], n): // n은 입력배열 A의 크기이다.\n    for last ← (n – 1) downto 1\n        A[0 ... last] 중 가장 큰 수 A[k]를 찾는다.\n        A[k]와 A[last]의 값을 교환한다.",
+      "options": [
+        "3, 54",
+        "21, 45",
+        "21, 54",
+        "32, 77"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 배열에 대해 아래 알고리즘을 적용하여 정렬하고자 한다. 3번째 "
+            },
+            {
+              "type": "text",
+              "text": "for 루프를 수행할 때, 배열 내에서 교환되는 두 값은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "배열",
+              "rows": [
+                [
+                  "위치",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9"
+                ],
+                [
+                  "배열",
+                  "9",
+                  "21",
+                  "54",
+                  "32",
+                  "77",
+                  "45",
+                  "19",
+                  "83",
+                  "12",
+                  "3"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "Sort(A[], n): // n은 입력배열 A의 크기이다.\n    for last ← (n – 1) downto 1\n        A[0 ... last] 중 가장 큰 수 A[k]를 찾는다.\n        A[k]와 A[last]의 값을 교환한다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3, 54"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "21, 45"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "21, 54"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "32, 77"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 배열에 대해 아래 알고리즘을 적용하여 정렬하고자 한다. 3번째 for 루프를 수행할 때, 배열 내에서 교환되는 두 값은?\n위치 0 1 2 3 4 5 6 7 8 9\n배열 9 21 54 32 77 45 19 83 12 3\nSort(A[], n): // n은 입력배열 A의 크기이다.\n    for last ← (n – 1) downto 1\n        A[0 ... last] 중 가장 큰 수 A[k]를 찾는다.\n        A[k]와 A[last]의 값을 교환한다.\n①3, 54\n②21, 45\n③21, 54\n④32, 77",
+      "answer": 0,
+      "explanation": "첫 회에 83과 3을 바꾸고 둘째 회에 77과 12를 바꾼다. 위치 7에는 3이 있고 위치 0~7 중 최댓값은 54다.",
+      "choiceNotes": [
+        "세 번째에 마지막 미정렬 위치 7의 3과 위치 2의 54가 바뀐다.",
+        "21과 45 모두 세 번째 구간의 최댓값도 끝값도 아니다.",
+        "54는 맞지만 21은 위치 1에 있어 교환 상대가 아니다.",
+        "77은 두 번째에 위치 8로 옮겨 이미 정렬이 끝났다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-19",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "삽입 정렬",
+      "prompt": "다음과 같이 오름차순 정렬을 수행하는 알고리즘은?\n초기 상태 5 20 17 6 2 13 10\n       \n1단계 5 20 17 6 2 13 10\n       \n2단계 5 17 20 6 2 13 10\n       \n3단계 5 6 17 20 2 13 10\n       \n4단계 2 5 6 17 20 13 10\n       \n5단계 2 5 6 13 17 20 10\n       \n6단계 2 5 6 10 13 17 20",
+      "options": [
+        "병합 정렬",
+        "삽입 정렬",
+        "선택 정렬",
+        "퀵 정렬"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음과 같이 오름차순 정렬을 수행하는 알고리즘은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "정렬 단계",
+              "rows": [
+                [
+                  "초기 상태",
+                  "5",
+                  "20",
+                  "17",
+                  "6",
+                  "2",
+                  "13",
+                  "10"
+                ],
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "1단계",
+                  "5",
+                  "20",
+                  "17",
+                  "6",
+                  "2",
+                  "13",
+                  "10"
+                ],
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "2단계",
+                  "5",
+                  "17",
+                  "20",
+                  "6",
+                  "2",
+                  "13",
+                  "10"
+                ],
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "3단계",
+                  "5",
+                  "6",
+                  "17",
+                  "20",
+                  "2",
+                  "13",
+                  "10"
+                ],
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "4단계",
+                  "2",
+                  "5",
+                  "6",
+                  "17",
+                  "20",
+                  "13",
+                  "10"
+                ],
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "5단계",
+                  "2",
+                  "5",
+                  "6",
+                  "13",
+                  "17",
+                  "20",
+                  "10"
+                ],
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "6단계",
+                  "2",
+                  "5",
+                  "6",
+                  "10",
+                  "13",
+                  "17",
+                  "20"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "병합 정렬"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "삽입 정렬"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선택 정렬"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "퀵 정렬"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음과 같이 오름차순 정렬을 수행하는 알고리즘은?\n초기 상태 5 20 17 6 2 13 10\n       \n1단계 5 20 17 6 2 13 10\n       \n2단계 5 17 20 6 2 13 10\n       \n3단계 5 6 17 20 2 13 10\n       \n4단계 2 5 6 17 20 13 10\n       \n5단계 2 5 6 13 17 20 10\n       \n6단계 2 5 6 10 13 17 20\n①병합 정렬\n②삽입 정렬\n③선택 정렬\n④퀵 정렬",
+      "answer": 1,
+      "explanation": "왼쪽의 정렬된 구간을 한 칸씩 늘린다. 17을 5와 20 사이로, 6을 5와 17 사이로 넣는 과정이 보인다.",
+      "choiceNotes": [
+        "독립적으로 정렬한 두 구간을 병합하는 흐름이 없다.",
+        "다음 값을 앞부분의 알맞은 위치에 삽입하며 뒤의 미처리 값은 유지된다.",
+        "최솟값을 선택해 앞으로 보내면 첫 단계부터 2가 맨 앞에 와야 한다.",
+        "기준값을 중심으로 좌우 구간을 분할하는 방식과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-algorithms-20",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "허프만 부호",
+      "prompt": "문자에 대한 빈도수가 다음과 같을 때, exam을 허프만(Huffman) 코드로 작성하면 비트 수는?\n문자 a b c e m x\n빈도수 8 5 3 10 6 1",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "14"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "문자에 대한 빈도수가 다음과 같을 때, exam을 허프만(Huffman) 코드로 작성하면 비트 수는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "문자별 빈도수",
+              "rows": [
+                [
+                  "문자",
+                  "a",
+                  "b",
+                  "c",
+                  "e",
+                  "m",
+                  "x"
+                ],
+                [
+                  "빈도수",
+                  "8",
+                  "5",
+                  "3",
+                  "10",
+                  "6",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "14"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "문자에 대한 빈도수가 다음과 같을 때, exam을 허프만(Huffman) 코드로 작성하면 비트 수는?\n문자 a b c e m x\n빈도수 8 5 3 10 6 1\n①10\n②11\n③12\n④14",
+      "answer": 0,
+      "explanation": "작은 빈도 두 개를 반복해서 묶으면 1+3=4, 4+5=9, 6+8=14, 9+10=19, 14+19=33이다. 각 문자의 깊이가 부호 길이다.",
+      "choiceNotes": [
+        "e는 2비트, x는 4비트, a와 m은 각각 2비트여서 총 10비트다.",
+        "빈도 6과 8은 같이 묶여 루트에서 두 단계에 있다. 둘 중 하나를 3비트로 셀 이유가 없다.",
+        "모든 문자에 고정 3비트를 쓰면 12비트지만 허프만 부호에서는 길이가 다르다.",
+        "가장 긴 x만 4비트이고 나머지 세 문자의 합이 6비트이므로 14에 못 미친다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5.hwpx",
+        "sha256": "672d6a6481151572e76d8a9f998b50da12cb133de1e345d764ce5d47b42cd6c5",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
     }
   ]
 }

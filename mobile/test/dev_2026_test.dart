@@ -38,7 +38,7 @@ void main() {
   ]) {
     final subjects = switch (track) {
       'labor-9' || 'counseling-9' => ['laborintro'],
-      'database-9' => ['database'],
+      'database-9' => ['database', 'algorithms'],
       'wireless-9' => ['wireless', 'electronics'],
       'network-9' => ['network'],
       'migration-9' => ['international'],
@@ -164,6 +164,8 @@ void main() {
         'laborintro-17',
         for (final n in ['06', '08', '11', '13', '15', '16', '17', '19'])
           'database-$n',
+        for (final n in ['05', '09', '12', '13', '15', '16', '19'])
+          'algorithms-$n',
         'wireless-07',
         'wireless-11',
         'wireless-13',
