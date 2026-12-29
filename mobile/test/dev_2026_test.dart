@@ -39,7 +39,8 @@ void main() {
     (2026, 'customs-9'),
   ]) {
     final subjects = switch (track) {
-      'labor-9' || 'counseling-9' => ['laborintro'],
+      'labor-9' => ['laborintro'],
+      'counseling-9' => ['laborintro', 'counseling'],
       'database-9' => ['database', 'algorithms'],
       'wireless-9' => ['wireless', 'electronics'],
       'landscape-9' => ['landscapeplan', 'landscape'],
@@ -168,6 +169,8 @@ void main() {
         'economicsintro-15',
         'economicsintro-18',
         'economicsintro-19',
+        'counseling-17',
+        'counseling-20',
         'laborintro-13',
         'laborintro-17',
         for (final n in ['06', '08', '11', '13', '15', '16', '17', '19'])
@@ -218,7 +221,7 @@ void main() {
       ]) {
         final q = bank.byId['official-2026-national-$id']!;
         expect(q.body, contains('paper-choices'));
-        if (['computer-13', 'chemistry-06', 'chemistry-10'].contains(id)) {
+        if (id.startsWith('counseling-') || ['computer-13', 'chemistry-06', 'chemistry-10'].contains(id)) {
           expect(q.body, contains('<table'));
         }
         if (id == 'economicsintro-07' || id == 'economicsintro-13') {

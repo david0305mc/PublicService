@@ -67,7 +67,9 @@ LOCALTAX = ['mobile/content/reviews/localtax-2026-local-localtax.json']
 COMMUNITY_NURSING = ['mobile/content/reviews/communitynursing-2026-local-communitynursing.json']
 CADASTRAL_COMPUTING = ['mobile/content/reviews/cadastralcomputing-2026-local-cadastralcomputing.json']
 CADASTRAL_SURVEY = ['mobile/content/reviews/cadastralsurvey-2026-local-cadastralsurvey.json']
+COUNSELING = ['mobile/content/reviews/counseling-2026-national-counseling.json']
 TRACKS = {
+    'counseling': COUNSELING,
     'cadastralsurvey': CADASTRAL_SURVEY,
     'cadastralcomputing': CADASTRAL_COMPUTING,
     'communitynursing': COMMUNITY_NURSING,
@@ -210,6 +212,13 @@ def validate(r):
             or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
+    if subject == 'counseling':
+        if (y != 2026 or exam != 'national' or r['answerPage'] != 3
+                or original(source) != (normalize(r['subjectName']), r['booklet'])):
+            raise ValueError('직업상담 원본 불일치')
+        evidence = r['solutions'][18].get('legalEvidence', [])
+        if [(a['law'], a['article']) for a in evidence] != [('진로교육법', f'{n:04}00') for n in (2, 4, 9)]:
+            raise ValueError('진로교육법 조문 불일치')
     if subject == 'international':
         if exam != 'national' or r['answerPage'] != 1:
             raise ValueError('국제법개론 국가직 정답표 불일치')
@@ -373,6 +382,9 @@ def validate(r):
             names = [w[4] for w in sorted(words) if 60 < w[0] < 170 and abs(w[1]-label[1]) < 4]
             if ' '.join(names) != r['subjectName']:
                 raise ValueError(r['subjectName']+' 정답표 과목 불일치')
+        elif subject == 'counseling':
+            # The answer sheet uses a middle dot in place of the HWPX araea.
+            label, = [w for w in words if w[4] == r['subjectName'].replace('ㆍ', '·')]
         else:
             label, = [w for w in words if w[4] == r['subjectName']]
         if subject == 'accounting':
@@ -957,6 +969,7 @@ def main(check, year, track='dev'):
         'landscapeplan': (('landscapeplan', 'landscape'), '조경'),
         'wireless': (('wireless', 'electronics'), '전송기술'),
         'database': (('database', 'algorithms'), '데이터'),
+        'counseling': (('counseling',), '직업상담'),
         'laborintro': (('laborintro',), '고용노동'),
         'network': (('network', 'systemsecurity'), '정보보호'),
         'election': (('election',), '선거행정'),
@@ -991,10 +1004,13 @@ def main(check, year, track='dev'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
             if track in ('cadastralcomputing', 'cadastralsurvey'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'cadastralcomputing', 'cadastralsurvey'])
+            if track == 'counseling':
+                entry.update(source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'])
             if track == 'laborintro':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])
-                curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
-                    source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'], available=True))
+                if not any(t['id'] == 'counseling-9' for t in curriculum['tracks']):
+                    curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
+                        source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'], available=True))
             if track in ('network', 'database', 'wireless', 'landscapeplan'):
                 entry.update(source='national')
             if track == 'election':

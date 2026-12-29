@@ -366,6 +366,16 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '관측 기준표'):
             dev.validate(bad)
 
+    def test_counseling(self):
+        rows, = self.check_papers(dev.COUNSELING, (0,), (3, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32423432231431212313')
+        self.assertIn('70 30 35 40 40 80', rows[16]['prompt'])
+        self.assertIn('50 65 35 65', rows[19]['prompt'])
+        bad = dev.read(dev.COUNSELING[0])
+        bad['solutions'][18]['legalEvidence'].pop()
+        with self.assertRaisesRegex(ValueError, '진로교육법'):
+            dev.validate(bad)
+
     def test_cadastral_computing(self):
         local, = self.check_papers(dev.CADASTRAL_COMPUTING, (20,), (None, 2))
         self.assertEqual(''.join(str(q['answer']+1) for q in local), '42412142324213344311')
