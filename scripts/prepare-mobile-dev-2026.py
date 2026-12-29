@@ -58,7 +58,9 @@ LABORINTRO = ['mobile/content/reviews/laborintro-2026-national-laborintro.json']
 DATABASE = ['mobile/content/reviews/database-2026-national-database.json']
 WIRELESS = ['mobile/content/reviews/wireless-2026-national-wireless.json']
 HEALTH = ['mobile/content/reviews/health-2026-local-health.json']
+TAX = ['mobile/content/reviews/tax-2026-national-tax.json']
 TRACKS = {
+    'tax': TAX,
     'health': HEALTH,
     'wireless': WIRELESS,
     'database': DATABASE,
@@ -93,10 +95,27 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'tax':
+        if exam != 'national' or r['answerPage'] != 2:
+            raise ValueError('세법개론 국가직 정답표 불일치')
+        counts = (4, 2, 5, 4, 2, 2, 4, 3, 3, 3, 3, 3, 3, 4, 4, 2, 1, 3, 4, 3)
+        for item, count in zip(r['solutions'], counts):
+            laws = item.get('legalEvidence', [])
+            if len(laws) != count or any(x['observedEffectiveDate'] != (
+                    '2026-02-27' if x['law'].endswith('시행령') else '2026-01-01') for x in laws):
+                raise ValueError('세법 시험일 시행본 불일치')
+        period = r['solutions'][9].get('periodEvidence', [])
+        if [(a['law'], a['article'], a['observedEffectiveDate']) for a in period] != [
+                ('법인세법', '25', '2025-10-01'), ('법인세법 시행령', '41', '2025-11-28'),
+                ('법인세법 시행령', '42', '2025-11-28')]:
+            raise ValueError('기업업무추진비 사업연도 근거 불일치')
+        for a in period:
+            if a['asOf'] != '2025-12-31' or '기업업무추진비' not in verified(a['rawFile'], a['sha256']).read_text():
+                raise ValueError('기업업무추진비 사업연도 원본 불일치')
     if subject == 'laborintro':
         if exam != 'national' or r['answerPage'] != 2:
             raise ValueError('노동법개론 국가직 정답표 불일치')

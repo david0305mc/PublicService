@@ -108,6 +108,16 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_tax(self):
+        rows, = self.check_papers(dev.TAX, (0,), (2, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '33211322432424143231')
+        self.assertIn('700만 원', rows[9]['choiceNotes'][2])
+        self.assertIn('분할납부', rows[4]['prompt'])
+        bad = dev.read(dev.TAX[0])
+        del bad['solutions'][9]['periodEvidence']
+        with self.assertRaisesRegex(ValueError, '사업연도'):
+            dev.validate(bad)
+
     def test_laborintro(self):
         rows, = self.check_papers(dev.LABORINTRO, (0,), (2, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32143412442134423313')

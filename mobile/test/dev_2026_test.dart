@@ -48,7 +48,7 @@ void main() {
       'nursing-8' => ['nursing'],
       'health-9' => ['publichealth', 'health'],
       'building-9' => ['construction', 'structure'],
-      'tax-9' => ['accounting'],
+      'tax-9' => ['accounting', 'tax'],
       'customs-9' => ['accounting', 'customs'],
       'environment-9' => ['chemistry', 'engineering'],
       'electronics-9' => ['electronics'],
@@ -73,7 +73,11 @@ void main() {
       final papers = c.myPapers
           .where((p) => p.year == year && subjects.contains(p.subject))
           .toList();
-      if (track == 'customs-9') {
+      if (track == 'tax-9') {
+        expect(papers.where((p) => p.subject == 'accounting'), hasLength(2));
+        final tax = papers.singleWhere((p) => p.subject == 'tax');
+        expect(tax.questions.first.id, 'official-2026-national-tax-01');
+      } else if (track == 'customs-9') {
         expect(papers.where((p) => p.subject == 'accounting'), hasLength(2));
         final customs = papers.singleWhere((p) => p.subject == 'customs');
         expect(customs.questions.first.id, 'official-2026-national-customs-01');
