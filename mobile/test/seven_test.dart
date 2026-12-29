@@ -56,6 +56,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('foodcrops', 'agriculture-7'),
     ('cultivation', 'agriculture-7'),
     ('biointro', 'agriculture-7'),
     ('ecology', 'environment-7'),

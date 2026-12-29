@@ -52,6 +52,7 @@ TECH_SUBJECTS = {
     'soilscience': '토양학',
 }
 PAPERS = {
+    'foodcrops': ('식용작물학', 28),
     'cultivation': ('재배학', 39),
     'biointro': ('생물학개론', 23),
     'ecology': ('생태학', 24),
