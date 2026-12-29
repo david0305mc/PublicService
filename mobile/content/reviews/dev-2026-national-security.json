@@ -1,0 +1,298 @@
+{
+  "year": 2026,
+  "examDate": "2026-04-04",
+  "answerPublished": "2026-04-13",
+  "examType": "national",
+  "examId": "national-9-2026",
+  "booklet": "가",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+  "subjectId": "security",
+  "subjectName": "정보보호론",
+  "sourceFile": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/2538eb03c62d60b78082570dedf85ede48937e63ba4c58f30020fba7ca099e89.hwpx",
+  "sourceSha256": "2538eb03c62d60b78082570dedf85ede48937e63ba4c58f30020fba7ca099e89",
+  "catalogUrl": "https://www.data.go.kr/data/15060915/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "answerFile": "public/exams/national-2026-answers.pdf",
+  "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+  "answerPage": 3,
+  "answers": [
+    3,
+    4,
+    2,
+    3,
+    4,
+    1,
+    2,
+    2,
+    1,
+    1,
+    3,
+    3,
+    2,
+    2,
+    3,
+    1,
+    4,
+    4,
+    4,
+    1
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "hwpx",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "암호와 인증",
+      "summary": "일방향 해시는 입력의 요약값을 만든다. 원문을 복원하는 복호화 기능은 제공하지 않는다.",
+      "choiceNotes": [
+        "서명할 메시지의 요약에 활용한다.",
+        "해시 기반 의사난수 생성기가 있다.",
+        "가역적인 암복호화와 목적이 다르다.",
+        "신뢰하는 기준 해시와 비교해 변경을 확인한다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "암호와 인증",
+      "summary": "수신자의 공개키로 암호화하면 기밀성을 제공할 수 있다. 송신자 확인을 위한 전자서명은 서명자의 개인키로 생성한다.",
+      "choiceNotes": [
+        "RSA는 공개키와 개인키를 사용한다.",
+        "개인키는 소유자가 보호한다.",
+        "큰 합성수의 소인수분해 난이도와 관련된다.",
+        "누구나 공개키로 암호화할 수 있어 송신자 서명이 되지 않는다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "접근 통제",
+      "summary": "SQL에서 객체의 사용 권한을 부여하는 명령은 GRANT다.",
+      "choiceNotes": [
+        "ALTER는 구조나 정의를 변경한다.",
+        "GRANT로 사용자나 역할에 권한을 준다.",
+        "INSERT는 행을 추가한다.",
+        "COMMIT은 트랜잭션을 확정한다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "네트워크 보안",
+      "summary": "RFC 6101의 SSLv3 레코드는 단편화 후 선택적 압축을 거쳐 MAC을 붙이고 암호화한 뒤 헤더를 붙인다. 이 순서는 과거 규격에 관한 설명이다.",
+      "choiceNotes": [
+        "단편화가 압축보다 먼저다.",
+        "헤더는 마지막에 붙인다.",
+        "단편화, 압축, 인증값 추가, 암호화, 헤더 순이다.",
+        "암호화보다 압축과 MAC 추가가 먼저다."
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc6101"
+    },
+    {
+      "number": 5,
+      "unit": "정보보호 관리",
+      "summary": "ISO/IEC 27001은 조직이 정보보호 관리체계를 수립하고 운영·개선하기 위한 요구사항을 정한다.",
+      "choiceNotes": [
+        "CC는 정보기술 제품의 보안 평가 공통기준이다.",
+        "ITSEC은 유럽의 정보기술 보안 평가 기준이다.",
+        "TCSEC은 미국의 신뢰 컴퓨터 시스템 평가 기준이다.",
+        "조직의 정보보호 관리체계 인증 규격에 해당한다."
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "접근 통제",
+      "summary": "인증 후 유지되는 논리적 접속의 생성과 유지, 종료를 다루는 것이 세션 관리다.",
+      "choiceNotes": [
+        "접속의 유효기간과 종료를 관리한다.",
+        "권한 관리는 허용할 작업 범위를 정한다.",
+        "로그 관리는 발생한 사건을 기록하고 보관한다.",
+        "취약점 관리는 보안 결함을 식별하고 개선한다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "정보보호 관리",
+      "summary": "전문가 집단의 판단을 모으는 정성적 방법이 단서다. 델파이법은 일반적으로 익명 의견과 반복 피드백을 이용한다.",
+      "choiceNotes": [
+        "확률 분포를 이용해 위험을 수치화한다.",
+        "전문가의 판단을 종합하는 방식이다.",
+        "누적된 사고 자료를 분석하는 방식이다.",
+        "변수를 수식에 넣어 위험을 산정한다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "접근 통제",
+      "summary": "CAPTCHA는 사람과 자동화 프로그램을 구별하기 위한 검사다. 정보의 내용을 숨기는 암호가 아니다.",
+      "choiceNotes": [
+        "사람과 프로그램을 구분하는 자동 검사다.",
+        "데이터 기밀성을 제공하는 수단으로 분류할 수 없다.",
+        "이미지·문자·음성 문제를 활용할 수 있다.",
+        "사람에게 쉽고 자동 처리에는 어려운 문제를 지향한다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "네트워크 보안",
+      "summary": "단말의 신원과 정책 준수 여부를 검사해 네트워크 이용을 허용하는 기능이 NAC다.",
+      "choiceNotes": [
+        "네트워크 접근 제어가 설명에 해당한다.",
+        "DLP는 중요 정보의 유출을 방지한다.",
+        "VPN은 가상 사설 통신 경로를 제공한다.",
+        "PIMS는 개인정보 관리체계다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "네트워크 보안",
+      "summary": "RFC 4251은 SSH를 전송 계층, 사용자 인증, 연결의 세 프로토콜로 구분한다.",
+      "choiceNotes": [
+        "핸드셰이크는 이 세 구성요소의 명칭에 포함되지 않는다.",
+        "사용자 인증은 클라이언트 측 사용자를 확인한다.",
+        "전송 계층은 서버 인증과 통신 보호를 제공한다.",
+        "연결 프로토콜은 여러 논리 채널을 관리한다."
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc4251"
+    },
+    {
+      "number": 11,
+      "unit": "정보보호 법규",
+      "summary": "대검찰청 디지털 증거의 수집·분석 및 관리 규정 제2장의 기본원칙을 묻는다. 기밀성 유지는 해당 장의 독립된 기본원칙 명칭에 포함되지 않는다.",
+      "choiceNotes": [
+        "제4조는 적법절차 준수를 규정한다.",
+        "제7조는 신뢰성 유지를 규정한다.",
+        "제6조의 무결성 유지와 기밀성 유지를 구분한다.",
+        "제5조는 원본성 유지를 규정한다."
+      ],
+      "reference": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000247702"
+    },
+    {
+      "number": 12,
+      "unit": "정보보호 관리",
+      "summary": "관리체계 기반 마련에서 시작해 위험관리, 관리체계 운영, 점검 및 개선 순으로 이어진다. 문항은 ISMS 인증기준 1.1~1.4의 순서를 묻는다.",
+      "choiceNotes": [
+        "기반 마련을 마지막에 두었다.",
+        "위험관리보다 기반 마련이 먼저다.",
+        "다 → 가 → 나 → 라 순으로 기준을 배열했다.",
+        "운영과 위험관리 순서가 바뀌었다."
+      ],
+      "reference": "https://isms.kisa.or.kr/board/file/bbs_0000000000000014/14/FILE_000000000000750/202107141700113011901763919.pdf"
+    },
+    {
+      "number": 13,
+      "unit": "시스템 보안",
+      "summary": "IP 단편 재조립 과정의 오류와 관련된 유형은 Teardrop이다.",
+      "choiceNotes": [
+        "Smurf는 ICMP 반사와 관련된다.",
+        "단편 재조립이 핵심 단서다.",
+        "ICMP Flooding은 대량의 ICMP 트래픽과 관련된다.",
+        "버퍼 오버플로는 메모리의 저장 범위 초과 문제다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "암호와 인증",
+      "summary": "각 암호문 블록을 복호화한 결과에 직전 암호문을 XOR한다. 첫 블록에서 IV를 대신 쓰는 그림은 CBC다.",
+      "choiceNotes": [
+        "ECB는 블록을 독립적으로 처리한다.",
+        "CBC는 직전 암호문이 다음 평문 복원에 사용된다.",
+        "CFB에서는 암호화 함수를 이용해 피드백 값을 처리한다.",
+        "CTR은 카운터를 사용한다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "암호와 인증",
+      "summary": "법 26에서 곱셈 역원이 존재하려면 26과 서로소여야 한다. 26은 2와 13의 곱이다.",
+      "choiceNotes": [
+        "7과 26의 최대공약수는 1이다.",
+        "11은 2와 13 어느 쪽의 배수도 아니다.",
+        "13은 26과 공약수 13을 가져 역원이 없다.",
+        "23과 26은 서로소다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "정보보호 관리",
+      "summary": "ISMS-P에서 정보주체 권리보호는 개인정보 처리 단계별 요구사항에 속한다.",
+      "choiceNotes": [
+        "정보주체 권리보호는 보호대책 요구사항과 별도 영역이다.",
+        "재해 복구는 보호대책에 해당한다.",
+        "외부자 보안은 보호대책에 해당한다.",
+        "정책·조직·자산 관리도 보호대책에 포함된다."
+      ],
+      "reference": "https://isms.kisa.or.kr/board/file/bbs_0000000000000014/14/FILE_000000000000750/202107141700113011901763919.pdf"
+    },
+    {
+      "number": 17,
+      "unit": "네트워크 보안",
+      "summary": "RFC 2401의 IPsec에서 기밀성을 제공할 수 있는 프로토콜은 ESP다. 데이터 암호화에는 대칭키 방식을 사용한다.",
+      "choiceNotes": [
+        "AH는 기밀성을 제공하지 않는다.",
+        "대칭키가 맞아도 AH가 조건에 맞지 않는다.",
+        "ESP의 데이터 암호화를 공개키 방식으로 연결한 점이 틀렸다.",
+        "ESP와 대칭키가 두 조건에 맞는다."
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc2401"
+    },
+    {
+      "number": 18,
+      "unit": "정보보호 법규",
+      "summary": "개인정보 보호법 제7조의2 제2항 제4호는 개인정보 관련 전문지식과 부교수 이상 5년 이상의 경력을 요구한다.",
+      "choiceNotes": [
+        "추천과 개인정보 보호 업무 3년 경력은 제3호에 해당한다.",
+        "개인정보 보호 업무를 맡았던 3급 이상 공무원은 제1호에 해당한다.",
+        "법조 경력 10년 이상은 제2호에 해당한다.",
+        "부교수 이상 3년만으로는 5년 요건을 충족하지 않는다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "개인정보 보호법",
+          "article": "000702",
+          "asOf": "2026-04-04",
+          "observedEffectiveDate": "2025-10-02",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000702&efYd=20260404&mode=11",
+          "sha256": "f60430be1ed1813731164b3e3b247ad4b2cbad58291709925a1f80369ad44062",
+          "rawFile": "data/staging/law-review/f60430be1ed1813731164b3e3b247ad4b2cbad58291709925a1f80369ad44062.html"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "정보보호 법규",
+      "summary": "개인정보 보호법 제35조 제4항의 열람 제한·거절 사유를 묻는다. 개인정보처리자의 정당한 이익에 관한 수집·이용 근거와 구분한다.",
+      "choiceNotes": [
+        "법률상 금지나 제한은 제1호의 사유다.",
+        "타인의 재산과 이익에 대한 부당한 침해 우려는 제2호에 포함된다.",
+        "공공기관의 조세 업무에 중대한 지장이 생기는 경우는 제3호에 해당한다.",
+        "처리자의 정당한 이익은 해당 항의 독립된 거절 사유가 아니다."
+      ],
+      "legalEvidence": [
+        {
+          "law": "개인정보 보호법",
+          "article": "003500",
+          "asOf": "2026-04-04",
+          "observedEffectiveDate": "2025-10-02",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=003500&efYd=20260404&mode=11",
+          "sha256": "9dc74a9c51bf535763d146172c4064fefb41fdd220b765218e452e0846163b09",
+          "rawFile": "data/staging/law-review/9dc74a9c51bf535763d146172c4064fefb41fdd220b765218e452e0846163b09.html"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "정보보호 법규",
+      "summary": "보안관제 전문기업 지정 등에 관한 공고 제7조의 기준은 기술인력, 자기자본, 수행능력 평가를 포함한다. 법인 설립 후 5년 경과 요건은 없다.",
+      "choiceNotes": [
+        "법인 설립 후 5년은 열거된 지정기준이 아니다.",
+        "자기자본 기준은 20억 원 이상이다.",
+        "수행능력 심사 기준은 70점 이상이다.",
+        "기술인력 15명 이상에 고급 3명 이상과 중급 6명 이상을 포함한다."
+      ],
+      "reference": "https://www.law.go.kr/행정규칙/보안관제전문기업지정등에관한공고"
+    }
+  ],
+  "stagingFile": "data/staging/2538eb03c62d60b78082570dedf85ede48937e63ba4c58f30020fba7ca099e89/questions.json",
+  "stagingSha256": "b4a7d4eb21957037adf3325c9a069d4d818abaccb4e9e6d5812e57585783c693"
+}

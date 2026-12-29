@@ -1,0 +1,632 @@
+{
+  "year": 2026,
+  "examDate": "2026-06-20",
+  "answerPublished": "2026-06-29",
+  "examType": "local",
+  "examId": "local-9-2026",
+  "booklet": "D",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+  "subjectId": "computer",
+  "subjectName": "컴퓨터일반",
+  "sourceFile": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/8393e10d0f46195b0c49a42b999ccc0adbe9b91fe62434da9270214ba569ce80.pdf",
+  "sourceSha256": "8393e10d0f46195b0c49a42b999ccc0adbe9b91fe62434da9270214ba569ce80",
+  "catalogUrl": "https://www.data.go.kr/data/15060917/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "answerFile": "public/exams/local-2026-answers.pdf",
+  "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+  "answerPage": 3,
+  "answers": [
+    1,
+    1,
+    3,
+    1,
+    3,
+    2,
+    2,
+    2,
+    4,
+    3,
+    4,
+    4,
+    3,
+    3,
+    4,
+    2,
+    3,
+    2,
+    1,
+    3
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "pdf",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "자료 표현",
+      "summary": "세계 여러 문자를 하나의 코드 체계로 다룬다는 단서가 유니코드에 해당한다. 지문의 2바이트는 UTF-16의 코드 단위로 이해해야 한다. 문자에 따라 두 단위도 필요하다.",
+      "choiceNotes": [
+        "유니코드는 다양한 문자에 코드 포인트를 부여한다.",
+        "기본 ASCII는 7비트 체계다.",
+        "BCD는 십진 숫자를 이진 부호로 나타낸다.",
+        "EBCDIC은 전통적인 8비트 문자 코드다."
+      ],
+      "reference": "https://www.unicode.org/faq/utf_bom.html",
+      "indexPrompt": "다음 설명에 해당하는 문자 데이터 표현은?",
+      "indexOptions": [
+        "Unicode",
+        "ASCII 코드",
+        "BCD 코드",
+        "EBCDIC 코드"
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "네트워크",
+      "summary": "SSH는 원격 접속을 위한 인증과 암호화된 통신을 제공한다.",
+      "choiceNotes": [
+        "원격 로그인에 쓰는 보안 프로토콜이다.",
+        "VoIP는 IP망에서 음성을 전달한다.",
+        "SMTP는 전자우편을 전송한다.",
+        "DHCP는 IP 주소 등 네트워크 설정을 할당한다."
+      ],
+      "indexPrompt": "TELNET보다 안전한 원격 접속 기능을 제공하는 서비스는?",
+      "indexOptions": [
+        "SSH(Secure SHell)",
+        "VoIP(Voice over IP)",
+        "SMTP(Simple Mail Transfer Protocol)",
+        "DHCP(Dynamic Host Configuration Protocol)"
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "네트워크",
+      "summary": "일반적인 이더넷 MAC 주소는 48비트다. 16진수 한 자리가 4비트이므로 48÷4=12자리다.",
+      "choiceNotes": [
+        "4자리는 16비트다.",
+        "8자리는 32비트다.",
+        "12자리가 48비트다.",
+        "16자리는 64비트다."
+      ],
+      "indexPrompt": "MAC(Media Access Control) 주소를 표현하는 데 필요한 16진수 개수는?",
+      "indexOptions": [
+        "4",
+        "8",
+        "12",
+        "16"
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "컴퓨터 구조",
+      "summary": "들어온 시각이 가장 이른 블록을 내보내는 정책은 FIFO다. 최근 사용 여부는 고려하지 않는다.",
+      "choiceNotes": [
+        "먼저 들어온 항목부터 교체한다.",
+        "LFU는 사용 빈도가 가장 낮은 항목을 고른다.",
+        "LRU는 마지막 사용 시점이 가장 오래된 항목을 고른다.",
+        "무작위 교체는 반입 순서를 따르지 않는다."
+      ],
+      "indexPrompt": "다음 설명에 해당하는 캐시(cache) 기억장치의 교체 알고리즘은?",
+      "indexOptions": [
+        "FIFO(First-In First-Out)",
+        "LFU(Least Frequently Used)",
+        "LRU(Least Recently Used)",
+        "Random"
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "자료 표현",
+      "summary": "문항은 +5의 8비트 나열 00000101에 1의 보수 연산을 적용하라는 뜻이다. 비트를 모두 반전하면 11111010이다. 양수 +5 자체를 저장할 때의 표현과 구분한다.",
+      "choiceNotes": [
+        "00000001을 반전한 값이다.",
+        "00000010을 반전한 값이다.",
+        "00000101의 각 비트를 반전한 값이다.",
+        "반전 결과에 1을 더한 2의 보수다."
+      ],
+      "indexPrompt": "10진수 +5를 1의 보수(1’s complement)로 변환하면?",
+      "indexOptions": [
+        "11111110",
+        "11111101",
+        "11111010",
+        "11111011"
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "자료구조와 알고리즘",
+      "summary": "이진 탐색은 정렬된 구간의 중앙값을 비교하고 남은 절반에 같은 절차를 적용하므로 재귀로 구현할 수 있다.",
+      "choiceNotes": [
+        "순차 탐색의 평균 비교 횟수는 입력 크기에 선형으로 비례한다.",
+        "구간을 줄여 재귀 호출할 수 있다.",
+        "정렬을 이용해 탐색 구간을 절반씩 줄이는 것은 이진 탐색이다.",
+        "처음부터 차례대로 비교하는 것은 순차 탐색이다."
+      ],
+      "indexPrompt": "순차 탐색(sequential search)과 이진 탐색(binary search)에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "순차 탐색의 시간 복잡도는 ‘평균의 경우’ 이다.",
+        "이진 탐색은 재귀(recursive) 호출 방식으로 구현 가능하다.",
+        "순차 탐색은 입력 데이터가 정렬되어 있을 때 원하는 값을 효율적으로 탐색하는 알고리즘이다.",
+        "이진 탐색은 입력 데이터의 처음부터 끝까지 차례대로 비교하며 원하는 값을 탐색하는 알고리즘이다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "네트워크",
+      "summary": "공식 정답은 ②다. 출제 분류는 경로 정보를 교환하는 RIP를 라우팅 기능으로 구분한다. RFC 2453에 따르면 RIP 메시지는 UDP로 운반되므로 기능과 전달 계층을 구별해야 한다.",
+      "choiceNotes": [
+        "FTP는 파일 전송 응용 프로토콜이다.",
+        "RIP는 라우터 사이에 경로 정보를 교환한다.",
+        "HTTP는 웹 자원의 요청과 응답에 쓰인다.",
+        "SMTP는 메일 전송 응용 프로토콜이다."
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc2453",
+      "indexPrompt": "TCP/IP 프로토콜 계층 구조에서 응용 계층 프로토콜이 아닌 것은?",
+      "indexOptions": [
+        "FTP",
+        "RIP",
+        "HTTP",
+        "SMTP"
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "데이터베이스",
+      "summary": "기본 관계형 모델에서 한 속성의 각 값은 원자값이다. 릴레이션의 튜플은 집합으로 다룬다.",
+      "choiceNotes": [
+        "동일한 튜플을 중복해서 두지 않는다.",
+        "각 위치에 하나의 원자값을 둔다.",
+        "튜플의 나열 순서는 의미가 없다.",
+        "속성은 이름으로 구분하므로 열 순서 자체에 의미가 없다."
+      ],
+      "indexPrompt": "관계형 데이터 모델에서 릴레이션(relation)에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "한 릴레이션에서 튜플(tuple)의 중복을 허용한다.",
+        "속성(attribute)은 원자 값(atomic value)을 가진다.",
+        "한 릴레이션에 포함된 튜플 간의 순서는 의미가 있다.",
+        "한 릴레이션을 구성하는 속성 간의 순서는 의미가 있다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "컴퓨터 구조",
+      "summary": "ALU는 산술 및 논리 연산을 수행하는 장치다. 나머지 세 항목은 CPU 내부의 레지스터다.",
+      "choiceNotes": [
+        "MBR은 메모리와 주고받는 데이터를 일시 보관한다.",
+        "PC는 다음에 실행할 명령어 주소를 보관한다.",
+        "IR은 현재 명령어를 보관한다.",
+        "ALU의 주기능은 연산이다."
+      ],
+      "indexPrompt": "중앙처리장치의 레지스터(register)가 아닌 것은?",
+      "indexOptions": [
+        "MBR(Memory Buffer Register)",
+        "PC(Program Counter)",
+        "IR(Instruction Register)",
+        "ALU(Arithmetic and Logical Unit)"
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "네트워크",
+      "summary": "브리지는 MAC 주소를 기준으로 프레임을 전달하는 데이터 링크 계층 장비다.",
+      "choiceNotes": [
+        "허브는 물리 계층에 속한다.",
+        "라우터는 네트워크 계층에서 패킷을 전달한다.",
+        "브리지는 데이터 링크 계층에 해당한다.",
+        "리피터는 물리 계층에서 신호를 재생한다."
+      ],
+      "indexPrompt": "OSI 7 계층과 계층별로 사용하는 네트워크 장비를 옳게 짝지은 것은?",
+      "indexOptions": [
+        "전송 계층－허브(hub)",
+        "데이터 링크 계층－라우터(router)",
+        "데이터 링크 계층－브릿지(bridge)",
+        "데이터 링크 계층－리피터(repeater)"
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "인공지능",
+      "summary": "비지도 학습은 레이블이 주어지지 않은 데이터에서 유사성과 구조를 찾는다.",
+      "choiceNotes": [
+        "에이전트와 보상은 강화 학습 개념이다.",
+        "군집화는 대표적인 비지도 학습이다.",
+        "누적 보상 최대화는 강화 학습의 목표다.",
+        "레이블 없이 패턴을 발견한다."
+      ],
+      "indexPrompt": "기계 학습의 학습 유형인 비지도 학습(unsupervised learning)에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "핵심 개념은 에이전트, 환경, 상태, 액션, 보상 등이다.",
+        "군집화(clustering)를 사용할 수 없다.",
+        "학습 알고리즘이 누적 보상을 최대화하는 방향으로 진행된다.",
+        "레이블이 없는 학습용 데이터만을 대상으로 학습 알고리즘이 스스로 패턴을 발견한다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "프로그래밍 언어",
+      "summary": "p는 s[2]인 M을 가리킨다. p+3은 s[5]인 T이므로 X로 바뀌고, p부터 문자열 끝까지의 길이는 6이다.",
+      "choiceNotes": [
+        "변경 위치와 길이가 모두 틀렸다.",
+        "바뀐 문자열은 맞지만 M부터 R까지 여섯 글자다.",
+        "길이는 맞아도 P를 바꾼 위치가 틀렸다.",
+        "COMPUXER와 6이 차례로 출력된다."
+      ],
+      "indexPrompt": "다음 C 프로그램의 출력 결과는?",
+      "indexOptions": [
+        "COMXUTER 5",
+        "COMPUXER 5",
+        "COMXUTER 6",
+        "COMPUXER 6"
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "운영체제",
+      "summary": "fork()로 자식 프로세스를 생성하면 자식에서는 0, 부모에서는 자식의 프로세스 ID가 반환된다.",
+      "choiceNotes": [
+        "exec는 현재 프로세스의 실행 이미지를 교체한다.",
+        "exec는 자식 생성의 반환 규칙과 관계없다.",
+        "fork와 자식 쪽 반환값 0이 맞다.",
+        "자식에게 반환되는 값은 1이 아니다."
+      ],
+      "indexPrompt": "(가), (나)에 들어갈 용어를 바르게 연결한 것은?",
+      "indexOptions": [
+        "exec() 0",
+        "exec() 1",
+        "fork() 0",
+        "fork() 1"
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "자료구조와 알고리즘",
+      "summary": "함수의 복귀는 마지막 호출부터 이루어진다. 이 순서와 일치하는 후입선출 스택을 사용한다.",
+      "choiceNotes": [
+        "스택은 LIFO다.",
+        "큐는 FIFO다.",
+        "호출 정보와 복귀 위치를 스택으로 관리할 수 있다.",
+        "배열을 이용한 원형 큐도 가능하다."
+      ],
+      "indexPrompt": "스택(stack)과 큐(queue)에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "스택은 먼저 삽입된 데이터가 먼저 삭제되는 FIFO(First-In First-Out) 구조이다.",
+        "큐는 나중에 삽입된 데이터가 먼저 삭제되는 LIFO(Last-In First-Out) 구조이다.",
+        "시스템 스택은 프로그램 실행 시 함수의 호출과 복귀에 따른 실행 순서를 관리할 수 있다.",
+        "큐는 배열(array)을 사용하여 구현할 수 없다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "컴퓨터 구조",
+      "summary": "중재기가 각 장치의 버스 요청을 주기적으로 검사하는 방식은 폴링이다.",
+      "choiceNotes": [
+        "병렬 방식은 독립된 요청선을 이용한다.",
+        "직렬 방식은 승인 신호를 차례로 전달한다.",
+        "분산 방식은 중앙 중재기 한 곳이 관리하지 않는다.",
+        "요청 유무를 순서대로 확인하는 폴링이다."
+      ],
+      "indexPrompt": "다음에서 설명하는 시스템 버스(bus) 중재 방식은?",
+      "indexOptions": [
+        "병렬",
+        "직렬",
+        "분산",
+        "폴링"
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "운영체제",
+      "summary": "FCFS 완료 시각은 3, 11, 15, 18이다. 도착 시각을 빼면 반환 시간은 3, 9, 10, 10이고 합계 32를 4로 나누면 8이다.",
+      "choiceNotes": [
+        "평균 반환 시간이 6이면 합이 24여야 한다.",
+        "반환 시간 네 개의 평균은 8이다.",
+        "10은 뒤 두 프로세스 각각의 반환 시간이다.",
+        "완료 시각의 평균과 반환 시간의 평균을 구분한다."
+      ],
+      "indexPrompt": "프로세스 도착 시간과 실행 시간은 다음과 같다. FCFS(First-Come First-Served) 스케줄링 알고리즘을 사용하였을 경우, , , , 의 반환 시간에 대한 평균은?",
+      "indexOptions": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "인공지능",
+      "summary": "LSTM은 기억 상태와 게이트를 이용해 장기 의존성을 다루는 순환 신경망 계열이다.",
+      "choiceNotes": [
+        "여러 은닉층을 가진 모델을 언어와 음성 처리에 활용한다.",
+        "합성곱 계층은 이미지의 국소 특징을 추출할 수 있다.",
+        "LSTM을 합성곱 신경망으로 분류한 점이 틀렸다.",
+        "순환 신경망은 순차 데이터에 적합하다."
+      ],
+      "indexPrompt": "딥러닝에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "딥러닝 모델은 2개 이상의 은닉층을 가질 수 있으며 음성 인식, 자연어 처리 등에 활용된다.",
+        "합성곱 계층(convolutional layer)은 이미지에 대한 특징 정보를 추출한다.",
+        "LSTM(Long Short-Term Memory)은 장기 및 단기 메모리 기능을 포함하는 합성곱 신경망(convolutional neural network)이다.",
+        "순환 신경망(recurrent neural network)은 시간적으로 연속성이 있는 데이터를 처리하기 위한 인공 신경망이다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "프로그래밍 언어",
+      "summary": "div의 매개변수는 double이다. 3.0/2.0은 1.5이고 양의 실수 2.0을 0.0으로 나누면 Infinity다. 정수 나눗셈 예외는 발생하지 않는다.",
+      "choiceNotes": [
+        "첫 계산에 정수 나눗셈을 적용했다.",
+        "1.5와 Infinity가 출력된다.",
+        "두 계산을 모두 정수 나눗셈으로 오해했다.",
+        "실수 나눗셈에서는 이 경우 catch 블록이 실행되지 않는다."
+      ],
+      "indexPrompt": "다음 Java 프로그램의 실행 결과는?",
+      "indexOptions": [
+        "1 Infinity",
+        "1.5 Infinity",
+        "1 divide by zero",
+        "1.5 divide by zero"
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "운영체제",
+      "summary": "사용자 스레드와 커널 스레드가 있다. 일대일은 병렬 실행이 가능하고 다대일은 하나의 커널 스레드가 차단되면 다른 사용자 스레드도 진행하기 어렵다.",
+      "choiceNotes": [
+        "ㄱ만 옳다.",
+        "일대일에서 병렬 실행이 불가능하다는 ㄴ이 틀렸다.",
+        "다대일에서 블로킹 시스템 호출의 영향을 무시한 ㄷ이 틀렸다.",
+        "ㄴ과 ㄷ이 모두 틀렸다."
+      ],
+      "indexPrompt": "다중 스레드(multithreading) 모델에 대한 설명으로 옳은 것만을 모두 고른 것은?",
+      "indexOptions": [
+        "ㄱ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ"
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "소프트웨어 공학",
+      "summary": "인스턴스를 하나만 두고 생성자에 대한 외부 접근을 제한하는 단서는 싱글턴 패턴을 가리킨다.",
+      "choiceNotes": [
+        "어댑터는 서로 다른 인터페이스를 연결한다.",
+        "컴포지트는 부분과 전체를 트리로 구성한다.",
+        "싱글턴은 인스턴스를 하나로 제한한다.",
+        "팩토리 메서드는 객체 생성을 하위 클래스 등에 위임한다."
+      ],
+      "indexPrompt": "다음 설명에 해당하는 디자인 패턴은?",
+      "indexOptions": [
+        "Adapter 패턴",
+        "Composite 패턴",
+        "Singleton 패턴",
+        "Factory method 패턴"
+      ]
+    }
+  ],
+  "pdfRenderScale": 3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        33,
+        303,
+        1086,
+        882
+      ],
+      "pixelSha256": "7eaf26d3526430a0564b757d3b1e70ec972214fb57df826e27a300e9239f8f36"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        33,
+        885,
+        1086,
+        1248
+      ],
+      "pixelSha256": "5514032e81ad3fdd6428d2748f46161fb961a2f1725817dc366f65716c66fd8e"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        33,
+        1251,
+        1086,
+        1554
+      ],
+      "pixelSha256": "50fae8b1b60e20d8b17f04629512cf7e3729af56438b87c73a5f8bd1c9e718a3"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        33,
+        1557,
+        1086,
+        2076
+      ],
+      "pixelSha256": "0931eb28af8f5eb46de90de72da3f9de3d694015f5e6f3eb638601cf60f53b1e"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        33,
+        2079,
+        1086,
+        2502
+      ],
+      "pixelSha256": "1a45dce61bcdb7b1685d07096804a294405fe6a9655e1271594efff2ec117c9a"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        33,
+        2505,
+        1086,
+        3042
+      ],
+      "pixelSha256": "1b09c5efcfaf30db1cc4cb2d1e6cf8be78bc4ff2ba70f84e9b4cd183e50a1023"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        366
+      ],
+      "pixelSha256": "709b41bf1e358c3464c848a5e8bacd113b8613131eae14ead00a961a52dbf6fe"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "pixels": [
+        1098,
+        369,
+        2154,
+        765
+      ],
+      "pixelSha256": "d3d79062627229f1c2d70b5fc9267b3a0520d5f82dc876605dcc3a05f598ddbe"
+    },
+    {
+      "number": 9,
+      "page": 1,
+      "pixels": [
+        1098,
+        768,
+        2154,
+        1104
+      ],
+      "pixelSha256": "93ee67fb6a9b377ca2d539f311df56af1ac1b06bf24a61c00b97659cdae8cbc9"
+    },
+    {
+      "number": 10,
+      "page": 1,
+      "pixels": [
+        1098,
+        1107,
+        2154,
+        1446
+      ],
+      "pixelSha256": "90be443dc2f342d431606c1646d494249100d88c48af56c471b0e22f9720b81f"
+    },
+    {
+      "number": 11,
+      "page": 1,
+      "pixels": [
+        1098,
+        1449,
+        2154,
+        1899
+      ],
+      "pixelSha256": "501cc93c8cac1bb2a668779ccb022e65fba68ffe6b164d96bd27ce65ca00b1e5"
+    },
+    {
+      "number": 12,
+      "page": 1,
+      "pixels": [
+        1098,
+        1902,
+        2154,
+        3042
+      ],
+      "pixelSha256": "885e8901b7eab62824ca5607123472e47e0f88b8e4b904f2d2c6da41b32826de"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        33,
+        144,
+        1086,
+        831
+      ],
+      "pixelSha256": "cd81b69fafacda8f6bdb5da9cd8630b4a6f0b2ebd7beef9649262171c62f9823"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        33,
+        834,
+        1086,
+        1350
+      ],
+      "pixelSha256": "edf944ed259b8175d7f7a1e439e36b5f8e29977b93f453dad59475464a675bd2"
+    },
+    {
+      "number": 15,
+      "page": 2,
+      "pixels": [
+        33,
+        1353,
+        1086,
+        1785
+      ],
+      "pixelSha256": "7c66867ad6954b4c820fb5c732dbe4da32161212904f71692993dc62edac729d"
+    },
+    {
+      "number": 16,
+      "page": 2,
+      "pixels": [
+        33,
+        1788,
+        1086,
+        2502
+      ],
+      "pixelSha256": "06b5c4d7390f4127baee11751bed936e905961a0532af5469fb1da4aee5af14d"
+    },
+    {
+      "number": 17,
+      "page": 2,
+      "pixels": [
+        33,
+        2505,
+        1086,
+        3042
+      ],
+      "pixelSha256": "1d0a7b4ce4ca41d00a40c6fd0eeab84213ce8aacc51598b3ea62cd16602a9e35"
+    },
+    {
+      "number": 18,
+      "page": 2,
+      "pixels": [
+        1098,
+        144,
+        2154,
+        1635
+      ],
+      "pixelSha256": "e3976c0bc6428c73efba10502a438c032496cb47ee781d72cf8adbedf0085f01"
+    },
+    {
+      "number": 19,
+      "page": 2,
+      "pixels": [
+        1098,
+        1638,
+        2154,
+        2493
+      ],
+      "pixelSha256": "a5aaf1b9160143c4564d9ce236fafae3b84d23a74f72c54a3ee8f13625561d09"
+    },
+    {
+      "number": 20,
+      "page": 2,
+      "pixels": [
+        1098,
+        2496,
+        2154,
+        3042
+      ],
+      "pixelSha256": "6024f511785cbbba6ecbd36249781ed6a87319d4e487f4e685a07f4958ffca94"
+    }
+  ]
+}

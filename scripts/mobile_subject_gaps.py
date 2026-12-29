@@ -162,7 +162,10 @@ def years(cases, exam):
 def report():
     bank, missing, matches, issues = inventory()
     old = {s['subjectId'] for s in read('data/expansion/coverage.json')['subjects'] if not s['official']}
-    comparison = '기존 목록과 일치한다' if old == set(missing) else f'기존 목록에서 {len(old - missing.keys())}과목이 빠지고 {len(missing.keys() - old)}과목이 추가됐다'
+    comparison = '기존 목록과 일치한다' if old == set(missing) else f'기존 {len(old)}과목에서 갱신한 결과다'
+    completed = {q['id'] for q in bank['questions'] if q['kind'] == 'official'}
+    dev_done = all(f'official-2026-{e}-{s}-{n:02}' in completed
+                   for e in EXAMS for s in FIRST[:2] for n in range(1, 21))
     hashes = read('data/exam-hashes.json')
     file = 'national7-2025-answers.pdf'
     with fitz.open(verified('public/exams/'+file, hashes[file])) as doc:
@@ -179,10 +182,10 @@ def report():
         f"이 중 {len(order)}과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. "
         f"나머지 {len(only_key)}과목은 2025 국가직 7급 2차 정답표에서 과목명을 확인했고 {len(other)}과목은 별도 조사 대상이다.",
         '',
-        '## 2026년 전산개발 80문항 착수 자료',
+        '## 2026년 전산개발 80문항 '+('수록 완료' if dev_done else '착수 자료'),
         '',
         '두 전문과목 모두 10개년 양 시행처에 자료가 있고, 최신 회차에 한글 파일과 PDF가 있어 두 형식을 함께 검증할 수 있다. '
-        '아래 순서대로 각각 20문항을 검토한다. 이미 수록을 시작한 과목은 전체 미수록 목록에서 제외한다. 원본 해시로 `data/expansion/sources.json`에서 파일을 찾는다.',
+        '수록을 시작한 과목은 전체 미수록 목록에서 제외한다. 원본 해시로 `data/expansion/sources.json`에서 파일을 찾는다.',
         '',
         '|시행처|과목|책형|원본|최종정답 쪽|문제지 SHA-256|',
         '|---|---|---|---|---|---|',
@@ -198,9 +201,10 @@ def report():
     lines += [
         '',
         '국가직 HWPX는 표제와 추출본의 1~20번 및 각 4개 선지, 지방직 PDF는 표제와 1~20번을 확인했다. '
-        '정답표 4개 행을 눈으로 대조했다. 개별 문항 전사·표와 그림·정답 입력·해설 및 이용조건 최종 검토는 남아 있다.',
+        '정답표 4개 행을 눈으로 대조했다. '+('2026년 네 시험지 모두 자체 해설과 공식 채점을 반영했다. 다음은 2025년 전산개발이다.'
+                            if dev_done else '개별 문항과 해설 검토를 계속한다.'),
         '',
-        '## 9급 수록 권장 순서',
+        '## 9급 미수록 과목 착수 순서',
         '',
         '전산개발 → 건축 → 전기 → 일반기계 순으로 전문과목을 묶고, 농업·산림자원·사서는 기존 수록 과목의 짝을 먼저 채운다. '
         '이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년부터 과거로, 같은 해는 국가직부터 진행한다.',

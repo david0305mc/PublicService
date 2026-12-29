@@ -1,0 +1,78 @@
+import copy
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
+spec = importlib.util.spec_from_file_location('dev26', ROOT/'scripts/prepare-mobile-dev-2026.py')
+dev = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(dev)
+
+
+class DevPapers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.papers = [dev.build(p) for p in dev.REVIEWS]
+
+    def test_sources_and_final_rows(self):
+        stored = {q['id']: q for q in dev.read('mobile/content/questions.json')['questions']}
+        assets = {a['path']: a for a in dev.read('mobile/content/assets.json')['images']}
+        for (qs, images), count in zip(self.papers, [0, 1, 20, 20]):
+            self.assertEqual([q['number'] for q in qs], dev.NUMBERS)
+            self.assertEqual(len(images), count)
+            for a in images:
+                self.assertEqual(assets[a['path']], a)
+                self.assertTrue(a['lossless'])
+            for q in qs:
+                self.assertEqual(stored[q['id']], q)
+                self.assertEqual(len(q['choiceNotes']), 4)
+                self.assertEqual(len(q['options']), 4)
+                self.assertTrue(all(q['options']))
+                self.assertFalse(q['verification']['expertReviewed'])
+
+    def test_refuse_wrong_key_booklet_or_unreviewed_choice(self):
+        for p in dev.REVIEWS:
+            review = dev.read(p)
+            for key in ('answers', 'booklet', 'solutions'):
+                bad = copy.deepcopy(review)
+                if key == 'answers':
+                    bad[key][0] = bad[key][0] % 4 + 1
+                elif key == 'booklet':
+                    bad[key] = 'B'
+                else:
+                    bad[key][0]['choiceNotes'].pop()
+                with self.subTest(p=p, key=key), self.assertRaises(ValueError):
+                    dev.validate(bad)
+
+    def test_native_objects(self):
+        computer = self.papers[0][0]
+        security = self.papers[1][0]
+        self.assertIn('    while low < high:\n        while p >', computer[17]['prompt'])
+        self.assertIn('7  3  2  19  13  5  11  17', computer[17]['prompt'])
+        table = computer[12]['content']['prompt'][1][-1]['rows']
+        self.assertEqual(table[0], list('ABCD'))
+        self.assertEqual(table[2:4], [list('2856'), list('2656')])
+        self.assertTrue(any(t.get('sub') and t['text']=='26'
+                            for t in security[14]['content']['prompt'][0]))
+        self.assertEqual(len(security[13]['media']), 1)
+        self.assertEqual(security[16]['prompt'].count('(가)'), 3)
+
+    def test_independent_calculations(self):
+        computer = self.papers[0][0]
+        frames = []
+        misses = []
+        for i, page in enumerate([8,1,2,3,1,4,5,3,4,1,4,3], 1):
+            if page not in frames:
+                frames = (frames + [page])[-3:]
+                misses.append(i)
+        self.assertEqual(misses, [1,2,3,4,6,7,10,12])
+        self.assertEqual(computer[13]['options'][computer[13]['answer']], f'{len(misses)}회')
+        self.assertEqual(computer[3]['options'][computer[3]['answer']], format((-25+4)%256, '08b'))
+        time = total = 0
+        for arrival, duration in [(0,3),(2,8),(5,4),(8,3)]:
+            time = max(time, arrival)+duration
+            total += time-arrival
+        local = self.papers[2][0][15]
+        self.assertEqual(int(local['options'][local['answer']]), total/4)

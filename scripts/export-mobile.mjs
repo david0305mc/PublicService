@@ -47,6 +47,10 @@ function nativeHtml(html, question) {
     } else Object.values(value).forEach(visit);
   }
   visit(question.content);
+  // HTML collapses source indentation, which changes Python block structure.
+  if (question.subjectId === 'computer' && question.original?.format === 'hwpx') {
+    html = html.replace(/<br>( +)/g, (_, spaces) => '<br>' + '&nbsp;'.repeat(spaces.length));
+  }
   return html.replace(/<\/?button\b[^>]*>/g, '');
 }
 const bank = {
