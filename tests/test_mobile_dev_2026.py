@@ -207,6 +207,16 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(table['rows'][4][0], table['rows'][3][0])
         self.assertIn('60cm', rows[8]['choiceNotes'][3])
 
+    def test_landscape(self):
+        rows, = self.check_papers(dev.LANDSCAPE, (0,), (3, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '44244312411143213433')
+        self.assertIn('표 5', rows[3]['references'][1]['label'])
+        self.assertIn('15%', rows[18]['explanation'])
+        q = rows[16]
+        self.assertEqual(q['options'][q['answer']], str(30*(8+12)//8))
+        marks = [t for t in rows[4]['content']['options'][0] if any(v.get('sub') for v in t)]
+        self.assertTrue(marks)
+
     def test_network(self):
         rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')

@@ -62,7 +62,9 @@ TAX = ['mobile/content/reviews/tax-2026-national-tax.json']
 ALGORITHMS = ['mobile/content/reviews/algorithms-2026-national-algorithms.json']
 SYSTEMSECURITY = ['mobile/content/reviews/systemsecurity-2026-national-systemsecurity.json']
 LANDSCAPEPLAN = ['mobile/content/reviews/landscapeplan-2026-national-landscapeplan.json']
+LANDSCAPE = ['mobile/content/reviews/landscape-2026-national-landscape.json']
 TRACKS = {
+    'landscape': LANDSCAPE,
     'landscapeplan': LANDSCAPEPLAN,
     'systemsecurity': SYSTEMSECURITY,
     'algorithms': ALGORITHMS,
@@ -101,10 +103,28 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'landscape':
+        if exam != 'national' or r['answerPage'] != 3:
+            raise ValueError('조경학 국가직 정답표 불일치')
+        for n, term in {3: '육교형 생태통로', 4: '지주목 세우기', 10: '물질경이', 11: '관수량',
+                        14: '계단돌 쌓기', 19: '고운자갈'}.items():
+            a = r['solutions'][n-1]['standard']
+            date = '2023-06-20' if n == 4 else '2024-12-10'
+            if (a['asOf'] != r['examDate'] or a['observedEffectiveDate'] != date
+                    or term not in verified(a['rawFile'], a['sha256']).read_text()):
+                raise ValueError('조경학 기준 원문 불일치')
+        table = r['solutions'][3]['supplement']
+        if table['asOf'] != r['examDate'] or table['sourceUrl'] != r['solutions'][3]['references'][1]['url']:
+            raise ValueError('지주목 표 5 출처 불일치')
+        with Image.open(verified(table['rawFile'], table['sha256'])) as image:
+            if image.size != (605, 617):
+                raise ValueError('지주목 표 5 크기 불일치')
+        if [x['article'] for x in r['solutions'][5].get('legalEvidence', [])] != ['000800']:
+            raise ValueError('도시농업 유형 조문 누락')
     if subject == 'landscapeplan':
         for number, count in {4: 1, 5: 1, 8: 5, 10: 2, 11: 1, 13: 2}.items():
             if len(r['solutions'][number-1].get('legalEvidence', [])) != count:
