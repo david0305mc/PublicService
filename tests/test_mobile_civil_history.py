@@ -187,5 +187,41 @@ class Civil2020Tests(unittest.TestCase):
         self.assertEqual(.75 * 6 / 12 * (400**2)**2 / 1600 / 1e6, 6)
 
 
+class Civil2019Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.papers = [module.build(path) for path in module.REVIEWS_2019]
+
+    def test_booklets_and_all_four_keys(self):
+        keys = ['43311241224132132321', '41333214242431243223', '23422434133423341214', '24342313313123314141']
+        for i, (rows, images) in enumerate(self.papers):
+            self.assertEqual(''.join(str(q['answer'] + 1) for q in rows), keys[i])
+            self.assertEqual(len(images), [23, 5, 20, 6][i])
+            for n, q in enumerate(rows, 1):
+                self.assertEqual(q['booklet'], '나' if i < 2 else 'A')
+                self.assertEqual(q['examId'], 'national-9-2019' if i < 2 else 'local-9-2019')
+                self.assertEqual(q['number'], n)
+                self.assertEqual(len(q['choiceNotes']), 4)
+                self.assertFalse(q['verification']['expertReviewed'])
+
+
+    def test_diagram_choices_and_geometry(self):
+        nm, nd, lm, ld = [rows for rows, _ in self.papers]
+        media = nm[3]['media']
+        self.assertEqual([m['optionIndex'] for m in media], [None, 0, 1, 2, 3])
+        self.assertEqual(len({m['path'] for m in media}), 5)
+        for rows, numbers in [(nd, [4, 6, 7, 8, 9]), (ld, [8, 9, 12, 14, 15, 17])]:
+            self.assertEqual([q['number'] for q in rows if q.get('media')], numbers)
+        self.assertTrue(all(len(q['media']) == 1 for q in lm))
+
+    def test_calculations(self):
+        rb = (6*7 + 5*10) / 16
+        self.assertEqual((11-rb, rb), (21/4, 23/4))
+        self.assertEqual(2000*3000*(3*10000**2-4*3000**2)/(48*2e12), 16.5)
+        self.assertEqual(10*210000*(200*100**3/12)/2000**2/1000, 8750)
+        self.assertEqual(round(150*(4/3 + 2.5)/(20*6**2/6*2), 2), 2.40)
+        self.assertAlmostEqual(.85*.8*35/255*3/7, .04)
+
+
 if __name__ == '__main__':
     unittest.main()

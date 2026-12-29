@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "id": "national-2019-mechanics",
+  "subjectId": "mechanics",
+  "subjectName": "응용역학개론",
+  "year": 2019,
+  "examType": "national",
+  "booklet": "나",
+  "examDate": "2019-04-06",
+  "answerPublished": "2019-04-15",
+  "sourceFile": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/f6b767a850b3e1b8a6ed7855368e0e8a206066865fccedccc7b48341c6a33955.hwp",
+  "sourceSha256": "f6b767a850b3e1b8a6ed7855368e0e8a206066865fccedccc7b48341c6a33955",
+  "companionPdf": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/a48e030e65c2b776b2f73ae56d8cd7ef3c4c4ccd4edf6bec15a026c19b14c438.pdf",
+  "companionSha256": "a48e030e65c2b776b2f73ae56d8cd7ef3c4c4ccd4edf6bec15a026c19b14c438",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3527",
+  "answerFile": "public/exams/national-2019-answers.pdf",
+  "answerSha256": "a60f26ff4c6b94645e57567cdddfdad6e335be5f78c892364ae93517440f194d",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3535",
+  "answerPage": 2,
+  "answers": [
+    4,
+    3,
+    3,
+    1,
+    1,
+    2,
+    4,
+    1,
+    2,
+    2,
+    4,
+    1,
+    3,
+    2,
+    1,
+    3,
+    2,
+    3,
+    2,
+    1
+  ],
+  "checkedAt": "2026-12-29",
+  "review": "HWP와 공식 PDF 3쪽 전체, 정답표 해당 책형 20개 대조. 핵심 해설과 선지별 자체 검산. 전문감수 및 현행 기준 전체 검토 전.",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pending": [],
+  "stagingIssues": [],
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "재료역학 · 포아송비",
+      "formula": "ν=−ε횡/ε축",
+      "summary": "포아송비는 일축하중에서 횡변형률을 축변형률로 나눈 값에 음의 부호를 붙인다. 크기만 비교해도 ④의 분자와 분모가 반대다.",
+      "choiceNotes": [
+        "하중 제거로 회복되는 비선형 탄성도 있다.",
+        "일정 응력 아래 변형이 시간에 따라 증가하는 현상이 크리프다.",
+        "제하 뒤 남는 소성변형은 영구변형이다.",
+        "축방향 변형률을 분모에 놓아야 한다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "재료역학 · 단면2차모멘트 평행축정리",
+      "formula": "Ix=I₀+Ay²",
+      "summary": "두 축까지 도심거리는 d와 2d이다. 평행축 정리를 각 축에 적용해 빼면 Ix2−Ix1=A(4d²−d²)=3Ad²이다.",
+      "choiceNotes": [
+        "x₁은 도심축이 아니므로 축간 거리만 쓰면 안 된다.",
+        "평행축 항은 거리의 제곱에 비례한다.",
+        "두 보정항의 차이가 3Ad²이다.",
+        "도심축에서 직접 옮길 때의 증가량이다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "정역학 · 분포하중의 합력",
+      "formula": "16RB=6×7+5×10",
+      "summary": "두 보를 한 자유물체로 보면 접촉력은 내부력이다. 삼각하중은 A에서 7 m에 6 kN, 집중력은 10 m에 5 kN이다. RB=23/4, RA=11−RB=21/4 kN이다.",
+      "choiceNotes": [
+        "B반력의 모멘트가 100으로 크다.",
+        "두 반력의 위치가 바뀌었다.",
+        "B반력 모멘트 92와 수직합 11을 만족한다.",
+        "B반력 모멘트가 76으로 부족하다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "구조역학 · 휨모멘트도",
+      "formula": "dM/dx=V, dV/dx=−w",
+      "summary": "B의 집중모멘트는 모멘트도에 단차를 만들고 D의 집중력은 기울기를 바꾼다. C부터 분포하중으로 곡선이 되며 자유단 E에서 모멘트가 0이다.",
+      "choiceNotes": [
+        "B의 단차와 D의 기울기 변화가 모두 있다.",
+        "집중모멘트는 전단력을 불연속으로 만들지 않는다.",
+        "분포하중 구간의 모멘트를 직선으로 그렸다.",
+        "전단력 단차는 B가 아니라 D에서 생긴다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "구조역학 · 게르버보 반력",
+      "formula": "wx(L−2x)/2=w(L−2x)²/8",
+      "summary": "BC를 길이 L−2x인 단순보로 분리한다. 한쪽 전달력에 x를 곱한 고정단 모멘트와 중앙 모멘트의 크기를 같게 놓으면 4x=L−2x이다.",
+      "choiceNotes": [
+        "6x=L을 만족한다.",
+        "4x가 중앙 경간보다 크다.",
+        "이때 고정단 모멘트가 중앙의 두 배다.",
+        "이때 고정단 모멘트가 중앙의 네 배다."
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "정역학 · 마찰",
+      "formula": "Pmax=μN",
+      "summary": "A점 모멘트 평형에서 10RB=10×6이므로 블록에 전달되는 하중은 6 kN이다. 블록 자중을 무시하면 바닥의 최대정지마찰력은 0.3×6=1.8 kN이다.",
+      "choiceNotes": [
+        "A 반력 4 kN을 사용했다.",
+        "미끄러지기 직전의 마찰 한도이다.",
+        "필요한 수직항력 8 kN보다 작다.",
+        "하중 10 kN 전부가 블록에 전달되지 않는다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "구조역학 · 전단력선도 면적과 모멘트",
+      "formula": "면적=∫V dx",
+      "summary": "AB 반력 합은 18 kN이고 CB에서 B가 6을 받는다. AC의 전단력은 12−x²/6이므로 0~6 m 면적은 72−12=60이다. C 이후 양의 삼각형은 6×3/2=9이므로 합은 69 kN·m이다.",
+      "choiceNotes": [
+        "C 오른쪽 양의 부분만 계산했다.",
+        "음의 삼각형을 뺄 필요가 없다.",
+        "AC 부분만 구했다.",
+        "빗금은 전단력이 처음 0이 되는 곳까지다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "게르버보 · 힌지 전달력",
+      "formula": "3LP=9L·W/2",
+      "summary": "D 오른쪽에서 E에 대한 모멘트를 취하면 D에 아래로 W/2가 필요하다. 왼쪽에는 위로 W/2가 작용한다. C 반력이 0이므로 B점 모멘트 평형에서 P/W=3/2이다.",
+      "choiceNotes": [
+        "수직 전달력의 팔길이는 9L이다.",
+        "B에서 D까지 거리는 15L보다 짧다.",
+        "구할 비의 분자와 분모가 뒤바뀌었다.",
+        "D의 힘은 W의 절반이다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "압축재 · 두 방향 좌굴",
+      "formula": "Pcr=π²EI/Le²",
+      "summary": "x방향 변위는 z축 휨이며 중앙 구속으로 유효길이가 L/2이다. 이때 좌굴하중은 4Iz=4π이다. z방향 변위는 길이 L에 Ix=20π를 적용하므로 작은 값 4π가 지배한다.",
+      "choiceNotes": [
+        "길이 절반이면 하중은 네 배다.",
+        "약축에 대한 중간 지지를 반영했다.",
+        "Ix 방향에는 중앙 구속이 없다.",
+        "강축의 임계값이다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "구조역학 · 보의 처짐",
+      "formula": "δ=PL³/(3EI), I=bh³/12",
+      "summary": "폭과 길이가 같으면 끝처짐은 높이의 세제곱에 반비례한다. 27/8=(b/h)³이므로 h=2b/3이다.",
+      "choiceNotes": [
+        "높이를 1/3로 줄이면 처짐이 27배다.",
+        "8×(3/2)³=27 mm이다.",
+        "처짐이 약 19 mm에 그친다.",
+        "처짐이 15.625 mm이다."
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "구조역학 · 트러스 절단법",
+      "formula": "FBC·1.5L=(3P/2)·2L−PL",
+      "summary": "대칭으로 A 반력은 3P/2이다. BC, BG, HG를 절단하고 G에 대해 왼쪽 모멘트를 취하면 두 사재력이 소거된다. BC의 압축력 크기는 2PL/(1.5L)=4P/3이다.",
+      "choiceNotes": [
+        "G에 대한 외력 모멘트를 과소평가했다.",
+        "외력 모멘트는 1.5PL이 아니다.",
+        "모멘트 2PL을 1.5L로 나눠야 한다.",
+        "G에서 상현재까지 높이를 반영했다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "재료역학 · 자중과 축응력",
+      "formula": "σmax=W/A+γL",
+      "summary": "최상단이 물체와 강철봉 전체의 무게를 받는다. 축력 W+γAL을 면적 πd²/4로 나누면 4W/(πd²)+γL이다.",
+      "choiceNotes": [
+        "자중항에서는 단면적이 소거된다.",
+        "두 번째 항이 응력이 아니라 힘이다.",
+        "원형 면적의 분모는 4이다.",
+        "물체 하중과 자중항의 계수가 모두 틀렸다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "정역학 · 분포하중의 합력",
+      "formula": "RB·3L=(3PL/2)(4L/3)",
+      "summary": "하중도의 세 꼭짓점 가로좌표 0, L, 3L의 평균이 합력 위치 4L/3이다. 합력 3PL/2에 이를 곱하고 경간 3L로 나누면 RB=2PL/3이다.",
+      "choiceNotes": [
+        "전체 하중 면적을 반영해야 한다.",
+        "B 반력을 절반으로 계산했다.",
+        "합력의 A점 모멘트는 2PL²이다.",
+        "5PL/6은 A 반력이다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "축력과 변형 · 온도 및 간극",
+      "formula": "σ=E(αΔT−간극/L)",
+      "summary": "자유팽창량은 10,000×10⁻⁵×20=2 mm이다. 간극 1 mm를 제외한 1 mm만 구속되므로 압축응력은 2,000 MPa×1/10,000=200 kPa이다.",
+      "choiceNotes": [
+        "구속 길이 변화는 0.5 mm가 아니다.",
+        "0.2 MPa를 kPa로 변환했다.",
+        "구속 변형량이 1.5 mm보다 작다.",
+        "처음부터 완전 구속한 경우다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "보의 응력 · 휨응력",
+      "formula": "σ=3γL²/h",
+      "summary": "자중 w=γbh로 고정단 모멘트는 γbhL²/2이다. 단면계수 bh²/6으로 나누면 폭은 소거되고 높이는 분모에 남는다.",
+      "choiceNotes": [
+        "폭이 두 배면 자중과 단면계수가 함께 두 배여서 응력은 같다.",
+        "높이에 반비례한다.",
+        "단위중량에 비례한다.",
+        "길이의 제곱에 비례한다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "축력과 변형 · 축강성",
+      "formula": "δ₁/δ₂=L₁E₂/(L₂E₁)",
+      "summary": "직렬 부재의 축력 크기와 면적이 같아 각 단축량은 L/E에 비례한다. (1.505/1.500)×3=3.010이다.",
+      "choiceNotes": [
+        "더 유연한 왼쪽이 더 많이 줄어든다.",
+        "길이비만으로 결정되지 않는다.",
+        "두 단축량 합 5 mm와 별개로 비는 3.010이다.",
+        "오른쪽 길이 1.500으로도 나눠야 한다."
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "구조역학 · 부정정보",
+      "formula": "MB=wL²/8+3PL/16",
+      "summary": "A를 여분 지점으로 풀어 처짐을 0으로 맞추면 RA=3wL/8+5P/16이다. B에 대한 모멘트 평형으로 고정단 크기는 2×8²/8+3×6×8/16=16+9=25 kN·m이다.",
+      "choiceNotes": [
+        "중앙 집중력 기여가 4보다 크다.",
+        "두 하중의 고정단 모멘트를 합했다.",
+        "단순보 모멘트와 구분한다.",
+        "A의 반력이 만드는 모멘트를 빼야 한다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "정역학 · 매끈한 접촉면",
+      "formula": "RA=mg+3P/4",
+      "summary": "마찰이 없으므로 B 반력은 경사면에 수직이다. 수평과 수직 성분 크기의 비가 4:3으로 왼쪽 20 N, 아래쪽 15 N이다. 바닥은 자중 10까지 더해 25 N을 받는다.",
+      "choiceNotes": [
+        "B 반력의 수직성분만 구했다.",
+        "주어진 수평력 크기다.",
+        "자중과 아래로 향하는 성분을 더한다.",
+        "수직성분은 수평성분보다 작다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "축력과 변형 · 온도 구속",
+      "formula": "N=2EαΔT/(1/A₁+1/A₂)",
+      "summary": "두 구간의 자유팽창 합과 압축 단축량의 합이 같다. 같은 길이를 소거하면 N=2×210,000×10⁻⁴/(1/1000+1/500)=14,000 N이다.",
+      "choiceNotes": [
+        "두 구간에는 같은 축력이 흐른다.",
+        "직렬 구간의 유연도를 더한다.",
+        "작은 단면 때문에 등가면적은 1,000 mm² 미만이다.",
+        "두 구간은 병렬로 작용하지 않는다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "재료역학 · 평면 내 최대전단응력",
+      "formula": "τmax=√[((σx−σy)/2)²+τxy²]",
+      "summary": "σy=0이므로 모어원의 중심은 18 MPa이다. 반지름은 √(18²+24²)=30 MPa이며 주응력 48과 −12 사이의 반차와 같다.",
+      "choiceNotes": [
+        "최대전단응력은 반지름이다.",
+        "반차 18을 이용해야 한다.",
+        "주응력과 전단응력을 구분한다.",
+        "60은 모어원의 지름이다."
+      ]
+    }
+  ],
+  "equationNormalizations": [
+    {
+      "number": 2,
+      "sourceScript": "rmrmx_0 - x_0",
+      "conversionScript": "rm x_0 - x_0",
+      "review": "PDF와 대조하여 중복된 rm 명령의 경계를 표시용으로 명시. 원본 수식 유지."
+    }
+  ],
+  "pdfRenderScale": 2.64,
+  "pdfDrawings": [
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        40,
+        866,
+        774,
+        1122
+      ],
+      "nativeXmlSha256": "7239d9a8942a7b2ba835e169f96b2097b5cd57e89747ad3c8ce7fa184aed091d",
+      "pixelSha256": "0cde6f3b211d44295bcd3abc94808a3c22b515529959587a02ce323e54b6d3ad",
+      "paragraph": 1
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        40,
+        1504,
+        774,
+        1820
+      ],
+      "nativeXmlSha256": "c583e7c736a53d56e11abc74973445a70fc291a688236ceef0403bec2a1d54f8",
+      "pixelSha256": "988bb63a526d1dce10061ace1e6013af0052dbd090bf353c33e54ae382ae3580",
+      "paragraph": 1
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        804,
+        230,
+        1544,
+        470
+      ],
+      "nativeXmlSha256": "c3b2d389e42fa16630769fa530618e844924089545e1da999a48094449d9246b",
+      "pixelSha256": "fce1f9e68f36e6fd64e5cbd846fd217ac5e20ad103f14f51b71b0d096b9e5206",
+      "paragraph": 1
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        908,
+        472,
+        1516,
+        602
+      ],
+      "nativeXmlSha256": "260d7d218f507d3407c3a645d4ba76bdb1117d9af94ac6d2958723a738059e69",
+      "pixelSha256": "60573cdfa6276e8bdf7f8ea5926739f9add2955b56ef562e9574c702830226ed",
+      "option": 1
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        908,
+        602,
+        1516,
+        726
+      ],
+      "nativeXmlSha256": "abcf0b14832143646f485af4eada397e677023386a997384fa710fdd1cf2356d",
+      "pixelSha256": "5854c6d3a16395921c970bf15d3cb1be689fc8e14f1ee2790c13b3f36c89b118",
+      "option": 2
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        908,
+        726,
+        1516,
+        848
+      ],
+      "nativeXmlSha256": "ebbfedb304df6b7921ac0b27b47ffe3d70b5c2c58451fc4f1a6da49d1902003f",
+      "pixelSha256": "932d381bc91a6d6fb7d3e409a2aef95b2b4e4e8866241a251c278d711b05f626",
+      "option": 3
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        908,
+        848,
+        1516,
+        980
+      ],
+      "nativeXmlSha256": "3558cfa5c05521e729094a423962624c294bf7d693e70abc4919c4e580ddeb0a",
+      "pixelSha256": "73f97bcfc6da1f3bda76cc610845c1b59c7630707556790fd75b9e4028920a15",
+      "option": 4
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        804,
+        1180,
+        1544,
+        1446
+      ],
+      "nativeXmlSha256": "241982bfcd02f28ee8282e0c9246ea25f00e80126eff9f340aa5f7f0981b70ff",
+      "pixelSha256": "2731452a4d07c2588ff9576482e3432db574eb68485dc4fe6352de504209a898",
+      "paragraph": 1
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        804,
+        1854,
+        1544,
+        2080
+      ],
+      "nativeXmlSha256": "80827f1a223d5140eb3bbdcce615fdc3a9922bc5d2ec252a2b68a7f503221504",
+      "pixelSha256": "5f9f9378162f5ec55c31bd39266cad0d388e17abc4ea280f7755263a7424aa35",
+      "paragraph": 1
+    },
+    {
+      "number": 7,
+      "page": 2,
+      "pixels": [
+        40,
+        190,
+        774,
+        588
+      ],
+      "nativeXmlSha256": "a51bed4eb3b0ab55bd88c71c9c4bf3d1b3eecef0c54a96e567ce690aa2130e74",
+      "pixelSha256": "b40c6ca94b01669eb1c138c0e5d3b28a9a73031760a16a04e36fca21e863fe7e",
+      "paragraph": 1
+    },
+    {
+      "number": 8,
+      "page": 2,
+      "pixels": [
+        40,
+        886,
+        774,
+        1158
+      ],
+      "nativeXmlSha256": "3bb6ee81418f70eb4db000791992637df76e21c3d4a60f1d0201db08dcd1422c",
+      "pixelSha256": "c3612b2d869282fdf2cce388d7cd9ab850023a2a923df4ab84af1489d8dc78f6",
+      "paragraph": 1
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        40,
+        1606,
+        774,
+        2082
+      ],
+      "nativeXmlSha256": "725449b52793a384f8c5d4805125f55a2a31f499a93a019d1d1c46e3c1aa3f98",
+      "pixelSha256": "bca6c0813bb18123f339f676f858e819c5c57c5cb3d539d890ede42a56e0cb9f",
+      "paragraph": 1
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        804,
+        322,
+        1544,
+        506
+      ],
+      "nativeXmlSha256": "b384a292cfeed35e02e51a57d561e8a102d89b128e40e087c1c5f4510d8eab97",
+      "pixelSha256": "e322c3e809831df728ebc6a575e95bd2af5232a847d53aedccb511d25313f98e",
+      "paragraph": 1
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        804,
+        832,
+        1544,
+        1170
+      ],
+      "nativeXmlSha256": "ab814e48e70c413ec42811d9cf0dd5c30bb7915568d908c11bf198eb2d55d60f",
+      "pixelSha256": "995bd2e62ba817ea5b494c817e18ab7f40d3221157905a9532ba3ae3a454e59e",
+      "paragraph": 1
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        804,
+        1500,
+        1544,
+        1822
+      ],
+      "nativeXmlSha256": "6ca9269f524e3aeb4c5150ca2fb50c0c57f8a8b403e71d92a476786337643cf3",
+      "pixelSha256": "e752944060478e155bb3f03e766dbe8cd41ff303d704ea18c79b57dcb6b4938b",
+      "paragraph": 1
+    },
+    {
+      "number": 13,
+      "page": 3,
+      "pixels": [
+        40,
+        180,
+        774,
+        392
+      ],
+      "nativeXmlSha256": "adb6d699bb548c8a1d431007d79c5149582c71748947a5a4e870d9a36e55a40e",
+      "pixelSha256": "b9095f338392b07e9af27e736825ca881ceeddd2fc79c1658a70cdb26aad2b9e",
+      "paragraph": 1
+    },
+    {
+      "number": 14,
+      "page": 3,
+      "pixels": [
+        40,
+        744,
+        774,
+        944
+      ],
+      "nativeXmlSha256": "ea59ac85d7404fbf29b4def9b5ff4e285acbad6a08671cfcbd7ae9b4f20eda09",
+      "pixelSha256": "4e031de853d3c03414fe5595664c6ce416437189fa3c6ba58fb5b2a8d6c0457b",
+      "paragraph": 1
+    },
+    {
+      "number": 15,
+      "page": 3,
+      "pixels": [
+        40,
+        1196,
+        774,
+        1372
+      ],
+      "nativeXmlSha256": "2ad42bddee28680445431183d2ea38066d84ec66f2ea0cd651ac27a3258ec63b",
+      "pixelSha256": "afbb6ddff6d4257babeeee9efb9b85ecf8807b296e997938bd121ff189ccb291",
+      "paragraph": 1
+    },
+    {
+      "number": 16,
+      "page": 3,
+      "pixels": [
+        40,
+        1778,
+        774,
+        2088
+      ],
+      "nativeXmlSha256": "7795cf3f403252d8327670854455e7e41ad4d0e36270b20d1fb50ba2d27c43c0",
+      "pixelSha256": "bd7a5d9041840e4aaca42451a28ecaa12d505d551481052d9ae471254e542d76",
+      "paragraph": 1
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        804,
+        192,
+        1544,
+        410
+      ],
+      "nativeXmlSha256": "7a965e83a75885a6dcdba24fdcd532e16b5e0826d7fc51f4ef4d276679ad1a8b",
+      "pixelSha256": "3522c47ccc3565faa1ea069068e8a3430cefaa609f95e5d4546c1487e27e5e6e",
+      "paragraph": 1
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        804,
+        752,
+        1544,
+        1068
+      ],
+      "nativeXmlSha256": "2804e1a1292a4fa14a31369fed27204bf016d98c778e3ff97cab9ebb29321692",
+      "pixelSha256": "7cf64f42b495b2e1ab71b4e81717b3bb2fa7370bc3bf26d8d85561adb0f00169",
+      "paragraph": 1
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        804,
+        1412,
+        1544,
+        1618
+      ],
+      "nativeXmlSha256": "48660fa10fb1d06b065a54dcf4d4710061808c7d6acb1cd399ba847de32ae54f",
+      "pixelSha256": "58c3b8734a9a3b975612250a2cb9621bd2e6b62162b833955ec8af49ab5692bc",
+      "paragraph": 1
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        804,
+        1840,
+        1544,
+        2078
+      ],
+      "nativeXmlSha256": "ffcd1f815f1ecf0013e74be1e5bf0f0e19b01aefe51f63cf9a2ab15e32ee66ff",
+      "pixelSha256": "298c6c1577af01de9687ba07f2305983c91d2e4a70c188d4d645eaf35ac6775a",
+      "paragraph": 1
+    }
+  ]
+}

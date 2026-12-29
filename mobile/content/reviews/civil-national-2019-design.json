@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "id": "national-2019-civil",
+  "subjectId": "civil",
+  "subjectName": "토목설계",
+  "year": 2019,
+  "examType": "national",
+  "booklet": "나",
+  "examDate": "2019-04-06",
+  "answerPublished": "2019-04-15",
+  "sourceFile": "data/originals/archives/f72328510bbb0aa86072e5b91d53da7e61e5a5eafdd021a6480963380f05fece/3d163c1a5ecc2baf6a3283204d6171d7e3c4216952d485ea30a0595b978b3333.hwp",
+  "sourceSha256": "3d163c1a5ecc2baf6a3283204d6171d7e3c4216952d485ea30a0595b978b3333",
+  "companionPdf": "data/originals/archives/644568d15d8b863c1bf1a4058a570be350c27a96169012413022c6006bf6a0e9/72517a0f1ad66765de4e2d57bcd93e588d3bd508e6a35f1fd0d4cf30ff56f3ad.pdf",
+  "companionSha256": "72517a0f1ad66765de4e2d57bcd93e588d3bd508e6a35f1fd0d4cf30ff56f3ad",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3527",
+  "answerFile": "public/exams/national-2019-answers.pdf",
+  "answerSha256": "a60f26ff4c6b94645e57567cdddfdad6e335be5f78c892364ae93517440f194d",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3535",
+  "answerPage": 3,
+  "answers": [
+    4,
+    1,
+    3,
+    3,
+    3,
+    2,
+    1,
+    4,
+    2,
+    4,
+    2,
+    4,
+    3,
+    1,
+    2,
+    4,
+    3,
+    2,
+    2,
+    3
+  ],
+  "checkedAt": "2026-12-29",
+  "review": "HWP와 공식 PDF 3쪽 전체, 정답표 해당 책형 20개 대조. 핵심 해설과 선지별 자체 검산. 전문감수 및 현행 기준 전체 검토 전.",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pending": [],
+  "stagingIssues": [],
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "프리스트레스 손실 · 즉시손실과 시간손실",
+      "formula": "정착 활동 → 긴장재 길이 감소",
+      "summary": "긴장재를 고정할 때 정착 장치에서 미끄러짐이 발생하면 긴장재의 신장량이 즉시 줄어든다. 나머지는 시간이 지나면서 누적되는 손실이다.",
+      "choiceNotes": [
+        "수분이 빠지며 서서히 수축한다.",
+        "지속하중 아래 시간에 따라 변형이 커진다.",
+        "일정 변형 상태에서 강재 응력이 점차 감소한다.",
+        "정착 순간 긴장력이 떨어질 수 있다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "콘크리트 재료 · 탄성계수와 크리프",
+      "formula": "Ec=8,500∛(fck+4)",
+      "summary": "문제의 보통중량 조건에서 25,500/8,500=3이다. 세제곱해 평균강도 27 MPa를 얻은 뒤 이 강도 구간의 가산값 4 MPa를 빼면 23 MPa이다.",
+      "choiceNotes": [
+        "23+4=27로 세제곱근이 3이다.",
+        "평균강도가 28이 된다.",
+        "평균강도가 29가 된다.",
+        "평균강도가 30이 된다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "철근콘크리트 · 복철근보",
+      "formula": "압축철근은 장기처짐을 줄이고 연성을 높인다",
+      "summary": "압축철근은 압축력 일부를 부담하고 압축측의 장기변형을 줄인다. 같은 인장철근량에서 압축철근은 일반적으로 곡률 연성을 높이므로 연성 저하를 목적으로 두지 않는다.",
+      "choiceNotes": [
+        "상부 철근은 스터럽 조립에 활용된다.",
+        "크리프에 의한 처짐 증가를 억제한다.",
+        "연성에 미치는 효과가 반대로 적혔다.",
+        "압축측 내력에 기여한다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "강구조 · 엇모배치 순단면",
+      "formula": "bn=b−nd+Σs²/(4g)",
+      "summary": "직선으로 구멍 하나를 지나면 175 mm이다. 엇모로 두 개를 지나는 순폭은 200−2×25+60²/(4×100)=159 mm이다. 더 작은 쪽이 지배한다.",
+      "choiceNotes": [
+        "엇모 보정량 9를 빼지 않는다.",
+        "두 구멍만 빼고 보정하지 않았다.",
+        "순폭 150에 9를 더한다.",
+        "한 구멍을 지나는 직선 경로다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "콘크리트 재료 · 평균압축강도",
+      "formula": "fcm=fck+Δf",
+      "summary": "통계자료가 부족하고 기준압축강도가 30 MPa인 조건에서 평균강도 추정용 차이는 4 MPa이다. 30+4=34 MPa를 사용한다.",
+      "choiceNotes": [
+        "기준값 그대로다.",
+        "강도 차이를 2로 보았다.",
+        "기준값에 4 MPa를 더한다.",
+        "이 강도 구간의 가산값은 6이 아니다."
+      ],
+      "references": [
+        {
+          "title": "KDS 24 14 21 : 2016 출제 기준 대조",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2014%2021%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "식 (3.1-1)",
+          "scope": "2016년 후속 기준에서 기준압축강도 40 MPa 이하 가산값 4 MPa 확인. 문제의 2015년판과 구분."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "기초판 · 뚫림전단",
+      "formula": "Vu=Pu−qu(c+d)²",
+      "summary": "기초판의 등분포 반력은 1,600/2²=400 kN/m²이다. 기둥 면에서 d/2 떨어진 둘레 안쪽은 한 변 0.5+0.5=1 m이다. 그 안의 상향력 400을 빼면 1,200 kN이다.",
+      "choiceNotes": [
+        "공제할 반력은 500 kN보다 작다.",
+        "위험둘레 바깥 3 m²에 작용하는 반력이다.",
+        "공제면적이 0.75 m²보다 크다.",
+        "유효깊이를 양쪽 절반씩 더한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 출제 기준 대조",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.11.1",
+          "scope": "후속 KDS의 2방향 기초판 위험단면 대조."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "확대기초 · 편심 지반반력",
+      "formula": "qmin=0일 때 l=6M/P",
+      "summary": "지반반력이 삼각형으로 되는 한계에서 편심 e는 밑면 길이의 1/6이다. e=40/120=1/3 m이므로 l=2 m이다.",
+      "choiceNotes": [
+        "최소 지반반력이 정확히 0이다.",
+        "e가 핵 안에 남아 최소 반력이 양수다.",
+        "6e/l=1/2이다.",
+        "6e/l이 1보다 작다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "철근콘크리트 · T형보 휨강도",
+      "formula": "a=As fy/(0.85fck bf)",
+      "summary": "플랜지 안에 압축블록이 있다고 놓으면 a=2,890×400/(0.85×20×800)=85 mm이다. 두께 100 mm보다 작아 가정이 맞는다.",
+      "choiceNotes": [
+        "압축력이 748 kN에 그친다.",
+        "압축력이 884 kN이다.",
+        "압축력이 1,020 kN으로 부족하다.",
+        "1,156 kN의 인장력과 평형이다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "확대기초 · 편심 지반반력",
+      "formula": "qmax=P/A+M/Z",
+      "summary": "편심 방향 길이가 3 m이고 폭은 2 m이다. 면적 6 m², 단면계수 2×3²/6=3 m³이므로 최대값은 600/6+36/3=112 kN/m²이다.",
+      "choiceNotes": [
+        "모멘트를 면적으로 나누지 않는다.",
+        "평균 100에 휨 성분 12를 더한다.",
+        "모멘트 성분은 23보다 작다.",
+        "편심은 0.06 m로 작다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "철근콘크리트 · 전단철근 간격",
+      "formula": "Vs>√fck·bwd/3이면 간격 상한 절반",
+      "summary": "전단철근의 부담이 커지면 경사균열을 가로지르는 철근을 더 촘촘히 둔다. 문턱값 초과 시 기존 최대 간격을 절반으로 줄인다.",
+      "choiceNotes": [
+        "일반 보에서 최소 전단보강을 검토하는 구간이다.",
+        "문제의 출제 기준에서 용접이형철망 예외를 구분한다.",
+        "허용 가능한 전단보강 기여의 상한을 넘는다.",
+        "두 배로 늘리는 것이 아니라 절반으로 줄인다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 출제 기준 대조",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.3.2, 식 (4.3-3)",
+          "scope": "후속 KDS에서 고전단 시 최대 간격의 절반과 수직스터럽 강도식 대조."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "철근콘크리트 · 장주효과",
+      "formula": "추가모멘트=PΔ",
+      "summary": "장주는 축하중이 작용한 상태에서 옆으로 변위가 생기면 그 변위가 하중의 추가 팔길이가 된다. 확대계수는 이 2차 효과를 반영한다.",
+      "choiceNotes": [
+        "전단력 자체가 확대 원인은 아니다.",
+        "축력과 횡변위에 따른 모멘트 증가다.",
+        "전단과 휨의 간섭을 나타내는 계수가 아니다.",
+        "비틀림모멘트 검토와 구분한다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "슬래브 · 1방향 해석",
+      "formula": "수축·온도철근은 주 휨철근에 직각",
+      "summary": "1방향 슬래브에서 단변 방향으로 주 휨철근을 둔다. 이에 직각인 장변 방향의 수축·온도 균열을 제어하도록 보강한다.",
+      "choiceNotes": [
+        "장단변비가 2를 넘으면 단변 방향 작용이 지배한다.",
+        "연속보로 이상화하여 단면력을 구할 수 있다.",
+        "문제에서 적용한 일반 1방향 슬래브의 최소 두께 조건이다.",
+        "주철근과 평행하다고 한 부분이 틀렸다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "프리스트레스트콘크리트 · PS강재",
+      "formula": "릴랙세이션 감소 → 긴장력 유지",
+      "summary": "긴장재는 큰 인장력을 오래 유지해야 한다. 변형률이 일정해도 응력이 줄어드는 릴랙세이션이 작아야 유효 긴장력이 커진다.",
+      "choiceNotes": [
+        "큰 긴장력을 견딜 높은 인장강도가 필요하다.",
+        "파단 전 변형 능력도 확보해야 한다.",
+        "시간에 따른 강재 응력 손실을 줄인다.",
+        "프리텐션은 부착으로 힘을 전달한다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "강구조 · 오일러 좌굴",
+      "formula": "Pcr=π²EImin/Le²",
+      "summary": "약축 관성은 400×300³/12=9×10⁸ mm⁴이다. 주어진 20 m는 이미 유효길이이므로 200,000×9×10⁸/20,000²=450,000 N에 π²을 곱한다.",
+      "choiceNotes": [
+        "450π² kN이다.",
+        "오일러 식에 π가 두 번 곱해진다.",
+        "유효길이에 지점계수를 다시 적용하지 않는다.",
+        "단면의 작은 치수를 세제곱하며 π²을 쓴다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "철근 정착 · 인장 기본정착길이",
+      "formula": "πdb ld u=πdb²fy/4",
+      "summary": "철근 둘레의 부착저항과 철근 항복력을 같게 둔다. ld=db fy/(4u)=25×300/(4×5)=375 mm이다.",
+      "choiceNotes": [
+        "이 길이에서는 철근응력이 200 MPa이다.",
+        "철근 항복응력 300 MPa에 도달한다.",
+        "둘레와 단면적의 비를 적용하면 절반이면 된다.",
+        "필요한 최소 길이보다 길다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "전단설계 · 수직스터럽",
+      "formula": "s≤min(Av fy d/Vs, d/4, 300 mm)",
+      "summary": "강도식으로는 700×400×600/700,000=240 mm이다. 그러나 Vs=700 kN은 √36×400×600/3=480 kN을 넘는다. 간격 상한 d/2를 절반으로 줄여 150 mm를 적용한다.",
+      "choiceNotes": [
+        "강도식의 한계도 넘는다.",
+        "고전단 구간의 추가 제한을 빠뜨렸다.",
+        "강도만 만족한 값이다.",
+        "강도와 강화된 간격 한도를 모두 만족한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 출제 기준 대조",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.3.2, 식 (4.3-3)",
+          "scope": "후속 KDS에서 고전단 시 최대 간격의 절반과 수직스터럽 강도식 대조."
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "철근콘크리트 · 최대철근량",
+      "formula": "As,max=ρmax bd",
+      "summary": "최대철근비에 폭과 유효깊이의 곱을 곱한다. 0.02×300×600=3,600 mm²이다. 최소철근비는 하한 검토에 사용한다.",
+      "choiceNotes": [
+        "철근비를 0.002로 낮춰 계산했다.",
+        "최소철근량에 해당한다.",
+        "지정된 최대비 2%를 적용한다.",
+        "철근비 3%로 한도를 넘는다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "PSC · 포스트텐션 시공",
+      "formula": "거푸집 → 쉬스 → 타설 → 긴장 → 그라우팅",
+      "summary": "거푸집 안에 긴장재 통로를 만들고 콘크리트를 타설한다. 필요한 강도에 도달하면 긴장하고 정착한 뒤 쉬스 안을 그라우트로 채운다.",
+      "choiceNotes": [
+        "쉬스관을 타설 뒤에 두었다.",
+        "ㄱ·ㅁ·ㄴ·ㄹ·ㄷ 순이다.",
+        "긴장 전에 통로를 채우면 안 된다.",
+        "타설과 긴장 순서가 뒤바뀌었다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "강구조 · 블록전단",
+      "formula": "인장파단과 전단항복 또는 전단파단의 결합",
+      "summary": "볼트군 주변의 강판 조각이 블록처럼 떨어지는 경우 하중에 직각인 면의 인장파단과 평행한 면의 전단 한계가 함께 나타난다.",
+      "choiceNotes": [
+        "전단면의 파단만으로는 인장면을 설명하지 못한다.",
+        "서로 다른 면의 인장과 전단이 결합한다.",
+        "순단면 인장 거동만으로 설명되지 않는다.",
+        "전체 단면이 항복하는 경우와 다르다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "사용성 · 추가 장기처짐",
+      "formula": "δ총=δ즉시[1+ξ/(1+50ρ′)]",
+      "summary": "ρ′=2,400/(200×600)=0.02이고 10년에는 ξ=2이다. 추가처짐은 10×2/(1+1)=10 mm이고 즉시처짐을 더해 총 20 mm이다.",
+      "choiceNotes": [
+        "추가량만 계산했다.",
+        "장기계수를 1보다 작게 적용했다.",
+        "즉시와 추가가 각각 10 mm이다.",
+        "추가량은 15 mm보다 작다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 30 : 2016 출제 기준 대조",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "식 (4.2-4)",
+          "scope": "후속 KDS의 장기처짐계수 및 5년 이상 시 시간계수 2 대조."
+        }
+      ]
+    }
+  ],
+  "equationNormalizations": [],
+  "standardClauseChecks": [
+    {
+      "code": "KDS 24 14 21",
+      "numbers": [
+        5
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 657,
+      "clause": "식 (3.1-1)",
+      "contentSeqs": [
+        "1123113",
+        "1123114",
+        "1123115"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2014%2021%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/241421-2016-06-30.json",
+      "responseSha256": "584f097e3ff530e6be9504b3b16a5fa736dcd62f8270f9ba44b4b4575bb6f52b",
+      "responseBytes": 4365215,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/241421-revisions.json",
+      "revisionInfoSha256": "fc6ede04d2a544a2daddfcf8113dac3ac17d8473acd384034ef44ba9c8c1c653",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 24 14 21",
+        "ymd": "2016-06-30"
+      },
+      "result": "2016년 후속 기준에서 기준압축강도 40 MPa 이하 가산값 4 MPa 확인. 문제의 2015년판과 구분.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        6
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.11.1",
+      "contentSeqs": [
+        "1077614",
+        "1077615"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "후속 KDS의 2방향 기초판 위험단면 대조.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        10,
+        16
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.3.2, 식 (4.3-3)",
+      "contentSeqs": [
+        "1077416",
+        "1077418",
+        "1077435",
+        "1077436"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "후속 KDS에서 고전단 시 최대 간격의 절반과 수직스터럽 강도식 대조.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 30",
+      "numbers": [
+        20
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 635,
+      "clause": "식 (4.2-4)",
+      "contentSeqs": [
+        "1077748",
+        "1077749",
+        "1077751"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142030-2016-06-30.json",
+      "responseSha256": "62c2ffee9cb23041996e956df64ca7e974db76c22522537502086ec0d00e205d",
+      "responseBytes": 282692,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142030-revisions.json",
+      "revisionInfoSha256": "b969af3f943cac96faa6071256456db673e0d11c40f6d1e31d0f2bc02f185cd2",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 30",
+        "ymd": "2016-06-30"
+      },
+      "result": "후속 KDS의 장기처짐계수 및 5년 이상 시 시간계수 2 대조.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    }
+  ],
+  "limits": [
+    "문제의 2011·2012·2015년 기준 표기를 보존했다. 후속 KDS 대조와 자체 검산이며 해당 연도 원판 전체 감수는 아니다."
+  ],
+  "pdfRenderScale": 2.64,
+  "pdfDrawings": [
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        40,
+        1644,
+        774,
+        1940
+      ],
+      "nativeXmlSha256": "ca762622da85c5f6ab065449ccf40b0ddd0aede938d6b2d424344d5fe454039f",
+      "pixelSha256": "208ae39a743c7d0b3961cd306b7920b988c7da59813139d4177f5deaabcadda6",
+      "paragraph": 2
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        804,
+        626,
+        1544,
+        1172
+      ],
+      "nativeXmlSha256": "d26f5a8c88ccdc21dfa078856de46e280a3b59b8298543bb66c4fdbb5ca92cc6",
+      "pixelSha256": "8c1a52587ae2761c6c53390d4e5c384e3ab92c172da1fbdf4436eed84933e5fc",
+      "paragraph": 1
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        804,
+        1558,
+        1544,
+        1998
+      ],
+      "nativeXmlSha256": "336149ba43063815147d0ef6b9836f3419906dd2240c2db4236f6c8bdf90bbe7",
+      "pixelSha256": "a675dfe2a678ae4670fcbf626ca4acb0111bf8759f3927032065cf8600abcbae",
+      "paragraph": 1
+    },
+    {
+      "number": 8,
+      "page": 2,
+      "pixels": [
+        40,
+        190,
+        774,
+        552
+      ],
+      "nativeXmlSha256": "349ca81a244b844dfdfa7174e35ad9acc9ae4759c18347fc515c0a4c000b917a",
+      "pixelSha256": "7cdc26be937d08bfedbbd92e6fb0e28819704e6351dc60522c4527ff9d6a6945",
+      "paragraph": 1
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        40,
+        890,
+        774,
+        1446
+      ],
+      "nativeXmlSha256": "c09fffd5654e7e761b4dedbefacfd60e4fe5bb55f0963aa0c797296b311a8bad",
+      "pixelSha256": "84772f3e0db05ebdb81f559dc3ff2f877d88831629dfc178d3668f8c1bdda43c",
+      "paragraph": 1
+    }
+  ]
+}

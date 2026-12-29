@@ -21,7 +21,8 @@ LOCAL_MECHANICS = 'mobile/content/reviews/civil-local-2021-mechanics.json'
 LOCAL_DESIGN = 'mobile/content/reviews/civil-local-2021-design.json'
 REVIEWS_2020 = [f'mobile/content/reviews/civil-{exam}-2020-{paper}.json'
                 for exam in ('national', 'local') for paper in ('mechanics', 'design')]
-REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN, *REVIEWS_2020]
+REVIEWS_2019 = [path.replace("2020", "2019") for path in REVIEWS_2020]
+REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN, *REVIEWS_2020, *REVIEWS_2019]
 
 
 def read(path):
@@ -39,7 +40,7 @@ def build(review_path=REVIEW):
     name = {'national': '국가직', 'local': '지방직'}[exam]
     booklet = review['booklet']
     year = review['year']
-    assert booklet == {2021: {'national': '나', 'local': 'A'}, 2020: {'national': '가', 'local': 'B'}}[year][exam]
+    assert booklet == {2019: {'national': '나', 'local': 'A'}, 2021: {'national': '나', 'local': 'A'}, 2020: {'national': '가', 'local': 'B'}}[year][exam]
     assert review['examDate'].startswith(f'{year}-')
     for standard in review.get('standardClauseChecks', []):
         response = (ROOT / standard['responseFile']).read_bytes()
@@ -57,12 +58,13 @@ def build(review_path=REVIEW):
         assert sha((ROOT / review[file]).read_bytes()) == review[digest], file
     with fitz.open(ROOT / review['answerFile']) as pdf:
         page = pdf[review['answerPage'] - 1]
-        if booklet == 'B':
-            # The subject spans two rows. The upper row is B, the lower D.
+        if year == 2019 or booklet == 'B':
+            first, second = {'나': ('나', '라'), 'A': ('Ⓐ', 'Ⓒ'), 'B': ('B', 'D')}[booklet]
+            # The subject spans two rows. Only the first booklet is published.
             words = page.get_text('words')
             label, = [w for w in words if w[4] == review['subjectName']]
-            upper, = [w for w in words if w[4] == 'B' and 0 < label[1] - w[1] < 12]
-            lower, = [w for w in words if w[4] == 'D' and 0 < w[1] - label[1] < 12]
+            upper, = [w for w in words if w[4] == first and 0 < label[1] - w[1] < 12]
+            lower, = [w for w in words if w[4] == second and 0 < w[1] - label[1] < 12]
             assert abs(upper[0] - lower[0]) < 2
             answers = [w[4] for w in sorted(words) if w[0] > upper[2] and abs(w[1] - upper[1]) < 3]
         else:
@@ -74,7 +76,10 @@ def build(review_path=REVIEW):
     staged = extract_hwp(ROOT / review['sourceFile'], ROOT)
     assert staged['questionCount'] == 20
     assert staged['issues'] == review.get('stagingIssues', ['option-boundary-review-required:15'])
-    assert len(staged['nativeObjects']) == 1
+    drawings = review.get('pdfDrawings', [])
+    assert len(staged['nativeObjects']) == 1 + len(drawings)
+    for obj, drawing in zip(staged['nativeObjects'][1:], drawings):
+        assert sha(obj['sourceXml'].encode()) == drawing['nativeXmlSha256']
     title = ET.fromstring(staged['nativeObjects'][0]['sourceXml'])
     assert ''.join(n.text or '' for n in title.iter('Text')).strip() == review['subjectName']
     assert not any(list(title.iter(tag)) for tag in ('PictureInfo', 'EqEdit', 'TableControl'))
@@ -126,6 +131,36 @@ def build(review_path=REVIEW):
                                reviewedCrop=crop, lossless=True, resized=False, reviewedAt=review['checkedAt']))
         return relative
 
+    # HWP vector groups have no embedded image. Render the matching official
+    # PDF at the reviewed scale and verify each encoded crop pixel for pixel.
+    if drawings:
+        with fitz.open(ROOT / review['companionPdf']) as pdf:
+            for page_no in sorted({d['page'] for d in drawings}):
+                scale = review['pdfRenderScale']
+                pix = pdf[page_no - 1].get_pixmap(matrix=fitz.Matrix(scale, scale))
+                page = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+                for drawing in (d for d in drawings if d['page'] == page_no):
+                    x, y, right, bottom = drawing['pixels']
+                    assert 0 <= x < right <= page.width and 0 <= y < bottom <= page.height
+                    cut = page.crop(drawing['pixels'])
+                    raw = sha(cut.tobytes())
+                    assert raw == drawing['pixelSha256']
+                    output = io.BytesIO()
+                    cut.save(output, format='WEBP', lossless=True, quality=100, method=6)
+                    data = output.getvalue()
+                    with Image.open(io.BytesIO(data)) as check:
+                        assert check.size == cut.size and check.convert('RGB').tobytes() == cut.tobytes()
+                    relative = f'images/{exam}/{year}/{subject}/{sha(data)}.webp'
+                    destination = ROOT / 'mobile/content' / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(data)
+                    figures[drawing['nativeXmlSha256']] = relative
+                    assets.append(dict(path=relative, sha256=sha(data), bytes=len(data), width=cut.width,
+                                       height=cut.height, sourceFile=review['companionPdf'],
+                                       sourceSha256=review['companionSha256'], page=page_no, renderScale=scale,
+                                       sourceCropPixels=drawing['pixels'], pixelSha256=raw,
+                                       lossless=True, resized=False, reviewedAt=review['checkedAt']))
+
     records = []
     for source in copy.deepcopy(staged['questions']):
         number = source['number']
@@ -133,6 +168,16 @@ def build(review_path=REVIEW):
             continue
         solution, = [s for s in review['solutions'] if s['number'] == number]
         media = []
+        for drawing in (d for d in drawings if d['number'] == number):
+            option = drawing.get('option')
+            target = source['promptBlocks'] if option is None else source['options'][option-1]['blocks']
+            member = drawing['nativeXmlSha256']
+            token = dict(type='image', sourceMember=member, path=figures[member])
+            if option is None:
+                target.insert(drawing['paragraph'], [token])
+            else:
+                assert ''.join(t['text'] for b in target for t in b).strip() == '①②③④'[option-1]
+                target[0].append(token)
         figure = review.get(f'figure{number}')
         if figure:
             member = figure['sourceMember']
