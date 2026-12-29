@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 지방직 7급 지역개발론 20문항 (2026-12-30)
+
+10월 31일 지방직 7급 지역개발론 A책형 1~20번을 수록했다. 앱 `mobile-4316bda0a231054aeeb6`는 공식 9,964문항과 예제 36문항을 합쳐 10,000문항, 이미지 3,264개다. 기존 9,980문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --local --subject developmentlocal --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 지방직 7급 생물학개론 20문항 (2026-12-30)
 
 10월 31일 지방직 7급 생물학개론 A책형 1~20번을 수록했다. 앱 `mobile-4eb868873115b1b47642`는 공식 9,944문항과 예제 36문항을 합쳐 9,980문항, 이미지 3,244개다. 기존 9,960문항의 채점 원장을 유지했다.
