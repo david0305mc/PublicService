@@ -1010,6 +1010,42 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "chemintro",
+        "name": "화학개론",
+        "short": "화학",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "chemthermo",
+        "name": "화공열역학",
+        "short": "화공",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "transport",
+        "name": "전달현상",
+        "short": "전달",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "reactions",
+        "name": "반응공학",
+        "short": "반응",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1857,6 +1893,18 @@
           "mechanicsfull",
           "hydraulics",
           "soilmechanics"
+        ]
+      },
+      {
+        "id": "chemical-7",
+        "grade": "국가직 7급",
+        "name": "화공",
+        "source": "national7",
+        "subjectIds": [
+          "chemintro",
+          "chemthermo",
+          "transport",
+          "reactions"
         ]
       }
     ],
@@ -27126,6 +27174,206 @@
         "label": "데이비슨 한계하중",
         "sourceLabels": [
           "데이비슨 한계하중"
+        ]
+      },
+      {
+        "id": "unit-824611ef7084",
+        "subjectId": "chemintro",
+        "label": "팔전자 규칙",
+        "sourceLabels": [
+          "팔전자 규칙"
+        ]
+      },
+      {
+        "id": "unit-55228d88e424",
+        "subjectId": "chemintro",
+        "label": "희석 계산",
+        "sourceLabels": [
+          "희석 계산"
+        ]
+      },
+      {
+        "id": "unit-94b2e1f54091",
+        "subjectId": "chemintro",
+        "label": "양자수",
+        "sourceLabels": [
+          "양자수"
+        ]
+      },
+      {
+        "id": "unit-c79eb106eab2",
+        "subjectId": "chemintro",
+        "label": "핵붕괴",
+        "sourceLabels": [
+          "핵붕괴"
+        ]
+      },
+      {
+        "id": "unit-a84db8ae79eb",
+        "subjectId": "chemintro",
+        "label": "음이온 명명",
+        "sourceLabels": [
+          "음이온 명명"
+        ]
+      },
+      {
+        "id": "unit-0035aa4ee153",
+        "subjectId": "chemintro",
+        "label": "전기분해",
+        "sourceLabels": [
+          "전기분해"
+        ]
+      },
+      {
+        "id": "unit-dbab550d2d36",
+        "subjectId": "chemintro",
+        "label": "산화수",
+        "sourceLabels": [
+          "산화수"
+        ]
+      },
+      {
+        "id": "unit-58f2ec4e0f04",
+        "subjectId": "chemintro",
+        "label": "혼성 모형",
+        "sourceLabels": [
+          "혼성 모형"
+        ]
+      },
+      {
+        "id": "unit-11c31bc1ff7c",
+        "subjectId": "chemintro",
+        "label": "이상기체",
+        "sourceLabels": [
+          "이상기체"
+        ]
+      },
+      {
+        "id": "unit-8d1a33f71aa7",
+        "subjectId": "chemintro",
+        "label": "용해와 극성",
+        "sourceLabels": [
+          "용해와 극성"
+        ]
+      },
+      {
+        "id": "unit-7bd2a61f1b1b",
+        "subjectId": "chemintro",
+        "label": "실험식",
+        "sourceLabels": [
+          "실험식"
+        ]
+      },
+      {
+        "id": "unit-bc7ebfb69dda",
+        "subjectId": "chemintro",
+        "label": "바닥상태 전자배치",
+        "sourceLabels": [
+          "바닥상태 전자배치"
+        ]
+      },
+      {
+        "id": "unit-b1dd1754faa3",
+        "subjectId": "chemintro",
+        "label": "한계 반응물",
+        "sourceLabels": [
+          "한계 반응물"
+        ]
+      },
+      {
+        "id": "unit-3c983661e229",
+        "subjectId": "chemintro",
+        "label": "약산 평형",
+        "sourceLabels": [
+          "약산 평형"
+        ]
+      },
+      {
+        "id": "unit-de61fe5d6157",
+        "subjectId": "chemintro",
+        "label": "금속 치환",
+        "sourceLabels": [
+          "금속 치환"
+        ]
+      },
+      {
+        "id": "unit-692d89c3fe96",
+        "subjectId": "chemintro",
+        "label": "일차반응",
+        "sourceLabels": [
+          "일차반응"
+        ]
+      },
+      {
+        "id": "unit-e8373b2077e0",
+        "subjectId": "chemintro",
+        "label": "반응 메커니즘",
+        "sourceLabels": [
+          "반응 메커니즘"
+        ]
+      },
+      {
+        "id": "unit-18718e5522f3",
+        "subjectId": "chemintro",
+        "label": "결정 구조",
+        "sourceLabels": [
+          "결정 구조"
+        ]
+      },
+      {
+        "id": "unit-6658446c4c22",
+        "subjectId": "chemintro",
+        "label": "알돌 축합",
+        "sourceLabels": [
+          "알돌 축합"
+        ]
+      },
+      {
+        "id": "unit-374e782e5f7e",
+        "subjectId": "chemintro",
+        "label": "기하 이성질체",
+        "sourceLabels": [
+          "기하 이성질체"
+        ]
+      },
+      {
+        "id": "unit-a0ba224365bf",
+        "subjectId": "chemintro",
+        "label": "알코올 산화",
+        "sourceLabels": [
+          "알코올 산화"
+        ]
+      },
+      {
+        "id": "unit-f6d3abb7c452",
+        "subjectId": "chemintro",
+        "label": "음이온 중합",
+        "sourceLabels": [
+          "음이온 중합"
+        ]
+      },
+      {
+        "id": "unit-6c78e423a412",
+        "subjectId": "chemintro",
+        "label": "입체이성질체",
+        "sourceLabels": [
+          "입체이성질체"
+        ]
+      },
+      {
+        "id": "unit-0982cc961f53",
+        "subjectId": "chemintro",
+        "label": "격자 에너지",
+        "sourceLabels": [
+          "격자 에너지"
+        ]
+      },
+      {
+        "id": "unit-d6a62a6dd488",
+        "subjectId": "chemintro",
+        "label": "결정장 분리",
+        "sourceLabels": [
+          "결정장 분리"
         ]
       }
     ],
