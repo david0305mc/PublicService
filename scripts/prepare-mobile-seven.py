@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'forestry-7': ('산림자원', ['biointro', 'silviculture', 'forestry', 'landscape']),
     'agriculture-7': ('일반농업', ['biointro', 'cultivation', 'foodcrops', 'soilscience']),
     'environment-7': ('일반환경', ['chemintro', 'enveng', 'envplan', 'ecology']),
     'chemical-7': ('화공', ['chemintro', 'chemthermo', 'transport', 'reactions']),
@@ -50,8 +51,11 @@ TECH_SUBJECTS = {
     'cultivation': '재배학',
     'foodcrops': '식용작물학',
     'soilscience': '토양학',
+    'silviculture': '조림학',
+    'forestry': '임업경영학',
 }
 PAPERS = {
+    'silviculture': ('조림학', 46),
     'soilscience': ('토양학', 47),
     'foodcrops': ('식용작물학', 28),
     'cultivation': ('재배학', 39),
@@ -146,7 +150,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -169,6 +173,11 @@ def validate(r):
     pending = {p['number'] for p in r['pending']}
     if any(p['officialAnswer'] != r['answers'][p['number']-1] or not p['reason'] for p in r['pending']):
         raise ValueError('보류 근거 불일치')
+    for item in r['pending']:
+        for ref in item.get('evidence', []):
+            if ref['date'] > r['examDate'] or ref['asOf'] != r['examDate']:
+                raise ValueError('시험일 이후 보류 근거')
+            verified(ref['rawFile'], ref['sha256'])
     numbers = [n for n in range(1, count+1) if n not in pending]
     for field in ('solutions', 'regions'):
         if [a['number'] for a in r[field]] != numbers:
@@ -273,6 +282,8 @@ def main(subject, check, local=False):
         include_tech_track(catalog['curriculum'], 'environment-7')
     if subject == 'biointro':
         include_tech_track(catalog['curriculum'], 'agriculture-7')
+    if subject == 'silviculture':
+        include_tech_track(catalog['curriculum'], 'forestry-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':

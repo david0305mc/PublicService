@@ -56,6 +56,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('silviculture', 'forestry-7'),
     ('soilscience', 'agriculture-7'),
     ('foodcrops', 'agriculture-7'),
     ('cultivation', 'agriculture-7'),
@@ -114,8 +115,12 @@ void main() {
         );
         expect(paper.coverTitle, '국가직\n7급');
         expect(paper.booklet, '나');
-        final count = subject == 'hydraulics' ? 24 : 25;
+        final count = {'hydraulics', 'silviculture'}.contains(subject) ? 24 : 25;
         expect(paper.questions, hasLength(count));
+        if (subject == 'silviculture') {
+          expect(paper.questions[22].id, 'official-2026-national7-silviculture-23');
+          expect(paper.questions[23].id, 'official-2026-national7-silviculture-25');
+        }
         if (subject == 'hydraulics') {
           expect(paper.questions[20].id, 'official-2026-national7-hydraulics-22');
         }

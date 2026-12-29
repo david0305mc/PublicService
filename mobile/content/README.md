@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 국가직 7급 조림학 24문항 (2026-12-30)
+
+9월 19일 국가직 7급 2차 조림학 나책형 24번을 제외한 24문항을 수록했다. 앱 `mobile-a896e3b56680f34344ad`는 공식 9,430문항과 예제 36문항을 합쳐 9,466문항, 이미지 2,730개다. 기존 9,442문항의 채점 원장을 유지했다.
+
+[인사혁신처 문제 원본](https://www.data.go.kr/data/15127702/fileData.do)과 [9월 30일 최종정답 공고](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024)를 확인했다. 인사혁신처가 가안을 변경 없이 확정했다. 공식 최종정답 붙임 2 PDF를 직접 대조하고 SHA-256을 기록했다. 자체 해설 24개와 선지별 풀이 96개, 원본과 픽셀을 대조한 WebP 24개를 추가했다. 산림자원 직렬은 생물학개론을 공유하고 기존 조경학 ID를 재사용했다. 24번 공식 ①의 서어나무는 [7월 9일 개정 별표 2](https://www.law.go.kr/LSW/flDownload.do?flSeq=166979755&bylClsCd=200201) 둘째 쪽에서 기후적응에만 표시되어 용재수종 근거 재확인 전 보류했다. 25번은 실시설계 표준지 기준으로 대조했다. 전문감수·현행 전체 검토·실기기 확인은 남았다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --subject silviculture --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 토양학 25문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 토양학 나책형 1~25번을 수록했다. 앱 `mobile-60097f9240a0254b3d61`는 공식 9,406문항과 예제 36문항을 합쳐 9,442문항, 이미지 2,706개다. 기존 9,417문항의 채점 원장을 유지했다.
