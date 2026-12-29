@@ -14,7 +14,9 @@ spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mob
 civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
+LOCAL = {'regional'}
 PAPERS = {
+    'regional': ('지방자치론', 7),
     'correctionfull': ('교정학', 9),
     'trade': ('무역학', 17),
     'customsfull': ('관세법', 7),
@@ -32,22 +34,27 @@ PAPERS = {
 }
 ARCHIVE = '1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292'
 SHEET = '6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6'
+LOCAL_ARCHIVE = '07cb92be9072709f98de63984ca447a997495ced03dcc65ddc144152242a4c41'
+LOCAL_SHEET = 'd6d4afe678bfd27acd4c97ff205e78a7e6190b7c0a67ec14b3308611e9804745'
 NOTICE = 'https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId='
 
 
 def final_answers(r, serial):
-    # The September 30 official decision adopted the provisional sheet without changes.
-    # SHEET is the hash of attachment 2 downloaded directly from notice 6024.
+    local = r['examType'] == 'local7'
+    count = 20 if local else 25
+    date, exam, decision, number = (('2026-11-09', '2026년 10월 31일', '6026', 1) if local else
+                                    ('2026-09-30', '2026년 9월 19일', '6024', 2))
+    digest = LOCAL_SHEET if local else SHEET
     notice = verified(r['decisionFile'], r['decisionSha256']).read_text()
     metadata = json.loads(verified(r['attachmentsFile'], r['attachmentsSha256']).read_text())
-    if ('2026-09-30' not in notice or '정답가안을 최종정답으로 확정' not in notice
-            or '2026년 9월 19일' not in notice or r['answerSourceUrl'] != NOTICE+'6024'
-            or r['answerAttachment'] != 2):
+    if (date not in notice or '정답가안을 최종정답으로 확정' not in notice
+            or exam not in re.sub(r"<[^>]+>", "", notice) or r['answerSourceUrl'] != NOTICE+decision
+            or r['answerAttachment'] != number):
         raise ValueError('최종정답 확정 공고 불일치')
     pdf, = [a for a in metadata if a['fileExtnNm'] == 'pdf' and '최종정답' in a['strgFileNm']]
-    sheet = verified(r['answerFile'], SHEET)
-    if (pdf['atchFileSn'] != r['answerAttachment'] or r['answerSha256'] != SHEET or pdf['atchFileSz'] != sheet.stat().st_size
-            or pdf['atchFileId'] not in notice or pdf['regYmd'] != '20260930'):
+    sheet = verified(r['answerFile'], digest)
+    if (pdf['atchFileSn'] != r['answerAttachment'] or r['answerSha256'] != digest or pdf['atchFileSz'] != sheet.stat().st_size
+            or pdf['atchFileId'] not in notice or pdf['regYmd'] != date.replace('-', '')):
         raise ValueError('정답표 첨부 정보 불일치')
     with fitz.open(sheet) as doc:
         page = doc[r['answerPage']-1]
@@ -56,9 +63,9 @@ def final_answers(r, serial):
         cells = [w[4] for w in words if abs(w[1]-label[1]) < 2]
         names = [w[4] for w in words if 55 <= w[0] < 130 and abs(w[1]-label[1]) < 14]
         if (normalize(''.join(names)) != normalize(r['subjectName'])
-                or cells[-26] != r['booklet'] or len(cells) < 27
-                or list(map(int, cells[-25:])) != r['answers']):
-            raise ValueError('정답표 과목·책형·25개 정답 불일치')
+                or len(cells) < count+2 or cells[-count-1] != ('Ⓐ' if local else r['booklet'])
+                or list(map(int, cells[-count:])) != r['answers']):
+            raise ValueError(f'정답표 과목·책형·{count}개 정답 불일치')
 
 
 def validate(r):
@@ -68,27 +75,32 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
             raise ValueError('직렬 시험과목표 불일치')
+    local = r['subjectId'] in LOCAL
+    count = 20 if local else 25
+    archive = LOCAL_ARCHIVE if local else ARCHIVE
+    title = '2026년도지방공무원7급등공개경쟁임용필기시험' if local else '2026년도국가공무원7급공개경쟁채용제2차시험'
+    expected = (('local7', '2026-10-31', '2026-11-09', 'A', NOTICE+'6025', 'local-7-2026') if local else
+                (NATIONAL, '2026-09-19', '2026-09-30', '나', NOTICE+'6020', 'national-7-2026'))
     if ((r['subjectName'], r['year'], r['examType'], r['examDate'], r['answerPublished'],
-         r['booklet'], r['sourceUrl'], r['examId']) !=
-            (subject, 2026, NATIONAL, '2026-09-19', '2026-09-30', '나', NOTICE+'6020', 'national-7-2026')):
+         r['booklet'], r['sourceUrl'], r['examId']) != (subject, 2026, *expected)):
         raise ValueError('7급 시험정보 불일치')
     final_answers(r, serial)
     source = verified(r['sourceFile'], r['sourceSha256'])
-    with zipfile.ZipFile(verified(r['archiveFile'], ARCHIVE)) as z:
+    with zipfile.ZipFile(verified(r['archiveFile'], archive)) as z:
         member, = [m for m in z.namelist() if m.encode('cp437').decode('cp949') ==
-                   f'260919 국가 7급 2차 {subject}-나.pdf']
-        if z.read(member) != source.read_bytes() or r['archiveSha256'] != ARCHIVE:
+                   (f'261031 지방 7급 {subject}-A.pdf' if local else f'260919 국가 7급 2차 {subject}-나.pdf')]
+        if z.read(member) != source.read_bytes() or r['archiveSha256'] != archive:
             raise ValueError('공공데이터포털 원본 불일치')
     pending = {p['number'] for p in r['pending']}
     if any(p['officialAnswer'] != r['answers'][p['number']-1] or not p['reason'] for p in r['pending']):
         raise ValueError('보류 근거 불일치')
-    numbers = [n for n in range(1, 26) if n not in pending]
+    numbers = [n for n in range(1, count+1) if n not in pending]
     for field in ('solutions', 'regions'):
         if [a['number'] for a in r[field]] != numbers:
             raise ValueError('7급 원본 번호 불일치')
     with fitz.open(source) as doc:
         header = normalize(doc[0].get_text())
-        if ('2026년도국가공무원7급공개경쟁채용제2차시험'+normalize(subject) not in header
+        if (title+normalize(subject) not in header
                 or normalize(r['instructions']) not in header):
             raise ValueError('표제 또는 지시문 불일치')
         for a, region in zip(r['solutions'], r['regions']):
@@ -107,6 +119,9 @@ def validate(r):
                 raise ValueError('교정학 법령·결정례 누락')
             if r['subjectId'] == 'accounting' and a['number'] in (4, 5, 19) and not a['evidence']:
                 raise ValueError('정부회계 근거 누락')
+            if (r['subjectId'] == 'regional' and a['number'] not in (5, 6, 7, 9, 17, 20)
+                    and not a['evidence']):
+                raise ValueError('지방자치론 법령 누락')
             for ref in a['evidence']:
                 if ref['date'] > r['examDate'] or ref['asOf'] != r['examDate']:
                     raise ValueError('시험일 이후 근거')
@@ -115,7 +130,8 @@ def validate(r):
 
 
 def build(subject):
-    r = read(f'mobile/content/reviews/{subject}-2026-national7-{subject}.json')
+    source, label, count = ('local7', '지방직', 20) if subject in LOCAL else (NATIONAL, '국가직', 25)
+    r = read(f'mobile/content/reviews/{subject}-2026-{source}-{subject}.json')
     if r['subjectId'] != subject:
         raise ValueError('과목 ID 불일치')
     pending = validate(r)
@@ -123,21 +139,21 @@ def build(subject):
     rows = []
     for s in r['solutions']:
         n = s['number']
-        alt = f"2026년 국가직 7급 {r['subjectName']} {n}번 문제와 선지 원본"
+        alt = f"2026년 {label} 7급 {r['subjectName']} {n}번 문제와 선지 원본"
         token = dict(type='image', path=images[n], alt=alt)
         blocks = [[token]]
         if r['instructions']:
             blocks.insert(0, [dict(type='text', text=r['instructions'])])
         prompt = '\n'.join(filter(None, [r['instructions'], s['prompt']]))
         media = [dict(path=images[n], alt=alt, target='prompt', optionIndex=None, afterParagraph=len(blocks)-1)]
-        row = civil.make_record(r, '국가직', n, dict(s, formula=''), prompt, s['options'], blocks,
+        row = civil.make_record(r, label, n, dict(s, formula=''), prompt, s['options'], blocks,
                                 [[[dict(type='text', text=v)]] for v in s['options']], media, pending)
         row.pop('solution')
-        row.update(examId=r['examId'], examName='국가직 7급', answerPage=r['answerPage'],
+        row.update(examId=r['examId'], examName=label+' 7급', answerPage=r['answerPage'],
                    references=[dict(label=e['label'], url=e['url']) for e in s['evidence']])
         row['original']['includesChoices'] = True
-        row['verification'].update(sourceFormat='pdf', publishedQuestionCount=25-len(pending),
-                                   originalQuestionCount=25, equations='preserved-in-original-pdf-crop',
+        row['verification'].update(sourceFormat='pdf', publishedQuestionCount=count-len(pending),
+                                   originalQuestionCount=count, equations='preserved-in-original-pdf-crop',
                                    answerBasis='official-final-pdf', answerAttachment=r['answerAttachment'])
         rows.append(row)
     return rows, assets

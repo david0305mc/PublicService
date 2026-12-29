@@ -31,6 +31,24 @@ void main() {
     expect(restored.state['bookmarks'], contains(q.id));
     expect(restored.paperCorrect(paper), 1);
   });
+  test('local7 regional paper keeps A booklet and progress', () async {
+    final controller = await StudyController.load(MemoryStorage(), bank);
+    await controller.configureExam('local7', ['local7']);
+    final paper = controller.myPapers.singleWhere(
+      (p) => p.year == 2026 && p.subject == 'regional',
+    );
+    expect(paper.coverTitle, '지방직\n7급');
+    expect(paper.booklet, 'A');
+    expect(paper.questions, hasLength(20));
+    expect(paper.questions.first.id, 'official-2026-local7-regional-01');
+    await controller.openPaper(paper);
+    await controller.star(paper.questions.first.id);
+    await controller.answer(paper.questions.first, 1, 'sure');
+    final restored = await StudyController.load(MemoryStorage(), bank);
+    await restored.restore(controller.export());
+    expect(restored.paperCorrect(paper), 1);
+    expect(restored.state['bookmarks'], contains(paper.questions.first.id));
+  });
   for (final (subject, track) in [
     ('correctionfull', 'correction-7'),
     ('trade', 'customs-7'),

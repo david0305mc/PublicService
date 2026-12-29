@@ -20,6 +20,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'regional': '24431224313322113134',
             'correctionfull': '4241343424321111223243331',
             'trade': '3334223411243241343422314',
             'customsfull': '3424131313324341342412314',
@@ -39,14 +40,14 @@ class Seven(unittest.TestCase):
         for subject, answers in keys.items():
             with self.subTest(subject=subject):
                 rows, assets = seven.build(subject)
-                self.assertEqual(len(rows), 25)
+                self.assertEqual(len(rows), len(answers))
                 self.assertEqual(len(assets), len(rows))
                 for a in assets:
                     self.assertTrue(a['lossless'])
                     self.assertEqual(images[a['path']], a)
                 for q in rows:
                     self.assertEqual(q, stored[q['id']])
-                    self.assertEqual(q['verification']['originalQuestionCount'], 25)
+                    self.assertEqual(q['verification']['originalQuestionCount'], len(answers))
                     self.assertEqual(q['answer'] + 1, int(answers[q['number'] - 1]))
                     self.assertEqual(len(q['choiceNotes']), 4)
                     self.assertFalse(q['verification']['expertReviewed'])
