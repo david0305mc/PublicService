@@ -19,9 +19,11 @@ void main() {
     (2026, 'farmer-9'),
     (2026, 'librarian-9'),
     (2026, 'chemical-9'),
+    (2026, 'safety-9'),
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
+      'safety-9' => ['safety', 'disaster'],
       'chemical-9' => ['industrialchemistry', 'chemicalengineering'],
       'librarian-9' => ['libraryreference'],
       'farmer-9' => ['food'],
@@ -148,6 +150,8 @@ void main() {
       'national-chemicalengineering-18',
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
+      'local-safety-17',
+      'local-disaster-14',
       'national-machines-06',
       'national-electrical-09',
       'national-electrical-11',

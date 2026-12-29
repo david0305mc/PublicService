@@ -105,6 +105,17 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_safety_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'safety')
+        safety, local = self.check_papers(dev.SAFETY[::2], (0, 20), (2, 1))
+        disaster, regional = self.check_papers(dev.SAFETY[1::2], (0, 20), (2, 2))
+        self.assertIn('θ파', safety[8]['options'][safety[8]['answer']])
+        self.assertEqual(len(safety[18]['references']), 2)
+        self.assertIn('사고대비물질', local[16]['options'][local[16]['answer']])
+        self.assertIn('취약성(Vulnerability)] / (가)', disaster[6]['prompt'])
+        self.assertIn('joNo=003302', regional[18]['references'][0]['url'])
+
     def test_chemical_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'chemical')

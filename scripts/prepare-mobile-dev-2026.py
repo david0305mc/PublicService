@@ -35,9 +35,12 @@ LIBRARY = ['mobile/content/reviews/library-2026-local-libraryreference.json']
 CHEMICAL_SUBJECTS = ('industrialchemistry', 'chemicalengineering')
 CHEMICAL = [f'mobile/content/reviews/chemical-2026-{exam}-{subject}.json'
             for exam in ('national', 'local') for subject in CHEMICAL_SUBJECTS]
+SAFETY_SUBJECTS = ('safety', 'disaster')
+SAFETY = [f'mobile/content/reviews/safety-2026-{exam}-{subject}.json'
+          for exam in ('national', 'local') for subject in SAFETY_SUBJECTS]
 TRACKS = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
-          'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS
+          'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS
 NUMBERS = list(range(1, 21))
 
 
@@ -133,6 +136,11 @@ def table(xml):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if '위험도(Risk)' in xml:
+        fraction, = [t for t in root.iterfind('.//{*}tbl') if len(t.findall('./{*}tr')) == 2]
+        numerator, denominator = [cell(row.find('./{*}tc')).strip() for row in fraction.findall('./{*}tr')]
+        assert ''.join(numerator.split()) == '위해성(Hazard)×취약성(Vulnerability)' and denominator == '(가)'
+        return dict(type='text', text=f'위험도(Risk) ＝ [{numerator}] / {denominator}')
     if len(rows) > 1:
         assert all(len(row) == len(rows[0]) for row in rows)
         return dict(type='table', caption={4:'릴레이션', 2:'빈 공간'}.get(len(rows[0]), '프로토콜' if len(rows)==3 else '프로세스'), rows=rows)
@@ -346,7 +354,7 @@ def build(path):
         if 'reference' in s:
             row['references'] = [dict(url=s['reference'], label='검토 근거')]
         if 'legalEvidence' in s:
-            row['references'] = [dict(url=a['sourceUrl'], label=a['law']) for a in s['legalEvidence']]
+            row.setdefault('references', []).extend(dict(url=a['sourceUrl'], label=a['law']) for a in s['legalEvidence'])
     return rows, assets
 
 
@@ -358,14 +366,16 @@ def main(check, year, track='dev'):
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
-    if track == 'chemical':
+    if track in ('chemical', 'safety'):
+        subjects, name = (CHEMICAL_SUBJECTS, '일반화공') if track == 'chemical' else (SAFETY_SUBJECTS, '방재안전')
+        track_id = track + '-9'
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
-            if subject['id'] in CHEMICAL_SUBJECTS and subject['description'] == '전문 과목 · 자료 준비 중':
+            if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
                 subject['description'] = '전문 과목'
-        if not any(t['id'] == 'chemical-9' for t in curriculum['tracks']):
-            curriculum['tracks'].append(dict(id='chemical-9', grade='9급', name='일반화공',
-                                             subjectIds=['korean', 'english', *CHEMICAL_SUBJECTS], available=True))
+        if not any(t['id'] == track_id for t in curriculum['tracks']):
+            curriculum['tracks'].append(dict(id=track_id, grade='9급', name=name,
+                                             subjectIds=['korean', 'english', *subjects], available=True))
     units = catalog['curriculum']['units']
     for q in questions:
         if not any(u['subjectId'] == q['subjectId'] and u['label'] == q['unit'] for u in units):
