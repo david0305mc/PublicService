@@ -466,13 +466,17 @@ class DevPapers(unittest.TestCase):
             self.assertEqual(len(assets), count)
             for a in assets:
                 self.assertEqual(images[a['path']], a)
-            self.assertEqual([q['number'] for q in rows], [n for n in dev.NUMBERS if count or n != 14])
+            self.assertEqual([q['number'] for q in rows], list(dev.NUMBERS))
             for q in rows:
                 self.assertEqual(q, stored[q['id']])
                 self.assertEqual(q['answer']+1, int(answers[q['number']-1]))
-                self.assertEqual(q['verification']['pendingOriginalNumbers'], [] if count else [14])
+                self.assertEqual(q['verification']['pendingOriginalNumbers'], [])
                 self.assertEqual(len(q['choiceNotes']), 4)
-        self.assertNotIn('official-2026-national-management-14', stored)
+        self.assertEqual(stored['official-2026-national-management-14']['answer'], 0)
+        incomplete = dev.read(dev.MANAGEMENT[0])
+        incomplete['solutions'][13]['legalEvidence'].pop()
+        with self.assertRaisesRegex(ValueError, '수립 대상'):
+            dev.validate(incomplete)
         self.assertIn('『산림기본통계』', rows[17]['prompt'])
         bad = dev.read(dev.MANAGEMENT[0])
         bad['solutions'][9]['supplements'].clear()

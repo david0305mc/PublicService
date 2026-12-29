@@ -166,9 +166,9 @@ Map<String, dynamic> parseState(String value) {
           !sources.every((v) => v is String && v.length <= 60))) {
     throw const FormatException('손상된 시행처 설정입니다.');
   }
-  _upgradeMechanicsPaper(raw['mobileSession']);
+  _upgradeExpandedPaper(raw['mobileSession']);
   for (final saved in (raw['mobilePaperSessions'] as Map).values) {
-    _upgradeMechanicsPaper(saved);
+    _upgradeExpandedPaper(saved);
   }
   return {...initialState(), ...raw};
 }
@@ -318,24 +318,30 @@ void _validateCheckpoint(dynamic s) {
   }
 }
 
-// The original 2021 national paper omitted #7. Keep the same question
-// selected when restoring a pre-expansion paper, including its archived copy.
-void _upgradeMechanicsPaper(dynamic session) {
-  if (session == null ||
-      session['mode'] != 'paper' ||
-      session['paperId'] !=
-          'national-9-2021::mechanics::${Uri.encodeComponent('나')}') {
+// Keep the current question in active and archived 19-question papers.
+void _upgradeExpandedPaper(dynamic session) {
+  if (session == null || session['mode'] != 'paper') return;
+  final paper = session['paperId'];
+  final String prefix;
+  final int offset;
+  if (paper == 'national-9-2021::mechanics::${Uri.encodeComponent('나')}') {
+    prefix = 'official-2021-national-mechanics-';
+    offset = 6;
+  } else if (paper ==
+      'national-9-2026::management::${Uri.encodeComponent('가')}') {
+    prefix = 'official-2026-national-management-';
+    offset = 13;
+  } else {
     return;
   }
   final ids = session['ids'] as List;
   if (ids.length != 19) return;
-  const prefix = 'official-2021-national-mechanics-';
+  String id(int index) => '$prefix${(index + 1).toString().padLeft(2, '0')}';
   for (var i = 0; i < ids.length; i++) {
-    final number = i < 6 ? i + 1 : i + 2;
-    if (ids[i] != '$prefix${number.toString().padLeft(2, '0')}') return;
+    if (ids[i] != id(i < offset ? i : i + 1)) return;
   }
-  const added = '${prefix}07';
-  ids.insert(6, added);
+  final added = id(offset);
+  ids.insert(offset, added);
   session['revisions'][added] = 1;
-  if (session['index'] >= 6) session['index']++;
+  if (session['index'] >= offset) session['index']++;
 }

@@ -49,56 +49,60 @@ void main() {
     },
   );
 
-  test(
-    'old 19-question paper resumes on the same original after load and restore',
-    () async {
-      final c = await StudyController.load(MemoryStorage(), bank);
-      final paper =
-          bank.paperForQuestion['official-2021-national-mechanics-07']!;
-      final added = paper.questions[6].id;
-      final eighth = paper.questions[7];
-      await c.openPaper(paper);
-      await c.answer(
-        paper.questions.first,
-        paper.questions.first.key.single,
-        'sure',
-      );
-      await c.star(eighth.id);
-      final old = jsonDecode(c.export());
-      for (final checkpoint in [
-        old['mobileSession'],
-        old['mobilePaperSessions'][paper.id],
-      ]) {
-        checkpoint['ids'].removeAt(6);
-        checkpoint['revisions'].remove(added);
-        checkpoint['index'] = 6;
-      }
-      final backup = jsonEncode(old);
-      final loaded = await StudyController.load(
-        MemoryStorage()..value = backup,
-        bank,
-      );
-      await c.restore(backup);
-      for (final controller in [loaded, c]) {
-        for (final session in [
-          controller.session!,
-          controller.paperCheckpoint(paper)!,
+  for (final (addedId, offset) in [
+    ('official-2021-national-mechanics-07', 6),
+    ('official-2026-national-management-14', 13),
+  ]) {
+    test(
+      'old $addedId paper resumes on the same original after load and restore',
+      () async {
+        final c = await StudyController.load(MemoryStorage(), bank);
+        final paper = bank.paperForQuestion[addedId]!;
+        final added = paper.questions[offset].id;
+        final following = paper.questions[offset + 1];
+        await c.openPaper(paper);
+        await c.answer(
+          paper.questions.first,
+          paper.questions.first.key.single,
+          'sure',
+        );
+        await c.star(following.id);
+        final old = jsonDecode(c.export());
+        for (final checkpoint in [
+          old['mobileSession'],
+          old['mobilePaperSessions'][paper.id],
         ]) {
-          expect(session['ids'][session['index']], eighth.id);
-          expect(session['ids'][6], added);
-          expect(session['answers'].containsKey(added), false);
-          expect(
-            session['answers'].containsKey(paper.questions.first.id),
-            true,
-          );
+          checkpoint['ids'].removeAt(offset);
+          checkpoint['revisions'].remove(added);
+          checkpoint['index'] = offset;
         }
-        expect(controller.state['bookmarks'], contains(eighth.id));
-        await controller.openPaper(paper);
-        expect(controller.session!['index'], 7);
-        expect(controller.attempts, hasLength(1));
-      }
-    },
-  );
+        final backup = jsonEncode(old);
+        final loaded = await StudyController.load(
+          MemoryStorage()..value = backup,
+          bank,
+        );
+        await c.restore(backup);
+        for (final controller in [loaded, c]) {
+          for (final session in [
+            controller.session!,
+            controller.paperCheckpoint(paper)!,
+          ]) {
+            expect(session['ids'][session['index']], following.id);
+            expect(session['ids'][offset], added);
+            expect(session['answers'].containsKey(added), false);
+            expect(
+              session['answers'].containsKey(paper.questions.first.id),
+              true,
+            );
+          }
+          expect(controller.state['bookmarks'], contains(following.id));
+          await controller.openPaper(paper);
+          expect(controller.session!['index'], offset + 1);
+          expect(controller.attempts, hasLength(1));
+        }
+      },
+    );
+  }
 
   testWidgets('2021 influence line choices load on a narrow phone', (
     tester,

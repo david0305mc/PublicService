@@ -139,15 +139,20 @@ def validate(r):
     if subject == 'management':
         national = exam == 'national'
         pending = r.get('pending', [])
-        if (r['answerPage'] != 2 or [a['number'] for a in pending] != ([14] if national else [])
-                or any(not a['reason'] or a['officialAnswer'] != r['answers'][a['number']-1] for a in pending)):
+        if r['answerPage'] != 2 or pending:
             raise ValueError('임업경영 보류 문항 또는 정답표 불일치')
+        if national:
+            act = '국유림의 경영 및 관리에 관한 법률'
+            if [(a['law'], a['article'], a['observedEffectiveDate'])
+                    for a in r['solutions'][13].get('legalEvidence', [])] != [
+                        (act, '000800', '2024-07-24'), (act+' 시행규칙', '000500', '2025-09-15')]:
+                raise ValueError('국유림경영계획 수립 대상 근거 불일치')
         articles = {9: ('000200', '2024-02-17'), 10: ('000700', '2026-02-01')} if national else {
             17: ('000200', '2026-03-31')}
         rules = {10: ['161284069'], 11: ['2100000263252'], 13: ['2100000220714'],
                  14: ['2100000220714'], 18: ['2100000238836']} if national else {
             15: ['2100000220714', '126083453']}
-        for item in [*r['solutions'], *pending]:
+        for item in r['solutions']:
             n = item['number']
             if n in articles and [(a['article'], a['observedEffectiveDate'])
                                   for a in item.get('legalEvidence', [])] != [articles[n]]:

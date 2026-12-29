@@ -107,10 +107,10 @@ void main() {
       }
       for (final p in papers) {
         if (track == 'nursing-8') expect(p.coverTitle, '지방직\n8급');
-        final partial = p.subject == 'localtax' ||
-            p.questions.first.id == 'official-2026-national-management-01';
-        if (p.subject == 'management' && partial) {
-          expect(p.questions[13].id, 'official-2026-national-management-15');
+        final partial = p.subject == 'localtax';
+        if (p.questions.first.id == 'official-2026-national-management-01') {
+          expect(p.questions[13].id, 'official-2026-national-management-14');
+          expect(p.questions[13].key.single, 0);
           expect(p.questions.last.id, 'official-2026-national-management-20');
         }
         expect(p.questions, hasLength(partial ? 19 : 20));
