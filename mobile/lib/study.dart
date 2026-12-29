@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:html/parser.dart' as html;
 import 'package:sqflite/sqflite.dart';
 
 import 'study_state.dart';
@@ -22,6 +23,29 @@ class Question {
   String get subject => data['subjectId'] as String;
   String get prompt => data['prompt'] as String;
   String get body => data['bodyHtml'] as String;
+  // Keep the original transcript intact. Only split the standalone answer
+  // list. The indexed options can be abbreviated or lack passage underlines.
+  late final presentation = _presentation();
+  ({String stem, List<String> choices}) _presentation() {
+    if (data['answerLabelsOnly'] != true) return (stem: body, choices: options);
+    const marker = '<ol class="paper-choices">';
+    final split = body.lastIndexOf(marker);
+    if (split < 0) {
+      // Full-page images and inline grammar questions already carry the labels.
+      return (stem: body, choices: const <String>[]);
+    }
+    final stem = '${body.substring(0, split)}</div>';
+    if (data['content'] != null) return (stem: stem, choices: options);
+    final list = html.parseFragment(body).querySelector('ol.paper-choices')!;
+    final choices = [
+      for (final li in list.children) li.children.last.innerHtml,
+    ];
+    if (choices.length != options.length || choices.any((v) => v.isEmpty)) {
+      return (stem: body, choices: const <String>[]);
+    }
+    return (stem: stem, choices: choices);
+  }
+
   int get year => (data['year'] as int?) ?? 0;
   int get revision => (data['gradingRevision'] as int?) ?? 1;
   List<String> get options => (data['optionsHtml'] as List).cast<String>();

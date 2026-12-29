@@ -1,0 +1,403 @@
+part of 'main.dart';
+
+class _Explanation extends StatelessWidget {
+  const _Explanation(this.q);
+  final Question q;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('스마트 기출 자체 해설', style: TextStyle(fontWeight: FontWeight.w700)),
+      const SizedBox(height: 8),
+      Text(
+        q.data['explanation'] as String? ?? '해설 준비 중',
+        style: const TextStyle(fontSize: 16, height: 1.7),
+      ),
+      if ((q.data['solutionHtml'] as String? ?? '').isNotEmpty)
+        PaperHtml(q.data['solutionHtml'] as String),
+      for (final entry
+          in ((q.data['choiceNotes'] as List?) ?? []).asMap().entries)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            '${entry.key + 1}번 · ${entry.value}',
+            style: const TextStyle(height: 1.6),
+          ),
+        ),
+      if (q.data['review'] != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
+            '법령 검토 메모: ${q.data['review']}\n이 학습은 출제 당시 공식 정답 기준입니다.',
+            style: const TextStyle(fontSize: 12),
+          ),
+        ),
+      const SizedBox(height: 12),
+      const Text(
+        '자체 해설은 공식 해설이 아니며 전문 감수 완료를 뜻하지 않습니다.',
+        style: TextStyle(fontSize: 12, color: Colors.black54),
+      ),
+    ],
+  );
+}
+
+const _wrongInk = Color(0xFFA13032);
+
+class _AnswerChoices extends StatelessWidget {
+  const _AnswerChoices({
+    required this.question,
+    required this.selected,
+    this.correct,
+    this.onSelect,
+    this.keyPrefix = 'practice-option',
+  });
+  final Question question;
+  final int? selected;
+  final List<int>? correct;
+  final ValueChanged<int>? onSelect;
+  final String keyPrefix;
+
+  @override
+  Widget build(BuildContext context) {
+    final choices = question.presentation.choices;
+    final compact = choices.isEmpty;
+    Widget option(int i) {
+      final picked = selected == i;
+      final right = correct?.contains(i) ?? false;
+      final wrong = picked && correct != null && !right;
+      final ink = wrong ? _wrongInk : pine;
+      final status = right
+          ? (picked ? '내 답 · 정답' : '정답')
+          : wrong
+          ? '내 답 · 오답'
+          : null;
+      return Semantics(
+        selected: picked,
+        label: compact ? '${i + 1}번 ${status ?? ''}' : null,
+        child: OutlinedButton(
+          key: ValueKey('$keyPrefix-$i'),
+          onPressed: onSelect == null ? null : () => onSelect!(i),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(50, 50),
+            foregroundColor: Colors.black87,
+            disabledForegroundColor: Colors.black87,
+            padding: EdgeInsets.all(compact ? 10 : 14),
+            backgroundColor: wrong
+                ? const Color(0xFFFFEEEE)
+                : right || picked
+                ? const Color(0xFFE5F1E9)
+                : Colors.white,
+            side: BorderSide(
+              color: right || picked ? ink : const Color(0xFFDDDCD6),
+              width: picked ? 2 : 1,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${i + 1}',
+                style: TextStyle(
+                  color: ink,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
+                ),
+              ),
+              if (!compact) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (status != null)
+                        Text(
+                          status,
+                          style: TextStyle(
+                            color: ink,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      PaperHtml(choices[i]),
+                    ],
+                  ),
+                ),
+              ] else if (right || wrong)
+                Icon(right ? Icons.check : Icons.close, size: 18, color: ink),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final items = List.generate(question.options.length, option);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: compact
+          ? Wrap(spacing: 8, runSpacing: 8, children: items)
+          : Column(
+              spacing: 10,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: items,
+            ),
+    );
+  }
+}
+
+// The active checkpoint is cleared on completion. Keep only this run's
+// selections for the lifetime of the result screen, independent of history.
+class _PracticeResult {
+  _PracticeResult(this.questions, Map session)
+    : label = session['label'] as String? ?? '기출 풀이',
+      answers = {
+        for (final q in questions)
+          q.id: session['answers'][q.id]?['answer'] as int?,
+      };
+  final String label;
+  final List<Question> questions;
+  final Map<String, int?> answers;
+  bool correct(Question q) => q.key.contains(answers[q.id]);
+  late final graded = questions.where((q) => q.key.isNotEmpty).toList();
+  late final wrong = graded
+      .where((q) => answers[q.id] != null && !correct(q))
+      .toList();
+  late final count = graded.where(correct).length;
+  int get unanswered => graded.length - count - wrong.length;
+  String get score {
+    if (graded.isEmpty) return '채점 제외';
+    final percent = 100 * count / graded.length;
+    return percent.toStringAsFixed(percent == percent.round() ? 0 : 1);
+  }
+
+  String status(Question q) => q.key.isEmpty
+      ? '채점 제외'
+      : answers[q.id] == null
+      ? '미응답'
+      : correct(q)
+      ? '정답'
+      : '오답';
+}
+
+class _PracticeSummary extends StatelessWidget {
+  const _PracticeSummary({required this.result, required this.retry});
+  final _PracticeResult result;
+  final VoidCallback? retry;
+
+  void review(BuildContext context, [int? index]) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(
+            title: Text(index == null ? '전체 해설' : '${index + 1}번 해설'),
+          ),
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 800),
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: index == null ? result.questions.length : 1,
+                  separatorBuilder: (_, _) => const Divider(height: 40),
+                  itemBuilder: (_, i) {
+                    final n = index ?? i;
+                    final q = result.questions[n];
+                    final answer = result.answers[q.id];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '${n + 1}번 · ${result.status(q)}',
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.bold,
+                            color: q.key.isEmpty
+                                ? Colors.black54
+                                : result.correct(q)
+                                ? pine
+                                : _wrongInk,
+                          ),
+                        ),
+                        Text(q.label),
+                        const SizedBox(height: 8),
+                        if (q.key.isNotEmpty)
+                          Text(
+                            '내 답 ${answer == null ? "미응답" : "${answer + 1}번"} · 정답 ${q.key.map((k) => "${k + 1}번").join(" 또는 ")}',
+                          ),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: PaperHtml(q.presentation.stem),
+                          ),
+                        ),
+                        _AnswerChoices(
+                          question: q,
+                          selected: answer,
+                          correct: q.key,
+                        ),
+                        _Explanation(q),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final excluded = result.questions.length - result.graded.length;
+    return Scaffold(
+      appBar: AppBar(title: const Text('학습 결과')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text(
+                  result.label,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Container(
+                  decoration: BoxDecoration(
+                    color: pine,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  padding: const EdgeInsets.all(20),
+                  child: DefaultTextStyle(
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          result.graded.isEmpty
+                              ? result.score
+                              : '${result.score}점',
+                          style: const TextStyle(
+                            fontSize: 38,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        if (result.graded.isNotEmpty)
+                          Text(
+                            '정답 ${result.count}개 · 오답 ${result.wrong.length}개 · 정답률 ${result.score}%',
+                          ),
+                        if (result.unanswered > 0)
+                          Text('미응답 ${result.unanswered}개'),
+                        if (excluded > 0) Text('채점 제외 $excluded개'),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  '문항별 결과',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const Text('번호를 누르면 내 답과 해설을 볼 수 있어요.'),
+                const SizedBox(height: 12),
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final minWidth =
+                        MediaQuery.textScalerOf(context).scale(16) * 3.6;
+                    final columns = ((box.maxWidth + 8) / (minWidth + 8))
+                        .floor()
+                        .clamp(1, 5);
+                    return Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (i, q) in result.questions.indexed)
+                          SizedBox(
+                            width: (box.maxWidth + 8) / columns - 8,
+                            child: _ResultNumber(
+                              number: i + 1,
+                              status: result.status(q),
+                              open: () => review(context, i),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
+                if (result.wrong.isNotEmpty)
+                  FilledButton(
+                    onPressed: retry,
+                    child: const Text('오답만 다시 풀기'),
+                  ),
+                OutlinedButton(
+                  onPressed: () => review(context),
+                  child: const Text('전체 해설 보기'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('학습 공간으로'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ResultNumber extends StatelessWidget {
+  const _ResultNumber({
+    required this.number,
+    required this.status,
+    required this.open,
+  });
+  final int number;
+  final String status;
+  final VoidCallback open;
+  @override
+  Widget build(BuildContext context) {
+    final (icon, color, background) = switch (status) {
+      '정답' => (Icons.check, pine, const Color(0xFFE5F1E9)),
+      '채점 제외' => (Icons.remove, Colors.black54, const Color(0xFFEEEEEE)),
+      _ => (Icons.close, _wrongInk, const Color(0xFFFFEEEE)),
+    };
+    return Semantics(
+      label: '$number번 $status',
+      button: true,
+      onTap: open,
+      excludeSemantics: true,
+      child: TextButton(
+        key: ValueKey('result-$number'),
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          backgroundColor: background,
+          foregroundColor: color,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        onPressed: open,
+        child: Column(
+          children: [
+            Text(
+              '$number',
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            ),
+            Icon(icon, size: 18),
+          ],
+        ),
+      ),
+    );
+  }
+}

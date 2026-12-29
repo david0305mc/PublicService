@@ -21,6 +21,7 @@ import 'support_page.dart';
 import 'privacy_links.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
+part 'practice_views.dart';
 
 const pine = Color(0xFF236451);
 const paper = Color(0xFFF5F8F6);
@@ -1229,6 +1230,7 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
   String? clockQuestionId;
   bool foreground = true;
   bool submitting = false;
+  _PracticeResult? completed;
   @override
   void initState() {
     super.initState();
@@ -1330,31 +1332,22 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
     listenable: c,
     builder: (context, _) {
       if (c.session == null) {
-        return Scaffold(
-          appBar: AppBar(title: const Text('학습 완료')),
-          body: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.task_alt, size: 64, color: pine),
-                  const SizedBox(height: 20),
-                  const Text(
-                    '오늘도 한 걸음 더!',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
-                  ),
-                  const SizedBox(height: 12),
-                  const Text('풀이 기록과 오답을 이 기기에 저장했어요.'),
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('학습 공간으로'),
-                  ),
-                ],
-              ),
-            ),
-          ),
+        final result = completed;
+        if (result == null) {
+          return Scaffold(appBar: AppBar(title: const Text('학습 종료')));
+        }
+        return _PracticeSummary(
+          result: result,
+          retry: c.busy
+              ? null
+              : () => perform(() async {
+                  await c.start(
+                    result.wrong,
+                    label: '오답 다시 풀기',
+                    mode: 'review',
+                  );
+                  completed = null;
+                }),
         );
       }
       if (!c.canResume) {
@@ -1432,7 +1425,7 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(18),
-                      child: PaperHtml(q.body),
+                      child: PaperHtml(q.presentation.stem),
                     ),
                   ),
                   if (q.official && q.data['content'] == null)
@@ -1443,54 +1436,14 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
                         style: TextStyle(fontSize: 12, color: Colors.black54),
                       ),
                     ),
-                  for (var i = 0; i < q.options.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: OutlinedButton(
-                        onPressed: graded || q.key.isEmpty || c.busy
-                            ? null
-                            : () => setState(() => selected = i),
-                        style: OutlinedButton.styleFrom(
-                          alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.all(14),
-                          backgroundColor: graded && q.key.contains(i)
-                              ? const Color(0xFFE5F1E9)
-                              : answer == i
-                              ? const Color(0xFFEEECE5)
-                              : Colors.white,
-                          side: BorderSide(
-                            color: answer == i ? pine : const Color(0xFFDDDCD6),
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${i + 1}',
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: pine,
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: q.data['answerLabelsOnly'] == true
-                                  ? Text(
-                                      '${i + 1}번 선택',
-                                      style: const TextStyle(
-                                        color: Colors.black87,
-                                      ),
-                                    )
-                                  : PaperHtml(q.options[i]),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                  _AnswerChoices(
+                    question: q,
+                    selected: answer,
+                    correct: graded ? q.key : null,
+                    onSelect: graded || q.key.isEmpty || c.busy
+                        ? null
+                        : (i) => setState(() => selected = i),
+                  ),
                   if (!graded && q.key.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     const Text('얼마나 확신하나요?'),
@@ -1544,45 +1497,7 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
                               '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
                             ),
                             const Divider(height: 30),
-                            const Text(
-                              '스마트 기출 자체 해설',
-                              style: TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              q.data['explanation'] as String? ?? '해설 준비 중',
-                              style: const TextStyle(fontSize: 16, height: 1.7),
-                            ),
-                            if ((q.data['solutionHtml'] as String? ?? '')
-                                .isNotEmpty)
-                              PaperHtml(q.data['solutionHtml'] as String),
-                            for (final entry
-                                in ((q.data['choiceNotes'] as List?) ?? [])
-                                    .asMap()
-                                    .entries)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: Text(
-                                  '${entry.key + 1}번 · ${entry.value}',
-                                  style: const TextStyle(height: 1.6),
-                                ),
-                              ),
-                            if (q.data['review'] != null)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 12),
-                                child: Text(
-                                  '법령 검토 메모: ${q.data['review']}\n이 학습은 출제 당시 공식 정답 기준입니다.',
-                                  style: const TextStyle(fontSize: 12),
-                                ),
-                              ),
-                            const SizedBox(height: 12),
-                            const Text(
-                              '자체 해설은 공식 해설이 아니며 전문 감수 완료를 뜻하지 않습니다.',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.black54,
-                              ),
-                            ),
+                            _Explanation(q),
                           ],
                         ),
                       ),
@@ -1591,7 +1506,15 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
                       onPressed: c.busy
                           ? null
                           : () => perform(() async {
+                              if (index + 1 == current['ids'].length) {
+                                completed = _PracticeResult(
+                                  c.sessionQuestions,
+                                  current,
+                                );
+                              }
                               await c.next();
+                              clockQuestionId = null;
+                              questionClock.stop();
                               if (mounted) {
                                 setState(() {
                                   selected = null;

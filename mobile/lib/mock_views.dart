@@ -374,33 +374,17 @@ class _TimedExamScreenState extends State<TimedExamScreen>
                       Card(
                         child: Padding(
                           padding: const EdgeInsets.all(16),
-                          child: PaperHtml(q.body),
+                          child: PaperHtml(q.presentation.stem),
                         ),
                       ),
-                      for (var i = 0; i < q.options.length; i++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: OutlinedButton(
-                            key: ValueKey('mock-option-$i'),
-                            onPressed: locked
-                                ? null
-                                : () => act(() => c.chooseMockAnswer(i)),
-                            style: OutlinedButton.styleFrom(
-                              alignment: Alignment.centerLeft,
-                              backgroundColor: m['answers'][q.id] == i
-                                  ? const Color(0xFFE5F1E9)
-                                  : Colors.white,
-                              padding: const EdgeInsets.all(14),
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('${i + 1}  '),
-                                Expanded(child: PaperHtml(q.options[i])),
-                              ],
-                            ),
-                          ),
-                        ),
+                      _AnswerChoices(
+                        question: q,
+                        selected: m['answers'][q.id] as int?,
+                        keyPrefix: 'mock-option',
+                        onSelect: locked
+                            ? null
+                            : (i) => act(() => c.chooseMockAnswer(i)),
+                      ),
                       Wrap(
                         spacing: 8,
                         children: [
@@ -583,15 +567,12 @@ class MockResultScreen extends StatelessWidget {
                     if (q != null) ...[
                       if (result['revisions'][id] != q.revision)
                         const Text('이후 정답 버전이 변경되었습니다. 결과 점수는 제출 당시 기준입니다.'),
-                      PaperHtml(q.body),
-                      for (var j = 0; j < q.options.length; j++)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('${j + 1}  '),
-                            Expanded(child: PaperHtml(q.options[j])),
-                          ],
-                        ),
+                      PaperHtml(q.presentation.stem),
+                      _AnswerChoices(
+                        question: q,
+                        selected: row['answer'] as int?,
+                        correct: (row['key'] as List).cast<int>(),
+                      ),
                       const Divider(),
                       Text(q.data['explanation'] as String? ?? '해설 준비 중'),
                       if ((q.data['solutionHtml'] as String? ?? '').isNotEmpty)
