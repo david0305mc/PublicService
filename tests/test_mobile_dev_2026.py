@@ -108,6 +108,16 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_laborintro(self):
+        rows, = self.check_papers(dev.LABORINTRO, (0,), (2, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32143412442134423313')
+        self.assertIn('별표 1', rows[8]['references'][0]['label'])
+        self.assertIn('5회', rows[11]['choiceNotes'][0])
+        bad = dev.read(dev.LABORINTRO[0])
+        bad['solutions'][11]['legalEvidence'][0]['observedEffectiveDate'] = '2025-10-01'
+        with self.assertRaisesRegex(ValueError, '시험일 시행본'):
+            dev.validate(bad)
+
     def test_network(self):
         rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')

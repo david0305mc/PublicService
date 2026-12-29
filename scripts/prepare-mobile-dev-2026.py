@@ -54,7 +54,9 @@ CUSTOMS = ['mobile/content/reviews/customs-2026-national-customs.json']
 CORRECTIONS = ['mobile/content/reviews/corrections-2026-national-corrections.json']
 INTERNATIONAL = ['mobile/content/reviews/international-2026-national-international.json']
 NETWORK = ['mobile/content/reviews/network-2026-national-network.json']
+LABORINTRO = ['mobile/content/reviews/laborintro-2026-national-laborintro.json']
 TRACKS = {
+    'laborintro': LABORINTRO,
     'network': NETWORK,
     'international': INTERNATIONAL,
     'corrections': CORRECTIONS, 'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
@@ -85,10 +87,32 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'laborintro':
+        if exam != 'national' or r['answerPage'] != 2:
+            raise ValueError('노동법개론 국가직 정답표 불일치')
+        versions = {'근로기준법': '2025-10-23', '근로기준법 시행령': '2025-10-23',
+                    '노동조합 및 노동관계조정법': '2026-03-10',
+                    '최저임금법': '2020-05-26', '최저임금법 시행령': '2019-01-01'}
+        for item in r['solutions']:
+            n = item['number']
+            laws = item.get('legalEvidence', [])
+            if not laws or any(versions.get(x['law']) != x['observedEffectiveDate'] for x in laws):
+                raise ValueError('노동법 시험일 시행본 불일치')
+            if n in (2, 3, 4, 7, 11, 14, 18) and not item.get('cases'):
+                raise ValueError('노동법 판례 누락')
+            if n == 9:
+                annex = item['supplement']
+                if annex['asOf'] != r['examDate'] or item['references'][0]['url'] != annex['sourceUrl']:
+                    raise ValueError('근로기준법 시행령 별표 불일치')
+                with fitz.open(verified(annex['rawFile'], annex['sha256'])) as pdf:
+                    if '제55조제1항' not in normalize(pdf[0].get_text()):
+                        raise ValueError('주휴일 적용 근거 누락')
+            if n == 12 and [x['article'] for x in laws] != ['004303', '004304', '004307', '004308']:
+                raise ValueError('개정 임금체불 조문 불일치')
     if subject == 'network' and (exam != 'national' or y != 2026 or r['answerPage'] != 1
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError('네트워크 보안 원본 불일치')
@@ -667,6 +691,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'laborintro': (('laborintro',), '고용노동'),
         'network': (('network', 'systemsecurity'), '정보보호'),
         'election': (('election',), '선거행정'),
         'economics': (('economicsintro',), '통계'),
@@ -678,7 +703,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track == 'nursing' else 9
-        track_id = 'statistics-9' if track == 'economics' else f'{track}-{grade}'
+        track_id = {'economics': 'statistics-9', 'laborintro': 'labor-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -688,6 +713,10 @@ def main(check, year, track='dev'):
                          subjectIds=['korean', 'english', *subjects], available=True)
             if track == 'nursing':
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
+            if track == 'laborintro':
+                entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])
+                curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
+                    source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'], available=True))
             if track == 'network':
                 entry.update(source='national')
             if track == 'election':
