@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'education-7': ('교육행정', ['constitution', 'publiclaw', 'pedagogy', 'publicadmin']),
     'election-7': ('선거행정', ['constitution', 'publiclaw', 'publicadmin', 'election']),
     'disaster-7': ('방재안전', ['disaster', 'safety', 'urban', 'disasterlaw']),
     'forestry-7': ('산림자원', ['biointro', 'silviculture', 'forestry', 'landscape']),
@@ -57,8 +58,10 @@ TECH_SUBJECTS = {
     'forestry': '임업경영학',
     'urban': '도시계획',
     'disasterlaw': '방재관계법규',
+    'pedagogy': '교육학',
 }
 PAPERS = {
+    'pedagogy': ('교육학', 8),
     'election': ('공직선거법', 6),
     'disasterlaw': ('방재관계법규', 22),
     'urban': ('도시계획', 16),
@@ -161,7 +164,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         expected_digest = (
@@ -304,6 +307,8 @@ def main(subject, check, local=False):
         include_tech_track(catalog['curriculum'], 'disaster-7')
     if subject == 'election':
         include_tech_track(catalog['curriculum'], 'election-7')
+    if subject == 'pedagogy':
+        include_tech_track(catalog['curriculum'], 'education-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':
