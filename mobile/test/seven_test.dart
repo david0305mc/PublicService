@@ -10,6 +10,9 @@ void main() {
     bank = await QuestionBank.load();
   });
   for (final (subject, track) in [
+    ('accounting', 'audit-7'),
+    ('accounting', 'finance-7'),
+    ('accounting', 'tax-7'),
     ('civilprocedure', 'legal-7'),
     ('civillaw', 'legal-7'),
     ('politics', 'foreign-7'),
@@ -20,7 +23,7 @@ void main() {
     ('economics', 'admin-7'),
     ('constitution', 'admin-7'),
   ]) {
-    test('national7 2026 $subject preserves answers and bookmarks', () async {
+    test('national7 2026 $track $subject preserves answers and bookmarks', () async {
       final controller = await StudyController.load(MemoryStorage(), bank);
       await controller.configureExam(track, ['national7']);
       final paper = controller.myPapers.singleWhere(

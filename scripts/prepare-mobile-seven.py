@@ -15,6 +15,7 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 PAPERS = {
+    'accounting': ('회계학', 61),
     'civilprocedure': ('민사소송법', 20),
     'civillaw': ('민법(친족상속법 제외)', 19),
     'politics': ('국제정치학', 11),
@@ -58,11 +59,11 @@ def final_answers(r, serial):
 
 def validate(r):
     subject, serial = PAPERS[r['subjectId']]
-    if r['subjectId'] == 'statistics':
+    if r['subjectId'] in ('statistics', 'accounting'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
-            raise ValueError('통계 직렬 시험과목표 불일치')
+            raise ValueError('직렬 시험과목표 불일치')
     if ((r['subjectName'], r['year'], r['examType'], r['examDate'], r['answerPublished'],
          r['booklet'], r['sourceUrl'], r['examId']) !=
             (subject, 2026, NATIONAL, '2026-09-19', '2026-09-30', '나', NOTICE+'6020', 'national-7-2026')):
@@ -97,6 +98,8 @@ def validate(r):
                 raise ValueError('선지 또는 해설 누락')
             if r['subjectId'] in ('constitution', 'labor', 'internationalfull', 'civillaw', 'civilprocedure') and not a['evidence']:
                 raise ValueError('법령·판례 검토 근거 누락')
+            if r['subjectId'] == 'accounting' and a['number'] in (4, 5, 19) and not a['evidence']:
+                raise ValueError('정부회계 근거 누락')
             for ref in a['evidence']:
                 if ref['date'] > r['examDate'] or ref['asOf'] != r['examDate']:
                     raise ValueError('시험일 이후 근거')
@@ -136,6 +139,14 @@ def build(subject):
 def main(subject, check):
     rows, assets = build(subject)
     catalog = read('mobile/content/catalog.json')
+    if subject == 'accounting':
+        tracks = {t['id']: t for t in catalog['curriculum']['tracks']}
+        finance = tracks['finance-7']['subjectIds']
+        if finance == ['constitution', 'publiclaw', 'economics', 'finance']:
+            finance[-1] = 'accounting'
+        for key in ('finance-7', 'audit-7', 'tax-7'):
+            if tracks[key]['subjectIds'].count('accounting') != 1 or tracks[key]['source'] != NATIONAL:
+                raise ValueError('재경·감사·세무 회계학 편성 불일치')
     if subject == 'statistics':
         tracks = catalog['curriculum']['tracks']
         expected = dict(id='statistics-7', grade='국가직 7급', name='통계', source=NATIONAL,
