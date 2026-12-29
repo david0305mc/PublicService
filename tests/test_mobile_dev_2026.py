@@ -354,6 +354,18 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(-2*(int(answer(19)[:-1])-2), -4)
         self.assertEqual(answer(20), f'{1.5*4+0.5*6:g}%감소')
 
+    def test_cadastral_survey(self):
+        local, = self.check_papers(dev.CADASTRAL_SURVEY, (20,), (None, 3))
+        self.assertEqual(''.join(str(q['answer']+1) for q in local), '22141343114424424332')
+        self.check_pdf_crops(dev.CADASTRAL_SURVEY[0])
+        self.assertEqual(local[3]['options'][3], f'{100+50*.9:g} {100+50*.5:g}')
+        angle = 150 - (360 - 130 - 60 - 100)
+        self.assertEqual(local[14]['options'][3], f'S {angle} ° W')
+        bad = dev.read(dev.CADASTRAL_SURVEY[0])
+        bad['solutions'][18]['table'] = bad['solutions'][11]['table']
+        with self.assertRaisesRegex(ValueError, '관측 기준표'):
+            dev.validate(bad)
+
     def test_cadastral_computing(self):
         local, = self.check_papers(dev.CADASTRAL_COMPUTING, (20,), (None, 2))
         self.assertEqual(''.join(str(q['answer']+1) for q in local), '42412142324213344311')
