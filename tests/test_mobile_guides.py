@@ -153,24 +153,42 @@ class GuideTests(unittest.TestCase):
             row = [w[4] for w in sorted(words) if abs(w[1] - label[1]) < 4]
             self.assertEqual(row, [title, guide['booklet'], *record['answers']])
 
-    def test_biology_graduate_paper_and_final_key(self):
-        guide = self.guides['biology']
-        record = self.records['biology']
-        src, = record['originals']
-        paper = original(src['paper'])
-        with zipfile.ZipFile(original(src['archive'])) as archive:
-            member, = [n for n in archive.namelist() if archive.read(n) == paper.read_bytes()]
-            self.assertEqual(member.encode('cp437').decode('cp949'), '261031 고졸 경임 생물-A.pdf')
-        with fitz.open(paper) as pdf:
-            pages = [page.get_text() for page in pdf]
-        self.assertEqual(len(pages), 3)
-        for page in pages:
-            self.assertIn('생물책형', re.sub(r'\s+', '', page))
-        numbers = re.findall(r'^(\d+)\.', '\n'.join(pages), re.M)
-        self.assertEqual(list(map(int, numbers)), list(range(1, 21)))
-        with fitz.open(original(src['final'])) as doc:
-            text = doc[src['answerPage'] - 1].get_text()
-        self.assertIn('고졸(예정)자', text)
-        self.assertEqual(guide['booklet'], 'A')
-        self.assertIn(f"\n{src['serial']}\n{guide['subject']}\nⒶ\n" +
-                      '\n'.join(record['answers']) + '\n', text)
+    def test_graduate_papers_and_final_keys(self):
+        self.assertIn('biology', self.guides)
+        self.assertIn('graduate-archplan', self.guides)
+        seen = set()
+        for key, guide in self.guides.items():
+            if guide['exam'] != '2026 지방직 9급 고졸 경채 A책형':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            with self.subTest(subject=guide['subject']):
+                self.assertNotIn(src['serial'], seen)
+                seen.add(src['serial'])
+                self.assertEqual(guide['examDate'], '2026-10-31')
+                self.assertEqual(guide['answerPublished'], '2026-11-09')
+                self.assertEqual(guide['booklet'], 'A')
+                self.assertEqual(src['answerPage'], 2)
+                self.assertEqual([link['url'].split('pstId=')[-1] for link in guide['links']], ['6025', '6026'])
+                paper = original(src['paper'])
+                with zipfile.ZipFile(original(src['archive'])) as archive:
+                    member, = [n for n in archive.namelist()
+                               if n.encode('cp437').decode('cp949') == f"261031 고졸 경임 {guide['subject']}-A.pdf"]
+                    self.assertEqual(archive.read(member), paper.read_bytes())
+                numbers = []
+                with fitz.open(paper) as pdf:
+                    if key == 'biology':
+                        self.assertEqual(len(pdf), 3)
+                    for page in pdf:
+                        text = re.sub(r'\s+', '', page.get_text())
+                        self.assertIn('2026년도지방공무원9급등경력경쟁임용필기시험'+guide['subject']+'책형', text)
+                        numbers.extend(int(w[4][:-1]) for w in page.get_text('words')
+                                       if re.fullmatch(r'\d{1,2}\.', w[4])
+                                       and (w[0] < 34 or 367 < w[0] < 396))
+                self.assertEqual(numbers, list(range(1, 21)))
+                with fitz.open(original(src['final'])) as doc:
+                    text = doc[src['answerPage'] - 1].get_text()
+                self.assertIn('고졸(예정)자', text)
+                self.assertEqual(len(record['answers']), 20)
+                self.assertIn(f"\n{src['serial']}\n{guide['subject']}\nⒶ\n" +
+                              '\n'.join(record['answers']) + '\n', text)

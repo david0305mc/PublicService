@@ -50,6 +50,26 @@ void main() {
     expect(guide['items'].last['answer'], 1);
   });
 
+  test(
+    'graduate guides keep their final key order and official links',
+    () async {
+      final data = await loadExamGuides();
+      final guides = data.where((g) => g['exam'].contains('고졸 경채'));
+      expect(guides.map((g) => g['subject']), containsAll(['생물', '건축계획']));
+      for (final guide in guides) {
+        expect(guide['booklet'], 'A');
+        expect(guide['links'][1]['url'], endsWith('pstId=6026'));
+        final items = guide['items'] as List;
+        final held = guide['pending'] as List;
+        final numbers = [...items, ...held].map((q) => q['number']).toList();
+        expect(numbers..sort(), List.generate(20, (i) => i + 1));
+        for (final item in items) {
+          expect(item['notes'], hasLength(4));
+        }
+      }
+    },
+  );
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
