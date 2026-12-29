@@ -71,7 +71,9 @@ COUNSELING = ['mobile/content/reviews/counseling-2026-national-counseling.json']
 STATISTICS = ['mobile/content/reviews/statisticsintro-2026-national-statisticsintro.json']
 COMMUNICATIONS = ['mobile/content/reviews/communications-2026-local-communications.json']
 CRIMINAL = ['mobile/content/reviews/criminal-2026-national-criminal.json']
+CRIMINAL_GENERAL = ['mobile/content/reviews/criminalgeneral-2026-national-criminalgeneral.json']
 TRACKS = {
+    'criminalgeneral': CRIMINAL_GENERAL,
     'criminal': CRIMINAL,
     'communications': COMMUNICATIONS,
     'statisticsintro': STATISTICS,
@@ -218,7 +220,7 @@ def validate(r):
             or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
-    if subject == 'criminal':
+    if subject in ('criminal', 'criminalgeneral'):
         if (y != 2026 or exam != 'national' or r['answerPage'] != 4
                 or original(source) != (r['subjectName'], r['booklet'])):
             raise ValueError('형법 원본 불일치')
@@ -1085,6 +1087,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'criminalgeneral': (('criminalgeneral',), '철도경찰'),
         'landscapeplan': (('landscapeplan', 'landscape'), '조경'),
         'wireless': (('wireless', 'electronics'), '전송기술'),
         'database': (('database', 'algorithms'), '데이터'),
@@ -1118,7 +1121,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track in ('nursing', 'communitynursing') else 9
-        track_id = {'cadastralsurvey': 'cadastral-9', 'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'statisticsintro': 'statistics-9', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
+        track_id = {'criminalgeneral': 'railway-9', 'cadastralsurvey': 'cadastral-9', 'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'statisticsintro': 'statistics-9', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -1132,6 +1135,8 @@ def main(check, year, track='dev'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'cadastralcomputing', 'cadastralsurvey'])
             if track == 'communications':
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'communications', 'electronics'])
+            if track == 'criminalgeneral':
+                entry.update(source='national', subjectIds=['korean', 'english', 'procedureintro', 'criminalgeneral'])
             if track == 'counseling':
                 entry.update(source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'])
             if track == 'laborintro':

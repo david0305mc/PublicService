@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 국가직 형법총론 20문항 (2026-12-30)
+
+4월 4일 국가직 형법총론 가책형 1~20번을 9급 철도경찰 직렬에 수록했다. 앱 `mobile-7fd96862adcbd44dd4f0`에 공식 8,097문항과 예제 36문항을 합쳐 8,133문항, 이미지 1,497개가 있다. 기존 8,113문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-dev-2026.py --track criminalgeneral --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 형법 20문항 (2026-12-30)
 
 4월 4일 국가직 형법 가책형 1~20번을 9급 검찰·마약수사 직렬에 수록했다. 앱 `mobile-a9de6011ade69d3af8dd`에 공식 8,077문항과 예제 36문항을 합쳐 8,113문항, 이미지 1,497개가 있다. 기존 8,093문항의 채점 원장을 유지했다.

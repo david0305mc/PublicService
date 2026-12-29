@@ -26,6 +26,7 @@ void main() {
     (2026, 'cadastral-9'),
     (2026, 'nursing-8'),
     (2026, 'health-9'),
+    (2026, 'railway-9'),
     (2026, 'prosecution-9'),
     (2026, 'narcotics-9'),
     (2026, 'labor-9'),
@@ -43,6 +44,7 @@ void main() {
   ]) {
     final subjects = switch (track) {
       'prosecution-9' || 'narcotics-9' => ['criminal'],
+      'railway-9' => ['criminalgeneral'],
       'labor-9' => ['laborintro'],
       'counseling-9' => ['laborintro', 'counseling'],
       'database-9' => ['database', 'algorithms'],
@@ -72,7 +74,7 @@ void main() {
     };
     final exams = switch (track) {
       'prosecution-9' || 'narcotics-9' => ['national'],
-      'landscape-9' || 'wireless-9' => ['national'],
+      'railway-9' || 'landscape-9' || 'wireless-9' => ['national'],
       'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
       'librarian-9' || 'nursing-8' || 'health-9' || 'cadastral-9' || 'communications-9' => ['local'],
@@ -175,6 +177,7 @@ void main() {
         'economicsintro-15',
         'economicsintro-18',
         'economicsintro-19',
+        'criminalgeneral-18',
         'criminal-12',
         'criminal-17',
         'counseling-17',
