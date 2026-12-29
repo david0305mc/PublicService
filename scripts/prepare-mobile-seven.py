@@ -34,6 +34,7 @@ TECH_SUBJECTS = {
     'archwork': '건축시공학',
 }
 PAPERS = {
+    'archstructure': ('건축구조학', 2),
     'archplan': ('건축계획학', 1),
     'artificialintelligence': ('인공지능', 33),
     'algorithms': ('알고리즘', 31),

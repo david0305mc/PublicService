@@ -1,0 +1,1039 @@
+{
+  "examType": "national7",
+  "year": 2026,
+  "subjectName": "건축구조학",
+  "subjectId": "archstructure",
+  "examId": "national-7-2026",
+  "examDate": "2026-09-19",
+  "booklet": "나",
+  "format": "pdf",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+  "catalogUrl": "https://www.data.go.kr/data/15127702/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "archiveFile": "data/originals/downloads/national7-2026-data-portal.zip",
+  "archiveSha256": "1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292",
+  "sourceFile": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ec1f652db0c650d4f84adc4c030524a3deada94d09f3079efa778fc1aff3f79f.pdf",
+  "sourceSha256": "ec1f652db0c650d4f84adc4c030524a3deada94d09f3079efa778fc1aff3f79f",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+  "answerPublished": "2026-09-30",
+  "answerPage": 1,
+  "answerBasis": "인사혁신처 9월 30일 최종정답 공고 6024 붙임 2 PDF 직접 대조",
+  "answerAttachment": 2,
+  "answers": [
+    4,
+    1,
+    2,
+    1,
+    2,
+    1,
+    3,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4,
+    3,
+    3,
+    3,
+    1,
+    1,
+    4,
+    3,
+    4,
+    1,
+    4,
+    2,
+    3
+  ],
+  "instructions": "",
+  "checkedAt": "2026-12-30",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pdfRenderScale": 3,
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "풍하중",
+      "summary": "KDS 41 12 00 표 5.5-5에서 50층 이상 또는 높이 200m 이상이면 초고층건축구조물로 본다.",
+      "choiceNotes": [
+        "0.90은 초고층 열의 값보다 낮다.",
+        "0.95도 초고층에 주어진 계수가 아니다.",
+        "1.00보다 큰 계수를 적용한다.",
+        "해당 열의 풍하중 중요도계수는 1.05다."
+      ],
+      "indexSha256": "dd2f6c684f42ca77c7da82b7b1b5a7db626afd729500b01e424063bc97507823",
+      "prompt": "50층 이상 또는 200 m 이상인 초고층건축구조물의 풍하중 산정 시 적용되는 중요도계수는?",
+      "options": [
+        "0.90",
+        "0.95",
+        "1.00",
+        "1.05"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 12 00 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2012%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/411200",
+          "rawFile": "data/staging/standards/a628169df589129a2fb93fe0e9bb0f4f9f1b70e5db750e184dcac47bd6713ad3.html",
+          "sha256": "a628169df589129a2fb93fe0e9bb0f4f9f1b70e5db750e184dcac47bd6713ad3",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "기초 형식",
+      "summary": "한 기둥 아래에 개별 기초판을 두고 접지면을 통해 하중을 분산하는 것이 독립기초다.",
+      "choiceNotes": [
+        "기둥 하나를 독립적으로 지지한다.",
+        "넓은 바닥판으로 여러 기둥을 받친다.",
+        "두 개 이상 기둥이 한 기초판을 공유한다.",
+        "벽이나 늘어선 기둥을 길게 이어 지지한다."
+      ],
+      "indexSha256": "a0b77e1c91602cea995b03360a436125d5d94e7da389fd323c6986e0422ef85e",
+      "prompt": "건축물에서 단일 기둥의 축력을 주변 지반으로 전달하기 위해 설치 하는 기초는?",
+      "options": [
+        "독립기초",
+        "병용기초",
+        "복합기초",
+        "연속기초"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 19 00 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2019%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/411900",
+          "rawFile": "data/staging/standards/74916978a70918e185074720c0181a786d01290275472fbafac37472eaedf837.html",
+          "sha256": "74916978a70918e185074720c0181a786d01290275472fbafac37472eaedf837",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "철근 정착",
+      "summary": "인장 이형철근의 정착길이는 계산값과 최소 300mm 조건을 함께 충족해야 한다.",
+      "choiceNotes": [
+        "압축력 전달을 위한 정착에 갈고리 효과를 산입하지 않는다.",
+        "최소값을 200mm로 둔 부분이 틀렸다.",
+        "양쪽 단면에서 힘을 발휘하도록 묻힘이나 기계적 정착 등을 사용한다.",
+        "다발 세 개는 20%, 네 개는 33% 증가시킨다."
+      ],
+      "indexSha256": "81df1098c480ca279cf76df1b6306d8a71577703e217b52f064a6ec4b1ee965f",
+      "prompt": "콘크리트구조의 정착 및 이음 설계기준에서 철근의 정착에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "갈고리는 압축철근의 정착에 유효하지 않은 것으로 본다.",
+        "인장 이형철근의 정착길이는 항상 200 mm 이상이어야 한다.",
+        "철근콘크리트 부재 각 단면의 철근에 작용하는 인장력 또는 압축력이 단면의 양 측에서 발휘될 수 있도록 묻힘길이, 갈고리, 기계적 정착 또는 이들의 조합에 의하여 철근을 정착하여야 한다.",
+        "인장 또는 압축을 받는 하나의 다발철근 내에 있는 개개 철근의 정착길이는 다발철근이 아닌 경우의 각 철근의 정착길이보다 3개의 철근으로 구성된 다발철근에 대해서는 20 %, 4개의 철근으로 구성된 다발철근에 대해서는 33 %를 증가시켜야 한다."
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 20 52 (2024-12-31)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2052",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/142052",
+          "rawFile": "data/staging/standards/46563679b53e033180a597c2259d64bbea36be54bf341d4f7a8470960f999616.html",
+          "sha256": "46563679b53e033180a597c2259d64bbea36be54bf341d4f7a8470960f999616",
+          "date": "2024-12-31",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "단순보 반력",
+      "summary": "삼각형 분포의 합력 W는 A에서 2L/3에 작용한다. A에 대한 모멘트 평형은 RＢL=2WL/3이다.",
+      "choiceNotes": [
+        "A가 W/3, B가 2W/3이다.",
+        "합력 위치를 3L/4로 잡았을 때의 비다.",
+        "큰 반력은 하중이 큰 B 쪽이다.",
+        "합력 위치와 반력의 대소가 모두 맞지 않는다."
+      ],
+      "indexSha256": "d0a6f425996020ad936177bb9f036ab269e21df8a6264e5502d892a533ef3471",
+      "prompt": "삼각형 분포하중을 받는 단순보의 A와 B 반력 비",
+      "options": [
+        "1 대 2",
+        "1 대 3",
+        "2 대 1",
+        "3 대 1"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 5,
+      "unit": "선형탄성",
+      "summary": "응력은 40000/800=50MPa, 변형률은 2/4000=0.0005다.",
+      "choiceNotes": [
+        "이 탄성계수에서는 신장이 5mm다.",
+        "50을 0.0005로 나누면 100000MPa다.",
+        "계산된 신장이 1mm로 줄어든다.",
+        "같은 응력에서 0.5mm만 늘어난다."
+      ],
+      "indexSha256": "230799ddb2ca34428157bd6a2ce4ce8ad88fa59ea11d02c567cd7c4eb15a9c23",
+      "prompt": "길이 4m, 단면적 800㎟, 인장력 40kN, 신장량 2mm에서 탄성계수 MPa",
+      "options": [
+        "40000",
+        "100000",
+        "200000",
+        "400000"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 6,
+      "unit": "활하중",
+      "summary": "기본등분포활하중 표에서 도서관 서고의 최솟값은 7.5kN/㎡다.",
+      "choiceNotes": [
+        "7은 기준보다 0.5 작다.",
+        "경량품 저장창고는 6이다.",
+        "공동주택 공용실은 5다.",
+        "극장 등의 고정 좌석은 4다."
+      ],
+      "indexSha256": "76b4c129e341a477975a509f98363932951bf7d9a8b552da690c9cfcebaa0292",
+      "prompt": "건축물에 적용하는 기본등분포활하중의 용도별 최솟값으로 옳지 않은 것은?",
+      "options": [
+        "도서관 서고: 7 kN/m2",
+        "경량품 저장창고: 6 kN/m2",
+        "공동주택의 공용실: 5 kN/m2",
+        "극장 및 집회장(고정 좌석): 4 kN/m2"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 12 00 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2012%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/411200",
+          "rawFile": "data/staging/standards/a628169df589129a2fb93fe0e9bb0f4f9f1b70e5db750e184dcac47bd6713ad3.html",
+          "sha256": "a628169df589129a2fb93fe0e9bb0f4f9f1b70e5db750e184dcac47bd6713ad3",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "기초 용어",
+      "summary": "마이크로 파일은 천공부에 강봉을 넣고 그라우팅하는 소구경 깊은기초다.",
+      "choiceNotes": [
+        "파일캡은 말뚝 머리에서 하중을 전달하는 부재다.",
+        "전단파괴 때의 단위면적당 하중은 극한지지력이다.",
+        "천공과 강봉 삽입 및 그라우팅 과정이 맞다.",
+        "말뚝으로 깊은 층에 전달한다는 부분은 깊은기초 설명이다."
+      ],
+      "indexSha256": "bf96adc13e879115b1999d44d11b6612d8e8f916c267ac9a274c717fc1f5d59f",
+      "prompt": "건축물 기초구조 용어의 정의로 옳은 것은?",
+      "options": [
+        "파일캡: 말뚝의 일부를 근입시키기 위해 암반에 형성한 구멍",
+        "허용지지력: 흙에서 전단파괴가 발생되는 기초의 단위면적당 하중",
+        "마이크로 파일: 지반에 구멍을 뚫고 강봉을 삽입하여 그라우트한 깊은 기초",
+        "얕은기초: 기초 폭에 비하여 근입 깊이가 얕고 상부 구조물의 하중을 말뚝 등에 의해 깊은 지지층으로 전달하는 기초형식"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 19 00 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2019%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/411900",
+          "rawFile": "data/staging/standards/74916978a70918e185074720c0181a786d01290275472fbafac37472eaedf837.html",
+          "sha256": "74916978a70918e185074720c0181a786d01290275472fbafac37472eaedf837",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "압축부재 보강",
+      "summary": "기초판이나 슬래브 윗면부터 첫 띠철근까지는 보통 간격의 절반 이하여야 한다.",
+      "choiceNotes": [
+        "나선철근 끝에 추가 1.5회전을 확보한다.",
+        "2/3까지 허용하면 절반 기준을 넘을 수 있다.",
+        "기둥머리가 두 배로 넓어지는 지점까지 연장한다.",
+        "상부 최하단 수평철근 아래에서도 절반 이하가 맞다."
+      ],
+      "indexSha256": "351445565a49f1e7223352b5d7273a57757942326b5ca050be06bef2c55e6ca3",
+      "prompt": "철근콘크리트 압축부재에서 띠철근과 나선철근에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "나선철근의 정착은 나선철근의 끝에서 추가로 1.5 회전만큼 더 확보하여야 한다.",
+        "기초판 또는 슬래브의 윗면에 연결되는 압축부재의 첫 번째 띠철근 간격은 다른 띠철근 간격의 2/3 이하로 하여야 한다.",
+        "기둥머리가 있는 기둥의 나선철근은 기둥머리의 지름이나 폭이 기둥의 지름이나 폭의 2배가 되는 곳까지 연장되어야 한다.",
+        "슬래브나 지판, 기둥전단머리에 배치된 최하단 수평철근 아래에 배치되는 첫 번째 띠철근은 다른 띠철근 간격의 1/2 이하로 하여야 한다."
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 20 50 (2022-01-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2050",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/142050",
+          "rawFile": "data/staging/standards/c7fcf365809f5839bb57771e4aaa4d126390ecfe9d7a4b81c24f5a3f6d09d8be.html",
+          "sha256": "c7fcf365809f5839bb57771e4aaa4d126390ecfe9d7a4b81c24f5a3f6d09d8be",
+          "date": "2022-01-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "용접기호",
+      "summary": "기준선 아래의 삼각형은 화살표 쪽 필릿용접을 지시한다. 왼쪽은 크기, 오른쪽은 길이다.",
+      "choiceNotes": [
+        "현장용접을 나타내는 깃발이 없다.",
+        "기호가 기준선 아래에 있다.",
+        "6은 필릿 치수이며 목두께와 구별한다.",
+        "삼각형은 필릿 기호다."
+      ],
+      "indexSha256": "573ac515a98f5a90c9d952a33a343b99ac33499e4b84aa1fbdc9d3cdc110aca0",
+      "prompt": "필릿용접 기호의 의미",
+      "options": [
+        "현장용접",
+        "화살표 쪽",
+        "유효목두께 6mm",
+        "그루브용접"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 10,
+      "unit": "강판 순단면",
+      "summary": "M22 표준구멍의 공칭지름은 24mm다. 인장 방향에 수직인 한 단면에 구멍 두 개가 걸린다.",
+      "choiceNotes": [
+        "25mm씩 빼면 지나치게 공제한다.",
+        "(200−2×24)×5=760㎟다.",
+        "볼트 자체의 22mm를 빼면 구멍 여유가 누락된다.",
+        "각 구멍을 20mm로 본 값이다."
+      ],
+      "indexSha256": "d1f5b62bbf6e5a64320f784f0574599044807d254634da139b9a5a7b5c2a4949",
+      "prompt": "M22 볼트구멍이 있는 두께 5mm 강판의 순단면적 ㎟",
+      "options": [
+        "740",
+        "760",
+        "780",
+        "800"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 31 10 (2024-05-08)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/143110",
+          "rawFile": "data/staging/standards/824d3380d66255b3edf3bc14fdbeadfeb3f451becb419520a54ae7194d1f7b34.html",
+          "sha256": "824d3380d66255b3edf3bc14fdbeadfeb3f451becb419520a54ae7194d1f7b34",
+          "date": "2024-05-08",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "KDS 14 31 25 (2024-05-08)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2025",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/143125",
+          "rawFile": "data/staging/standards/e1f192c55c0fe049ca3485e93124f1fd600d19e065a3dffcfc046319f9443013.html",
+          "sha256": "e1f192c55c0fe049ca3485e93124f1fd600d19e065a3dffcfc046319f9443013",
+          "date": "2024-05-08",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "전단철근",
+      "summary": "경사 스터럽은 주인장철근과 45° 이상이어야 한다. 굽힘철근에는 30° 이상 기준을 적용한다.",
+      "choiceNotes": [
+        "두 형식을 조합할 수 있다.",
+        "부재축에 수직인 용접철망을 사용할 수 있다.",
+        "45° 굽힘은 30° 이상이다.",
+        "스터럽을 30°로 두면 45°에 미달한다."
+      ],
+      "indexSha256": "308818e3ab06dd966e5c17cbe3e6bc877655880e085c4741f678c981189d31c0",
+      "prompt": "철근콘크리트 부재에 사용되는 전단철근의 형태로 옳지 않은 것은?",
+      "options": [
+        "스터럽과 굽힘철근의 조합",
+        "부재축에 직각으로 배치한 용접철망",
+        "주인장철근에 45 ° 각도로 구부린 굽힘철근",
+        "주인장철근에 30 ° 각도로 설치되는 스터럽"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 20 22 (2022-01-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/142022",
+          "rawFile": "data/staging/standards/bdb989e0c29de4babb0552319879f0c798d9e59aa30cff70a6daab2315310b8a.html",
+          "sha256": "bdb989e0c29de4babb0552319879f0c798d9e59aa30cff70a6daab2315310b8a",
+          "date": "2022-01-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "T형보",
+      "summary": "경간의 1/4, 인접 슬래브 중심 간격, 복부폭에 양쪽으로 슬래브 두께의 8배씩을 더한 값 중 최소를 취한다.",
+      "choiceNotes": [
+        "중심 간격의 절반만 쓸 이유가 없다.",
+        "8000/4=2000이 가장 작다.",
+        "중심 간격 3000은 경간 한도를 넘는다.",
+        "300+16×180=3180은 다른 두 한도보다 크다."
+      ],
+      "indexSha256": "d07decddde921c5cc172d6b7334be7b777c0155a84ad7729443a5eca95697826",
+      "prompt": "보 B의 T형보 유효폭 mm",
+      "options": [
+        "1500",
+        "2000",
+        "3000",
+        "3180"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 20 10 (2021-02-18)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/142010",
+          "rawFile": "data/staging/standards/4673a529ffa9a00720b514b41b395afb2782ab417c43f32c3f17f434c6e99a77.html",
+          "sha256": "4673a529ffa9a00720b514b41b395afb2782ab417c43f32c3f17f434c6e99a77",
+          "date": "2021-02-18",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "설하중",
+      "summary": "바람에 노출되면 눈이 날려 쌓이는 양이 줄어든다. 바람막이 없이 거센 바람에 노출된 지붕은 노출계수가 0.8이다.",
+      "choiceNotes": [
+        "최소 지상설하중은 0.5kN/㎡다.",
+        "난방하지 않으면 지붕에서 눈이 덜 녹는다.",
+        "기본값은 100년 재현기간 수직 최심적설깊이를 쓴다.",
+        "강한 바람에 노출될수록 계수가 커진다는 방향이 틀렸다."
+      ],
+      "indexSha256": "792d825164df020b681d7ac241fcd50bade3254dba37a723a1565fe63281cc28",
+      "prompt": "설하중에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "최소 지상설하중은 0.5 kN/m2로 한다.",
+        "평지붕설하중의 온도계수는 난방구조물보다 비난방구조물인 경우가 크다.",
+        "기본지상설하중은 재현기간 100년에 대한 수직 최심적설깊이를 기준으로 한다.",
+        "평지붕설하중의 노출계수는 설계 대상 건축물 주변에 바람막이가 없을수록, 거센 바람이 부는 지역일수록 크다."
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 12 00 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2012%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/411200",
+          "rawFile": "data/staging/standards/a628169df589129a2fb93fe0e9bb0f4f9f1b70e5db750e184dcac47bd6713ad3.html",
+          "sha256": "a628169df589129a2fb93fe0e9bb0f4f9f1b70e5db750e184dcac47bd6713ad3",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "강구조 파단",
+      "summary": "블록전단은 한 방향의 인장파단과 다른 방향의 전단항복 또는 전단파단이 조합되는 현상이다.",
+      "choiceNotes": [
+        "패널존은 보와 기둥 플랜지가 둘러싸는 웨브 영역이다.",
+        "엔드탭은 용접 시작과 끝에서 결함을 줄이는 보조판이다.",
+        "전단을 압축파단으로 바꿔 설명했다.",
+        "스캘럽은 용접 접근과 용접선 간섭 방지를 위한 구멍이다."
+      ],
+      "indexSha256": "0995005421822edb8a766876adcea0a7ea5ee7a2046f1cdb707b1cbdedd2e310",
+      "prompt": "강구조 용어의 정의로 옳지 않은 것은?",
+      "options": [
+        "패널존: 접합부를 관통하는 보와 기둥의 플랜지의 연장에 의해 구성되는 보－기둥 접합부의 웨브영역",
+        "엔드탭: 용접선의 단부에 붙인 보조판으로 아크의 시작부나 종단부의 크레이터 등의 결함 방지를 위하여 사용",
+        "블록전단파단: 고장력볼트 접합부에서, 한쪽 방향으로는 압축파단, 다른 방향으로는 인장파단이 발생하는 한계상태",
+        "스캘럽: 용접접합부에 있어서 용접이음새나 받침쇠의 관통을 위해 또한 용접이음새끼리의 교차를 피하기 위해 설치하는 원호상의 구멍"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 31 05 (2024-05-08)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2005",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/143105",
+          "rawFile": "data/staging/standards/197141041a88443ede421a3f0bf3f2acc412e5e4c188b49eb1ae810a6eaa7d2c.html",
+          "sha256": "197141041a88443ede421a3f0bf3f2acc412e5e4c188b49eb1ae810a6eaa7d2c",
+          "date": "2024-05-08",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "힌지 라멘",
+      "summary": "A에 대한 평형에서 E의 수직반력은 7×4/7=4kN이다. A의 수직반력은 −4kN이고 C에 대한 왼쪽 부분의 모멘트가 0이다.",
+      "choiceNotes": [
+        "양쪽 반력을 단순히 나눌 수 없다.",
+        "오른쪽 경간 길이 3m는 반력값이 아니다.",
+        "C에서 A의 수평·수직 성분의 지레팔이 모두 4m라 크기는 각각 4kN이다.",
+        "5kN이면 C에서 두 모멘트가 상쇄되지 않는다."
+      ],
+      "indexSha256": "fb5852102c3cc83654359e168bfd5f643ff7aacff1444aa1051b18287390a0f0",
+      "prompt": "내부 힌지 라멘의 A점 수평반력 절댓값 kN",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 16,
+      "unit": "수축·온도철근",
+      "summary": "KDS 14 20 50은 어떤 경우에도 철근비가 0.0014 아래로 내려가지 않게 한다.",
+      "choiceNotes": [
+        "항복강도가 발휘되도록 정착한다.",
+        "두께의 5배와 450mm 중 작은 쪽이 간격 상한이다.",
+        "0.0012를 하한으로 삼으면 절대 최소값에도 미달한다.",
+        "1방향 휨철근과 직교하게 배치한다."
+      ],
+      "indexSha256": "650d256b078403b15a318b7f5f20c5005538b6650835e1228f664a2d7496d854",
+      "prompt": "1방향 슬래브 수축·온도철근의 설명 중 옳지 않은 것",
+      "options": [
+        "항복강도 발휘 정착",
+        "간격 두께의 5배 이하 및 450mm 이하",
+        "500MPa에서 0.0012 이상",
+        "휨철근 직각 방향 배근"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 20 50 (2022-01-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2050",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/142050",
+          "rawFile": "data/staging/standards/c7fcf365809f5839bb57771e4aaa4d126390ecfe9d7a4b81c24f5a3f6d09d8be.html",
+          "sha256": "c7fcf365809f5839bb57771e4aaa4d126390ecfe9d7a4b81c24f5a3f6d09d8be",
+          "date": "2022-01-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "프리캐스트 접합",
+      "summary": "작은보 끝에서 모멘트를 전달할 수 있는 상세라면 연속단 설계가 가능하다.",
+      "choiceNotes": [
+        "모멘트 전달 조건을 충족해도 불가능하다고 한 부분이 반대다.",
+        "부피변화가 구속되면 응력이 생길 수 있다.",
+        "연직하중에서 생긴 마찰력만으로 저항해서는 안 된다.",
+        "시공 중과 합성 후의 하중 전달 상태를 모두 검토한다."
+      ],
+      "indexSha256": "be46686ac01c15ab2301c6f4fbf022520c5929c527b2005ae77b7c7f8479c44c",
+      "prompt": "건축물 프리캐스트 콘크리트구조 설계기준에서 접합부 설계에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "큰보－작은보 접합부의 작은보 단부에서 모멘트 접합이 가능 하도록 접합부가 형성되는 경우에 한하여 작은보를 연속단으로 설계할 수 없다.",
+        "접합부는 부피변화에 따른 구속효과를 고려하여 설계하여야 한다.",
+        "연직하중에 의한 마찰력만으로 저항하는 접합부 상세는 사용할 수 없다.",
+        "보－기둥 접합부는 시공단계와 접합부 또는 덧침 콘크리트의 합성단계에 대하여 안전성이 확보되도록 설계하여야 한다."
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 20 10 (2025-01-02)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2020%2010",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/412010",
+          "rawFile": "data/staging/standards/a7da53af72b8524ea1f536be2d8936a9d1f45538004d2d654fb530956298e03e.html",
+          "sha256": "a7da53af72b8524ea1f536be2d8936a9d1f45538004d2d654fb530956298e03e",
+          "date": "2025-01-02",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "균형변형률",
+      "summary": "항복변형률은 400/200000=0.002다. 중립축 깊이는 530×0.0033/(0.0033+0.002)=330mm다.",
+      "choiceNotes": [
+        "30MPa에서 깊이 계수 0.80을 곱하면 264mm다.",
+        "깊이 계수를 약 0.85로 잡은 결과에 가깝다.",
+        "0.80을 곱한 값보다 40mm 크다.",
+        "330은 응력블록으로 환산하기 전 중립축 깊이다."
+      ],
+      "indexSha256": "cf5ed093802897740b8ab5abdea347e77f87547410ab3da9c5f92eb480a7f4bf",
+      "prompt": "균형변형률 상태에서 등가 직사각형 압축응력블록 깊이 mm",
+      "options": [
+        "264",
+        "280",
+        "304",
+        "330"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 20 20 (2022-01-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/142020",
+          "rawFile": "data/staging/standards/12ef7181c8f78ac5984e991c9992185fb5bd97e0ce3ea254e332820a4ab06fd5.html",
+          "sha256": "12ef7181c8f78ac5984e991c9992185fb5bd97e0ce3ea254e332820a4ab06fd5",
+          "date": "2022-01-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "겔버보",
+      "summary": "왼쪽부터 전단력도 면적을 누적하면 A는 6, B는 −7, C는 0, D는 9kN·m다.",
+      "choiceNotes": [
+        "1.5×4=6이다.",
+        "6−6.5×2=−7이라 절댓값은 7이다.",
+        "B에서 사다리꼴 면적 7을 더하면 0이다.",
+        "C부터 양의 삼각형 면적 6×3/2=9를 더하고 그 뒤에는 감소한다."
+      ],
+      "indexSha256": "7bcd6b8a9582104b03ca36717b26dc67af525f1ffe70ee8e7a82686b0440d7c1",
+      "prompt": "겔버보 전단력도에서 휨모멘트 절댓값 최대 위치",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 20,
+      "unit": "지반 분류",
+      "summary": "기반암까지 20m를 넘으면 깊은 지반이고 평균전단파속도가 180m/s 이상이면 그중 단단한 지반이다.",
+      "choiceNotes": [
+        "얕고 단단한 지반이다.",
+        "얕고 연약한 지반이다.",
+        "깊고 단단한 S₄에 해당한다.",
+        "깊지만 속도가 180m/s 미만일 때다."
+      ],
+      "indexSha256": "8b1666cfc55dcd1bb883e0ad2f0e5ac9233818ed1d4e459553162f84dc077110",
+      "prompt": "기반암 깊이 20m 초과, 토층 평균전단파속도 180m/s 이상인 지반",
+      "options": [
+        "S₂",
+        "S₃",
+        "S₄",
+        "S₅"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 17 00 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2017%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/411700",
+          "rawFile": "data/staging/standards/86fe2d7e09380418bc236657cc729bae19a5606ef9f25050479ddff039d2a271.html",
+          "sha256": "86fe2d7e09380418bc236657cc729bae19a5606ef9f25050479ddff039d2a271",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "KDS 17 10 00 (2024-03-21)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2017%2010%2000",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/171000",
+          "rawFile": "data/staging/standards/6ae39218179e0aba165dc39316f82dd06d22cfc04adbac8e24adedac37971011.html",
+          "sha256": "6ae39218179e0aba165dc39316f82dd06d22cfc04adbac8e24adedac37971011",
+          "date": "2024-03-21",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "unit": "캔틸레버 처짐",
+      "summary": "하중점까지 처짐 Pa³/(3EI)에 하중점 기울기 Pa²/(2EI)와 남은 길이 L−a의 곱을 더한다.",
+      "choiceNotes": [
+        "하중점 자체의 처짐이 빠졌다.",
+        "합산한 처짐의 세 배다.",
+        "a=L일 때 끝 처짐이 0으로 잘못 나온다.",
+        "공통분모 6EI로 정리하면 Pa²(3L−a)/(6EI)다."
+      ],
+      "indexSha256": "bf00b10dbfb9970293d54de95cc0cdc72c46452a574a7c19756dbf3fbf130192",
+      "prompt": "고정단에서 a만큼 떨어진 하중 P로 인한 자유단 B의 처짐",
+      "options": [
+        "Pa²(L−a)/(2EI)",
+        "Pa²(3L−a)/(2EI)",
+        "Pa²(L−a)/(6EI)",
+        "Pa²(3L−a)/(6EI)"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 22,
+      "unit": "필릿용접",
+      "summary": "한 줄의 유효길이는 100−2×10=80mm이고 직각 필릿의 유효목두께는 0.7×10=7mm다.",
+      "choiceNotes": [
+        "위아래 두 줄이므로 2×80×7=1120㎟다.",
+        "공제한 길이와 목두께를 곱한 결과보다 크다.",
+        "각 열의 양 끝에서 치수만큼 빼야 한다.",
+        "총길이 100mm를 그대로 써서 양끝을 공제하지 않았다."
+      ],
+      "indexSha256": "42d0db89d855e12a11c6cddcc0777cd5743de35081c4c0af53c24e8efd36727b",
+      "prompt": "직각 필릿용접 이음부의 유효면적 ㎟",
+      "options": [
+        "1120",
+        "1200",
+        "1320",
+        "1400"
+      ],
+      "evidence": [
+        {
+          "label": "KDS 14 31 25 (2024-05-08)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2025",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/143125",
+          "rawFile": "data/staging/standards/e1f192c55c0fe049ca3485e93124f1fd600d19e065a3dffcfc046319f9443013.html",
+          "sha256": "e1f192c55c0fe049ca3485e93124f1fd600d19e065a3dffcfc046319f9443013",
+          "date": "2024-05-08",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "unit": "합성단면",
+      "summary": "충전형 원형강관은 안의 콘크리트를 구속한다. 소성응력분포법은 이 효과를 반영한다.",
+      "choiceNotes": [
+        "매입형의 강재는 주위 콘크리트에 구속된다.",
+        "공칭강도 계산에서 콘크리트 인장 기여를 제외한다.",
+        "변형률적합법은 단면의 선형 변형률 분포를 가정한다.",
+        "압축을 받는 충전 콘크리트의 구속 효과를 전면 부정했다."
+      ],
+      "indexSha256": "d5089a92a88a968de5b1b8ed938cf58fbcf27cec0eb2264f00cf707d26676825",
+      "prompt": "건축물 강합성구조 설계기준에 따른 합성단면의 공칭강도에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "매입형합성부재는 국부좌굴을 고려할 필요가 없다.",
+        "합성단면의 공칭강도를 결정하는데 있어 콘크리트의 인장강도는 무시한다.",
+        "변형률적합법에서는 단면에 걸쳐 변형률이 선형적으로 분포한다고 가정한다.",
+        "소성응력분포법에서 충전형원형강관합성기둥의 콘크리트는 축력과 휨, 축력 또는 휨으로 인한 압축응력을 받는 경우 구속 효과를 고려할 수 없다."
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 30 20 (2022-10-13)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2030%2020",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/413020",
+          "rawFile": "data/staging/standards/6d3fe3d4d528a94cdcb5d99fafda0656fc422e876f540b5c95446b9ad439f52c.html",
+          "sha256": "6d3fe3d4d528a94cdcb5d99fafda0656fc422e876f540b5c95446b9ad439f52c",
+          "date": "2022-10-13",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "unit": "편심압축",
+      "summary": "축응력은 20000/200²=0.5MPa다. 휨응력은 20000×100÷(200³/6)=1.5MPa다.",
+      "choiceNotes": [
+        "두 성분을 뺀 반대쪽 응력의 크기다.",
+        "A 쪽에서 두 압축 성분을 더하면 2MPa다.",
+        "휨응력을 두 배로 잡은 값이다.",
+        "최대 압축응력을 두 배로 계산했다."
+      ],
+      "indexSha256": "7074810fec2acaa81b20f56ac6b4661e053300407f3f0bfe90999a6d1ed7dba5",
+      "prompt": "편심하중을 받는 정사각형 단주의 최대 압축응력 MPa",
+      "options": [
+        "1.0",
+        "2.0",
+        "3.0",
+        "4.0"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 25,
+      "unit": "전통목구조",
+      "summary": "KDS 41 50 60은 지면에 가깝고 습기에 취약한 부분에 방부목재 사용을 요구한다.",
+      "choiceNotes": [
+        "구조용집성재를 일괄 금지하지 않는다.",
+        "초석과 기둥 사이에 고정장치를 고려할 수 있다.",
+        "지면에서 200mm 이내에 해당한다.",
+        "모멘트 저항에 따라 단순보나 반강접합으로 볼 수 있다."
+      ],
+      "indexSha256": "6842a582e7d868499dc01b1003795fac5eafd279e48eb2bb4e23930907174fab",
+      "prompt": "전통목구조의 재료와 부재설계에 대한 설명으로 옳은 것은?",
+      "options": [
+        "구조부재에는 구조용집성재를 사용할 수 없다.",
+        "기둥은 철물 등으로 초석에 고정하는 방식을 적용할 수 없다.",
+        "지면으로부터 200 mm 이내에 설치되는 부재는 방부목재를 사용한다.",
+        "대들보는 기둥과의 접합부를 강접합된 보로만 가정하여 설계 하도록 한다."
+      ],
+      "evidence": [
+        {
+          "label": "KDS 41 50 60 (2022-10-14)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2041%2050%2060",
+          "checkedUrl": "https://kcsc.sjxtech.kr/doc/KDS/415060",
+          "rawFile": "data/staging/standards/64713d5f911f7f18d3bb4aa1062d0669a45520569fdf027c4f4b5e512c75cc4d.html",
+          "sha256": "64713d5f911f7f18d3bb4aa1062d0669a45520569fdf027c4f4b5e512c75cc4d",
+          "date": "2022-10-14",
+          "asOf": "2026-09-19"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        21,
+        457,
+        1083,
+        839
+      ],
+      "pixelSha256": "c0065e5d14cc613422e5f6942c2d81d5285fb32fd578bf5718bd37a018f32f57"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        21,
+        906,
+        1083,
+        1290
+      ],
+      "pixelSha256": "bdfb8a8e59af34f555d95d79379a125664fc7cd933ac56066a82b315bb3da711"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        21,
+        1355,
+        1083,
+        2020
+      ],
+      "pixelSha256": "49fd036cfff65c1c345cf9fe8aec6e84a4b875e9d4bbce34ddaa20772456c5b5"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        21,
+        2197,
+        1083,
+        2908
+      ],
+      "pixelSha256": "b69035e0f1a7d4d21e81c2ff5660ff23b9cbee4e7a499bc74d3def74063ea439"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        604
+      ],
+      "pixelSha256": "7b0151b39cf04fb2a518945268b6a4d89c89c74b5eda2df5d112d66f18080853"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        1101,
+        906,
+        2160,
+        1290
+      ],
+      "pixelSha256": "289c3e7ba54f2d56901c1024b9eb54fe3f56687e8b36a1c2ea4028c80bcaf5b7"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        1101,
+        1355,
+        2160,
+        1795
+      ],
+      "pixelSha256": "c3d407988f764bf126ca2a08f7f7e6eb0726959cc83e7ee64636de1b22ce970b"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "pixels": [
+        1101,
+        2196,
+        2160,
+        2860
+      ],
+      "pixelSha256": "8e5137ac9de260862876ef2bb767a315d080676909e82306fb172c58d645bc79"
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        21,
+        141,
+        1083,
+        724
+      ],
+      "pixelSha256": "7731db8849ef72eb5cb41978a5e11b225daae44fd5746342aa4e63f4b088c9d2"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        21,
+        957,
+        1083,
+        1790
+      ],
+      "pixelSha256": "9222f6849f01e5ab02882eabb01a77c745d4a707f7e97a3bf39028930dda3598"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        21,
+        2143,
+        1083,
+        2471
+      ],
+      "pixelSha256": "d7f97727be1e9c48d76d776731a8ae312e8b2d0267e85c326688528b437a546f"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        1348
+      ],
+      "pixelSha256": "435337fd9307e21c83a169aa485df16710137f463a67361b99be4b36c2081474"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        1101,
+        1526,
+        2160,
+        2022
+      ],
+      "pixelSha256": "eb0d2e59858656c6062edcc846f6db1321f7c38d2a44d216eb6875e6ea92453d"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        1101,
+        2143,
+        2160,
+        2752
+      ],
+      "pixelSha256": "117718542b3fea288e2a9ba133169853422d13fec07bbcc6a8a8b20eb25ee1c5"
+    },
+    {
+      "number": 15,
+      "page": 3,
+      "pixels": [
+        21,
+        141,
+        1083,
+        942
+      ],
+      "pixelSha256": "e61cb3f5b593e6a8ad72f5e2409dd7a18849cc96d1235897b93eb87da2bff65f"
+    },
+    {
+      "number": 16,
+      "page": 3,
+      "pixels": [
+        21,
+        1289,
+        1083,
+        1905
+      ],
+      "pixelSha256": "80a6362232408f38b79aa4486fdf66ff1123e7172c15c37524f1a66d3bdb76ca"
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        21,
+        2390,
+        1083,
+        2999
+      ],
+      "pixelSha256": "b53362f3d05bb2f9960de66618f14b8ea4e00b57b05c206fcc5fb3a8d3aa9217"
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        1198
+      ],
+      "pixelSha256": "70b86826344fb598a38c2c455a69ff7518c6c9b9a46303ce7633b2c7ab345942"
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        1101,
+        1289,
+        2160,
+        2323
+      ],
+      "pixelSha256": "939f89000b7b14b569e08297a4895a0bf64159d97df98377c37cbe6a6c22b777"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        1101,
+        2390,
+        2160,
+        2947
+      ],
+      "pixelSha256": "2badb174dfc78310673ea46515416968657bc46cffd05ee6d540cd6b9c51e791"
+    },
+    {
+      "number": 21,
+      "page": 4,
+      "pixels": [
+        21,
+        141,
+        1083,
+        978
+      ],
+      "pixelSha256": "5e4901c8a7073d3366f60aad099a30999c7d7e318deb0a4e312ab4f268e8cc5a"
+    },
+    {
+      "number": 22,
+      "page": 4,
+      "pixels": [
+        21,
+        1105,
+        1083,
+        2123
+      ],
+      "pixelSha256": "21bb949769c3f1c471699bde6515abf0ddcec8907790081958d11ce7980f00ff"
+    },
+    {
+      "number": 23,
+      "page": 4,
+      "pixels": [
+        21,
+        2245,
+        1083,
+        2853
+      ],
+      "pixelSha256": "acbf0145d34575a7775e87d3619dffaa447b7d76c4c205c2210ff7e45aae53ca"
+    },
+    {
+      "number": 24,
+      "page": 4,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        1397
+      ],
+      "pixelSha256": "9f5d96bf677a1f6d87c39788234a2d465991837ded8e547f6dd38a52a51a2092"
+    },
+    {
+      "number": 25,
+      "page": 4,
+      "pixels": [
+        1101,
+        2245,
+        2160,
+        2685
+      ],
+      "pixelSha256": "2d4504ce4eb2f89d8b9fb34b3ea9dbb70ebc6b15d808ff43e66491d55a2fbc00"
+    }
+  ],
+  "pending": [],
+  "decisionFile": "data/originals/notices/d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117.html",
+  "decisionSha256": "d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117",
+  "attachmentsFile": "data/originals/notices/6a37fc6d7add9beffa706dce9fdc640632a9a88b40abc0157e8fc72c1cd8ea74.json",
+  "attachmentsSha256": "6a37fc6d7add9beffa706dce9fdc640632a9a88b40abc0157e8fc72c1cd8ea74",
+  "answerFile": "data/originals/notices/6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6.pdf",
+  "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+  "indexNote": "표와 수식이 있는 검색용 문장은 요약·선형화했다. 시험 원문은 각 문항의 이미지에 보존했다."
+}

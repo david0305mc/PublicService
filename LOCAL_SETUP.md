@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 국가직 7급 건축구조학 25문항 (2026-12-30)
+
+9월 19일 국가직 7급 2차 건축구조학 나책형 1~25번을 수록했다. 앱 `mobile-4c316a079ad72c80fe47`는 공식 9,032문항과 예제 36문항을 합쳐 9,068문항, 이미지 2,332개다. 기존 9,043문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --subject archstructure --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 건축계획학 25문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 건축계획학 나책형 1~25번을 수록했다. 앱 `mobile-81c4e96c8ade1a9e7f77`는 공식 9,007문항과 예제 36문항을 합쳐 9,043문항, 이미지 2,307개다. 기존 9,018문항의 채점 원장을 유지했다.
