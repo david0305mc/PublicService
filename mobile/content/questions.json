@@ -649588,6 +649588,2956 @@
       "publishReady": true,
       "answerPage": 1,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-01",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 임피던스 환산",
+      "prompt": "권수비 N₁/N₂=10인 이상변압기 2차에 5 Ω을 연결했다. 1차에서 본 등가저항(Ω)은?",
+      "options": [
+        "0.05",
+        "50",
+        "500",
+        "5,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/6e6fe73572623216d7359b82bd7d3dd5a0a180e6e6e8c63b9c98838f926bab70.webp",
+              "alt": "2026년 국가직 7급 전기기기 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.05"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "500"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/6e6fe73572623216d7359b82bd7d3dd5a0a180e6e6e8c63b9c98838f926bab70.webp",
+          "alt": "2026년 국가직 7급 전기기기 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "권수비 N₁/N₂=10인 이상변압기 2차에 5 Ω을 연결했다. 1차에서 본 등가저항(Ω)은?\n①0.05\n②50\n③500\n④5,000",
+      "answer": 2,
+      "explanation": "1차 전압은 2차의 10배이고 전류는 1/10이다. 전압을 전류로 나눈 저항은 100배가 된다.",
+      "choiceNotes": [
+        "2차 값을 100으로 나누면 환산 방향이 반대다.",
+        "권수비를 한 번만 곱하면 전류 변환을 놓친다.",
+        "5×10²=500 Ω이다.",
+        "권수비를 세 번 곱할 이유가 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-02",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류전동기의 속도 제어",
+      "prompt": "직류전동기의 속도제어법으로 옳지 않은 것은?",
+      "options": [
+        "비례추이법",
+        "계자제어법",
+        "저항제어법",
+        "전압제어법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/ac14a5f849321fc6820ff2a7739bb917c837f5c2cfa6bfdf845f0c00171f5e38.webp",
+              "alt": "2026년 국가직 7급 전기기기 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "비례추이법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "계자제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "저항제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "전압제어법"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/ac14a5f849321fc6820ff2a7739bb917c837f5c2cfa6bfdf845f0c00171f5e38.webp",
+          "alt": "2026년 국가직 7급 전기기기 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직류전동기의 속도제어법으로 옳지 않은 것은?\n①비례추이법\n②계자제어법\n③저항제어법\n④전압제어법",
+      "answer": 0,
+      "explanation": "직류전동기의 속도는 전기자 유효전압에 비례하고 계자자속에 반비례한다.",
+      "choiceNotes": [
+        "비례추이는 권선형 유도전동기의 2차 저항과 슬립 사이의 관계를 이용한다.",
+        "계자전류를 바꿔 자속을 조절하면 속도가 달라진다.",
+        "전기자 회로에 저항을 추가하면 저항 강하가 증가해 속도가 낮아진다.",
+        "전기자 인가전압을 바꾸면 유기전압과 속도도 바뀐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-03",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기 안정도",
+      "prompt": "동기기의 안정도 증진 방법은? ㄱ 단락비 증가, ㄴ 동기화력 감소, ㄷ 회전자 관성 증가, ㄹ 정상임피던스 증가 및 영상·역상임피던스 감소",
+      "options": [
+        "ㄱ, ㄷ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/59b99f71acadb8ab2a573120e2934f3a94f5004c5fe0303cf14db9cc626aad73.webp",
+              "alt": "2026년 국가직 7급 전기기기 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/59b99f71acadb8ab2a573120e2934f3a94f5004c5fe0303cf14db9cc626aad73.webp",
+          "alt": "2026년 국가직 7급 전기기기 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "동기기의 안정도 증진 방법은? ㄱ 단락비 증가, ㄴ 동기화력 감소, ㄷ 회전자 관성 증가, ㄹ 정상임피던스 증가 및 영상·역상임피던스 감소\n①ㄱ, ㄷ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄴ, ㄹ",
+      "answer": 0,
+      "explanation": "단락비가 크면 동기리액턴스가 작아져 전달전력 한계가 높아진다. 관성이 크면 같은 외란에서 회전자 각속도가 더 천천히 변한다.",
+      "choiceNotes": [
+        "ㄱ은 전력 전달 여유를 키우고 ㄷ은 과도한 각도 변화를 억제한다.",
+        "ㄹ처럼 정상임피던스를 키우면 정상분 전력 전달에 불리하다.",
+        "ㄴ은 각도 편차를 되돌리는 힘을 약화한다.",
+        "동기화력 감소와 정상임피던스 증가는 모두 불리하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-04",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "권수비와 전압비",
+      "prompt": "이상변압기에서 1차 30 A, 2차 90 A이며 1차 전압은 3,000 V이다. 권수비와 2차 유기전압은?",
+      "options": [
+        "1/3, 1,000 V",
+        "1/3, 9,000 V",
+        "3, 1,000 V",
+        "3, 9,000 V"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/ccdf145ce917f4de1f1f1cffed220a215f204680c278e9d58f24eda96fbbf86a.webp",
+              "alt": "2026년 국가직 7급 전기기기 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/3, 1,000 V"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/3, 9,000 V"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 1,000 V"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 9,000 V"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/ccdf145ce917f4de1f1f1cffed220a215f204680c278e9d58f24eda96fbbf86a.webp",
+          "alt": "2026년 국가직 7급 전기기기 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이상변압기에서 1차 30 A, 2차 90 A이며 1차 전압은 3,000 V이다. 권수비와 2차 유기전압은?\n①1/3, 1,000 V\n②1/3, 9,000 V\n③3, 1,000 V\n④3, 9,000 V",
+      "answer": 2,
+      "explanation": "권수비는 전압비와 같고 전류비의 역수다. 90/30=3이고 3,000/3=1,000 V이다.",
+      "choiceNotes": [
+        "전압은 맞지만 전류비를 그대로 권수비로 두었다.",
+        "전압과 권수비가 모두 주어진 전류 관계와 반대다.",
+        "권수비 3에서 전압은 1/3로 낮아져 양쪽 모두 90 kVA다.",
+        "전류가 세 배인데 전압까지 세 배면 전력 보존에 어긋난다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-05",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도발전기의 여자",
+      "prompt": "유도발전기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "공극이 크고 역률은 동기기에 비해 좋다.",
+        "유도발전기는 여자기로서 동기발전기가 필요하다.",
+        "농형 회전자를 사용할 수 있어서 구조가 간단하고 가격이 싸다.",
+        "선로에 단락이 생기면 여자가 없어지므로 동기발전기에 비해 단락전류가 적다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/b90d355ccfb199f49b9d69e6735247502341a5327706652f5223710d0e9ad563.webp",
+              "alt": "2026년 국가직 7급 전기기기 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "공극이 크고 역률은 동기기에 비해 좋다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "유도발전기는 여자기로서 동기발전기가 필요하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "농형 회전자를 사용할 수 있어서 구조가 간단하고 가격이 싸다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "선로에 단락이 생기면 여자가 없어지므로 동기발전기에 비해 단락전류가 적다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/b90d355ccfb199f49b9d69e6735247502341a5327706652f5223710d0e9ad563.webp",
+          "alt": "2026년 국가직 7급 전기기기 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유도발전기에 대한 설명으로 옳지 않은 것은?\n①공극이 크고 역률은 동기기에 비해 좋다.\n②유도발전기는 여자기로서 동기발전기가 필요하다.\n③농형 회전자를 사용할 수 있어서 구조가 간단하고 가격이 싸다.\n④선로에 단락이 생기면 여자가 없어지므로 동기발전기에 비해 단락전류가 적다.",
+      "answer": 0,
+      "explanation": "유도기는 공극을 작게 만들어 여자전류를 줄이며 계통 등에서 자화에 필요한 무효전력을 받아야 한다.",
+      "choiceNotes": [
+        "큰 공극은 자화에 불리하다. 여자 조절이 가능한 동기기보다 역률이 좋다는 설명도 맞지 않는다.",
+        "통상적인 계통 연계에서는 동기발전기가 있는 계통에서 무효전력을 받는다. 독립 운전에는 별도 콘덴서 여자 방식도 있다.",
+        "농형 회전자는 별도의 회전자 여자 접점이 없어 구조가 간단하다.",
+        "계통 전압이 떨어지면 자속도 감쇠해 지속적인 단락전류 공급이 어렵다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-06",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 무부하 시험",
+      "prompt": "변압기 무부하시험으로부터 계산할 수 없는 것은?",
+      "options": [
+        "철손",
+        "동손",
+        "여자전류",
+        "여자 어드미턴스"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/6c6cf78b5ca705f98f0a43d7f342a4486231853b726757946f5c1eb6b6b784e6.webp",
+              "alt": "2026년 국가직 7급 전기기기 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "철손"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "동손"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "여자전류"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "여자 어드미턴스"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/6c6cf78b5ca705f98f0a43d7f342a4486231853b726757946f5c1eb6b6b784e6.webp",
+          "alt": "2026년 국가직 7급 전기기기 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "변압기 무부하시험으로부터 계산할 수 없는 것은?\n①철손\n②동손\n③여자전류\n④여자 어드미턴스",
+      "answer": 1,
+      "explanation": "2차가 열린 상태에서는 1차 전류가 작다. 입력전압·전류·전력으로 철손과 여자 회로 성분을 구한다.",
+      "choiceNotes": [
+        "작은 무부하 동손을 무시하면 전력계가 철손을 나타낸다.",
+        "정격 부하 동손은 보통 단락시험으로 구하며 무부하 측정만으로 분리할 수 없다.",
+        "무부하 상태의 입력전류에서 여자전류를 얻는다.",
+        "여자전류를 인가전압으로 나누면 여자 어드미턴스의 크기를 구할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-07",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기전동기 V곡선",
+      "prompt": "일정 출력으로 역률 1에서 운전하는 동기전동기의 전압과 부하를 유지하고 계자전류를 증가시킬 때 역률과 전기자 전류의 변화는?",
+      "options": [
+        "지상, 감소",
+        "지상, 증가",
+        "진상, 감소",
+        "진상, 증가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/c8ea1d23a97ea3f5c0a8046ed8d8eafb3719f295f709a1ae0a91181ca20e443c.webp",
+              "alt": "2026년 국가직 7급 전기기기 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "지상, 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지상, 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "진상, 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "진상, 증가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/c8ea1d23a97ea3f5c0a8046ed8d8eafb3719f295f709a1ae0a91181ca20e443c.webp",
+          "alt": "2026년 국가직 7급 전기기기 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "일정 출력으로 역률 1에서 운전하는 동기전동기의 전압과 부하를 유지하고 계자전류를 증가시킬 때 역률과 전기자 전류의 변화는?\n①지상, 감소\n②지상, 증가\n③진상, 감소\n④진상, 증가",
+      "answer": 3,
+      "explanation": "단자전압과 출력이 일정하면 역률 1일 때 전기자 전류가 최소다. 여자를 더 하면 진상 무효전류가 더해진다.",
+      "choiceNotes": [
+        "과여자 방향과 전류 변화가 모두 반대다.",
+        "전류는 커지지만 지상 운전은 부족여자 쪽이다.",
+        "진상이 되더라도 이미 최소인 전류가 더 작아질 수 없다.",
+        "과여자에서 진상 역률이 되고 전류 크기가 증가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-08",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "전파 정류의 맥동",
+      "prompt": "단상 전파 정류회로의 부하 전압이 200 [V]이고 맥동률이 50 [%]일 때, 교류분 전압[V]은?",
+      "options": [
+        "90",
+        "100",
+        "117",
+        "135"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/716deaebc6be278128c6251efb3abd1c583e2bbec49d72d9c374d0ba86a5908e.webp",
+              "alt": "2026년 국가직 7급 전기기기 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "90"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "117"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "135"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/716deaebc6be278128c6251efb3abd1c583e2bbec49d72d9c374d0ba86a5908e.webp",
+          "alt": "2026년 국가직 7급 전기기기 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단상 전파 정류회로의 부하 전압이 200 [V]이고 맥동률이 50 [%]일 때, 교류분 전압[V]은?\n①90\n②100\n③117\n④135",
+      "answer": 1,
+      "explanation": "음의 반주기도 양의 방향으로 뒤집히므로 교류 한 주기에 두 번 같은 출력 파형이 나타난다.",
+      "choiceNotes": [
+        "전압 크기를 이용해 맥동 횟수를 구하지 않는다.",
+        "2×50=100 Hz이다.",
+        "117 Hz가 되려면 입력 주파수부터 58.5 Hz여야 한다.",
+        "입력 50 Hz의 두 배와 일치하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-09",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "전력용 반도체",
+      "prompt": "전력용 반도체에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "GTO는 게이트 회로에 의하여 턴온과 턴오프를 제어할 수 있는 소자이다.",
+        "TRIAC은 2개의 SCR을 역병렬로 연결하고 1개의 게이트 단자로 구성된 소자이다.",
+        "다이오드(Diode)는 애노드(Anode)에서 캐소드(Cathode)로 전류가 한 방향으로만 흐르는 반도체 소자이다.",
+        "SCR은 정류기능을 갖는 양방향성 3단자 소자이며, 일단 도통 상태가 되면 게이트 신호로 턴온과 턴오프 제어가 가능하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/fa99f5e0d33dcaf83911e24e325e3b501a7f68058ef566c699250b1a3871479b.webp",
+              "alt": "2026년 국가직 7급 전기기기 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "GTO는 게이트 회로에 의하여 턴온과 턴오프를 제어할 수 있는 소자이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "TRIAC은 2개의 SCR을 역병렬로 연결하고 1개의 게이트 단자로 구성된 소자이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "다이오드(Diode)는 애노드(Anode)에서 캐소드(Cathode)로 전류가 한 방향으로만 흐르는 반도체 소자이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SCR은 정류기능을 갖는 양방향성 3단자 소자이며, 일단 도통 상태가 되면 게이트 신호로 턴온과 턴오프 제어가 가능하다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/fa99f5e0d33dcaf83911e24e325e3b501a7f68058ef566c699250b1a3871479b.webp",
+          "alt": "2026년 국가직 7급 전기기기 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "전력용 반도체에 대한 설명으로 옳지 않은 것은?\n①GTO는 게이트 회로에 의하여 턴온과 턴오프를 제어할 수 있는 소자이다.\n②TRIAC은 2개의 SCR을 역병렬로 연결하고 1개의 게이트 단자로 구성된 소자이다.\n③다이오드(Diode)는 애노드(Anode)에서 캐소드(Cathode)로 전류가 한 방향으로만 흐르는 반도체 소자이다.\n④SCR은 정류기능을 갖는 양방향성 3단자 소자이며, 일단 도통 상태가 되면 게이트 신호로 턴온과 턴오프 제어가 가능하다.",
+      "answer": 3,
+      "explanation": "일반 SCR은 한 방향으로 도통한다. 게이트로 켠 다음 전류가 유지전류보다 낮아져야 꺼진다.",
+      "choiceNotes": [
+        "GTO는 게이트 전류로 턴오프까지 가능하다.",
+        "트라이액은 역병렬 SCR 두 개를 공통 게이트로 제어하는 등가 구조다.",
+        "다이오드의 정상 순방향 전류는 애노드에서 캐소드로 흐른다.",
+        "양방향이라는 설명과 게이트로 끌 수 있다는 설명이 모두 일반 SCR과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-10",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "단중 중권",
+      "prompt": "직류발전기 단중 중권에 해당하는 것은? ㄱ 병렬회로 수 2, ㄴ 브러시 수와 극수 동일, ㄷ 균압선 필요, ㄹ 소전류 고전압",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/9492aef5a69a2df66100d39c07ac03635cc54a1bd588102bb11c920f861e122b.webp",
+              "alt": "2026년 국가직 7급 전기기기 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/9492aef5a69a2df66100d39c07ac03635cc54a1bd588102bb11c920f861e122b.webp",
+          "alt": "2026년 국가직 7급 전기기기 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직류발전기 단중 중권에 해당하는 것은? ㄱ 병렬회로 수 2, ㄴ 브러시 수와 극수 동일, ㄷ 균압선 필요, ㄹ 소전류 고전압\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄷ, ㄹ",
+      "answer": 2,
+      "explanation": "단중 중권의 병렬 경로 수는 극수와 같다. 각 극의 자속 불균형이 순환전류를 만들 수 있어 균압선을 둔다.",
+      "choiceNotes": [
+        "ㄱ의 고정된 두 경로는 단중 파권의 특성이다.",
+        "ㄱ과 ㄹ은 병렬 경로가 적은 파권의 특성이다.",
+        "극수만큼 브러시를 배치하고 균압선으로 전위 불균형을 완화하므로 ㄴ과 ㄷ이다.",
+        "ㄷ은 맞지만 병렬 경로가 많은 중권은 대전류 저전압에 알맞다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-11",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "권선형 전동기의 기동 저항",
+      "prompt": "슬립 3 [%]인 권선형 유도전동기에 기동 시 전부하 토크와 같은 토크로 기동하기 위해 추가되는 외부저항은 회전자 저항의 몇 배인가? (단, 소수점은 첫째 자리까지 계산한다)",
+      "options": [
+        "2.3",
+        "8.1",
+        "16.2",
+        "32.3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/e5dbde7a273f8b87b760f365a521fbc45abe6eb2612094fe95347f53c878595c.webp",
+              "alt": "2026년 국가직 7급 전기기기 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8.1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "16.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "32.3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/e5dbde7a273f8b87b760f365a521fbc45abe6eb2612094fe95347f53c878595c.webp",
+          "alt": "2026년 국가직 7급 전기기기 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "슬립 3 [%]인 권선형 유도전동기에 기동 시 전부하 토크와 같은 토크로 기동하기 위해 추가되는 외부저항은 회전자 저항의 몇 배인가? (단, 소수점은 첫째 자리까지 계산한다)\n①2.3\n②8.1\n③16.2\n④32.3",
+      "answer": 3,
+      "explanation": "토크의 비례추이에 따라 기존 슬립 0.03에서의 토크를 슬립 1에서 얻으려면 전체 저항을 1/0.03배로 한다.",
+      "choiceNotes": [
+        "총저항이 3.3배에 불과해 필요한 비에 못 미친다.",
+        "외부 저항이 8.1배이면 총저항은 9.1배에 그친다.",
+        "16.2배를 넣어도 총저항이 약 17배뿐이다.",
+        "자체 저항 한 단위를 빼면 1/0.03−1≒32.3배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-12",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기의 속도 제어",
+      "prompt": "3상 유도전동기의 속도제어법에 대한 설명으로 옳은 것은?",
+      "options": [
+        "크레머 방식은 주파수제어법의 한 종류이다.",
+        "워드레오나드 방식은 저항제어법의 한 종류이다.",
+        "극수 변환법은 권선형 유도전동기에 주로 사용된다.",
+        "2차 여자법은 슬립 주파수를 갖는 전압을 회전자에 인가한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/69fafb6cb5edac64df682e60d6a30f47cbbe210d2776e5edc781065f4f7a0658.webp",
+              "alt": "2026년 국가직 7급 전기기기 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "크레머 방식은 주파수제어법의 한 종류이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "워드레오나드 방식은 저항제어법의 한 종류이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "극수 변환법은 권선형 유도전동기에 주로 사용된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2차 여자법은 슬립 주파수를 갖는 전압을 회전자에 인가한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/69fafb6cb5edac64df682e60d6a30f47cbbe210d2776e5edc781065f4f7a0658.webp",
+          "alt": "2026년 국가직 7급 전기기기 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "3상 유도전동기의 속도제어법에 대한 설명으로 옳은 것은?\n①크레머 방식은 주파수제어법의 한 종류이다.\n②워드레오나드 방식은 저항제어법의 한 종류이다.\n③극수 변환법은 권선형 유도전동기에 주로 사용된다.\n④2차 여자법은 슬립 주파수를 갖는 전압을 회전자에 인가한다.",
+      "answer": 3,
+      "explanation": "회전자가 보는 전원 주파수는 슬립과 고정자 주파수의 곱이다. 2차 여자법은 이 주파수의 전압을 외부에서 준다.",
+      "choiceNotes": [
+        "크레머 방식은 회전자 슬립 전력을 회수하는 방식이다.",
+        "워드 레오나드 방식은 발전기의 출력전압을 조정하는 방식이다.",
+        "극수 전환에는 회전자 극수가 자동으로 따라가는 농형이 적합하다.",
+        "슬립 주파수로 회전자에 전압을 주입하면 토크와 운전 속도를 조절할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-13",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 용량",
+      "prompt": "단상 13,200/6,600 [V]인 이상변압기 1차 측에 13,200 [V]를 가압하고 2차 측에 저항 부하를 접속하였을 때, 1차에 4 [A]의 전류가 흘렀다. 2차 측의 용량[kVA]은?",
+      "options": [
+        "3.3",
+        "26.4",
+        "52.8",
+        "105.6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/1e4b50f52231ce694b7487bcdeed4e2d138a231b6eba262f8943bd3ae23cb0da.webp",
+              "alt": "2026년 국가직 7급 전기기기 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "3.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "26.4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "52.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "105.6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/1e4b50f52231ce694b7487bcdeed4e2d138a231b6eba262f8943bd3ae23cb0da.webp",
+          "alt": "2026년 국가직 7급 전기기기 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단상 13,200/6,600 [V]인 이상변압기 1차 측에 13,200 [V]를 가압하고 2차 측에 저항 부하를 접속하였을 때, 1차에 4 [A]의 전류가 흘렀다. 2차 측의 용량[kVA]은?\n①3.3\n②26.4\n③52.8\n④105.6",
+      "answer": 2,
+      "explanation": "손실이 없으므로 1차와 2차의 피상전력이 같다. 입력에서 바로 계산할 수 있다.",
+      "choiceNotes": [
+        "2차 전압에 0.5 A를 곱한 값으로 주어진 전류와 맞지 않는다.",
+        "2차 전압과 1차 전류를 곱해 서로 다른 측을 섞었다.",
+        "13,200×4=52,800 VA이며 2차에서도 6,600×8로 같다.",
+        "2차 전류 8 A에 1차 전압을 곱해 두 배로 잡았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-14",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기 제동",
+      "prompt": "3상 유도전동기의 제동법에 대한 설명으로 옳은 것은?",
+      "options": [
+        "슬립이 1보다 크면 유도발전기로서 동작한다.",
+        "발전제동은 고정자측의 직류전압을 제거할 때 발생한다.",
+        "입력전원의 3선 중 2선의 접속을 바꾸면 플러깅(plugging)이 발생한다.",
+        "역상제동은 회전자가 외력에 의해 동기속도 이상으로 회전할 때 발생한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/a47b0681a691365857b81d535d13d29f0cde2c3d25a74f4c48f0407546201ec8.webp",
+              "alt": "2026년 국가직 7급 전기기기 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "슬립이 1보다 크면 유도발전기로서 동작한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "발전제동은 고정자측의 직류전압을 제거할 때 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "입력전원의 3선 중 2선의 접속을 바꾸면 플러깅(plugging)이 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "역상제동은 회전자가 외력에 의해 동기속도 이상으로 회전할 때 발생한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/a47b0681a691365857b81d535d13d29f0cde2c3d25a74f4c48f0407546201ec8.webp",
+          "alt": "2026년 국가직 7급 전기기기 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "3상 유도전동기의 제동법에 대한 설명으로 옳은 것은?\n①슬립이 1보다 크면 유도발전기로서 동작한다.\n②발전제동은 고정자측의 직류전압을 제거할 때 발생한다.\n③입력전원의 3선 중 2선의 접속을 바꾸면 플러깅(plugging)이 발생한다.\n④역상제동은 회전자가 외력에 의해 동기속도 이상으로 회전할 때 발생한다.",
+      "answer": 2,
+      "explanation": "세 선 중 두 선을 바꾸면 상순서가 뒤집혀 회전자계가 반전된다. 아직 돌고 있는 회전자에는 역방향 토크가 걸린다.",
+      "choiceNotes": [
+        "발전 운전은 회전자가 회전자계를 앞서는 음의 슬립에서 일어난다.",
+        "직류를 고정자에 가하는 직류 제동과 직류전원을 제거하는 것은 다르다.",
+        "회전자계 방향을 반전시키는 역상제동을 플러깅이라고 한다.",
+        "외력이 회전자를 동기속도보다 빠르게 돌리면 회생제동 영역에 들어간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-15",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "타여자 직류발전기",
+      "prompt": "전기자저항이 0.2 [Ω]인 타여자 직류발전기가 있다. 부하전류 20 [A]에서 단자전압은 246 [V]이다. 부하전류가 50 [A]로 증가할 때, 단자전압[V]은? (단, 계자자속은 일정하며, 전기자반작용 및 브러시 접촉에 의한 전압강하는 무시한다)",
+      "options": [
+        "236",
+        "240",
+        "244",
+        "250"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/8d41c6256b1b8016e24e56cd4c8406ac02c994f148094d55179b5069bf40f118.webp",
+              "alt": "2026년 국가직 7급 전기기기 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "236"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "240"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "244"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "250"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/8d41c6256b1b8016e24e56cd4c8406ac02c994f148094d55179b5069bf40f118.webp",
+          "alt": "2026년 국가직 7급 전기기기 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "전기자저항이 0.2 [Ω]인 타여자 직류발전기가 있다. 부하전류 20 [A]에서 단자전압은 246 [V]이다. 부하전류가 50 [A]로 증가할 때, 단자전압[V]은? (단, 계자자속은 일정하며, 전기자반작용 및 브러시 접촉에 의한 전압강하는 무시한다)\n①236\n②240\n③244\n④250",
+      "answer": 1,
+      "explanation": "일정한 속도와 계자 조건에서 유기전압은 246+20×0.2=250 V다. 전기자 전류가 늘면 저항 강하가 커진다.",
+      "choiceNotes": [
+        "기존 단자전압에서 새 전압강하 전부를 다시 빼면 기존 강하까지 중복된다.",
+        "250−50×0.2=240 V이다.",
+        "전류 증가량이 30 A이므로 단자전압은 2 V보다 더 떨어진다.",
+        "250 V는 부하 시 저항 강하를 빼기 전의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-16",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "복권발전기 외부 특성",
+      "prompt": "그림의 직류복권발전기 단자전압과 부하전류 곡선 (가)~(라)의 순서는?",
+      "options": [
+        "과복권, 평복권, 부족복권, 차동복권",
+        "과복권, 부족복권, 평복권, 차동복권",
+        "차동복권, 평복권, 부족복권, 과복권",
+        "차동복권, 부족복권, 평복권, 과복권"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/8efc58b511e7000d1c57eec2ce751f0a5b83cff9626c5ae37b7df552f594188e.webp",
+              "alt": "2026년 국가직 7급 전기기기 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "과복권, 평복권, 부족복권, 차동복권"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "과복권, 부족복권, 평복권, 차동복권"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "차동복권, 평복권, 부족복권, 과복권"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "차동복권, 부족복권, 평복권, 과복권"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/8efc58b511e7000d1c57eec2ce751f0a5b83cff9626c5ae37b7df552f594188e.webp",
+          "alt": "2026년 국가직 7급 전기기기 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 직류복권발전기 단자전압과 부하전류 곡선 (가)~(라)의 순서는?\n①과복권, 평복권, 부족복권, 차동복권\n②과복권, 부족복권, 평복권, 차동복권\n③차동복권, 평복권, 부족복권, 과복권\n④차동복권, 부족복권, 평복권, 과복권",
+      "answer": 0,
+      "explanation": "정격 부하전류에서 무부하전압과 비교한다. 전압이 더 높으면 과복권, 같으면 평복권, 조금 낮으면 부족복권이다.",
+      "choiceNotes": [
+        "가장 급하게 전압이 내려가는 (라)는 직권계자가 분권계자를 약화하는 차동복권이다.",
+        "(나)는 정격점에서 무부하전압과 같고 (다)는 낮으므로 두 이름이 서로 바뀌었다.",
+        "(가)의 전압은 올라가므로 계자가 서로 상쇄되는 차동복권이 아니다.",
+        "(라)의 급격한 전압 하강은 과복권과 반대이며 중간 두 선도 뒤바뀌었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-17",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기발전기 병렬 운전",
+      "prompt": "동기발전기 2대의 병렬운전에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "기전력의 위상이 다른 경우 동기화 전류가 흐른다.",
+        "기전력의 크기가 다른 경우 무효순환 전류가 흐른다.",
+        "기전력의 파형이 다른 경우 고조파 무효순환 전류가 흐른다.",
+        "기전력의 주파수가 다른 경우 무효순환 전류가 흐른다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/c204e45ae10f602a4567d8436b7af9f783dd6e6a9c9c52d311293730af063248.webp",
+              "alt": "2026년 국가직 7급 전기기기 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "기전력의 위상이 다른 경우 동기화 전류가 흐른다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기전력의 크기가 다른 경우 무효순환 전류가 흐른다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기전력의 파형이 다른 경우 고조파 무효순환 전류가 흐른다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기전력의 주파수가 다른 경우 무효순환 전류가 흐른다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/c204e45ae10f602a4567d8436b7af9f783dd6e6a9c9c52d311293730af063248.webp",
+          "alt": "2026년 국가직 7급 전기기기 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "동기발전기 2대의 병렬운전에 대한 설명으로 옳지 않은 것은?\n①기전력의 위상이 다른 경우 동기화 전류가 흐른다.\n②기전력의 크기가 다른 경우 무효순환 전류가 흐른다.\n③기전력의 파형이 다른 경우 고조파 무효순환 전류가 흐른다.\n④기전력의 주파수가 다른 경우 무효순환 전류가 흐른다.",
+      "answer": 3,
+      "explanation": "주파수가 다르면 위상차가 계속 변해 두 기기 사이에 동기화를 위한 유효전력 교환이 일어난다.",
+      "choiceNotes": [
+        "위상 편차가 생기면 두 기기를 같은 위상 쪽으로 당기는 전류가 흐른다.",
+        "기전력 크기의 차는 리액턴스를 통해 주로 무효순환 전류를 일으킨다.",
+        "파형의 차이는 고조파 전압차를 만들어 고조파 순환전류가 흐를 수 있다.",
+        "주파수 불일치의 특징을 전압 크기 차이에서 생기는 무효순환 전류와 혼동했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-18",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "역률 보상",
+      "prompt": "부하 280 kW, 지상 역률 0.8에 35 kW 동기전동기를 병렬 연결해 합성 지상 역률 0.9를 얻을 때 진상 무효전력(kVAR)은? √0.19=0.44",
+      "options": [
+        "56",
+        "154",
+        "210",
+        "245"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/c6b34b4716e36bdabb6ed2db0ae572a2c4231486e83e48a33e2595f0fe4f8343.webp",
+              "alt": "2026년 국가직 7급 전기기기 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "56"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "154"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "210"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "245"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/c6b34b4716e36bdabb6ed2db0ae572a2c4231486e83e48a33e2595f0fe4f8343.webp",
+          "alt": "2026년 국가직 7급 전기기기 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "부하 280 kW, 지상 역률 0.8에 35 kW 동기전동기를 병렬 연결해 합성 지상 역률 0.9를 얻을 때 진상 무효전력(kVAR)은? √0.19=0.44\n①56\n②154\n③210\n④245",
+      "answer": 0,
+      "explanation": "기존 무효전력은 280×0.6/0.8=210 kvar다. 합성 유효전력은 315 kW이고 목표 무효전력은 315×0.44/0.9=154 kvar다.",
+      "choiceNotes": [
+        "필요한 진상분은 210−154=56 kvar다.",
+        "154는 보상 후에도 계통에서 받는 지상 무효전력이다.",
+        "210은 보상 전의 지상 무효전력이다.",
+        "기존 무효전력에 전동기 유효전력을 그대로 더할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-19",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "승압 컨버터",
+      "prompt": "그림의 이상적인 승압 DC–DC 컨버터에서 입력 E=80 V, 출력 Vₒ=200 V일 때 듀티비는?",
+      "options": [
+        "2/5",
+        "1/2",
+        "3/5",
+        "5/7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/44845ff408458280fa166d4c9936bcad84b1b672d45db8b957a67c5c7ebb5c93.webp",
+              "alt": "2026년 국가직 7급 전기기기 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3/5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5/7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/44845ff408458280fa166d4c9936bcad84b1b672d45db8b957a67c5c7ebb5c93.webp",
+          "alt": "2026년 국가직 7급 전기기기 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 이상적인 승압 DC–DC 컨버터에서 입력 E=80 V, 출력 Vₒ=200 V일 때 듀티비는?\n①2/5\n②1/2\n③3/5\n④5/7",
+      "answer": 2,
+      "explanation": "인덕터의 한 주기 평균 전압은 0이다. 80D+(80−200)(1−D)=0을 푼다.",
+      "choiceNotes": [
+        "입출력 전압비 2/5는 스위치가 꺼진 시간의 비다.",
+        "듀티비 1/2에서는 출력이 160 V에 그친다.",
+        "D=1−80/200=3/5이다.",
+        "듀티비 5/7이면 280 V가 되어 목표보다 높다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-20",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "브러시리스 직류전동기",
+      "prompt": "Y－결선된 3상 2극 브러시리스 직류전동기에 대한 설명으로 옳은 것은?",
+      "options": [
+        "토크는 전류의 제곱에 비례한다.",
+        "계자자속이 회전할 때 전기자 권선에 정현파 기전력을 유기한다.",
+        "PMSM과 같은 형태로 비중첩형 집중권이나 분수홈 집중권 방식을 그대로 적용할 수 있다.",
+        "3상 인버터를 사용하여 회전자가 60 ° 간격을 지날 때마다 3개의 상 모두에 전류를 흘려 구동한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/3cfbcfb5ed4100b98de741508080e77dccee0303ab080c9843c440c17aacddd2.webp",
+              "alt": "2026년 국가직 7급 전기기기 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "토크는 전류의 제곱에 비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "계자자속이 회전할 때 전기자 권선에 정현파 기전력을 유기한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "PMSM과 같은 형태로 비중첩형 집중권이나 분수홈 집중권 방식을 그대로 적용할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3상 인버터를 사용하여 회전자가 60 ° 간격을 지날 때마다 3개의 상 모두에 전류를 흘려 구동한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/3cfbcfb5ed4100b98de741508080e77dccee0303ab080c9843c440c17aacddd2.webp",
+          "alt": "2026년 국가직 7급 전기기기 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "Y－결선된 3상 2극 브러시리스 직류전동기에 대한 설명으로 옳은 것은?\n①토크는 전류의 제곱에 비례한다.\n②계자자속이 회전할 때 전기자 권선에 정현파 기전력을 유기한다.\n③PMSM과 같은 형태로 비중첩형 집중권이나 분수홈 집중권 방식을 그대로 적용할 수 있다.\n④3상 인버터를 사용하여 회전자가 60 ° 간격을 지날 때마다 3개의 상 모두에 전류를 흘려 구동한다.",
+      "answer": 2,
+      "explanation": "영구자석 회전자와 전기자 권선이 있는 고정자를 쓴다. 전자식 정류와 권선의 배치 방식은 별개다.",
+      "choiceNotes": [
+        "자속이 일정하면 발생 토크는 전류에 대체로 비례한다.",
+        "통상적인 BLDC의 역기전력은 사다리꼴이며 정현파 구동형과 구별한다.",
+        "비중첩 집중권이나 분수 슬롯 집중권을 영구자석 동기기와 마찬가지로 쓸 수 있다.",
+        "대표적인 120° 통전에서는 두 상이 도통하고 60°마다 통전 조합이 바뀐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-21",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기전동기 토크",
+      "prompt": "2,400 rpm, 상전압 400 V, 동기리액턴스 0.5 Ω, 상 유기전압 300 V, 부하각 30°인 3상 원통형 동기전동기의 토크(N·m)는? 전기자저항과 기계손실 무시.",
+      "options": [
+        "1,500/π",
+        "4,500/π",
+        "4,500√3/π",
+        "9,000/π"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/155727350b0b9ccc3fe42f9c0f50535d17f06b3ef457ea22a5d49f3454679390.webp",
+              "alt": "2026년 국가직 7급 전기기기 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1,500/π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4,500/π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4,500√3/π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9,000/π"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/155727350b0b9ccc3fe42f9c0f50535d17f06b3ef457ea22a5d49f3454679390.webp",
+          "alt": "2026년 국가직 7급 전기기기 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "2,400 rpm, 상전압 400 V, 동기리액턴스 0.5 Ω, 상 유기전압 300 V, 부하각 30°인 3상 원통형 동기전동기의 토크(N·m)는? 전기자저항과 기계손실 무시.\n①1,500/π\n②4,500/π\n③4,500√3/π\n④9,000/π",
+      "answer": 1,
+      "explanation": "상전압 기준으로 전력은 3×400×300×sin30°/0.5=360,000 W다. 기계 각속도는 2π×2,400/60=80π rad/s다.",
+      "choiceNotes": [
+        "한 상의 전력만 사용하면 실제 토크의 1/3이 된다.",
+        "전력을 각속도로 나누면 4,500/π N·m다.",
+        "이미 상전압이 주어져 선간전압 변환 계수 √3을 붙이지 않는다.",
+        "부하각의 사인값 1/2을 빼면 두 배로 계산된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-22",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "회전자 리액턴스",
+      "prompt": "60 Hz, 슬립 1에서 2차 저항 3 Ω, 리액턴스 6 Ω인 3상 4극 유도전동기. 50 Hz, 슬립 0.8에서 2차 유도기전력 40 V일 때 전류(A)는?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/6e05f579013cd5e668b2426de605e732b73a483886ceea062ebc32e9405ac5e9.webp",
+              "alt": "2026년 국가직 7급 전기기기 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/6e05f579013cd5e668b2426de605e732b73a483886ceea062ebc32e9405ac5e9.webp",
+          "alt": "2026년 국가직 7급 전기기기 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "60 Hz, 슬립 1에서 2차 저항 3 Ω, 리액턴스 6 Ω인 3상 4극 유도전동기. 50 Hz, 슬립 0.8에서 2차 유도기전력 40 V일 때 전류(A)는?\n①6\n②8\n③10\n④12",
+      "answer": 1,
+      "explanation": "회전자 주파수가 60 Hz에서 0.8×50=40 Hz로 낮아진다. 리액턴스도 비례해 4 Ω이 된다.",
+      "choiceNotes": [
+        "기존 6 Ω을 그대로 사용하면 주파수 변화를 놓친다.",
+        "임피던스 크기는 √(3²+4²)=5 Ω이므로 40/5=8 A다.",
+        "리액턴스 4 Ω만 사용하면 저항이 빠진다.",
+        "12 A가 되려면 임피던스가 약 3.33 Ω이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-23",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전압조정기",
+      "prompt": "유도전압조정기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "단상 유도전압조정기는 단락권선이 필요 없다.",
+        "단상 유도전압조정기는 교번자계를 이용한다.",
+        "3상 유도전압조정기는 회전자계를 이용한다.",
+        "3상 유도전압조정기는 입력전압과 출력전압 간 위상차가 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/b764b111f186a83d2f30c4654b2027906167c48be391620e6b938839742baf25.webp",
+              "alt": "2026년 국가직 7급 전기기기 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "단상 유도전압조정기는 단락권선이 필요 없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "단상 유도전압조정기는 교번자계를 이용한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3상 유도전압조정기는 회전자계를 이용한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3상 유도전압조정기는 입력전압과 출력전압 간 위상차가 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/b764b111f186a83d2f30c4654b2027906167c48be391620e6b938839742baf25.webp",
+          "alt": "2026년 국가직 7급 전기기기 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유도전압조정기에 대한 설명으로 옳지 않은 것은?\n①단상 유도전압조정기는 단락권선이 필요 없다.\n②단상 유도전압조정기는 교번자계를 이용한다.\n③3상 유도전압조정기는 회전자계를 이용한다.\n④3상 유도전압조정기는 입력전압과 출력전압 간 위상차가 있다.",
+      "answer": 0,
+      "explanation": "단상형은 직교축의 누설자속에 따른 리액턴스 전압강하를 줄이기 위해 단락권선을 둔다.",
+      "choiceNotes": [
+        "단상형에서 단락권선이 필요 없다는 설명이 틀렸다.",
+        "단상 교류 여자에 의해 교번자계가 만들어진다.",
+        "대칭 3상 여자는 회전자계를 만든다.",
+        "일반적인 3상 단일형은 주입 전압의 위상을 바꾸므로 입력과 출력 사이에 위상차가 생긴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-24",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "분권발전기 전압 변화",
+      "prompt": "일정 속도로 운전되는 직류분권발전기의 전기자저항은 0.5 [Ω], 분권계자저항은 50 [Ω]이다. 무부하에서 단자전압은 200 [V]이다. 부하전류가 27 [A]일 때 단자전압은 150 [V]로 측정되었다. 무부하와 비교한 부하운전 시 유기기전력의 감소량[V]은? (단, 전기자반작용 및 브러시 접촉에 의한 전압강하는 무시한다)",
+      "options": [
+        "15",
+        "22",
+        "30",
+        "37"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/f94f0a27976ed49066b793f2baa2ffcc5686671eec2305ad403696bc383e00a4.webp",
+              "alt": "2026년 국가직 7급 전기기기 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "22"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "37"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/f94f0a27976ed49066b793f2baa2ffcc5686671eec2305ad403696bc383e00a4.webp",
+          "alt": "2026년 국가직 7급 전기기기 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "일정 속도로 운전되는 직류분권발전기의 전기자저항은 0.5 [Ω], 분권계자저항은 50 [Ω]이다. 무부하에서 단자전압은 200 [V]이다. 부하전류가 27 [A]일 때 단자전압은 150 [V]로 측정되었다. 무부하와 비교한 부하운전 시 유기기전력의 감소량[V]은? (단, 전기자반작용 및 브러시 접촉에 의한 전압강하는 무시한다)\n①15\n②22\n③30\n④37",
+      "answer": 3,
+      "explanation": "무부하 계자전류는 200/50=4 A라서 유기전압은 202 V다. 부하 시 계자전류는 150/50=3 A이고 전기자 전류는 30 A다.",
+      "choiceNotes": [
+        "15 V는 부하 시의 전기자 저항 강하만 구한 값이다.",
+        "22 V는 두 운전점의 유기전압 차와 맞지 않는다.",
+        "부하 시 전기자 전류 30 A를 그대로 전압으로 읽으면 안 된다.",
+        "부하 시 유기전압은 150+30×0.5=165 V이므로 감소량은 37 V다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-machines-25",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "V결선 이용률",
+      "prompt": "단상 10 kVA 변압기 3대의 Δ–Δ 결선에서 1대 고장 후 V–V로 30 kVA를 공급할 때 각 변압기 부담은 정격의 몇 배인가?",
+      "options": [
+        "√3/2",
+        "3/2",
+        "√3",
+        "3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/machines/58f0ac7536d5497d0ff7aec59b6777d38cd572caee136423cccd55bb4099da46.webp",
+              "alt": "2026년 국가직 7급 전기기기 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "√3/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "√3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/machines/58f0ac7536d5497d0ff7aec59b6777d38cd572caee136423cccd55bb4099da46.webp",
+          "alt": "2026년 국가직 7급 전기기기 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단상 10 kVA 변압기 3대의 Δ–Δ 결선에서 1대 고장 후 V–V로 30 kVA를 공급할 때 각 변압기 부담은 정격의 몇 배인가?\n①√3/2\n②3/2\n③√3\n④3",
+      "answer": 2,
+      "explanation": "같은 단상변압기 두 대를 V결선하면 전체 용량은 한 대 용량의 √3배다.",
+      "choiceNotes": [
+        "√3/2는 두 대 정격 합에 대한 이용률이다.",
+        "두 대가 30 kVA를 단순히 절반씩 분담하는 구조가 아니다.",
+        "한 대가 맡는 용량은 30/√3 kVA이므로 10 kVA의 √3배다.",
+        "3은 한 대가 전체 부하를 다 맡는 것으로 계산한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4.pdf",
+        "sha256": "79425c06f412d29bd7227c0864c165c74d43b99605058c83a7eb7a3675a082f4",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
     }
   ]
 }

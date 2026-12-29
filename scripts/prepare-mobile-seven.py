@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 PAPERS = {
+    'machines': ('전기기기', 40),
     'circuits': ('회로이론', 62),
     'electromagnetism': ('전기자기학', 41),
     'physics': ('물리학개론', 18),
