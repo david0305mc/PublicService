@@ -1,5 +1,15 @@
 # 앱 전용 콘텐츠
 
+## 2023년 전산개발 80문항 (2026-12-29)
+
+앱 `mobile-3483a4eeab639ba6d0bd`에 [국가직 나책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285)과 [지방직 B책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322)의 컴퓨터일반·정보보호론 각 20문항을 추가했다. 전체 6,994문항(공식 6,958개, 예제 36개), 이미지 945개다. 기존 6,914개 문항의 채점 원장을 유지했다.
+
+네 PDF에서 선지까지 포함한 문항 80개를 무손실로 추출했다. 국가직 컴퓨터일반 17번은 최종정답표의 복수정답 ①·②를 모두 인정한다.
+
+최종정답 80개, 자체 해설 80개, 선지별 설명 320개를 반영했다. 법령은 시험일 기준으로 확인했다. 전문감수·현행 전체 검토·실기기 확인은 남아 있다.
+
+원본 복원과 대조는 `.venv/bin/python scripts/prepare-mobile-dev-2026.py --year 2023 --check` 후 `npm run mobile:content`를 사용한다. 원본과 검토 자료가 로컬에 있어야 한다.
+
 ## 2024년 전산개발 80문항 (2026-12-29)
 
 앱 `mobile-4c5346759c3c2335b455`에 [국가직 가책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464)과 [지방직 C책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531)의 컴퓨터일반·정보보호론 각 20문항을 추가했다. 전체 6,914문항(공식 6,878개, 예제 36개), 이미지 865개다. 기존 6,834개 문항의 채점 원장을 유지했다.

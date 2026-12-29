@@ -78,7 +78,7 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(int(local['options'][local['answer']]), total/4)
 
     def test_history(self):
-        for year, counts in {2025: [1, 0, 5, 1], 2024: [20, 20, 5, 0]}.items():
+        for year, counts in {2025: [1, 0, 5, 1], 2024: [20, 20, 5, 0], 2023: [20]*4}.items():
             papers = [dev.build(path.replace('2026', str(year))) for path in dev.REVIEWS]
             self.assertEqual([len(images) for _, images in papers], counts)
             for rows, images in papers:
@@ -98,3 +98,9 @@ class DevPapers(unittest.TestCase):
                 self.assertTrue(local[8]['original']['includesChoices'])
                 self.assertEqual([m['alt'][0] for m in local[8]['media']], list('초①②③④'))
                 self.assertEqual(local[17]['options'], ['Θ(n)', 'Θ(n²)', 'Θ(log n)', 'Θ(n log n)'])
+            if year == 2023:
+                self.assertEqual(papers[0][0][16]['acceptedAnswers'], [0, 1])
+                bad = dev.read(dev.REVIEWS[0].replace('2026', '2023'))
+                del bad['solutions'][16]['acceptedAnswers']
+                with self.assertRaises(ValueError):
+                    dev.validate(bad)

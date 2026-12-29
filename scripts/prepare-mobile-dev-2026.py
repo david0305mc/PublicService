@@ -29,6 +29,7 @@ def validate(r):
     exam, subject = r['examType'], r['subjectId']
     expected = {
         2026: [('가', '04-04', '04-13'), ('D', '06-20', '06-29')],
+        2023: [('나', '04-08', '04-17'), ('B', '06-10', '06-19')],
         2024: [('가', '03-23', '04-01'), ('C', '06-22', '07-01')],
         2025: [('나', '04-05', '04-14'), ('B', '06-21', '06-30')],
     }[y][exam == 'local']
@@ -46,7 +47,14 @@ def validate(r):
         words = doc[r['answerPage']-1].get_text('words')
         label, = [w for w in words if w[4] == r['subjectName']]
         book, *key = [normalize(w[4]) for w in sorted(words) if w[0] > 170 and abs(w[1]-label[1]) < 4]
-        if book != r['booklet'] or len(key) != 20 or list(map(int, key)) != r['answers']:
+        # The PDF splits the two accepted choices in one cell into two words.
+        if key[16:18] == ['1,', '2']:
+            key[16:18] = ['1,2']
+        accepted = {i: list(map(int, cell.split(','))) for i, cell in enumerate(key, 1) if ',' in cell}
+        reviewed = {s['number']: s['acceptedAnswers'] for s in r['solutions'] if 'acceptedAnswers' in s}
+        if accepted != reviewed:
+            raise ValueError('복수정답 불일치')
+        if book != r['booklet'] or len(key) != 20 or [int(cell.split(',')[0]) for cell in key] != r['answers']:
             raise ValueError('최종정답 행 불일치')
     if [s['number'] for s in r['solutions']] != NUMBERS:
         raise ValueError('원본 번호 누락')
@@ -246,6 +254,8 @@ def build(path):
         row['verification'].pop('fullPageVisualSelfChecked')
         row['verification']['sourceFormat'] = r['format']
         row['answerPage'] = r['answerPage']
+        if 'acceptedAnswers' in s:
+            row['acceptedAnswers'] = [v-1 for v in s['acceptedAnswers']]
         if 'reference' in s:
             row['references'] = [dict(url=s['reference'], label='검토 근거')]
         if 'legalEvidence' in s:

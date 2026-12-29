@@ -1,0 +1,635 @@
+{
+  "year": 2023,
+  "examDate": "2023-04-08",
+  "answerPublished": "2023-04-17",
+  "examType": "national",
+  "examId": "national-9-2023",
+  "booklet": "나",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+  "subjectId": "computer",
+  "subjectName": "컴퓨터일반",
+  "sourceFile": "data/originals/archives/ec7cb0b561feaec08302b7c28f710828a6435559be481245ff215bd24a74e99c/1442345dbe1dfe93f900fd3fd56efca230560f52c257accdbbbb17d078f14f26.pdf",
+  "sourceSha256": "1442345dbe1dfe93f900fd3fd56efca230560f52c257accdbbbb17d078f14f26",
+  "catalogUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+  "termsNote": "Official publicly released exam PDF archive; individual reuse conditions remain separately recorded",
+  "answerFile": "public/exams/national-2023-answers.pdf",
+  "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+  "answerPage": 3,
+  "answers": [
+    1,
+    4,
+    2,
+    4,
+    3,
+    4,
+    3,
+    3,
+    1,
+    3,
+    1,
+    2,
+    4,
+    3,
+    4,
+    1,
+    1,
+    2,
+    1,
+    1
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "pdf",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "컴퓨터 구조",
+      "summary": "블루레이 디스크는 광학 저장 매체다.",
+      "choiceNotes": [
+        "명령 병렬 처리 기법에 해당하지 않는다.",
+        "긴 명령어에 여러 연산을 묶는다.",
+        "여러 명령의 단계를 겹쳐 실행한다.",
+        "한 주기에 여러 명령을 발행한다."
+      ],
+      "indexPrompt": "병렬 처리를 수행하는 기법으로 옳지 않은 것은?",
+      "indexOptions": [
+        "블루－레이 디스크",
+        "VLIW",
+        "파이프라인",
+        "슈퍼스칼라"
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "네트워크",
+      "summary": "DHCP는 호스트에 IP 주소 등 설정을 임대한다.",
+      "choiceNotes": [
+        "연결형 전송 규약이다.",
+        "이름을 주소로 해석한다.",
+        "구조화된 메시지 교환 규약이다.",
+        "동적 주소 할당에 쓰인다."
+      ],
+      "indexPrompt": "인터넷 통신에서 IP 주소를 동적으로 할당하는 데 사용되는 것은?",
+      "indexOptions": [
+        "TCP",
+        "DNS",
+        "SOAP",
+        "DHCP"
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "네트워크",
+      "summary": "UDP 자체는 도착과 순서를 보장하지 않는다.",
+      "choiceNotes": [
+        "기본 흐름 제어가 없다.",
+        "순서 보장을 전제한 부분이 틀렸다.",
+        "사전 연결 설정이 없다.",
+        "전송 계층 자체의 재전송이 없다."
+      ],
+      "indexPrompt": "UDP 프로토콜에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "흐름 제어가 필요없는 비신뢰적 통신에 사용한다.",
+        "순차적인 데이터 전송을 통해 전송을 보장한다.",
+        "비연결지향으로 송신자와 수신자 사이에 연결 설정 없이 데이터 전송이 가능하다.",
+        "전송되는 데이터 중 일부가 손실되는 경우 손실 데이터에 대한 재전송을 요구하지 않는다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "컴퓨터 구조",
+      "summary": "배열 프로세서는 보통 한 명령을 여러 데이터에 적용하는 SIMD다.",
+      "choiceNotes": [
+        "노드마다 독립 실행한다.",
+        "프로세서별 명령 흐름이 가능하다.",
+        "NUMA 다중 프로세서도 독립 실행한다.",
+        "하나의 명령 흐름이 핵심이다."
+      ],
+      "indexPrompt": "플린(Flynn)의 분류법에 따른 병렬 프로세서 구조 중 MIMD(Multiple Instruction stream, Multiple Data stream) 방식에 속하지 않는 것은?",
+      "indexOptions": [
+        "클러스터",
+        "대칭형 다중 프로세서",
+        "불균일 기억장치 액세스",
+        "배열 프로세서"
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "컴퓨터 구조",
+      "summary": "명령 실행에 제어·연산·레지스터가 쓰이고 인출에는 IR과 PC가 필요하다.",
+      "choiceNotes": [
+        "기계 동작이 빠르다는 근거가 되지 않는다.",
+        "DMA도 있어 ㄹ은 틀렸다.",
+        "ㄴ과 ㄷ은 실행과 인출에 대응한다.",
+        "모든 전송을 CPU가 직접 수행하지 않는다."
+      ],
+      "indexPrompt": "컴퓨터의 구성요소에 대한 설명으로 옳은 것만을 모두 고르면?",
+      "indexOptions": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "운영체제",
+      "summary": "SIGCHLD는 자식의 상태 변화를 부모에게 알린다.",
+      "choiceNotes": [
+        "abort는 SIGABRT와 관계된다.",
+        "잘못된 명령은 SIGILL에 해당한다.",
+        "일반적인 Ctrl+Z는 SIGTSTP다.",
+        "종료나 중지 등을 알린다."
+      ],
+      "indexPrompt": "유닉스 시스템 신호에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "SIGKILL: abort()에서 발생되는 종료 시그널",
+        "SIGTERM: 잘못된 하드웨어 명령어를 수행하는 시그널",
+        "SIGILL: 터미널에서 CTRL ＋Z 할 때 발생하는 중지 시그널",
+        "SIGCHLD: 프로세스의 종료 혹은 중지를 부모에게 알리는 시그널"
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "운영체제",
+      "summary": "물리 프레임마다 항목 하나를 두는 역 페이지 테이블이다.",
+      "choiceNotes": [
+        "TLB는 변환 캐시다.",
+        "계층 구조로 나누는 방식이다.",
+        "물리 프레임 수에 따라 공간이 정해진다.",
+        "해시 기반 검색을 강조한다."
+      ],
+      "indexPrompt": "다음 설명에 해당하는 페이지 테이블 기술은?",
+      "indexOptions": [
+        "변환 참조 버퍼",
+        "계층적 페이지 테이블",
+        "역 페이지 테이블",
+        "해시 페이지 테이블"
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "프로그래밍 언어",
+      "summary": "4비트 이동 후 하위 바이트는 F1이다. 공식 답은 8비트 signed char처럼 동작하는 char를 전제한다.",
+      "choiceNotes": [
+        "부호 없는 값은 241이다.",
+        "－241은 8비트 부호 범위 밖이다.",
+        "241－256＝－15이며 unsigned는 241이다.",
+        "부호 있는 변환은 단순 부호 반전이 아니다."
+      ],
+      "indexPrompt": "다음 C 프로그램의 출력 결과는?",
+      "indexOptions": [
+        "－15, 15",
+        "－241, 15",
+        "－15, 241",
+        "－241, 241"
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "네트워크",
+      "summary": "인터넷 계층의 오류와 제어 메시지는 ICMP다.",
+      "choiceNotes": [
+        "도달 불가 등 상태를 알린다.",
+        "역주소 해석에 쓰인다.",
+        "링크 주소를 찾는다.",
+        "멀티캐스트 그룹을 관리한다."
+      ],
+      "indexPrompt": "인터넷 계층에서 동작하는 프로토콜로서 오류보고, 상황보고, 경로 제어정보 전달 기능이 있는 프로토콜은?",
+      "indexOptions": [
+        "ICMP",
+        "RARP",
+        "ARP",
+        "IGMP"
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "컴퓨터 구조",
+      "summary": "시프트 레지스터는 데이터 이동에 사용한다.",
+      "choiceNotes": [
+        "마이크로 동작의 순서를 정한다.",
+        "명령을 해석해 제어에 사용한다.",
+        "비트를 이동하는 데이터 경로 요소다.",
+        "마이크로 서브루틴 복귀 위치를 기억한다."
+      ],
+      "indexPrompt": "CPU의 제어장치에 해당하지 않는 것은?",
+      "indexOptions": [
+        "순서 제어 논리 장치",
+        "명령어 해독기",
+        "시프트 레지스터",
+        "서브루틴 레지스터"
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "자료 표현",
+      "summary": "일정 간격으로 신호의 값을 뽑는 과정은 표본화다.",
+      "choiceNotes": [
+        "시간축을 이산화한다.",
+        "진폭을 단계로 나눈다.",
+        "값을 코드로 나타낸다.",
+        "신호 변환 단계의 명칭이 아니다."
+      ],
+      "indexPrompt": "시간적으로 연속적인 아날로그 신호에 대해 일정한 시간 간격으로 아날로그 신호 값을 추출하는 과정은?",
+      "indexOptions": [
+        "표본화",
+        "양자화",
+        "부호화",
+        "자동화"
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "프로그래밍 언어",
+      "summary": "2씩 줄이며 합하므로 5＋3＋1＝9, 6＋4＋2＋0＝12다.",
+      "choiceNotes": [
+        "첫 인수 외에도 더한다.",
+        "홀수 합과 짝수 합이 나온다.",
+        "1씩 감소시킨 합이다.",
+        "곱셈 재귀 결과다."
+      ],
+      "indexPrompt": "다음 C 프로그램의 실행 결과는?",
+      "indexOptions": [
+        "5, 6",
+        "9, 12",
+        "15, 21",
+        "120, 720"
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "자료구조와 알고리즘",
+      "summary": "탐색키를 나눠 합산하거나 XOR하는 방식은 폴딩이다.",
+      "choiceNotes": [
+        "분포가 고른 자릿수를 고른다.",
+        "나머지 연산 등을 이용한다.",
+        "제곱 후 중간 자릿수를 쓴다.",
+        "분할한 값을 접어 결합한다."
+      ],
+      "indexPrompt": "다음에서 설명하는 해시 함수는?",
+      "indexOptions": [
+        "숫자분석함수",
+        "제산함수",
+        "중간제곱함수",
+        "폴딩함수"
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "인공지능",
+      "summary": "데이터 학습은 머신러닝, 지능 구현은 인공지능, 다층 신경망은 딥러닝이다.",
+      "choiceNotes": [
+        "앞의 두 개념을 바꿨다.",
+        "다층 신경망 설명은 딥러닝이다.",
+        "예측 학습과 넓은 개념, 심층 학습 순이다.",
+        "지능 구현 전체가 딥러닝은 아니다."
+      ],
+      "indexPrompt": "(가) ～(다)에 해당하는 말을 바르게 연결한 것은?",
+      "indexOptions": [
+        "인공지능 머신러닝 딥러닝",
+        "인공지능 딥러닝 머신러닝",
+        "머신러닝 인공지능 딥러닝",
+        "머신러닝 딥러닝 인공지능"
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "소프트웨어 공학",
+      "summary": "소단위 명세서는 최소 처리의 동작을 구조적 언어나 의사결정표로 표현한다.",
+      "choiceNotes": [
+        "원은 보통 처리를 뜻한다.",
+        "자료사전은 자료 정의를 기록한다.",
+        "소괄호는 생략 가능한 항목을 표시한다.",
+        "조건별 처리 논리를 기술할 수 있다."
+      ],
+      "indexPrompt": "구조적 개발 방법론에서 사용자 요구사항을 분석한 후 결과를 표현할 때 사용되는 도구에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "자료흐름도에서 자료저장소는 원으로 표현한다.",
+        "자료사전은 계획(ISP), 분석(BAA), 설계(BSD), 구축(SC)의 절차로 작성한다.",
+        "자료사전에서 사용하는 기호 중 ( )는 선택에 사용되는 기호이다.",
+        "소단위 명세서를 작성하는 도구에는 구조적언어, 의사결정표 등이 있다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "소프트웨어 공학",
+      "summary": "단기 변동 속에서 장기 추세가 유지되는 비유는 자기 통제의 법칙이다.",
+      "choiceNotes": [
+        "변화 과정의 자기 조절을 뜻한다.",
+        "복잡성 누적이 단서가 아니다.",
+        "상호 피드백 구조 자체를 묻지 않는다.",
+        "적응을 위해 계속 변경해야 한다는 설명과 다르다."
+      ],
+      "indexPrompt": "다음 내용에 해당하는 법칙은?",
+      "indexOptions": [
+        "자기 통제의 법칙",
+        "복잡도 증가의 법칙",
+        "피드백 시스템의 법칙",
+        "지속적 변경의 법칙"
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "데이터베이스",
+      "summary": "LEFT JOIN은 S의 세 행을 보존한다. ORDER BY가 없으므로 행 순서만 다른 ①과 ② 모두 공식 정답이다.",
+      "choiceNotes": [
+        "가는 대응값이 없어 NULL이 된다.",
+        "나와 다를 먼저 출력해도 동일한 세 행이다.",
+        "T에만 있는 라는 포함되지 않는다.",
+        "가가 빠지고 라가 추가되었다."
+      ],
+      "reference": "https://www.postgresql.org/docs/current/queries-order.html",
+      "acceptedAnswers": [
+        1,
+        2
+      ],
+      "indexPrompt": "그림과 같이 S 테이블과 T 테이블이 있을 때, SQL 실행 결과는?",
+      "indexOptions": [
+        "1 가 NULL, 2 나 X, 3 다 Y",
+        "2 나 X, 3 다 Y, 1 가 NULL",
+        "1 가 NULL, 2 나 X, 3 다 Y, NULL 라 Z",
+        "2 나 X, 3 다 Y, NULL 라 Z"
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "운영체제",
+      "summary": "fork로 생성된 자식은 부모와 별도의 가상 주소 공간을 가진다.",
+      "choiceNotes": [
+        "호출 프로세스의 복제본을 만든다.",
+        "같은 가상 주소나 쓰기 전 복사에 따른 일시적 공유를 동일 메모리로 일반화할 수 없다.",
+        "exec는 기존 프로세스에서 프로그램을 교체한다.",
+        "wait는 자식 종료 등을 기다리는 별도 호출이다. exec 계열 자체와는 구별한다."
+      ],
+      "indexPrompt": "운영체제 시스템 호출에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "fork( )는 실행 중인 프로세스를 복사하는 함수이다.",
+        "fork( ) 호출 시 부모 프로세스와 자식 프로세스가 차지하는 메모리 위치는 동일하다.",
+        "exec( )는 이미 만들어진 프로세스의 구조를 재활용하는 함수이다.",
+        "exec( ) 호출에 사용되는 함수 중 wait( )는 프로세스 종료 대기를 처리한다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "데이터베이스",
+      "summary": "뷰로 복잡한 질의를 이름 하나로 참조할 수 있다.",
+      "choiceNotes": [
+        "반복 질의를 단순화한다.",
+        "논리적 독립성에도 기여한다.",
+        "정의 제거에는 DROP VIEW를 쓴다.",
+        "같은 자료에 여러 뷰를 만들 수 있다."
+      ],
+      "indexPrompt": "SQL 뷰에 대한 설명으로 옳은 것은?",
+      "indexOptions": [
+        "복잡한 질의를 간단하게 표현할 수 있게 한다.",
+        "데이터 무결성을 보장하지만 독립성을 제공하지는 않는다.",
+        "제거할 때는 DELETE문을 사용한다.",
+        "동일한 데이터에 대해 하나의 뷰만 생성 가능하다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "프로그래밍 언어",
+      "summary": "－2는 참이라 b는 0이다. 논리 AND는 단락 평가하고 비트 AND는 C(20)을 호출한다.",
+      "choiceNotes": [
+        "20만 추가로 출력되고 두 조건문 본문은 건너뛴다.",
+        "C(10)은 호출되지 않는다.",
+        "논리 부정 결과는 0이다.",
+        "비트 AND 결과도 0이므로 B가 나오지 않는다."
+      ],
+      "indexPrompt": "다음 C 프로그램의 실행 결과는?",
+      "indexOptions": [
+        "－2 0 0 1 20",
+        "－2 0 0 1 10 20",
+        "－2 1 0 1 10 20",
+        "－2 2 1 1 10 A 20 B"
+      ]
+    }
+  ],
+  "pdfRenderScale": 3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        33,
+        306,
+        1086,
+        705
+      ],
+      "pixelSha256": "fd3bfd8b65fd81b9ef0750e93b802e6641758ce9780c1f9084fa88f4d4d2c705"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        33,
+        708,
+        1086,
+        1107
+      ],
+      "pixelSha256": "4480a0e4e81b61d6c8b00a8c09513a114ad566ff9c816997d4d991cde9865879"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        33,
+        1110,
+        1086,
+        1641
+      ],
+      "pixelSha256": "1816a6ac5fbc616ea05df9c8f9caf233f3757209312e633563d07bffb361c151"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        33,
+        1644,
+        1086,
+        2112
+      ],
+      "pixelSha256": "fe5e9cf7533860e51068e60693009f96885160ae7935f8ab5a3352cf92092550"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        33,
+        2115,
+        1086,
+        3048
+      ],
+      "pixelSha256": "59bb2f97395d9558fd07ca63d8eacb655fd9b1f9f5679a4c800e4c3f3056e2b4"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        1098,
+        147,
+        2154,
+        528
+      ],
+      "pixelSha256": "aff6665233aa29b8b2ca88262c280d7215f826b60a62ae02c5725d714a6537f1"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        1098,
+        531,
+        2154,
+        1074
+      ],
+      "pixelSha256": "e9e23d9f8cd458741fec7cd8db5c2dda8839d2f25ecca0119fa0b28bd8a2532d"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "pixels": [
+        1098,
+        1077,
+        2154,
+        1935
+      ],
+      "pixelSha256": "f6a488a7292350e0108cbd825a914752127f1f1daca0bb93bd841f025d28cade"
+    },
+    {
+      "number": 9,
+      "page": 1,
+      "pixels": [
+        1098,
+        1938,
+        2154,
+        2385
+      ],
+      "pixelSha256": "1618756892e829e38cc1ce61f3414282e781cda7eca30b6697f062d1be6ece50"
+    },
+    {
+      "number": 10,
+      "page": 1,
+      "pixels": [
+        1098,
+        2388,
+        2154,
+        2769
+      ],
+      "pixelSha256": "df8c913879dc42bcb2f9a1ce1bccd2db577e4e41b8ca76cae321dccf635b0933"
+    },
+    {
+      "number": 11,
+      "page": 1,
+      "pixels": [
+        1098,
+        2772,
+        2154,
+        3048
+      ],
+      "pixelSha256": "2bb8a6042a6eae24fd5f7ae5709b60a05ed0b8a0fc6572f215fcc37ee6df2ff1"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        33,
+        147,
+        1086,
+        1242
+      ],
+      "pixelSha256": "398e7640426e08f1fea80942890639556697eeee3908fe52e6b0d8419f0b7b36"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        33,
+        1245,
+        1086,
+        1767
+      ],
+      "pixelSha256": "c9d18a187fabce131078c2c129f1c175e4779109a982920d9a9131dbd54ac3fb"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        33,
+        1770,
+        1086,
+        2541
+      ],
+      "pixelSha256": "781091682ba4576976d0a32e285a1dd75b09c18a5ef14cdd50e5da4d9462e6bb"
+    },
+    {
+      "number": 15,
+      "page": 2,
+      "pixels": [
+        33,
+        2544,
+        1086,
+        3054
+      ],
+      "pixelSha256": "71cc343b78937221adcc510ce4ecb4eb1c76f958c6296163f533987ff00e2cb7"
+    },
+    {
+      "number": 16,
+      "page": 2,
+      "pixels": [
+        1098,
+        147,
+        2154,
+        792
+      ],
+      "pixelSha256": "469fb6eeab1d765ab8736150fba6923394285e16eb9632c647f6cf02a65374a4"
+    },
+    {
+      "number": 17,
+      "page": 2,
+      "pixels": [
+        1098,
+        795,
+        2154,
+        2148
+      ],
+      "pixelSha256": "e26a3ef47d3609c183c964994c3f9e3b1dc40c8ff78db90696896b20e74a0227"
+    },
+    {
+      "number": 18,
+      "page": 2,
+      "pixels": [
+        1098,
+        2151,
+        2154,
+        2697
+      ],
+      "pixelSha256": "0b1ff9981648b04dbd495d792f77e0667a7120c980245361f9b7b42aae60d023"
+    },
+    {
+      "number": 19,
+      "page": 2,
+      "pixels": [
+        1098,
+        2700,
+        2154,
+        3057
+      ],
+      "pixelSha256": "ce2e6bb37198e71d382a5b90d6e5159918c52dcf4cb7f50f16849a6ec0d830d5"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        33,
+        147,
+        1086,
+        1692
+      ],
+      "pixelSha256": "4d06197488cfbf73db619635150a79adb0b033dd4184c24776513e105be75ac1"
+    }
+  ]
+}

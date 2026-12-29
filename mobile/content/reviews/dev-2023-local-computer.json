@@ -1,0 +1,630 @@
+{
+  "year": 2023,
+  "examDate": "2023-06-10",
+  "answerPublished": "2023-06-19",
+  "examType": "local",
+  "examId": "local-9-2023",
+  "booklet": "B",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+  "subjectId": "computer",
+  "subjectName": "컴퓨터일반",
+  "sourceFile": "data/originals/archives/5936a221883c3a7a6220ad501666320feba2b5fefe6f5af4c223b1a13981dcd5/a27dcd9971d781bd763c4dc608cde2e0f184b7c902776c23aacb38386d796553.pdf",
+  "sourceSha256": "a27dcd9971d781bd763c4dc608cde2e0f184b7c902776c23aacb38386d796553",
+  "catalogUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+  "termsNote": "Official publicly released exam PDF archive; reuse conditions recorded separately from source collection",
+  "answerFile": "public/exams/local-2023-answers.pdf",
+  "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+  "answerPage": 3,
+  "answers": [
+    4,
+    3,
+    2,
+    1,
+    4,
+    1,
+    3,
+    3,
+    3,
+    4,
+    2,
+    2,
+    4,
+    4,
+    2,
+    4,
+    1,
+    3,
+    3,
+    1
+  ],
+  "checkedAt": "2026-12-29",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "format": "pdf",
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "자료 표현",
+      "summary": "문제는 코드가 나타낼 수 있는 문자 범위와 전통적인 코드 폭을 비교한다. 유니코드의 실제 저장 길이는 인코딩에 따라 달라진다.",
+      "choiceNotes": [
+        "표준 ASCII는 7비트다.",
+        "십진 한 자리 BCD는 4비트다.",
+        "8비트 문자 코드다.",
+        "UTF-16은 한 코드 단위가 16비트다."
+      ],
+      "indexPrompt": "다음 중 문자 한 개를 표현하기 위해 필요한 비트 수가 가장 많은 문자 코드 체계는?",
+      "indexOptions": [
+        "ASCII",
+        "BCD",
+        "EBCDIC",
+        "유니코드(Unicode)"
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "컴퓨터 구조",
+      "summary": "개선 대상 30초는 15초로 줄고 나머지 20초는 유지된다.",
+      "choiceNotes": [
+        "전체를 두 배 빠르게 한 경우다.",
+        "개선 전 A의 시간이다.",
+        "15＋20＝35초다.",
+        "줄어든 시간은 10초가 아니라 15초다."
+      ],
+      "indexPrompt": "다음은 어떤 시스템의 성능 개선에 대한 내용이다. 성능 개선 후 프로그램 P의 실행에 걸리는 소요시간은?",
+      "indexOptions": [
+        "25초",
+        "30초",
+        "35초",
+        "40초"
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "컴퓨터 구조",
+      "summary": "X＝0, Y＝1이면 ② 좌변은 0이고 우변은 1이다.",
+      "choiceNotes": [
+        "OR의 분배 법칙이다.",
+        "분배하면 마지막 항은 X·Y다.",
+        "OR의 결합 법칙이다.",
+        "드모르간 법칙이다."
+      ],
+      "indexPrompt": "부울 변수 , , 에 대한 등식으로 옳지 않은 것은?",
+      "indexOptions": [
+        "＋(ㆍ) ＝(＋)ㆍ(＋)",
+        "ㆍ(＋) ＝⋅＋",
+        "(＋) ＋＝＋(＋)",
+        "(＋)′ ＝′ㆍ′"
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "네트워크",
+      "summary": "IP는 인터넷 계층 규약이다.",
+      "choiceNotes": [
+        "전송 계층은 TCP와 UDP 등이다.",
+        "연결 없이 패킷을 보낸다.",
+        "4옥텟을 사용한다.",
+        "최선형 전달 방식이다."
+      ],
+      "indexPrompt": "IP(Internet Protocol)에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "전송 계층에서 사용되는 프로토콜이다.",
+        "비연결형 프로토콜이다.",
+        "IPv4에서 IP 주소의 길이가 32비트이다.",
+        "IP 데이터그램이 목적지에 성공적으로 도달하는 것을 보장하지 않는다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "컴퓨터 구조",
+      "summary": "8KB를 256으로 나누면 32B, 256라인을 4로 나누면 64세트다.",
+      "choiceNotes": [
+        "오프셋은 5비트다.",
+        "세트가 128개인 경우다.",
+        "세트와 오프셋 길이가 바뀌었다.",
+        "태그 21, 세트 6, 오프셋 5다."
+      ],
+      "indexPrompt": "다음에서 제시한 시스템에서 주기억장치 주소의 각 필드의 비트 수를 바르게 연결한 것은?",
+      "indexOptions": [
+        "20 6 6",
+        "20 7 5",
+        "21 5 6",
+        "21 6 5"
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "자료 표현",
+      "summary": "n비트 2의 보수의 최솟값은 －2의 (n－1)제곱이다.",
+      "choiceNotes": [
+        "음수 범위를 하나 작게 계산했다.",
+        "양의 0과 음의 0을 구분하지 않는다.",
+        "고정 폭에서 2ⁿ을 기준으로 뺀다.",
+        "비트 반전 후 1을 더한다."
+      ],
+      "indexPrompt": "2의 보수로 표현된 부호 있는(signed) 비트 2진 정수에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "최저 음수의 값은 －(－1)이다.",
+        "0에 대한 표현이 한 가지이다.",
+        "0이 아닌 2진 정수 의 2의 보수는 (－)이다.",
+        "0이 아닌 2진 정수 의 2의 보수는 의 1의 보수에 1을 더해서 구할 수 있다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "자료 표현",
+      "summary": "45는 32＋8＋4＋1, 소수 부분은 1/8＋1/16이다.",
+      "choiceNotes": [
+        "정수 부분이 44다.",
+        "정수와 소수가 모두 다르다.",
+        "101101.0011로 표현된다.",
+        ".0101은 0.3125다."
+      ],
+      "indexPrompt": "10진수 45.1875를 2진수로 변환한 것은?",
+      "indexOptions": [
+        "101100.0011",
+        "101100.0101",
+        "101101.0011",
+        "101101.0101"
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "운영체제",
+      "summary": "마지막 사용 시각이 가장 오래된 페이지를 교체하는 LRU다.",
+      "choiceNotes": [
+        "미래 참조를 기준으로 한다.",
+        "들어온 시각을 본다.",
+        "최근 사용 시점을 비교한다.",
+        "사용 횟수가 기준이다."
+      ],
+      "indexPrompt": "운영체제에서 다음 설명에 해당하는 페이지 교체 알고리즘은?",
+      "indexOptions": [
+        "최적(optimal) 교체 알고리즘",
+        "FIFO(First In First Out) 교체 알고리즘",
+        "LRU(Least Recently Used) 교체 알고리즘",
+        "LFU(Least Frequently Used) 교체 알고리즘"
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "네트워크",
+      "summary": "수동형 RFID 태그는 판독기의 전파에서 동작 에너지를 얻는다.",
+      "choiceNotes": [
+        "세 학습 유형 모두 존재한다.",
+        "VR은 가상 환경을 체험하게 한다.",
+        "내장 전지로 자체 송신하는 것은 능동형의 특징이다.",
+        "저전력 센서망에 적합하다."
+      ],
+      "indexPrompt": "ICT 기술에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "기계학습(machine learning)의 학습 방법에는 지도학습(supervised learning), 비지도학습(unsupervised learning), 강화학습 (reinforcement learning) 등이 있다.",
+        "가상현실(virtual reality)은 가상의 공간과 사물 등을 만들어, 일상적으로 경험하기 어려운 상황을 실제처럼 체험할 수 있도록 해준다.",
+        "RFID(Radio Frequency IDentification)에서 수동형 태그는 내장된 배터리를 사용하여 무선 신호를 발생시킨다.",
+        "지그비(ZigBee)는 저비용, 저전력 무선 네트워크 기술로 센서 네트워크에서 사용할 수 있다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "운영체제",
+      "summary": "2,048＝2¹¹이므로 오프셋은 11비트이고 페이지 번호는 21비트다.",
+      "choiceNotes": [
+        "두 길이를 바꾸었다.",
+        "19비트는 512KiB다.",
+        "13비트는 8KiB다.",
+        "32－11＝21이다."
+      ],
+      "indexPrompt": "다음 조건을 만족하는 가상기억장치에서 가상 페이지 번호(virtual page number)와 페이지 오프셋의 비트 수를 바르게 연결한 것은?",
+      "indexOptions": [
+        "11 21",
+        "13 19",
+        "19 13",
+        "21 11"
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "자료구조와 알고리즘",
+      "summary": "트리 차수는 자식 수의 최댓값으로 B의 3이다.",
+      "choiceNotes": [
+        "A의 자식은 B와 C다.",
+        "B에서 부모로 가는 간선은 세지 않는다.",
+        "둘 다 부모가 B다.",
+        "C 아래에 G가 있다."
+      ],
+      "indexPrompt": "다음 트리에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "A 노드의 차수(degree)는 2이다.",
+        "트리의 차수는 4이다.",
+        "D 노드는 F 노드의 형제(sibling) 노드이다.",
+        "C 노드는 G 노드의 부모(parent) 노드이다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "소프트웨어 공학",
+      "summary": "메시지 교환을 시간 순으로 표현하는 순차 다이어그램이다.",
+      "choiceNotes": [
+        "정적 관계를 나타낸다.",
+        "객체별 생명선에 메시지를 배치한다.",
+        "물리적 배치 구조를 나타낸다.",
+        "구성 요소 의존성을 나타낸다."
+      ],
+      "indexPrompt": "다음에서 설명하는 UML(Unified Modeling Language) 다이어그램 (diagram)은?",
+      "indexOptions": [
+        "클래스(class) 다이어그램",
+        "순차(sequence) 다이어그램",
+        "배치(deployment) 다이어그램",
+        "컴포넌트(component) 다이어그램"
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "프로그래밍 언어",
+      "summary": "두 번째 정수의 바이트는 낮은 주소부터 14, 15, 16, 17이다.",
+      "choiceNotes": [
+        "첫 네 바이트를 주소 순으로 썼다.",
+        "첫 정수를 읽은 값이다.",
+        "두 번째 정수를 빅 엔디언으로 읽었다.",
+        "최하위 바이트가 14이므로 17161514다."
+      ],
+      "indexPrompt": "리틀 엔디안(little endian) 방식을 사용하는 시스템에서 다음 C 프로그램의 출력 결과는?",
+      "indexOptions": [
+        "10111213",
+        "13121110",
+        "14151617",
+        "17161514"
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "자료 표현",
+      "summary": "음수의 산술 우측 이동은 왼쪽을 1로 채운다.",
+      "choiceNotes": [
+        "0으로 채운 논리 이동이다.",
+        "원래 상위 여섯 비트가 유지되지 않았다.",
+        "끝부분이 원래 상위 여섯 비트와 다르다.",
+        "11 뒤에 101101이 이어진다."
+      ],
+      "indexPrompt": "2의 보수로 표현된 부호 있는 8비트 2진 정수 10110101을 2비트만큼 산술 우측 시프트(arithmetic right shift)한 결과는?",
+      "indexOptions": [
+        "00101101",
+        "11010100",
+        "11010111",
+        "11101101"
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "프로그래밍 언어",
+      "summary": "2와 5의 배수를 모두 제외하면 1, 3, 7, 9가 남는다.",
+      "choiceNotes": [
+        "5의 배수만 더한 값이다.",
+        "네 수의 합은 20이다.",
+        "홀수 중 5도 제외한다.",
+        "조건을 무시한 전체 합이다."
+      ],
+      "indexPrompt": "다음 Java 프로그램의 출력 결과는?",
+      "indexOptions": [
+        "15",
+        "20",
+        "25",
+        "55"
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "네트워크",
+      "summary": "ICMP만 인터넷 계층이다.",
+      "choiceNotes": [
+        "웹 응용 규약이다.",
+        "메일 전송 응용 규약이다.",
+        "이름 해석 응용 규약이다.",
+        "IP 오류와 제어 메시지를 전달한다."
+      ],
+      "indexPrompt": "TCP/IP 프로토콜 계층 구조에서 다음 중 나머지 셋과 다른 계층에 속하는 프로토콜은?",
+      "indexOptions": [
+        "HTTP",
+        "SMTP",
+        "DNS",
+        "ICMP"
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "데이터베이스",
+      "summary": "데이터 검색과 삽입·삭제·수정은 데이터 조작어의 역할이다.",
+      "choiceNotes": [
+        "조작어를 제어어로 설명했다.",
+        "제어는 권한과 데이터 보호에 관련된다.",
+        "절차적 방식은 접근 과정도 지정한다.",
+        "정의어로 스키마를 변경한다."
+      ],
+      "indexPrompt": "데이터베이스 언어에 대한 설명으로 옳지 않은 것은?",
+      "indexOptions": [
+        "데이터 제어어(data control language)는 사용자가 데이터에 대한 검색, 삽입, 삭제, 수정 등의 처리를 DBMS에 요구하기 위해 사용되는 언어이다.",
+        "데이터 제어어는 데이터베이스의 보안, 무결성, 회복(recovery) 등을 지원하기 위해 사용된다.",
+        "절차적 데이터 조작어(procedural data manipulation language)는 사용자가 원하는 데이터와 그 데이터로의 접근 방법을 명시해야 하는 언어이다.",
+        "데이터 정의어(data definition language)는 데이터베이스 스키마의 생성, 변경, 삭제 등에 사용되는 언어이다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "네트워크",
+      "summary": "TCP는 전송 계층에서 연결을 설정하고 흐름과 혼잡을 제어한다.",
+      "choiceNotes": [
+        "ㄱ의 계층이 틀렸다.",
+        "두 설명 모두 IP에 더 가깝다.",
+        "ㄴ과 ㄷ이 TCP에 해당한다.",
+        "ㄹ의 데이터그램 전달은 IP의 역할이다."
+      ],
+      "indexPrompt": "TCP(Transmission Control Protocol)에 대한 설명으로 옳은 것만을 모두 고르면?",
+      "indexOptions": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "운영체제",
+      "summary": "P1, P2, P4, P3, P1 순으로 실행한다. P1이 35, P3이 15를 기다린다.",
+      "choiceNotes": [
+        "P1은 시각 40까지 대기하지만 대기 시작은 5다.",
+        "P3의 대기는 10부터 25까지다.",
+        "35＋15＝50이다.",
+        "P2와 P4의 대기 시간은 0이다."
+      ],
+      "indexPrompt": "다음은 프로세스가 준비 상태 큐에 도착한 시간과 프로세스를 처리하는 데 필요한 실행 시간을 보여준다. 선점형 SJF(Shortest Job First) 스케줄링 알고리즘인 SRT(Shortest Remaining Time) 알고리즘을 사용할 경우, 프로세스들의 대기 시간 총합은?",
+      "indexOptions": [
+        "40",
+        "45",
+        "50",
+        "55"
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "자료구조와 알고리즘",
+      "summary": "오름차순 삽입은 오른쪽 자식만 연속해 다섯 층을 만든다.",
+      "choiceNotes": [
+        "1부터 5까지 한 경로다.",
+        "4에서 두 갈래가 되어 네 층이다.",
+        "3이 중심이 되어 세 층이다.",
+        "3에서 갈라져 네 층이다."
+      ],
+      "indexPrompt": "공백 상태인 이진 탐색 트리(binary search tree)에 1부터 5까지의 정수를 삽입하고자 한다. 삽입 결과, 이진 탐색 트리의 높이가 가장 높은 삽입 순서는?",
+      "indexOptions": [
+        "1, 2, 3, 4, 5",
+        "1, 4, 2, 5, 3",
+        "3, 1, 4, 2, 5",
+        "5, 3, 4, 1, 2"
+      ]
+    }
+  ],
+  "pdfRenderScale": 3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        33,
+        306,
+        1086,
+        855
+      ],
+      "pixelSha256": "933e44fd9a264a0cbb60ee74e4e5213498a98d7b63bc851a55e139f899a410a6"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        33,
+        858,
+        1086,
+        1998
+      ],
+      "pixelSha256": "fe6b97e3a9fdf60b36e05e411c75814a5f265fc53ac85431861c2ae887f59756"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        33,
+        2001,
+        1086,
+        2553
+      ],
+      "pixelSha256": "59cad936059a30024b6154bd10e2fa4e64d835c35e79bc9be5395be1069f121a"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        33,
+        2556,
+        1086,
+        3033
+      ],
+      "pixelSha256": "3a1e1bbd00bdf3b76f9668eef40e0b246ba4c1e715dc898abf3211c2db501c3e"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        1098,
+        147,
+        2154,
+        1347
+      ],
+      "pixelSha256": "c8fd649029454ac17efea9fac4a794cf057a35396d70dd8c8c72d7ba8e6b1617"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        1098,
+        1350,
+        2154,
+        1965
+      ],
+      "pixelSha256": "a4c61c89883bf316e768a4449e67bf21aae902cf8c45eeba50911a9c86ee6a8f"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        1098,
+        1968,
+        2154,
+        2418
+      ],
+      "pixelSha256": "ea912eedfc6607e091d3b3007afacad959a72ca33477a6cd1c43d80c53865d9d"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "pixels": [
+        1098,
+        2421,
+        2154,
+        2991
+      ],
+      "pixelSha256": "ea34b93cf777eddff988d6426f37d47e53d5290341b5292861d82fee90331bb1"
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        33,
+        147,
+        1086,
+        1095
+      ],
+      "pixelSha256": "fc902c8e71424a554d7ae66d9a6e1a5d8f6c26da5a519a80c11bfc6c720e9243"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        33,
+        1098,
+        1086,
+        1998
+      ],
+      "pixelSha256": "ed624b0854f7eb0efa714741e4e5a2c192c470f3d3913c00b4589e5d801955fd"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        33,
+        2001,
+        1086,
+        2958
+      ],
+      "pixelSha256": "ebc6e9b36a9d9fb6eaf36b8a38329b0d83dca7b8493cae1d658d77fd5c75b095"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        1098,
+        147,
+        2154,
+        969
+      ],
+      "pixelSha256": "f290f09e5cccfea4a6dca27eea711facc3c25584e597278a597141516d4398d3"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        1098,
+        972,
+        2154,
+        2508
+      ],
+      "pixelSha256": "45cf1b8f9283e764feb24e18a37f4acf436fbdf4621f05aa6de5c509bbaea068"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        1098,
+        2511,
+        2154,
+        2991
+      ],
+      "pixelSha256": "548be29970000228911f18bfd604a5fc83f3f4b852db7628effe969627de09f4"
+    },
+    {
+      "number": 15,
+      "page": 3,
+      "pixels": [
+        33,
+        147,
+        1086,
+        1365
+      ],
+      "pixelSha256": "e4805c90d9decfb8112a25f9b296e01581f2b01e08b8298267c90a62c2375a1c"
+    },
+    {
+      "number": 16,
+      "page": 3,
+      "pixels": [
+        33,
+        1368,
+        1086,
+        1920
+      ],
+      "pixelSha256": "eb73f508cfccae9e1525e382de446feb8ad2c6dc00964df8c3e42b82fd516f4a"
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        33,
+        1923,
+        1086,
+        2796
+      ],
+      "pixelSha256": "c978717189b9136a64815afc5fc4000b05343f6ec80adb8cdd751dcb39251cb5"
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        1098,
+        147,
+        2154,
+        1128
+      ],
+      "pixelSha256": "0a85bf5221748fc4ce2a90c9169cfa8aa30370bb88811ccc6c7e513f0265847d"
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        1098,
+        1131,
+        2154,
+        2358
+      ],
+      "pixelSha256": "59e3278837601066c3d99dc54a1962b86ec6a4930a6c0e35eb06235382514364"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        1098,
+        2361,
+        2154,
+        2919
+      ],
+      "pixelSha256": "5eec6325d9fe5342873f91460460d33b079001dda74377ba44980c7c17ef9e89"
+    }
+  ]
+}

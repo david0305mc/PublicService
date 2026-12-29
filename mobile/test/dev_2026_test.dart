@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  for (final year in [2026, 2025, 2024]) {
+  for (final year in [2026, 2025, 2024, 2023]) {
     test(
       '$year national and local papers restore all 80 graded answers',
       () async {
@@ -34,13 +34,17 @@ void main() {
               2026: ['가', 'D'],
               2025: ['나', 'B'],
               2024: ['가', 'C'],
+              2023: ['나', 'B'],
             }[year]![p.questions.first.id.contains('-local-') ? 1 : 0],
           );
           await c.openPaper(p);
           await c.star(p.questions.first.id);
           for (final q in p.questions) {
-            expect(q.key, hasLength(1));
-            await c.answer(q, q.key.single, 'sure');
+            expect(
+              q.key,
+              hasLength(q.id == 'official-2023-national-computer-17' ? 2 : 1),
+            );
+            await c.answer(q, q.key.last, 'sure');
             if (q != p.questions.last) await c.next();
           }
         }
@@ -59,6 +63,21 @@ void main() {
       },
     );
   }
+  test(
+    '2023 LEFT JOIN accepts exactly choices one and two after restore',
+    () async {
+      final q = bank.byId['official-2023-national-computer-17']!;
+      expect(q.key, [0, 1]);
+      for (var i = 0; i < 4; i++) {
+        final c = await StudyController.load(MemoryStorage(), bank);
+        await c.start([q]);
+        await c.answer(q, i, 'sure');
+        final restored = await StudyController.load(MemoryStorage(), bank);
+        await restored.restore(c.export());
+        expect(restored.attempts.single['correct'], i < 2);
+      }
+    },
+  );
   testWidgets(
     'national code, original table and nested blanks at phone width',
     (tester) async {
@@ -105,6 +124,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     for (final id in [
+      '2023-national-computer-17',
       '2024-local-computer-09',
       '2024-national-computer-16',
       '2025-local-computer-20',
