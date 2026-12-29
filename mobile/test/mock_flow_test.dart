@@ -67,6 +67,66 @@ void main() {
     },
   );
   testWidgets(
+    'last mock result and expanded explanation clear Android navigation',
+    (tester) async {
+      phone(tester);
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.padding = const FakeViewPadding(bottom: 48);
+      addTearDown(tester.view.resetPadding);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final paper = buildTimedExams(bank)
+          .firstWhere((p) => p.profile == 'realtor-stage1' && p.available);
+      await c.startMock(paper);
+      await c.finishMock();
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ko'),
+          supportedLocales: const [Locale('ko')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: MockResultScreen(
+            controller: c,
+            result: Map<String, dynamic>.from(c.mockHistory.last),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final last = find.text('${paper.questions.length}번 · 미응답');
+      await tester.scrollUntilVisible(
+        last,
+        450,
+        scrollable: find.byType(Scrollable).first,
+      );
+      Future<void> checkBottom() async {
+        final position = tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position;
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .getBottomRight(
+                find.ancestor(of: last, matching: find.byType(ExpansionTile)),
+              )
+              .dy,
+          lessThanOrEqualTo(640 - 48 - 20),
+        );
+      }
+
+      await checkBottom();
+      await tester.tap(last);
+      await tester.pumpAndSettle();
+      await checkBottom();
+      final evidence = find.text('해설 근거 원문');
+      await tester.ensureVisible(evidence);
+      await tester.pumpAndSettle();
+      await tester.tap(evidence);
+      await tester.pumpAndSettle();
+      await checkBottom();
+      expect(find.text('공식 최종정답').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
     'draft selection never reveals answers, pause hides questions, timeout shows result',
     (tester) async {
       phone(tester);

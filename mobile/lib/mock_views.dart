@@ -5,6 +5,10 @@ String _mockClock(int ms) {
   return '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
 }
 
+// Explicit ListView padding replaces Flutter's automatic system insets.
+EdgeInsets _mockListPadding(BuildContext context) =>
+    const EdgeInsets.all(20) + MediaQuery.paddingOf(context).copyWith(top: 0);
+
 class MockLobby extends StatelessWidget {
   const MockLobby({super.key, required this.controller});
   final StudyController controller;
@@ -17,7 +21,7 @@ class MockLobby extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(title: const Text('실전 모의고사')),
         body: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: _mockListPadding(context),
           children: [
             const Text(
               '답은 제출 후 한 번에 채점합니다. 앱을 나가도 시간이 흐르며, 일시정지를 누르면 멈춥니다.',
@@ -506,7 +510,7 @@ class MockResultScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('모의고사 결과')),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: _mockListPadding(context),
         children: [
           Text(result['title'] as String),
           Text(

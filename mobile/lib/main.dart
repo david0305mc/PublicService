@@ -1141,6 +1141,21 @@ class PaperHtml extends StatelessWidget {
   Widget build(BuildContext context) => Html(
     data: html,
     extensions: [
+      // flutter_html's built-in details tile requires Flutter Material's
+      // localizations. Use the same material_ui tile as the result screen.
+      TagExtension(
+        tagsToExtend: {'details'},
+        builder: (extension) {
+          final details = extension.element!.clone(true);
+          final summary = details.querySelector('summary');
+          summary?.remove();
+          return ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(summary?.text ?? '자세히 보기'),
+            children: [PaperHtml(details.innerHtml)],
+          );
+        },
+      ),
       TagExtension(
         tagsToExtend: {'math'},
         builder: (extension) => Semantics(
