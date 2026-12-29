@@ -38,6 +38,7 @@ TECH_SUBJECTS = {
     'soilmechanics': '토질역학',
 }
 PAPERS = {
+    'hydraulics': ('수리수문학', 27),
     'mechanicsfull': ('응용역학', 32),
     'archwork': ('건축시공학', 3),
     'archstructure': ('건축구조학', 2),

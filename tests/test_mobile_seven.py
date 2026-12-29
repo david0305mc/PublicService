@@ -20,6 +20,7 @@ class Seven(unittest.TestCase):
         stored = {q['id']: q for q in seven.read('mobile/content/questions.json')['questions']}
         images = {a['path']: a for a in seven.read('mobile/content/assets.json')['images']}
         keys = {
+            'hydraulics': '2314433231221121124241312',
             'mechanicsfull': '4323413241443211442311222',
             'archwork': '2113123114423122344234214',
             'archstructure': '4121213222424333114341423',
@@ -64,7 +65,12 @@ class Seven(unittest.TestCase):
         ]:
             with self.subTest(subject=subject, local=local):
                 rows, assets = seven.build(subject, local)
-                self.assertEqual(len(rows), len(answers))
+                numbers = [i for i in range(1, len(answers) + 1)
+                           if (subject, i) != ('hydraulics', 21)]
+                self.assertEqual([q['number'] for q in rows], numbers)
+                if subject == 'hydraulics':
+                    self.assertNotIn('official-2026-national7-hydraulics-21', stored)
+                    self.assertTrue(all(q['verification']['pendingOriginalNumbers'] == [21] for q in rows))
                 self.assertEqual(len(assets), len(rows))
                 for a in assets:
                     self.assertTrue(a['lossless'])

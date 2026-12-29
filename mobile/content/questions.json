@@ -697117,6 +697117,2886 @@
       "publishReady": true,
       "answerPage": 3,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-01",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "밀도",
+      "prompt": "유체의 밀도에 대한 설명으로 옳은 것은?",
+      "options": [
+        "단위는 N/m3이다.",
+        "단위체적당 질량을 의미한다.",
+        "온도 변화에 관계없이 일정하다.",
+        "기체는 압력 변화에 관계없이 일정하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/cfcd7919d555579e2214a1840d559f814914ef7a928c399498a7885d1092883c.webp",
+              "alt": "2026년 국가직 7급 수리수문학 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "단위는 N/m3이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "단위체적당 질량을 의미한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "온도 변화에 관계없이 일정하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기체는 압력 변화에 관계없이 일정하다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/cfcd7919d555579e2214a1840d559f814914ef7a928c399498a7885d1092883c.webp",
+          "alt": "2026년 국가직 7급 수리수문학 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유체의 밀도에 대한 설명으로 옳은 것은?\n①단위는 N/m3이다.\n②단위체적당 질량을 의미한다.\n③온도 변화에 관계없이 일정하다.\n④기체는 압력 변화에 관계없이 일정하다.",
+      "answer": 1,
+      "explanation": "밀도는 질량을 체적으로 나눈 값이다.",
+      "choiceNotes": [
+        "N/㎥는 단위중량의 단위다.",
+        "ρ=m/V이며 SI 단위는 kg/㎥다.",
+        "열팽창 때문에 온도가 달라지면 밀도도 달라질 수 있다.",
+        "압축성 기체의 밀도는 압력에 영향을 받는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-02",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "단위유량도",
+      "prompt": "단위유량도 이론의 기본 가정에 해당하지 않는 것은?",
+      "options": [
+        "비례 가정",
+        "중첩 가정",
+        "일정 유량 가정",
+        "일정 기저시간 가정"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/eee1192707e6f7682cccde2269c576e191d9bbea1d82e5dd33253f8fd8edd8c2.webp",
+              "alt": "2026년 국가직 7급 수리수문학 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "비례 가정"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "중첩 가정"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일정 유량 가정"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일정 기저시간 가정"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/eee1192707e6f7682cccde2269c576e191d9bbea1d82e5dd33253f8fd8edd8c2.webp",
+          "alt": "2026년 국가직 7급 수리수문학 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단위유량도 이론의 기본 가정에 해당하지 않는 것은?\n①비례 가정\n②중첩 가정\n③일정 유량 가정\n④일정 기저시간 가정",
+      "answer": 2,
+      "explanation": "일정 지속기간의 유효우량에 대해 선형 응답과 일정한 기저시간을 가정한다.",
+      "choiceNotes": [
+        "유효우량 배수에 비례해 유량도 종거가 변한다.",
+        "시간을 옮긴 직접유출 응답들을 더할 수 있다.",
+        "유량 자체는 시간에 따라 증가하고 감소한다.",
+        "같은 지속기간이면 직접유출 기저시간이 일정하다고 본다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-03",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "가능최대강수량",
+      "prompt": "가능최대강수량(probable maximum precipitation)을 산정하는 방법에 해당하지 않는 것은?",
+      "options": [
+        "NRCS 방법",
+        "수문기상학적 방법",
+        "포락곡선(envelop curve) 방법",
+        "통계학적 방법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/7f877e07a072afbf7181fe8a4a5cbfd01c0067b62475aac5dbfdbbd04f9f74f3.webp",
+              "alt": "2026년 국가직 7급 수리수문학 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "NRCS 방법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "수문기상학적 방법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "포락곡선(envelop curve) 방법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "통계학적 방법"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/7f877e07a072afbf7181fe8a4a5cbfd01c0067b62475aac5dbfdbbd04f9f74f3.webp",
+          "alt": "2026년 국가직 7급 수리수문학 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "가능최대강수량(probable maximum precipitation)을 산정하는 방법에 해당하지 않는 것은?\n①NRCS 방법\n②수문기상학적 방법\n③포락곡선(envelop curve) 방법\n④통계학적 방법",
+      "answer": 0,
+      "explanation": "가능최대강수량은 극한 호우의 물리적 한계나 관측 자료를 이용해 추정한다.",
+      "choiceNotes": [
+        "NRCS 유출곡선지수법은 강우에서 직접유출량을 구하는 방법이다.",
+        "호우의 수분량 등을 극대화해 추정한다.",
+        "관측 극값의 상한을 감싸는 곡선을 이용한다.",
+        "극한 강우자료의 통계적 성질을 이용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-04",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "경제단면",
+      "prompt": "폭 b와 수심 h인 직사각형 수로의 최적수리단면",
+      "options": [
+        "b=h/2",
+        "b=h",
+        "b=√2 h",
+        "b=2h"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/8788614bf1e109d3a33a2d0c60d0d7387f1ca2b068b7de216752266a26b03a8d.webp",
+              "alt": "2026년 국가직 7급 수리수문학 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "b=h/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "b=h"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "b=√2 h"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "b=2h"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/8788614bf1e109d3a33a2d0c60d0d7387f1ca2b068b7de216752266a26b03a8d.webp",
+          "alt": "2026년 국가직 7급 수리수문학 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "폭 b와 수심 h인 직사각형 수로의 최적수리단면\n①b=h/2\n②b=h\n③b=√2 h\n④b=2h",
+      "answer": 3,
+      "explanation": "단면적 A를 고정하고 윤변 A/h+2h를 최소화한다. 미분하면 −A/h²+2=0이다.",
+      "choiceNotes": [
+        "폭이 지나치게 좁아 양옆 윤변이 길다.",
+        "수면은 젖은 둘레에 포함되지 않는다.",
+        "최적 조건은 b/h=2다.",
+        "A=2h²이고 A=bh이므로 b=2h다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-05",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "물의 물성",
+      "prompt": "표준 대기압에서 물의 온도가 10 °C에서 50 °C로 상승할 때 나타나는 현상으로 옳지 않은 것은?",
+      "options": [
+        "밀도가 감소한다.",
+        "점성계수가 감소한다.",
+        "표면장력이 감소한다.",
+        "체적탄성계수가 감소한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/110adfa66ea819898a258b07c821e40f9de5707e1e24a27ba82eaf1bc6f43076.webp",
+              "alt": "2026년 국가직 7급 수리수문학 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "밀도가 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "점성계수가 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "표면장력이 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "체적탄성계수가 감소한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/110adfa66ea819898a258b07c821e40f9de5707e1e24a27ba82eaf1bc6f43076.webp",
+          "alt": "2026년 국가직 7급 수리수문학 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "표준 대기압에서 물의 온도가 10 °C에서 50 °C로 상승할 때 나타나는 현상으로 옳지 않은 것은?\n①밀도가 감소한다.\n②점성계수가 감소한다.\n③표면장력이 감소한다.\n④체적탄성계수가 감소한다.",
+      "answer": 3,
+      "explanation": "표준 대기압에서 10℃에서 50℃까지 물의 체적탄성계수는 증가한다. 모든 온도에 일반화하지 않는다.",
+      "choiceNotes": [
+        "이 구간에서는 온도가 오르면 밀도가 줄어든다.",
+        "액체 물의 점성계수가 작아진다.",
+        "액체와 공기 경계의 표면장력도 낮아진다.",
+        "이 온도 구간의 변화 방향을 반대로 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-06",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "유체운동",
+      "prompt": "유적선에 대한 설명으로 옳은 것은?",
+      "options": [
+        "특정 시간에 속도가 같은 점을 연결한 선",
+        "특정 시간에 유동방향에 접선이 되도록 유동장에 그려진 선",
+        "일정 시간 동안 특정 유체입자가 이동한 경로를 연결한 선",
+        "일정 시간 동안 특정 지점을 통과한 유체입자들의 현재 위치를 연결한 선"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/171f9c8a9225b2e85a9256bda16dc808e70b2616772329667565aea16c732214.webp",
+              "alt": "2026년 국가직 7급 수리수문학 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "특정 시간에 속도가 같은 점을 연결한 선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "특정 시간에 유동방향에 접선이 되도록 유동장에 그려진 선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일정 시간 동안 특정 유체입자가 이동한 경로를 연결한 선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일정 시간 동안 특정 지점을 통과한 유체입자들의 현재 위치를 연결한 선"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/171f9c8a9225b2e85a9256bda16dc808e70b2616772329667565aea16c732214.webp",
+          "alt": "2026년 국가직 7급 수리수문학 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유적선에 대한 설명으로 옳은 것은?\n①특정 시간에 속도가 같은 점을 연결한 선\n②특정 시간에 유동방향에 접선이 되도록 유동장에 그려진 선\n③일정 시간 동안 특정 유체입자가 이동한 경로를 연결한 선\n④일정 시간 동안 특정 지점을 통과한 유체입자들의 현재 위치를 연결한 선",
+      "answer": 2,
+      "explanation": "유적선은 동일한 유체입자 하나를 시간에 따라 추적한 경로다.",
+      "choiceNotes": [
+        "속도 크기가 같은 점을 잇는 등속선이다.",
+        "각 점에서 속도벡터가 접하는 곡선은 유선이다.",
+        "한 입자가 이동한 자취를 기록한다.",
+        "한 지점을 통과한 여러 입자의 현재 위치는 유맥선을 이룬다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-07",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "평균유속",
+      "prompt": "3점법으로 계산한 평균유속 m/s",
+      "options": [
+        "7/3",
+        "8/3",
+        "9/4",
+        "11/4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/88c4053a35109ce042c317d7822c9cee9121f1c667408eb728a742ca85f495b3.webp",
+              "alt": "2026년 국가직 7급 수리수문학 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "7/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9/4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "11/4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/88c4053a35109ce042c317d7822c9cee9121f1c667408eb728a742ca85f495b3.webp",
+          "alt": "2026년 국가직 7급 수리수문학 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "3점법으로 계산한 평균유속 m/s\n①7/3\n②8/3\n③9/4\n④11/4",
+      "answer": 2,
+      "explanation": "3점법은 0.2h와 0.8h의 속도에 각각 1, 0.6h의 속도에 2의 가중치를 준다.",
+      "choiceNotes": [
+        "세 측정값을 단순 평균한 값이다.",
+        "사용할 세 수심과 가중치를 모두 확인해야 한다.",
+        "(4+2×2+1)/4=9/4m/s다.",
+        "0.4h에서 잰 3을 중간 가중값으로 잘못 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-08",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "합리식",
+      "prompt": "합리식과 강우강도 I=3600/(t+10)을 이용한 첨두홍수량 ㎥/s",
+      "options": [
+        "50",
+        "60",
+        "75",
+        "100"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/0b398e94e7c5db037652b517362e4ef50b3651dd76b41d6aa12e15a20af4daa9.webp",
+              "alt": "2026년 국가직 7급 수리수문학 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "75"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/0b398e94e7c5db037652b517362e4ef50b3651dd76b41d6aa12e15a20af4daa9.webp",
+          "alt": "2026년 국가직 7급 수리수문학 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "합리식과 강우강도 I=3600/(t+10)을 이용한 첨두홍수량 ㎥/s\n①50\n②60\n③75\n④100",
+      "answer": 1,
+      "explanation": "도달시간은 5+10=15분이고 강우강도는 3600/25=144mm/h다.",
+      "choiceNotes": [
+        "강우지속시간을 20분으로 둔 경우다.",
+        "Q=CIA/3.6=0.75×144×2/3.6=60이다.",
+        "유입시간을 제외해 유하시간만 썼다.",
+        "유하시간을 제외해 유입시간만 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-09",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "절대압력",
+      "prompt": "대기와 접하고 있는 유체가 0.5 m 깊이에서 절대압력이 105 kPa일 때, 대기압의 절대압력[kPa]은? (단, 유체의 단위중량은 8 kN/m3이다)",
+      "options": [
+        "4",
+        "97",
+        "101",
+        "109"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/e4413c19da47caca25e54a84e2f9fc34f89375e59801b0ca5032a337556da37f.webp",
+              "alt": "2026년 국가직 7급 수리수문학 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "97"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "101"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "109"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/e4413c19da47caca25e54a84e2f9fc34f89375e59801b0ca5032a337556da37f.webp",
+          "alt": "2026년 국가직 7급 수리수문학 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "대기와 접하고 있는 유체가 0.5 m 깊이에서 절대압력이 105 kPa일 때, 대기압의 절대압력[kPa]은? (단, 유체의 단위중량은 8 kN/m3이다)\n①4\n②97\n③101\n④109",
+      "answer": 2,
+      "explanation": "깊이 0.5m에서 액체가 더하는 압력은 8×0.5=4kPa다.",
+      "choiceNotes": [
+        "액체 기둥이 더한 게이지압이다.",
+        "4를 두 번 뺀 값이다.",
+        "105−4=101kPa가 자유수면의 대기압이다.",
+        "깊은 지점에서 수면으로 올라가므로 빼야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-10",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "다르시 유속",
+      "prompt": "대수층의 Darcy 유속 m/day 및 유량 ㎥/day",
+      "options": [
+        "1, 1000",
+        "1, 5000",
+        "25, 5000",
+        "25, 25000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/b244143ecc044d86445ccd7299a9ab2f4b56fc48862c21434515d9df51b4325a.webp",
+              "alt": "2026년 국가직 7급 수리수문학 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1, 1000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1, 5000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "25, 5000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "25, 25000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/b244143ecc044d86445ccd7299a9ab2f4b56fc48862c21434515d9df51b4325a.webp",
+          "alt": "2026년 국가직 7급 수리수문학 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "대수층의 Darcy 유속 m/day 및 유량 ㎥/day\n①1, 1000\n②1, 5000\n③25, 5000\n④25, 25000",
+      "answer": 0,
+      "explanation": "전체 단면 기준 유속은 공극유속과 공극률의 곱이다. 단면적은 25×40=1000㎡다.",
+      "choiceNotes": [
+        "0.2×5=1m/day이고 유량은 1000㎥/day다.",
+        "공극유속을 전체 면적에 곱했다.",
+        "유속 변환에서 공극률을 나눴고 유량에도 공극비율을 빠뜨렸다.",
+        "공극유속보다 큰 25를 전체 단면에 적용했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-11",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "점변류",
+      "prompt": "개수로 점변류에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "수로경사가 한계경사일 때 등류수심과 한계수심은 일치한다.",
+        "수로경사가 한계경사보다 급할 때 등류수심이 한계수심보다 크다.",
+        "완경사 수로에서 수심이 한계수심보다 클 때 프루드수(Froude number)는 1보다 작다.",
+        "급경사 수로에서 수심이 한계수심과 등류수심 사이에 위치할 때 S2 수면곡선형이 나타난다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/89b3c60abe45a22bd624565188bdd60d5cd0b8eee3f1fa33d64b4b08ec516865.webp",
+              "alt": "2026년 국가직 7급 수리수문학 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "수로경사가 한계경사일 때 등류수심과 한계수심은 일치한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "수로경사가 한계경사보다 급할 때 등류수심이 한계수심보다 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "완경사 수로에서 수심이 한계수심보다 클 때 프루드수(Froude number)는 1보다 작다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "급경사 수로에서 수심이 한계수심과 등류수심 사이에 위치할 때 S2 수면곡선형이 나타난다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/89b3c60abe45a22bd624565188bdd60d5cd0b8eee3f1fa33d64b4b08ec516865.webp",
+          "alt": "2026년 국가직 7급 수리수문학 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "개수로 점변류에 대한 설명으로 옳지 않은 것은?\n①수로경사가 한계경사일 때 등류수심과 한계수심은 일치한다.\n②수로경사가 한계경사보다 급할 때 등류수심이 한계수심보다 크다.\n③완경사 수로에서 수심이 한계수심보다 클 때 프루드수(Froude number)는 1보다 작다.\n④급경사 수로에서 수심이 한계수심과 등류수심 사이에 위치할 때 S2 수면곡선형이 나타난다.",
+      "answer": 1,
+      "explanation": "급경사는 등류수심이 한계수심보다 작아 등류에서 사류가 되는 경사다.",
+      "choiceNotes": [
+        "두 수심이 같은 조건이 한계경사다.",
+        "급경사에서 두 수심의 대소가 반대다.",
+        "한계보다 깊으면 상류로 프루드수가 1보다 작다.",
+        "급경사의 두 기준 수심 사이가 S2다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-12",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "단위유량도 변환",
+      "prompt": "3시간 단위유량도 종거의 최댓값 ㎥/s",
+      "options": [
+        "29/4",
+        "26/3",
+        "29/3",
+        "12"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/98a8995826e4785d3d587962153ccd20cbf1acd4d86b5b8f7c155a4b96a8fb0d.webp",
+              "alt": "2026년 국가직 7급 수리수문학 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "29/4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "26/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "29/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/98a8995826e4785d3d587962153ccd20cbf1acd4d86b5b8f7c155a4b96a8fb0d.webp",
+          "alt": "2026년 국가직 7급 수리수문학 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "3시간 단위유량도 종거의 최댓값 ㎥/s\n①29/4\n②26/3\n③29/3\n④12",
+      "answer": 1,
+      "explanation": "1시간 간격으로 세 유량도를 옮겨 더한 후 3으로 나눈다. 세 시간 합의 최댓값은 6+12+8이다.",
+      "choiceNotes": [
+        "전체 종거를 합쳐 4로 나눈 방식은 틀렸다.",
+        "최대 합 26을 3으로 나눈다.",
+        "서로 다른 네 시간 종거가 포함됐다.",
+        "원래 한 시간 유량도의 첨두값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-13",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "관벽 마찰",
+      "prompt": "직경 2 cm인 수평 관수로에서 물이 4 m 흐르는 동안 압력강하가 6 kPa 발생했을 때, 관로 벽면에서의 마찰응력[N/m2]은? (단, 관수로 흐름은 층류이다)",
+      "options": [
+        "7.5",
+        "75",
+        "750",
+        "7,500"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/ac387fd52ecca4487e55c2761ddd01774241cf2b2dfde833f85b09ec5872f3ee.webp",
+              "alt": "2026년 국가직 7급 수리수문학 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "7.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "75"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "750"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7,500"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/ac387fd52ecca4487e55c2761ddd01774241cf2b2dfde833f85b09ec5872f3ee.webp",
+          "alt": "2026년 국가직 7급 수리수문학 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직경 2 cm인 수평 관수로에서 물이 4 m 흐르는 동안 압력강하가 6 kPa 발생했을 때, 관로 벽면에서의 마찰응력[N/m2]은? (단, 관수로 흐름은 층류이다)\n①7.5\n②75\n③750\n④7,500",
+      "answer": 0,
+      "explanation": "압력차가 단면에 가하는 힘과 원주 벽면에서 생기는 마찰력을 같게 놓으면 τ=ΔpD/(4L)이다.",
+      "choiceNotes": [
+        "6000×0.02/(4×4)=7.5Pa다.",
+        "2cm는 0.2m가 아니다.",
+        "지름 2를 미터로 넣은 값이다.",
+        "킬로파스칼을 파스칼로 중복 환산한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-14",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "수력발전",
+      "prompt": "수력발전소에서 2 m3/s의 유량으로 발전하고 있다. 총낙차는 100 m, 관로의 손실수두가 10 m, 수차와 발전기의 합성효율이 80 %일 때, 발전되는 동력[kW]은? (단, 물의 단위중량은 10 kN/m3이다)",
+      "options": [
+        "1,440",
+        "1,760",
+        "2,250",
+        "2,750"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/a6e0f55dae7f4315b945e17da22ceb3476d4c4642d9dc70c2620456a518ed5d5.webp",
+              "alt": "2026년 국가직 7급 수리수문학 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1,440"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1,760"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2,250"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2,750"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/a6e0f55dae7f4315b945e17da22ceb3476d4c4642d9dc70c2620456a518ed5d5.webp",
+          "alt": "2026년 국가직 7급 수리수문학 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "수력발전소에서 2 m3/s의 유량으로 발전하고 있다. 총낙차는 100 m, 관로의 손실수두가 10 m, 수차와 발전기의 합성효율이 80 %일 때, 발전되는 동력[kW]은? (단, 물의 단위중량은 10 kN/m3이다)\n①1,440\n②1,760\n③2,250\n④2,750",
+      "answer": 0,
+      "explanation": "유효낙차는 총낙차에서 손실을 뺀 90m다. 발전출력은 단위중량×유량×유효낙차×효율이다.",
+      "choiceNotes": [
+        "10×2×90×0.8=1440kW다.",
+        "손실을 더해 110m로 두었다.",
+        "낙차는 맞지만 효율로 나누었다.",
+        "손실을 더하고 효율도 역으로 반영했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-15",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "관 마찰계수",
+      "prompt": "마찰손실계수와 레이놀즈수의 관계 중 옳은 것",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄹ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/31b5616515db232539bc3cf052f74712257d76caa17a0cd313fc7de93bc1514f.webp",
+              "alt": "2026년 국가직 7급 수리수문학 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/31b5616515db232539bc3cf052f74712257d76caa17a0cd313fc7de93bc1514f.webp",
+          "alt": "2026년 국가직 7급 수리수문학 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "마찰손실계수와 레이놀즈수의 관계 중 옳은 것\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄹ\n④ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "마찰계수는 레이놀즈수와 상대조도에 의존한다. 매끈한 관의 제시된 난류 범위에서는 레이놀즈수로 표현할 수 있다.",
+      "choiceNotes": [
+        "층류에서는 64/Re로 반비례한다.",
+        "ㄱ과 ㄷ이 맞다.",
+        "층류에서 비례하지 않고 완전거친 영역에서 상대조도가 지배한다.",
+        "완전거친 난류에서는 Re 의존성이 사라진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-16",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "관망 보정",
+      "prompt": "Hardy Cross 관망해석에 대한 옳은 조합",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/8c82fa3be575ebfffde3ebe083f77c87d8ec36df1a5da3c5f5cbac815e857d14.webp",
+              "alt": "2026년 국가직 7급 수리수문학 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/8c82fa3be575ebfffde3ebe083f77c87d8ec36df1a5da3c5f5cbac815e857d14.webp",
+          "alt": "2026년 국가직 7급 수리수문학 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "Hardy Cross 관망해석에 대한 옳은 조합\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 0,
+      "explanation": "절점의 유량 연속을 만족시킨 뒤 폐회로의 부호 있는 손실수두 합이 0에 가까워지도록 보정한다.",
+      "choiceNotes": [
+        "질량 보존과 에너지 보존을 함께 적용한다.",
+        "1.85는 통상 헤이즌 윌리엄스 식의 지수다.",
+        "마찰계수가 일정하면 다르시 바이스바흐 손실은 유량 제곱에 비례한다.",
+        "ㄷ을 함께 선택할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-17",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "한계수심",
+      "prompt": "직사각형 수로의 한계수심 m 및 경사",
+      "options": [
+        "1/3, 완경사",
+        "1/3, 급경사",
+        "2/3, 완경사",
+        "2/3, 급경사"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/d3e70e16ac7a9bd882bb94f9b86db5c7c6c74e77240b0108c082484f0091ba3a.webp",
+              "alt": "2026년 국가직 7급 수리수문학 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/3, 완경사"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/3, 급경사"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/3, 완경사"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/3, 급경사"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/d3e70e16ac7a9bd882bb94f9b86db5c7c6c74e77240b0108c082484f0091ba3a.webp",
+          "alt": "2026년 국가직 7급 수리수문학 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직사각형 수로의 한계수심 m 및 경사\n①1/3, 완경사\n②1/3, 급경사\n③2/3, 완경사\n④2/3, 급경사",
+      "answer": 0,
+      "explanation": "직사각형 수로에서 한계수심의 세제곱은 Q²/(gb²)=(10/3)/(10×9)=1/27이다.",
+      "choiceNotes": [
+        "한계수심 1/3m가 등류수심 √3/3m보다 작아 완경사다.",
+        "급경사라면 등류수심이 더 얕아야 한다.",
+        "경사는 맞지만 세제곱근이 틀렸다.",
+        "한계수심과 경사 분류가 모두 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-18",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "유황곡선",
+      "prompt": "유황곡선의 유량변동계수",
+      "options": [
+        "50",
+        "100",
+        "300",
+        "5000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/55f8377829ae591cc0d74072e0b9da5bac98de055abba4f720e98d0a9b91c0db.webp",
+              "alt": "2026년 국가직 7급 수리수문학 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "300"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/55f8377829ae591cc0d74072e0b9da5bac98de055abba4f720e98d0a9b91c0db.webp",
+          "alt": "2026년 국가직 7급 수리수문학 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유황곡선의 유량변동계수\n①50\n②100\n③300\n④5000",
+      "answer": 1,
+      "explanation": "하상계수는 최대유량을 최소유량으로 나눈 값이다. 로그 눈금에서 양 끝은 약 5000과 50이다.",
+      "choiceNotes": [
+        "최소유량 자체다.",
+        "5000/50=100이다.",
+        "중간 지점의 유량을 비율로 쓰지 않는다.",
+        "최대유량을 최소유량으로 나눠야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-19",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "수리모형",
+      "prompt": "축척 1/100 여수로 모형의 힘 1N에 대응하는 원형의 힘 kN",
+      "options": [
+        "0.1",
+        "10",
+        "100",
+        "1000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/96384c5c8c758710f238b24fbc4c330eab9c4a6a76f14e7597af1d231db06bbd.webp",
+              "alt": "2026년 국가직 7급 수리수문학 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/96384c5c8c758710f238b24fbc4c330eab9c4a6a76f14e7597af1d231db06bbd.webp",
+          "alt": "2026년 국가직 7급 수리수문학 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "축척 1/100 여수로 모형의 힘 1N에 대응하는 원형의 힘 kN\n①0.1\n②10\n③100\n④1000",
+      "answer": 3,
+      "explanation": "중력 지배 자유수면 흐름의 프루드 상사에서 같은 유체의 힘 비는 길이비의 세제곱이다.",
+      "choiceNotes": [
+        "길이비만 곱했다.",
+        "면적비만 반영했다.",
+        "힘은 100³배로 확대해야 한다.",
+        "1×100³N=1000kN이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-20",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "정상 우물",
+      "prompt": "비피압대수층 우물의 정상 양수량 ㎥/s",
+      "options": [
+        "0.05",
+        "0.15",
+        "0.25",
+        "0.35"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/d9539ded0b8398a7e0cd9662717c612971fbb009707ff797fba7cd0f0fcc8548.webp",
+              "alt": "2026년 국가직 7급 수리수문학 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.05"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.35"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/d9539ded0b8398a7e0cd9662717c612971fbb009707ff797fba7cd0f0fcc8548.webp",
+          "alt": "2026년 국가직 7급 수리수문학 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "비피압대수층 우물의 정상 양수량 ㎥/s\n①0.05\n②0.15\n③0.25\n④0.35",
+      "answer": 1,
+      "explanation": "비피압 우물의 양수량은 πK(h₂²−h₁²)/ln(r₂/r₁)이다. 반경비가 문제에서 준 e다.",
+      "choiceNotes": [
+        "수두 제곱 차에 π를 곱해야 한다.",
+        "3×0.0001×(900−400)/1=0.15다.",
+        "두 수위는 더하거나 단순 차로 쓰지 않는다.",
+        "제곱 차는 500이며 두 제곱의 합을 쓰지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-22",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "경사 수문",
+      "prompt": "경사 수문에 작용하는 정수압 합력 kN 및 작용점 수심 m",
+      "options": [
+        "160, 13/6",
+        "160, 7/3",
+        "320, 13/6",
+        "320, 7/3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/c33b227466f98ccc8639be484f12f580ba1848736c05a4d2babe21d61c4fe553.webp",
+              "alt": "2026년 국가직 7급 수리수문학 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "160, 13/6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "160, 7/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "320, 13/6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "320, 7/3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/c33b227466f98ccc8639be484f12f580ba1848736c05a4d2babe21d61c4fe553.webp",
+          "alt": "2026년 국가직 7급 수리수문학 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "경사 수문에 작용하는 정수압 합력 kN 및 작용점 수심 m\n①160, 13/6\n②160, 7/3\n③320, 13/6\n④320, 7/3",
+      "answer": 0,
+      "explanation": "중심 수심은 1+2sin30°=2m다. 압력중심은 도심에서 I sin²30°/(A×2)=1/6m 더 깊다.",
+      "choiceNotes": [
+        "10×8×2=160kN이고 작용 수심은 13/6m다.",
+        "수심으로 환산할 때 경사 보정이 한 번 더 필요하다.",
+        "수문 길이 4m를 중심 수심으로 쓰면 힘이 두 배다.",
+        "합력과 작용점 깊이를 모두 크게 계산했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-23",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "수면곡선",
+      "prompt": "완경사와 급경사 수로에 형성되는 점변류 수면곡선에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "S1 수면곡선은 상류 흐름으로 수심이 증가함에 따라 수면은 수평을 이루게 된다.",
+        "S3 수면곡선의 하류단은 등류수심선에 점근한다.",
+        "M2 수면곡선의 상류단은 한계수심선에 직교하며 하류단은 등류수심선에 점근한다.",
+        "M3 수면곡선은 수문 하류에서 사류가 발생하는 수로에서 나타나며 수로의 길이가 충분히 길면 도수현상이 발생한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/b1afdb77e19c3cad5828fb09939d267beb443e5f3c055345c619573f6c6bad8c.webp",
+              "alt": "2026년 국가직 7급 수리수문학 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "S1 수면곡선은 상류 흐름으로 수심이 증가함에 따라 수면은 수평을 이루게 된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "S3 수면곡선의 하류단은 등류수심선에 점근한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "M2 수면곡선의 상류단은 한계수심선에 직교하며 하류단은 등류수심선에 점근한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "M3 수면곡선은 수문 하류에서 사류가 발생하는 수로에서 나타나며 수로의 길이가 충분히 길면 도수현상이 발생한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/b1afdb77e19c3cad5828fb09939d267beb443e5f3c055345c619573f6c6bad8c.webp",
+          "alt": "2026년 국가직 7급 수리수문학 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "완경사와 급경사 수로에 형성되는 점변류 수면곡선에 대한 설명으로 옳지 않은 것은?\n①S1 수면곡선은 상류 흐름으로 수심이 증가함에 따라 수면은 수평을 이루게 된다.\n②S3 수면곡선의 하류단은 등류수심선에 점근한다.\n③M2 수면곡선의 상류단은 한계수심선에 직교하며 하류단은 등류수심선에 점근한다.\n④M3 수면곡선은 수문 하류에서 사류가 발생하는 수로에서 나타나며 수로의 길이가 충분히 길면 도수현상이 발생한다.",
+      "answer": 2,
+      "explanation": "M2는 상류에서 등류수심에 점근하고 하류에서 한계수심 쪽으로 내려간다.",
+      "choiceNotes": [
+        "S1은 깊어지면서 수면이 수평에 가까워진다.",
+        "S3는 하류로 갈수록 등류수심에 접근한다.",
+        "두 끝의 특징을 서로 바꿨다.",
+        "수문을 통과한 사류가 완경사에서 하류의 상류 흐름과 만나 도수할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-24",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "하천차수",
+      "prompt": "스트랄러 하천차수와 하천밀도 km⁻¹",
+      "options": [
+        "3, 1/2",
+        "3, 4/3",
+        "4, 1/2",
+        "4, 4/3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/09d3e42f7b601cd28b3f9814aef8437b769eabc26fcafcdd0e949b1466aeb85c.webp",
+              "alt": "2026년 국가직 7급 수리수문학 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 4/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4, 1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4, 4/3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/09d3e42f7b601cd28b3f9814aef8437b769eabc26fcafcdd0e949b1466aeb85c.webp",
+          "alt": "2026년 국가직 7급 수리수문학 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "스트랄러 하천차수와 하천밀도 km⁻¹\n①3, 1/2\n②3, 4/3\n③4, 1/2\n④4, 4/3",
+      "answer": 0,
+      "explanation": "같은 차수가 만날 때만 하나 높인다. 두 2차 하천이 만나 3차가 되고 유로 총길이 12km를 면적 24㎢로 나눈다.",
+      "choiceNotes": [
+        "3차와 12/24=1/2이 맞다.",
+        "밀도는 유로 길이를 유역면적으로 나눈다.",
+        "낮은 차수의 지류가 더 합쳐져도 4차가 되지 않는다.",
+        "동일 차수의 합류 규칙과 밀도가 모두 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-hydraulics-25",
+      "subjectId": "hydraulics",
+      "kind": "official",
+      "unit": "비에너지",
+      "prompt": "상류 수위에 영향을 주지 않는 바닥 상승 높이의 최댓값 m",
+      "options": [
+        "1.15",
+        "1.25",
+        "1.35",
+        "1.45"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/hydraulics/873a47acb0bc49c190a9325a8f13f52fbc2b744dd4450add03684e91b83505f9.webp",
+              "alt": "2026년 국가직 7급 수리수문학 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1.15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1.35"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1.45"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/hydraulics/873a47acb0bc49c190a9325a8f13f52fbc2b744dd4450add03684e91b83505f9.webp",
+          "alt": "2026년 국가직 7급 수리수문학 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "상류 수위에 영향을 주지 않는 바닥 상승 높이의 최댓값 m\n①1.15\n②1.25\n③1.35\n④1.45",
+      "answer": 1,
+      "explanation": "상류 유속은 √5라 비에너지는 4+5/20=4.25m다. 한계수심은 (80/10)의 세제곱근 2m여서 최소 비에너지는 3m다.",
+      "choiceNotes": [
+        "아직 한계상태까지 0.1m의 여유가 있다.",
+        "4.25−3=1.25m가 한계다.",
+        "남는 비에너지가 2.90m로 최소보다 작다.",
+        "상류 수심을 유지한 채 넘을 수 없는 높이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8.pdf",
+        "sha256": "91890df565f32cdb88b109c575182573d43fec21576adc64f24eb7d8eb0a6ce8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 24,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [
+          21
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": []
     }
   ]
 }

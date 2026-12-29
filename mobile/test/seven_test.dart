@@ -56,6 +56,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('hydraulics', 'civilengineering-7'),
     ('mechanicsfull', 'civilengineering-7'),
     ('archwork', 'architecture-7'),
     ('archstructure', 'architecture-7'),
@@ -101,7 +102,11 @@ void main() {
         );
         expect(paper.coverTitle, '국가직\n7급');
         expect(paper.booklet, '나');
-        expect(paper.questions, hasLength(25));
+        final count = subject == 'hydraulics' ? 24 : 25;
+        expect(paper.questions, hasLength(count));
+        if (subject == 'hydraulics') {
+          expect(paper.questions[20].id, 'official-2026-national7-hydraulics-22');
+        }
         expect(paper.questions.last.id, 'official-2026-national7-$subject-25');
         await controller.openPaper(paper);
         await controller.star(paper.questions.last.id);
@@ -111,8 +116,8 @@ void main() {
         }
         final restored = await StudyController.load(MemoryStorage(), bank);
         await restored.restore(controller.export());
-        expect(restored.paperCorrect(paper), 25);
-        expect(restored.paperCheckpoint(paper)!['index'], 24);
+        expect(restored.paperCorrect(paper), count);
+        expect(restored.paperCheckpoint(paper)!['index'], count - 1);
         expect(restored.state['bookmarks'], contains(paper.questions.last.id));
       },
     );
