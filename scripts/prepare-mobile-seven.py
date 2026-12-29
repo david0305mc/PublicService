@@ -43,6 +43,7 @@ TECH_SUBJECTS = {
     'reactions': '반응공학',
 }
 PAPERS = {
+    'chemthermo': ('화공열역학', 57),
     'chemintro': ('화학개론', 58),
     'soilmechanics': ('토질역학', 48),
     'hydraulics': ('수리수문학', 27),
