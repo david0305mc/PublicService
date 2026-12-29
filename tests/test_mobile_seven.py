@@ -23,7 +23,6 @@ class Seven(unittest.TestCase):
             'circuits': '3431323131422124412132432',
             'electromagnetism': '3322232232114243314441424',
             'physics': '3243443413221243331414214',
-            'regional': '24431224313322113134',
             'correctionfull': '4241343424321111223243331',
             'trade': '3334223411243241343422314',
             'customsfull': '3424131313324341342412314',
@@ -40,9 +39,15 @@ class Seven(unittest.TestCase):
             'constitution': '2341214133443231322314442',
         }
         self.assertEqual(set(keys), set(seven.PAPERS))
-        for subject, answers in keys.items():
-            with self.subTest(subject=subject):
-                rows, assets = seven.build(subject)
+        local_keys = {'regional': '24431224313322113134', 'physics': '22312143434213421443'}
+        self.assertEqual(set(local_keys), set(seven.LOCAL))
+        for local, subject, answers in [
+            (flag, key, value)
+            for flag, group in [(False, keys), (True, local_keys)]
+            for key, value in group.items()
+        ]:
+            with self.subTest(subject=subject, local=local):
+                rows, assets = seven.build(subject, local)
                 self.assertEqual(len(rows), len(answers))
                 self.assertEqual(len(assets), len(rows))
                 for a in assets:

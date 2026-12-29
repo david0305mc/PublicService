@@ -31,24 +31,29 @@ void main() {
     expect(restored.state['bookmarks'], contains(q.id));
     expect(restored.paperCorrect(paper), 1);
   });
-  test('local7 regional paper keeps A booklet and progress', () async {
-    final controller = await StudyController.load(MemoryStorage(), bank);
-    await controller.configureExam('local7', ['local7']);
-    final paper = controller.myPapers.singleWhere(
-      (p) => p.year == 2026 && p.subject == 'regional',
-    );
-    expect(paper.coverTitle, '지방직\n7급');
-    expect(paper.booklet, 'A');
-    expect(paper.questions, hasLength(20));
-    expect(paper.questions.first.id, 'official-2026-local7-regional-01');
-    await controller.openPaper(paper);
-    await controller.star(paper.questions.first.id);
-    await controller.answer(paper.questions.first, 1, 'sure');
-    final restored = await StudyController.load(MemoryStorage(), bank);
-    await restored.restore(controller.export());
-    expect(restored.paperCorrect(paper), 1);
-    expect(restored.state['bookmarks'], contains(paper.questions.first.id));
-  });
+  for (final (subject, track) in [
+    ('regional', 'local7'),
+    ('physics', 'electric-local7'),
+  ]) {
+    test('local7 $subject paper keeps A booklet and progress', () async {
+      final controller = await StudyController.load(MemoryStorage(), bank);
+      await controller.configureExam(track, ['local7']);
+      final paper = controller.myPapers.singleWhere(
+        (p) => p.year == 2026 && p.subject == subject,
+      );
+      expect(paper.coverTitle, '지방직\n7급');
+      expect(paper.booklet, 'A');
+      expect(paper.questions, hasLength(20));
+      expect(paper.questions.first.id, 'official-2026-local7-$subject-01');
+      await controller.openPaper(paper);
+      await controller.star(paper.questions.first.id);
+      await controller.answer(paper.questions.first, 1, 'sure');
+      final restored = await StudyController.load(MemoryStorage(), bank);
+      await restored.restore(controller.export());
+      expect(restored.paperCorrect(paper), 1);
+      expect(restored.state['bookmarks'], contains(paper.questions.first.id));
+    });
+  }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
     ('electromagnetism', 'electric-7'),
@@ -70,27 +75,30 @@ void main() {
     ('economics', 'admin-7'),
     ('constitution', 'admin-7'),
   ]) {
-    test('national7 2026 $track $subject preserves answers and bookmarks', () async {
-      final controller = await StudyController.load(MemoryStorage(), bank);
-      await controller.configureExam(track, ['national7']);
-      final paper = controller.myPapers.singleWhere(
-        (p) => p.year == 2026 && p.subject == subject,
-      );
-      expect(paper.coverTitle, '국가직\n7급');
-      expect(paper.booklet, '나');
-      expect(paper.questions, hasLength(25));
-      expect(paper.questions.last.id, 'official-2026-national7-$subject-25');
-      await controller.openPaper(paper);
-      await controller.star(paper.questions.last.id);
-      for (final q in paper.questions) {
-        await controller.answer(q, q.key.single, 'sure');
-        if (q != paper.questions.last) await controller.next();
-      }
-      final restored = await StudyController.load(MemoryStorage(), bank);
-      await restored.restore(controller.export());
-      expect(restored.paperCorrect(paper), 25);
-      expect(restored.paperCheckpoint(paper)!['index'], 24);
-      expect(restored.state['bookmarks'], contains(paper.questions.last.id));
-    });
+    test(
+      'national7 2026 $track $subject preserves answers and bookmarks',
+      () async {
+        final controller = await StudyController.load(MemoryStorage(), bank);
+        await controller.configureExam(track, ['national7']);
+        final paper = controller.myPapers.singleWhere(
+          (p) => p.year == 2026 && p.subject == subject,
+        );
+        expect(paper.coverTitle, '국가직\n7급');
+        expect(paper.booklet, '나');
+        expect(paper.questions, hasLength(25));
+        expect(paper.questions.last.id, 'official-2026-national7-$subject-25');
+        await controller.openPaper(paper);
+        await controller.star(paper.questions.last.id);
+        for (final q in paper.questions) {
+          await controller.answer(q, q.key.single, 'sure');
+          if (q != paper.questions.last) await controller.next();
+        }
+        final restored = await StudyController.load(MemoryStorage(), bank);
+        await restored.restore(controller.export());
+        expect(restored.paperCorrect(paper), 25);
+        expect(restored.paperCheckpoint(paper)!['index'], 24);
+        expect(restored.state['bookmarks'], contains(paper.questions.last.id));
+      },
+    );
   }
 }

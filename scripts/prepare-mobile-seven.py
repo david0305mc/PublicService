@@ -14,12 +14,11 @@ spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mob
 civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
-LOCAL = {'regional'}
+LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 PAPERS = {
     'circuits': ('회로이론', 62),
     'electromagnetism': ('전기자기학', 41),
     'physics': ('물리학개론', 18),
-    'regional': ('지방자치론', 7),
     'correctionfull': ('교정학', 9),
     'trade': ('무역학', 17),
     'customsfull': ('관세법', 7),
@@ -72,13 +71,21 @@ def final_answers(r, serial):
 
 
 def validate(r):
-    subject, serial = PAPERS[r['subjectId']]
+    local = r['examType'] == 'local7'
+    papers = LOCAL if local else PAPERS
+    if r['subjectId'] not in papers:
+        raise ValueError('시행처와 과목 불일치')
+    subject, serial = papers[r['subjectId']]
+    if local and r['subjectId'] == 'physics':
+        ref = r['localTrackSource']
+        verified(ref['rawFile'], ref['sha256'])
+        if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
+            raise ValueError('지방공무원 시험과목 근거 불일치')
     if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
             raise ValueError('직렬 시험과목표 불일치')
-    local = r['subjectId'] in LOCAL
     count = 20 if local else 25
     archive = LOCAL_ARCHIVE if local else ARCHIVE
     title = '2026년도지방공무원7급등공개경쟁임용필기시험' if local else '2026년도국가공무원7급공개경쟁채용제2차시험'
@@ -132,10 +139,11 @@ def validate(r):
     return pending
 
 
-def build(subject):
-    source, label, count = ('local7', '지방직', 20) if subject in LOCAL else (NATIONAL, '국가직', 25)
+def build(subject, local=False):
+    local = local or subject not in PAPERS
+    source, label, count = ('local7', '지방직', 20) if local else (NATIONAL, '국가직', 25)
     r = read(f'mobile/content/reviews/{subject}-2026-{source}-{subject}.json')
-    if r['subjectId'] != subject:
+    if r['subjectId'] != subject or r['examType'] != source:
         raise ValueError('과목 ID 불일치')
     pending = validate(r)
     images, assets = civil.render_regions(r, r['regions'], 'sourceFile', 'sourceSha256')
@@ -162,8 +170,8 @@ def build(subject):
     return rows, assets
 
 
-def main(subject, check):
-    rows, assets = build(subject)
+def main(subject, check, local=False):
+    rows, assets = build(subject, local)
     catalog = read('mobile/content/catalog.json')
     if subject == 'physics':
         curriculum = catalog['curriculum']
@@ -177,6 +185,9 @@ def main(subject, check):
                 raise ValueError(name+' 과목 불일치')
         expected = dict(id='electric-7', grade='국가직 7급', name='전기', source=NATIONAL,
                         subjectIds=['physics', 'electromagnetism', 'circuits', 'machines'])
+        if local:
+            expected.update(id='electric-local7', grade='지방직 7급', source='local7')
+            expected['subjectIds'].insert(0, 'korean')
         existing = [t for t in curriculum['tracks'] if t['id'] == expected['id']]
         if not existing:
             curriculum['tracks'].append(expected)
@@ -240,7 +251,8 @@ def main(subject, check):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--subject', choices=PAPERS, required=True)
+    parser.add_argument('--subject', choices=sorted(set(PAPERS) | set(LOCAL)), required=True)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--local', action='store_true', help='지방직 7급 원본 선택')
     args = parser.parse_args()
-    main(args.subject, args.check)
+    main(args.subject, args.check, args.local)
