@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mob
 civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
-LOCAL = {'economics': ('경제학원론', 2), 'korean': ('국어(한문 포함)', 3), 'constitution': ('헌법', 11), 'publiclaw': ('행정법', 9), 'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
+LOCAL = {'labor': ('노동법', 4), 'economics': ('경제학원론', 2), 'korean': ('국어(한문 포함)', 3), 'constitution': ('헌법', 11), 'publiclaw': ('행정법', 9), 'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
     'personnel-7': ('인사조직', ['constitution', 'publiclaw', 'publicadmin', 'personnel']),
     'protection-7': ('보호', ['constitution', 'procedure', 'psychology', 'penology']),
@@ -171,7 +171,7 @@ def validate(r):
     if r['subjectId'] not in papers:
         raise ValueError('시행처와 과목 불일치')
     subject, serial = papers[r['subjectId']]
-    if local and r['subjectId'] in ('physics', 'economics'):
+    if local and r['subjectId'] in ('physics', 'economics', 'labor'):
         ref = r['localTrackSource']
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
@@ -182,7 +182,7 @@ def validate(r):
         if (ref['sha256'] != '774d0dc9c7cefd1ee2771731bcc7d3f1a962c09ed0658d2b3a10b1d73c789c33'
                 or ref['asOf'] != r['examDate'] or ref['date'] > r['examDate']):
             raise ValueError('일반행정 선택과목 근거 불일치')
-    if (not local or r['subjectId'] == 'physics') and r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if (local and r['subjectId'] in ('physics', 'labor')) or (not local and r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures')):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         expected_digest = (
@@ -322,6 +322,15 @@ def include_tech_track(curriculum, track_id):
 def main(subject, check, local=False):
     rows, assets = build(subject, local)
     catalog = read('mobile/content/catalog.json')
+    if local and subject == 'labor':
+        tracks = catalog['curriculum']['tracks']
+        expected = dict(id='labor-local7', grade='지방직 7급', name='고용노동', source='local7',
+                        subjectIds=['korean', 'constitution', 'labor', 'publiclaw', 'economics'])
+        found = [t for t in tracks if t['id'] == expected['id']]
+        if not found:
+            tracks.append(expected)
+        elif found != [expected]:
+            raise ValueError('고용노동 과목 불일치')
     if local and subject == 'economics':
         tracks = catalog['curriculum']['tracks']
         expected = dict(id='economics-local7', grade='지방직 7급', name='일반행정(경제학원론)',
