@@ -1,5 +1,9 @@
 # 앱 전용 콘텐츠
 
+## GitHub Actions에서 사용하는 이미지
+
+`mobile/content/images/`의 검토된 WebP는 앱 빌드 입력이다. 새 문항을 추가할 때 해당 WebP와 이미지 원장을 함께 커밋한다. 원본 PDF·HWP와 생성된 `mobile/assets/bank/`는 제외한다. 새로 체크아웃한 작업 폴더에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check` 순서로 확인한다.
+
 ## 2026년 국가직 경제학개론 20문항 (2026-12-29)
 
 4월 4일 국가직 가책형 경제학개론 1~20번을 공무원 → 9급 → 통계에 수록했다. 통계학개론은 아직 미수록이다. 앱 `mobile-979d8a43701b14703381`에 공식 7,618문항과 예제 36문항을 합쳐 7,654문항, 이미지 1,340개가 있다. 기존 7,634문항의 채점 원장을 유지했다.

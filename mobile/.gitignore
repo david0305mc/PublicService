@@ -34,7 +34,10 @@ migrate_working_dir/
 /coverage/
 # Generated from the repository's public question data and approved images.
 /assets/bank/
-/content/images/
+# Reviewed WebP inputs are needed by clean GitHub Actions checkouts.
+/content/images/**
+!/content/images/**/
+!/content/images/**/*.webp
 
 # Symbolication related
 app.*.symbols
