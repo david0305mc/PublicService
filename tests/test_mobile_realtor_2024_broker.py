@@ -33,7 +33,12 @@ class Realtor2024BrokerTests(unittest.TestCase):
   report=lambda deposit,rent:deposit>60000000 or rent>300000
   self.assertFalse(report(60000000,300000));self.assertTrue(report(50000000,400000));self.assertIn('6천만원을초과하거나',self.text(24,'부동산 거래신고 등에 관한 법률 시행령','4-3'));self.assertIn('보증금및차임의증감없이',self.text(24,'부동산 거래신고 등에 관한 법률 시행령','4-3'));self.assertIn('6억원이상',self.text(25,'부동산 거래신고 등에 관한 법률 시행령','별표 1'))
  def test_pending_33_does_not_claim_party_analysis_complete_and_new_tenant_cases_are_exact(self):
-  p=self.r['pendingQuestions'][0];self.assertEqual(p['number'],33);self.assertEqual(p['answer'],5);self.assertFalse(p['publishReady']);self.assertFalse(p['explanationSelfChecked']);self.assertFalse(p['legalBasisSelfChecked']);self.assertEqual([e['article']for e in p['legalEvidence']],['643','644','645']);self.assertIn('원임대인',p['pendingReason'])
+  p=self.r['pendingQuestions'][0];self.assertEqual(p['number'],33);self.assertEqual(p['answer'],5);self.assertFalse(p['publishReady']);self.assertFalse(p['explanationSelfChecked']);self.assertFalse(p['legalBasisSelfChecked'])
+  self.assertIn('원임대인',p['pendingReason'])
+  self.assertEqual([e['article'] for e in p['legalEvidence'] if e['law']=='민법'],['643','644','645','282','283'])
+  self.assertEqual([e['caseNumber'] for e in p['legalEvidence'] if e.get('sourceType')=='court-decision'],
+                   ['2013다48364,48371','2003다7685','2014다72449, 72456'])
+  self.assertEqual(set(p['recheck']['statementFindings']),set('ㄱㄴㄷㄹ'))
   for n,k,date,term in [(29,'2018다268538','2021-12-30','통정허위표시'),(34,'2005다4529','2005-06-09','먼저 이행'),(36,'2021다210720','2022-03-17','임차권을 대항'),(39,'2017다228007','2021-04-29','지료')]:
    e=next(e for e in self.q[n]['legalEvidence']if e.get('caseNumber')==k);self.assertEqual(e['decisionDate'],date);self.assertIn(term,(ROOT/e['textFile']).read_text())
   self.assertIn('송달',self.text(34,'주택임대차보호법','3-3'));self.assertIn('제292조제3항',self.text(34,'주택임대차보호법','3-3'));self.assertEqual(self.q[34]['answer'],4)

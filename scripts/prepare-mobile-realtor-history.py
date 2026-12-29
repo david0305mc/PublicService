@@ -1,6 +1,5 @@
 """Export individually reviewed historical originals to the app only."""
 import argparse, importlib.util, json
-from datetime import date
 from pathlib import Path
 import fitz
 
@@ -80,16 +79,10 @@ def validate(review, key):
         if (review['stage'] == 2 or n > 40) and (not row.get('legalEvidence') or not row.get('references')):
             raise ValueError('Historical civil explanation needs preserved legal evidence')
         for evidence in row['legalEvidence']:
-            field = 'decisionDate' if evidence.get('sourceType') == 'court-decision' else 'observedEffectiveDate'
-            try:
-                observed = date.fromisoformat(evidence[field])
-                exam_date = date.fromisoformat(review['examDate'])
-            except (KeyError, TypeError, ValueError) as error:
-                raise ValueError('Invalid historical legal evidence date') from error
-            if evidence.get('asOf') != review['examDate'] or observed > exam_date:
-                raise ValueError('Historical explanation needs evidence available by the exam date')
+            common.evidence_date(evidence, review['examDate'])
     if set(review['pendingOriginalNumbers']) != set(range(1,size+1)) - seen:
         raise ValueError('Historical pending coverage mismatch')
+    common.validate_pending(review, key['answers'], review['examDate'])
     if review['fullPaperReviewed'] is not (len(seen) == size):
         raise ValueError('Historical full-paper claim mismatch')
 
@@ -99,6 +92,7 @@ def paper_rows(review):
     source = common.preserved(review['sourceFile'],review['sourceSha256'],'data/originals/qnet/')
     common.preserved(key['sourceFile'],key['sourceSha256'],'data/originals/qnet/')
     doc = fitz.open(source)
+    common.verify_pending_sources(doc, review)
     rows = []
     numbers = {r['number'] for r in review['questions']}
     stage = review['stage']

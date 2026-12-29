@@ -3701,6 +3701,46 @@
           "sourceType": "court-decision",
           "decisionDate": "2012-05-10",
           "article": "판결요지"
+        },
+        {
+          "law": "부동산등기법",
+          "article": "52",
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%B6%80%EB%8F%99%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95&joNo=005200&efYd=20261031&mode=11",
+          "sha256": "e8ca0a12f525e76f4dbad15d5e0d434d670a41309c5d334f69d22d70064dbfd1",
+          "rawFile": "data/staging/law-review/e8ca0a12f525e76f4dbad15d5e0d434d670a41309c5d334f69d22d70064dbfd1.html",
+          "textFile": "data/staging/law-review/e8ca0a12f525e76f4dbad15d5e0d434d670a41309c5d334f69d22d70064dbfd1.txt",
+          "observedEffectiveDate": "2025-01-31"
+        },
+        {
+          "law": "민사집행규칙",
+          "article": "175",
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EA%B7%9C%EC%B9%99&joNo=017500&efYd=20261031&mode=11",
+          "sha256": "b15f5d9ddfa56d48964654eb7712747f8c63fb554377ddae8fc6e5fa7a030159",
+          "rawFile": "data/staging/law-review/b15f5d9ddfa56d48964654eb7712747f8c63fb554377ddae8fc6e5fa7a030159.html",
+          "textFile": "data/staging/law-review/b15f5d9ddfa56d48964654eb7712747f8c63fb554377ddae8fc6e5fa7a030159.txt",
+          "observedEffectiveDate": "2025-07-12"
+        },
+        {
+          "law": "민사집행규칙",
+          "article": "213",
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EA%B7%9C%EC%B9%99&joNo=021300&efYd=20261031&mode=11",
+          "sha256": "d63e24aaebbde94ccfb9398039c6cac3655acff47b89dc57e2700a9f128a8933",
+          "rawFile": "data/staging/law-review/d63e24aaebbde94ccfb9398039c6cac3655acff47b89dc57e2700a9f128a8933.html",
+          "textFile": "data/staging/law-review/d63e24aaebbde94ccfb9398039c6cac3655acff47b89dc57e2700a9f128a8933.txt",
+          "observedEffectiveDate": "2025-07-12"
+        },
+        {
+          "law": "민사집행법",
+          "article": "144",
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EB%AF%BC%EC%82%AC%EC%A7%91%ED%96%89%EB%B2%95&joNo=014400&efYd=20261031&mode=11",
+          "sha256": "ee797d734468e443cf996758f789684731c266f009fb83a9203727fabd4ce7d4",
+          "rawFile": "data/staging/law-review/ee797d734468e443cf996758f789684731c266f009fb83a9203727fabd4ce7d4.html",
+          "textFile": "data/staging/law-review/ee797d734468e443cf996758f789684731c266f009fb83a9203727fabd4ce7d4.txt",
+          "observedEffectiveDate": "2026-02-01"
         }
       ],
       "followupReview": {
@@ -3709,6 +3749,16 @@
         "legalBasisSelfChecked": false,
         "note": "공식 원본24번 ㄱ의 허용되지 않는다는 문장과 공식 최종정답③을 재대조했다. 국가법령정보센터 2003라189 확정 결정 원문을 다시 확인했으나 공식키에 부합하는 해설 근거를 확정하지 못했다. 임의 정답 변경이나 해설 승인 없이 보류를 유지한다.",
         "sourceUrl": "https://law.go.kr/LSW/precInfoP.do?precSeq=69647"
+      },
+      "recheck": {
+        "checkedAt": "2026-12-29",
+        "originalAndFinalKeyRechecked": true,
+        "statementFindings": {
+          "ㄱ": "대구지법 2003라189는 임차권부채권가압류 부기등기 촉탁을 취소했다. 부동산등기법 제52조 제4호는 처분제한등기의 방식에 관한 규정이다. 민사집행규칙 제213조가 준용하는 제175조 제1항·제3항은 권리이전에 등기 등이 필요한 경우를 다룬다. 이미 임차권등기가 있다는 사실만으로 그 요건 충족을 단정할 수 없다.",
+          "ㄴ": "민사집행법 제144조 제1항 제2호에 따라 매각대금 지급 후 매수인이 인수하지 않는 부담의 기입은 법원사무관 등이 말소를 촉탁한다. 2003라189에서도 법원이 말소를 촉탁하도록 했다. 채권자의 신청만 가능하다는 한정은 맞지 않는다.",
+          "ㄷ": "대법원 2012마180은 본압류로 이행해 본집행이 유효하게 존속하는 동안 뒤늦게 이루어진 가압류등기 말소촉탁을 각하할 대상으로 보았다."
+        },
+        "nextEvidenceNeeded": "임차권 자체와 임차권부채권을 구분해 등기된 임차권 자체에 가압류등기를 허용하는 등기선례·판결 또는 출제기관 해설을 확인한다."
       }
     }
   ]

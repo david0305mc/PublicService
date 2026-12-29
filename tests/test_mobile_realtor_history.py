@@ -211,4 +211,31 @@ class HistoricalRealtorTests(unittest.TestCase):
    self.assertTrue(e['visuallyInspected']);self.assertLessEqual(e['observedEffectiveDate'],review['examDate'])
   self.assertIn('2018-12-31',rows[33]['choiceNotes'][3]);self.assertIn('2천만원',rows[33]['choiceNotes'][3])
   self.assertIn('월 임대차금액',rows[35]['choiceNotes'][3]);self.assertIn('다음 날',rows[36]['choiceNotes'][3])
+
+class PendingRealtorTests(unittest.TestCase):
+    def test_pending_legal_drafts_keep_key_and_review_status(self):
+        for prefix, validate, number, answer in [
+            ('2024-stage2-session1-a', m.validate, 33, 5),
+            ('2026-stage2-session2', m.common.validate, 24, 3),
+        ]:
+            review = m.common.read(f'mobile/content/reviews/{prefix}-review.json')
+            key = m.common.read(review.get('keyFile', 'mobile/content/reviews/2026-stage2-key.json'))
+            validate(review, key)
+            self.assertEqual(review['pendingOriginalNumbers'], [number])
+            draft = review['pendingQuestions'][0]
+            self.assertEqual(draft['answer'], answer)
+            for field, value in [('answer', 1), ('publishReady', True), ('pendingReason', ' '),
+                                 ('legalBasisSelfChecked', True), ('choiceAnalysisSelfChecked', True),
+                                 ('explanationSelfChecked', True)]:
+                changed = dict(review, pendingQuestions=[{**draft, field: value}])
+                with self.subTest(prefix=prefix, field=field), self.assertRaises(ValueError):
+                    validate(changed, key)
+            with self.assertRaises(ValueError):
+                validate(dict(review, pendingQuestions=[draft, draft]), key)
+            changed = copy.deepcopy(review)
+            decision = next(e for e in changed['pendingQuestions'][0]['legalEvidence'] if 'decisionDate' in e)
+            decision['decisionDate'] = '2027-01-01'
+            with self.assertRaises(ValueError):
+                validate(changed, key)
+
 if __name__=='__main__':unittest.main()

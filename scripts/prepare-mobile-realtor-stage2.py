@@ -16,18 +16,44 @@ def preserved(path, expected, prefix):
         raise ValueError('Evidence SHA-256 mismatch: ' + path)
     return ROOT / p
 
-def evidence_date(evidence):
+def evidence_date(evidence, exam_date='2026-10-31'):
     """A judgment date and a statute effective date are distinct evidence."""
     from datetime import date
-    if evidence.get('asOf') != '2026-10-31':
+    if evidence.get('asOf') != exam_date:
         raise ValueError('Evidence must identify the original exam date')
     field = 'decisionDate' if evidence.get('sourceType') == 'court-decision' else 'observedEffectiveDate'
     try:
         observed = date.fromisoformat(evidence[field])
     except (KeyError, TypeError, ValueError) as error:
         raise ValueError('Invalid legal evidence date') from error
-    if observed > date(2026, 10, 31):
+    if observed > date.fromisoformat(exam_date):
         raise ValueError('Post-exam evidence cannot approve original explanation')
+
+def validate_pending(review, answers, exam_date):
+    pending = review['pendingOriginalNumbers']
+    if len(set(pending)) != len(pending):
+        raise ValueError('Duplicate pending original')
+    seen = set()
+    for draft in review.get('pendingQuestions', []):
+        n = draft['number']
+        if (type(n) is not int or n not in pending or n in seen or
+                type(draft['answer']) is not type(answers[n-1]) or draft['answer'] != answers[n-1]):
+            raise ValueError('Pending draft must retain a unique original and official key')
+        seen.add(n)
+        if (draft.get('publishReady') is not False or not draft.get('pendingReason', '').strip() or
+                draft.get('legalBasisSelfChecked') is not False or
+                draft.get('choiceAnalysisSelfChecked') is not False or draft.get('explanationSelfChecked')):
+            raise ValueError('Pending legal review cannot be marked complete')
+        for evidence in draft['legalEvidence']:
+            evidence_date(evidence, exam_date)
+
+def verify_pending_sources(doc, review):
+    for draft in review.get('pendingQuestions', []):
+        for region in source_regions(doc, draft):
+            if region['page'] not in review['visuallyInspectedPages']:
+                raise ValueError('Uninspected pending original page')
+        for evidence in draft['legalEvidence']:
+            preserved(evidence['rawFile'], evidence['sha256'], 'data/staging/law-review/')
 
 def source_regions(doc, row):
     regions = [dict(page=row['page'], bounds=row['bounds']), *row.get('continuationBounds', [])]
@@ -97,11 +123,7 @@ def validate(review, key):
             raise ValueError('Pending or uninspected question')
     if set(review['pendingOriginalNumbers']) != set(range(1,len(answers)+1)) - seen:
         raise ValueError('Pending coverage must preserve every remaining original')
-    for draft in review.get('pendingQuestions', []):
-        if (draft['number'] not in review['pendingOriginalNumbers'] or
-            draft.get('publishReady') is not False or not draft.get('pendingReason') or
-            draft['answer'] != answers[draft['number'] - 1]):
-            raise ValueError('Pending draft must retain its official key and review reason')
+    validate_pending(review, answers, '2026-10-31')
     if review.get('fullPaperReviewed') is not (len(seen) == len(answers)):
         raise ValueError('Full-paper review must match complete original coverage')
     return keys
@@ -137,11 +159,7 @@ def build(check=False):
             if content is not None:
                 q['content'] = content
             additions.append(q)
-        for draft in review.get('pendingQuestions', []):
-            source_regions(doc, draft)
-            for evidence in draft.get('legalEvidence', []):
-                preserved(evidence['rawFile'], evidence['sha256'], 'data/staging/law-review/')
-                evidence_date(evidence)
+        verify_pending_sources(doc, review)
     target=ROOT/'mobile/content/questions.json';old=read('mobile/content/questions.json')
     # Retain unrelated additions, and never silently delete an existing stage2 ID.
     prefix='realtor-37-stage2-'
