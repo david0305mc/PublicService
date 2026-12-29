@@ -53,7 +53,9 @@ ELECTION = ['mobile/content/reviews/election-2026-national-election.json']
 CUSTOMS = ['mobile/content/reviews/customs-2026-national-customs.json']
 CORRECTIONS = ['mobile/content/reviews/corrections-2026-national-corrections.json']
 INTERNATIONAL = ['mobile/content/reviews/international-2026-national-international.json']
+NETWORK = ['mobile/content/reviews/network-2026-national-network.json']
 TRACKS = {
+    'network': NETWORK,
     'international': INTERNATIONAL,
     'corrections': CORRECTIONS, 'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
@@ -87,6 +89,9 @@ def validate(r):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'network' and (exam != 'national' or y != 2026 or r['answerPage'] != 1
+            or original(source) != (normalize(r['subjectName']), r['booklet'])):
+        raise ValueError('네트워크 보안 원본 불일치')
     if subject == 'international':
         if exam != 'national' or r['answerPage'] != 1:
             raise ValueError('국제법개론 국가직 정답표 불일치')
@@ -173,7 +178,13 @@ def validate(r):
         raise ValueError('최종정답 출처 불일치')
     with fitz.open(verified(r['answerFile'], r['answerSha256'])) as doc:
         words = doc[r['answerPage']-1].get_text('words')
-        label, = [w for w in words if w[4] == r['subjectName']]
+        if subject == 'network':
+            label, = [w for w in words if w[4] == '네트워크']
+            names = [w[4] for w in sorted(words) if 60 < w[0] < 170 and abs(w[1]-label[1]) < 4]
+            if ' '.join(names) != r['subjectName']:
+                raise ValueError('네트워크 보안 정답표 과목 불일치')
+        else:
+            label, = [w for w in words if w[4] == r['subjectName']]
         if subject == 'accounting':
             # The local answer row is aligned with the second of three title lines.
             if exam == 'local':
@@ -556,6 +567,7 @@ def hwpx_paper(r, name):
         figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF']))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['alt'] = {
+        'images/national/2026/network/': 'ESP 터널 모드의 헤더와 보호 범위 (가)~(다)',
         'images/local/2024/computer/': '선형 큐',
         'images/national/2026/security/': '블록 암호 복호화 원본 그림',
         'images/national/2025/computer/': '소켓 호출 순서',
@@ -568,6 +580,16 @@ def hwpx_paper(r, name):
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
+        if r['subjectId'] == 'network':
+            first = q['promptBlocks'][0]
+            if n == 17:
+                # HWP private-use double corner brackets.
+                assert (first[1]['text'], first[3]['text']) == ('\U000f0854', '\U000f0855')
+                first[1]['text'], first[3]['text'] = '『', '』'
+            if n == 18:
+                assert first[0]['text'] == '18' and first[1]['text'].startswith('.')
+                first[0]['text'] += '.'
+                first[1]['text'] = first[1]['text'][1:]
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
                         styles, **flags)
         printed = queue and n == 9
@@ -645,6 +667,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'network': (('network', 'systemsecurity'), '정보보호'),
         'election': (('election',), '선거행정'),
         'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
@@ -665,6 +688,8 @@ def main(check, year, track='dev'):
                          subjectIds=['korean', 'english', *subjects], available=True)
             if track == 'nursing':
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
+            if track == 'network':
+                entry.update(source='national')
             if track == 'election':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'election'])
             if track == 'economics':

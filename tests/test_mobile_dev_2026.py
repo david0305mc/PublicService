@@ -108,6 +108,15 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_network(self):
+        rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')
+        self.assertIn('물리 계층', rows[2]['prompt'])
+        self.assertIn('ESP 터널 모드', str(rows[3]['content']))
+        self.assertIn('재현', rows[5]['choiceNotes'][0])
+        self.assertIn('(마)', rows[6]['prompt'])
+        self.assertIn('상세히', rows[8]['prompt'])
+
     def test_international(self):
         rows, = self.check_papers(dev.INTERNATIONAL, (0,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '21241331424343224421')
