@@ -670238,6 +670238,2956 @@
       "publishReady": true,
       "answerPage": 3,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-database-01",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "열 제약조건",
+      "prompt": "테이블을 생성하는 SQL 문에서 속성의 제약조건에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "CHECK는 속성이 가질 수 있는 값의 범위를 제한한다.",
+        "DEFAULT는 데이터 삽입 시 속성의 값이 명시되지 않을 때 지정된 값이 입력되도록 제한한다.",
+        "NOT NULL은 속성에 NULL이 입력되지 않도록 제한하며, FOREIGN KEY로 지정된 속성에 대해서도 지정할 수 있다.",
+        "UNIQUE는 기본키를 대체하는 속성에 부여하는 것으로, 중복되지 않고 NULL이 아닌 값이 입력되도록 제한한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/5f1aeec0a9813839d315429d1989104ed6b04e12576e66c914743620399396a8.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "CHECK는 속성이 가질 수 있는 값의 범위를 제한한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DEFAULT는 데이터 삽입 시 속성의 값이 명시되지 않을 때 지정된 값이 입력되도록 제한한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "NOT NULL은 속성에 NULL이 입력되지 않도록 제한하며, FOREIGN KEY로 지정된 속성에 대해서도 지정할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "UNIQUE는 기본키를 대체하는 속성에 부여하는 것으로, 중복되지 않고 NULL이 아닌 값이 입력되도록 제한한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/5f1aeec0a9813839d315429d1989104ed6b04e12576e66c914743620399396a8.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "테이블을 생성하는 SQL 문에서 속성의 제약조건에 대한 설명으로 옳지 않은 것은?\n①CHECK는 속성이 가질 수 있는 값의 범위를 제한한다.\n②DEFAULT는 데이터 삽입 시 속성의 값이 명시되지 않을 때 지정된 값이 입력되도록 제한한다.\n③NOT NULL은 속성에 NULL이 입력되지 않도록 제한하며, FOREIGN KEY로 지정된 속성에 대해서도 지정할 수 있다.\n④UNIQUE는 기본키를 대체하는 속성에 부여하는 것으로, 중복되지 않고 NULL이 아닌 값이 입력되도록 제한한다.",
+      "answer": 3,
+      "explanation": "값의 중복을 막는 제약과 결측값을 허용하지 않는 제약은 별개다. 기본키는 두 조건을 모두 요구한다.",
+      "choiceNotes": [
+        "CHECK는 지정한 논리 조건으로 값의 허용 범위를 제한한다.",
+        "열을 생략하면 DEFAULT로 정한 기본값을 사용할 수 있다.",
+        "외래키 열에 NOT NULL도 붙이면 참조값 입력을 필수로 만들 수 있다.",
+        "UNIQUE만으로 NULL이 금지되지는 않는다. 이를 보장하려면 NOT NULL을 함께 둔다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-02",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "관계 무결성",
+      "prompt": "데이터베이스의 무결성 제약조건에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "참조 무결성 제약조건은 외래키는 참조할 수 없는 값을 가질 수 없다는 규칙이다.",
+        "개체 무결성 제약조건은 기본키를 구성하는 모든 속성은 NULL 값을 가지면 안 된다는 규칙이다.",
+        "기본키로 정의된 속성은 중복된 값이 허용되지 않는다.",
+        "참조 무결성 제약조건에서 자식 릴레이션은 부모 릴레이션의 제약을 받지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/1196d55bcb980984e25598dda4dca200392c63c9b717543c59acdd1564a83eaa.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "참조 무결성 제약조건은 외래키는 참조할 수 없는 값을 가질 수 없다는 규칙이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "개체 무결성 제약조건은 기본키를 구성하는 모든 속성은 NULL 값을 가지면 안 된다는 규칙이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "기본키로 정의된 속성은 중복된 값이 허용되지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "참조 무결성 제약조건에서 자식 릴레이션은 부모 릴레이션의 제약을 받지 않는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/1196d55bcb980984e25598dda4dca200392c63c9b717543c59acdd1564a83eaa.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "데이터베이스의 무결성 제약조건에 대한 설명으로 옳지 않은 것은?\n①참조 무결성 제약조건은 외래키는 참조할 수 없는 값을 가질 수 없다는 규칙이다.\n②개체 무결성 제약조건은 기본키를 구성하는 모든 속성은 NULL 값을 가지면 안 된다는 규칙이다.\n③기본키로 정의된 속성은 중복된 값이 허용되지 않는다.\n④참조 무결성 제약조건에서 자식 릴레이션은 부모 릴레이션의 제약을 받지 않는다.",
+      "answer": 3,
+      "explanation": "자식 행이 부모 키를 참조하면 참조하는 값에 대응하는 부모 행이 있어야 한다. 허용된 NULL 등 예외는 별도다.",
+      "choiceNotes": [
+        "무결성 제약은 데이터베이스가 허용하는 상태를 정한다.",
+        "기본키를 구성하는 열에는 NULL을 허용하지 않는다.",
+        "서로 다른 행에 같은 기본키를 부여할 수 없다.",
+        "자식의 외래키가 부모의 키에 의존한다는 참조 조건을 부정했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-03",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "보안 등급에 의한 접근 통제",
+      "prompt": "데이터와 사용자를 다양한 보안등급(1급 비밀, 2급 비밀, 3급 비밀, 일반 정보 등)으로 분류하고 해당 조직에 적합한 보안 정책을 적용하여 다단계 보안을 시행하기 위해 사용하는 접근 제어 기법은?",
+      "options": [
+        "속성 기반 접근 제어(ABAC)",
+        "임의 접근 제어(DAC)",
+        "강제 접근 제어(MAC)",
+        "역할 기반 접근 제어(RBAC)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/05dedb76ca7689229d8786138eaae0b993ed880b72bf9f98907b5ac521c61812.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "속성 기반 접근 제어(ABAC)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "임의 접근 제어(DAC)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "강제 접근 제어(MAC)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "역할 기반 접근 제어(RBAC)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/05dedb76ca7689229d8786138eaae0b993ed880b72bf9f98907b5ac521c61812.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "데이터와 사용자를 다양한 보안등급(1급 비밀, 2급 비밀, 3급 비밀, 일반 정보 등)으로 분류하고 해당 조직에 적합한 보안 정책을 적용하여 다단계 보안을 시행하기 위해 사용하는 접근 제어 기법은?\n①속성 기반 접근 제어(ABAC)\n②임의 접근 제어(DAC)\n③강제 접근 제어(MAC)\n④역할 기반 접근 제어(RBAC)",
+      "answer": 2,
+      "explanation": "사용자에게 부여한 인가 수준과 정보의 보안 등급을 중앙 정책으로 비교한다.",
+      "choiceNotes": [
+        "속성 기반 방식은 주체와 자원, 환경 등의 속성을 정책으로 평가한다.",
+        "임의 접근은 소유자의 권한 부여와 회수가 핵심이다.",
+        "등급별 접근을 의무적으로 강제하는 다단계 보안은 MAC의 대표적 사례다.",
+        "역할 기반 방식은 직무 역할과 그 역할의 권한을 연결한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-04",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "뷰의 변경 가능성",
+      "prompt": "뷰(view)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "일반 테이블과 동일한 방법으로 검색을 수행할 수 있다.",
+        "집계 함수로 계산된 내용을 포함하고 있는 뷰는 변경(삽입, 삭제, 갱신)이 가능하다.",
+        "뷰를 생성할 때, 뷰를 통한 투플의 삽입 또는 갱신 연산에 제한을 둘 수 있다.",
+        "DISTINCT 키워드를 포함하여 정의된 뷰는 변경(삽입, 삭제, 갱신)이 제한된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/32a0d1c6ec8aaf96062414392bfa3d1c037e03919c54013947069353d5de8159.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "일반 테이블과 동일한 방법으로 검색을 수행할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "집계 함수로 계산된 내용을 포함하고 있는 뷰는 변경(삽입, 삭제, 갱신)이 가능하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "뷰를 생성할 때, 뷰를 통한 투플의 삽입 또는 갱신 연산에 제한을 둘 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DISTINCT 키워드를 포함하여 정의된 뷰는 변경(삽입, 삭제, 갱신)이 제한된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/32a0d1c6ec8aaf96062414392bfa3d1c037e03919c54013947069353d5de8159.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "뷰(view)에 대한 설명으로 옳지 않은 것은?\n①일반 테이블과 동일한 방법으로 검색을 수행할 수 있다.\n②집계 함수로 계산된 내용을 포함하고 있는 뷰는 변경(삽입, 삭제, 갱신)이 가능하다.\n③뷰를 생성할 때, 뷰를 통한 투플의 삽입 또는 갱신 연산에 제한을 둘 수 있다.\n④DISTINCT 키워드를 포함하여 정의된 뷰는 변경(삽입, 삭제, 갱신)이 제한된다.",
+      "answer": 1,
+      "explanation": "집계 결과는 여러 기초 행에서 나온 값이어서 보통 하나의 기초 행을 특정해 직접 갱신할 수 없다.",
+      "choiceNotes": [
+        "일반 테이블처럼 뷰 이름을 써서 조회할 수 있다.",
+        "합계와 같은 계산 결과를 포함하는 집계 뷰는 통상 자동 갱신 대상이 아니다.",
+        "WITH CHECK OPTION으로 뷰의 조건을 벗어나는 변경을 제한할 수 있다.",
+        "DISTINCT로 중복이 합쳐지면 원래 행을 식별하기 어려워진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-05",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "분산 데이터 단편화",
+      "prompt": "(고객번호, 이름, 지역) 스키마로 정의된 ‘고객’ 릴레이션을 지역이 ‘서울’인 투플은 사이트 1에, 지역이 ‘부산’인 투플은 사이트 2에 분산하여 저장하는 경우에 대한 설명으로 옳은 것은? (단, 각 사이트 에는 세 속성이 모두 저장된다)",
+      "options": [
+        "투플 단위로 나누었으므로 수평 단편화이다.",
+        "‘지역’이라는 속성 단위로 나누었으므로 수직 단편화이다.",
+        "‘지역’에 따라 투플을 분산하여 저장하므로 혼합 단편화이다.",
+        "자연 조인 연산을 통해 두 사이트의 릴레이션을 원래의 릴레이션 으로 복원할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/c8a5d37b851c622c25aeffa487f68c127d4206ec22ff868973065942b70363df.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "투플 단위로 나누었으므로 수평 단편화이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "‘지역’이라는 속성 단위로 나누었으므로 수직 단편화이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "‘지역’에 따라 투플을 분산하여 저장하므로 혼합 단편화이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "자연 조인 연산을 통해 두 사이트의 릴레이션을 원래의 릴레이션 으로 복원할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/c8a5d37b851c622c25aeffa487f68c127d4206ec22ff868973065942b70363df.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "(고객번호, 이름, 지역) 스키마로 정의된 ‘고객’ 릴레이션을 지역이 ‘서울’인 투플은 사이트 1에, 지역이 ‘부산’인 투플은 사이트 2에 분산하여 저장하는 경우에 대한 설명으로 옳은 것은? (단, 각 사이트 에는 세 속성이 모두 저장된다)\n①투플 단위로 나누었으므로 수평 단편화이다.\n②‘지역’이라는 속성 단위로 나누었으므로 수직 단편화이다.\n③‘지역’에 따라 투플을 분산하여 저장하므로 혼합 단편화이다.\n④자연 조인 연산을 통해 두 사이트의 릴레이션을 원래의 릴레이션 으로 복원할 수 있다.",
+      "answer": 0,
+      "explanation": "두 사이트가 모두 같은 열을 보유하고 지역값에 따라 행만 나눈다.",
+      "choiceNotes": [
+        "행 단위 선별은 수평 단편화다.",
+        "수직 단편화는 서로 다른 열 집합을 저장할 때 쓴다.",
+        "지역은 행을 고르는 조건일 뿐 열을 분리하는 기준으로 쓰이지 않았다.",
+        "서로 겹치지 않는 두 행 집합을 복원하는 연산은 합집합이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-06",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "관계 나눗셈",
+      "prompt": "주문(고객,제품,업체)을 제품1(음료 P1), 제품2(라면,음료)로 각각 나눈 관계대수 결과는? 원본 주문표 참조.",
+      "options": [
+        "C3·C1·C2 및 C1 P1",
+        "C1·C2 및 C2 P2",
+        "음료 P1 주문 행과 C1 주문 행",
+        "C1 라면 P1·C2 과자 P2 및 C2 과자 P2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/9a2ae184567695297cdf10829f5da431dcc40589d17821ef6212afb9aa4a8623.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "C3·C1·C2 및 C1 P1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C1·C2 및 C2 P2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "음료 P1 주문 행과 C1 주문 행"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C1 라면 P1·C2 과자 P2 및 C2 과자 P2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/9a2ae184567695297cdf10829f5da431dcc40589d17821ef6212afb9aa4a8623.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "주문(고객,제품,업체)을 제품1(음료 P1), 제품2(라면,음료)로 각각 나눈 관계대수 결과는? 원본 주문표 참조.\n①C3·C1·C2 및 C1 P1\n②C1·C2 및 C2 P2\n③음료 P1 주문 행과 C1 주문 행\n④C1 라면 P1·C2 과자 P2 및 C2 과자 P2",
+      "answer": 0,
+      "explanation": "나누는 관계의 모든 조합과 짝을 이루는 나머지 속성을 구한다. 제품1은 두 속성, 제품2는 제품명 하나를 가진다.",
+      "choiceNotes": [
+        "음료와 P1을 주문한 고객은 C3, C1, C2다. 라면과 음료를 모두 같은 제조업체에서 주문한 쌍은 C1과 P1뿐이다.",
+        "C3도 음료 P1을 주문했고 C2는 라면 주문이 없다.",
+        "나눗셈에서 제거되어야 하는 제품명 등의 속성이 결과에 남았다.",
+        "요구 조건을 만족하지 않는 주문을 모은 결과는 나눗셈 결과와 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-07",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "갱신 손실과 오손 읽기",
+      "prompt": "초깃값 1,000을 두 트랜잭션이 읽고 T₁은 500을 더하고 T₂는 200을 뺀 뒤 순서대로 쓴다. 틀린 설명은?",
+      "options": [
+        "T₁ 계산 직후 버퍼 1,000",
+        "T₁ 기록 뒤 버퍼 1,500",
+        "T₂ 기록으로 갱신 손실",
+        "T₁ 커밋을 취소로 바꾸면 오손 읽기"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/11db6d70556b8f559c5022c2a3a2c20afe17daee9d80b0253125f7db9a066d24.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "T₁ 계산 직후 버퍼 1,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "T₁ 기록 뒤 버퍼 1,500"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "T₂ 기록으로 갱신 손실"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "T₁ 커밋을 취소로 바꾸면 오손 읽기"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/11db6d70556b8f559c5022c2a3a2c20afe17daee9d80b0253125f7db9a066d24.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "초깃값 1,000을 두 트랜잭션이 읽고 T₁은 500을 더하고 T₂는 200을 뺀 뒤 순서대로 쓴다. 틀린 설명은?\n①T₁ 계산 직후 버퍼 1,000\n②T₁ 기록 뒤 버퍼 1,500\n③T₂ 기록으로 갱신 손실\n④T₁ 커밋을 취소로 바꾸면 오손 읽기",
+      "answer": 3,
+      "explanation": "두 트랜잭션이 각각 원래 값 1,000을 먼저 읽었다. 나중에 쓴 800이 앞서 기록된 1,500을 덮는다.",
+      "choiceNotes": [
+        "첫 계산은 작업 영역에서만 이루어져 공유 버퍼는 아직 1,000이다.",
+        "첫 쓰기가 끝나면 공유 버퍼에 1,500이 기록된다.",
+        "두 변경을 모두 반영한 1,300 대신 800이 남는 갱신 손실이다.",
+        "둘째 읽기는 첫 쓰기보다 앞선다. 첫 트랜잭션이 취소돼도 미확정 값을 읽은 적이 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-08",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "데이터 분석 기법",
+      "prompt": "군집·분류·연관 분석과 A 기존 그룹 판별, B 유사 사례 묶기, C 동시 발생 규칙의 대응은?",
+      "options": [
+        "A B C",
+        "B A C",
+        "B C A",
+        "C A B"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/cf029b2e878009d95eb660c8c8efd1ec820d1c10d35a6219ec7b68bca9ada42c.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "A B C"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "B A C"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "B C A"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C A B"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/cf029b2e878009d95eb660c8c8efd1ec820d1c10d35a6219ec7b68bca9ada42c.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "군집·분류·연관 분석과 A 기존 그룹 판별, B 유사 사례 묶기, C 동시 발생 규칙의 대응은?\n①A B C\n②B A C\n③B C A\n④C A B",
+      "answer": 1,
+      "explanation": "군집은 미리 정한 답 없이 유사한 대상을 묶는다. 분류는 정해진 범주를 예측하고 연관은 동시 출현 규칙을 찾는다.",
+      "choiceNotes": [
+        "군집과 분류의 기준 유무를 거꾸로 짝지었다.",
+        "군집은 B, 분류는 A, 연관은 C에 해당한다.",
+        "C의 동시 발생 분석은 분류가 아니라 연관 규칙이다.",
+        "동시 출현 규칙을 찾는 C를 군집에 대응시켰다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-09",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "데이터 독립성",
+      "prompt": "DBMS의 3단계 스키마 구조에서 사상(mapping)과 데이터 독립성에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "외부/개념 사상은 외부 스키마의 데이터가 개념 스키마의 어떤 부분에 해당하는지 대응 관계를 정의한 것이다.",
+        "개념/내부 사상은 개념 스키마의 데이터가 내부 스키마를 통해 물리적 장치에 저장되는 대응 관계를 정의한 것이다.",
+        "내부 스키마가 변경되어도 개념/내부 사상을 수정하면 개념 스키마가 영향을 받지 않는다.",
+        "개념 스키마가 변경되어도 외부 스키마에 영향이 없는 성질을 물리적 데이터 독립성이라 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/e5391493dec6f9f8af2159db7280ea772e72a444dfdeaabc8ad8ce3fb394e593.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "외부/개념 사상은 외부 스키마의 데이터가 개념 스키마의 어떤 부분에 해당하는지 대응 관계를 정의한 것이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "개념/내부 사상은 개념 스키마의 데이터가 내부 스키마를 통해 물리적 장치에 저장되는 대응 관계를 정의한 것이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "내부 스키마가 변경되어도 개념/내부 사상을 수정하면 개념 스키마가 영향을 받지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "개념 스키마가 변경되어도 외부 스키마에 영향이 없는 성질을 물리적 데이터 독립성이라 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/e5391493dec6f9f8af2159db7280ea772e72a444dfdeaabc8ad8ce3fb394e593.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "DBMS의 3단계 스키마 구조에서 사상(mapping)과 데이터 독립성에 대한 설명으로 옳지 않은 것은?\n①외부/개념 사상은 외부 스키마의 데이터가 개념 스키마의 어떤 부분에 해당하는지 대응 관계를 정의한 것이다.\n②개념/내부 사상은 개념 스키마의 데이터가 내부 스키마를 통해 물리적 장치에 저장되는 대응 관계를 정의한 것이다.\n③내부 스키마가 변경되어도 개념/내부 사상을 수정하면 개념 스키마가 영향을 받지 않는다.\n④개념 스키마가 변경되어도 외부 스키마에 영향이 없는 성질을 물리적 데이터 독립성이라 한다.",
+      "answer": 3,
+      "explanation": "변경되는 층이 개념 스키마인지 내부 스키마인지로 논리적 독립성과 물리적 독립성을 나눈다.",
+      "choiceNotes": [
+        "외부와 개념의 사상은 사용자별 관점과 전체 논리 구조의 대응이다.",
+        "개념과 내부의 사상은 논리적 데이터를 어떤 저장 구조에 둘지 연결한다.",
+        "저장 방식이 달라져도 사상을 조정하면 논리 구조를 유지할 수 있다.",
+        "개념 구조의 변경으로부터 외부 관점을 보호하는 것은 논리적 독립성이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-10",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "디스크 배열의 쓰기 비용",
+      "prompt": "데이터를 여러 디스크에 분배하여 저장하는 구조로, 데이터의 갱신이 중복해서 일어나지 않고, 가장 좋은 쓰기 성능을 갖는 RAID 레벨은?",
+      "options": [
+        "RAID 레벨 0",
+        "RAID 레벨 2",
+        "RAID 레벨 3",
+        "RAID 레벨 6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/ca64f93d35a35e651e423344f399fa911be14c151bc3d829d3547f163cdf74d6.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "RAID 레벨 0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "RAID 레벨 2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "RAID 레벨 3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "RAID 레벨 6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/ca64f93d35a35e651e423344f399fa911be14c151bc3d829d3547f163cdf74d6.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "데이터를 여러 디스크에 분배하여 저장하는 구조로, 데이터의 갱신이 중복해서 일어나지 않고, 가장 좋은 쓰기 성능을 갖는 RAID 레벨은?\n①RAID 레벨 0\n②RAID 레벨 2\n③RAID 레벨 3\n④RAID 레벨 6",
+      "answer": 0,
+      "explanation": "중복 사본이나 패리티를 유지하지 않고 데이터를 여러 디스크에 나누어 쓰는 구조를 찾는다.",
+      "choiceNotes": [
+        "RAID 0은 스트라이핑만 하므로 중복 갱신 비용이 없는 대신 디스크 장애를 복구할 여분이 없다.",
+        "RAID 2는 오류 정정용 정보도 저장한다.",
+        "RAID 3은 전용 패리티 디스크 갱신이 필요하다.",
+        "RAID 6은 서로 다른 두 패리티 정보를 유지한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-11",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "저장 프로시저",
+      "prompt": "저장 프로시저(stored procedure)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "일반 애플리케이션 함수와 달리 매개변수를 전달할 수 없다.",
+        "데이터베이스 서버에서 실행되어 클라이언트와 서버 사이의 데이터 전송량을 줄일 수 있다.",
+        "SQL 외에 다른 언어로 작성될 수 있다.",
+        "CALL 문장을 가진 대화형 SQL에서 호출될 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/f4b54942f53fc10a79abea06607ca8c1c29df83c74c9a4ae2b752772b1e4b893.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "일반 애플리케이션 함수와 달리 매개변수를 전달할 수 없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "데이터베이스 서버에서 실행되어 클라이언트와 서버 사이의 데이터 전송량을 줄일 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SQL 외에 다른 언어로 작성될 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "CALL 문장을 가진 대화형 SQL에서 호출될 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/f4b54942f53fc10a79abea06607ca8c1c29df83c74c9a4ae2b752772b1e4b893.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "저장 프로시저(stored procedure)에 대한 설명으로 옳지 않은 것은?\n①일반 애플리케이션 함수와 달리 매개변수를 전달할 수 없다.\n②데이터베이스 서버에서 실행되어 클라이언트와 서버 사이의 데이터 전송량을 줄일 수 있다.\n③SQL 외에 다른 언어로 작성될 수 있다.\n④CALL 문장을 가진 대화형 SQL에서 호출될 수 있다.",
+      "answer": 0,
+      "explanation": "데이터베이스에 저장해 실행하는 절차에도 호출 인자를 정의할 수 있다.",
+      "choiceNotes": [
+        "입력이나 출력 매개변수를 선언할 수 있으므로 인자를 전달할 수 없다는 설명이 틀렸다.",
+        "여러 연산을 서버에서 처리한 후 결과만 전송하면 왕복과 전송량을 줄일 수 있다.",
+        "DBMS가 지원하는 절차형 언어 등으로 작성할 수 있다.",
+        "프로시저 호출을 지원하는 SQL에서는 CALL을 사용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-12",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "CAP와 NoSQL",
+      "prompt": "NoSQL에 관해 옳은 내용은? ㄱ CAP의 일관성, ㄴ 망 장애 중 작동을 가용성으로 설명, ㄷ 전통적 ACID 제약 완화",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/53c0eafb309a424550e2adf2310f61b91766424174f7a318c8d5df81588b73c6.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/53c0eafb309a424550e2adf2310f61b91766424174f7a318c8d5df81588b73c6.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "NoSQL에 관해 옳은 내용은? ㄱ CAP의 일관성, ㄴ 망 장애 중 작동을 가용성으로 설명, ㄷ 전통적 ACID 제약 완화\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 1,
+      "explanation": "CAP의 가용성은 정상 노드에 들어온 요청에 응답한다는 뜻이다. 망이 갈라지는 상황을 견디는 성질은 분할 내성과 구분한다.",
+      "choiceNotes": [
+        "ㄴ은 분할 상황의 동작을 가용성의 정의로 제시했다.",
+        "ㄱ의 복제본 일관성과 ㄷ의 전통적인 NoSQL 설계 경향을 묶는다. 실제로는 ACID 트랜잭션을 지원하는 제품도 있다.",
+        "ㄴ은 잘못됐고 ㄱ의 일관성은 포함해야 한다.",
+        "ㄱ과 ㄷ 외에 ㄴ까지 받아들인 점이 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-13",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "조인 순서와 정렬",
+      "prompt": "조인 최적화에서 옳은 것은? ㄱ 인덱스 중첩 반복에서 작은 외부 테이블, ㄴ 기본키 정렬과 정렬 병합, ㄷ 페이지 중첩 반복의 순서별 비용 차이",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/de510595bad4a2fb960de10db47e0e0cd8f00627fcbf1262484357effa16e3ab.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/de510595bad4a2fb960de10db47e0e0cd8f00627fcbf1262484357effa16e3ab.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "조인 최적화에서 옳은 것은? ㄱ 인덱스 중첩 반복에서 작은 외부 테이블, ㄴ 기본키 정렬과 정렬 병합, ㄷ 페이지 중첩 반복의 순서별 비용 차이\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 1,
+      "explanation": "인덱스 중첩 반복은 바깥 행마다 안쪽을 조회한다. 정렬 병합에 필요한 순서는 일반적인 기본키 순서가 아니라 조인 키 순서다.",
+      "choiceNotes": [
+        "ㄴ은 기본키가 조인 키와 다를 수 있음을 놓쳤다.",
+        "비슷한 조회 비용이면 외부 행 수를 줄이는 ㄱ이 유리하고, 블록을 반복해서 읽는 비용은 ㄷ처럼 순서에 따라 바뀔 수 있다.",
+        "ㄴ을 포함하고 외부 반복 횟수를 줄이는 ㄱ을 빠뜨렸다.",
+        "조인 속성과 무관한 정렬만으로 병합 비용이 줄어들지는 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-14",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "인덱스와 물리적 정렬",
+      "prompt": "인덱스에 대해 옳은 것은? ㄱ 기본 하나와 복수 보조 가능, ㄴ 둘 다 데이터 정렬 필수, ㄷ 다단계가 갱신에 빠름, ㄹ 클러스터링과 범위 검색",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/ed1a4afa330ac6bdde00534d45bcc42a0f603691b7965951888c4b8ad1250f74.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/ed1a4afa330ac6bdde00534d45bcc42a0f603691b7965951888c4b8ad1250f74.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "인덱스에 대해 옳은 것은? ㄱ 기본 하나와 복수 보조 가능, ㄴ 둘 다 데이터 정렬 필수, ㄷ 다단계가 갱신에 빠름, ㄹ 클러스터링과 범위 검색\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄴ, ㄹ",
+      "answer": 1,
+      "explanation": "데이터 파일 자체의 정렬 순서는 하나지만 그와 다른 탐색키에 대한 보조 인덱스도 만들 수 있다.",
+      "choiceNotes": [
+        "ㄴ과 달리 보조 인덱스는 파일 전체가 해당 키 순서로 정렬될 필요가 없다.",
+        "ㄱ의 기본·보조 인덱스 수와 ㄹ의 범위 검색 이점이 맞다.",
+        "ㄷ은 여러 단계의 구조를 유지하는 갱신 비용을 무시했다. 주요 장점은 탐색 범위 축소다.",
+        "클러스터링의 이점은 맞지만 ㄴ의 보조 인덱스 조건이 틀리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-15",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "관계대수와 SQL",
+      "prompt": "그림의 R(A,B)와 S(C,A)에서 주어진 관계대수와 같은 결과를 내는 SQL 쌍은?",
+      "options": [
+        "조건 B<10만 적용",
+        "R.A가 S에 존재하는지 검사",
+        "A 일치 후 R의 두 열만 선택",
+        "A 일치 후 A,B,C를 선택"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/309858df5beb825f8250b54559367c16e3c417944ae30f62346bcb5559a7c5db.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "조건 B<10만 적용"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "R.A가 S에 존재하는지 검사"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A 일치 후 R의 두 열만 선택"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A 일치 후 A,B,C를 선택"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/309858df5beb825f8250b54559367c16e3c417944ae30f62346bcb5559a7c5db.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 R(A,B)와 S(C,A)에서 주어진 관계대수와 같은 결과를 내는 SQL 쌍은?\n①조건 B<10만 적용\n②R.A가 S에 존재하는지 검사\n③A 일치 후 R의 두 열만 선택\n④A 일치 후 A,B,C를 선택",
+      "answer": 2,
+      "explanation": "같은 이름의 열 A가 일치하는 행을 짝짓고 중복된 A 열은 한 번만 남긴다. a1은 두 행, a2와 a3은 한 행씩 연결된다.",
+      "choiceNotes": [
+        "B 조건만 있고 R.A와 S.A를 같은 값으로 묶는 조건이 없다.",
+        "IN으로 R의 존재 여부만 거르면 바깥 S의 각 행과 올바르게 결합되지 않는다.",
+        "R의 두 열만 투영하면 S의 C 값이 사라져 원래 연산의 결과를 나타내지 못한다.",
+        "같은 A를 조건으로 걸고 R.A, R.B, S.C를 선택해 네 행을 얻는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-16",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "트랜잭션 원자성",
+      "prompt": "좌석 예약완료 갱신 뒤 결제 삽입 직전에 장애가 발생하면 트랜잭션 실패에 대한 올바른 처리 방법은?",
+      "options": [
+        "원자성 및 ROLLBACK",
+        "지속성 및 TRIGGER",
+        "고립성 및 SAVEPOINT",
+        "일관성 및 START TRANSACTION"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/52cf4639ef9d554ef1f5ff29ad60d935157770c4bff4f3c4c65ece9e4ac7c0c7.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "원자성 및 ROLLBACK"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지속성 및 TRIGGER"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "고립성 및 SAVEPOINT"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일관성 및 START TRANSACTION"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/52cf4639ef9d554ef1f5ff29ad60d935157770c4bff4f3c4c65ece9e4ac7c0c7.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "좌석 예약완료 갱신 뒤 결제 삽입 직전에 장애가 발생하면 트랜잭션 실패에 대한 올바른 처리 방법은?\n①원자성 및 ROLLBACK\n②지속성 및 TRIGGER\n③고립성 및 SAVEPOINT\n④일관성 및 START TRANSACTION",
+      "answer": 0,
+      "explanation": "좌석 갱신과 결제 추가가 한 트랜잭션이면 둘 다 반영되거나 둘 다 취소되어야 한다.",
+      "choiceNotes": [
+        "결제 전에 중단된 미완료 작업은 롤백해 좌석 상태를 복구한다.",
+        "트리거가 이미 확정된 결과의 지속성을 보장하는 복구 방법은 아니다.",
+        "저장점은 부분 취소를 위한 지점이며 트랜잭션 사이의 고립을 보장하지 않는다.",
+        "트랜잭션을 새로 시작해도 이전의 미완료 변경이 복구되는 것은 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-17",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "충돌 직렬가능성",
+      "prompt": "그림의 T₁,T₂,T₃ 충돌 직렬가능성 설명 중 옳은 것은? ㄱ T₂의 y 쓰기 제거 시 불가, ㄴ T₃의 z 읽기 제거 시 가능, ㄷ T₃의 x 읽기를 z 쓰기로 바꾸면 불가",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/484c569c7a4473f3428ddffde553b6b23ab5c9fd968018dba7b0ae2a5f4c79a1.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/484c569c7a4473f3428ddffde553b6b23ab5c9fd968018dba7b0ae2a5f4c79a1.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 T₁,T₂,T₃ 충돌 직렬가능성 설명 중 옳은 것은? ㄱ T₂의 y 쓰기 제거 시 불가, ㄴ T₃의 z 읽기 제거 시 가능, ㄷ T₃의 x 읽기를 z 쓰기로 바꾸면 불가\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 3,
+      "explanation": "선행 그래프에는 y에 의한 T₁→T₂, x에 의한 T₂→T₃, z에 의한 T₃→T₁이 있다. 한 항목이라도 쓰기를 포함하는 충돌을 추적한다.",
+      "choiceNotes": [
+        "ㄷ도 맞다. 마지막에 T₃가 z를 쓰면 앞선 T₁의 z 쓰기와 충돌한다.",
+        "ㄴ도 맞다. T₃의 z 읽기를 빼면 T₃에서 T₁으로 가는 변이 사라진다.",
+        "ㄱ도 맞다. T₂의 y 쓰기를 없애도 T₁의 쓰기와 T₂의 읽기가 충돌한다.",
+        "ㄱ은 기존 순환이 유지되고 ㄴ은 순환이 사라진다. ㄷ은 z에서 T₁과 T₃ 사이에 양방향 변이 생긴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-18",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "뷰의 권한과 제약",
+      "prompt": "그림의 급여 제한 뷰와 조인 뷰에 SELECT, INSERT를 부여한 뒤 가능한 작업에 관한 옳은 설명은?",
+      "options": [
+        "급여 1,000 삽입 가능",
+        "급여 합계 조회 불가",
+        "두 번째 뷰에 새 행 삽입 불가",
+        "첫 번째 뷰 DELETE 권한 부여 불가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/673aac12873445424e62ae9636a9347db94a17d7556192ceab873a2d653e78f3.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "급여 1,000 삽입 가능"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "급여 합계 조회 불가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "두 번째 뷰에 새 행 삽입 불가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "첫 번째 뷰 DELETE 권한 부여 불가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/673aac12873445424e62ae9636a9347db94a17d7556192ceab873a2d653e78f3.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 급여 제한 뷰와 조인 뷰에 SELECT, INSERT를 부여한 뒤 가능한 작업에 관한 옳은 설명은?\n①급여 1,000 삽입 가능\n②급여 합계 조회 불가\n③두 번째 뷰에 새 행 삽입 불가\n④첫 번째 뷰 DELETE 권한 부여 불가",
+      "answer": 2,
+      "explanation": "접근 권한을 부여받은 것과 뷰 구조상 갱신할 수 있는 것은 별개다. 첫 뷰는 급여 조건을 확인하고 둘째 뷰는 두 테이블을 조인한다.",
+      "choiceNotes": [
+        "급여가 1,000을 초과해야 하므로 1,000은 CHECK OPTION을 통과하지 못한다.",
+        "조회 권한이 있어 노출된 급여에 SUM을 적용할 수 있다.",
+        "둘째 뷰는 두 테이블의 이름과 주소만 보여 주고 기본키도 없어 일반적인 자동 삽입이 불가능하다.",
+        "첫 뷰를 만든 소유자는 해당 삭제 권한을 부여할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-19",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "모든 상품을 주문한 고객",
+      "prompt": "2026년 출시된 모든 PAD 상품을 주문한 고객을 찾는 SQL은? 원문 조건을 참조한다.",
+      "options": [
+        "일반 주문 수와 제품 수 비교",
+        "두 겹 NOT EXISTS",
+        "한 개 이상 주문 조건",
+        "다른 상품 주문 고객 제외"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/b5be0824359159a3c79210d3f3dc8a78539b96c71681d239774ff96c6efc510d.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "일반 주문 수와 제품 수 비교"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "두 겹 NOT EXISTS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "한 개 이상 주문 조건"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "다른 상품 주문 고객 제외"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/b5be0824359159a3c79210d3f3dc8a78539b96c71681d239774ff96c6efc510d.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "2026년 출시된 모든 PAD 상품을 주문한 고객을 찾는 SQL은? 원문 조건을 참조한다.\n①일반 주문 수와 제품 수 비교\n②두 겹 NOT EXISTS\n③한 개 이상 주문 조건\n④다른 상품 주문 고객 제외",
+      "answer": 1,
+      "explanation": "고객별로 대상 상품을 하나씩 검사해 주문이 빠진 상품이 전혀 없는 고객을 찾는다.",
+      "choiceNotes": [
+        "같은 상품을 여러 차례 주문해도 행 수가 늘어나므로 개수만 맞으면 누락을 놓칠 수 있다.",
+        "안쪽 NOT EXISTS로 미주문 상품을 찾고 바깥 NOT EXISTS로 그런 상품이 없는 고객을 남긴다.",
+        "한 상품이라도 주문하면 통과하므로 나머지 상품을 빠뜨릴 수 있다.",
+        "다른 상품을 주문하지 않았다는 조건은 목표 상품 전부를 주문했다는 조건과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-20",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "상태 변경 트리거",
+      "prompt": "사원 테이블의 재직상태가 퇴사예정으로 바뀌면 퇴사예정 테이블에 사원번호와 이름을 넣는 트리거는?",
+      "options": [
+        "BEFORE UPDATE와 old 상태",
+        "AFTER UPDATE와 new 상태",
+        "BEFORE INSERT와 old 상태",
+        "AFTER INSERT와 new 상태"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/c8b59f2fb18c27c2c0d0b896472f6ca9f4b9719ca7be6094fd3fe7a9a0b74a85.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "BEFORE UPDATE와 old 상태"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "AFTER UPDATE와 new 상태"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "BEFORE INSERT와 old 상태"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "AFTER INSERT와 new 상태"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/c8b59f2fb18c27c2c0d0b896472f6ca9f4b9719ca7be6094fd3fe7a9a0b74a85.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "사원 테이블의 재직상태가 퇴사예정으로 바뀌면 퇴사예정 테이블에 사원번호와 이름을 넣는 트리거는?\n①BEFORE UPDATE와 old 상태\n②AFTER UPDATE와 new 상태\n③BEFORE INSERT와 old 상태\n④AFTER INSERT와 new 상태",
+      "answer": 1,
+      "explanation": "기존 사원의 상태를 바꾸는 사건은 UPDATE이고 바뀐 상태는 new에서 확인한다.",
+      "choiceNotes": [
+        "변경 전 값이 이미 퇴사예정이었는지를 검사해서 신규 전환을 놓친다.",
+        "갱신 뒤 새 값으로 대상을 판별한다. 실무에서 중복 등록을 막으려면 변경 전 상태와도 비교한다.",
+        "행 삽입 이벤트는 기존 사원의 상태 갱신에 반응하지 않는다.",
+        "new를 검사해도 이벤트가 INSERT라서 요구된 UPDATE에 작동하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-21",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "연쇄 삭제와 외래키",
+      "prompt": "추천고객 참조에 삭제 연쇄가 있고 주문에서 고객을 참조할 때 성공하는 명령은? 원문 표의 데이터와 외래키를 적용한다.",
+      "options": [
+        "C6의 주문 삽입",
+        "C3 삭제",
+        "C5 삭제",
+        "C4를 C7로 변경"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/7435d6c76105b74f70f0ba61533aae9364b228031fecb7c377ffc96058b3f2d2.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "C6의 주문 삽입"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C3 삭제"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C5 삭제"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C4를 C7로 변경"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/7435d6c76105b74f70f0ba61533aae9364b228031fecb7c377ffc96058b3f2d2.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "추천고객 참조에 삭제 연쇄가 있고 주문에서 고객을 참조할 때 성공하는 명령은? 원문 표의 데이터와 외래키를 적용한다.\n①C6의 주문 삽입\n②C3 삭제\n③C5 삭제\n④C4를 C7로 변경",
+      "answer": 2,
+      "explanation": "추천 관계에는 삭제 연쇄가 있지만 주문의 고객 참조에는 연쇄 삭제나 키 갱신 규칙이 없다.",
+      "choiceNotes": [
+        "C6은 고객 표에 없어 주문의 외래키가 일치하지 않는다.",
+        "C3 삭제는 이를 추천인으로 둔 C4에 전파되고 C4를 참조하는 주문 O3 때문에 실패한다.",
+        "C5를 참조하는 주문이나 추천 정보가 없어 삭제할 수 있다.",
+        "C4를 C7로 바꾸면 O3의 참조값이 부모 키를 잃는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-22",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "함수 종속과 속성 폐포",
+      "prompt": "R(A,B,C,D,E)의 함수 종속성이 AB→C, C→D, D→E, E→B일 때 옳은 설명은?",
+      "options": [
+        "AB만 유일한 후보키",
+        "E→B를 없애면 AB는 후보키가 아님",
+        "ACD의 폐포는 전체 속성",
+        "BCNF 충족"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/72097538e718254c35484cd2cf7e30b65d693713b9575fdf3638d0d1b47dfb7c.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "AB만 유일한 후보키"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "E→B를 없애면 AB는 후보키가 아님"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ACD의 폐포는 전체 속성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "BCNF 충족"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/72097538e718254c35484cd2cf7e30b65d693713b9575fdf3638d0d1b47dfb7c.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "R(A,B,C,D,E)의 함수 종속성이 AB→C, C→D, D→E, E→B일 때 옳은 설명은?\n①AB만 유일한 후보키\n②E→B를 없애면 AB는 후보키가 아님\n③ACD의 폐포는 전체 속성\n④BCNF 충족",
+      "answer": 2,
+      "explanation": "A는 어떤 종속의 오른쪽에도 없어 키에 필요하다. C에서 D, E, B를 차례로 얻을 수 있다.",
+      "choiceNotes": [
+        "AB뿐 아니라 AC도 모든 속성을 결정하는 최소 키다.",
+        "E→B를 지워도 AB로 C, D, E를 얻을 수 있다.",
+        "ACD에 D→E와 E→B를 적용하면 다섯 속성이 모두 들어온다.",
+        "C는 A를 결정하지 못하므로 C→D의 결정자가 슈퍼키여야 하는 BCNF 조건을 위반한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-23",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "병렬 데이터베이스 구조",
+      "prompt": "병렬 데이터베이스 시스템과 관련된 설명으로 옳지 않은 것은?",
+      "options": [
+        "메모리 공유 구조는 이완 결합(loosely-coupled) 구조로 프로세서가 주기억 장치를 공유한다.",
+        "디스크 공유 구조는 프로세서가 디스크를 공유하며 각 노드에 자체 주기억장치를 가지고 있다.",
+        "디스크 공유 구조에서는 네트워크 병목 현상이 발생할 수 있다.",
+        "비공유 구조는 각 노드가 자체 프로세서, 메모리, 디스크를 가지며, 노드 간에는 네트워크로 연결된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/fb7699fab72bacf3df6cba93b46a27168f1f12acfa2965f0c8e83e429e749f20.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "메모리 공유 구조는 이완 결합(loosely-coupled) 구조로 프로세서가 주기억 장치를 공유한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "디스크 공유 구조는 프로세서가 디스크를 공유하며 각 노드에 자체 주기억장치를 가지고 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "디스크 공유 구조에서는 네트워크 병목 현상이 발생할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비공유 구조는 각 노드가 자체 프로세서, 메모리, 디스크를 가지며, 노드 간에는 네트워크로 연결된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/fb7699fab72bacf3df6cba93b46a27168f1f12acfa2965f0c8e83e429e749f20.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "병렬 데이터베이스 시스템과 관련된 설명으로 옳지 않은 것은?\n①메모리 공유 구조는 이완 결합(loosely-coupled) 구조로 프로세서가 주기억 장치를 공유한다.\n②디스크 공유 구조는 프로세서가 디스크를 공유하며 각 노드에 자체 주기억장치를 가지고 있다.\n③디스크 공유 구조에서는 네트워크 병목 현상이 발생할 수 있다.\n④비공유 구조는 각 노드가 자체 프로세서, 메모리, 디스크를 가지며, 노드 간에는 네트워크로 연결된다.",
+      "answer": 0,
+      "explanation": "프로세서끼리 메모리까지 공유하는 구조와 디스크만 공유하는 구조, 모두 따로 갖는 구조를 구분한다.",
+      "choiceNotes": [
+        "공유 메모리는 같은 주소 공간에 접근하는 밀결합 구조다.",
+        "디스크 공유형은 노드별 메모리와 공동 디스크를 조합한다.",
+        "공유 저장장치 접근과 노드 간 동기화에 쓰이는 연결망이 병목이 될 수 있다.",
+        "비공유 구조에서는 독립 노드가 통신망으로 데이터를 주고받는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-24",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "관계의 대응수와 참여",
+      "prompt": "교수와 학생 1대1 관계의 ER 그림에서 가능한 것은? ㄱ 지도교수 중복, ㄴ 지도 학생 없는 교수 추가, ㄷ 지도교수 NULL, ㄹ 지도 학생 없는 교수 검색",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄴ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/1a4484a0c9d10139c0dce5e8cdeea4a6d75d57c7c8404c6de11202b48d729f9b.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/1a4484a0c9d10139c0dce5e8cdeea4a6d75d57c7c8404c6de11202b48d729f9b.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "교수와 학생 1대1 관계의 ER 그림에서 가능한 것은? ㄱ 지도교수 중복, ㄴ 지도 학생 없는 교수 추가, ㄷ 지도교수 NULL, ㄹ 지도 학생 없는 교수 검색\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄴ, ㄹ",
+      "answer": 3,
+      "explanation": "그림은 일대일이며 학생 쪽 이중선은 전체 참여, 교수 쪽 단일선은 부분 참여다. 관계를 보존하려면 학생의 외래키에 유일성과 필수 입력을 적용한다.",
+      "choiceNotes": [
+        "ㄱ은 한 교수가 여러 학생과 연결되므로 일대일 조건을 어긴다.",
+        "지도 학생이 없는 교수를 찾을 수는 있지만 ㄱ의 중복 지정은 허용되지 않는다.",
+        "학생은 반드시 지도에 참여하므로 ㄷ의 NULL은 허용되지 않는다.",
+        "교수는 참여하지 않아도 되므로 ㄴ의 삽입이 가능하고 ㄹ은 대응하는 학생이 없는 교수로 조회할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-database-25",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "B+ 트리의 노드 분할",
+      "prompt": "차수 3 B+ 트리에 2,3,5 삽입 뒤 그림처럼 분할했다. 9,8,7 추가 후 구조는?",
+      "options": [
+        "루트 5·8과 세 리프",
+        "루트 7과 내부키 3·5 및 8",
+        "루트 5와 내부키 3 및 7·8",
+        "루트 5와 내부키 3 및 8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/database/dc7bedf6400609e97e8b7f539b48be9ce58de21c1869c6cc4d4bd36f32399081.webp",
+              "alt": "2026년 국가직 7급 데이터베이스론 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "루트 5·8과 세 리프"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "루트 7과 내부키 3·5 및 8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "루트 5와 내부키 3 및 7·8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "루트 5와 내부키 3 및 8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/database/dc7bedf6400609e97e8b7f539b48be9ce58de21c1869c6cc4d4bd36f32399081.webp",
+          "alt": "2026년 국가직 7급 데이터베이스론 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "차수 3 B+ 트리에 2,3,5 삽입 뒤 그림처럼 분할했다. 9,8,7 추가 후 구조는?\n①루트 5·8과 세 리프\n②루트 7과 내부키 3·5 및 8\n③루트 5와 내부키 3 및 7·8\n④루트 5와 내부키 3 및 8",
+      "answer": 3,
+      "explanation": "그림에서 세 키가 모이면 작은 하나와 큰 둘로 리프를 나눈다. 9를 넣으면 [3]과 [5,9], 8을 넣으면 [5]와 [8,9]로 갈린다.",
+      "choiceNotes": [
+        "최초 그림과 다른 방향으로 분할해 리프가 세 개만 남았다.",
+        "8을 넣은 시점에 이미 내부 노드 분할이 일어나 가운데 경계 5가 루트로 올라간다.",
+        "7은 비어 있는 자리가 있는 [5]에 들어가므로 새 분리키가 생기지 않는다.",
+        "루트 5 아래 내부 키가 3과 8이고 리프는 [2], [3], [5,7], [8,9] 순서다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff.pdf",
+        "sha256": "6d59e28120bbd889d8093ed04082f6bcd0dd3b7a3affb6466d09fde591c461ff",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "references": []
     }
   ]
 }
