@@ -55,6 +55,7 @@ TECH_SUBJECTS = {
     'forestry': '임업경영학',
 }
 PAPERS = {
+    'forestry': ('임업경영학', 35),
     'silviculture': ('조림학', 46),
     'soilscience': ('토양학', 47),
     'foodcrops': ('식용작물학', 28),
