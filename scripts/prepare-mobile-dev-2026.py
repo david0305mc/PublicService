@@ -64,7 +64,9 @@ SYSTEMSECURITY = ['mobile/content/reviews/systemsecurity-2026-national-systemsec
 LANDSCAPEPLAN = ['mobile/content/reviews/landscapeplan-2026-national-landscapeplan.json']
 LANDSCAPE = ['mobile/content/reviews/landscape-2026-national-landscape.json']
 LOCALTAX = ['mobile/content/reviews/localtax-2026-local-localtax.json']
+COMMUNITY_NURSING = ['mobile/content/reviews/communitynursing-2026-local-communitynursing.json']
 TRACKS = {
+    'communitynursing': COMMUNITY_NURSING,
     'localtax': LOCALTAX,
     'landscape': LANDSCAPE,
     'landscapeplan': LANDSCAPEPLAN,
@@ -87,7 +89,7 @@ NUMBERS = list(range(1, 21))
 def validate(r):
     y = r["year"]
     exam, subject = r['examType'], r['subjectId']
-    grade = 8 if subject == 'nursing' else 9
+    grade = 8 if subject in ('nursing', 'communitynursing') else 9
     expected = {
         2026: [('가', '04-04', '04-13'), ('D', '06-20', '06-29')],
         2023: [('나', '04-08', '04-17'), ('B', '06-10', '06-19')],
@@ -105,7 +107,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -289,6 +291,22 @@ def validate(r):
                 if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != solution['reference']:
                     raise ValueError('공중보건 고시·별표 불일치')
                 verified(annex['rawFile'], annex['sha256'])
+    if subject == 'communitynursing':
+        if exam != 'local' or r['answerPage'] != 2:
+            raise ValueError('지역사회간호 지방직 정답표 불일치')
+        for number, law, articles in [(4, '농어촌 등 보건의료를 위한 특별조치법', [16]),
+                                      (6, '국민건강보험법', [5, 6, 13, 69]),
+                                      (20, '감염병의 예방 및 관리에 관한 법률', [24])]:
+            evidence = r['solutions'][number-1].get('legalEvidence', [])
+            if [(a['law'], a['article']) for a in evidence] != [(law, f'{n:04}00') for n in articles]:
+                raise ValueError('지역사회간호 근거 조문 불일치')
+        item = r['solutions'][6]
+        annex = item['supplement']
+        if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != item['reference']:
+            raise ValueError('근로자 건강진단 별표 불일치')
+        with fitz.open(verified(annex['rawFile'], annex['sha256'])) as pdf:
+            if 'C1직업성질병으로진전될우려' not in normalize(pdf[0].get_text()):
+                raise ValueError('직업병 요관찰자 기준 누락')
     if subject == 'nursing':
         if exam != 'local' or r['answerPage'] != 1:
             raise ValueError('간호관리 지방직 정답표 불일치')
@@ -850,7 +868,7 @@ def build(path):
     else:
         rows, assets = civil.build_pdf_paper({'pending': [], **r}, name)
     for row, s in zip(rows, r['solutions']):
-        if r['subjectId'] == 'nursing':
+        if r['subjectId'] in ('nursing', 'communitynursing'):
             row.update(examId=r['examId'], examName='지방직 8급')
         if r['subjectId'] in ('accounting', 'localtax'):
             # Keep the paper-wide assumptions available during single-question practice.
@@ -897,6 +915,7 @@ def main(check, year, track='dev'):
         'election': (('election',), '선거행정'),
         'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
+        'communitynursing': (('communitynursing',), '간호'),
         'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
         'safety': (SAFETY_SUBJECTS, '방재안전'),
         'electronics': (('electronics',), '전자공학개론'),
@@ -910,8 +929,8 @@ def main(check, year, track='dev'):
         subject['description'] = '전문 과목'
     if track in additions:
         subjects, name = additions[track]
-        grade = 8 if track == 'nursing' else 9
-        track_id = {'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
+        grade = 8 if track in ('nursing', 'communitynursing') else 9
+        track_id = {'communitynursing': 'nursing-8', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -919,7 +938,7 @@ def main(check, year, track='dev'):
         if not any(t['id'] == track_id for t in curriculum['tracks']):
             entry = dict(id=track_id, grade=f'{grade}급', name=name,
                          subjectIds=['korean', 'english', *subjects], available=True)
-            if track == 'nursing':
+            if track in ('nursing', 'communitynursing'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
             if track == 'laborintro':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])

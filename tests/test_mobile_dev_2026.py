@@ -354,6 +354,16 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(-2*(int(answer(19)[:-1])-2), -4)
         self.assertEqual(answer(20), f'{1.5*4+0.5*6:g}%감소')
 
+    def test_community_nursing(self):
+        local, = self.check_papers(dev.COMMUNITY_NURSING, (20,), (None, 2))
+        self.assertEqual(''.join(str(q['answer']+1) for q in local), '41341243242132433234')
+        self.assertTrue(all(q['examId'] == 'local-8-2026' for q in local))
+        self.check_pdf_crops(dev.COMMUNITY_NURSING[0])
+        bad = dev.read(dev.COMMUNITY_NURSING[0])
+        bad['solutions'][19]['legalEvidence'].pop()
+        with self.assertRaisesRegex(ValueError, '근거 조문'):
+            dev.validate(bad)
+
     def test_nursing_paper(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'nursing')
