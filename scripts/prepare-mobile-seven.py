@@ -15,7 +15,12 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
+TECH_TRACKS = {
+    'mechanical-7': ('일반기계', ['physics', 'machining', 'design', 'control']),
+}
+TECH_SUBJECTS = {'machining': '기계공작법', 'control': '자동제어'}
 PAPERS = {
+    'machining': ('기계공작법', 12),
     'machines': ('전기기기', 40),
     'circuits': ('회로이론', 62),
     'electromagnetism': ('전기자기학', 41),
@@ -82,7 +87,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -171,9 +176,29 @@ def build(subject, local=False):
     return rows, assets
 
 
+def include_tech_track(curriculum, track_id):
+    name, ids = TECH_TRACKS[track_id]
+    for code in ids:
+        title = TECH_SUBJECTS.get(code)
+        matches = [s for s in curriculum['subjects'] if s['id'] == code or s['name'] == title]
+        if not matches and title:
+            curriculum['subjects'].append(dict(id=code, name=title, short=title[:2], icon='book',
+                                               description='전문 과목', tint='#eaf5ef', color='#187767'))
+        elif len(matches) != 1 or matches[0]['id'] != code or (title and matches[0]['name'] != title):
+            raise ValueError(code+' 과목 불일치')
+    expected = dict(id=track_id, grade='국가직 7급', name=name, source=NATIONAL, subjectIds=ids)
+    existing = [t for t in curriculum['tracks'] if t['id'] == track_id]
+    if not existing:
+        curriculum['tracks'].append(expected)
+    elif existing != [expected]:
+        raise ValueError(name+' 직렬 과목 불일치')
+
+
 def main(subject, check, local=False):
     rows, assets = build(subject, local)
     catalog = read('mobile/content/catalog.json')
+    if subject == 'machining':
+        include_tech_track(catalog['curriculum'], 'mechanical-7')
     if subject == 'physics':
         curriculum = catalog['curriculum']
         for code, name in [('electromagnetism', '전기자기학'), ('circuits', '회로이론')]:
