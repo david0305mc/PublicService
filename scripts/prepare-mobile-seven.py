@@ -20,6 +20,7 @@ TECH_TRACKS = {
 }
 TECH_SUBJECTS = {'machining': '기계공작법', 'control': '자동제어'}
 PAPERS = {
+    'control': ('자동제어', 36),
     'design': ('기계설계', 13),
     'machining': ('기계공작법', 12),
     'machines': ('전기기기', 40),

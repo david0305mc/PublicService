@@ -658438,6 +658438,2956 @@
       "publishReady": true,
       "answerPage": 1,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-control-01",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "다중 피드백 정리",
+      "prompt": "두 음의 피드백이 있는 그림에서 2 블록 출력을 U라 두면 U=2[s(R−3U)−C], C=U/(s+1)이다. 전달함수 C/R은?",
+      "options": [
+        "2s/(6s²+5s−1)",
+        "2s/(6s²−5s−1)",
+        "2s/(6s²+7s+3)",
+        "2s/(6s²−7s−3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/71b3be5a452c3673c0f3a92e035afc727244f84267cca55bf71b1be618784a2c.webp",
+              "alt": "2026년 국가직 7급 자동제어 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2s/(6s²+5s−1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2s/(6s²−5s−1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2s/(6s²+7s+3)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2s/(6s²−7s−3)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/71b3be5a452c3673c0f3a92e035afc727244f84267cca55bf71b1be618784a2c.webp",
+          "alt": "2026년 국가직 7급 자동제어 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "두 음의 피드백이 있는 그림에서 2 블록 출력을 U라 두면 U=2[s(R−3U)−C], C=U/(s+1)이다. 전달함수 C/R은?\n①2s/(6s²+5s−1)\n②2s/(6s²−5s−1)\n③2s/(6s²+7s+3)\n④2s/(6s²−7s−3)",
+      "answer": 2,
+      "explanation": "이득 2 직후 신호를 U로 두면 U=(s+1)C이고 U=2sR−6sU−2C다. 따라서 분모는 (1+6s)(s+1)+2다.",
+      "choiceNotes": [
+        "상수항은 1에 2가 더해져 3이어야 한다.",
+        "두 음의 귀환을 좌변으로 옮기면 해당 항의 부호는 양수가 된다.",
+        "분모를 전개하면 6s²+7s+3이고 입력 쪽 계수는 2s다.",
+        "일차항과 상수항을 모두 음수로 둔 것은 귀환 부호와 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-02",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "신호흐름선도",
+      "prompt": "그림의 신호흐름선도에서 G₁, G₂ 직렬 경로와 이득 2의 병렬 경로가 있고 G₁ 뒤에서 앞쪽으로 H가 귀환한다. 전달함수는?",
+      "options": [
+        "(G₁+G₂)/(1−G₁H)",
+        "2G₁G₂/(1−G₁H)",
+        "(2+G₁G₂)/(1+G₁H)",
+        "(2+G₁G₂)/(1−G₁H)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/0a1a69edea8b6d5239f96729f5385c2d9fdac177f7501223f2e363dcc3924c01.webp",
+              "alt": "2026년 국가직 7급 자동제어 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(G₁+G₂)/(1−G₁H)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2G₁G₂/(1−G₁H)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(2+G₁G₂)/(1+G₁H)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(2+G₁G₂)/(1−G₁H)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/0a1a69edea8b6d5239f96729f5385c2d9fdac177f7501223f2e363dcc3924c01.webp",
+          "alt": "2026년 국가직 7급 자동제어 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 신호흐름선도에서 G₁, G₂ 직렬 경로와 이득 2의 병렬 경로가 있고 G₁ 뒤에서 앞쪽으로 H가 귀환한다. 전달함수는?\n①(G₁+G₂)/(1−G₁H)\n②2G₁G₂/(1−G₁H)\n③(2+G₁G₂)/(1+G₁H)\n④(2+G₁G₂)/(1−G₁H)",
+      "answer": 3,
+      "explanation": "앞쪽 분기점 신호를 V라 하면 V=X+HG₁V이고 Y=(2+G₁G₂)V다.",
+      "choiceNotes": [
+        "G₁과 G₂는 직렬 경로이므로 두 이득을 더할 수 없다.",
+        "이득 2의 가지는 직렬이 아니라 독립적인 병렬 경로다.",
+        "귀환 가지에 음수가 없어 분모에는 1−G₁H가 온다.",
+        "두 전진 경로의 이득 합을 1−G₁H로 나누면 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-03",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "역라플라스 변환",
+      "prompt": "F(s)=(3s+6)/(s²+9)의 역라플라스 변환은?",
+      "options": [
+        "2cos3t+3sin3t",
+        "2cos9t+sin9t",
+        "3cos t+2sin t",
+        "3cos3t+2sin3t"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/08adb981a5553199a2a8c19bf3bacdcb748aa9fbd7baa6e231cbaa391b6ceb2d.webp",
+              "alt": "2026년 국가직 7급 자동제어 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2cos3t+3sin3t"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2cos9t+sin9t"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3cos t+2sin t"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3cos3t+2sin3t"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/08adb981a5553199a2a8c19bf3bacdcb748aa9fbd7baa6e231cbaa391b6ceb2d.webp",
+          "alt": "2026년 국가직 7급 자동제어 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "F(s)=(3s+6)/(s²+9)의 역라플라스 변환은?\n①2cos3t+3sin3t\n②2cos9t+sin9t\n③3cos t+2sin t\n④3cos3t+2sin3t",
+      "answer": 3,
+      "explanation": "분모가 s²+3²이므로 각주파수는 3이다. 분자를 3s와 2×3으로 나누어 읽는다.",
+      "choiceNotes": [
+        "사인과 코사인의 계수를 바꾸었다.",
+        "각주파수는 9의 제곱근이다.",
+        "계수는 맞지만 두 함수의 각주파수가 1로 되어 있다.",
+        "s/(s²+9)는 cos3t이고 3/(s²+9)는 sin3t다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-04",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "위상 보상기",
+      "prompt": "보상기(compensator)에 대한 설명으로 옳지 않은 것은? (단, 제어 대상은 표준형 2차 시스템이다)",
+      "options": [
+        "진상보상기(lead compensator)는 시스템의 상승시간을 줄이고, 과도응답 개선에 유리하다.",
+        "지상보상기(lag compensator)는 고주파에서 이득을 증가시켜 정상상태 오차를 개선한다.",
+        "지상－진상보상기(lag-lead compensator)는 지상보상기와 진상 보상기를 직렬로 연결한 형태로 구성된다.",
+        "지상－진상보상기는 시스템의 정상상태오차와 과도응답을 동시에 개선할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/40059c1f007cfd4943ca330fe39a5204f6d33b326607f50d886b9b1a9cba28d1.webp",
+              "alt": "2026년 국가직 7급 자동제어 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "진상보상기(lead compensator)는 시스템의 상승시간을 줄이고, 과도응답 개선에 유리하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지상보상기(lag compensator)는 고주파에서 이득을 증가시켜 정상상태 오차를 개선한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지상－진상보상기(lag-lead compensator)는 지상보상기와 진상 보상기를 직렬로 연결한 형태로 구성된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "지상－진상보상기는 시스템의 정상상태오차와 과도응답을 동시에 개선할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/40059c1f007cfd4943ca330fe39a5204f6d33b326607f50d886b9b1a9cba28d1.webp",
+          "alt": "2026년 국가직 7급 자동제어 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "보상기(compensator)에 대한 설명으로 옳지 않은 것은? (단, 제어 대상은 표준형 2차 시스템이다)\n①진상보상기(lead compensator)는 시스템의 상승시간을 줄이고, 과도응답 개선에 유리하다.\n②지상보상기(lag compensator)는 고주파에서 이득을 증가시켜 정상상태 오차를 개선한다.\n③지상－진상보상기(lag-lead compensator)는 지상보상기와 진상 보상기를 직렬로 연결한 형태로 구성된다.\n④지상－진상보상기는 시스템의 정상상태오차와 과도응답을 동시에 개선할 수 있다.",
+      "answer": 1,
+      "explanation": "지상 보상은 고주파 쪽에 비해 저주파 루프 이득을 높여 정상상태 오차를 줄이는 데 쓴다.",
+      "choiceNotes": [
+        "진상 보상은 교차주파수 부근 위상을 앞당겨 빠른 응답을 설계하는 데 쓰인다.",
+        "정상상태 특성을 개선하는 원인을 고주파 이득 증가로 설명한 점이 틀리다.",
+        "두 종류의 전달함수를 직렬로 연결하면 전달함수의 곱으로 표현된다.",
+        "저주파 정확도와 과도응답의 요구를 두 부분에 나누어 설계할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-05",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "극점과 오버슈트",
+      "prompt": "서로 다른 표준형 2차 시스템 (가)와 (나)의 극점이 다음과 같이 공액복소수일 때, 시스템의 단위계단응답에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "두 시스템은 모두 안정하다.",
+        "(가)의 응답속도가 (나)보다 빠르다.",
+        "(가)의 고유주파수는 (나)보다 크다.",
+        "(가)의 최대 오버슈트는 (나)보다 작다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/b4209cfb5c3a47466f53d5759240868df52413942a0764c6dcb1d3d8caea1d57.webp",
+              "alt": "2026년 국가직 7급 자동제어 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "두 시스템은 모두 안정하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(가)의 응답속도가 (나)보다 빠르다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(가)의 고유주파수는 (나)보다 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(가)의 최대 오버슈트는 (나)보다 작다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/b4209cfb5c3a47466f53d5759240868df52413942a0764c6dcb1d3d8caea1d57.webp",
+          "alt": "2026년 국가직 7급 자동제어 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "서로 다른 표준형 2차 시스템 (가)와 (나)의 극점이 다음과 같이 공액복소수일 때, 시스템의 단위계단응답에 대한 설명으로 옳지 않은 것은?\n①두 시스템은 모두 안정하다.\n②(가)의 응답속도가 (나)보다 빠르다.\n③(가)의 고유주파수는 (나)보다 크다.\n④(가)의 최대 오버슈트는 (나)보다 작다.",
+      "answer": 3,
+      "explanation": "두 쌍의 극점은 원점에서 같은 방향에 있다. 감쇠비는 같고 원점으로부터의 거리인 고유주파수만 다르다.",
+      "choiceNotes": [
+        "두 쌍 모두 실수부가 음수다.",
+        "더 왼쪽인 (가)는 감쇠 포락선이 더 빨리 줄어든다.",
+        "(가)의 극점에서 원점까지의 거리가 더 길다.",
+        "표준 2차계의 최대 오버슈트 비율은 감쇠비가 같으면 같다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-06",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "극점에서 감쇠비 계산",
+      "prompt": "그림에서 폐루프 극점이 −1±2j일 때 감쇠비는?",
+      "options": [
+        "√5",
+        "1/√5",
+        "2√5",
+        "1/(2√5)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/55f280eee4ee4aee14651fb6d2a5fe3d2a042826ecd5064096aabdbf30aa978e.webp",
+              "alt": "2026년 국가직 7급 자동제어 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "√5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/√5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2√5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/(2√5)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/55f280eee4ee4aee14651fb6d2a5fe3d2a042826ecd5064096aabdbf30aa978e.webp",
+          "alt": "2026년 국가직 7급 자동제어 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림에서 폐루프 극점이 −1±2j일 때 감쇠비는?\n①√5\n②1/√5\n③2√5\n④1/(2√5)",
+      "answer": 1,
+      "explanation": "극점 −1±2j의 크기가 √5이므로 감쇠비는 실수부 절댓값을 이 크기로 나눈다.",
+      "choiceNotes": [
+        "√5는 이 극점의 고유각주파수다.",
+        "실수부의 크기 1을 √5로 나눈 값이다.",
+        "공액복소 극점의 감쇠비가 1을 넘을 수 없다.",
+        "실수부 크기는 이미 감쇠비와 고유각주파수의 곱이므로 다시 2로 나누지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-07",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "지연시간과 상승시간",
+      "prompt": "부족감쇠 표준형 2차 시스템의 단위계단응답에서 지연시간과 고유주파수, 상승시간과 감쇠비의 관계는?",
+      "options": [
+        "비례, 비례",
+        "비례, 반비례",
+        "반비례, 비례",
+        "반비례, 반비례"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/c7348232879060a169f0a334e0ba1d6c2e9ba4685a53190ce785d6f655f32150.webp",
+              "alt": "2026년 국가직 7급 자동제어 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "비례, 비례"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비례, 반비례"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "반비례, 비례"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "반비례, 반비례"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/c7348232879060a169f0a334e0ba1d6c2e9ba4685a53190ce785d6f655f32150.webp",
+          "alt": "2026년 국가직 7급 자동제어 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "부족감쇠 표준형 2차 시스템의 단위계단응답에서 지연시간과 고유주파수, 상승시간과 감쇠비의 관계는?\n①비례, 비례\n②비례, 반비례\n③반비례, 비례\n④반비례, 반비례",
+      "answer": 2,
+      "explanation": "감쇠비를 고정하면 지연시간은 고유주파수의 역수에 비례한다. 고유주파수를 고정하면 감쇠비가 클수록 최초로 목표값에 도달하는 시간이 길어진다.",
+      "choiceNotes": [
+        "고유주파수가 커지면 시간축은 늘지 않고 줄어든다.",
+        "두 변화 방향을 모두 반대로 보았다.",
+        "앞은 반비례이고 뒤는 증가 관계다. 여기서 뒤의 비례는 증가 경향을 뜻하며 엄밀한 정비례식은 아니다.",
+        "감쇠비가 커지면 첫 목표값 도달은 오히려 늦어진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-08",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "직선 그래프와 시스템 선형성",
+      "prompt": "그림의 출력 곡선에서 선형에 해당하는 것은? (가) 포화 곡선, (나) 원점 통과 직선, (다) 지연 후 상승, (라) 감소 후 0 유지",
+      "options": [
+        "(가)",
+        "(나)",
+        "(나), (다)",
+        "(나), (다), (라)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/634b48ba96ab3efb5d6e36861faf0c1aaeb57cf0eba8b24832ebca93b59c12e6.webp",
+              "alt": "2026년 국가직 7급 자동제어 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(가)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(나)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(나), (다)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(나), (다), (라)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/634b48ba96ab3efb5d6e36861faf0c1aaeb57cf0eba8b24832ebca93b59c12e6.webp",
+          "alt": "2026년 국가직 7급 자동제어 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 출력 곡선에서 선형에 해당하는 것은? (가) 포화 곡선, (나) 원점 통과 직선, (다) 지연 후 상승, (라) 감소 후 0 유지\n①(가)\n②(나)\n③(나), (다)\n④(나), (다), (라)",
+      "answer": 1,
+      "explanation": "공식 답은 시간과 출력의 관계가 원점을 지나는 하나의 직선인 (나)다. 엄밀히는 출력 한 개만으로 시스템의 중첩 원리 성립 여부를 판정할 수 없다.",
+      "choiceNotes": [
+        "(가)는 기울기가 변한다. 선형 1차계의 계단응답도 이런 모양일 수 있다.",
+        "(나)만 전체 구간에서 y=kt 형태다. 공식 답은 이 그래프 판독을 따른다.",
+        "(다)는 일정 시간 뒤 기울기가 바뀌므로 전체가 하나의 비례식은 아니다.",
+        "(라)는 처음부터 양의 절편이 있고 이후 0에 머물러 전체가 비례 직선이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-09",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "보드선도의 안정 여유",
+      "prompt": "최소위상계의 보드선도에서 위상 교차점의 크기 −A dB, 이득 교차점의 위상 −180°+B일 때 이득여유와 위상여유는?",
+      "options": [
+        "A, B",
+        "A, −B",
+        "−A, B",
+        "−A, −B"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/314e498a858b91eec55a0f2da6c7340515600fbc306f6e958ffe0c16a7a5b522.webp",
+              "alt": "2026년 국가직 7급 자동제어 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "A, B"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A, −B"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−A, B"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−A, −B"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/314e498a858b91eec55a0f2da6c7340515600fbc306f6e958ffe0c16a7a5b522.webp",
+          "alt": "2026년 국가직 7급 자동제어 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "최소위상계의 보드선도에서 위상 교차점의 크기 −A dB, 이득 교차점의 위상 −180°+B일 때 이득여유와 위상여유는?\n①A, B\n②A, −B\n③−A, B\n④−A, −B",
+      "answer": 0,
+      "explanation": "위상이 −180°인 주파수에서 0 dB까지의 거리와 크기가 0 dB인 주파수에서 −180°까지의 각을 읽는다.",
+      "choiceNotes": [
+        "크기가 −A dB이면 A만큼 높일 수 있고 위상은 −180°보다 B만큼 위다.",
+        "위상여유는 현재 위상에 180°를 더하므로 양수다.",
+        "이득여유는 측정한 크기 −A의 부호를 바꾼 값이다.",
+        "두 교차점 모두 양의 여유를 갖는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-10",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "비례미분 제어",
+      "prompt": "표준형 2차 제어대상 앞의 A에 비례미분 제어기를 적용할 때 기대 효과로 옳지 않은 것은?",
+      "options": [
+        "대역폭 증가",
+        "고주파 잡음 제거",
+        "상승시간과 정착시간 단축",
+        "이득여유, 위상여유, 첨두공진값 개선"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/feba8e4ef17a8959f7c24d4613136ed77522f1c49f9c5964b80ded298429b12b.webp",
+              "alt": "2026년 국가직 7급 자동제어 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "대역폭 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "고주파 잡음 제거"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "상승시간과 정착시간 단축"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "이득여유, 위상여유, 첨두공진값 개선"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/feba8e4ef17a8959f7c24d4613136ed77522f1c49f9c5964b80ded298429b12b.webp",
+          "alt": "2026년 국가직 7급 자동제어 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "표준형 2차 제어대상 앞의 A에 비례미분 제어기를 적용할 때 기대 효과로 옳지 않은 것은?\n①대역폭 증가\n②고주파 잡음 제거\n③상승시간과 정착시간 단축\n④이득여유, 위상여유, 첨두공진값 개선",
+      "answer": 1,
+      "explanation": "미분항의 주파수응답 크기는 주파수에 따라 커진다. 고주파 잡음이 증폭될 수 있어 실제로는 필터를 덧붙인다.",
+      "choiceNotes": [
+        "적절한 진상 효과로 응답 대역폭을 넓힐 수 있다.",
+        "미분 작용 자체에는 고주파 잡음을 제거하는 기능이 없다.",
+        "이득을 적절히 조정하면 응답을 빠르게 하고 진동이 가라앉는 시간을 줄일 수 있다.",
+        "위상 보상과 감쇠 조정으로 안정 여유와 공진 특성을 개선하는 설계가 가능하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-11",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "최종값 정리의 조건",
+      "prompt": "단위 음의 피드백에서 순방향 전달함수가 2/[s(s²−3s+2)]이다. 단위계단응답의 최종값은?",
+      "options": [
+        "−1",
+        "1",
+        "5",
+        "∞"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/f358932844a326c9d124dd06ce61a9a6058bd6979b157299e7e2247282a4658b.webp",
+              "alt": "2026년 국가직 7급 자동제어 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "−1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "∞"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/f358932844a326c9d124dd06ce61a9a6058bd6979b157299e7e2247282a4658b.webp",
+          "alt": "2026년 국가직 7급 자동제어 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단위 음의 피드백에서 순방향 전달함수가 2/[s(s²−3s+2)]이다. 단위계단응답의 최종값은?\n①−1\n②1\n③5\n④∞",
+      "answer": 3,
+      "explanation": "폐루프 특성식은 s³−3s²+2s+2다. 라우스 첫 열은 1, −3, 8/3, 2로 부호가 두 번 바뀌어 우반평면에 극점이 둘 있다.",
+      "choiceNotes": [
+        "폐루프가 불안정하므로 음의 유한값으로 수렴하지 않는다.",
+        "s=0을 대입하면 1이 나오지만 최종값 정리의 안정 조건을 만족하지 않는다.",
+        "진동의 크기가 커져 5에 머무르지 않는다.",
+        "공식 답의 ∞는 유한한 최종값 없이 발산한다는 표시다. 실제로는 진동 발산하므로 양의 무한대로만 향하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-12",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "감쇠비에 맞춘 이득",
+      "prompt": "그림의 9/(s+2)에 이득 K로 내부 음의 피드백을 걸고 적분기와 직렬 연결한 뒤 단위 음의 피드백을 건다. 감쇠비가 0.5일 때 K는?",
+      "options": [
+        "1/2",
+        "1/5",
+        "1/9",
+        "1/10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/ec628b72ad21d0dfe897135b847cf76a7cb24654a4763f73072eece9bda14ead.webp",
+              "alt": "2026년 국가직 7급 자동제어 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/9"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/ec628b72ad21d0dfe897135b847cf76a7cb24654a4763f73072eece9bda14ead.webp",
+          "alt": "2026년 국가직 7급 자동제어 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 9/(s+2)에 이득 K로 내부 음의 피드백을 걸고 적분기와 직렬 연결한 뒤 단위 음의 피드백을 건다. 감쇠비가 0.5일 때 K는?\n①1/2\n②1/5\n③1/9\n④1/10",
+      "answer": 2,
+      "explanation": "안쪽 귀환을 정리하면 9/(s+2+9K)다. 외부 적분기와 귀환까지 포함한 특성식은 s²+(2+9K)s+9다.",
+      "choiceNotes": [
+        "K=1/2이면 일차항 계수가 6.5여서 감쇠비가 1을 넘는다.",
+        "K=1/5이면 일차항 계수가 3.8로 목표보다 크다.",
+        "고유각주파수 3과 감쇠비 0.5에서 2+9K=3이므로 K=1/9다.",
+        "K=1/10이면 일차항 계수는 2.9여서 부족하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-13",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "단위임펄스응답",
+      "prompt": "G(s)=2/(s³+2s²+2s)의 단위임펄스응답 형태는?",
+      "options": [
+        "끝없이 증가",
+        "오버슈트 후 일정값으로 수렴",
+        "일정 진폭 진동",
+        "첫 봉우리 뒤 0으로 접근"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/a9142d51cd0cea2ce5666fde469bb7fbcb3d3684caf3d4a3b5e2c4d1e0e834f2.webp",
+              "alt": "2026년 국가직 7급 자동제어 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "끝없이 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "오버슈트 후 일정값으로 수렴"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일정 진폭 진동"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "첫 봉우리 뒤 0으로 접근"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/a9142d51cd0cea2ce5666fde469bb7fbcb3d3684caf3d4a3b5e2c4d1e0e834f2.webp",
+          "alt": "2026년 국가직 7급 자동제어 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "G(s)=2/(s³+2s²+2s)의 단위임펄스응답 형태는?\n①끝없이 증가\n②오버슈트 후 일정값으로 수렴\n③일정 진폭 진동\n④첫 봉우리 뒤 0으로 접근",
+      "answer": 1,
+      "explanation": "전달함수를 2/[s((s+1)²+1)]로 쓰면 응답은 1−exp(−t)(cos t+sin t)이다. 감쇠 진동하며 1로 수렴한다.",
+      "choiceNotes": [
+        "증가하는 지수 성분은 없다.",
+        "0에서 시작해 목표값을 넘은 뒤 진동이 줄어들며 1에 접근한다.",
+        "켤레극점의 실수부가 −1이므로 진폭이 유지되지 않는다.",
+        "원점의 단순극 때문에 정상값은 0이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-14",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "폐루프 극점 배치",
+      "prompt": "G(s)=2/[s(s+5)]에 그림의 K₀/s 및 K₁+K₂s 귀환을 적용한다. 극점을 −5±j√5, −10에 두는 (K₀,K₁,K₂)는?",
+      "options": [
+        "(100,50,6)",
+        "(150,50,6)",
+        "(150,65,7.5)",
+        "(200,65,7.5)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/a46635c4bed605483c1e53c5507bde8369caa66c4f30589c7329d0a664856e9e.webp",
+              "alt": "2026년 국가직 7급 자동제어 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(100,50,6)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(150,50,6)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(150,65,7.5)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(200,65,7.5)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/a46635c4bed605483c1e53c5507bde8369caa66c4f30589c7329d0a664856e9e.webp",
+          "alt": "2026년 국가직 7급 자동제어 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "G(s)=2/[s(s+5)]에 그림의 K₀/s 및 K₁+K₂s 귀환을 적용한다. 극점을 −5±j√5, −10에 두는 (K₀,K₁,K₂)는?\n①(100,50,6)\n②(150,50,6)\n③(150,65,7.5)\n④(200,65,7.5)",
+      "answer": 2,
+      "explanation": "목표 다항식은 (s+10)(s²+10s+30)=s³+20s²+130s+300이다. 회로에서 얻는 대응 계수는 5+2K₂, 2K₁, 2K₀다.",
+      "choiceNotes": [
+        "상수항이 200이어서 목표와 다르다.",
+        "상수항은 맞지만 일차항이 100이고 이차항은 17이다.",
+        "K₀=150, K₁=65, K₂=7.5를 대입하면 세 계수가 모두 맞는다.",
+        "K₀=200이면 상수항이 400으로 커진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-15",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "수송 지연",
+      "prompt": "혼합된 물이 2 m/s로 10 m를 흐른다. 열손실이 없는 관로의 두 지점 온도 사이 전달함수는?",
+      "options": [
+        "exp(0.2s)",
+        "exp(−0.2s)",
+        "exp(5s)",
+        "exp(−5s)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/37a29861790fe50cf740b47a918a8145efc8cb089e2a1c76518d5356f35d02d4.webp",
+              "alt": "2026년 국가직 7급 자동제어 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "exp(0.2s)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "exp(−0.2s)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "exp(5s)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "exp(−5s)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/37a29861790fe50cf740b47a918a8145efc8cb089e2a1c76518d5356f35d02d4.webp",
+          "alt": "2026년 국가직 7급 자동제어 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "혼합된 물이 2 m/s로 10 m를 흐른다. 열손실이 없는 관로의 두 지점 온도 사이 전달함수는?\n①exp(0.2s)\n②exp(−0.2s)\n③exp(5s)\n④exp(−5s)",
+      "answer": 3,
+      "explanation": "온도 변화가 전달되는 시간은 10 m÷2 m/s=5초다. 출력이 입력과 같은 모양으로 5초 늦게 나타난다.",
+      "choiceNotes": [
+        "양의 지수는 시간 선행이며 0.2는 이동시간의 역수다.",
+        "부호는 지연이지만 시간이 0.2초로 잘못됐다.",
+        "5초를 앞당기는 식이어서 전달 방향에 맞지 않는다.",
+        "y(t)=x(t−5)에 대응하는 전달함수는 exp(−5s)다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-16",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "라우스 안정 판별",
+      "prompt": "단위 음의 피드백에서 순방향 K(s+2)/(s³+4s²+s+5)가 점근 안정하게 되는 K는?",
+      "options": [
+        "1",
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/94220b70cfaa561b7b50253b1c86345c356f00d5660ea72089ad0b71959f5b1b.webp",
+              "alt": "2026년 국가직 7급 자동제어 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/94220b70cfaa561b7b50253b1c86345c356f00d5660ea72089ad0b71959f5b1b.webp",
+          "alt": "2026년 국가직 7급 자동제어 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단위 음의 피드백에서 순방향 K(s+2)/(s³+4s²+s+5)가 점근 안정하게 되는 K는?\n①1\n②1/2\n③1/4\n④1/8",
+      "answer": 0,
+      "explanation": "특성식은 s³+4s²+(1+K)s+5+2K다. 양의 후보에서는 4(1+K)>5+2K, 즉 K>1/2여야 한다.",
+      "choiceNotes": [
+        "1은 임계 이득보다 크므로 점근 안정하다.",
+        "등호에서는 허수축 극점이 있어 점근 안정 조건을 충족하지 못한다.",
+        "1/4에서는 라우스 첫 열에 음수가 생긴다.",
+        "1/8도 임계값에 미달해 안정 범위 밖이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-17",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "상태방정식의 계단응답",
+      "prompt": "x₁′=x₂, x₂′=−2x₁−3x₂+u, y=x₁인 시스템의 단위계단응답은?",
+      "options": [
+        "1/2−exp(−t)+exp(−2t)/2",
+        "1/2−exp(−t)+exp(−2t)",
+        "1/2+exp(−t)+2exp(−2t)",
+        "1−exp(−t)+exp(−2t)/2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/13a7a6cd870be3a8fdf4f8ccb34ed2adc86677196b5ff26753c0f76dd9ce5bad.webp",
+              "alt": "2026년 국가직 7급 자동제어 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2−exp(−t)+exp(−2t)/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2−exp(−t)+exp(−2t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2+exp(−t)+2exp(−2t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1−exp(−t)+exp(−2t)/2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/13a7a6cd870be3a8fdf4f8ccb34ed2adc86677196b5ff26753c0f76dd9ce5bad.webp",
+          "alt": "2026년 국가직 7급 자동제어 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x₁′=x₂, x₂′=−2x₁−3x₂+u, y=x₁인 시스템의 단위계단응답은?\n①1/2−exp(−t)+exp(−2t)/2\n②1/2−exp(−t)+exp(−2t)\n③1/2+exp(−t)+2exp(−2t)\n④1−exp(−t)+exp(−2t)/2",
+      "answer": 0,
+      "explanation": "출력은 첫 상태이고 y″+3y′+2y=u다. 초기상태 0에서 단위계단 입력을 주면 Y=1/[s(s+1)(s+2)]다.",
+      "choiceNotes": [
+        "부분분수 계수는 1/2, −1, 1/2로 초기값과 초기 기울기가 모두 0이다.",
+        "마지막 계수가 1이면 초기값이 1/2이 된다.",
+        "모든 항이 양수라 초기 출력이 0일 수 없다.",
+        "상수항은 직류이득 1/2과 같아야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-18",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "상태변수의 순서",
+      "prompt": "x‴+2x″−3x′+4x=5u에서 상태를 x, x′, x″로 택할 때 상태방정식은? 그림의 상태행렬 마지막 행과 입력벡터를 비교하라.",
+      "options": [
+        "(4,−3,2), (0,0,5)",
+        "(−4,3,−2), (0,0,5)",
+        "(−4,3,−2), (5,0,0)",
+        "마지막 행 (0,0,1), 입력 (5,0,0)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/268457f3035e79244e7f38104008655c993b9dbf4a5b4bfcdb848713621bcdd2.webp",
+              "alt": "2026년 국가직 7급 자동제어 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(4,−3,2), (0,0,5)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(−4,3,−2), (0,0,5)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(−4,3,−2), (5,0,0)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "마지막 행 (0,0,1), 입력 (5,0,0)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/268457f3035e79244e7f38104008655c993b9dbf4a5b4bfcdb848713621bcdd2.webp",
+          "alt": "2026년 국가직 7급 자동제어 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x‴+2x″−3x′+4x=5u에서 상태를 x, x′, x″로 택할 때 상태방정식은? 그림의 상태행렬 마지막 행과 입력벡터를 비교하라.\n①(4,−3,2), (0,0,5)\n②(−4,3,−2), (0,0,5)\n③(−4,3,−2), (5,0,0)\n④마지막 행 (0,0,1), 입력 (5,0,0)",
+      "answer": 1,
+      "explanation": "x₁′=x₂, x₂′=x₃이고 마지막 미분만 원식으로부터 x₃′=−4x₁+3x₂−2x₃+5u가 된다.",
+      "choiceNotes": [
+        "마지막 행 부호가 이항하기 전과 같다.",
+        "마지막 행이 −4, 3, −2이며 입력은 마지막 식에만 작용한다.",
+        "5u가 첫 식으로 들어가면 x₁′=x₂라는 정의에 어긋난다.",
+        "첫 행에서 최고차 미분을 구하는 배열은 주어진 상태 순서와 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-19",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "저주파 통과 특성",
+      "prompt": "저주파대역통과필터와 같은 형태의 주파수응답을 갖는 것은? K,T>0, α>1, 0<β<1",
+      "options": [
+        "K",
+        "K+Ts",
+        "(1+Ts)/(1+αTs)",
+        "β(1+Ts)/(1+βTs)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/64329d3fbef478a343183f4ca0e11f9d3adacd2e9e05a5f0daea66509821fdf6.webp",
+              "alt": "2026년 국가직 7급 자동제어 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "K"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "K+Ts"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(1+Ts)/(1+αTs)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "β(1+Ts)/(1+βTs)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/64329d3fbef478a343183f4ca0e11f9d3adacd2e9e05a5f0daea66509821fdf6.webp",
+          "alt": "2026년 국가직 7급 자동제어 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "저주파대역통과필터와 같은 형태의 주파수응답을 갖는 것은? K,T>0, α>1, 0<β<1\n①K\n②K+Ts\n③(1+Ts)/(1+αTs)\n④β(1+Ts)/(1+βTs)",
+      "answer": 2,
+      "explanation": "주파수 0과 매우 높은 주파수에서의 크기를 비교한다. 저주파 이득이 더 커야 한다.",
+      "choiceNotes": [
+        "상수 K는 모든 주파수를 같은 비율로 전달한다.",
+        "미분항 때문에 고주파로 갈수록 크기가 커진다.",
+        "저주파에서는 1, 고주파에서는 1/α로 작아져 상대적으로 저주파를 통과시킨다.",
+        "저주파에서는 β이고 고주파에서는 1이라 반대 특성을 보인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-20",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "상태천이행렬 계산",
+      "prompt": "A의 대각 원소는 0, 두 비대각 원소는 2다. 상태천이행렬은? c=cosh(2t), d=sinh(2t)로 둔다.",
+      "options": [
+        "[c,d / d,c]",
+        "[c,−d / −d,c]",
+        "[−d,c / c,−d]",
+        "[d,c / c,d]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/c5282e826e5f60e4e99262b896ac95a996522d38352e247ed93d695ae63485ca.webp",
+              "alt": "2026년 국가직 7급 자동제어 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "[c,d / d,c]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[c,−d / −d,c]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[−d,c / c,−d]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[d,c / c,d]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/c5282e826e5f60e4e99262b896ac95a996522d38352e247ed93d695ae63485ca.webp",
+          "alt": "2026년 국가직 7급 자동제어 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "A의 대각 원소는 0, 두 비대각 원소는 2다. 상태천이행렬은? c=cosh(2t), d=sinh(2t)로 둔다.\n①[c,d / d,c]\n②[c,−d / −d,c]\n③[−d,c / c,−d]\n④[d,c / c,d]",
+      "answer": 0,
+      "explanation": "A²=4I이므로 exp(At)의 짝수 차수는 I cosh(2t), 홀수 차수는 (A/2)sinh(2t)로 모인다.",
+      "choiceNotes": [
+        "대각은 cosh(2t), 비대각은 sinh(2t)이고 0에서의 미분값이 A다.",
+        "비대각 부호가 반대여서 처음 미분하면 −A가 된다.",
+        "t=0에서 대각이 0인 행렬은 초기조건을 만족하지 않는다.",
+        "초기 행렬이 단위행렬이 아니라 두 성분을 교환하는 행렬이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-21",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "주파수축의 확대와 축소",
+      "prompt": "안정한 최소위상 G(s)의 이득여유와 위상여유가 P₁ dB, Q₁°이다. G(10s)로 바꾸면?",
+      "options": [
+        "P₁, Q₁",
+        "P₁, 10Q₁",
+        "10P₁, 10Q₁",
+        "P₁/10, Q₁/10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/d1cf432d6c16a791b11ca178af8e187790c70a598b78e7c9ef911884b206deab.webp",
+              "alt": "2026년 국가직 7급 자동제어 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "P₁, Q₁"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "P₁, 10Q₁"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10P₁, 10Q₁"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "P₁/10, Q₁/10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/d1cf432d6c16a791b11ca178af8e187790c70a598b78e7c9ef911884b206deab.webp",
+          "alt": "2026년 국가직 7급 자동제어 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "안정한 최소위상 G(s)의 이득여유와 위상여유가 P₁ dB, Q₁°이다. G(10s)로 바꾸면?\n①P₁, Q₁\n②P₁, 10Q₁\n③10P₁, 10Q₁\n④P₁/10, Q₁/10",
+      "answer": 0,
+      "explanation": "G(j10ω)는 기존 선도를 주파수축에서 1/10 위치로 옮긴다. 각 교차점의 크기와 위상 자체는 유지된다.",
+      "choiceNotes": [
+        "두 여유 모두 원래 값이다.",
+        "주파수 배율을 위상각에 곱하지 않는다.",
+        "이득이나 위상이 열 배가 되는 연산이 아니다.",
+        "1/10이 되는 것은 두 교차주파수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-22",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "직렬 RLC 회로",
+      "prompt": "초기조건 0인 이상적 직렬 RLC 회로에서 입력전압에 대한 전류의 전달함수는? D=LCs²+RCs+1",
+      "options": [
+        "1/D",
+        "C/D",
+        "Cs/D",
+        "Ls/D"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/a0f04453d67b7f39cf9de5c5ca6871a371ca33f1f1d2c964f778b66e7b808d8b.webp",
+              "alt": "2026년 국가직 7급 자동제어 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/D"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C/D"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Cs/D"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Ls/D"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/a0f04453d67b7f39cf9de5c5ca6871a371ca33f1f1d2c964f778b66e7b808d8b.webp",
+          "alt": "2026년 국가직 7급 자동제어 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "초기조건 0인 이상적 직렬 RLC 회로에서 입력전압에 대한 전류의 전달함수는? D=LCs²+RCs+1\n①1/D\n②C/D\n③Cs/D\n④Ls/D",
+      "answer": 2,
+      "explanation": "전류/전압은 임피던스의 역수다. 1/(R+Ls+1/(Cs))의 분자와 분모에 Cs를 곱한다.",
+      "choiceNotes": [
+        "분자 1은 커패시터 양단 전압을 출력으로 잡은 경우다.",
+        "분자에 s가 없으면 직류에서 전류가 차단되지 않는다.",
+        "Cs/(LCs²+RCs+1)이며 직류와 고주파에서 모두 0에 접근한다.",
+        "분모를 통분할 때 곱한 값은 Ls가 아니라 Cs다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-23",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "계단응답에서 전달함수 복원",
+      "prompt": "단위계단응답이 1−exp(−t)+exp(−2t)인 시스템의 전달함수는? A=s²+2s+2, B=s²−2s−2",
+      "options": [
+        "A/(s²+3s+2)",
+        "B/(s²+3s+2)",
+        "A/(s³+3s²+2s+1)",
+        "B/(s³+3s²+2s+1)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/66ca1e5d74eae27c8ec96da826782417c00a361e077ef8b2208fcb9db0dcb319.webp",
+              "alt": "2026년 국가직 7급 자동제어 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "A/(s²+3s+2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "B/(s²+3s+2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "A/(s³+3s²+2s+1)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "B/(s³+3s²+2s+1)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/66ca1e5d74eae27c8ec96da826782417c00a361e077ef8b2208fcb9db0dcb319.webp",
+          "alt": "2026년 국가직 7급 자동제어 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단위계단응답이 1−exp(−t)+exp(−2t)인 시스템의 전달함수는? A=s²+2s+2, B=s²−2s−2\n①A/(s²+3s+2)\n②B/(s²+3s+2)\n③A/(s³+3s²+2s+1)\n④B/(s³+3s²+2s+1)",
+      "answer": 0,
+      "explanation": "입력이 1/s이므로 G=sC=1−s/(s+1)+s/(s+2)다. 통분하면 분모는 (s+1)(s+2)다.",
+      "choiceNotes": [
+        "분자를 전개하면 s²+2s+2가 되어 초기값과 최종값도 모두 1이다.",
+        "상수항 부호 때문에 직류이득이 −1이다.",
+        "분모가 한 차수 높아지면 계단응답의 초기값이 0이다.",
+        "초기값이 맞지 않고 직류이득도 −2다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-24",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "상태천이행렬 성질",
+      "prompt": "상수행렬 A에 대한 상태천이행렬 Φ의 성질로 옳지 않은 것은?",
+      "options": [
+        "Φ(t)의 역은 Φ(−t)",
+        "Φ(t₀−t₁)Φ(t₁−t₂)=Φ(t₂−t₀)",
+        "Φ(t)의 m제곱은 Φ(mt)",
+        "[1,exp(−t) / 0,1−exp(−t)]는 상태천이행렬이 될 수 없다"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/b9a04b81cc53b6766ac13079f4e09b95ac9266a4a761a300d02686f1f46a996f.webp",
+              "alt": "2026년 국가직 7급 자동제어 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Φ(t)의 역은 Φ(−t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Φ(t₀−t₁)Φ(t₁−t₂)=Φ(t₂−t₀)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Φ(t)의 m제곱은 Φ(mt)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "[1,exp(−t) / 0,1−exp(−t)]는 상태천이행렬이 될 수 없다"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/b9a04b81cc53b6766ac13079f4e09b95ac9266a4a761a300d02686f1f46a996f.webp",
+          "alt": "2026년 국가직 7급 자동제어 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "상수행렬 A에 대한 상태천이행렬 Φ의 성질로 옳지 않은 것은?\n①Φ(t)의 역은 Φ(−t)\n②Φ(t₀−t₁)Φ(t₁−t₂)=Φ(t₂−t₀)\n③Φ(t)의 m제곱은 Φ(mt)\n④[1,exp(−t) / 0,1−exp(−t)]는 상태천이행렬이 될 수 없다",
+      "answer": 1,
+      "explanation": "상수행렬에서는 Φ(t)=exp(At)이다. 같은 행렬의 지수끼리 곱할 때 시간 인수를 더한다.",
+      "choiceNotes": [
+        "시간을 반대로 한 행렬과 곱하면 Φ(0)=I가 된다.",
+        "두 시간차를 합하면 t₀−t₂다. 제시한 오른쪽은 부호가 반대다.",
+        "같은 시간 간격을 m번 이어 붙이면 전체 시간은 mt가 된다.",
+        "제시한 행렬에 t=0을 넣으면 둘째 대각 성분이 0이므로 단위행렬이 될 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-control-25",
+      "subjectId": "control",
+      "kind": "official",
+      "unit": "나이퀴스트 선도의 여유",
+      "prompt": "나이퀴스트 선도에서 음의 실축 교점은 −1/4이고 단위원 교점은 (−√3/2,−1/2)이다. 이득여유와 위상여유는?",
+      "options": [
+        "20log(1/4), arctan(1/√3)",
+        "20log(1/4), arctan(2/√3)",
+        "20log4, arctan(1/√3)",
+        "20log4, arctan(2/√3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/control/b7a20309ada080cd4529ff8107fdf770cc885f93a141e019517ee408bc0ddc44.webp",
+              "alt": "2026년 국가직 7급 자동제어 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "20log(1/4), arctan(1/√3)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20log(1/4), arctan(2/√3)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20log4, arctan(1/√3)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20log4, arctan(2/√3)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/control/b7a20309ada080cd4529ff8107fdf770cc885f93a141e019517ee408bc0ddc44.webp",
+          "alt": "2026년 국가직 7급 자동제어 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "나이퀴스트 선도에서 음의 실축 교점은 −1/4이고 단위원 교점은 (−√3/2,−1/2)이다. 이득여유와 위상여유는?\n①20log(1/4), arctan(1/√3)\n②20log(1/4), arctan(2/√3)\n③20log4, arctan(1/√3)\n④20log4, arctan(2/√3)",
+      "answer": 2,
+      "explanation": "음의 실축을 지날 때 크기는 1/4이므로 임계점까지 이득을 4배로 키울 수 있다. 단위원 교점과 음의 실축 사이 각도는 30°다.",
+      "choiceNotes": [
+        "교점의 크기 1/4을 역수로 바꿔야 여유가 된다.",
+        "이득비와 각도 계산이 모두 잘못됐다.",
+        "이득여유는 20log₁₀4 dB이고 위상여유의 탄젠트는 (1/2)/(√3/2)=1/√3이다.",
+        "세로 좌표 절댓값은 1이 아니라 1/2이므로 탄젠트가 두 배 커졌다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae.pdf",
+        "sha256": "58edf3845bd24acd7e1f2cf619a35d8571dd91eb85da0fd93e353da673904cae",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
     }
   ]
 }
