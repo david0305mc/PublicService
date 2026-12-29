@@ -32,16 +32,16 @@ NOTICE = 'https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_
 
 def final_answers(r, serial):
     # The September 30 official decision adopted the provisional sheet without changes.
-    # Preserve the actual copy provenance separately from the official decision.
+    # SHEET is the hash of attachment 2 downloaded directly from notice 6024.
     notice = verified(r['decisionFile'], r['decisionSha256']).read_text()
     metadata = json.loads(verified(r['attachmentsFile'], r['attachmentsSha256']).read_text())
     if ('2026-09-30' not in notice or '정답가안을 최종정답으로 확정' not in notice
             or '2026년 9월 19일' not in notice or r['answerSourceUrl'] != NOTICE+'6024'
-            or not r['sheetCopyUrl'].startswith('https://')):
+            or r['answerAttachment'] != 2):
         raise ValueError('최종정답 확정 공고 불일치')
     pdf, = [a for a in metadata if a['fileExtnNm'] == 'pdf' and '최종정답' in a['strgFileNm']]
     sheet = verified(r['answerFile'], SHEET)
-    if (r['answerSha256'] != SHEET or pdf['atchFileSz'] != sheet.stat().st_size
+    if (pdf['atchFileSn'] != r['answerAttachment'] or r['answerSha256'] != SHEET or pdf['atchFileSz'] != sheet.stat().st_size
             or pdf['atchFileId'] not in notice or pdf['regYmd'] != '20260930'):
         raise ValueError('정답표 첨부 정보 불일치')
     with fitz.open(sheet) as doc:
@@ -128,7 +128,7 @@ def build(subject):
         row['original']['includesChoices'] = True
         row['verification'].update(sourceFormat='pdf', publishedQuestionCount=25-len(pending),
                                    originalQuestionCount=25, equations='preserved-in-original-pdf-crop',
-                                   answerBasis='provisional-sheet-confirmed-unchanged', answerCopyUrl=r['sheetCopyUrl'])
+                                   answerBasis='official-final-pdf', answerAttachment=r['answerAttachment'])
         rows.append(row)
     return rows, assets
 
