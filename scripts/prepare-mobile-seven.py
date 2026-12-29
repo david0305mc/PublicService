@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'election-7': ('선거행정', ['constitution', 'publiclaw', 'publicadmin', 'election']),
     'disaster-7': ('방재안전', ['disaster', 'safety', 'urban', 'disasterlaw']),
     'forestry-7': ('산림자원', ['biointro', 'silviculture', 'forestry', 'landscape']),
     'agriculture-7': ('일반농업', ['biointro', 'cultivation', 'foodcrops', 'soilscience']),
@@ -58,6 +59,7 @@ TECH_SUBJECTS = {
     'disasterlaw': '방재관계법규',
 }
 PAPERS = {
+    'election': ('공직선거법', 6),
     'disasterlaw': ('방재관계법규', 22),
     'urban': ('도시계획', 16),
     'safety': ('안전관리론', 30),
@@ -159,10 +161,15 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
-        if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
+        expected_digest = (
+            'b8d5a8e9fe192bc85460f1bb4bb6da2cfb2197f6b9f0e580794a7bd1d9430a89'
+            if r['subjectId'] == 'election'
+            else 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a'
+        )
+        if ref['date'] > r['examDate'] or ref['sha256'] != expected_digest:
             raise ValueError('직렬 시험과목표 불일치')
     count = 20 if local else 25
     archive = LOCAL_ARCHIVE if local else ARCHIVE
@@ -295,6 +302,8 @@ def main(subject, check, local=False):
         include_tech_track(catalog['curriculum'], 'forestry-7')
     if subject == 'disaster':
         include_tech_track(catalog['curriculum'], 'disaster-7')
+    if subject == 'election':
+        include_tech_track(catalog['curriculum'], 'election-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':
