@@ -1,4 +1,4 @@
-"""Rebuild the four reviewed 2026 computer-track papers in the Flutter bank."""
+"""Rebuild the reviewed computer-track papers in the Flutter bank."""
 import argparse
 import hashlib
 import importlib.util
@@ -25,16 +25,20 @@ NUMBERS = list(range(1, 21))
 
 
 def validate(r):
+    y = r["year"]
     exam, subject = r['examType'], r['subjectId']
-    expected = ('가', '2026-04-04', '2026-04-13') if exam == 'national' else ('D', '2026-06-20', '2026-06-29')
-    if (r['booklet'], r['examDate'], r['answerPublished']) != expected or r['examId'] != exam+'-9-2026':
+    expected = {
+        2026: [('가', '04-04', '04-13'), ('D', '06-20', '06-29')],
+        2025: [('나', '04-05', '04-14'), ('B', '06-21', '06-30')],
+    }[y][exam == 'local']
+    if (r['booklet'], r['examDate'], r['answerPublished']) != (expected[0], f'{y}-{expected[1]}', f'{y}-{expected[2]}') or r['examId'] != f'{exam}-9-{y}':
         raise ValueError('시험일 또는 책형 불일치')
     source, = [x for x in read('data/expansion/sources.json')['entries']
-               if x['examType'] == exam and x['year'] == 2026 and x['subjectId'] == subject]
+               if x['examType'] == exam and x['year'] == y and x['path'].endswith('.'+r['format']) and x['subjectId'] == subject]
     if (source['path'], source['sha256'], source['subjectName']) != (r['sourceFile'], r['sourceSha256'], r['subjectName']):
         raise ValueError('시험 원본 불일치')
     verified(r['sourceFile'], r['sourceSha256'])
-    filename = f'{exam}-2026-answers.pdf'
+    filename = f'{exam}-{y}-answers.pdf'
     if r['answerFile'] != 'public/exams/'+filename or r['answerSha256'] != read('data/exam-hashes.json')[filename]:
         raise ValueError('최종정답 출처 불일치')
     with fitz.open(verified(r['answerFile'], r['answerSha256'])) as doc:
@@ -60,17 +64,32 @@ def validate(r):
                 raise ValueError('법령 시행일 불일치')
 
 
+def equation(script):
+    value = script.strip().replace('`', '').replace('OPLUS', '⊕')
+    value = re.sub(r' _\{([^}]+)\}', lambda m: {
+        '1': '₁', 'K': 'ₖ', 'i': 'ᵢ', 'i-1': 'ᵢ₋₁', 'j': 'ⱼ', 'N': '₍N₎'
+    }[m[1]], value)
+    return ' '.join(value.replace(' )', ')').replace('=D', '= D').replace('=E', '= E').split())
+
+
 def table(xml):
     root = ET.fromstring(xml)
     # Nested blanks in security #17 are part of their parent paragraph.
+    scripts = [e.text for e in root.iterfind('.//{*}script')]
+    if scripts:
+        labels = [inline_text(t) for t in root.iterfind('.//{*}t') if inline_text(t).strip()]
+        assert len(scripts) == 7 and len(labels) == 5
+        lines = [equation(v) + label for v, label in zip(scripts, labels)]
+        return dict(type='text', text='\n'.join(lines + list(map(equation, scripts[5:]))))
+
     def cell(c):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
     if len(rows) > 1:
-        assert len(rows) == 5 and all(len(row) == 4 for row in rows)
-        return dict(type='table', caption='릴레이션', rows=rows)
-    assert len(rows[0]) in (1, 9)
+        assert all(len(row) == len(rows[0]) for row in rows)
+        return dict(type='table', caption={4:'릴레이션', 2:'빈 공간'}.get(len(rows[0]), '프로토콜' if len(rows)==3 else '프로세스'), rows=rows)
+    assert len(rows[0]) in (1, 2, 9)
     return dict(type='text', text='  '.join(rows[0]))
 
 
@@ -81,10 +100,23 @@ def blocks(source, prefix, image, styles):
         for t in paragraph:
             if t['type'] == 'text':
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
+            elif t['type'] == 'equation':
+                line.append(dict(type='text', text=equation(t['sourceScript'])))
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
-                line.append(table(t['sourceXml']))
-            elif t['type'] == 'image' and image and image['sourceMember'] == t['sourceMember']:
-                line.append(dict(type='image', path=image['path'], alt='블록 암호 복호화 원본 그림'))
+                xml = t['sourceXml']
+                ids = re.findall('binaryItemIDRef="(.*?)"', xml)
+                if ids:
+                    assert ids == ['image3','image4','image5','image6']
+                    for mark, member in zip('ㄱㄴㄷㄹ', ids):
+                        line.extend([dict(type='text', text=mark+'.'),
+                                     dict(type='image', path=image['BinData/'+member+'.tif'], alt=mark+' 그래프')])
+                else:
+                    box = table(xml)
+                    if box.get('text', '').startswith('HMAC('):
+                        box['text'] = box['text'].replace('K+', 'K⁺')
+                    line.append(box)
+            elif t['type'] == 'image':
+                line.append(dict(type='image', path=image[t['sourceMember']], alt=image['alt']))
             else:
                 raise ValueError('미검토 HWPX 요소')
         result.append(line)
@@ -103,7 +135,28 @@ def plain(lines):
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
 
 
-def national(r):
+def native_graphs(r, folder):
+    with zipfile.ZipFile(ROOT/r['sourceFile']) as z:
+        for i in range(3, 7):
+            member = f'BinData/image{i}.tif'
+            raw = z.read(member)
+            im = Image.open(io.BytesIO(raw)).convert('RGB')
+            buf = io.BytesIO()
+            im.save(buf, format='WEBP', lossless=True)
+            assert im.tobytes() == Image.open(buf).convert('RGB').tobytes()
+            data = buf.getvalue()
+            digest = hashlib.sha256(data).hexdigest()
+            path = folder+digest+'.webp'
+            (ROOT/'mobile/content'/path).write_bytes(data)
+            yield dict(path=path, sourceFile=r['sourceFile'], sourceSha256=r['sourceSha256'],
+                       reviewedAt=r['checkedAt'], sourceCropPixels=[0,0,*im.size],
+                       sha256=digest, bytes=len(data), width=im.width, height=im.height,
+                       sourceMember=member, sourceMemberSha256=hashlib.sha256(raw).hexdigest(),
+                       lossless=True, resized=False)
+
+
+def hwpx_paper(r, name):
+    folder = "images/{examType}/{year}/{subjectId}/".format(**r)
     draft = extract_hwpx(ROOT/r['sourceFile'], ROOT)
     verified(r['stagingFile'], r['stagingSha256'])
     assert draft == read(r['stagingFile']) and not draft['issues']
@@ -114,6 +167,8 @@ def national(r):
         marks = {}
         if style.find('./{*}subscript') is not None:
             marks['sub'] = True
+        if style.find('./{*}supscript') is not None:
+            marks['sup'] = True
         if any(u.get('type') != 'NONE' for u in style.findall('./{*}underline')):
             marks['underline'] = True
         styles[style.get('id')] = marks
@@ -126,7 +181,7 @@ def national(r):
         with Image.open(io.BytesIO(raw)) as original, Image.open(io.BytesIO(data)) as optimized:
             crop = original.crop(a['cropPixels'])
             assert crop.size == optimized.size and crop.convert('RGB').tobytes() == optimized.convert('RGB').tobytes()
-        path = 'images/national/2026/security/'+a['sha256']+'.webp'
+        path = folder+a['sha256']+'.webp'
         dest = ROOT/'mobile/content'/path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
@@ -134,15 +189,24 @@ def national(r):
                             reviewedAt=r['checkedAt'], sourceCropPixels=a['cropPixels'],
                             **{k: a[k] for k in ('sha256','bytes','width','height','sourceMember',
                                                  'sourceMemberSha256','lossless','resized')}))
+    if folder == 'images/local/2025/computer/':
+        figures.extend(native_graphs(r, folder))
+    paths = {a['sourceMember']: a['path'] for a in figures}
+    paths['alt'] = {
+        'images/national/2026/security/': '블록 암호 복호화 원본 그림',
+        'images/national/2025/computer/': '소켓 호출 순서',
+        'images/local/2025/computer/': '중위 순회 이진 트리',
+        'images/local/2025/security/': 'Base64 부호화 표',
+    }.get(folder)
     rows = []
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
-        prompt = blocks(q['promptBlocks'], f'{n}.', figures[0] if figures else None, styles)
+        prompt = blocks(q['promptBlocks'], f'{n}.', paths, styles)
         assert [o['number'] for o in q['options']] == [1,2,3,4]
         options = [blocks(o['blocks'], mark, None, styles) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
-        rows.append(civil.make_record(r, '국가직', n, s, plain(prompt), list(map(plain, options)),
+        rows.append(civil.make_record(r, name, n, s, plain(prompt), list(map(plain, options)),
                                       prompt, options, media, set()))
     return rows, figures
 
@@ -150,11 +214,12 @@ def national(r):
 def build(path):
     r = read(path)
     validate(r)
+    name = '국가직' if r['examType']=='national' else '지방직'
     r["solutions"] = [dict(s, formula="") for s in r["solutions"]]
     if r['format'] == 'hwpx':
-        rows, assets = national(r)
+        rows, assets = hwpx_paper(r, name)
     else:
-        rows, assets = civil.build_pdf_paper(dict(r, pending=[]), '지방직')
+        rows, assets = civil.build_pdf_paper(dict(r, pending=[]), name)
     for row, s in zip(rows, r['solutions']):
         # Use the normal explanation and four notes, without civil design headings.
         row.pop('solution')
@@ -169,8 +234,8 @@ def build(path):
     return rows, assets
 
 
-def main(check):
-    built = [build(path) for path in REVIEWS]
+def main(check, year):
+    built = [build(path.replace('2026', str(year))) for path in REVIEWS]
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
@@ -196,10 +261,12 @@ def main(check):
             if check:
                 raise ValueError('재생성 필요 '+name)
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
-    print(f'2026 전산개발 {len(questions)}문항, 원본 그림 {len(images)}개 확인')
+    print(f'{year} 전산개발 {len(questions)}문항, 원본 그림 {len(images)}개 확인')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
-    main(parser.parse_args().check)
+    parser.add_argument('--year', type=int, default=2026)
+    args = parser.parse_args()
+    main(args.check, args.year)

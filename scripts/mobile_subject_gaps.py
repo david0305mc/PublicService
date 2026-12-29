@@ -164,6 +164,10 @@ def report():
     old = {s['subjectId'] for s in read('data/expansion/coverage.json')['subjects'] if not s['official']}
     comparison = '기존 목록과 일치한다' if old == set(missing) else f'기존 {len(old)}과목에서 갱신한 결과다'
     completed = {q['id'] for q in bank['questions'] if q['kind'] == 'official'}
+    next_year = next((year for year in range(2025, 2016, -1)
+                      if not all(f'official-{year}-{e}-{s}-{n:02}' in completed
+                                 for e in EXAMS for s in FIRST[:2] for n in range(1,21))), None)
+    next_task = f'다음은 {next_year}년 전산개발이다.' if next_year else '전산개발 10개년 수록 완료.'
     dev_done = all(f'official-2026-{e}-{s}-{n:02}' in completed
                    for e in EXAMS for s in FIRST[:2] for n in range(1, 21))
     hashes = read('data/exam-hashes.json')
@@ -201,7 +205,7 @@ def report():
     lines += [
         '',
         '국가직 HWPX는 표제와 추출본의 1~20번 및 각 4개 선지, 지방직 PDF는 표제와 1~20번을 확인했다. '
-        '정답표 4개 행을 눈으로 대조했다. '+('2026년 네 시험지 모두 자체 해설과 공식 채점을 반영했다. 다음은 2025년 전산개발이다.'
+        '정답표 4개 행을 눈으로 대조했다. '+('2026년 네 시험지 모두 자체 해설과 공식 채점을 반영했다. '+next_task
                             if dev_done else '개별 문항과 해설 검토를 계속한다.'),
         '',
         '## 9급 미수록 과목 착수 순서',

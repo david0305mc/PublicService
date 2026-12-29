@@ -1,5 +1,15 @@
 # 앱 전용 콘텐츠
 
+## 2025년 전산개발 80문항 (2026-12-29)
+
+앱 `mobile-c64a1d7748b2b0a83f33`에 [국가직 나책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704)과 [지방직 B책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742)의 컴퓨터일반·정보보호론 각 20문항을 추가했다. 전체 6,834문항(공식 6,798개, 예제 36개), 이미지 820개다. 기존 6,754개 문항의 채점 원장을 유지했다.
+
+HWPX 4개에서 표·코드·수식과 그림 7개를 반영했다. 지방직 컴퓨터일반 20번은 표 안의 그래프 4개를 순서대로 복원했다. 국가직 컴퓨터일반 6번은 공식 ③으로 채점하되 [BCNF의 통상적 정의](https://www.db-book.com/Previous-editions/db5/slide-dir/ch7.pdf#page=17)에서는 ③도 성립함을 해설에 밝혔다.
+
+최종정답 80개, 자체 해설 80개, 선지별 설명 320개를 반영했다. 법령은 시험일 기준으로 확인했다. 전문감수·현행 전체 검토·실기기 확인은 남아 있다.
+
+원본 복원과 대조는 `.venv/bin/python scripts/prepare-mobile-dev-2026.py --year 2025 --check` 후 `npm run mobile:content`를 사용한다. 원본과 검토 자료가 로컬에 있어야 한다.
+
 ## 2026년 전산개발 80문항 (2026-12-29)
 
 앱 `mobile-29c7d878ecb71bc1372e`에 국가직 가책형과 지방직 D책형의 컴퓨터일반·정보보호론을 각 20문항씩 추가했다. 공식 정답 80개와 자체 해설 80개, 선지별 설명 320개를 반영했다. 전체 6,754문항(공식 6,718개, 예제 36개), 이미지 813개다. 기존 6,674개 ID와 채점 원장은 그대로 유지했다.

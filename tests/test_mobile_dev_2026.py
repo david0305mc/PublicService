@@ -76,3 +76,20 @@ class DevPapers(unittest.TestCase):
             total += time-arrival
         local = self.papers[2][0][15]
         self.assertEqual(int(local['options'][local['answer']]), total/4)
+
+    def test_history(self):
+        for year, counts in {2025: [1, 0, 5, 1]}.items():
+            papers = [dev.build(path.replace('2026', str(year))) for path in dev.REVIEWS]
+            self.assertEqual([len(images) for _, images in papers], counts)
+            for rows, images in papers:
+                self.assertEqual([q['number'] for q in rows], dev.NUMBERS)
+                for q in rows:
+                    self.assertEqual(len(q['options']), 4)
+                    self.assertTrue(all(q['options']))
+                self.assertTrue(all(a['lossless'] for a in images))
+            if year == 2025:
+                national, security, local, _ = [rows for rows, _ in papers]
+                self.assertEqual(national[5]['answer'], 2)
+                self.assertIn('Cᵢ₋₁', security[19]['prompt'])
+                self.assertEqual(len(local[19]['media']), 4)
+                self.assertEqual(local[15]['answer'], 1)
