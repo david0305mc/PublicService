@@ -63,7 +63,9 @@ ALGORITHMS = ['mobile/content/reviews/algorithms-2026-national-algorithms.json']
 SYSTEMSECURITY = ['mobile/content/reviews/systemsecurity-2026-national-systemsecurity.json']
 LANDSCAPEPLAN = ['mobile/content/reviews/landscapeplan-2026-national-landscapeplan.json']
 LANDSCAPE = ['mobile/content/reviews/landscape-2026-national-landscape.json']
+LOCALTAX = ['mobile/content/reviews/localtax-2026-local-localtax.json']
 TRACKS = {
+    'localtax': LOCALTAX,
     'landscape': LANDSCAPE,
     'landscapeplan': LANDSCAPEPLAN,
     'systemsecurity': SYSTEMSECURITY,
@@ -103,7 +105,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -143,6 +145,22 @@ def validate(r):
             body = normalize(''.join(page.get_text() for page in pdf))
             if '30이상구도심개발사업' not in body or '50이상매립시설' not in body:
                 raise ValueError('생태면적률 권장달성목표 불일치')
+    if subject == 'localtax':
+        if exam != 'local' or r['answerPage'] != 2:
+            raise ValueError('지방세법 지방직 정답표 불일치')
+        pending, = r['pending']
+        if (pending['number'], pending['officialAnswer']) != (17, 2) or not pending['reason']:
+            raise ValueError('지방세법 17번 보류 원장 불일치')
+        with fitz.open(verified(r['sourceFile'], r['sourceSha256'])) as pdf:
+            if normalize(r['instructions']) not in normalize(pdf[0].get_text()):
+                raise ValueError('지방세법 공통 조건 불일치')
+        versions = {'지방세법': '2026-01-01', '지방세법 시행령': '2026-06-01',
+                    '지방세기본법': '2026-02-05', '지방세기본법 시행령': '2026-02-05',
+                    '지방세징수법': '2026-02-05', '지방세특례제한법': '2026-06-02'}
+        for item in [*r['solutions'], pending]:
+            if not item.get('legalEvidence') or any(
+                    versions.get(x['law']) != x['observedEffectiveDate'] for x in item['legalEvidence']):
+                raise ValueError('지방세법 시험일 시행본 불일치')
     if subject == 'tax':
         if exam != 'national' or r['answerPage'] != 2:
             raise ValueError('세법개론 국가직 정답표 불일치')
@@ -319,10 +337,12 @@ def validate(r):
             raise ValueError('복수정답 불일치')
         if book != r['booklet'] or len(key) != 20 or [int(cell.split(',')[0]) for cell in key] != r['answers']:
             raise ValueError('최종정답 행 불일치')
-    if [s['number'] for s in r['solutions']] != NUMBERS:
+    pending = r.get('pending', []) if subject == 'localtax' else []
+    numbers = [n for n in NUMBERS if n not in {p['number'] for p in pending}]
+    if [s['number'] for s in r['solutions']] != numbers:
         raise ValueError('원본 번호 누락')
-    for s in r['solutions']:
-        if len(s['choiceNotes']) != 4 or not all(v.strip() for v in [s['summary'], *s['choiceNotes']]):
+    for s in [*r['solutions'], *pending]:
+        if s not in pending and (len(s['choiceNotes']) != 4 or not all(v.strip() for v in [s['summary'], *s['choiceNotes']])):
             raise ValueError('선지별 검토 누락')
         for law in s.get('legalEvidence', []):
             raw = verified(law['rawFile'], law['sha256']).read_text(encoding='utf8')
@@ -828,11 +848,11 @@ def build(path):
     if r['format'] == 'hwpx':
         rows, assets = hwpx_paper(r, name)
     else:
-        rows, assets = civil.build_pdf_paper(dict(r, pending=[]), name)
+        rows, assets = civil.build_pdf_paper({'pending': [], **r}, name)
     for row, s in zip(rows, r['solutions']):
         if r['subjectId'] == 'nursing':
             row.update(examId=r['examId'], examName='지방직 8급')
-        if r['subjectId'] == 'accounting':
+        if r['subjectId'] in ('accounting', 'localtax'):
             # Keep the paper-wide assumptions available during single-question practice.
             notice = r['instructions']
             row['content']['prompt'].append([dict(type='text', text=notice)])
@@ -881,6 +901,13 @@ def main(check, year, track='dev'):
         'safety': (SAFETY_SUBJECTS, '방재안전'),
         'electronics': (('electronics',), '전자공학개론'),
     }
+    if track == 'localtax':
+        curriculum = catalog['curriculum']
+        tax, = [t for t in curriculum['tracks'] if t['id'] == 'tax-9']
+        if 'localtax' not in tax['subjectIds']:
+            tax['subjectIds'].append('localtax')
+        subject, = [s for s in curriculum['subjects'] if s['id'] == 'localtax']
+        subject['description'] = '전문 과목'
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track == 'nursing' else 9

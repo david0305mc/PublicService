@@ -101,10 +101,13 @@ def make_record(review, name, number, solution, prompt, options, prompt_blocks, 
 
 def build_pdf_paper(review, name):
     # The official 2017 and 2018 PDFs preserve the complete typeset questions and choices.
-    assert review['format'] == 'pdf' and not review['pending']
+    assert review['format'] == 'pdf'
+    pending = {item['number'] for item in review['pending']}
+    assert all(item['officialAnswer'] == review['answers'][item['number']-1] for item in review['pending'])
+    included = [n for n in range(1, 21) if n not in pending]
     items = review['solutions']
-    assert [s['number'] for s in items] == list(range(1, 21))
-    assert [r['number'] for r in review['regions']] == list(range(1, 21))
+    assert [s['number'] for s in items] == included
+    assert [r['number'] for r in review['regions']] == included
     figures, assets = render_regions(review, review['regions'], 'sourceFile', 'sourceSha256')
     rows = []
     for item in items:
@@ -117,7 +120,7 @@ def build_pdf_paper(review, name):
         token = dict(type='image', path=figures[n], alt=alt)
         media = [dict(path=figures[n], alt=alt, target='prompt', optionIndex=None, afterParagraph=0)]
         option_blocks = [[[dict(type='text', text=o)]] for o in options]
-        row = make_record(review, name, n, solution, prompt, options, [[token]], option_blocks, media, set())
+        row = make_record(review, name, n, solution, prompt, options, [[token]], option_blocks, media, pending)
         row['original']['includesChoices'] = True
         row['verification']['equations'] = 'preserved-in-original-pdf-crop'
         rows.append(row)

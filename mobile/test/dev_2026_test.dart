@@ -50,7 +50,7 @@ void main() {
       'nursing-8' => ['nursing'],
       'health-9' => ['publichealth', 'health'],
       'building-9' => ['construction', 'structure'],
-      'tax-9' => ['accounting', 'tax'],
+      'tax-9' => ['accounting', 'tax', 'localtax'],
       'customs-9' => ['accounting', 'customs'],
       'environment-9' => ['chemistry', 'engineering'],
       'electronics-9' => ['electronics'],
@@ -77,6 +77,9 @@ void main() {
           .toList();
       if (track == 'tax-9') {
         expect(papers.where((p) => p.subject == 'accounting'), hasLength(2));
+        final local = papers.singleWhere((p) => p.subject == 'localtax');
+        expect(local.questions.map((q) => q.id), isNot(contains('official-2026-local-localtax-17')));
+        expect(local.questions.last.id, 'official-2026-local-localtax-20');
         final tax = papers.singleWhere((p) => p.subject == 'tax');
         expect(tax.questions.first.id, 'official-2026-national-tax-01');
       } else if (track == 'customs-9') {
@@ -88,8 +91,9 @@ void main() {
       }
       for (final p in papers) {
         if (track == 'nursing-8') expect(p.coverTitle, '지방직\n8급');
-        expect(p.questions, hasLength(20));
-        expect(p.partiallyReviewed, isFalse);
+        final partial = p.subject == 'localtax';
+        expect(p.questions, hasLength(partial ? 19 : 20));
+        expect(p.partiallyReviewed, partial);
         expect(
           p.booklet,
           {
@@ -112,14 +116,14 @@ void main() {
       }
       final restored = await StudyController.load(MemoryStorage(), bank);
       await restored.restore(c.export());
-      expect(restored.attempts, hasLength(papers.length * 20));
+      expect(restored.attempts, hasLength(papers.length * 20 - (track == 'tax-9' ? 1 : 0)));
       expect(restored.attempts.every((a) => a['correct'] == true), isTrue);
       for (final p in papers) {
-        const total = 20;
+        final total = p.questions.length;
         expect(restored.paperTotal(p), total);
         expect(restored.paperDone(p), total);
         expect(restored.paperCorrect(p), total);
-        expect(restored.paperCheckpoint(p)!['index'], 19);
+        expect(restored.paperCheckpoint(p)!['index'], total - 1);
         expect(restored.state['bookmarks'], contains(p.questions.first.id));
       }
     });

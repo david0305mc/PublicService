@@ -108,6 +108,19 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_localtax(self):
+        published = [n for n in dev.NUMBERS if n != 17]
+        rows, = self.check_papers(dev.LOCALTAX, (19,), (None, 2), published)
+        key = '12421124433433142343'
+        for q in rows:
+            self.assertEqual(q['answer']+1, int(key[q['number']-1]))
+            self.assertIn('제주특별자치도', q['prompt'])
+            self.assertEqual(q['verification']['pendingOriginalNumbers'], [17])
+        bad = dev.read(dev.LOCALTAX[0])
+        bad['pending'][0]['officialAnswer'] = 3
+        with self.assertRaisesRegex(ValueError, '보류 원장'):
+            dev.validate(bad)
+
     def test_tax(self):
         rows, = self.check_papers(dev.TAX, (0,), (2, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '33211322432424143231')
@@ -525,14 +538,14 @@ class DevPapers(unittest.TestCase):
             q = paper[number-1]
             self.assertAlmostEqual(float(q['options'][q['answer']]), value)
 
-    def check_papers(self, reviews, counts, pages):
+    def check_papers(self, reviews, counts, pages, numbers=dev.NUMBERS):
         stored = {q['id']: q for q in dev.read('mobile/content/questions.json')['questions']}
         assets = {a['path']: a for a in dev.read('mobile/content/assets.json')['images']}
         papers = []
         for path, count in zip(reviews, counts):
             rows, images = dev.build(path)
             papers.append(rows)
-            self.assertEqual([q['number'] for q in rows], dev.NUMBERS)
+            self.assertEqual([q['number'] for q in rows], numbers)
             self.assertEqual(len(images), count)
             for image in images:
                 self.assertEqual(assets[image['path']], image)
