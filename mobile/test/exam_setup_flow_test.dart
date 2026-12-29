@@ -35,7 +35,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(dropdown);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(name).last);
+    // Switching grades can open a long menu near the matching job.
+    final menu = find.byType(ListView).last;
+    final scroll = find.descendant(of: menu, matching: find.byType(Scrollable));
+    tester.state<ScrollableState>(scroll.first).position.jumpTo(0);
+    await tester.pumpAndSettle();
+    final item = find.descendant(of: menu, matching: find.text(name));
+    await tester.scrollUntilVisible(item, 160, scrollable: scroll.first);
+    await tester.pumpAndSettle();
+    await tester.tap(item);
     await tester.pumpAndSettle();
   }
 

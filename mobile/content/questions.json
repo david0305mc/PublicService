@@ -694167,6 +694167,2956 @@
           "url": "https://www.kcsc.re.kr/standardCode/viewer/KCS%2041%2040%2014"
         }
       ]
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-01",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "캔틸레버 처짐",
+      "prompt": "길이가 다른 캔틸레버의 처짐이 같을 때 하중비 P₁/P₂",
+      "options": [
+        "1/8",
+        "1/4",
+        "4",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/d3e623defd488712ac4962b0b46716ad665dffae51ab7b82783fbed26953722d.webp",
+              "alt": "2026년 국가직 7급 응용역학 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/d3e623defd488712ac4962b0b46716ad665dffae51ab7b82783fbed26953722d.webp",
+          "alt": "2026년 국가직 7급 응용역학 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "길이가 다른 캔틸레버의 처짐이 같을 때 하중비 P₁/P₂\n①1/8\n②1/4\n③4\n④8",
+      "answer": 3,
+      "explanation": "자유단 집중하중의 처짐은 PL³/(3EI)다. 길이가 절반이면 같은 처짐에 여덟 배 힘이 필요하다.",
+      "choiceNotes": [
+        "구한 하중비의 역수다.",
+        "길이의 제곱비를 거꾸로 적용했다.",
+        "처짐은 길이의 세제곱에 비례한다.",
+        "P₁(L/2)³=P₂L³에서 P₁/P₂=8이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-02",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "휨응력",
+      "prompt": "직사각형 캔틸레버의 최대 휨응력 MPa",
+      "options": [
+        "24",
+        "30",
+        "36",
+        "48"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/dd3cd9cf5b1ddea1cad18787ae7ab9173ba2c0cff40384cbc851060d3f5981fa.webp",
+              "alt": "2026년 국가직 7급 응용역학 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "24"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "36"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "48"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/dd3cd9cf5b1ddea1cad18787ae7ab9173ba2c0cff40384cbc851060d3f5981fa.webp",
+          "alt": "2026년 국가직 7급 응용역학 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직사각형 캔틸레버의 최대 휨응력 MPa\n①24\n②30\n③36\n④48",
+      "answer": 2,
+      "explanation": "고정단 최대모멘트는 12×3=36kN·m다. 단면계수 150×200²/6=1000000㎣로 나눈다.",
+      "choiceNotes": [
+        "고정단까지 모멘트팔은 2m가 아니다.",
+        "실제 단면계수보다 큰 값으로 나눴다.",
+        "36000000N·mm를 단면계수로 나누면 36MPa다.",
+        "단면 폭과 높이를 바꾸면 이 값이 나온다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-03",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "오일러 좌굴",
+      "prompt": "양단 고정 기둥의 임계좌굴하중",
+      "options": [
+        "π²Et⁴/(4L²)",
+        "π²Et⁴/L²",
+        "9π²Et⁴/(4L²)",
+        "9π²Et⁴/L²"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/28b2ce0a8a12b2475af028da842f4a5547d5124a1d42d137befc0902dd057c17.webp",
+              "alt": "2026년 국가직 7급 응용역학 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "π²Et⁴/(4L²)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "π²Et⁴/L²"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9π²Et⁴/(4L²)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9π²Et⁴/L²"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/28b2ce0a8a12b2475af028da842f4a5547d5124a1d42d137befc0902dd057c17.webp",
+          "alt": "2026년 국가직 7급 응용역학 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "양단 고정 기둥의 임계좌굴하중\n①π²Et⁴/(4L²)\n②π²Et⁴/L²\n③9π²Et⁴/(4L²)\n④9π²Et⁴/L²",
+      "answer": 1,
+      "explanation": "약축 단면2차모멘트는 3t×t³/12=t⁴/4다. 양끝 고정이므로 유효길이는 L/2다.",
+      "choiceNotes": [
+        "유효길이를 L로 쓴 값이다.",
+        "π²EI/(L/2)²에 약축 값을 넣으면 π²Et⁴/L²다.",
+        "강축을 쓰고 길이 감소도 빼먹었다.",
+        "강축은 약축보다 강성이 9배라 먼저 좌굴하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-04",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "트러스 절점",
+      "prompt": "삼각형 트러스의 AB 부재력 kN",
+      "options": [
+        "4.25 압축",
+        "4.25 인장",
+        "6.25 압축",
+        "6.25 인장"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/752a1e8d871c0a25e2f5eeedc3bf8dfac17fa4b4bb31c849c5de27505162a0a4.webp",
+              "alt": "2026년 국가직 7급 응용역학 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "4.25 압축"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4.25 인장"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6.25 압축"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6.25 인장"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/752a1e8d871c0a25e2f5eeedc3bf8dfac17fa4b4bb31c849c5de27505162a0a4.webp",
+          "alt": "2026년 국가직 7급 응용역학 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "삼각형 트러스의 AB 부재력 kN\n①4.25 압축\n②4.25 인장\n③6.25 압축\n④6.25 인장",
+      "answer": 2,
+      "explanation": "좌우 대칭으로 수직반력은 각 5kN이다. AB 경사의 사인값은 4/5이므로 5÷(4/5)=6.25kN이다.",
+      "choiceNotes": [
+        "이 힘의 연직 성분은 5kN에 못 미친다.",
+        "힘이 작고 A에서 위로 당기면 반력과 상쇄되지 않는다.",
+        "AB가 A를 아래로 미는 압축이다.",
+        "크기는 맞지만 인장이라면 A에서 위로 당긴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-05",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "자중 반력",
+      "prompt": "T단면 단순보의 자중에 의한 A 반력 kN",
+      "options": [
+        "10",
+        "12",
+        "18",
+        "24"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/7ec91c268283a44650a3cba587c6f7f86a612350120a3de42d3f736aaa0d604f.webp",
+              "alt": "2026년 국가직 7급 응용역학 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "18"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "24"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/7ec91c268283a44650a3cba587c6f7f86a612350120a3de42d3f736aaa0d604f.webp",
+          "alt": "2026년 국가직 7급 응용역학 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "T단면 단순보의 자중에 의한 A 반력 kN\n①10\n②12\n③18\n④24",
+      "answer": 3,
+      "explanation": "플랜지와 복부의 합산 면적은 0.6×0.2+0.2×0.6=0.24㎡다. 자중은 48kN이다.",
+      "choiceNotes": [
+        "재료의 단위중량을 바로 반으로 나누면 부피가 빠진다.",
+        "한 직사각형의 무게만 반영했다.",
+        "단면적을 0.18㎡로 과소평가한 값이다.",
+        "균일한 자중을 두 지점이 반씩 나눈다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-06",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "케이블 평형",
+      "prompt": "균일한 10kN 강체를 지지하는 수평 케이블 장력 kN",
+      "options": [
+        "5",
+        "7",
+        "10",
+        "15"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/76da6d696d4e7dc9be522d4250b618c15a903b575b7536ecb82955f51b49c143.webp",
+              "alt": "2026년 국가직 7급 응용역학 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/76da6d696d4e7dc9be522d4250b618c15a903b575b7536ecb82955f51b49c143.webp",
+          "alt": "2026년 국가직 7급 응용역학 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "균일한 10kN 강체를 지지하는 수평 케이블 장력 kN\n①5\n②7\n③10\n④15",
+      "answer": 0,
+      "explanation": "A에 대해 자중의 수평 팔은 5m이고 장력의 수직 팔은 10m다.",
+      "choiceNotes": [
+        "10×5=T×10이므로 5kN이다.",
+        "경사 길이의 절반은 수평 팔이 아니다.",
+        "자중이 끝 B에 작용하는 것으로 보았다.",
+        "장력의 모멘트가 자중 모멘트를 초과한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-07",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "라멘 부정정",
+      "prompt": "내부 힌지가 있는 라멘의 부정정 차수",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/ba2ca9d970e63f47ed88aff8a570ea78721df815419c009a237090a5b3495794.webp",
+              "alt": "2026년 국가직 7급 응용역학 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/ba2ca9d970e63f47ed88aff8a570ea78721df815419c009a237090a5b3495794.webp",
+          "alt": "2026년 국가직 7급 응용역학 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "내부 힌지가 있는 라멘의 부정정 차수\n①1\n②2\n③3\n④4",
+      "answer": 2,
+      "explanation": "부재 7개, 절점 7개, 외부반력 4개에서 내부 힌지의 모멘트 해제 하나를 뺀다.",
+      "choiceNotes": [
+        "외적 여분만 세면 내부 폐합을 놓친다.",
+        "중간보의 강접부를 힌지로 바꾸면 차수가 달라진다.",
+        "3×7+4−3×7−1=3이다.",
+        "상단 내부 힌지를 반영하기 전의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-08",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "모어 원",
+      "prompt": "평면응력상태의 최대 면내 전단응력 MPa",
+      "options": [
+        "12",
+        "13",
+        "15",
+        "18"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/956e2eed6afce144fc02f6901bf8248db0cfd241d43f5b1080a153bdd9a37e6c.webp",
+              "alt": "2026년 국가직 7급 응용역학 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "13"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "18"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/956e2eed6afce144fc02f6901bf8248db0cfd241d43f5b1080a153bdd9a37e6c.webp",
+          "alt": "2026년 국가직 7급 응용역학 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "평면응력상태의 최대 면내 전단응력 MPa\n①12\n②13\n③15\n④18",
+      "answer": 1,
+      "explanation": "수평 인장 7, 수직 압축 −3의 차이 절반은 5다. 전단응력 12와 직교 성분으로 결합한다.",
+      "choiceNotes": [
+        "현재 면의 전단응력만 취했다.",
+        "원의 반지름 √(5²+12²)=13MPa다.",
+        "두 응력 성분의 크기를 바로 더하지 않는다.",
+        "법선응력 차이를 반으로 나눠야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-09",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "라멘 모멘트",
+      "prompt": "수평력 15kN을 받는 라멘의 B 휨모멘트 크기 kN·m",
+      "options": [
+        "5",
+        "15",
+        "30",
+        "45"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/6c83a044470120afc4a8d57ed9bca3b71fdb7d1e978072631f5a057949011443.webp",
+              "alt": "2026년 국가직 7급 응용역학 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "45"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/6c83a044470120afc4a8d57ed9bca3b71fdb7d1e978072631f5a057949011443.webp",
+          "alt": "2026년 국가직 7급 응용역학 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "수평력 15kN을 받는 라멘의 B 휨모멘트 크기 kN·m\n①5\n②15\n③30\n④45",
+      "answer": 3,
+      "explanation": "D는 수평반력이 없는 롤러다. A가 15kN을 수평으로 부담하고 AB의 높이는 3m다.",
+      "choiceNotes": [
+        "경간을 이용해 수평력을 나누지 않는다.",
+        "수평력 자체이고 모멘트팔이 빠졌다.",
+        "기둥의 높이를 2m로 잡은 값이다.",
+        "A의 힌지 모멘트는 0이고 B에서 15×3=45다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-10",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "펀칭 응력",
+      "prompt": "펀칭에서 강판의 평균 전단응력과 펀치의 평균 압축응력",
+      "options": [
+        "P/(πdt), 4P/(πd²)",
+        "4P/(πdt), 4P/(πd²)",
+        "P/(πdt), 8P/(πd²)",
+        "4P/(πdt), 8P/(πd²)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/6f53af37bcd381d5fc4d3cbabb139eab246c6676dcdb31953deccb874cb800af.webp",
+              "alt": "2026년 국가직 7급 응용역학 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "P/(πdt), 4P/(πd²)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4P/(πdt), 4P/(πd²)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "P/(πdt), 8P/(πd²)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4P/(πdt), 8P/(πd²)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/6f53af37bcd381d5fc4d3cbabb139eab246c6676dcdb31953deccb874cb800af.webp",
+          "alt": "2026년 국가직 7급 응용역학 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "펀칭에서 강판의 평균 전단응력과 펀치의 평균 압축응력\n①P/(πdt), 4P/(πd²)\n②4P/(πdt), 4P/(πd²)\n③P/(πdt), 8P/(πd²)\n④4P/(πdt), 8P/(πd²)",
+      "answer": 0,
+      "explanation": "전단 파괴면은 둘레에 두께를 곱한 πdt, 펀치 압축면은 원판 πd²/4다.",
+      "choiceNotes": [
+        "각 면적으로 힘을 나누면 P/(πdt), 4P/(πd²)다.",
+        "전단면에 원판의 계수를 잘못 적용했다.",
+        "압축응력이 실제의 두 배다.",
+        "두 면적 모두 과소평가했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-11",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "게르버보 회전",
+      "prompt": "게르버보의 C 지점 처짐각 크기 rad",
+      "options": [
+        "ML/EI",
+        "ML/(4EI)",
+        "ML/(2EI)",
+        "3ML/(4EI)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/31d868deb0dba9ad3b5df4d39c5ded442dcab308131757a3cab3a09cd299bf88.webp",
+              "alt": "2026년 국가직 7급 응용역학 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "ML/EI"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ML/(4EI)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "ML/(2EI)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3ML/(4EI)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/31d868deb0dba9ad3b5df4d39c5ded442dcab308131757a3cab3a09cd299bf88.webp",
+          "alt": "2026년 국가직 7급 응용역학 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "게르버보의 C 지점 처짐각 크기 rad\n①ML/EI\n②ML/(4EI)\n③ML/(2EI)\n④3ML/(4EI)",
+      "answer": 3,
+      "explanation": "BC의 B점 힘 크기는 M/(2L)이다. AB 끝이 ML²/(6EI) 올라가 BC 현의 회전 ML/(12EI)이 C의 상대 회전 2ML/(3EI)에 더해진다.",
+      "choiceNotes": [
+        "BC의 상대 회전과 현 회전을 합쳐도 ML/EI보다 작다.",
+        "힌지 변위와 경간 휨을 모두 반영하면 더 크다.",
+        "C의 상대 회전만으로도 이보다 크다.",
+        "1/12+2/3=3/4이므로 시계방향 크기는 3ML/(4EI)다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-12",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "가상일",
+      "prompt": "내민보 끝 C의 수직처짐 크기 kN·m³/EI",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/545a05734ee1e8d81be3a04b449ad7cbf80986215d6dc42c115d09ca24bdf395.webp",
+              "alt": "2026년 국가직 7급 응용역학 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "16"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/545a05734ee1e8d81be3a04b449ad7cbf80986215d6dc42c115d09ca24bdf395.webp",
+          "alt": "2026년 국가직 7급 응용역학 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "내민보 끝 C의 수직처짐 크기 kN·m³/EI\n①2\n②4\n③8\n④16",
+      "answer": 3,
+      "explanation": "C에 단위하중을 놓으면 두 구간의 가상모멘트 크기가 0에서 2, 다시 0으로 변한다. 실제 모멘트는 그 세 배다.",
+      "choiceNotes": [
+        "가상모멘트의 꼭짓값만으로 처짐을 구할 수 없다.",
+        "양쪽 삼각형의 곱 적분을 해야 한다.",
+        "한쪽 구간만 적분한 값이다.",
+        "두 구간을 합해 2×3×∫₀²x²dx/EI=16/EI다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-13",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "경사면 마찰",
+      "prompt": "경사면에서 물체를 밀어 올리기 위한 최소 힘 kN",
+      "options": [
+        "50",
+        "60",
+        "110",
+        "120"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/b8fa21826a71ac999db903121d9da973e7050e90b2872976c1b7eff5b15c65b8.webp",
+              "alt": "2026년 국가직 7급 응용역학 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "110"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "120"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/b8fa21826a71ac999db903121d9da973e7050e90b2872976c1b7eff5b15c65b8.webp",
+          "alt": "2026년 국가직 7급 응용역학 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "경사면에서 물체를 밀어 올리기 위한 최소 힘 kN\n①50\n②60\n③110\n④120",
+      "answer": 2,
+      "explanation": "경사 삼각형이 5 대 12 대 13이다. 무게의 경사 성분은 50kN이고 수직항력은 120kN이다.",
+      "choiceNotes": [
+        "중력의 경사 성분만 반영했다.",
+        "최대 정지마찰력만 반영했다.",
+        "상향 운동 직전 아래쪽 두 힘을 합해 50+60=110이다.",
+        "수직항력은 경사방향 저항력과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-14",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "사다리꼴 도심",
+      "prompt": "위쪽 폭 a 아래쪽 폭 b인 사다리꼴의 밑면부터 도심 높이",
+      "options": [
+        "h(a+2b)/(3(a+b))",
+        "h(2a+b)/(3(a+b))",
+        "2h(2a+b)/(3(a+b))",
+        "2h(a+2b)/(3(a+b))"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/eafe76c230260a2a4433ae7cf3dfb7e8693cb8014e198b0106ea2b10a29c952d.webp",
+              "alt": "2026년 국가직 7급 응용역학 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "h(a+2b)/(3(a+b))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "h(2a+b)/(3(a+b))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2h(2a+b)/(3(a+b))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2h(a+2b)/(3(a+b))"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/eafe76c230260a2a4433ae7cf3dfb7e8693cb8014e198b0106ea2b10a29c952d.webp",
+          "alt": "2026년 국가직 7급 응용역학 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "위쪽 폭 a 아래쪽 폭 b인 사다리꼴의 밑면부터 도심 높이\n①h(a+2b)/(3(a+b))\n②h(2a+b)/(3(a+b))\n③2h(2a+b)/(3(a+b))\n④2h(a+2b)/(3(a+b))",
+      "answer": 1,
+      "explanation": "높이 y에서 폭은 b+(a−b)y/h다. 밑면에 대한 단면1차모멘트 h²(2a+b)/6을 면적 h(a+b)/2로 나눈다.",
+      "choiceNotes": [
+        "윗변에서 내려온 거리다.",
+        "밑면에서 h(2a+b)/(3(a+b))다.",
+        "높이를 두 배로 계산했다.",
+        "a=b인 직사각형일 때 h/2가 되지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-15",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "합성기둥",
+      "prompt": "청동 및 알루미늄 합성기둥의 분담 압축력 kN",
+      "options": [
+        "30, 60",
+        "40, 50",
+        "50, 40",
+        "60, 30"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/56a28bac0d4e975c367b5d5de5a2824ba0d8d7a25c0339fa017c7b89c0166cb1.webp",
+              "alt": "2026년 국가직 7급 응용역학 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "30, 60"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40, 50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50, 40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60, 30"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/56a28bac0d4e975c367b5d5de5a2824ba0d8d7a25c0339fa017c7b89c0166cb1.webp",
+          "alt": "2026년 국가직 7급 응용역학 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "청동 및 알루미늄 합성기둥의 분담 압축력 kN\n①30, 60\n②40, 50\n③50, 40\n④60, 30",
+      "answer": 0,
+      "explanation": "강체판 아래 두 재료의 변형률은 같다. 단면적 비는 1 대 3이고 탄성계수 비는 3 대 2다.",
+      "choiceNotes": [
+        "축강성 비 3 대 6에 따라 30과 60으로 나뉜다.",
+        "합은 맞지만 두 축강성 비와 일치하지 않는다.",
+        "청동의 단면적이 작아 분담력이 더 작다.",
+        "각 재료의 배분을 거꾸로 했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-16",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "부정정보 적합조건",
+      "prompt": "지지된 캔틸레버에서 휨모멘트가 0인 위치 m",
+      "options": [
+        "10/3",
+        "20/3",
+        "5",
+        "7.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/0dbb32bb985def38dd8cf68fdc0895b8296c42fd19cf53d4e18c0d26b666c56c.webp",
+              "alt": "2026년 국가직 7급 응용역학 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20/3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7.5"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/0dbb32bb985def38dd8cf68fdc0895b8296c42fd19cf53d4e18c0d26b666c56c.webp",
+          "alt": "2026년 국가직 7급 응용역학 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "지지된 캔틸레버에서 휨모멘트가 0인 위치 m\n①10/3\n②20/3\n③5\n④7.5",
+      "answer": 0,
+      "explanation": "B의 하중모멘트에 의한 처짐 ML²/(2EI)를 반력의 처짐 RL³/(3EI)로 상쇄하면 R=3M/(2L)이다.",
+      "choiceNotes": [
+        "M=R(L−x)에서 x=L/3=10/3m다.",
+        "B에서부터 잰 거리다.",
+        "절반 지점에서 두 모멘트가 상쇄되지 않는다.",
+        "B까지 2.5m의 팔로는 50kN·m를 상쇄하지 못한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-17",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "축변형 에너지",
+      "prompt": "계단형 원형 단면 축부재의 변형에너지",
+      "options": [
+        "31P²L/(36EA)",
+        "49P²L/(36EA)",
+        "31P²L/(72EA)",
+        "49P²L/(72EA)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/044147e4918da97866106fd7f8012936b5357bee8546c8a49eaf1dccbbe46fb7.webp",
+              "alt": "2026년 국가직 7급 응용역학 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "31P²L/(36EA)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "49P²L/(36EA)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "31P²L/(72EA)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "49P²L/(72EA)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/044147e4918da97866106fd7f8012936b5357bee8546c8a49eaf1dccbbe46fb7.webp",
+          "alt": "2026년 국가직 7급 응용역학 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "계단형 원형 단면 축부재의 변형에너지\n①31P²L/(36EA)\n②49P²L/(36EA)\n③31P²L/(72EA)\n④49P²L/(72EA)",
+      "answer": 3,
+      "explanation": "단면적이 9A, 4A, A인 직렬 부재는 모두 같은 힘을 받는다. 에너지는 구간별 P²L/(2EAᵢ)의 합이다.",
+      "choiceNotes": [
+        "가장 가는 구간만큼의 에너지도 반영되지 않는다.",
+        "에너지식의 1/2가 빠졌다.",
+        "분모를 36으로 통일하면 분자는 4+9+36이다.",
+        "역면적 합 49/36에 절반을 곱하면 계수는 49/72다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-18",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "포아송 효과",
+      "prompt": "압축력에 의한 단면 폭 변화량 mm",
+      "options": [
+        "0.002 감소",
+        "0.001 감소",
+        "0.001 증가",
+        "0.002 증가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/22fe947fa0a84138262f76bb71bbe563b14d2f2e3c552cf09b9bae74adcded63.webp",
+              "alt": "2026년 국가직 7급 응용역학 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.002 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.001 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.001 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.002 증가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/22fe947fa0a84138262f76bb71bbe563b14d2f2e3c552cf09b9bae74adcded63.webp",
+          "alt": "2026년 국가직 7급 응용역학 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "압축력에 의한 단면 폭 변화량 mm\n①0.002 감소\n②0.001 감소\n③0.001 증가\n④0.002 증가",
+      "answer": 3,
+      "explanation": "축변형률은 −200000/(150×20×200000)=−1/3000이다. 횡변형률은 −0.3배인 0.0001이다.",
+      "choiceNotes": [
+        "축압축 시 폭은 증가한다.",
+        "방향과 크기가 모두 틀렸다.",
+        "전체 폭 20mm에 횡변형률을 곱한다.",
+        "20×0.0001=0.002mm 증가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-19",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "3활절 아치",
+      "prompt": "3활절 포물선 아치의 A 수평반력 kN",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/0b55074f475489a84cc51ebae5f6c1130da532ddee65e8f7a5a227e73063a0c8.webp",
+              "alt": "2026년 국가직 7급 응용역학 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/0b55074f475489a84cc51ebae5f6c1130da532ddee65e8f7a5a227e73063a0c8.webp",
+          "alt": "2026년 국가직 7급 응용역학 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "3활절 포물선 아치의 A 수평반력 kN\n①1\n②2\n③3\n④4",
+      "answer": 1,
+      "explanation": "전체 평형으로 A 수직반력은 8×15/20=6kN이다. C에서 왼쪽 부분의 모멘트가 0이다.",
+      "choiceNotes": [
+        "수평반력의 팔은 높이 10m다.",
+        "6×10−8×5=10H에서 H=2kN이다.",
+        "왼쪽 수직반력과 하중의 모멘트 차는 20kN·m다.",
+        "수직하중을 단순히 반으로 나눈 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-20",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "게르버보 반력",
+      "prompt": "게르버보 A 수직반력 kN",
+      "options": [
+        "12",
+        "16",
+        "28",
+        "44"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/4ca3a06bdaafb8611f61fdaf27f9f08f841dc3202962f25e8e7a4b32949fe1de.webp",
+              "alt": "2026년 국가직 7급 응용역학 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "16"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "28"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "44"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/4ca3a06bdaafb8611f61fdaf27f9f08f841dc3202962f25e8e7a4b32949fe1de.webp",
+          "alt": "2026년 국가직 7급 응용역학 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "게르버보 A 수직반력 kN\n①12\n②16\n③28\n④44",
+      "answer": 2,
+      "explanation": "힌지 C 오른쪽의 32kN 등분포하중을 C와 D가 반씩 지지한다. C의 반작용이 왼쪽 보에 아래로 작용한다.",
+      "choiceNotes": [
+        "B의 집중하중만 포함했다.",
+        "힌지력만 포함했다.",
+        "A는 12+16=28kN을 지지한다.",
+        "D가 분담하는 16kN을 빼야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-21",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "라멘 평형",
+      "prompt": "라멘 F점 휨모멘트 크기 kN·m",
+      "options": [
+        "630",
+        "700",
+        "730",
+        "800"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/757c5f7272648a1cd7c62652772de386b487d80344eafee8eca873069e5d4c7e.webp",
+              "alt": "2026년 국가직 7급 응용역학 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "630"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "700"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "730"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "800"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/757c5f7272648a1cd7c62652772de386b487d80344eafee8eca873069e5d4c7e.webp",
+          "alt": "2026년 국가직 7급 응용역학 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "라멘 F점 휨모멘트 크기 kN·m\n①630\n②700\n③730\n④800",
+      "answer": 0,
+      "explanation": "A에 대한 평형에서 B의 수직반력은 (100×14+70×10)/20=105kN이다. F 오른쪽 부분을 떼면 수평반력이 없다.",
+      "choiceNotes": [
+        "F와 B의 수평거리 6m를 곱해 630kN·m다.",
+        "수평력의 A 기준 모멘트만 계산했다.",
+        "F에 걸린 집중력은 F에 대한 팔이 0이다.",
+        "수직반력에 곱하는 팔은 높이와 무관하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-22",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "강봉 변형",
+      "prompt": "강봉 AB 길이변화량 mm",
+      "options": [
+        "0.2 감소",
+        "0.4 감소",
+        "0.2 증가",
+        "0.4 증가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/d8dadda208c2d347089e9c70d65c40ca0ab038acfc2fa36de00ef3969be31f3f.webp",
+              "alt": "2026년 국가직 7급 응용역학 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.2 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.4 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.2 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.4 증가"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/d8dadda208c2d347089e9c70d65c40ca0ab038acfc2fa36de00ef3969be31f3f.webp",
+          "alt": "2026년 국가직 7급 응용역학 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "강봉 AB 길이변화량 mm\n①0.2 감소\n②0.4 감소\n③0.2 증가\n④0.4 증가",
+      "answer": 0,
+      "explanation": "D에 대한 모멘트 평형에서 양쪽 팔이 1m씩이므로 B에서 강체를 아래로 누르는 힘은 40kN이다.",
+      "choiceNotes": [
+        "AB가 압축되어 40000×700/(200000×700)=0.2mm 줄어든다.",
+        "D의 지지력 80kN을 AB에 적용하면 안 된다.",
+        "크기는 맞지만 B가 위로 올라가 봉이 짧아진다.",
+        "방향과 적용 축력이 모두 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-23",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "트러스 절단법",
+      "prompt": "평행현 트러스 GC 부재력 kN",
+      "options": [
+        "15 인장",
+        "20 인장",
+        "20 압축",
+        "25 압축"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/e53617df9b3ee3302ef90e2d6410888c0adf9b3efb530cbd96080f5129f61732.webp",
+              "alt": "2026년 국가직 7급 응용역학 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "15 인장"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20 인장"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20 압축"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "25 압축"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/e53617df9b3ee3302ef90e2d6410888c0adf9b3efb530cbd96080f5129f61732.webp",
+          "alt": "2026년 국가직 7급 응용역학 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "평행현 트러스 GC 부재력 kN\n①15 인장\n②20 인장\n③20 압축\n④25 압축",
+      "answer": 1,
+      "explanation": "양 지점의 수직반력은 24kN씩이다. GC를 통과하는 절단면 왼쪽의 남은 연직력은 24−12=12kN이다.",
+      "choiceNotes": [
+        "대각재의 사인값은 4.5/7.5=0.6이다.",
+        "12/0.6=20kN으로 왼쪽 절단면을 아래로 당긴다.",
+        "압축이면 왼쪽에 상향 성분을 준다.",
+        "방향과 힘의 크기가 모두 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-24",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "전단 영향선",
+      "prompt": "등분포 이동하중에 의한 단순보 C 최대 전단력 kN",
+      "options": [
+        "15.75",
+        "20.25",
+        "24.75",
+        "27.00"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/2fc68d3ca76c515d05f398fd7fd06d46353e85a441fbb09fb9f9b9221c463227.webp",
+              "alt": "2026년 국가직 7급 응용역학 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "15.75"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "24.75"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "27.00"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/2fc68d3ca76c515d05f398fd7fd06d46353e85a441fbb09fb9f9b9221c463227.webp",
+          "alt": "2026년 국가직 7급 응용역학 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "등분포 이동하중에 의한 단순보 C 최대 전단력 kN\n①15.75\n②20.25\n③24.75\n④27.00",
+      "answer": 1,
+      "explanation": "C 오른쪽 양의 영향선은 밑변 9m, 높이 9/12인 삼각형이다. 이 구간에만 분포하중을 채운다.",
+      "choiceNotes": [
+        "양의 삼각형 전체 면적에 6을 곱해야 한다.",
+        "6×9×0.75/2=20.25kN이다.",
+        "음의 영향선까지 양으로 더하지 않는다.",
+        "C 바로 오른쪽의 영향선 높이는 1보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-mechanicsfull-25",
+      "subjectId": "mechanicsfull",
+      "kind": "official",
+      "unit": "연속보 변곡점",
+      "prompt": "2경간 연속보의 A에서 첫 내부 변곡점까지 거리",
+      "options": [
+        "7L/11",
+        "8L/11",
+        "9L/11",
+        "10L/11"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/mechanicsfull/149c1903dcba3b10cd82ca6f8c14ef71c85497a98106acad140a71f11bf3b5c2.webp",
+              "alt": "2026년 국가직 7급 응용역학 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "7L/11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8L/11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9L/11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10L/11"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/mechanicsfull/149c1903dcba3b10cd82ca6f8c14ef71c85497a98106acad140a71f11bf3b5c2.webp",
+          "alt": "2026년 국가직 7급 응용역학 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "2경간 연속보의 A에서 첫 내부 변곡점까지 거리\n①7L/11\n②8L/11\n③9L/11\n④10L/11",
+      "answer": 1,
+      "explanation": "대칭이라 B에서 회전각이 0이다. 중앙 집중하중에 의한 단순보 끝 회전 PL²/(16EI)를 상쇄하는 단부모멘트 크기는 3PL/16이다.",
+      "choiceNotes": [
+        "왼쪽 반력은 P/2−3P/16=5P/16이다.",
+        "5Px/16−P(x−L/2)=0을 풀면 x=8L/11이다.",
+        "이 위치에서는 이미 모멘트가 음수다.",
+        "B에 더 가까워 음의 모멘트 영역 안이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+        "sha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
     }
   ]
 }

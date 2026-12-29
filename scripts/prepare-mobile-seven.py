@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'civilengineering-7': ('일반토목', ['physics', 'mechanicsfull', 'hydraulics', 'soilmechanics']),
     'architecture-7': ('건축', ['physics', 'archplan', 'archstructure', 'archwork']),
     'data-7': ('데이터', ['database', 'algorithms', 'artificialintelligence', 'security']),
     'development-7': ('전산개발', ['structures', 'database', 'software', 'security']),
@@ -32,8 +33,12 @@ TECH_SUBJECTS = {
     'archplan': '건축계획학',
     'archstructure': '건축구조학',
     'archwork': '건축시공학',
+    'mechanicsfull': '응용역학',
+    'hydraulics': '수리수문학',
+    'soilmechanics': '토질역학',
 }
 PAPERS = {
+    'mechanicsfull': ('응용역학', 32),
     'archwork': ('건축시공학', 3),
     'archstructure': ('건축구조학', 2),
     'archplan': ('건축계획학', 1),
@@ -114,7 +119,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'archplan', 'algorithms', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -233,6 +238,8 @@ def main(subject, check, local=False):
         include_tech_track(catalog['curriculum'], 'data-7')
     if subject == 'archplan':
         include_tech_track(catalog['curriculum'], 'architecture-7')
+    if subject == 'mechanicsfull':
+        include_tech_track(catalog['curriculum'], 'civilengineering-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':

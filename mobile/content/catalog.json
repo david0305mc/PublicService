@@ -983,6 +983,33 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "mechanicsfull",
+        "name": "응용역학",
+        "short": "응용",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "hydraulics",
+        "name": "수리수문학",
+        "short": "수리",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "soilmechanics",
+        "name": "토질역학",
+        "short": "토질",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1818,6 +1845,18 @@
           "archplan",
           "archstructure",
           "archwork"
+        ]
+      },
+      {
+        "id": "civilengineering-7",
+        "grade": "국가직 7급",
+        "name": "일반토목",
+        "source": "national7",
+        "subjectIds": [
+          "physics",
+          "mechanicsfull",
+          "hydraulics",
+          "soilmechanics"
         ]
       }
     ],
@@ -26495,6 +26534,206 @@
         "label": "인공지반녹화",
         "sourceLabels": [
           "인공지반녹화"
+        ]
+      },
+      {
+        "id": "unit-6e7f58ad25fe",
+        "subjectId": "mechanicsfull",
+        "label": "캔틸레버 처짐",
+        "sourceLabels": [
+          "캔틸레버 처짐"
+        ]
+      },
+      {
+        "id": "unit-4f84e5dbfb8c",
+        "subjectId": "mechanicsfull",
+        "label": "휨응력",
+        "sourceLabels": [
+          "휨응력"
+        ]
+      },
+      {
+        "id": "unit-be1930fc995f",
+        "subjectId": "mechanicsfull",
+        "label": "오일러 좌굴",
+        "sourceLabels": [
+          "오일러 좌굴"
+        ]
+      },
+      {
+        "id": "unit-93bcf9d015ea",
+        "subjectId": "mechanicsfull",
+        "label": "트러스 절점",
+        "sourceLabels": [
+          "트러스 절점"
+        ]
+      },
+      {
+        "id": "unit-ce223e5f120f",
+        "subjectId": "mechanicsfull",
+        "label": "자중 반력",
+        "sourceLabels": [
+          "자중 반력"
+        ]
+      },
+      {
+        "id": "unit-1425a28c39de",
+        "subjectId": "mechanicsfull",
+        "label": "케이블 평형",
+        "sourceLabels": [
+          "케이블 평형"
+        ]
+      },
+      {
+        "id": "unit-d8455f48137f",
+        "subjectId": "mechanicsfull",
+        "label": "라멘 부정정",
+        "sourceLabels": [
+          "라멘 부정정"
+        ]
+      },
+      {
+        "id": "unit-81017d7191fc",
+        "subjectId": "mechanicsfull",
+        "label": "모어 원",
+        "sourceLabels": [
+          "모어 원"
+        ]
+      },
+      {
+        "id": "unit-8568954208b9",
+        "subjectId": "mechanicsfull",
+        "label": "라멘 모멘트",
+        "sourceLabels": [
+          "라멘 모멘트"
+        ]
+      },
+      {
+        "id": "unit-ab98227c1174",
+        "subjectId": "mechanicsfull",
+        "label": "펀칭 응력",
+        "sourceLabels": [
+          "펀칭 응력"
+        ]
+      },
+      {
+        "id": "unit-3495c224b419",
+        "subjectId": "mechanicsfull",
+        "label": "게르버보 회전",
+        "sourceLabels": [
+          "게르버보 회전"
+        ]
+      },
+      {
+        "id": "unit-2dddd715a5f1",
+        "subjectId": "mechanicsfull",
+        "label": "가상일",
+        "sourceLabels": [
+          "가상일"
+        ]
+      },
+      {
+        "id": "unit-aae56fc97b20",
+        "subjectId": "mechanicsfull",
+        "label": "경사면 마찰",
+        "sourceLabels": [
+          "경사면 마찰"
+        ]
+      },
+      {
+        "id": "unit-ab537cf36b16",
+        "subjectId": "mechanicsfull",
+        "label": "사다리꼴 도심",
+        "sourceLabels": [
+          "사다리꼴 도심"
+        ]
+      },
+      {
+        "id": "unit-d4fa6ad4aec3",
+        "subjectId": "mechanicsfull",
+        "label": "합성기둥",
+        "sourceLabels": [
+          "합성기둥"
+        ]
+      },
+      {
+        "id": "unit-34dc0d3a036a",
+        "subjectId": "mechanicsfull",
+        "label": "부정정보 적합조건",
+        "sourceLabels": [
+          "부정정보 적합조건"
+        ]
+      },
+      {
+        "id": "unit-fa100e1ca9e4",
+        "subjectId": "mechanicsfull",
+        "label": "축변형 에너지",
+        "sourceLabels": [
+          "축변형 에너지"
+        ]
+      },
+      {
+        "id": "unit-5f4e036b1e76",
+        "subjectId": "mechanicsfull",
+        "label": "포아송 효과",
+        "sourceLabels": [
+          "포아송 효과"
+        ]
+      },
+      {
+        "id": "unit-15884f719265",
+        "subjectId": "mechanicsfull",
+        "label": "3활절 아치",
+        "sourceLabels": [
+          "3활절 아치"
+        ]
+      },
+      {
+        "id": "unit-c6d873ebbee2",
+        "subjectId": "mechanicsfull",
+        "label": "게르버보 반력",
+        "sourceLabels": [
+          "게르버보 반력"
+        ]
+      },
+      {
+        "id": "unit-27e799d0ee38",
+        "subjectId": "mechanicsfull",
+        "label": "라멘 평형",
+        "sourceLabels": [
+          "라멘 평형"
+        ]
+      },
+      {
+        "id": "unit-8bc0f41448f0",
+        "subjectId": "mechanicsfull",
+        "label": "강봉 변형",
+        "sourceLabels": [
+          "강봉 변형"
+        ]
+      },
+      {
+        "id": "unit-0c0287912325",
+        "subjectId": "mechanicsfull",
+        "label": "트러스 절단법",
+        "sourceLabels": [
+          "트러스 절단법"
+        ]
+      },
+      {
+        "id": "unit-06a59ff69e40",
+        "subjectId": "mechanicsfull",
+        "label": "전단 영향선",
+        "sourceLabels": [
+          "전단 영향선"
+        ]
+      },
+      {
+        "id": "unit-c7a7d8da3c4c",
+        "subjectId": "mechanicsfull",
+        "label": "연속보 변곡점",
+        "sourceLabels": [
+          "연속보 변곡점"
         ]
       }
     ],

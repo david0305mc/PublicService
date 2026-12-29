@@ -1,0 +1,848 @@
+{
+  "examType": "national7",
+  "year": 2026,
+  "subjectName": "응용역학",
+  "subjectId": "mechanicsfull",
+  "examId": "national-7-2026",
+  "examDate": "2026-09-19",
+  "booklet": "나",
+  "format": "pdf",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+  "catalogUrl": "https://www.data.go.kr/data/15127702/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "archiveFile": "data/originals/downloads/national7-2026-data-portal.zip",
+  "archiveSha256": "1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292",
+  "sourceFile": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8.pdf",
+  "sourceSha256": "ed751ebbc825e8f2e8eb924572836706d9f146e3eb02184d930c23f1b60223c8",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+  "answerPublished": "2026-09-30",
+  "answerPage": 3,
+  "answerBasis": "인사혁신처 9월 30일 최종정답 공고 6024 붙임 2 PDF 직접 대조",
+  "answerAttachment": 2,
+  "answers": [
+    4,
+    3,
+    2,
+    3,
+    4,
+    1,
+    3,
+    2,
+    4,
+    1,
+    4,
+    4,
+    3,
+    2,
+    1,
+    1,
+    4,
+    4,
+    2,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2
+  ],
+  "instructions": "",
+  "checkedAt": "2026-12-30",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pdfRenderScale": 3,
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "캔틸레버 처짐",
+      "summary": "자유단 집중하중의 처짐은 PL³/(3EI)다. 길이가 절반이면 같은 처짐에 여덟 배 힘이 필요하다.",
+      "choiceNotes": [
+        "구한 하중비의 역수다.",
+        "길이의 제곱비를 거꾸로 적용했다.",
+        "처짐은 길이의 세제곱에 비례한다.",
+        "P₁(L/2)³=P₂L³에서 P₁/P₂=8이다."
+      ],
+      "indexSha256": "43d9a72729f242305784d50611e273b903186892a9075dd0e5e9ea0465eb0113",
+      "prompt": "길이가 다른 캔틸레버의 처짐이 같을 때 하중비 P₁/P₂",
+      "options": [
+        "1/8",
+        "1/4",
+        "4",
+        "8"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 2,
+      "unit": "휨응력",
+      "summary": "고정단 최대모멘트는 12×3=36kN·m다. 단면계수 150×200²/6=1000000㎣로 나눈다.",
+      "choiceNotes": [
+        "고정단까지 모멘트팔은 2m가 아니다.",
+        "실제 단면계수보다 큰 값으로 나눴다.",
+        "36000000N·mm를 단면계수로 나누면 36MPa다.",
+        "단면 폭과 높이를 바꾸면 이 값이 나온다."
+      ],
+      "indexSha256": "35729ee13027a9feaeada0a9913cb7283949a91c1b850d3ecca46b7b96798663",
+      "prompt": "직사각형 캔틸레버의 최대 휨응력 MPa",
+      "options": [
+        "24",
+        "30",
+        "36",
+        "48"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 3,
+      "unit": "오일러 좌굴",
+      "summary": "약축 단면2차모멘트는 3t×t³/12=t⁴/4다. 양끝 고정이므로 유효길이는 L/2다.",
+      "choiceNotes": [
+        "유효길이를 L로 쓴 값이다.",
+        "π²EI/(L/2)²에 약축 값을 넣으면 π²Et⁴/L²다.",
+        "강축을 쓰고 길이 감소도 빼먹었다.",
+        "강축은 약축보다 강성이 9배라 먼저 좌굴하지 않는다."
+      ],
+      "indexSha256": "f28c3799b95d7747c043525898732053d48bcc5909c2f09b8b2c9cd93c76c112",
+      "prompt": "양단 고정 기둥의 임계좌굴하중",
+      "options": [
+        "π²Et⁴/(4L²)",
+        "π²Et⁴/L²",
+        "9π²Et⁴/(4L²)",
+        "9π²Et⁴/L²"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 4,
+      "unit": "트러스 절점",
+      "summary": "좌우 대칭으로 수직반력은 각 5kN이다. AB 경사의 사인값은 4/5이므로 5÷(4/5)=6.25kN이다.",
+      "choiceNotes": [
+        "이 힘의 연직 성분은 5kN에 못 미친다.",
+        "힘이 작고 A에서 위로 당기면 반력과 상쇄되지 않는다.",
+        "AB가 A를 아래로 미는 압축이다.",
+        "크기는 맞지만 인장이라면 A에서 위로 당긴다."
+      ],
+      "indexSha256": "9b938fd45be82283572c80306293aaf749a1b0d771884727af1d93364260cfbb",
+      "prompt": "삼각형 트러스의 AB 부재력 kN",
+      "options": [
+        "4.25 압축",
+        "4.25 인장",
+        "6.25 압축",
+        "6.25 인장"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 5,
+      "unit": "자중 반력",
+      "summary": "플랜지와 복부의 합산 면적은 0.6×0.2+0.2×0.6=0.24㎡다. 자중은 48kN이다.",
+      "choiceNotes": [
+        "재료의 단위중량을 바로 반으로 나누면 부피가 빠진다.",
+        "한 직사각형의 무게만 반영했다.",
+        "단면적을 0.18㎡로 과소평가한 값이다.",
+        "균일한 자중을 두 지점이 반씩 나눈다."
+      ],
+      "indexSha256": "0eb1baad8b26673758d660bbe603d23276fb2dfcfd4b4a86d628f1681c29e682",
+      "prompt": "T단면 단순보의 자중에 의한 A 반력 kN",
+      "options": [
+        "10",
+        "12",
+        "18",
+        "24"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 6,
+      "unit": "케이블 평형",
+      "summary": "A에 대해 자중의 수평 팔은 5m이고 장력의 수직 팔은 10m다.",
+      "choiceNotes": [
+        "10×5=T×10이므로 5kN이다.",
+        "경사 길이의 절반은 수평 팔이 아니다.",
+        "자중이 끝 B에 작용하는 것으로 보았다.",
+        "장력의 모멘트가 자중 모멘트를 초과한다."
+      ],
+      "indexSha256": "31706b4a9b615680665261328bb69126e303e6789336970f5141f7547db4a98c",
+      "prompt": "균일한 10kN 강체를 지지하는 수평 케이블 장력 kN",
+      "options": [
+        "5",
+        "7",
+        "10",
+        "15"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 7,
+      "unit": "라멘 부정정",
+      "summary": "부재 7개, 절점 7개, 외부반력 4개에서 내부 힌지의 모멘트 해제 하나를 뺀다.",
+      "choiceNotes": [
+        "외적 여분만 세면 내부 폐합을 놓친다.",
+        "중간보의 강접부를 힌지로 바꾸면 차수가 달라진다.",
+        "3×7+4−3×7−1=3이다.",
+        "상단 내부 힌지를 반영하기 전의 값이다."
+      ],
+      "indexSha256": "7b550d466e09a8c30f1567fba29965b482e6498cb81b8f814220a5dd9411cf18",
+      "prompt": "내부 힌지가 있는 라멘의 부정정 차수",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 8,
+      "unit": "모어 원",
+      "summary": "수평 인장 7, 수직 압축 −3의 차이 절반은 5다. 전단응력 12와 직교 성분으로 결합한다.",
+      "choiceNotes": [
+        "현재 면의 전단응력만 취했다.",
+        "원의 반지름 √(5²+12²)=13MPa다.",
+        "두 응력 성분의 크기를 바로 더하지 않는다.",
+        "법선응력 차이를 반으로 나눠야 한다."
+      ],
+      "indexSha256": "43fc312a7d66928ea1c1780682f932f98cc8638acedca77afb0fe60654ed87b7",
+      "prompt": "평면응력상태의 최대 면내 전단응력 MPa",
+      "options": [
+        "12",
+        "13",
+        "15",
+        "18"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 9,
+      "unit": "라멘 모멘트",
+      "summary": "D는 수평반력이 없는 롤러다. A가 15kN을 수평으로 부담하고 AB의 높이는 3m다.",
+      "choiceNotes": [
+        "경간을 이용해 수평력을 나누지 않는다.",
+        "수평력 자체이고 모멘트팔이 빠졌다.",
+        "기둥의 높이를 2m로 잡은 값이다.",
+        "A의 힌지 모멘트는 0이고 B에서 15×3=45다."
+      ],
+      "indexSha256": "008410146e6b98114b73aa57aa67d3ccd2ce40145afc5702511472d9b912d565",
+      "prompt": "수평력 15kN을 받는 라멘의 B 휨모멘트 크기 kN·m",
+      "options": [
+        "5",
+        "15",
+        "30",
+        "45"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 10,
+      "unit": "펀칭 응력",
+      "summary": "전단 파괴면은 둘레에 두께를 곱한 πdt, 펀치 압축면은 원판 πd²/4다.",
+      "choiceNotes": [
+        "각 면적으로 힘을 나누면 P/(πdt), 4P/(πd²)다.",
+        "전단면에 원판의 계수를 잘못 적용했다.",
+        "압축응력이 실제의 두 배다.",
+        "두 면적 모두 과소평가했다."
+      ],
+      "indexSha256": "6cc62f3816d515c6ca56a99ea826e55fac4d768ce3a9a8d0f0a7ae6d8c537fc3",
+      "prompt": "펀칭에서 강판의 평균 전단응력과 펀치의 평균 압축응력",
+      "options": [
+        "P/(πdt), 4P/(πd²)",
+        "4P/(πdt), 4P/(πd²)",
+        "P/(πdt), 8P/(πd²)",
+        "4P/(πdt), 8P/(πd²)"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 11,
+      "unit": "게르버보 회전",
+      "summary": "BC의 B점 힘 크기는 M/(2L)이다. AB 끝이 ML²/(6EI) 올라가 BC 현의 회전 ML/(12EI)이 C의 상대 회전 2ML/(3EI)에 더해진다.",
+      "choiceNotes": [
+        "BC의 상대 회전과 현 회전을 합쳐도 ML/EI보다 작다.",
+        "힌지 변위와 경간 휨을 모두 반영하면 더 크다.",
+        "C의 상대 회전만으로도 이보다 크다.",
+        "1/12+2/3=3/4이므로 시계방향 크기는 3ML/(4EI)다."
+      ],
+      "indexSha256": "ceec6cc561c8629b5af2424349860982d938cd00af43941bf74eef8d161caeb1",
+      "prompt": "게르버보의 C 지점 처짐각 크기 rad",
+      "options": [
+        "ML/EI",
+        "ML/(4EI)",
+        "ML/(2EI)",
+        "3ML/(4EI)"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 12,
+      "unit": "가상일",
+      "summary": "C에 단위하중을 놓으면 두 구간의 가상모멘트 크기가 0에서 2, 다시 0으로 변한다. 실제 모멘트는 그 세 배다.",
+      "choiceNotes": [
+        "가상모멘트의 꼭짓값만으로 처짐을 구할 수 없다.",
+        "양쪽 삼각형의 곱 적분을 해야 한다.",
+        "한쪽 구간만 적분한 값이다.",
+        "두 구간을 합해 2×3×∫₀²x²dx/EI=16/EI다."
+      ],
+      "indexSha256": "082d0f4a8131bcfc5644f293b215cb9513b2efca3b77c88a287cad54bce3213a",
+      "prompt": "내민보 끝 C의 수직처짐 크기 kN·m³/EI",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 13,
+      "unit": "경사면 마찰",
+      "summary": "경사 삼각형이 5 대 12 대 13이다. 무게의 경사 성분은 50kN이고 수직항력은 120kN이다.",
+      "choiceNotes": [
+        "중력의 경사 성분만 반영했다.",
+        "최대 정지마찰력만 반영했다.",
+        "상향 운동 직전 아래쪽 두 힘을 합해 50+60=110이다.",
+        "수직항력은 경사방향 저항력과 다르다."
+      ],
+      "indexSha256": "b21b9f3bb833579c3fd4be442ea49a3702c27ff6b7c11d0887fb5475676d698f",
+      "prompt": "경사면에서 물체를 밀어 올리기 위한 최소 힘 kN",
+      "options": [
+        "50",
+        "60",
+        "110",
+        "120"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 14,
+      "unit": "사다리꼴 도심",
+      "summary": "높이 y에서 폭은 b+(a−b)y/h다. 밑면에 대한 단면1차모멘트 h²(2a+b)/6을 면적 h(a+b)/2로 나눈다.",
+      "choiceNotes": [
+        "윗변에서 내려온 거리다.",
+        "밑면에서 h(2a+b)/(3(a+b))다.",
+        "높이를 두 배로 계산했다.",
+        "a=b인 직사각형일 때 h/2가 되지 않는다."
+      ],
+      "indexSha256": "b5af5bc31f52ee9187defd18c33bac2dc2a4c54cea0c39bcaa8dce6430151e1c",
+      "prompt": "위쪽 폭 a 아래쪽 폭 b인 사다리꼴의 밑면부터 도심 높이",
+      "options": [
+        "h(a+2b)/(3(a+b))",
+        "h(2a+b)/(3(a+b))",
+        "2h(2a+b)/(3(a+b))",
+        "2h(a+2b)/(3(a+b))"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 15,
+      "unit": "합성기둥",
+      "summary": "강체판 아래 두 재료의 변형률은 같다. 단면적 비는 1 대 3이고 탄성계수 비는 3 대 2다.",
+      "choiceNotes": [
+        "축강성 비 3 대 6에 따라 30과 60으로 나뉜다.",
+        "합은 맞지만 두 축강성 비와 일치하지 않는다.",
+        "청동의 단면적이 작아 분담력이 더 작다.",
+        "각 재료의 배분을 거꾸로 했다."
+      ],
+      "indexSha256": "a897641cb894fb54debf9ea6c8d7fc937b3b7395d460c62d583040f405f01d95",
+      "prompt": "청동 및 알루미늄 합성기둥의 분담 압축력 kN",
+      "options": [
+        "30, 60",
+        "40, 50",
+        "50, 40",
+        "60, 30"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 16,
+      "unit": "부정정보 적합조건",
+      "summary": "B의 하중모멘트에 의한 처짐 ML²/(2EI)를 반력의 처짐 RL³/(3EI)로 상쇄하면 R=3M/(2L)이다.",
+      "choiceNotes": [
+        "M=R(L−x)에서 x=L/3=10/3m다.",
+        "B에서부터 잰 거리다.",
+        "절반 지점에서 두 모멘트가 상쇄되지 않는다.",
+        "B까지 2.5m의 팔로는 50kN·m를 상쇄하지 못한다."
+      ],
+      "indexSha256": "283f53141dc4e7f2321b3d8161407dcffc318aae142998660cbe8cad3f087be8",
+      "prompt": "지지된 캔틸레버에서 휨모멘트가 0인 위치 m",
+      "options": [
+        "10/3",
+        "20/3",
+        "5",
+        "7.5"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 17,
+      "unit": "축변형 에너지",
+      "summary": "단면적이 9A, 4A, A인 직렬 부재는 모두 같은 힘을 받는다. 에너지는 구간별 P²L/(2EAᵢ)의 합이다.",
+      "choiceNotes": [
+        "가장 가는 구간만큼의 에너지도 반영되지 않는다.",
+        "에너지식의 1/2가 빠졌다.",
+        "분모를 36으로 통일하면 분자는 4+9+36이다.",
+        "역면적 합 49/36에 절반을 곱하면 계수는 49/72다."
+      ],
+      "indexSha256": "2821a58fd839c24f0b3949f15807d2cd4b2fd3be60a47b17991a1be9d4cf52c7",
+      "prompt": "계단형 원형 단면 축부재의 변형에너지",
+      "options": [
+        "31P²L/(36EA)",
+        "49P²L/(36EA)",
+        "31P²L/(72EA)",
+        "49P²L/(72EA)"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 18,
+      "unit": "포아송 효과",
+      "summary": "축변형률은 −200000/(150×20×200000)=−1/3000이다. 횡변형률은 −0.3배인 0.0001이다.",
+      "choiceNotes": [
+        "축압축 시 폭은 증가한다.",
+        "방향과 크기가 모두 틀렸다.",
+        "전체 폭 20mm에 횡변형률을 곱한다.",
+        "20×0.0001=0.002mm 증가한다."
+      ],
+      "indexSha256": "ad517dc5b0ead92b0cde9319ed0557baaadf4cb758d66e7f40d8636d36f6a5aa",
+      "prompt": "압축력에 의한 단면 폭 변화량 mm",
+      "options": [
+        "0.002 감소",
+        "0.001 감소",
+        "0.001 증가",
+        "0.002 증가"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 19,
+      "unit": "3활절 아치",
+      "summary": "전체 평형으로 A 수직반력은 8×15/20=6kN이다. C에서 왼쪽 부분의 모멘트가 0이다.",
+      "choiceNotes": [
+        "수평반력의 팔은 높이 10m다.",
+        "6×10−8×5=10H에서 H=2kN이다.",
+        "왼쪽 수직반력과 하중의 모멘트 차는 20kN·m다.",
+        "수직하중을 단순히 반으로 나눈 값이다."
+      ],
+      "indexSha256": "335f6e2ceda4f4b332157754fa335d566e66118d83418c40a56b48d39351aa2a",
+      "prompt": "3활절 포물선 아치의 A 수평반력 kN",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 20,
+      "unit": "게르버보 반력",
+      "summary": "힌지 C 오른쪽의 32kN 등분포하중을 C와 D가 반씩 지지한다. C의 반작용이 왼쪽 보에 아래로 작용한다.",
+      "choiceNotes": [
+        "B의 집중하중만 포함했다.",
+        "힌지력만 포함했다.",
+        "A는 12+16=28kN을 지지한다.",
+        "D가 분담하는 16kN을 빼야 한다."
+      ],
+      "indexSha256": "b51cc0876c5aebfc2ac8bb4ab3ef21c57a018d2e2fb4e853538f8bf733c460df",
+      "prompt": "게르버보 A 수직반력 kN",
+      "options": [
+        "12",
+        "16",
+        "28",
+        "44"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 21,
+      "unit": "라멘 평형",
+      "summary": "A에 대한 평형에서 B의 수직반력은 (100×14+70×10)/20=105kN이다. F 오른쪽 부분을 떼면 수평반력이 없다.",
+      "choiceNotes": [
+        "F와 B의 수평거리 6m를 곱해 630kN·m다.",
+        "수평력의 A 기준 모멘트만 계산했다.",
+        "F에 걸린 집중력은 F에 대한 팔이 0이다.",
+        "수직반력에 곱하는 팔은 높이와 무관하다."
+      ],
+      "indexSha256": "571ba09bd766029308a78c9405e4761945b85a20d0e80872f849d918097daa94",
+      "prompt": "라멘 F점 휨모멘트 크기 kN·m",
+      "options": [
+        "630",
+        "700",
+        "730",
+        "800"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 22,
+      "unit": "강봉 변형",
+      "summary": "D에 대한 모멘트 평형에서 양쪽 팔이 1m씩이므로 B에서 강체를 아래로 누르는 힘은 40kN이다.",
+      "choiceNotes": [
+        "AB가 압축되어 40000×700/(200000×700)=0.2mm 줄어든다.",
+        "D의 지지력 80kN을 AB에 적용하면 안 된다.",
+        "크기는 맞지만 B가 위로 올라가 봉이 짧아진다.",
+        "방향과 적용 축력이 모두 다르다."
+      ],
+      "indexSha256": "8687121eff37474b7d0bfb73bb17746f418fe1ccc1c659c8b316e0e637260676",
+      "prompt": "강봉 AB 길이변화량 mm",
+      "options": [
+        "0.2 감소",
+        "0.4 감소",
+        "0.2 증가",
+        "0.4 증가"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 23,
+      "unit": "트러스 절단법",
+      "summary": "양 지점의 수직반력은 24kN씩이다. GC를 통과하는 절단면 왼쪽의 남은 연직력은 24−12=12kN이다.",
+      "choiceNotes": [
+        "대각재의 사인값은 4.5/7.5=0.6이다.",
+        "12/0.6=20kN으로 왼쪽 절단면을 아래로 당긴다.",
+        "압축이면 왼쪽에 상향 성분을 준다.",
+        "방향과 힘의 크기가 모두 맞지 않는다."
+      ],
+      "indexSha256": "4d2fa4ea1b521663f319ed44b4498e1a1e9d778a667f35ee36f815a250c6afba",
+      "prompt": "평행현 트러스 GC 부재력 kN",
+      "options": [
+        "15 인장",
+        "20 인장",
+        "20 압축",
+        "25 압축"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 24,
+      "unit": "전단 영향선",
+      "summary": "C 오른쪽 양의 영향선은 밑변 9m, 높이 9/12인 삼각형이다. 이 구간에만 분포하중을 채운다.",
+      "choiceNotes": [
+        "양의 삼각형 전체 면적에 6을 곱해야 한다.",
+        "6×9×0.75/2=20.25kN이다.",
+        "음의 영향선까지 양으로 더하지 않는다.",
+        "C 바로 오른쪽의 영향선 높이는 1보다 작다."
+      ],
+      "indexSha256": "9a283dc021f0368e4451490f3a1c38339c1db714a1959b52c8777822b1f6286d",
+      "prompt": "등분포 이동하중에 의한 단순보 C 최대 전단력 kN",
+      "options": [
+        "15.75",
+        "20.25",
+        "24.75",
+        "27.00"
+      ],
+      "evidence": []
+    },
+    {
+      "number": 25,
+      "unit": "연속보 변곡점",
+      "summary": "대칭이라 B에서 회전각이 0이다. 중앙 집중하중에 의한 단순보 끝 회전 PL²/(16EI)를 상쇄하는 단부모멘트 크기는 3PL/16이다.",
+      "choiceNotes": [
+        "왼쪽 반력은 P/2−3P/16=5P/16이다.",
+        "5Px/16−P(x−L/2)=0을 풀면 x=8L/11이다.",
+        "이 위치에서는 이미 모멘트가 음수다.",
+        "B에 더 가까워 음의 모멘트 영역 안이다."
+      ],
+      "indexSha256": "7985c3c156a3e7bdba2cb53e5131d1f644a0f9468460b005335db888c12ce709",
+      "prompt": "2경간 연속보의 A에서 첫 내부 변곡점까지 거리",
+      "options": [
+        "7L/11",
+        "8L/11",
+        "9L/11",
+        "10L/11"
+      ],
+      "evidence": []
+    }
+  ],
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        21,
+        267,
+        1083,
+        1107
+      ],
+      "pixelSha256": "793eb76e33222c45fd938b7420264114a9cd5f23d9f6ef10114d906d74c22e70"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        21,
+        1679,
+        1083,
+        2410
+      ],
+      "pixelSha256": "9cf4d692898868079eb5ac5446ac82abd157cda55466f8717bdb24df8325714e"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        1128
+      ],
+      "pixelSha256": "303a02ed1a10e3cd4a750c6b6c34f88f96c6fca4171db132aef6ece898c6e46d"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        1101,
+        1199,
+        2160,
+        2024
+      ],
+      "pixelSha256": "e9475c95b161d2c8fa6a592f93e78b6f284bc35f35fbf4299c2e0f551acffb57"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        1101,
+        2089,
+        2160,
+        2935
+      ],
+      "pixelSha256": "9c5f3375a2d544df30962865e17794a247f5f0c7afb285a5e2283bd4c2d2baeb"
+    },
+    {
+      "number": 6,
+      "page": 2,
+      "pixels": [
+        21,
+        141,
+        1083,
+        922
+      ],
+      "pixelSha256": "780fc50ca8d5eb3e90637e292f8f53440eceb6ba65818c50a01d27abb5a76704"
+    },
+    {
+      "number": 7,
+      "page": 2,
+      "pixels": [
+        21,
+        1157,
+        1083,
+        1761
+      ],
+      "pixelSha256": "38de51a8d62fdaac83d1735ad5d97ea1b3626c3df4ad7c146e9e6e5bb59e60b2"
+    },
+    {
+      "number": 8,
+      "page": 2,
+      "pixels": [
+        21,
+        1997,
+        1083,
+        2776
+      ],
+      "pixelSha256": "dba5935a167aa6c967cb342db339e8023e13a8f9af7108fde85ca42608787c03"
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        871
+      ],
+      "pixelSha256": "57aeea62bb957fd1f2be42cbace1ac1fa5f98e3f5771071a819ceaa3ac55b967"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        1101,
+        1444,
+        2160,
+        2466
+      ],
+      "pixelSha256": "0013bf2e7df711ffe03bc8efed25770f2d9d57458b5fc47f19a3f8c2968cc465"
+    },
+    {
+      "number": 11,
+      "page": 3,
+      "pixels": [
+        21,
+        141,
+        1083,
+        925
+      ],
+      "pixelSha256": "7ea1e607f3a7695c04af3a849f90c58ebdb628a1a069878cab3ee2840dca54c7"
+    },
+    {
+      "number": 12,
+      "page": 3,
+      "pixels": [
+        21,
+        1164,
+        1083,
+        1808
+      ],
+      "pixelSha256": "9967b3621e1e5748707b7ce8ce40607ad0ce95965ca717141127c70865c02883"
+    },
+    {
+      "number": 13,
+      "page": 3,
+      "pixels": [
+        21,
+        2043,
+        1083,
+        2747
+      ],
+      "pixelSha256": "8e6eb1be3f803e315e51cfeb757b26f594467f7f464ebb3fd53bc9cedf809e5f"
+    },
+    {
+      "number": 14,
+      "page": 3,
+      "pixels": [
+        1101,
+        142,
+        2160,
+        997
+      ],
+      "pixelSha256": "f506dcd5649d60d38fc36c1666b0c7fb29020a0f695ba7d35c1da6a673b7910a"
+    },
+    {
+      "number": 15,
+      "page": 3,
+      "pixels": [
+        1101,
+        1461,
+        2160,
+        2492
+      ],
+      "pixelSha256": "9e4bfe5ed12b0adc2b3c0111ee32634dccf4e23cb1bf30dc2a57b5024540f6b3"
+    },
+    {
+      "number": 16,
+      "page": 4,
+      "pixels": [
+        21,
+        141,
+        1083,
+        860
+      ],
+      "pixelSha256": "dd77b74133531d0ff7c85c0ccd5a5cfd42dc93aec1e5574ee64f2fefef6e9cda"
+    },
+    {
+      "number": 17,
+      "page": 4,
+      "pixels": [
+        21,
+        1432,
+        1083,
+        2430
+      ],
+      "pixelSha256": "a2b72c43cabe7a2425aa52ef94dee2585d3650d7ee2ad26fbabbbc25176b20f4"
+    },
+    {
+      "number": 18,
+      "page": 4,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        827
+      ],
+      "pixelSha256": "3ed405fa29d92d387b2d99ec483fb33b8f1a7a79261cdbb59df14ad960495a7c"
+    },
+    {
+      "number": 19,
+      "page": 4,
+      "pixels": [
+        1101,
+        1005,
+        2160,
+        1877
+      ],
+      "pixelSha256": "a3217633c80fb779bdd9dca1da0620f6e6e42afa033bf2ecb44f4d57dc26f5d3"
+    },
+    {
+      "number": 20,
+      "page": 4,
+      "pixels": [
+        1101,
+        2056,
+        2160,
+        2760
+      ],
+      "pixelSha256": "ec4ae2104977800601f20c2f328269b29471deba7850321c514f8dd1f1f1bfc9"
+    },
+    {
+      "number": 21,
+      "page": 5,
+      "pixels": [
+        21,
+        141,
+        1083,
+        922
+      ],
+      "pixelSha256": "c9797f3fe1ee77eb908e5f683848f9b9c7a13b279144e9925bfe36f6c9ac0710"
+    },
+    {
+      "number": 22,
+      "page": 5,
+      "pixels": [
+        21,
+        1494,
+        1083,
+        2371
+      ],
+      "pixelSha256": "f0a21d9802e0d1e249241c37440240774936453c9ec27f39a6706f99651469f3"
+    },
+    {
+      "number": 23,
+      "page": 5,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        881
+      ],
+      "pixelSha256": "ee52a83581cdc63be29f0bf9c48e7dc980fd3f1cd07cf9cdf2f6afd769540bc5"
+    },
+    {
+      "number": 24,
+      "page": 5,
+      "pixels": [
+        1101,
+        1002,
+        2160,
+        1787
+      ],
+      "pixelSha256": "f8a03f44edc03bf6f54d99911763b3f696fc5f8b6dd5dcc1633931e8d57bad1a"
+    },
+    {
+      "number": 25,
+      "page": 5,
+      "pixels": [
+        1101,
+        1910,
+        2160,
+        2822
+      ],
+      "pixelSha256": "96a44a0a890c788e921e34068ed7947a47255514f98c0e364c737045b6046ba3"
+    }
+  ],
+  "pending": [],
+  "decisionFile": "data/originals/notices/d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117.html",
+  "decisionSha256": "d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117",
+  "attachmentsFile": "data/originals/notices/6a37fc6d7add9beffa706dce9fdc640632a9a88b40abc0157e8fc72c1cd8ea74.json",
+  "attachmentsSha256": "6a37fc6d7add9beffa706dce9fdc640632a9a88b40abc0157e8fc72c1cd8ea74",
+  "answerFile": "data/originals/notices/6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6.pdf",
+  "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+  "indexNote": "표와 수식이 있는 검색용 문장은 요약·선형화했다. 시험 원문은 각 문항의 이미지에 보존했다.",
+  "trackSource": {
+    "label": "공무원임용시험령 별표 1 22쪽 일반토목 직렬 6급 및 7급 공채",
+    "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166117279&bylClsCd=110201",
+    "date": "2026-06-30",
+    "rawFile": "data/staging/law-review/eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a.pdf",
+    "sha256": "eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a"
+  }
+}
