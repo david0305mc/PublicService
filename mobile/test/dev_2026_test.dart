@@ -11,18 +11,20 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
-  for (final year in [2026, 2025, 2024, 2023]) {
+  for (final (year, track) in [
+    for (final y in [2026, 2025, 2024, 2023]) (y, 'computer-9'),
+    (2026, 'building-9'),
+  ]) {
+    final subjects = track == 'building-9'
+        ? ['construction', 'structure']
+        : ['computer', 'security'];
     test(
-      '$year national and local papers restore all 80 graded answers',
+      '$year $track national and local papers restore all 80 graded answers',
       () async {
         final c = await StudyController.load(MemoryStorage(), bank);
-        await c.configureExam('computer-9', ['national', 'local']);
+        await c.configureExam(track, ['national', 'local']);
         final papers = c.myPapers
-            .where(
-              (p) =>
-                  p.year == year &&
-                  ['computer', 'security'].contains(p.subject),
-            )
+            .where((p) => p.year == year && subjects.contains(p.subject))
             .toList();
         expect(papers, hasLength(4));
         for (final p in papers) {
@@ -124,6 +126,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     for (final id in [
+      'national-structure-09',
+      'national-construction-20',
+      'local-structure-15',
+      'local-construction-11',
       '2023-national-computer-17',
       '2024-local-computer-09',
       '2024-national-computer-16',

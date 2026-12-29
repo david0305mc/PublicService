@@ -1,4 +1,4 @@
-"""Rebuild the reviewed computer-track papers in the Flutter bank."""
+"""Rebuild the reviewed computer and building papers in the Flutter bank."""
 import argparse
 import hashlib
 import importlib.util
@@ -13,7 +13,7 @@ import fitz
 from PIL import Image
 
 from hwpx import extract_hwpx, inline_text
-from mobile_subject_gaps import ROOT, read, verified, normalize
+from mobile_subject_gaps import ROOT, read, verified, normalize, original
 
 spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mobile-civil-history.py')
 civil = importlib.util.module_from_spec(spec)
@@ -21,6 +21,8 @@ spec.loader.exec_module(civil)
 
 REVIEWS = [f'mobile/content/reviews/dev-2026-{exam}-{subject}.json'
            for exam in ('national', 'local') for subject in ('computer', 'security')]
+BUILDING = [f'mobile/content/reviews/building-2026-{exam}-{subject}.json'
+            for exam in ('national', 'local') for subject in ('construction', 'structure')]
 NUMBERS = list(range(1, 21))
 
 
@@ -36,8 +38,15 @@ def validate(r):
     if (r['booklet'], r['examDate'], r['answerPublished']) != (expected[0], f'{y}-{expected[1]}', f'{y}-{expected[2]}') or r['examId'] != f'{exam}-9-{y}':
         raise ValueError('시험일 또는 책형 불일치')
     source, = [x for x in read('data/expansion/sources.json')['entries']
-               if x['examType'] == exam and x['year'] == y and x['path'].endswith('.'+r['format']) and x['subjectId'] == subject]
-    if (source['path'], source['sha256'], source['subjectName']) != (r['sourceFile'], r['sourceSha256'], r['subjectName']):
+               if x['examType'] == exam and x['year'] == y and x['path'] == r['sourceFile']]
+    if subject in ('construction', 'structure'):
+        # The national filename says 건죽구조. original() verifies the title in section0.xml.
+        title = {'construction': '건축계획', 'structure': '건축구조'}[subject]
+        if y != 2026 or original(source) != (title, r['booklet']) or r['subjectName'] != title:
+            raise ValueError('건축 원본 표제 또는 책형 불일치')
+    elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
+        raise ValueError('시험 과목 불일치')
+    if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
     verified(r['sourceFile'], r['sourceSha256'])
     filename = f'{exam}-{y}-answers.pdf'
@@ -74,6 +83,15 @@ def validate(r):
 
 
 def equation(script):
+    symbols = {'phi': 'φ', 'l': 'l', 't': 't', 'delta   _{A}': 'δA', 'delta   _{B}': 'δB',
+               'd  _{b}': 'dᵦ', 'phi V  _{s}': 'φVₛ'}
+    if script.strip() in symbols:
+        return symbols[script.strip()]
+    if script.startswith('phi V'):
+        match = re.fullmatch(r'phi V  _\{s\} = \{([0-9. TIMES]+)\} over \{(\d+)\}', script)
+        if not match:
+            raise ValueError('전단강도 수식 오류')
+        return 'φVₛ = (' + match[1].replace(' TIMES ', ' × ') + ') / ' + match[2]
     if 'THETA' in script:
         return {'THETA(n)': 'Θ(n)', 'THETA (n^2})': 'Θ(n²)',
                 'THETA(logn)': 'Θ(log n)', 'THETA(n {rm log}n)': 'Θ(n log n)'}[script.strip()]
@@ -216,7 +234,7 @@ def hwpx_paper(r, name):
     rows = []
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
-        prompt = blocks(q['promptBlocks'], f'{n}.', paths, styles)
+        prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])), styles)
         printed = queue and n == 9
         if printed:
             # All four circled labels are already printed inside the TIFFs.
@@ -263,8 +281,11 @@ def build(path):
     return rows, assets
 
 
-def main(check, year):
-    built = [build(path.replace('2026', str(year))) for path in REVIEWS]
+def main(check, year, track='dev'):
+    if track == 'building' and year != 2026:
+        raise ValueError('건축은 2026년만 지원합니다.')
+    reviews = BUILDING if track == 'building' else REVIEWS
+    built = [build(path.replace('2026', str(year))) for path in reviews]
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
@@ -290,12 +311,13 @@ def main(check, year):
             if check:
                 raise ValueError('재생성 필요 '+name)
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
-    print(f'{year} 전산개발 {len(questions)}문항, 원본 그림 {len(images)}개 확인')
+    print(f'{year} {track} {len(questions)}문항, 원본 그림 {len(images)}개 확인')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--year', type=int, default=2026)
+    parser.add_argument('--track', choices=['dev', 'building'], default='dev')
     args = parser.parse_args()
-    main(args.check, args.year)
+    main(args.check, args.year, args.track)

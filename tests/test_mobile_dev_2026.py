@@ -104,3 +104,39 @@ class DevPapers(unittest.TestCase):
                 del bad['solutions'][16]['acceptedAnswers']
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
+
+    def test_building_papers(self):
+        stored = {q['id']: q for q in dev.read('mobile/content/questions.json')['questions']}
+        assets = {a['path']: a for a in dev.read('mobile/content/assets.json')['images']}
+        papers = []
+        for path, count in zip(dev.BUILDING, (1, 6, 20, 20)):
+            rows, images = dev.build(path)
+            papers.append(rows)
+            self.assertEqual([q['number'] for q in rows], dev.NUMBERS)
+            self.assertEqual(len(images), count)
+            for image in images:
+                self.assertEqual(assets[image['path']], image)
+                self.assertTrue(image['lossless'])
+            for q in rows:
+                self.assertEqual(stored[q['id']], q)
+                self.assertEqual(q['answerPage'], 1)
+                self.assertEqual(len(q['options']), 4)
+                self.assertTrue(all(q['options']))
+                self.assertFalse(q['verification']['expertReviewed'])
+                self.assertEqual(len(q['choiceNotes']), 4)
+        plan, structure, local_plan, local_structure = papers
+        self.assertEqual(plan[13]['prompt'].count('(다)미터'), 1)
+        self.assertIn('0.75 × 2 × 126.7 × 400 × 500', structure[8]['options'][2])
+        for paper, number, value in [
+                (structure, 8, 4 * 0.5 * 4 - 3),
+                (structure, 15, 1.5 * 160000 / (300 * 400) * (1 - (100 / 200)**2)),
+                (structure, 19, 20 + 20 * 0.5 * 6),
+                (local_plan, 20, (18+2)*(8+2)),
+                (local_structure, 5, 3*40/2*3/4),
+                (local_structure, 7, 2.5*600/200000)]:
+            q = paper[number-1]
+            self.assertAlmostEqual(float(q['options'][q['answer']]), value)
+        bad = dev.read(dev.BUILDING[1])
+        bad['subjectName'] = '건죽구조'
+        with self.assertRaises(ValueError):
+            dev.validate(bad)

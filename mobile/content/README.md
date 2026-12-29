@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 건축계획·건축구조 80문항 (2026-12-29)
+
+2026년 국가직 가책형(4월 4일)과 지방직 D책형(6월 20일) 건축계획·건축구조를 각 20문항씩 수록했다. 앱 `mobile-cf75f2e82c068df9a734`은 7,074문항(공식 7,038개, 예제 36개), 이미지 992개다. 기존 6,994문항의 채점 원장을 보존했다.
+
+[국가직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)과 [지방직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)의 1쪽을 대조해 자체 해설 80개와 선지별 설명 320개를 추가했다. 국가직 `건죽구조_가.hwpx`는 본문 표제 건축구조와 책형으로 식별했다. 국가직 그림 7개와 지방직 원문 40개를 무손실로 옮겼다. 전문감수·현행 기준 전체 검토·실기기 확인은 남아 있다.
+
+원본과 추출 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-dev-2026.py --track building --check`로 그림을 복원하고 원본·정답·수록본을 대조한다. 이후 `npm run mobile:content`를 실행한다.
+
 ## 2023년 전산개발 80문항 (2026-12-29)
 
 앱 `mobile-3483a4eeab639ba6d0bd`에 [국가직 나책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285)과 [지방직 B책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322)의 컴퓨터일반·정보보호론 각 20문항을 추가했다. 전체 6,994문항(공식 6,958개, 예제 36개), 이미지 945개다. 기존 6,914개 문항의 채점 원장을 유지했다.
