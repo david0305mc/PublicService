@@ -111,5 +111,44 @@ class MobileCivilDesignHistoryTests(unittest.TestCase):
         self.assertEqual([a for a in assets if a['path'].startswith('images/national/2021/civil/')], self.images)
 
 
+class LocalCivilHistoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mechanics, cls.figures = module.build(module.LOCAL_MECHANICS)
+        cls.design, cls.diagrams = module.build(module.LOCAL_DESIGN)
+
+    def test_local_keys_and_identity(self):
+        for rows, answers in [(self.mechanics, '14412314223213323124'), (self.design, '24433231241214441342')]:
+            self.assertEqual(''.join(str(q['answer'] + 1) for q in rows), answers)
+            for n, q in enumerate(rows, 1):
+                self.assertEqual(q['id'], f"official-2021-local-{q['subjectId']}-{n:02}")
+                self.assertEqual((q['examId'], q['booklet'], q['examDate'], q['answerPublished']),
+                                 ('local-9-2021', 'A', '2021-06-05', '2021-06-11'))
+                self.assertEqual(len(q['choiceNotes']), 4)
+                self.assertFalse(q['verification']['expertReviewed'])
+
+    def test_influence_line_split_and_equations(self):
+        self.assertEqual((len(self.figures), len(self.diagrams)), (24, 5))
+        media = self.mechanics[2]['media']
+        self.assertEqual([m['optionIndex'] for m in media], [None, 0, 1, 2, 3])
+        self.assertEqual(len({m['path'] for m in media}), 5)
+        self.assertIn('ωL^(3))/(6EI)', self.mechanics[19]['prompt'])
+        self.assertIn('ωL^(4))/(8EI)', self.mechanics[19]['prompt'])
+        self.assertIn('sinθ≃tanθ', self.design[8]['prompt'])
+        self.assertEqual(self.design[8]['options'][1], '(1)/(12)(PeL^(2))/(EI)')
+
+    def test_local_calculations(self):
+        self.assertAlmostEqual(.6 / (1 + 2000 * 2000 / (200000 * 100)), .5)
+        self.assertEqual(math.hypot(250 - 130, 2 * 235 - 250 - 130), 150)
+        self.assertEqual(200 / (550 - 150), .5)
+        self.assertGreater(550 * .15, 200 * .4)
+        self.assertAlmostEqual(1/8 - (2/3)**4/8 - (2/3)**3/18, 163/1944)
+        self.assertAlmostEqual(.45 * ((400/300)**2 - 1) * 25/500 * 100, 1.75)
+        self.assertEqual(.85 * 1275 * 400 * (550 - 50) / 1e6, 216.75)
+        self.assertAlmostEqual(min(math.pi * 19**2/4 * 120, 170 * 19 * 10)/1000, 32.3)
+        self.assertAlmostEqual(.6 * 31.8 * 400 / 5, 1526.4)
+        self.assertEqual(3400 * 400 * (550 - 50) / 1e6, 680)
+
+
 if __name__ == '__main__':
     unittest.main()

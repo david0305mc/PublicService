@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 REVIEW = 'mobile/content/reviews/civil-national-2021-mechanics.json'
 DESIGN_REVIEW = 'mobile/content/reviews/civil-national-2021-design.json'
 
+LOCAL_MECHANICS = 'mobile/content/reviews/civil-local-2021-mechanics.json'
+LOCAL_DESIGN = 'mobile/content/reviews/civil-local-2021-design.json'
+REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN]
+
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding='utf8'))
@@ -29,6 +33,10 @@ def sha(data):
 def build(review_path=REVIEW):
     review = read(review_path)
     subject = review['subjectId']
+    exam = review['examType']
+    name = {'national': '국가직', 'local': '지방직'}[exam]
+    booklet = review['booklet']
+    assert booklet == {'national': '나', 'local': 'A'}[exam]
     for standard in review.get('standardClauseChecks', []):
         response = (ROOT / standard['responseFile']).read_bytes()
         assert sha(response) == standard['responseSha256']
@@ -45,8 +53,10 @@ def build(review_path=REVIEW):
         assert sha((ROOT / review[file]).read_bytes()) == review[digest], file
     with fitz.open(ROOT / review['answerFile']) as pdf:
         lines = pdf[review['answerPage'] - 1].get_text(sort=True).splitlines()
-        line, = [s for s in lines if re.search(re.escape(review['subjectName']) + r'\s+나\s+', s)]
-        assert list(map(int, re.split(r'\s+나\s+', line)[1].split())) == review['answers']
+        marker = 'Ⓐ' if booklet == 'A' else booklet
+        pattern = re.escape(review['subjectName']) + r'\s+' + marker + r'\s+'
+        answers, = [re.split(pattern, line)[1] for line in lines if re.search(pattern, line)]
+        assert list(map(int, answers.split())) == review['answers']
     staged = extract_hwp(ROOT / review['sourceFile'], ROOT)
     assert staged['questionCount'] == 20
     assert staged['issues'] == review.get('stagingIssues', ['option-boundary-review-required:15'])
@@ -90,7 +100,7 @@ def build(review_path=REVIEW):
                 cut = original
             width, height = cut.size
         digest = sha(data)
-        relative = f'images/national/2021/{subject}/' + digest + '.webp'
+        relative = f'images/{exam}/2021/{subject}/' + digest + '.webp'
         destination = ROOT / 'mobile/content' / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
@@ -109,9 +119,12 @@ def build(review_path=REVIEW):
             continue
         solution, = [s for s in review['solutions'] if s['number'] == number]
         media = []
-        if number == 15 and review.get('figure15'):
-            member = review['figure15']['sourceMember']
-            paths = [image_asset(member, crop) for crop in review['figure15']['regions']]
+        figure = review.get(f'figure{number}')
+        if figure:
+            member = figure['sourceMember']
+            assert not source['options']
+            assert [t['sourceMember'] for b in source['promptBlocks'] for t in b if t['type'] == 'image'] == [member]
+            paths = [image_asset(member, crop) for crop in figure['regions']]
             figures[member] = paths[0]
             source['options'] = [dict(number=i, blocks=[[dict(type='image', sourceMember=member, path=path)]]) for i, path in enumerate(paths[1:], 1)]
         table = next((t for t in review.get('tables', []) if t['number'] == number), None)
@@ -141,7 +154,7 @@ def build(review_path=REVIEW):
                                 figures[member] = image_asset(member)
                             token['path'] = figures[member]
                         label = '응용역학' if subject == 'mechanics' else review['subjectName']
-                        token['alt'] = f'2021 국가직 {label} {number}번 ' + ('원본 도면' if option is None else f'선지 {option + 1} 원본 도면')
+                        token['alt'] = f'2021 {name} {label} {number}번 ' + ('원본 도면' if option is None else f'선지 {option + 1} 원본 도면')
                         media.append(dict(path=token['path'], alt=token['alt'], target=target, optionIndex=option, afterParagraph=index))
                     elif token['type'] == 'table':
                         pass
@@ -180,13 +193,13 @@ def build(review_path=REVIEW):
                         symbols=solution.get('symbols', '기호와 길이·힘·응력의 단위는 원문 및 풀이의 표기를 따른다.'), memory=solution.get('memory', solution['formula']),
                         mistake=solution.get('mistake', '그림의 지점 조건과 치수, 요구한 물리량 및 단위를 함께 확인한다.'),
                         expertReviewed=False, currentStandardReviewed=False, steps=solution.get('steps', [solution['summary']]), references=solution.get('references', []))
-        records.append(dict(id=f'official-2021-national-{subject}-{number:02}', subjectId=subject, kind='official',
+        records.append(dict(id=f'official-2021-{exam}-{subject}-{number:02}', subjectId=subject, kind='official',
                             unit=solution['unit'], prompt=prompt, options=options, content=dict(prompt=prompt_blocks, options=option_blocks), media=media,
                             text=prompt + '\n' + '\n'.join(m + o for m, o in zip('①②③④', options)), answer=answer - 1,
                             explanation=solution['summary'], choiceNotes=solution['choiceNotes'], solution=solution,
                             explanationSource='공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전', source='인사혁신처',
-                            year=2021, number=number, booklet='나', examDate=review['examDate'], examType='national',
-                            examName='국가직 9급', examId='national-9-2021', answerPublished=review['answerPublished'],
+                            year=2021, number=number, booklet=booklet, examDate=review['examDate'], examType=exam,
+                            examName=f'{name} 9급', examId=f'{exam}-9-2021', answerPublished=review['answerPublished'],
                             sourceUrl=review['sourceUrl'], answerSourceUrl=review['answerSourceUrl'],
                             sourceSha256=review['sourceSha256'], answerSha256=review['answerSha256'],
                             original=dict(file=review['sourceFile'], sha256=review['sourceSha256'], format='hwp'),
@@ -201,15 +214,15 @@ def build(review_path=REVIEW):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    parser.add_argument('--review', choices=[REVIEW, DESIGN_REVIEW])
+    parser.add_argument('--review', choices=REVIEWS)
     args = parser.parse_args()
-    reviews = [args.review] if args.review else [REVIEW, DESIGN_REVIEW]
+    reviews = [args.review] if args.review else REVIEWS
     built = [build(path) for path in reviews]
     records = [q for rows, _ in built for q in rows]
     assets = [a for _, images in built for a in images]
-    subjects = [read(path)['subjectId'] for path in reviews]
-    for path, field, incoming, prefixes in [('mobile/content/questions.json', 'questions', records, tuple(f'official-2021-national-{s}-' for s in subjects)),
-                                            ('mobile/content/assets.json', 'images', assets, tuple(f'images/national/2021/{s}/' for s in subjects))]:
+    subjects = [(r['examType'], r['subjectId']) for r in map(read, reviews)]
+    for path, field, incoming, prefixes in [('mobile/content/questions.json', 'questions', records, tuple(f'official-2021-{exam}-{s}-' for exam, s in subjects)),
+                                            ('mobile/content/assets.json', 'images', assets, tuple(f'images/{exam}/2021/{s}/' for exam, s in subjects))]:
         document = read(path)
         key = 'id' if field == 'questions' else 'path'
         prior = [r for r in document[field] if r[key].startswith(prefixes)]
@@ -220,7 +233,7 @@ def main():
             assert all(by_key.get(r[key]) == r for r in prior), 'Existing records may not be overwritten silently'
             document[field] = [r for r in document[field] if not r[key].startswith(prefixes)] + incoming
             (ROOT / path).write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    print('App-only 2021 national civil history:', len(records), 'questions,', len(assets), 'images; pending preserved in reviews')
+    print('App-only 2021 civil history:', len(records), 'questions,', len(assets), 'images; pending preserved in reviews')
 
 
 if __name__ == '__main__':
