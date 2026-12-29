@@ -1,5 +1,19 @@
 # 앱 전용 콘텐츠
 
+## 2020년 일반토목 80문항 (2026-12-29)
+
+앱 `mobile-486d74ee7e1acd924125`에 2020년 국가직 가책형과 지방직 B책형의 응용역학개론·토목설계를 각 20문항씩 추가했다. 네 시험지 80/80문항과 선지 해설 320개, 무손실 도면 62개(704,146 B)를 반영했다. 전체 6,433문항(공식 6,397개와 예제 36개), 일반토목 전문문항 559개, 이미지 557개(8,277,122 B)다. 기존 6,353문항의 채점 원장과 문항 ID는 유지했다.
+
+[국가직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782)은 7월 11일 시행·7월 20일 공고, [지방직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765)은 6월 13일 시행·6월 22일 공고다. HWP 4개, PDF 12쪽 및 정답표의 가·B 행을 대조했다. 지방직은 과목명이 B·D 두 행에 걸쳐 있어 위쪽 B행의 좌표를 확인한다. D책형과 교육청 중복본은 추가하지 않았다.
+
+국가직 응용역학 10번의 EI 분모, 토목설계 8번의 200/fy, 지방직 응용역학 8번의 ΔT와 토목설계 16번의 배근량/소요량을 원본에 맞춰 표시했다. 지방직 토목설계 13번은 도면의 핵 밖 편심을 기준으로, 16번은 추가 보정 없는 기본정착길이를 기준으로 해설했다. 문제에서 지정한 2016년판과 출제일 이전 개정판을 구분해 KDS 조항과 응답 해시를 검토 원장에 기록했다. 긴 수식은 앱에서 좌우로 밀어 볼 수 있다.
+
+검토 원장은 `mobile/content/reviews/civil-{national,local}-2020-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 기본 대상은 2020~2021년 원장 8개, 문항 159개, 도면 118개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
+
+Node 150개·Python 423개·Flutter 166개 테스트, 정적 분석, JavaScript 112파일 구문 검사와 웹 고정 4,291파일 검사를 통과했다. 80개 답안과 즐겨찾기·이어 풀기 복원, 360px 화면의 도면과 긴 수식 스크롤을 확인했다. 전문감수·현행 기준 전체 검토·실기기 검증은 남아 있다. APK/AAB·Play·후원·웹 변경은 없다.
+
+다음은 2019년 국가직·지방직 일반토목 80문항이다. 2021년 국가직 응용역학 7번, 2024년 공인중개사 중개사법 33번과 제37회 2차 2교시 24번은 계속 보류한다.
+
 ## 2021년 지방직 일반토목 40문항 (2026-12-29)
 
 2026-12-29 앱 `mobile-63e5e4b9dd7da482be80`에 2021년 지방직 A책형 응용역학개론 20문항과 토목설계 20문항을 추가했다. 전체 6,353문항(공식 6,317개, 예제 36개), 이미지 495개(7,572,976 B)다. 일반토목 전문문항은 479개로, 2021년 지방직 40/40과 국가직 39/40이 포함된다. 기존 6,313문항과 채점 원장은 그대로 유지했다.
@@ -8,7 +22,7 @@
 
 응용역학 3번의 보 그림과 영향선 네 개는 원본의 같은 가로 범위를 유지해 분리했다. 신규 도면 29개(285,438 B)의 무손실 픽셀을 확인했다. 원본 수식 스크립트를 보존하면서 ω, 곱셈 문자 경계, 근사 기호와 분모 범위를 대조했다. 360px 화면의 도면·수식 표시와 지방직 40문항의 채점·백업 복원 및 국가직 이어 풀기 분리를 시험했다.
 
-재생성은 `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content` 순서로 실행한다. 기본 대상은 2021년 국가직·지방직 검토 원장 4개(79문항, 도면 56개)다. 동일한 원본과 `data/staging/mobile-civil-2021-design/standards/` 응답 캐시가 필요하다. 가져오기 스크립트의 `--check`와 `npm run mobile:content:check`로 결과를 대조한다.
+재생성은 `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content` 순서로 실행한다. 당시 기본 대상은 2021년 국가직·지방직 검토 원장 4개(79문항, 도면 56개)다. 동일한 원본과 `data/staging/mobile-civil-2021-design/standards/` 응답 캐시가 필요하다. 가져오기 스크립트의 `--check`와 `npm run mobile:content:check`로 결과를 대조한다.
 
 Node 150개, Python 420개, Flutter 164개 테스트와 정적 분석, JavaScript 112파일 구문 검사, 앱 콘텐츠 재생성 대조 및 웹 고정 4,291파일 검사를 통과했다. 전문감수와 현행 기준 전체 대조, 실기기 검증은 남아 있다. 웹·APK/AAB·Play·후원 설정은 변경하지 않았다.
 

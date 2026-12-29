@@ -1117,12 +1117,16 @@ class PaperHtml extends StatelessWidget {
         tagsToExtend: {'math'},
         builder: (extension) => Semantics(
           label: extension.attributes['aria-label'],
-          child: Math.tex(
-            extension.attributes['data-tex'] ?? '',
-            mathStyle: MathStyle.text,
-            textStyle: const TextStyle(fontSize: 17),
-            onErrorFallback: (_) =>
-                Text(extension.attributes['aria-label'] ?? '수식 표시 오류'),
+          // Keep long inline formulas readable without shrinking the symbols.
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Math.tex(
+              extension.attributes['data-tex'] ?? '',
+              mathStyle: MathStyle.text,
+              textStyle: const TextStyle(fontSize: 17),
+              onErrorFallback: (_) =>
+                  Text(extension.attributes['aria-label'] ?? '수식 표시 오류'),
+            ),
           ),
         ),
       ),

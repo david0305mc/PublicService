@@ -150,5 +150,42 @@ class LocalCivilHistoryTests(unittest.TestCase):
         self.assertEqual(3400 * 400 * (550 - 50) / 1e6, 680)
 
 
+class Civil2020Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.papers = [module.build(path) for path in module.REVIEWS_2020]
+
+    def test_booklets_and_all_four_keys(self):
+        keys = ['42343213221213433144', '42132423421231323421', '43411223221422133213', '12421124412233242143']
+        for i, (rows, images) in enumerate(self.papers):
+            self.assertEqual(''.join(str(q['answer'] + 1) for q in rows), keys[i])
+            self.assertEqual(len(images), [18, 7, 19, 18][i])
+            for n, q in enumerate(rows, 1):
+                self.assertEqual(q['booklet'], '가' if i < 2 else 'B')
+                self.assertEqual(q['examId'], 'national-9-2020' if i < 2 else 'local-9-2020')
+                self.assertEqual(q['number'], n)
+                self.assertEqual(len(q['choiceNotes']), 4)
+                self.assertFalse(q['verification']['expertReviewed'])
+
+    def test_formula_transcription_and_image_options(self):
+        nm, nd, lm, ld = [rows for rows, _ in self.papers]
+        self.assertIn('(M)/(EI)', nm[9]['options'][1])
+        self.assertIn('≤', nd[0]['options'][3])
+        self.assertIn('(200)/(f_(y))', nd[7]['options'][2])
+        self.assertEqual(lm[7]['prompt'].count('ΔT'), 2)
+        self.assertIn('(배근 철근량)/(소요 철근량)', ld[15]['prompt'])
+        self.assertEqual([m['optionIndex'] for m in ld[11]['media']], [None, 0, 1, 2, 3])
+
+    def test_calculations_at_exam_dates(self):
+        self.assertEqual(84 * 3/7 / 2, 18)
+        self.assertAlmostEqual((60/100000 + 40/40000) * 2000, 3.2)
+        self.assertEqual(min(320-2*25, 320-3*25+2*80**2/(4*100))*10, 2700)
+        self.assertEqual(3200 / 16 * (.43 + 350 / 700), 186)
+        self.assertEqual(27 * (4/6) / (4/6 + 3/9) / 2, 9)
+        self.assertAlmostEqual(360 * (5/6)**2, 250)
+        self.assertAlmostEqual(1.3 * .6 * 25 * 500 / 5, 1950)
+        self.assertEqual(.75 * 6 / 12 * (400**2)**2 / 1600 / 1e6, 6)
+
+
 if __name__ == '__main__':
     unittest.main()
