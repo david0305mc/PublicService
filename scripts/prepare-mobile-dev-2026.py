@@ -69,7 +69,9 @@ CADASTRAL_COMPUTING = ['mobile/content/reviews/cadastralcomputing-2026-local-cad
 CADASTRAL_SURVEY = ['mobile/content/reviews/cadastralsurvey-2026-local-cadastralsurvey.json']
 COUNSELING = ['mobile/content/reviews/counseling-2026-national-counseling.json']
 STATISTICS = ['mobile/content/reviews/statisticsintro-2026-national-statisticsintro.json']
+COMMUNICATIONS = ['mobile/content/reviews/communications-2026-local-communications.json']
 TRACKS = {
+    'communications': COMMUNICATIONS,
     'statisticsintro': STATISTICS,
     'counseling': COUNSELING,
     'cadastralsurvey': CADASTRAL_SURVEY,
@@ -115,7 +117,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -306,6 +308,12 @@ def validate(r):
                 if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != solution['reference']:
                     raise ValueError('공중보건 고시·별표 불일치')
                 verified(annex['rawFile'], annex['sha256'])
+    if subject == 'communications':
+        if exam != 'local' or r['answerPage'] != 3:
+            raise ValueError('통신이론 지방직 정답표 불일치')
+        for item in r['solutions']:
+            if re.search(r'[\ue000-\uf8ff]', item['indexPrompt'] + ''.join(item['indexOptions'])):
+                raise ValueError('통신이론 수식 검색어 확인 필요')
     if subject == 'cadastralsurvey':
         if exam != 'local' or r['answerPage'] != 3:
             raise ValueError('지적측량 지방직 정답표 불일치')
@@ -1072,6 +1080,7 @@ def main(check, year, track='dev'):
         'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
         'cadastralsurvey': (('cadastralsurvey',), '지적'),
+        'communications': (('communications',), '통신기술'),
         'cadastralcomputing': (('cadastralcomputing',), '지적'),
         'communitynursing': (('communitynursing',), '간호'),
         'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
@@ -1100,6 +1109,8 @@ def main(check, year, track='dev'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
             if track in ('cadastralcomputing', 'cadastralsurvey'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'cadastralcomputing', 'cadastralsurvey'])
+            if track == 'communications':
+                entry.update(source='local', subjectIds=['korean', 'english', 'history', 'communications', 'electronics'])
             if track == 'counseling':
                 entry.update(source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'])
             if track == 'laborintro':

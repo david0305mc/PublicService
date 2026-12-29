@@ -367,6 +367,21 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(-2*(int(answer(19)[:-1])-2), -4)
         self.assertEqual(answer(20), f'{1.5*4+0.5*6:g}%감소')
 
+    def test_communications(self):
+        rows, = self.check_papers(dev.COMMUNICATIONS, (20,), (None, 3))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '31224221314344331112')
+        review = dev.read(dev.COMMUNICATIONS[0])
+        with dev.fitz.open(ROOT / review['sourceFile']) as doc:
+            for region in review['regions']:
+                rect = dev.fitz.Rect(*(v/review['pdfRenderScale'] for v in region['pixels']))
+                text = doc[region['page']-1].get_text(clip=rect)
+                self.assertTrue(text.startswith(str(region['number'])+'.'))
+                self.assertEqual([x for x in text if x in '①②③④'], list('①②③④'))
+        selected = lambda n: rows[n-1]['options'][rows[n-1]['answer']]
+        self.assertAlmostEqual(float(selected(1)), .3*.4/.6)
+        self.assertEqual(int(selected(13)), 100*7/(18+7))
+        self.assertEqual(selected(18), '½[δ(f−f_c−f_m)＋δ(f＋f_c＋f_m)]')
+
     def test_cadastral_survey(self):
         local, = self.check_papers(dev.CADASTRAL_SURVEY, (20,), (None, 3))
         self.assertEqual(''.join(str(q['answer']+1) for q in local), '22141343114424424332')

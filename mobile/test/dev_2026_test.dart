@@ -22,6 +22,7 @@ void main() {
     (2026, 'safety-9'),
     (2026, 'electronics-9'),
     (2026, 'environment-9'),
+    (2026, 'communications-9'),
     (2026, 'cadastral-9'),
     (2026, 'nursing-8'),
     (2026, 'health-9'),
@@ -49,6 +50,7 @@ void main() {
       'corrections-9' => ['corrections'],
       'election-9' => ['election'],
       'statistics-9' => ['economicsintro', 'statisticsintro'],
+      'communications-9' => ['communications', 'electronics'],
       'cadastral-9' => ['cadastralcomputing', 'cadastralsurvey'],
       'nursing-8' => ['nursing', 'communitynursing'],
       'health-9' => ['publichealth', 'health'],
@@ -69,7 +71,7 @@ void main() {
       'landscape-9' || 'wireless-9' => ['national'],
       'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
-      'librarian-9' || 'nursing-8' || 'health-9' || 'cadastral-9' => ['local'],
+      'librarian-9' || 'nursing-8' || 'health-9' || 'cadastral-9' || 'communications-9' => ['local'],
       _ => ['national', 'local'],
     };
     test('$year $track papers restore all graded answers', () async {
@@ -286,6 +288,8 @@ void main() {
       'local-cadastralcomputing-18',
       'local-cadastralsurvey-12',
       'local-cadastralsurvey-15',
+      'local-communications-02',
+      'local-communications-18',
       'local-nursing-12',
       'local-nursing-17',
       'local-accounting-13',

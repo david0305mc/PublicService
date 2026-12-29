@@ -564340,6 +564340,2278 @@
       },
       "publishReady": true,
       "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-01",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "조건부확률",
+      "prompt": "서로 독립이 아닌 두 사건 A, B와 관계된 확률이 P(A)=0.6, P(B)=0.4, P(A∣B)=0.3일 때, P(B∣A)는?",
+      "options": [
+        "0.072",
+        "0.12",
+        "0.2",
+        "0.24"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/bf3350220b6c43f90104576ce9705f5dba2cf9d3a2dd6b61790b40a2bea1c799.webp",
+              "alt": "2026 지방직 통신이론 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.072"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.24"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/bf3350220b6c43f90104576ce9705f5dba2cf9d3a2dd6b61790b40a2bea1c799.webp",
+          "alt": "2026 지방직 통신이론 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "서로 독립이 아닌 두 사건 A, B와 관계된 확률이 P(A)=0.6, P(B)=0.4, P(A∣B)=0.3일 때, P(B∣A)는?\n①0.072\n②0.12\n③0.2\n④0.24",
+      "answer": 2,
+      "explanation": "두 사건이 독립이라는 가정을 쓸 수 없다. 먼저 P(A∩B)＝P(A∣B)P(B)＝0.3×0.4＝0.12를 구한다.",
+      "choiceNotes": [
+        "0.12에 0.6을 곱한 값이다. 조건으로 주어진 사건의 확률로 나누어야 한다.",
+        "0.12는 두 사건이 동시에 일어날 확률이다.",
+        "A가 일어난 경우로 범위를 좁히면 0.12/0.6＝0.2다.",
+        "0.6×0.4는 독립이라고 가정할 때의 교집합 확률이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-02",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "푸리에 변환",
+      "prompt": "푸리에 변환 관계식으로 옳지 않은 것은? (단, F[ ]는 푸리에 변환, δ(t)는 단위 임펄스 함수, u(t)는 단위 계단 함수, a, b는 상수, ∗는 컨벌루션 연산, X(f)=F[x(t)])",
+      "options": [
+        "F[δ(t)]=∞",
+        "F[ax₁(t)+bx₂(t)]=aX₁(f)+bX₂(f)",
+        "F[x₁(t)∗x₂(t)]=X₁(f)X₂(f)",
+        "F[u(t)]=1/(j2πf)＋(1/2)δ(f)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/1947b938eb6d3b2128e20cac448e765c8a4227aab1126398971ada9c9ed9ea8e.webp",
+              "alt": "2026 지방직 통신이론 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "F[δ(t)]=∞"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "F[ax₁(t)+bx₂(t)]=aX₁(f)+bX₂(f)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "F[x₁(t)∗x₂(t)]=X₁(f)X₂(f)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "F[u(t)]=1/(j2πf)＋(1/2)δ(f)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/1947b938eb6d3b2128e20cac448e765c8a4227aab1126398971ada9c9ed9ea8e.webp",
+          "alt": "2026 지방직 통신이론 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "푸리에 변환 관계식으로 옳지 않은 것은? (단, F[ ]는 푸리에 변환, δ(t)는 단위 임펄스 함수, u(t)는 단위 계단 함수, a, b는 상수, ∗는 컨벌루션 연산, X(f)=F[x(t)])\n①F[δ(t)]=∞\n②F[ax₁(t)+bx₂(t)]=aX₁(f)+bX₂(f)\n③F[x₁(t)∗x₂(t)]=X₁(f)X₂(f)\n④F[u(t)]=1/(j2πf)＋(1/2)δ(f)",
+      "answer": 0,
+      "explanation": "단위 임펄스를 변환 적분에 넣으면 원점의 복소지수 값만 남는다. 모든 주파수에서 그 값은 1이다.",
+      "choiceNotes": [
+        "시간영역 임펄스의 집중된 모양과 변환 결과를 혼동했다. 변환값은 무한대가 될 수 없다.",
+        "선형성에 따라 각각의 변환에 같은 상수를 곱해 더한다.",
+        "시간영역 컨벌루션은 주파수영역에서 두 스펙트럼의 곱에 대응한다.",
+        "주파수를 Hz로 쓸 때 단위 계단의 변환은 1/(j2πf)의 주값과 원점 임펄스의 절반을 합한 것이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-03",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "라인코드",
+      "prompt": "비트 구간의 중간에서 펄스의 극성이 반전되는 라인코드는?",
+      "options": [
+        "쌍극성(bipolar) RZ",
+        "맨체스터",
+        "단극성(unipolar) RZ",
+        "극성(polar) NRZ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/a27eae62bd15d9d3b01d7affe90baac98725557a48a79fb0cc9b0159a0e31865.webp",
+              "alt": "2026 지방직 통신이론 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "쌍극성(bipolar) RZ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "맨체스터"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "단극성(unipolar) RZ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "극성(polar) NRZ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/a27eae62bd15d9d3b01d7affe90baac98725557a48a79fb0cc9b0159a0e31865.webp",
+          "alt": "2026 지방직 통신이론 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "비트 구간의 중간에서 펄스의 극성이 반전되는 라인코드는?\n①쌍극성(bipolar) RZ\n②맨체스터\n③단극성(unipolar) RZ\n④극성(polar) NRZ",
+      "answer": 1,
+      "explanation": "비트의 앞 절반과 뒤 절반에 서로 반대 극성을 배치하면 모든 비트의 중앙에 전이가 생긴다.",
+      "choiceNotes": [
+        "양극성 RZ는 1이 나올 때 극성을 번갈아 쓰고 비트 안에서 영으로 복귀한다.",
+        "맨체스터 부호는 각 비트 중앙에 반대 극성으로 바뀌는 전이를 둔다.",
+        "단극성 RZ는 한 극성과 영만 사용하므로 반대 극성으로 전환되지 않는다.",
+        "극성 NRZ는 비트 동안 레벨을 유지하며 매 비트 중간의 전이를 요구하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-04",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "직교주파수분할다중화",
+      "prompt": "OFDM 방식에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "IDFT 연산으로 변조기를 구현할 수 있다.",
+        "단일 반송파를 사용하는 변조 방식보다 전송 신호의 PAPR(peak to average power ratio)이 낮다.",
+        "입력 데이터열을 다수의 저속 데이터열로 분할하여, 서로 다른 부반송파(subcarrier)에 실어 전송한다.",
+        "각 부반송파 간의 직교성을 이용해 스펙트럼을 중첩시켜 주파수를 효율적으로 사용한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/655dd24bff77ccf64b2ae52102bb2cbb6022ec857313560a8d964ae0bc57a220.webp",
+              "alt": "2026 지방직 통신이론 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "IDFT 연산으로 변조기를 구현할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "단일 반송파를 사용하는 변조 방식보다 전송 신호의 PAPR(peak to average power ratio)이 낮다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "입력 데이터열을 다수의 저속 데이터열로 분할하여, 서로 다른 부반송파(subcarrier)에 실어 전송한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "각 부반송파 간의 직교성을 이용해 스펙트럼을 중첩시켜 주파수를 효율적으로 사용한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/655dd24bff77ccf64b2ae52102bb2cbb6022ec857313560a8d964ae0bc57a220.webp",
+          "alt": "2026 지방직 통신이론 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "OFDM 방식에 대한 설명으로 옳지 않은 것은?\n①IDFT 연산으로 변조기를 구현할 수 있다.\n②단일 반송파를 사용하는 변조 방식보다 전송 신호의 PAPR(peak to average power ratio)이 낮다.\n③입력 데이터열을 다수의 저속 데이터열로 분할하여, 서로 다른 부반송파(subcarrier)에 실어 전송한다.\n④각 부반송파 간의 직교성을 이용해 스펙트럼을 중첩시켜 주파수를 효율적으로 사용한다.",
+      "answer": 1,
+      "explanation": "OFDM은 여러 직교 부반송파의 합으로 신호를 만든다. 많은 성분이 같은 위상으로 더해지는 순간에 첨두전력이 커질 수 있다.",
+      "choiceNotes": [
+        "각 부반송파의 심벌을 역이산푸리에변환하면 시간영역 송신 신호가 나온다.",
+        "단일 반송파보다 PAPR이 낮다고 한 부분이 틀렸다. 높은 PAPR은 OFDM 전력증폭기 설계의 부담이다.",
+        "직렬 입력을 병렬 저속 데이터로 나누어 부반송파에 실어 보낸다.",
+        "심벌 구간에서 직교하도록 하여 스펙트럼이 겹쳐도 성분을 분리할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-05",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "대역확산",
+      "prompt": "메시지 신호와 PN(pseudo noise) 신호를 곱하여 대역을 확산시키는 방식은?",
+      "options": [
+        "주파수 도약(frequency hopping)",
+        "시간 도약(time hopping)",
+        "시분할 다중화(time division multiplexing)",
+        "직접 부호열(direct sequence)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/9295e2035f637d3dffbc766810d8780bba19fca8262afab890b5db86c3d90f5f.webp",
+              "alt": "2026 지방직 통신이론 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "주파수 도약(frequency hopping)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "시간 도약(time hopping)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "시분할 다중화(time division multiplexing)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "직접 부호열(direct sequence)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/9295e2035f637d3dffbc766810d8780bba19fca8262afab890b5db86c3d90f5f.webp",
+          "alt": "2026 지방직 통신이론 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "메시지 신호와 PN(pseudo noise) 신호를 곱하여 대역을 확산시키는 방식은?\n①주파수 도약(frequency hopping)\n②시간 도약(time hopping)\n③시분할 다중화(time division multiplexing)\n④직접 부호열(direct sequence)",
+      "answer": 3,
+      "explanation": "데이터보다 빠른 칩 열을 곱하면 원래 좁은 대역에 있던 신호의 스펙트럼이 넓어진다.",
+      "choiceNotes": [
+        "주파수 도약은 정해진 순서에 따라 반송파 주파수를 바꾼다.",
+        "시간 도약은 전송하는 시간 위치를 바꾼다.",
+        "시분할 다중화는 여러 신호가 서로 다른 시간 구간을 나누어 쓴다.",
+        "직접 부호열 방식은 메시지에 PN 신호를 곱해 대역을 확산한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-06",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "랜덤변수의 선형변환",
+      "prompt": "랜덤변수 X는 평균 m_X, 분산 σ_X²인 정규분포를 따른다. 랜덤변수 Y=2X＋1이라고 할 때, 옳지 않은 것은?",
+      "options": [
+        "Y의 평균은 2m_X＋1이다.",
+        "Y의 분산은 2σ_X²이다.",
+        "Y는 정규분포를 따른다.",
+        "X와 Y의 상관계수는 ρ_XY=1이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/9442469ab004feffcca22205b8b7225b3361a05f03bf43052a67190daf46c276.webp",
+              "alt": "2026 지방직 통신이론 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Y의 평균은 2m_X＋1이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Y의 분산은 2σ_X²이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Y는 정규분포를 따른다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "X와 Y의 상관계수는 ρ_XY=1이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/9442469ab004feffcca22205b8b7225b3361a05f03bf43052a67190daf46c276.webp",
+          "alt": "2026 지방직 통신이론 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "랜덤변수 X는 평균 m_X, 분산 σ_X²인 정규분포를 따른다. 랜덤변수 Y=2X＋1이라고 할 때, 옳지 않은 것은?\n①Y의 평균은 2m_X＋1이다.\n②Y의 분산은 2σ_X²이다.\n③Y는 정규분포를 따른다.\n④X와 Y의 상관계수는 ρ_XY=1이다.",
+      "answer": 1,
+      "explanation": "Y＝2X＋1에서 평균의 이동과 편차의 확대를 분리한다. 평균에서 떨어진 거리가 두 배가 되면 편차의 제곱은 네 배가 된다.",
+      "choiceNotes": [
+        "기댓값의 선형성으로 E(Y)＝2E(X)＋1이다.",
+        "분산에 곱해지는 값은 2²＝4다. 더한 상수 1은 분산에 영향을 주지 않는다.",
+        "정규변수에 0이 아닌 상수를 곱하고 상수를 더해도 정규분포다.",
+        "Y가 X의 기울기 양수인 직선 위에 있으므로 상관계수는 1이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-07",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "신호의 대칭성과 전력",
+      "prompt": "모든 시간 t에 대하여 다음 조건을 만족하는 신호 x(t)에 대한 설명으로 옳지 않은 것은? (단, x(t)=0인 신호는 제외한다) ○ x(t＋T)=x(t), T는 유한 시간 상수 ○ x(t)=−x(−t)",
+      "options": [
+        "주기신호이다.",
+        "우함수 신호이다.",
+        "전력신호이다.",
+        "신호의 전체 에너지는 무한대이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/2f4a73ad5c7a94d180544bfbdfa6e3e34f05fb97c560b0b4f44a285abf28418c.webp",
+              "alt": "2026 지방직 통신이론 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "주기신호이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "우함수 신호이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "전력신호이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "신호의 전체 에너지는 무한대이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/2f4a73ad5c7a94d180544bfbdfa6e3e34f05fb97c560b0b4f44a285abf28418c.webp",
+          "alt": "2026 지방직 통신이론 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "모든 시간 t에 대하여 다음 조건을 만족하는 신호 x(t)에 대한 설명으로 옳지 않은 것은? (단, x(t)=0인 신호는 제외한다) ○ x(t＋T)=x(t), T는 유한 시간 상수 ○ x(t)=−x(−t)\n①주기신호이다.\n②우함수 신호이다.\n③전력신호이다.\n④신호의 전체 에너지는 무한대이다.",
+      "answer": 1,
+      "explanation": "첫 식은 주기성을, 둘째 식은 원점에 대한 홀대칭을 나타낸다. 통상 한 주기 에너지가 유한하고 양수인 신호를 전제로 한다.",
+      "choiceNotes": [
+        "T만큼 이동하면 같은 신호가 반복되므로 주기신호다.",
+        "x(−t)＝−x(t)는 기함수의 조건이다. 우함수라면 부호가 그대로여야 한다.",
+        "한 주기 에너지를 주기로 나눈 유한한 양의 평균전력을 가진다.",
+        "각 주기의 에너지가 무한히 반복되어 전체 에너지는 발산한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-08",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "다중안테나 통신",
+      "prompt": "MIMO 시스템에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "OFDM 기술과 혼용하여 사용하지 않는다.",
+        "공간 다이버시티를 통해 전송의 신뢰성을 향상시킬 수 있다.",
+        "빔 형성(beam forming)으로 수신 신호 이득을 증가시킬 수 있다.",
+        "신호대잡음비(SNR)가 높은 채널 환경에서, 공간 다중화를 통해 전송속도를 높일 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/62759a3445050d7fc1b8278e35eaceda39e3edc31a185f2fbb563b8d3f03e0ce.webp",
+              "alt": "2026 지방직 통신이론 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "OFDM 기술과 혼용하여 사용하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "공간 다이버시티를 통해 전송의 신뢰성을 향상시킬 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "빔 형성(beam forming)으로 수신 신호 이득을 증가시킬 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "신호대잡음비(SNR)가 높은 채널 환경에서, 공간 다중화를 통해 전송속도를 높일 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/62759a3445050d7fc1b8278e35eaceda39e3edc31a185f2fbb563b8d3f03e0ce.webp",
+          "alt": "2026 지방직 통신이론 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "MIMO 시스템에 대한 설명으로 옳지 않은 것은?\n①OFDM 기술과 혼용하여 사용하지 않는다.\n②공간 다이버시티를 통해 전송의 신뢰성을 향상시킬 수 있다.\n③빔 형성(beam forming)으로 수신 신호 이득을 증가시킬 수 있다.\n④신호대잡음비(SNR)가 높은 채널 환경에서, 공간 다중화를 통해 전송속도를 높일 수 있다.",
+      "answer": 0,
+      "explanation": "MIMO는 공간 차원을 활용하고 OFDM은 주파수 차원을 나누므로 두 기법을 결합할 수 있다.",
+      "choiceNotes": [
+        "MIMO-OFDM은 각 부반송파에 다중안테나 처리를 적용하는 대표적인 결합 방식이다.",
+        "서로 다른 경로로 같은 정보를 전달하면 모든 경로가 동시에 약해질 위험을 줄인다.",
+        "안테나별 위상과 크기를 조절해 수신 방향에서 신호가 강하게 더해지도록 한다.",
+        "공간적으로 분리 가능한 경로와 충분한 SNR이 있으면 독립 데이터 열을 동시에 보낼 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": [
+        {
+          "url": "https://www.mathworks.com/help/phased/ug/beamforming-for-mimo-ofdm-systems.html",
+          "label": "검토 근거"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-local-communications-09",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "잡음 채널의 용량",
+      "prompt": "대역 제한 AWGN 채널의 채널용량 C=B×log₂(1＋S/N)의 설명으로 옳지 않은 것은?",
+      "options": [
+        "B는 채널의 대역폭으로 단위는 [Hz]이다.",
+        "S는 신호의 평균 전력으로 단위는 [W]이다.",
+        "N은 잡음의 전력밀도 스펙트럼으로 단위는 [W/Hz]이다.",
+        "C는 주어진 채널을 통해 오류 없이 정보를 전송할 수 있는 최대 전송율로 단위는 [bps]이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/50a8a3cbd1895ca637b3d4f8953bcde16c337c2c52787758a819002bb9e6a8a3.webp",
+              "alt": "2026 지방직 통신이론 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "B는 채널의 대역폭으로 단위는 [Hz]이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "S는 신호의 평균 전력으로 단위는 [W]이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "N은 잡음의 전력밀도 스펙트럼으로 단위는 [W/Hz]이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C는 주어진 채널을 통해 오류 없이 정보를 전송할 수 있는 최대 전송율로 단위는 [bps]이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/50a8a3cbd1895ca637b3d4f8953bcde16c337c2c52787758a819002bb9e6a8a3.webp",
+          "alt": "2026 지방직 통신이론 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "대역 제한 AWGN 채널의 채널용량 C=B×log₂(1＋S/N)의 설명으로 옳지 않은 것은?\n①B는 채널의 대역폭으로 단위는 [Hz]이다.\n②S는 신호의 평균 전력으로 단위는 [W]이다.\n③N은 잡음의 전력밀도 스펙트럼으로 단위는 [W/Hz]이다.\n④C는 주어진 채널을 통해 오류 없이 정보를 전송할 수 있는 최대 전송율로 단위는 [bps]이다.",
+      "answer": 2,
+      "explanation": "로그 안의 S/N은 단위가 없는 전력비다. 신호전력과 같은 단위를 갖도록 잡음전력밀도를 해당 대역에서 적분해야 한다.",
+      "choiceNotes": [
+        "B는 이용 가능한 주파수 대역의 폭으로 Hz를 쓴다.",
+        "S는 신호의 평균전력으로 W를 쓴다.",
+        "N은 채널 대역 내 총 잡음전력으로 단위는 W다. W/Hz는 전력 스펙트럼 밀도의 단위다.",
+        "용량은 충분한 부호화를 통해 오류확률을 임의로 작게 할 수 있는 전송률의 상한으로 초당 비트 수로 표시한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-10",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "다진 직교진폭변조",
+      "prompt": "M진 QAM 방식에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "M이 증가할수록 비트 오율이 감소한다.",
+        "진폭과 위상을 변화시켜 변조를 수행한다.",
+        "그레이 코드를 이용하여 비트 오율을 줄일 수 있다.",
+        "직교위상 반송파 cos(2πf_c t)와 −sin(2πf_c t)를 이용하여 QAM 신호를 생성할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/2f28b64d9601be90f919322530a70701b7cb158f6f7f8ffd95335c59ed287cd1.webp",
+              "alt": "2026 지방직 통신이론 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "M이 증가할수록 비트 오율이 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "진폭과 위상을 변화시켜 변조를 수행한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "그레이 코드를 이용하여 비트 오율을 줄일 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "직교위상 반송파 cos(2πf_c t)와 −sin(2πf_c t)를 이용하여 QAM 신호를 생성할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/2f28b64d9601be90f919322530a70701b7cb158f6f7f8ffd95335c59ed287cd1.webp",
+          "alt": "2026 지방직 통신이론 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "M진 QAM 방식에 대한 설명으로 옳지 않은 것은?\n①M이 증가할수록 비트 오율이 감소한다.\n②진폭과 위상을 변화시켜 변조를 수행한다.\n③그레이 코드를 이용하여 비트 오율을 줄일 수 있다.\n④직교위상 반송파 cos(2πf_c t)와 −sin(2πf_c t)를 이용하여 QAM 신호를 생성할 수 있다.",
+      "answer": 0,
+      "explanation": "같은 평균 심벌에너지와 잡음 조건에서 성상점 수를 늘리면 점 사이의 최소거리가 줄어 판별이 어려워진다.",
+      "choiceNotes": [
+        "M을 키우면 심벌당 비트 수는 늘지만 같은 조건에서 비트 오율도 일반적으로 커진다.",
+        "두 직교 성분의 크기를 조합해 합성 신호의 진폭과 위상을 바꾼다.",
+        "인접 점의 비트열을 한 비트만 다르게 배치하면 인접 심벌 오류의 영향을 줄인다.",
+        "코사인과 음의 사인은 서로 직교하므로 동상과 직교 성분을 나누어 실을 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-11",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "이진 엔트로피",
+      "prompt": "이진 랜덤변수 X의 발생확률이 각각 p 및 (1−p)일 때, 이진 무기억 정보원의 엔트로피 H(X)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "최솟값은 0이다.",
+        "최댓값은 1이다.",
+        "정보원의 평균 정보량이다.",
+        "H(X)=p log₂p＋(1−p)log₂(1−p)이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/e015dc6b7e4029f2e860003863d16f8dc7999aa124f8f6d885817a37a8e6f393.webp",
+              "alt": "2026 지방직 통신이론 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "최솟값은 0이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "최댓값은 1이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정보원의 평균 정보량이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "H(X)=p log₂p＋(1−p)log₂(1−p)이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/e015dc6b7e4029f2e860003863d16f8dc7999aa124f8f6d885817a37a8e6f393.webp",
+          "alt": "2026 지방직 통신이론 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이진 랜덤변수 X의 발생확률이 각각 p 및 (1−p)일 때, 이진 무기억 정보원의 엔트로피 H(X)에 대한 설명으로 옳지 않은 것은?\n①최솟값은 0이다.\n②최댓값은 1이다.\n③정보원의 평균 정보량이다.\n④H(X)=p log₂p＋(1−p)log₂(1−p)이다.",
+      "answer": 3,
+      "explanation": "자기정보량은 발생확률에 밑이 2인 로그를 취한 뒤 음의 부호를 붙인 값이다. 그 기댓값이 엔트로피다.",
+      "choiceNotes": [
+        "한 결과가 확실하면 불확실성이 없어 0비트다.",
+        "두 결과가 각각 1/2일 때 최대인 1비트가 된다.",
+        "각 결과의 정보량을 발생확률로 가중평균한 값이다.",
+        "로그 항을 합한 뒤 전체에 음의 부호를 붙여야 한다. 보기대로라면 p＝1/2에서 −1이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-12",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "채널부호의 기억",
+      "prompt": "현재의 입력뿐만 아니라 과거의 입력이나 상태를 참조하여 부호화하는 채널부호는?",
+      "options": [
+        "BCH 부호",
+        "CRC 부호",
+        "Convolutional 부호",
+        "Reed Solomon 부호"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/083556f0fc5e41b896d4cc1d445d75b669690ee345e9fa889397dc2c623e4f63.webp",
+              "alt": "2026 지방직 통신이론 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "BCH 부호"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "CRC 부호"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Convolutional 부호"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "Reed Solomon 부호"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/083556f0fc5e41b896d4cc1d445d75b669690ee345e9fa889397dc2c623e4f63.webp",
+          "alt": "2026 지방직 통신이론 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "현재의 입력뿐만 아니라 과거의 입력이나 상태를 참조하여 부호화하는 채널부호는?\n①BCH 부호\n②CRC 부호\n③Convolutional 부호\n④Reed Solomon 부호",
+      "answer": 2,
+      "explanation": "입력열을 차례로 처리하면서 저장된 과거 입력과 현재 입력을 함께 써서 출력 비트를 만드는 구조를 묻는다.",
+      "choiceNotes": [
+        "BCH는 정해진 길이의 정보 블록마다 부호어를 구성하는 순환 블록부호다.",
+        "CRC는 다항식 나눗셈의 나머지로 오류를 검출한다. 구현용 레지스터와 부호 자체의 기억 구조를 구분한다.",
+        "컨벌루션 부호는 부호기의 상태와 현재 입력에 따라 출력이 정해진다.",
+        "리드 솔로몬 부호는 여러 비트로 된 심벌을 블록 단위로 부호화한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-13",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "진폭변조의 전송효율",
+      "prompt": "메시지 신호가 정현파일 때, AM 신호의 변조지수 m이 √7/3이고 송출전력이 100 [kW]이면, 전송효율 μ [%]는?",
+      "options": [
+        "22",
+        "24",
+        "26",
+        "28"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/1a59b8352c5f98ee2f38563c8c8947362fe9df3b86233821ca8ad4b5aca0a706.webp",
+              "alt": "2026 지방직 통신이론 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "22"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "24"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "26"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "28"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/1a59b8352c5f98ee2f38563c8c8947362fe9df3b86233821ca8ad4b5aca0a706.webp",
+          "alt": "2026 지방직 통신이론 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "메시지 신호가 정현파일 때, AM 신호의 변조지수 m이 √7/3이고 송출전력이 100 [kW]이면, 전송효율 μ [%]는?\n①22\n②24\n③26\n④28",
+      "answer": 3,
+      "explanation": "정현파로 변조한 일반 AM에서 양 측파대 전력은 반송파 전력의 m²/2배다. m²＝7/9이므로 효율은 m²/(2＋m²)＝7/25다.",
+      "choiceNotes": [
+        "22%라면 측파대 전력이 22 kW가 된다. 주어진 변조지수에서 얻는 값보다 작다.",
+        "24%는 양 측파대와 반송파의 전력비 7 대 18을 만족하지 않는다.",
+        "26%라면 반송파가 74 kW 남지만 실제로는 72 kW다.",
+        "전체 100 kW 중 측파대가 28 kW를 차지하여 효율은 28%다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-14",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "디지털 변조의 심벌",
+      "prompt": "디지털 변조에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "OOK에서 심볼당 비트 수는 1이다.",
+        "QPSK에서 심볼당 비트 수는 2이다.",
+        "BFSK에서 비동기식 복조기를 사용할 수 있다.",
+        "BPSK는 심볼 오율과 비트 오율이 다르다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/0cabd5dd3461be5420b18508acbe75efc0a22cd6f558daffb92f25482ec84b4c.webp",
+              "alt": "2026 지방직 통신이론 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "OOK에서 심볼당 비트 수는 1이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "QPSK에서 심볼당 비트 수는 2이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "BFSK에서 비동기식 복조기를 사용할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "BPSK는 심볼 오율과 비트 오율이 다르다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/0cabd5dd3461be5420b18508acbe75efc0a22cd6f558daffb92f25482ec84b4c.webp",
+          "alt": "2026 지방직 통신이론 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "디지털 변조에 대한 설명으로 옳지 않은 것은?\n①OOK에서 심볼당 비트 수는 1이다.\n②QPSK에서 심볼당 비트 수는 2이다.\n③BFSK에서 비동기식 복조기를 사용할 수 있다.\n④BPSK는 심볼 오율과 비트 오율이 다르다.",
+      "answer": 3,
+      "explanation": "한 심벌이 나타내는 비트 수는 서로 구분되는 심벌이 M개일 때 log₂M이다. 이진 방식에서는 심벌 하나가 비트 하나를 나타낸다.",
+      "choiceNotes": [
+        "OOK는 반송파를 켜거나 끄는 두 상태라서 심벌당 1비트다.",
+        "QPSK는 네 위상으로 심벌당 2비트를 보낸다.",
+        "BFSK의 두 주파수 성분 에너지를 비교하면 반송파 위상을 맞추지 않고도 판정할 수 있다.",
+        "BPSK는 1심벌이 1비트에 대응하므로 심벌 오류와 비트 오류가 같은 사건이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-15",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "해밍 부호",
+      "prompt": "(7, 4) Hamming 부호에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "오류정정 가능 비트 수는 1이다.",
+        "최소 Hamming 거리는 3이다.",
+        "패리티 비트 수는 4이다.",
+        "부호율은 4/7이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/11fa9be4371dbb79ccee45c35893857df833e86297f3517f30eed3dda725274c.webp",
+              "alt": "2026 지방직 통신이론 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "오류정정 가능 비트 수는 1이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "최소 Hamming 거리는 3이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "패리티 비트 수는 4이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "부호율은 4/7이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/11fa9be4371dbb79ccee45c35893857df833e86297f3517f30eed3dda725274c.webp",
+          "alt": "2026 지방직 통신이론 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "(7, 4) Hamming 부호에 대한 설명으로 옳지 않은 것은?\n①오류정정 가능 비트 수는 1이다.\n②최소 Hamming 거리는 3이다.\n③패리티 비트 수는 4이다.\n④부호율은 4/7이다.",
+      "answer": 2,
+      "explanation": "(7, 4)에서 7은 부호어 길이, 4는 정보 비트 수다. 나머지 자리를 패리티 비트로 사용한다.",
+      "choiceNotes": [
+        "최소거리 3이면 (3－1)/2＝1비트 오류를 정정할 수 있다.",
+        "표준 (7, 4) 해밍 부호의 서로 다른 부호어 사이 최소거리는 3이다.",
+        "패리티 비트는 7－4＝3개다. 4개는 정보 비트 수다.",
+        "전체 전송 비트 중 정보 비트 비율은 4/7이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-16",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "위성통신",
+      "prompt": "위성통신 시스템에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "저궤도 위성의 고도는 정지궤도 위성보다 낮다.",
+        "동시에 여러 지구국에 정보를 전달할 수 있다.",
+        "C 밴드에서 상향 링크의 주파수는 하향 링크보다 낮다.",
+        "정지궤도 위성의 공전 주기는 지구의 자전 주기와 같아, 일정 지역에 지속적으로 서비스를 제공할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/eeb191f342ddc3b0cd1ae2aafaad5998fda85a564740c44122b3e0c4fe0b58e2.webp",
+              "alt": "2026 지방직 통신이론 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "저궤도 위성의 고도는 정지궤도 위성보다 낮다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "동시에 여러 지구국에 정보를 전달할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C 밴드에서 상향 링크의 주파수는 하향 링크보다 낮다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정지궤도 위성의 공전 주기는 지구의 자전 주기와 같아, 일정 지역에 지속적으로 서비스를 제공할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/eeb191f342ddc3b0cd1ae2aafaad5998fda85a564740c44122b3e0c4fe0b58e2.webp",
+          "alt": "2026 지방직 통신이론 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "위성통신 시스템에 대한 설명으로 옳지 않은 것은?\n①저궤도 위성의 고도는 정지궤도 위성보다 낮다.\n②동시에 여러 지구국에 정보를 전달할 수 있다.\n③C 밴드에서 상향 링크의 주파수는 하향 링크보다 낮다.\n④정지궤도 위성의 공전 주기는 지구의 자전 주기와 같아, 일정 지역에 지속적으로 서비스를 제공할 수 있다.",
+      "answer": 2,
+      "explanation": "통상적인 C 대역 고정위성통신에서 지구국이 위성으로 송신하는 상향은 약 6 GHz, 위성에서 지구국으로 보내는 하향은 약 4 GHz다.",
+      "choiceNotes": [
+        "저궤도 위성은 적도 상공 약 35,786 km의 정지궤도보다 지구에 가깝다.",
+        "위성 빔의 서비스 범위 안에 있는 여러 지구국이 동시에 신호를 받을 수 있다.",
+        "일반적인 6/4 GHz 조합에서는 상향이 하향보다 높다. 순서를 바꾸어 설명했다.",
+        "정지궤도는 지구 자전과 동기화되어 지상에서 같은 방향에 머물러 보인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-17",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "주파수 변조",
+      "prompt": "주파수 변조(FM)에 대한 설명으로 옳은 것은?",
+      "options": [
+        "포락선 검파기를 이용하여 복조할 수 있다.",
+        "메시지 신호의 주파수에 따라 변조된 신호의 진폭이 변한다.",
+        "반송파가 √2 A_c cos(2πf_c t)일 때, FM 신호의 평균 전력은 A_c²/2이다.",
+        "메시지 신호의 주파수 대역폭이 f_m일 때, 광대역 FM 신호의 주파수 대역폭은 2f_m이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/6cd3ed18d59d1ab0349afc97829999a7e9b23a36925c7c538b419764250d635d.webp",
+              "alt": "2026 지방직 통신이론 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "포락선 검파기를 이용하여 복조할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "메시지 신호의 주파수에 따라 변조된 신호의 진폭이 변한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "반송파가 √2 A_c cos(2πf_c t)일 때, FM 신호의 평균 전력은 A_c²/2이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "메시지 신호의 주파수 대역폭이 f_m일 때, 광대역 FM 신호의 주파수 대역폭은 2f_m이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/6cd3ed18d59d1ab0349afc97829999a7e9b23a36925c7c538b419764250d635d.webp",
+          "alt": "2026 지방직 통신이론 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "주파수 변조(FM)에 대한 설명으로 옳은 것은?\n①포락선 검파기를 이용하여 복조할 수 있다.\n②메시지 신호의 주파수에 따라 변조된 신호의 진폭이 변한다.\n③반송파가 √2 A_c cos(2πf_c t)일 때, FM 신호의 평균 전력은 A_c²/2이다.\n④메시지 신호의 주파수 대역폭이 f_m일 때, 광대역 FM 신호의 주파수 대역폭은 2f_m이다.",
+      "answer": 0,
+      "explanation": "FM은 일정한 포락선을 유지하고 순시주파수에 정보를 싣는다. 기울기 검파처럼 주파수 변화를 진폭 변화로 먼저 바꾸면 포락선 검파를 활용할 수 있다.",
+      "choiceNotes": [
+        "주파수에 따라 이득이 변하는 회로를 거쳐 포락선 검파기로 복조할 수 있다. 원래 FM 파형에서 바로 검파하는 방식과 구별한다.",
+        "이상적인 FM에서는 진폭이 일정하며 순시주파수가 변한다.",
+        "단위 저항에서 진폭 √2 A_c의 제곱을 2로 나누면 평균전력은 A_c²이다.",
+        "광대역 FM의 대역폭은 최대 주파수 편이도 반영해야 한다. 카슨 근사식은 2(Δf＋f_m)이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-18",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "양측파대 반송파억압",
+      "prompt": "메시지 신호는 m(t)=2cos(2πf_m t)이고, 양측파대 반송파억압(DSB-SC) 방식을 이용하여 변조할 때, 상측파대 신호의 스펙트럼은? (단, 반송파는 cos(2πf_c t)이고, f_c≫f_m이다)",
+      "options": [
+        "½[δ(f−f_c−f_m)＋δ(f＋f_c＋f_m)]",
+        "½[δ(f−f_c＋f_m)＋δ(f＋f_c−f_m)]",
+        "½[δ(f＋f_c＋f_m)＋δ(f＋f_c−f_m)]",
+        "½[δ(f−f_c−f_m)＋δ(f＋f_c−f_m)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/92a9e9183ec005623251d912c1e43fee92f20d5f991665988fac3f78892b87c0.webp",
+              "alt": "2026 지방직 통신이론 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "½[δ(f−f_c−f_m)＋δ(f＋f_c＋f_m)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "½[δ(f−f_c＋f_m)＋δ(f＋f_c−f_m)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "½[δ(f＋f_c＋f_m)＋δ(f＋f_c−f_m)]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "½[δ(f−f_c−f_m)＋δ(f＋f_c−f_m)]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/92a9e9183ec005623251d912c1e43fee92f20d5f991665988fac3f78892b87c0.webp",
+          "alt": "2026 지방직 통신이론 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "메시지 신호는 m(t)=2cos(2πf_m t)이고, 양측파대 반송파억압(DSB-SC) 방식을 이용하여 변조할 때, 상측파대 신호의 스펙트럼은? (단, 반송파는 cos(2πf_c t)이고, f_c≫f_m이다)\n①½[δ(f−f_c−f_m)＋δ(f＋f_c＋f_m)]\n②½[δ(f−f_c＋f_m)＋δ(f＋f_c−f_m)]\n③½[δ(f＋f_c＋f_m)＋δ(f＋f_c−f_m)]\n④½[δ(f−f_c−f_m)＋δ(f＋f_c−f_m)]",
+      "answer": 0,
+      "explanation": "두 코사인의 곱을 합으로 바꾸면 합주파수와 차주파수 성분이 생긴다. 상측파대는 f_c＋f_m의 코사인이므로 양·음 주파수에 대칭인 임펄스가 한 쌍이다.",
+      "choiceNotes": [
+        "±(f_c＋f_m)에 계수 1/2씩 있는 상측파대의 스펙트럼이다.",
+        "±(f_c−f_m)의 성분으로 하측파대를 표현한다.",
+        "두 임펄스가 모두 음의 주파수에 있어 실수 코사인의 대칭 쌍을 이루지 못한다.",
+        "양의 합주파수와 음의 차주파수를 짝지었다. 음의 성분도 합주파수의 반대여야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-19",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "연속시간 시스템",
+      "prompt": "입력 신호가 x(t)이고 출력 신호가 y(t)일 때, 입출력 관계가 y(t)=∫₀^(t＋1) x(τ)dτ인 시스템에 대한 설명으로 옳은 것은?",
+      "options": [
+        "선형(linear) 시스템이다.",
+        "시불변(time-invariant) 시스템이다.",
+        "인과(causal) 시스템이다.",
+        "무기억(memoryless) 시스템이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/d1467e38ed63b704f49eaa20d47fc8c32a00d3d85f2caf49760a9a5d50b05cda.webp",
+              "alt": "2026 지방직 통신이론 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "선형(linear) 시스템이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "시불변(time-invariant) 시스템이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "인과(causal) 시스템이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "무기억(memoryless) 시스템이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/d1467e38ed63b704f49eaa20d47fc8c32a00d3d85f2caf49760a9a5d50b05cda.webp",
+          "alt": "2026 지방직 통신이론 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입력 신호가 x(t)이고 출력 신호가 y(t)일 때, 입출력 관계가 y(t)=∫₀^(t＋1) x(τ)dτ인 시스템에 대한 설명으로 옳은 것은?\n①선형(linear) 시스템이다.\n②시불변(time-invariant) 시스템이다.\n③인과(causal) 시스템이다.\n④무기억(memoryless) 시스템이다.",
+      "answer": 0,
+      "explanation": "입력을 정해진 구간에서 적분하는 연산은 덧셈과 상수배를 보존한다. 적분의 하한은 0에 고정되고 상한은 현재보다 1만큼 뒤인 t＋1이다.",
+      "choiceNotes": [
+        "입력의 선형결합을 적분하면 각 출력의 같은 선형결합이 된다.",
+        "입력을 지연시키고 변수를 바꾸면 적분 하한도 변한다. 출력을 지연한 결과와 일반적으로 다르다.",
+        "t보다 뒤인 t＋1까지의 입력값이 필요하므로 비인과적이다.",
+        "현재 시각 외의 입력값도 적분에 쓰이므로 기억이 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3
+    },
+    {
+      "id": "official-2026-local-communications-20",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "이동통신 세대",
+      "prompt": "이동통신 시스템의 세대별 설명으로 옳지 않은 것은?",
+      "options": [
+        "1세대는 아날로그 통신을 기반으로 하며, AMPS가 대표적이다.",
+        "2세대는 1세대보다 고품질의 음성통신을 지원하며 아날로그 통신 방식이다.",
+        "3세대는 멀티미디어 통신을 목표로 하며, W-CDMA가 3세대 통신 시스템에 속한다.",
+        "4세대는 IMT-Advanced라고 하며, OFDMA를 사용한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/local/2026/communications/70a53e393cb3c3872c2d39e006ee409cf356c169cb4b3c51a29bfe737443dc1f.webp",
+              "alt": "2026 지방직 통신이론 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1세대는 아날로그 통신을 기반으로 하며, AMPS가 대표적이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2세대는 1세대보다 고품질의 음성통신을 지원하며 아날로그 통신 방식이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3세대는 멀티미디어 통신을 목표로 하며, W-CDMA가 3세대 통신 시스템에 속한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4세대는 IMT-Advanced라고 하며, OFDMA를 사용한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2026/communications/70a53e393cb3c3872c2d39e006ee409cf356c169cb4b3c51a29bfe737443dc1f.webp",
+          "alt": "2026 지방직 통신이론 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이동통신 시스템의 세대별 설명으로 옳지 않은 것은?\n①1세대는 아날로그 통신을 기반으로 하며, AMPS가 대표적이다.\n②2세대는 1세대보다 고품질의 음성통신을 지원하며 아날로그 통신 방식이다.\n③3세대는 멀티미디어 통신을 목표로 하며, W-CDMA가 3세대 통신 시스템에 속한다.\n④4세대는 IMT-Advanced라고 하며, OFDMA를 사용한다.",
+      "answer": 1,
+      "explanation": "1세대에서 2세대로 넘어가며 음성의 전송 방식이 아날로그에서 디지털로 바뀌었다.",
+      "choiceNotes": [
+        "AMPS는 아날로그 방식의 대표적인 1세대 시스템이다.",
+        "2세대 GSM과 IS-95 등은 디지털 통신을 사용한다. 아날로그라고 한 부분이 틀렸다.",
+        "W-CDMA는 음성과 멀티미디어 데이터를 지원한 3세대 기술이다.",
+        "IMT-Advanced는 4세대 기준이며 LTE-Advanced 하향링크 등에서 OFDMA를 사용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "D",
+      "examDate": "2026-06-20",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2026",
+      "answerPublished": "2026-06-29",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011",
+      "sourceSha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+      "answerSha256": "8b07f665714bb8ba81352d748f10fe5dac2bd76edd3d173db7b9cb73d8df19a5",
+      "original": {
+        "file": "data/originals/archives/f571d4373c2ed79c7d4ca130af60bf3e393729cacc8e62dd1f30076bd2dbc204/f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101.pdf",
+        "sha256": "f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": [
+        {
+          "url": "https://www.itu.int/en/itu-r/documents/itu-r-faq-imt.pdf",
+          "label": "검토 근거"
+        }
+      ]
     }
   ]
 }
