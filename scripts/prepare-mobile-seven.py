@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mob
 civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
-LOCAL = {'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
+LOCAL = {'publiclaw': ('행정법', 9), 'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
     'personnel-7': ('인사조직', ['constitution', 'publiclaw', 'publicadmin', 'personnel']),
     'protection-7': ('보호', ['constitution', 'procedure', 'psychology', 'penology']),
@@ -176,7 +176,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if (not local or r['subjectId'] == 'physics') and r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         expected_digest = (
@@ -349,7 +349,7 @@ def main(subject, check, local=False):
             curriculum['tracks'].append(expected)
         elif existing != [expected]:
             raise ValueError('전기 직렬 과목 불일치')
-    if subject == 'publiclaw':
+    if not local and subject == 'publiclaw':
         correction, = [t for t in catalog['curriculum']['tracks'] if t['id'] == 'correction-7']
         ids = correction['subjectIds']
         if ids == ['constitution', 'correctionfull', 'criminal', 'procedure']:

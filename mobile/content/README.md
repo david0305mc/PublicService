@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 지방직 7급 행정법 20문항 (2026-12-30)
+
+10월 31일 지방직 7급 행정법 A책형 1~20번을 수록했다. 앱 `mobile-e6d04d10e5ee331875d0`는 공식 9,844문항과 예제 36문항을 합쳐 9,880문항, 이미지 3,144개다. 기존 9,860문항의 채점 원장을 유지했다.
+
+[인사혁신처 문제 원본](https://www.data.go.kr/data/15060916/fileData.do)과 [11월 9일 최종정답 공고](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6026)를 확인했다. 인사혁신처가 가안을 변경 없이 확정했다. 공식 최종정답 붙임 1 PDF를 직접 대조하고 SHA-256을 기록했다. 자체 해설 20개와 선지별 풀이 80개, 원본과 픽셀을 대조한 WebP 20개를 추가했다. 국가직 행정법의 3번 보류와 교정 직렬 변경을 지방직에 적용하지 않도록 분리했다. 지방직 3번은 무효확인 소송의 증명책임 문제로 수록한다. 전문감수·현행 전체 검토·실기기 확인은 남았다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --local --subject publiclaw --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 지방직 7급 행정학 20문항 (2026-12-30)
 
 10월 31일 지방직 7급 행정학 A책형 1~20번을 수록했다. 앱 `mobile-fcecdc07579ab9388bde`는 공식 9,824문항과 예제 36문항을 합쳐 9,860문항, 이미지 3,124개다. 기존 9,840문항의 채점 원장을 유지했다.

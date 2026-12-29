@@ -84,7 +84,7 @@ class Seven(unittest.TestCase):
             'constitution': '2341214133443231322314442',
         }
         self.assertEqual(set(keys), set(seven.PAPERS))
-        local_keys = {'publicadmin': '23424114114324332124', 'regional': '24431224313322113134', 'physics': '22312143434213421443'}
+        local_keys = {'publiclaw': '23131234423424141231', 'publicadmin': '23424114114324332124', 'regional': '24431224313322113134', 'physics': '22312143434213421443'}
         self.assertEqual(set(local_keys), set(seven.LOCAL))
         for local, subject, answers in [
             (flag, key, value)
@@ -94,9 +94,9 @@ class Seven(unittest.TestCase):
             with self.subTest(subject=subject, local=local):
                 rows, assets = seven.build(subject, local)
                 numbers = [i for i in range(1, len(answers) + 1)
-                           if (subject, i) not in {('hydraulics', 21), ('silviculture', 24), ('publiclaw', 3)}]
+                           if local or (subject, i) not in {('hydraulics', 21), ('silviculture', 24), ('publiclaw', 3)}]
                 self.assertEqual([q['number'] for q in rows], numbers)
-                if subject == 'publiclaw':
+                if not local and subject == 'publiclaw':
                     self.assertNotIn('official-2026-national7-publiclaw-03', stored)
                     self.assertTrue(all(q['verification']['pendingOriginalNumbers'] == [3] for q in rows))
                 if subject == 'silviculture':
