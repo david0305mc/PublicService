@@ -105,6 +105,13 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_library_paper(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'library')
+        paper, = self.check_papers(dev.LIBRARY, (20,), (None, 2))
+        self.assertEqual(paper[9]['options'][paper[9]['answer']], 'BIBFRAME')
+        self.assertTrue(all(q['examType'] == 'local' for q in paper))
+
     def test_food_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'food')

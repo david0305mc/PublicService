@@ -31,6 +31,20 @@ class SubjectGapTests(unittest.TestCase):
         self.assertIn('2026년 시행 시험', report)
         self.assertNotRegex(report, r'(?<![0-9a-z])20(?!26)\d{2}(?![0-9a-z])')
 
+    def test_review_queue_matches_outstanding_papers(self):
+        bank, missing, matches, _ = gaps.inventory()
+        subjects = sorted(missing.keys() & matches.keys())
+        lines = gaps.review_queue(bank, missing, matches, subjects)
+        rows = [line.split('|') for line in lines if '|[' in line]
+        self.assertEqual(len(rows), sum(len(matches[s]) for s in subjects))
+        self.assertEqual(len({(r[1], r[2]) for r in rows}), len(rows))
+        for row in rows:
+            self.assertRegex(row[4], r'^`[1-4]{20}`$')
+            self.assertRegex(row[5], r'^`[0-9a-f]{64}`$')
+        with gaps.fitz.open(gaps.ROOT / 'public/exams/local-2026-answers.pdf') as doc:
+            name = '정보봉사개론'
+            self.assertIn((name, 2, '23142213141243113224'), list(gaps.candidate_keys(doc.name, 'D')))
+
     def test_years_exclude_other_exams(self):
         cases = {('local', 2025), ('local', 2027), ('national', 2025), ('national', 2026)}
         self.assertEqual(gaps.years(cases, 'local'), '—')

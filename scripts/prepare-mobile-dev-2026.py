@@ -31,6 +31,9 @@ MACHINE_SUBJECTS = ('machine', 'design')
 MACHINE = [f'mobile/content/reviews/machine-2026-{exam}-{subject}.json'
            for exam in ('national', 'local') for subject in MACHINE_SUBJECTS]
 FOOD = [f'mobile/content/reviews/food-2026-{exam}-food.json' for exam in ('national', 'local')]
+LIBRARY = ['mobile/content/reviews/library-2026-local-libraryreference.json']
+TRACKS = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
+          'food': FOOD, 'library': LIBRARY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS
 NUMBERS = list(range(1, 21))
 
@@ -55,7 +58,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -305,7 +308,7 @@ def build(path):
 def main(check, year, track='dev'):
     if track != 'dev' and year != 2026:
         raise ValueError('신규 직렬은 2026년만 지원합니다.')
-    reviews = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE, 'food': FOOD}[track]
+    reviews = TRACKS[track]
     built = [build(path.replace('2026', str(year))) for path in reviews]
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
@@ -339,6 +342,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--year', type=int, default=2026)
-    parser.add_argument('--track', choices=['dev', 'building', 'electric', 'machine', 'food'], default='dev')
+    parser.add_argument('--track', choices=tuple(TRACKS), default='dev')
     args = parser.parse_args()
     main(args.check, args.year, args.track)

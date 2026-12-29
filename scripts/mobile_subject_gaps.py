@@ -64,7 +64,7 @@ def original(row):
     return normalize(name), book
 
 
-def key_rows(file, book):
+def candidate_keys(file, book):
     """Locate the subject and 20 answer positions, without importing any answer."""
     with fitz.open(file) as doc:
         for page in doc:
@@ -80,7 +80,12 @@ def key_rows(file, book):
                     name = '회계학(범위표기)'
                 answers = [w for w in words if w[0] > b[0]+12 and abs(w[1]-b[1]) < 5]
                 simple = len(answers) == 20 and all(re.fullmatch('[1-4]', w[4]) for w in answers)
-                yield name, page.number+1, simple
+                yield name, page.number+1, ''.join(w[4] for w in sorted(answers)) if simple else None
+
+
+def key_rows(file, book):
+    for name, page, key in candidate_keys(file, book):
+        yield name, page, key is not None
 
 
 def inventory():
@@ -161,6 +166,32 @@ def years(cases, exam):
     return ', '.join(map(str, values))
 
 
+def review_queue(bank, missing, matches, order):
+    # Keep extracted keys separate from the independently transcribed review files.
+    lines = ['', '## 시험지별 검토 대기 목록', '',
+             '문제지 표제·번호와 최종정답 20칸을 기계 대조했다. 정답 후보는 지면 대조용이며 앱 채점에는 사용하지 않는다. '
+             '문제지 해시로 원본 목록을 검색한다. 회계학의 범위 표기는 추가 확인한다.', '',
+             '|과목|시행처·책형|정답표|1~20번 대조 후보|문제지 SHA-256|',
+             '|---|---|---|---|---|']
+    refs = {}
+    for exam in EXAMS:
+        ref = next(q for q in bank['questions'] if q['id'] == f'official-2026-{exam}-mechanics-01')
+        file = verified(f'public/exams/{exam}-2026-answers.pdf', read('data/exam-hashes.json')[f'{exam}-2026-answers.pdf'])
+        refs[exam] = ref, list(candidate_keys(file, ref['booklet']))
+    for subject in order:
+        name = normalize(missing[subject])
+        for exam, year in sorted(matches[subject], key=lambda item: list(EXAMS).index(item[0])):
+            (page, rows), = matches[subject][exam, year]
+            row, = rows
+            first_batch(row, name)
+            ref, keys = refs[exam]
+            key, = [value for label, number, value in keys if number == page and
+                    (label == name or (label == '회계학(범위표기)' and subject == 'accounting'))]
+            lines.append(f"|{missing[subject]}|{EXAMS[exam]}직 {ref['booklet']}|[{page}쪽]({ref['answerSourceUrl']})|"
+                         f"`{key or '특이 정답 확인'}`|`{row['sha256']}`|")
+    return lines
+
+
 def report():
     bank, missing, matches, issues = inventory()
     old = {s['subjectId'] for s in read('data/expansion/coverage.json')['subjects'] if not s['official']}
@@ -217,6 +248,7 @@ def report():
     for rank, subject in enumerate(order, 1):
         cases = matches[subject]
         lines.append(f"|{rank}|{missing[subject]}|`{subject}`|{years(cases,'national')}|{years(cases,'local')}|{len(cases)}|")
+    lines += review_queue(bank, missing, matches, order)
     lines += [
         '',
         '## 수록 전 확인 사항',
