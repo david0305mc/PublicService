@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional'}
 PAPERS = {
+    'physics': ('물리학개론', 18),
     'regional': ('지방자치론', 7),
     'correctionfull': ('교정학', 9),
     'trade': ('무역학', 17),
@@ -70,7 +71,7 @@ def final_answers(r, serial):
 
 def validate(r):
     subject, serial = PAPERS[r['subjectId']]
-    if r['subjectId'] in ('statistics', 'accounting', 'trade'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -162,6 +163,23 @@ def build(subject):
 def main(subject, check):
     rows, assets = build(subject)
     catalog = read('mobile/content/catalog.json')
+    if subject == 'physics':
+        curriculum = catalog['curriculum']
+        for code, name in [('electromagnetism', '전기자기학'), ('circuits', '회로이론')]:
+            matches = [s for s in curriculum['subjects'] if s['id'] == code or s['name'] == name]
+            expected = dict(id=code, name=name, short=name[:2], icon='book',
+                            description='전문 과목', tint='#eaf5ef', color='#187767')
+            if not matches:
+                curriculum['subjects'].append(expected)
+            elif matches != [expected]:
+                raise ValueError(name+' 과목 불일치')
+        expected = dict(id='electric-7', grade='국가직 7급', name='전기', source=NATIONAL,
+                        subjectIds=['physics', 'electromagnetism', 'circuits', 'machines'])
+        existing = [t for t in curriculum['tracks'] if t['id'] == expected['id']]
+        if not existing:
+            curriculum['tracks'].append(expected)
+        elif existing != [expected]:
+            raise ValueError('전기 직렬 과목 불일치')
     if subject == 'trade':
         subjects = catalog['curriculum']['subjects']
         expected = dict(id='trade', name='무역학', short='무역', icon='book',

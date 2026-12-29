@@ -884,6 +884,24 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "electromagnetism",
+        "name": "전기자기학",
+        "short": "전기",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "circuits",
+        "name": "회로이론",
+        "short": "회로",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1634,6 +1652,18 @@
           "publiclaw",
           "statistics",
           "economics"
+        ]
+      },
+      {
+        "id": "electric-7",
+        "grade": "국가직 7급",
+        "name": "전기",
+        "source": "national7",
+        "subjectIds": [
+          "physics",
+          "electromagnetism",
+          "circuits",
+          "machines"
         ]
       }
     ],
@@ -23039,6 +23069,102 @@
         "label": "지방자치의 변천",
         "sourceLabels": [
           "지방자치의 변천"
+        ]
+      },
+      {
+        "id": "unit-97ebb81e398b",
+        "subjectId": "physics",
+        "label": "파동",
+        "sourceLabels": [
+          "파동"
+        ]
+      },
+      {
+        "id": "unit-7a43b7ef8b5c",
+        "subjectId": "physics",
+        "label": "열역학",
+        "sourceLabels": [
+          "열역학"
+        ]
+      },
+      {
+        "id": "unit-9f742c4e8be5",
+        "subjectId": "physics",
+        "label": "자기장",
+        "sourceLabels": [
+          "자기장"
+        ]
+      },
+      {
+        "id": "unit-4576f292f8c6",
+        "subjectId": "physics",
+        "label": "파동광학",
+        "sourceLabels": [
+          "파동광학"
+        ]
+      },
+      {
+        "id": "unit-d90d20de00d1",
+        "subjectId": "physics",
+        "label": "현대물리",
+        "sourceLabels": [
+          "현대물리"
+        ]
+      },
+      {
+        "id": "unit-49064aae536e",
+        "subjectId": "physics",
+        "label": "탄성",
+        "sourceLabels": [
+          "탄성"
+        ]
+      },
+      {
+        "id": "unit-5c3d48574d74",
+        "subjectId": "physics",
+        "label": "전기장",
+        "sourceLabels": [
+          "전기장"
+        ]
+      },
+      {
+        "id": "unit-f2c0b234ae87",
+        "subjectId": "physics",
+        "label": "힘과 운동",
+        "sourceLabels": [
+          "힘과 운동"
+        ]
+      },
+      {
+        "id": "unit-5c5ff017b607",
+        "subjectId": "physics",
+        "label": "회전운동",
+        "sourceLabels": [
+          "회전운동"
+        ]
+      },
+      {
+        "id": "unit-b8ee0178b7e0",
+        "subjectId": "physics",
+        "label": "전기회로",
+        "sourceLabels": [
+          "전기회로"
+        ]
+      },
+      {
+        "id": "unit-a066b107b26f",
+        "subjectId": "physics",
+        "label": "진동",
+        "sourceLabels": [
+          "진동"
+        ]
+      },
+      {
+        "id": "unit-63528c27140d",
+        "subjectId": "physics",
+        "label": "기하광학",
+        "sourceLabels": [
+          "기하광학"
         ]
       }
     ],

@@ -50,6 +50,7 @@ void main() {
     expect(restored.state['bookmarks'], contains(paper.questions.first.id));
   });
   for (final (subject, track) in [
+    ('physics', 'electric-7'),
     ('correctionfull', 'correction-7'),
     ('trade', 'customs-7'),
     ('customsfull', 'customs-7'),
