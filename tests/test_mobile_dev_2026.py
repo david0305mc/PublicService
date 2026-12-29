@@ -119,6 +119,39 @@ class DevPapers(unittest.TestCase):
                 expected = expected.replace('｢', '').replace('｣', '')
                 self.assertEqual(''.join(text.split()), ''.join(expected.split()))
 
+    def test_economics_paper(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'economics')
+        rows, = self.check_papers(dev.ECONOMICS, (2,), (1, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '21243413242432312431')
+        self.assertEqual([q['number'] for q in rows if q['media']], [8, 17])
+        self.assertIn('Q̅₁̅Q̅₂̅', rows[7]['options'][1])
+        for n, expected in [
+            (7, [['', '의류', '반도체'], ['A국', '2명', '1명'], ['B국', '3명', '6명']]),
+            (13, [['', '통화정책', '재정정책'], ['내부시차', '(가)', '(나)'], ['외부시차', '(다)', '(라)']]),
+        ]:
+            table, = [t for line in rows[n-1]['content']['prompt'] for t in line if t['type'] == 'table']
+            self.assertEqual(table['rows'], expected)
+        self.assertIn('Q^(D)=20-(1)/(2)P', rows[14]['prompt'])
+        self.assertIn('π_(t)^(e)=π_(t-1)', rows[18]['prompt'])
+        self.assertIn('—0.5', rows[19]['prompt'])
+
+    def test_economics_calculations(self):
+        rows, _ = dev.build(dev.ECONOMICS[0])
+        def answer(n):
+            q = rows[n-1]
+            return ''.join(q['options'][q['answer']].split())
+        self.assertEqual(answer(2), f'{30+(22+18-30)+(40-22)+(35-18)}억원')
+        self.assertEqual(answer(5), f'{11000/1.1:,.0f}원')
+        self.assertEqual(answer(7), f'{1/2:g}{6/3:g}A')
+        self.assertEqual(answer(11), f'{10*5.9-9*6:g}원')
+        def profit(q):
+            return q*((40-2*q)-(q*q-6*q+24))
+        self.assertEqual(int(answer(15)), max(range(21), key=profit))
+        self.assertEqual(answer(18), f'{100*(1+0.2)/(0.2+0.1):.0f}조원')
+        self.assertEqual(-2*(int(answer(19)[:-1])-2), -4)
+        self.assertEqual(answer(20), f'{1.5*4+0.5*6:g}%감소')
+
     def test_nursing_paper(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'nursing')

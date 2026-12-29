@@ -47,10 +47,11 @@ ENVIRONMENT = [f'mobile/content/reviews/environment-2026-{exam}-engineering.json
 ACCOUNTING = [f'mobile/content/reviews/accounting-2026-{exam}-accounting.json'
               for exam in ('national', 'local')]
 NURSING = ['mobile/content/reviews/nursing-2026-local-nursing.json']
-TRACKS = {'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+ECONOMICS = ['mobile/content/reviews/economics-2026-national-economicsintro.json']
+TRACKS = {'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering')
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro')
 NUMBERS = list(range(1, 21))
 
 
@@ -293,7 +294,40 @@ def chemistry_box(xml):
     return dict(type='table', caption=caption, rows=rows)
 
 
-def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False):
+def economics_box(xml):
+    root = ET.fromstring(xml)
+    if len(root.findall('./{*}tr')) == 3:
+        result = table(xml)
+        assert result['rows'][0] == ['', '통화정책', '재정정책']
+        return [dict(result, caption='정책시차')]
+
+    # Keep the labour table separate from its surrounding paragraph and inline blanks.
+    parts = []
+    for p in root.findall('./{*}tr/{*}tc/{*}subList/{*}p'):
+        for item in p.findall('./{*}run/*'):
+            tag = item.tag.split('}')[-1]
+            if tag == 'tbl':
+                if len(item.findall('./{*}tr')) == 3:
+                    data = table(ET.tostring(item, encoding='unicode'))
+                    assert data['rows'][0] == ['', '의류', '반도체']
+                    parts.append(dict(data, caption='1단위 생산에 필요한 노동력'))
+                else:
+                    blank = ''.join(inline_text(t) for t in item.iterfind('.//{*}t')).strip()
+                    assert blank in ('(가)', '(나)', '(다)')
+                    parts.append(dict(type='text', text=' '+blank+' '))
+            elif tag == 'equation':
+                script = item.find('./{*}script').text
+                tree = convert(script)
+                parts.append(dict(type='equation', sourceScript=script, math=tree, label=math_label(tree)))
+            elif tag == 't':
+                parts.append(dict(type='text', text=inline_text(item).replace('\t', ' ')))
+            else:
+                raise ValueError('경제학개론 상자 요소 확인 필요 ' + tag)
+        parts.append(dict(type='text', text='\n'))
+    return parts[:-1]
+
+
+def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False):
     result = []
     for paragraph in source:
         line = []
@@ -302,6 +336,9 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
             elif t['type'] == 'equation' and native_math:
                 script = t['sourceScript']
+                if economics and script == '{bar{Q  _{1} Q  _{2}}}':
+                    line.append(dict(type='text', text='Q̅₁̅Q̅₂̅', sourceScript=script))
+                    continue
                 if chemistry and ' over ' not in script:
                     line.append(dict(type='text', text=chemistry_text(script), sourceScript=script))
                     continue
@@ -329,7 +366,10 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
                 xml = t['sourceXml']
                 ids = re.findall('binaryItemIDRef="(.*?)"', xml)
-                if chemistry:
+                if economics:
+                    assert not ids
+                    line.extend(economics_box(xml))
+                elif chemistry:
                     assert not ids
                     line.append(chemistry_box(xml))
                 elif ids in (['image10'], ['image11']) and 'BinData/image10.TIF' in image:
@@ -444,7 +484,8 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    flags = dict(native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+    flags = dict(economics=r['subjectId'] == 'economicsintro',
+                 native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
@@ -519,6 +560,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
         'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
         'safety': (SAFETY_SUBJECTS, '방재안전'),
@@ -527,7 +569,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track == 'nursing' else 9
-        track_id = f'{track}-{grade}'
+        track_id = 'statistics-9' if track == 'economics' else f'{track}-{grade}'
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -537,6 +579,8 @@ def main(check, year, track='dev'):
                          subjectIds=['korean', 'english', *subjects], available=True)
             if track == 'nursing':
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
+            if track == 'economics':
+                entry.update(source='national', subjectIds=['korean', 'english', 'statisticsintro', 'economicsintro'])
             curriculum['tracks'].append(entry)
     units = catalog['curriculum']['units']
     for q in questions:

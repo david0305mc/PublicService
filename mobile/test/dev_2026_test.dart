@@ -23,10 +23,12 @@ void main() {
     (2026, 'electronics-9'),
     (2026, 'environment-9'),
     (2026, 'nursing-8'),
+    (2026, 'statistics-9'),
     (2026, 'tax-9'),
     (2026, 'customs-9'),
   ]) {
     final subjects = switch (track) {
+      'statistics-9' => ['economicsintro'],
       'nursing-8' => ['nursing'],
       'building-9' => ['construction', 'structure'],
       'tax-9' || 'customs-9' => ['accounting'],
@@ -40,9 +42,11 @@ void main() {
       'electric-9' => ['electrical', 'machines'],
       _ => ['computer', 'security'],
     };
-    final exams = ['librarian-9', 'nursing-8'].contains(track)
-        ? ['local']
-        : ['national', 'local'];
+    final exams = switch (track) {
+      'statistics-9' => ['national'],
+      'librarian-9' || 'nursing-8' => ['local'],
+      _ => ['national', 'local'],
+    };
     test('$year $track papers restore all graded answers', () async {
       final c = await StudyController.load(MemoryStorage(), bank);
       await c.configureExam(track, exams);
@@ -111,6 +115,11 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final id in [
+        'economicsintro-07',
+        'economicsintro-13',
+        'economicsintro-15',
+        'economicsintro-18',
+        'economicsintro-19',
         'accounting-06',
         'accounting-09',
         'accounting-20',
@@ -133,6 +142,10 @@ void main() {
         expect(q.body, contains('paper-choices'));
         if (['computer-13', 'chemistry-06', 'chemistry-10'].contains(id)) {
           expect(q.body, contains('<table'));
+        }
+        if (id == 'economicsintro-07' || id == 'economicsintro-13') {
+          expect(q.body, contains('<table'));
+          expect(q.body, contains('(다)'));
         }
         if (id == 'accounting-09') {
           expect('<table'.allMatches(q.body), hasLength(2));
@@ -178,6 +191,8 @@ void main() {
       'national-chemicalengineering-18',
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
+      'national-economicsintro-08',
+      'national-economicsintro-17',
       'national-chemistry-19',
       'local-nursing-12',
       'local-nursing-17',

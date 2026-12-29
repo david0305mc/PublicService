@@ -2,7 +2,7 @@
 
 신규 과목 작업 대상은 2026년 시행 시험에 한정한다. 기존 수록 자료는 보존한다.
 
-앱 `mobile-82c9f1193b1164a70f60` 기준. 공식 문항이 없는 58과목은 기존 77과목에서 갱신한 결과다. 이 중 30과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
+앱 `mobile-979d8a43701b14703381` 기준. 공식 문항이 없는 57과목은 기존 77과목에서 갱신한 결과다. 이 중 29과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
 
 ## 2026년 전산개발 80문항 수록 완료
 
@@ -21,40 +21,39 @@
 
 전산개발 → 건축 → 전기 → 일반기계 순으로 전문과목을 묶고, 농업·산림자원·사서는 기존 수록 과목의 짝을 먼저 채운다. 이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년 국가직부터 진행한다.
 
-아래 31건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
+아래 30건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
 
 |순서|과목|앱 ID|국가직|지방직|조합 수|
 |---:|---|---|---|---|---:|
 |1|임업경영|`management`|2026|2026|2|
-|2|경제학개론|`economicsintro`|2026|—|1|
-|3|공중보건|`publichealth`|—|2026|1|
-|4|공직선거법|`election`|2026|—|1|
-|5|관세법개론|`customs`|2026|—|1|
-|6|교정학개론|`corrections`|2026|—|1|
-|7|국제법개론|`international`|2026|—|1|
-|8|네트워크 보안|`network`|2026|—|1|
-|9|노동법개론|`laborintro`|2026|—|1|
-|10|데이터베이스론|`database`|2026|—|1|
-|11|무선공학개론|`wireless`|2026|—|1|
-|12|보건행정|`health`|—|2026|1|
-|13|세법개론|`tax`|2026|—|1|
-|14|알고리즘|`algorithms`|2026|—|1|
-|15|정보시스템 보안|`systemsecurity`|2026|—|1|
-|16|조경계획 및 설계|`landscapeplan`|2026|—|1|
-|17|조경학|`landscape`|2026|—|1|
-|18|지방세법|`localtax`|—|2026|1|
-|19|지역사회간호|`communitynursing`|—|2026|1|
-|20|지적전산학개론|`cadastralcomputing`|—|2026|1|
-|21|지적측량|`cadastralsurvey`|—|2026|1|
-|22|직업상담ㆍ심리학개론|`counseling`|2026|—|1|
-|23|통계학개론|`statisticsintro`|2026|—|1|
-|24|통신이론|`communications`|—|2026|1|
-|25|형법|`criminal`|2026|—|1|
-|26|형법총론|`criminalgeneral`|2026|—|1|
-|27|형사소송법|`procedure`|2026|—|1|
-|28|형사소송법개론|`procedureintro`|2026|—|1|
-|29|형사정책개론|`criminology`|2026|—|1|
-|30|회계원리|`accountingprinciples`|2026|—|1|
+|2|공중보건|`publichealth`|—|2026|1|
+|3|공직선거법|`election`|2026|—|1|
+|4|관세법개론|`customs`|2026|—|1|
+|5|교정학개론|`corrections`|2026|—|1|
+|6|국제법개론|`international`|2026|—|1|
+|7|네트워크 보안|`network`|2026|—|1|
+|8|노동법개론|`laborintro`|2026|—|1|
+|9|데이터베이스론|`database`|2026|—|1|
+|10|무선공학개론|`wireless`|2026|—|1|
+|11|보건행정|`health`|—|2026|1|
+|12|세법개론|`tax`|2026|—|1|
+|13|알고리즘|`algorithms`|2026|—|1|
+|14|정보시스템 보안|`systemsecurity`|2026|—|1|
+|15|조경계획 및 설계|`landscapeplan`|2026|—|1|
+|16|조경학|`landscape`|2026|—|1|
+|17|지방세법|`localtax`|—|2026|1|
+|18|지역사회간호|`communitynursing`|—|2026|1|
+|19|지적전산학개론|`cadastralcomputing`|—|2026|1|
+|20|지적측량|`cadastralsurvey`|—|2026|1|
+|21|직업상담ㆍ심리학개론|`counseling`|2026|—|1|
+|22|통계학개론|`statisticsintro`|2026|—|1|
+|23|통신이론|`communications`|—|2026|1|
+|24|형법|`criminal`|2026|—|1|
+|25|형법총론|`criminalgeneral`|2026|—|1|
+|26|형사소송법|`procedure`|2026|—|1|
+|27|형사소송법개론|`procedureintro`|2026|—|1|
+|28|형사정책개론|`criminology`|2026|—|1|
+|29|회계원리|`accountingprinciples`|2026|—|1|
 
 ## 시험지별 검토 대기 목록
 
@@ -64,7 +63,6 @@
 |---|---|---|---|---|
 |임업경영|국가직 가|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`32233221333311144124`|`b1868098aef0104b55de08842d2ef4f134d040da0764794470535a504f0e82ff`|
 |임업경영|지방직 D|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`14143231234441233234`|`d9f9b8b64c6c0ec263afeb5cc09ed61e46439229ee844a8303f5e6b9cf9bb6bb`|
-|경제학개론|국가직 가|[1쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`21243413242432312431`|`d1872f254904b82ec29c87f80f91c86b7e624747b10f6f86b3c6645e04aa0b30`|
 |공중보건|지방직 D|[1쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`42142444324133311243`|`30e4d5e1c2c5edde2501e6c7ebe1ed71b20f48bdfe7c72eb862009eedd02efbc`|
 |공직선거법|국가직 가|[1쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`41324422132423134141`|`60013fbc19f294646edc7652c27593bf4786bd619068578a647f4dec77ce060c`|
 |관세법개론|국가직 가|[1쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`14134242243322313334`|`01bc278a7ac2b3749fcaad842cfb77c666c053bdf3c5519b8999990f8216c577`|
