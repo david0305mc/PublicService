@@ -48,7 +48,7 @@ void main() {
       'migration-9' => ['international'],
       'corrections-9' => ['corrections'],
       'election-9' => ['election'],
-      'statistics-9' => ['economicsintro'],
+      'statistics-9' => ['economicsintro', 'statisticsintro'],
       'cadastral-9' => ['cadastralcomputing', 'cadastralsurvey'],
       'nursing-8' => ['nursing', 'communitynursing'],
       'health-9' => ['publichealth', 'health'],
@@ -171,6 +171,7 @@ void main() {
         'economicsintro-19',
         'counseling-17',
         'counseling-20',
+        for (var i = 1; i <= 20; i++) 'statisticsintro-${i.toString().padLeft(2, '0')}',
         'laborintro-13',
         'laborintro-17',
         for (final n in ['06', '08', '11', '13', '15', '16', '17', '19'])

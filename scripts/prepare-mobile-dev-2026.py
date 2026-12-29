@@ -68,7 +68,9 @@ COMMUNITY_NURSING = ['mobile/content/reviews/communitynursing-2026-local-communi
 CADASTRAL_COMPUTING = ['mobile/content/reviews/cadastralcomputing-2026-local-cadastralcomputing.json']
 CADASTRAL_SURVEY = ['mobile/content/reviews/cadastralsurvey-2026-local-cadastralsurvey.json']
 COUNSELING = ['mobile/content/reviews/counseling-2026-national-counseling.json']
+STATISTICS = ['mobile/content/reviews/statisticsintro-2026-national-statisticsintro.json']
 TRACKS = {
+    'statisticsintro': STATISTICS,
     'counseling': COUNSELING,
     'cadastralsurvey': CADASTRAL_SURVEY,
     'cadastralcomputing': CADASTRAL_COMPUTING,
@@ -88,7 +90,7 @@ TRACKS = {
     'corrections': CORRECTIONS, 'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro', 'wireless')
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro', 'wireless', 'statisticsintro')
 NUMBERS = list(range(1, 21))
 
 
@@ -702,7 +704,93 @@ def database_box(xml, image, styles):
     return [dict(type='text', text='\n'.join(v for row in rows for v in row if v))]
 
 
-def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False, algorithms=False):
+def statistics_equation(script):
+    # Keep HWP scripts intact. The shared converter handles fractions, indices and powers.
+    if script.startswith('P(N=k)= {cases'):
+        assert script == 'P(N=k)= {cases{{c} over {k!(10-k)!} LEFT ( {1} over {2} RIGHT )  ^{10} ,~~k=0,1, CDOTS ,10##`0,~~그``외}}'
+        return dict(type='text', sourceScript=script,
+                    text='P(N=k) =\n  c/[k!(10−k)!] × (1/2)¹⁰,  k=0,1,…,10\n  0,  그 외')
+    if script == 'P(X<(다))':
+        return dict(type='text', sourceScript=script, text=script)
+    if script in ('{bar{X}} `', '{bar{x}}', '{hat{y}}  _{i}'):
+        return dict(type='text', sourceScript=script,
+                    text={'{bar{X}} `': 'X̄', '{bar{x}}': 'x̄', '{hat{y}}  _{i}': 'ŷᵢ'}[script])
+    if script.startswith('P` LEFT ( LEFT | {bar{X}}'):
+        assert script == 'P` LEFT ( LEFT | {bar{X}} - mu  RIGHT |  LEQ 0.2 RIGHT )  GEQ 0.9544'
+        return dict(type='text', sourceScript=script, text='P(|X̄ − μ| ≤ 0.2) ≥ 0.9544')
+    # Reserve unused single-letter atoms in this paper for HWP commands
+    # outside the common parser's vocabulary. Replace them only in this tree.
+    symbols = {'CUP': ('mo', '∪'), 'GEQ': ('mo', '≥'), 'CDOTS': ('mo', '⋯'),
+               'chi': ('mi', 'χ'), 'Var': ('mi', 'Var'), 'Cov': ('mi', 'Cov'),
+               '!=': ('mo', '≠'), '{bar{y}}': ('mi', 'ȳ'), '{hat{y}}': ('mi', 'ŷ')}
+    atoms = {}
+    display = script
+    for command, symbol in symbols.items():
+        if command in display:
+            alias = next(ch for ch in 'JQLRTUVWD' if ch not in display)
+            atoms[alias] = list(symbol)
+            display = display.replace(command, ' '+alias+' ')
+
+    def restore(node):
+        if node[0] == 'mi' and node[1] in atoms:
+            return atoms[node[1]]
+        return [restore(x) for x in node] if isinstance(node, list) else node
+
+    tree = restore(convert(display))
+    return dict(type='equation', sourceScript=script, math=tree, label=math_label(tree))
+
+
+def statistics_box(xml):
+    root = ET.fromstring(xml)
+
+    def grid(tbl):
+        rows = []
+        for tr in tbl.findall('./{*}tr'):
+            row = []
+            for cell in tr.findall('./{*}tc'):
+                pieces = []
+                for node in cell.iter():
+                    tag = node.tag.split('}')[-1]
+                    if tag == 'script':
+                        value = math_label(convert(node.text))
+                        pieces.append(re.sub(r'^\((\d+)\)/\((\d+)\)$', r'\1/\2', value))
+                    elif tag == 't':
+                        pieces.append(inline_text(node))
+                row.append(''.join(pieces).strip())
+            rows.append(row)
+        if normalize(rows[0][0]) == '등급교수법':
+            rows[0][0] = '교수법 / 등급'
+        if normalize(rows[0][0]) == 'YX':
+            rows[0][0] = 'X / Y'
+        if len(rows) == 2 and len(rows[0]) == 1:
+            assert [normalize(row[0]) for row in rows] == ['SSA×(나)', 'SSE×(가)']
+            return dict(type='text', text='[SSA×(나)] / [SSE×(가)]')
+        return dict(type='table', rows=rows, caption='통계 자료')
+
+    if root.get('rowCnt') != '1':
+        return [grid(root)]
+    parts = []
+    for p in root.findall('./{*}tr/{*}tc/{*}subList/{*}p'):
+        for item in p.findall('./{*}run/*'):
+            tag = item.tag.split('}')[-1]
+            if tag == 'tbl':
+                if item.get('rowCnt') == '1':
+                    blank = ''.join(inline_text(t) for t in item.iterfind('.//{*}t')).strip()
+                    assert blank in ('(가)', '(나)')
+                    parts.append(dict(type='text', text=' '+blank+' '))
+                else:
+                    parts.append(grid(item))
+            elif tag == 'equation':
+                parts.append(statistics_equation(item.find('./{*}script').text))
+            elif tag == 't':
+                parts.append(dict(type='text', text=inline_text(item).replace('\t', ' ')))
+            else:
+                raise ValueError('통계학개론 상자 요소 확인 필요 ' + tag)
+        parts.append(dict(type='text', text='\n'))
+    return parts[:-1]
+
+
+def blocks(source, prefix, image, styles, *, statistics=False, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False, algorithms=False):
     result = []
     for paragraph in source:
         line = []
@@ -711,6 +799,9 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
             elif t['type'] == 'equation' and native_math:
                 script = t['sourceScript']
+                if statistics:
+                    line.append(statistics_equation(script))
+                    continue
                 if economics and script == '{bar{Q  _{1} Q  _{2}}}':
                     line.append(dict(type='text', text='Q̅₁̅Q̅₂̅', sourceScript=script))
                     continue
@@ -741,7 +832,10 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
                 xml = t['sourceXml']
                 ids = re.findall('binaryItemIDRef="(.*?)"', xml)
-                if database:
+                if statistics:
+                    assert not ids
+                    line.extend(statistics_box(xml))
+                elif database:
                     line.extend(database_box(xml, image, styles))
                 elif economics:
                     assert not ids
@@ -865,7 +959,8 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    flags = dict(algorithms=r['subjectId'] == 'algorithms',
+    flags = dict(statistics=r['subjectId'] == 'statisticsintro',
+                 algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
                  native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
@@ -973,6 +1068,7 @@ def main(check, year, track='dev'):
         'laborintro': (('laborintro',), '고용노동'),
         'network': (('network', 'systemsecurity'), '정보보호'),
         'election': (('election',), '선거행정'),
+        'statisticsintro': (('statisticsintro',), '통계'),
         'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
         'cadastralsurvey': (('cadastralsurvey',), '지적'),
@@ -992,7 +1088,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track in ('nursing', 'communitynursing') else 9
-        track_id = {'cadastralsurvey': 'cadastral-9', 'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
+        track_id = {'cadastralsurvey': 'cadastral-9', 'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'statisticsintro': 'statistics-9', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -1015,7 +1111,7 @@ def main(check, year, track='dev'):
                 entry.update(source='national')
             if track == 'election':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'election'])
-            if track == 'economics':
+            if track in ('economics', 'statisticsintro'):
                 entry.update(source='national', subjectIds=['korean', 'english', 'statisticsintro', 'economicsintro'])
             curriculum['tracks'].append(entry)
     units = catalog['curriculum']['units']

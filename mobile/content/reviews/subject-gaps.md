@@ -2,7 +2,7 @@
 
 신규 과목 작업 대상은 2026년 시행 시험에 한정한다. 기존 수록 자료는 보존한다.
 
-앱 `mobile-f54109cbc4c7baff34a3` 기준. 공식 문항이 없는 37과목은 기존 77과목에서 갱신한 결과다. 이 중 9과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
+앱 `mobile-dd1fc8a616fdcde622c8` 기준. 공식 문항이 없는 36과목은 기존 77과목에서 갱신한 결과다. 이 중 8과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
 
 ## 2026년 전산개발 80문항 수록 완료
 
@@ -21,19 +21,18 @@
 
 전산개발 → 건축 → 전기 → 일반기계 순으로 전문과목을 묶고, 농업·산림자원·사서는 기존 수록 과목의 짝을 먼저 채운다. 이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년 국가직부터 진행한다.
 
-아래 10건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
+아래 9건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
 
 |순서|과목|앱 ID|국가직|지방직|조합 수|
 |---:|---|---|---|---|---:|
 |1|임업경영|`management`|2026|2026|2|
-|2|통계학개론|`statisticsintro`|2026|—|1|
-|3|통신이론|`communications`|—|2026|1|
-|4|형법|`criminal`|2026|—|1|
-|5|형법총론|`criminalgeneral`|2026|—|1|
-|6|형사소송법|`procedure`|2026|—|1|
-|7|형사소송법개론|`procedureintro`|2026|—|1|
-|8|형사정책개론|`criminology`|2026|—|1|
-|9|회계원리|`accountingprinciples`|2026|—|1|
+|2|통신이론|`communications`|—|2026|1|
+|3|형법|`criminal`|2026|—|1|
+|4|형법총론|`criminalgeneral`|2026|—|1|
+|5|형사소송법|`procedure`|2026|—|1|
+|6|형사소송법개론|`procedureintro`|2026|—|1|
+|7|형사정책개론|`criminology`|2026|—|1|
+|8|회계원리|`accountingprinciples`|2026|—|1|
 
 ## 시험지별 검토 대기 목록
 
@@ -43,7 +42,6 @@
 |---|---|---|---|---|
 |임업경영|국가직 가|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`32233221333311144124`|`b1868098aef0104b55de08842d2ef4f134d040da0764794470535a504f0e82ff`|
 |임업경영|지방직 D|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`14143231234441233234`|`d9f9b8b64c6c0ec263afeb5cc09ed61e46439229ee844a8303f5e6b9cf9bb6bb`|
-|통계학개론|국가직 가|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`34321322221443411432`|`db2c11ba765c9c60676ff014ee0a81bc1ff62176dcd23f89754445bae04aa86a`|
 |통신이론|지방직 D|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`31224221314344331112`|`f06565118a5da6d72c2dca05329a6f20517dc4b4bd25163fc9a653ff43e6e101`|
 |형법|국가직 가|[4쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`43141334124222312334`|`0b471a4cfbd43499f36a707e885c3c5ad5eff6ee0b6b87067021562875b2a638`|
 |형법총론|국가직 가|[4쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`43141334124221414323`|`e46cd4690430e0dd25c898d189ddaaa336dd813cf278e666834ebe6ebbcb82f4`|

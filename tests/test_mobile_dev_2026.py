@@ -321,6 +321,19 @@ class DevPapers(unittest.TestCase):
                 expected = expected.replace('｢', '').replace('｣', '')
                 self.assertEqual(''.join(text.split()), ''.join(expected.split()))
 
+    def test_statistics_paper(self):
+        rows, = self.check_papers(dev.STATISTICS, (3,), (3, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '34321322221443411432')
+        for n, value in [(3, '∪'), (5, '회귀  1 20 10'), (8, 'k!(10−k)!'),
+                         (10, 'P(X=x) 1/4'), (11, '교수법 / 등급'), (12, 'Cov(X,Y)=0'),
+                         (13, 'X̄ − μ'), (17, 'ŷ_(i)'), (20, '1 1/4 3/8')]:
+            self.assertIn(value, rows[n-1]['prompt'])
+        self.assertIn('≠', rows[18]['options'][3])
+        self.assertIn('[SSA×(나)] / [SSE×(가)]', rows[14]['options'][2])
+        self.assertAlmostEqual(sum((x-15)**2/15 for x in (20,15,10,15)), 10/3)
+        self.assertEqual(((180-54)/2)/(54/9), 10.5)
+        self.assertEqual(3/8-(5/8)**2, -1/64)
+
     def test_economics_paper(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'economics')
