@@ -25,7 +25,7 @@ void main() {
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
-      'environment-9' => ['chemistry'],
+      'environment-9' => ['chemistry', 'engineering'],
       'electronics-9' => ['electronics'],
       'safety-9' => ['safety', 'disaster'],
       'chemical-9' => ['industrialchemistry', 'chemicalengineering'],
@@ -106,6 +106,9 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final id in [
+        'engineering-05',
+        'engineering-08',
+        'engineering-14',
         'chemistry-06',
         'chemistry-09',
         'chemistry-10',
@@ -163,6 +166,8 @@ void main() {
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
       'national-chemistry-19',
+      'local-engineering-19',
+      'local-engineering-20',
       'local-chemistry-13',
       'local-chemistry-19',
       'national-electronics-16',

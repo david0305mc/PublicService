@@ -105,6 +105,30 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_environment_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'environment')
+        national, local = self.check_papers(dev.ENVIRONMENT, (0, 20), (4, 3))
+        self.assertTrue(national[3]['content']['options'][1][0][-1]['sub'])
+        self.assertIn(') / (폐수 시료의 부피)', national[4]['prompt'])
+        self.assertIn('e^(-kt)', national[13]['options'][3])
+        for paper, number, result in [
+                (national, 5, (9.2-3.2)*50*0.1),
+                (national, 7, 100*28/22.4),
+                (national, 11, round(0.04/(3.14*0.1**2), 2)),
+                (local, 13, 9*32/100),
+                (local, 17, round((16*0.7+44*0.3)/(0.082*273), 2)),
+                (local, 19, (400-50)*10000/1000/(1000*0.05))]:
+            q = paper[number-1]
+            self.assertAlmostEqual(float(q['options'][q['answer']]), result)
+        for paper, number, article in [(national, 8, '001100'), (national, 10, '000102'),
+                                       (local, 8, '003400'), (local, 18, '000200'), (local, 20, '000200')]:
+            q = paper[number-1]
+            self.assertIn('joNo='+article, q['references'][-1]['url'])
+            self.assertIn('efYd='+q['examDate'].replace('-', ''), q['references'][-1]['url'])
+            if q != national[7]:
+                self.assertIn('flDownload', q['references'][0]['url'])
+
     def test_chemistry_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'chemistry')

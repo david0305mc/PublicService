@@ -42,10 +42,12 @@ ELECTRONICS = [f'mobile/content/reviews/electronics-2026-{exam}-electronics.json
                for exam in ('national', 'local')]
 CHEMISTRY = [f'mobile/content/reviews/chemistry-2026-{exam}-chemistry.json'
              for exam in ('national', 'local')]
-TRACKS = {'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+ENVIRONMENT = [f'mobile/content/reviews/environment-2026-{exam}-engineering.json'
+               for exam in ('national', 'local')]
+TRACKS = {'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry')
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering')
 NUMBERS = list(range(1, 21))
 
 
@@ -147,6 +149,9 @@ def table(xml):
         assert len(rows) == 17 and all(len(row) == 5 for row in rows)
         assert [''.join(row[:4]) for row in rows[1:]] == [format(i, '04b') for i in range(16)]
         return dict(type='table', caption='진리표', rows=[scripts, *rows[1:]])
+    if len(rows) == 2 and rows[1] == ['폐수 시료의 부피']:
+        assert len(rows[0]) == 1 and ''.join(rows[0][0].split()) == '희석수의부피＋폐수시료의부피'
+        return dict(type='text', text=f'({rows[0][0]}) / ({rows[1][0]})')
     if '위험도(Risk)' in xml:
         fraction, = [t for t in root.iterfind('.//{*}tbl') if len(t.findall('./{*}tr')) == 2]
         numerator, denominator = [cell(row.find('./{*}tc')).strip() for row in fraction.findall('./{*}tr')]
@@ -266,7 +271,9 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
                     assert re.fullmatch(r'[ABCD̅+·]+', value)
                     line.append(dict(type='text', text=value, sourceScript=script))
                     continue
-                tree = convert(script.replace('_{out}', '_{o u t}').replace('_{in}', '_{i n}'))
+                # Separate the rate constant and time in the first-order decay exponent.
+                display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                tree = convert(display.replace('_{out}', '_{o u t}').replace('_{in}', '_{i n}'))
                 line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
             elif t['type'] == 'equation':
                 line.append(dict(type='text', text=equation(t['sourceScript'])))
