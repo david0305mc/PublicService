@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'study.dart';
+import 'study_brand.dart';
 import 'login_screen.dart';
 import 'google_account.dart';
 import 'google_account_card.dart';
@@ -22,9 +23,6 @@ import 'privacy_links.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
-
-const pine = Color(0xFF236451);
-const paper = Color(0xFFF5F8F6);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -87,8 +85,30 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
         theme: ThemeData(
           useMaterial3: true,
           scaffoldBackgroundColor: paper,
-          colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper),
+          colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
+              .copyWith(
+                primary: pine,
+                onSurface: ink,
+                secondaryContainer: const Color(0xFFD7F5E7),
+                onSecondaryContainer: pine,
+              ),
+          navigationBarTheme: NavigationBarThemeData(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            height: 72,
+            indicatorColor: const Color(0xFFD7F5E7),
+            labelTextStyle: WidgetStateProperty.resolveWith((states) {
+              final active = states.contains(WidgetState.selected);
+              return TextStyle(
+                fontSize: 12,
+                color: active ? pine : const Color(0xFF536562),
+                fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+              );
+            }),
+          ),
           appBarTheme: const AppBarTheme(
+            centerTitle: false,
+            titleSpacing: 20,
             backgroundColor: paper,
             surfaceTintColor: Colors.transparent,
           ),
@@ -97,11 +117,14 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
             elevation: 0,
             margin: const EdgeInsets.only(bottom: 12),
             shape: RoundedRectangleBorder(
+              side: const BorderSide(color: Color(0xFFE0EAE6)),
               borderRadius: BorderRadius.circular(20),
             ),
           ),
           filledButtonTheme: FilledButtonThemeData(
             style: FilledButton.styleFrom(
+              textStyle: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
               minimumSize: const Size(48, 52),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -359,12 +382,12 @@ class _HomeState extends State<Home> {
                 MediaQuery.sizeOf(context).width < 480 ||
                     MediaQuery.textScalerOf(context).scale(1) > 1.2
                 ? SizedBox(
-                    width: 72,
+                    width: 86,
                     child: Text(
                       (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
                           ? 'Google · 기기 저장'
                           : '게스트 · 기기 저장',
-                      style: const TextStyle(fontSize: 10, color: pine),
+                      style: const TextStyle(fontSize: 11, color: pine),
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -393,7 +416,11 @@ class _HomeState extends State<Home> {
                       SupportPage(purchase: SupportScope.of(context)),
                 ),
               ),
-              icon: const Icon(Icons.favorite_outline, size: 18),
+              icon: const Icon(
+                Icons.favorite_outline,
+                color: Color(0xFFB74C45),
+                size: 18,
+              ),
               label: const Text('후원'),
             ),
           ),

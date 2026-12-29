@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'study.dart';
+import 'study_brand.dart';
 import 'google_account.dart';
 import 'privacy_links.dart';
 
@@ -97,35 +98,47 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Icon(
-                        Icons.menu_book_rounded,
-                        size: 46,
-                        color: Color(0xFF236451),
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: pine,
+                        borderRadius: BorderRadius.circular(26),
+                      ),
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: StudyMark(),
+                          ),
+                          Text(
+                            '스마트 기출',
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                          SizedBox(height: 10),
+                          Text(
+                            '나만의 속도로,\n오늘의 한 문제부터.',
+                            style: TextStyle(
+                              fontSize: 19,
+                              height: 1.45,
+                              color: mint,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 18),
-                    Text(
-                      '스마트 기출',
-                      style: Theme.of(context).textTheme.headlineLarge
-                          ?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      '나만의 속도로,\n오늘의 한 문제부터.',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        height: 1.4,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 26),
                     const Text(
                       '학습을 시작할 방법을 선택해 주세요.',
+                      textAlign: TextAlign.center,
                       style: TextStyle(height: 1.6),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 16),
                     if (showGoogle)
                       OutlinedButton(
                         key: const ValueKey('google-sign-in'),

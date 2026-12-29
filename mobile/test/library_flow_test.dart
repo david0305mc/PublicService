@@ -55,6 +55,24 @@ void main() {
     });
   }
 
+  testWidgets('small screen with large text can start from the daily goal', (
+    tester,
+  ) async {
+    phone(tester, scale: 1.5);
+    tester.view.physicalSize = const Size(320, 680);
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await tester.pumpWidget(GongbuApp(controller: c));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('문제 고르기'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('8급 간호 selects only local papers and restores the track', (
     tester,
   ) async {
@@ -201,6 +219,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await capture(tester, boundary, 'start');
+      expect(find.text('문제 고르기'), findsOneWidget);
       await tester.tap(find.text('내 시험 설정'));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(DropdownButtonFormField<String>));
@@ -262,10 +282,15 @@ void main() {
       await tester.tap(find.byType(NavigationDestination).at(0));
       await tester.pumpAndSettle();
       expect(find.text('이어 풀기'), findsOneWidget);
+      if (const bool.fromEnvironment('CAPTURE_LIBRARY')) {
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+      }
       await capture(tester, boundary, 'home');
       await tester.ensureVisible(find.text('이어 풀기'));
       await tester.tap(find.text('이어 풀기'));
       await tester.pumpAndSettle();
+      await capture(tester, boundary, 'reader');
       expect(c.session!['index'], 1);
       expect(tester.takeException(), isNull);
     },

@@ -85,10 +85,10 @@ class _AnswerChoices extends StatelessWidget {
             backgroundColor: wrong
                 ? const Color(0xFFFFEEEE)
                 : right || picked
-                ? const Color(0xFFE5F1E9)
+                ? const Color(0xFFE1F6EC)
                 : Colors.white,
             side: BorderSide(
-              color: right || picked ? ink : const Color(0xFFDDDCD6),
+              color: right || picked ? ink : const Color(0xFF899E97),
               width: picked ? 2 : 1,
             ),
             shape: RoundedRectangleBorder(
@@ -99,12 +99,23 @@ class _AnswerChoices extends StatelessWidget {
             mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '${i + 1}',
-                style: TextStyle(
-                  color: ink,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 18,
+              Container(
+                constraints: BoxConstraints(
+                  minWidth: compact ? 24 : 30,
+                  minHeight: compact ? 24 : 30,
+                ),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: right || picked ? ink : const Color(0xFFEAF2EF),
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '${i + 1}',
+                  style: TextStyle(
+                    color: right || picked ? Colors.white : pine,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
                 ),
               ),
               if (!compact) ...[
@@ -368,7 +379,7 @@ class _ResultNumber extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color, background) = switch (status) {
-      '정답' => (Icons.check, pine, const Color(0xFFE5F1E9)),
+      '정답' => (Icons.check, pine, const Color(0xFFE1F6EC)),
       '채점 제외' => (Icons.remove, Colors.black54, const Color(0xFFEEEEEE)),
       _ => (Icons.close, _wrongInk, const Color(0xFFFFEEEE)),
     };
