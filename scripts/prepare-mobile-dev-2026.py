@@ -49,7 +49,8 @@ ACCOUNTING = [f'mobile/content/reviews/accounting-2026-{exam}-accounting.json'
 NURSING = ['mobile/content/reviews/nursing-2026-local-nursing.json']
 ECONOMICS = ['mobile/content/reviews/economics-2026-national-economicsintro.json']
 PUBLIC_HEALTH = ['mobile/content/reviews/publichealth-2026-local-publichealth.json']
-TRACKS = {'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+ELECTION = ['mobile/content/reviews/election-2026-national-election.json']
+TRACKS = {'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro')
@@ -77,10 +78,21 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'election':
+        if exam != 'national' or r['answerPage'] != 1:
+            raise ValueError('공직선거법 국가직 정답표 불일치')
+        for item in r['solutions']:
+            if not item.get('legalEvidence') or any(
+                law['law'] != '공직선거법' or law['observedEffectiveDate'] != '2026-03-19'
+                for law in item['legalEvidence']
+            ):
+                raise ValueError('공직선거법 시험일 시행본 누락')
+            if len(item.get('cases', [])) != {6: 3, 13: 1}.get(item['number'], 0):
+                raise ValueError('공직선거법 판례 불일치')
     if subject == 'publichealth':
         if exam != 'local' or r['answerPage'] != 1:
             raise ValueError('공중보건 지방직 정답표 불일치')
@@ -558,6 +570,8 @@ def build(path):
         row['answerPage'] = r['answerPage']
         if 'acceptedAnswers' in s:
             row['acceptedAnswers'] = [v-1 for v in s['acceptedAnswers']]
+        if 'cases' in s:
+            row['references'] = list(s['cases'])
         if 'reference' in s:
             row['references'] = [dict(url=s['reference'], label='검토 근거')]
         if 'legalEvidence' in s:
@@ -574,6 +588,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'election': (('election',), '선거행정'),
         'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
         'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
@@ -593,6 +608,8 @@ def main(check, year, track='dev'):
                          subjectIds=['korean', 'english', *subjects], available=True)
             if track == 'nursing':
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
+            if track == 'election':
+                entry.update(source='national', subjectIds=['korean', 'english', 'law', 'election'])
             if track == 'economics':
                 entry.update(source='national', subjectIds=['korean', 'english', 'statisticsintro', 'economicsintro'])
             curriculum['tracks'].append(entry)

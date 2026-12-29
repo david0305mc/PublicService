@@ -108,6 +108,18 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_election(self):
+        rows, = self.check_papers(dev.ELECTION, (0,), (1, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '41324422132423134141')
+        for n in (7, 11, 12, 15, 18):
+            for mark in 'ㄱㄴㄷㄹ':
+                self.assertIn(mark + '.', rows[n-1]['prompt'])
+        for n in (6, 13):
+            bad = dev.read(dev.ELECTION[0])
+            del bad['solutions'][n-1]['cases']
+            with self.assertRaisesRegex(ValueError, '판례'):
+                dev.validate(bad)
+
     def test_public_health(self):
         local, = self.check_papers(dev.PUBLIC_HEALTH, (20,), (None, 1))
         self.assertEqual(''.join(str(q['answer']+1) for q in local), '42142444324133311243')
