@@ -661388,6 +661388,2956 @@
       "publishReady": true,
       "answerPage": 3,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-01",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "반송파를 포함한 양측파대 변조",
+      "prompt": "반송파 양측파대(DSB－LC) 변조에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "DSB－LC 변조는 동기식 수신기로 원 신호의 복원이 불가능하다.",
+        "실수 신호를 DSB－LC 변조한 경우, 반송파 신호를 기준으로 상측파대와 하측파대의 진폭스펙트럼이 대칭이다.",
+        "DSB－LC 변조는 수신기에서 반송파 복원이라는 과정이 필요 없으므로 DSB－SC 수신기에 비해 간단히 구현 가능하다는 장점이 있다.",
+        "DSB－LC 변조에서 변조지수를 작게 할수록 송신 신호의 전체 전력 중 반송파 신호가 차지하는 비가 커지므로 전력효율이 낮아진다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/3634024fd8fc69506e6bf63675d6464e9ea1ecee8eece2ec5d74a67fc5a58d53.webp",
+              "alt": "2026년 국가직 7급 통신이론 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "DSB－LC 변조는 동기식 수신기로 원 신호의 복원이 불가능하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "실수 신호를 DSB－LC 변조한 경우, 반송파 신호를 기준으로 상측파대와 하측파대의 진폭스펙트럼이 대칭이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DSB－LC 변조는 수신기에서 반송파 복원이라는 과정이 필요 없으므로 DSB－SC 수신기에 비해 간단히 구현 가능하다는 장점이 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "DSB－LC 변조에서 변조지수를 작게 할수록 송신 신호의 전체 전력 중 반송파 신호가 차지하는 비가 커지므로 전력효율이 낮아진다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/3634024fd8fc69506e6bf63675d6464e9ea1ecee8eece2ec5d74a67fc5a58d53.webp",
+          "alt": "2026년 국가직 7급 통신이론 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "반송파 양측파대(DSB－LC) 변조에 대한 설명으로 옳지 않은 것은?\n①DSB－LC 변조는 동기식 수신기로 원 신호의 복원이 불가능하다.\n②실수 신호를 DSB－LC 변조한 경우, 반송파 신호를 기준으로 상측파대와 하측파대의 진폭스펙트럼이 대칭이다.\n③DSB－LC 변조는 수신기에서 반송파 복원이라는 과정이 필요 없으므로 DSB－SC 수신기에 비해 간단히 구현 가능하다는 장점이 있다.\n④DSB－LC 변조에서 변조지수를 작게 할수록 송신 신호의 전체 전력 중 반송파 신호가 차지하는 비가 커지므로 전력효율이 낮아진다.",
+      "answer": 0,
+      "explanation": "반송파가 있는 AM 신호도 동기 검파할 수 있다. 반송파가 있어 조건을 충족하면 포락선 검파도 가능하다.",
+      "choiceNotes": [
+        "동기 수신기에서 기준 반송파와 곱한 뒤 저역통과시키면 원 신호를 복원할 수 있다.",
+        "실수 메시지의 양·음 주파수 성분은 크기가 대칭이므로 두 측파대의 전력분포도 대칭이다.",
+        "과변조가 없으면 포락선 검파로 별도 반송파 복원 회로를 생략할 수 있다.",
+        "변조지수가 작으면 정보가 실린 측파대의 전력이 상대적으로 작아진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-02",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "선형성과 시불변성",
+      "prompt": "y(t)=t·x²(t−1)인 시스템의 특성은?",
+      "options": [
+        "선형, 시불변",
+        "선형, 시변",
+        "비선형, 시불변",
+        "비선형, 시변"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/9f1bc18adfc49cea1be07b00330185747ef7fd568db1d2f6cfc222c4a27c3b36.webp",
+              "alt": "2026년 국가직 7급 통신이론 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "선형, 시불변"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "선형, 시변"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비선형, 시불변"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비선형, 시변"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/9f1bc18adfc49cea1be07b00330185747ef7fd568db1d2f6cfc222c4a27c3b36.webp",
+          "alt": "2026년 국가직 7급 통신이론 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "y(t)=t·x²(t−1)인 시스템의 특성은?\n①선형, 시불변\n②선형, 시변\n③비선형, 시불변\n④비선형, 시변",
+      "answer": 3,
+      "explanation": "입력을 두 배로 하면 출력은 네 배가 된다. 입력을 늦춰도 앞의 시간 인자 t는 그대로여서 전체 출력을 늦춘 것과 다르다.",
+      "choiceNotes": [
+        "제곱과 명시적 시간 인자가 각각 두 조건을 깨뜨린다.",
+        "시간에 따라 달라지지만 제곱 때문에 선형이 아니다.",
+        "고정 지연만 있으면 시불변일 수 있으나 여기에는 t가 곱해져 있다.",
+        "동차성도 시간 이동 불변성도 만족하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-03",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "가우스 잡음 채널 용량",
+      "prompt": "대역폭 1 MHz, SNR 7인 AWGN 채널의 용량(Mbps)은?",
+      "options": [
+        "1",
+        "3",
+        "7",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/1329c555a8931e323b6c8a5371f69dd3da0aa7b00e5a6d0b70d6cd461b9538bd.webp",
+              "alt": "2026년 국가직 7급 통신이론 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/1329c555a8931e323b6c8a5371f69dd3da0aa7b00e5a6d0b70d6cd461b9538bd.webp",
+          "alt": "2026년 국가직 7급 통신이론 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "대역폭 1 MHz, SNR 7인 AWGN 채널의 용량(Mbps)은?\n①1\n②3\n③7\n④8",
+      "answer": 1,
+      "explanation": "섀넌 공식에서 대역폭에 log₂(1+SNR)을 곱한다. 7은 선형 전력비로 주어졌다.",
+      "choiceNotes": [
+        "대역폭의 숫자만 사용해 주파수당 전송량을 빠뜨렸다.",
+        "log₂8=3이므로 1 MHz에서 3 Mbps다.",
+        "신호대잡음비를 대역폭에 그대로 곱한 결과다.",
+        "1을 더한 뒤 밑이 2인 로그를 취해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-04",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "8PSK 그레이 부호",
+      "prompt": "8PSK 그레이 코드 표에서 0부터 π/4씩 늘어날 때 홀수 번째 위상 배수의 코드가 001, 010, 111, 100이다. 0, π/2, π, 3π/2의 코드는?",
+      "options": [
+        "000, 011, 110, 101",
+        "110, 011, 000, 101",
+        "000, 101, 110, 011",
+        "101, 011, 110, 000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/278aa1a34d0a6a18e14aa54faaf36c2ff19c6d1a5ad679dd86378b6e08dcded7.webp",
+              "alt": "2026년 국가직 7급 통신이론 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "000, 011, 110, 101"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "110, 011, 000, 101"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "000, 101, 110, 011"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "101, 011, 110, 000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/278aa1a34d0a6a18e14aa54faaf36c2ff19c6d1a5ad679dd86378b6e08dcded7.webp",
+          "alt": "2026년 국가직 7급 통신이론 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "8PSK 그레이 코드 표에서 0부터 π/4씩 늘어날 때 홀수 번째 위상 배수의 코드가 001, 010, 111, 100이다. 0, π/2, π, 3π/2의 코드는?\n①000, 011, 110, 101\n②110, 011, 000, 101\n③000, 101, 110, 011\n④101, 011, 110, 000",
+      "answer": 0,
+      "explanation": "원형으로 인접한 두 심볼은 한 비트씩 달라야 한다. 마지막 100과 첫 코드 사이도 확인한다.",
+      "choiceNotes": [
+        "000→001→011→010→110→111→101→100→000의 모든 단계에서 한 자리만 변한다.",
+        "110에서 001로 갈 때 세 자리가 바뀐다.",
+        "101과 다음 010이 세 자리 모두 다르다.",
+        "010에서 110은 맞지만 111에서 000으로 세 자리가 바뀐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-05",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "대역확산 처리이득",
+      "prompt": "직접시퀀스 BPSK 대역확산에서 칩률 10⁷ chips/s, 정보율 10³ bps일 때 처리이득(dB)은?",
+      "options": [
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/fbcbca924d0631a3fb621535188e90e7ce7a6fd9b0d77c6d4f358a91312b31ab.webp",
+              "alt": "2026년 국가직 7급 통신이론 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/fbcbca924d0631a3fb621535188e90e7ce7a6fd9b0d77c6d4f358a91312b31ab.webp",
+          "alt": "2026년 국가직 7급 통신이론 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직접시퀀스 BPSK 대역확산에서 칩률 10⁷ chips/s, 정보율 10³ bps일 때 처리이득(dB)은?\n①20\n②30\n③40\n④50",
+      "answer": 2,
+      "explanation": "BPSK에서 비트 하나를 나타내는 칩 수는 칩률을 비트율로 나눈 10⁴이다.",
+      "choiceNotes": [
+        "20 dB는 이득 100에 해당한다.",
+        "30 dB라면 비트당 칩이 1,000개다.",
+        "10log₁₀(10⁷/10³)=40 dB다.",
+        "50 dB에는 10⁵배의 확산비가 필요하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-06",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "위성 궤도와 전파 특성",
+      "prompt": "정지궤도 위성과 비교하여 저궤도 위성통신 시스템의 특징에 대한 설명으로 옳지 않은 것은? (단, 동일한 주파수 대역을 사용한다)",
+      "options": [
+        "도플러 영향이 크다.",
+        "동일한 송신 전력에 대한 수신 전력이 크다.",
+        "전파 지연이 크다.",
+        "연속 서비스를 위해 더 많은 위성으로 구성된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/eafaac0e34e0cdabbbead377742a741e38db0d8f5702ee5ed7d1bc56befd3bfe.webp",
+              "alt": "2026년 국가직 7급 통신이론 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "도플러 영향이 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "동일한 송신 전력에 대한 수신 전력이 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "전파 지연이 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "연속 서비스를 위해 더 많은 위성으로 구성된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/eafaac0e34e0cdabbbead377742a741e38db0d8f5702ee5ed7d1bc56befd3bfe.webp",
+          "alt": "2026년 국가직 7급 통신이론 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정지궤도 위성과 비교하여 저궤도 위성통신 시스템의 특징에 대한 설명으로 옳지 않은 것은? (단, 동일한 주파수 대역을 사용한다)\n①도플러 영향이 크다.\n②동일한 송신 전력에 대한 수신 전력이 크다.\n③전파 지연이 크다.\n④연속 서비스를 위해 더 많은 위성으로 구성된다.",
+      "answer": 2,
+      "explanation": "저궤도는 지상과 가까워 신호의 이동 시간이 줄어들고 지상에서 본 위성의 위치는 더 빠르게 변한다.",
+      "choiceNotes": [
+        "상대적인 방사 방향 속도 변화가 커서 도플러 영향이 커진다.",
+        "같은 주파수와 안테나 조건이면 짧은 거리에서 경로손실이 작다.",
+        "전파 속도가 같을 때 짧은 경로의 지연은 더 작다.",
+        "위성 한 대의 가시 면적과 시간이 제한되어 연속 서비스에 여러 대가 필요하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-07",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "직접확산과 주파수 도약",
+      "prompt": "대역확산 통신 시스템에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "군 통신에서 시작되고 개발되었지만 현재 CDMA 이동통신에서도 활용되고 있다.",
+        "주파수 도약 대역확산 방식은 PN 부호를 정보 비트 신호 열에 곱하여 대역을 확산하는 방식이다.",
+        "PN 부호는 랜덤 부호와 유사한 특성을 지니지만 통계적인 특성이 일정하여 대역확산 통신 시스템에서 사용된다.",
+        "PN 부호 생성기는 시프트 레지스터와 모듈로－2 덧셈기로 구성할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/b6a0025039701f55558705b8358fa93cdb0fc96d0cf7aeda99d18ea3ee19f67b.webp",
+              "alt": "2026년 국가직 7급 통신이론 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "군 통신에서 시작되고 개발되었지만 현재 CDMA 이동통신에서도 활용되고 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "주파수 도약 대역확산 방식은 PN 부호를 정보 비트 신호 열에 곱하여 대역을 확산하는 방식이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "PN 부호는 랜덤 부호와 유사한 특성을 지니지만 통계적인 특성이 일정하여 대역확산 통신 시스템에서 사용된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "PN 부호 생성기는 시프트 레지스터와 모듈로－2 덧셈기로 구성할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/b6a0025039701f55558705b8358fa93cdb0fc96d0cf7aeda99d18ea3ee19f67b.webp",
+          "alt": "2026년 국가직 7급 통신이론 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "대역확산 통신 시스템에 대한 설명으로 옳지 않은 것은?\n①군 통신에서 시작되고 개발되었지만 현재 CDMA 이동통신에서도 활용되고 있다.\n②주파수 도약 대역확산 방식은 PN 부호를 정보 비트 신호 열에 곱하여 대역을 확산하는 방식이다.\n③PN 부호는 랜덤 부호와 유사한 특성을 지니지만 통계적인 특성이 일정하여 대역확산 통신 시스템에서 사용된다.\n④PN 부호 생성기는 시프트 레지스터와 모듈로－2 덧셈기로 구성할 수 있다.",
+      "answer": 1,
+      "explanation": "주파수 도약은 부호에 맞추어 반송 주파수를 옮기고 직접확산은 정보 신호에 빠른 칩열을 곱한다.",
+      "choiceNotes": [
+        "대역확산 기법은 군용 통신과 CDMA 이동통신에서 활용됐다.",
+        "정보 비트에 PN열을 직접 곱한다는 설명은 직접확산 방식이다.",
+        "정해진 규칙으로 재생하면서 잡음과 비슷한 통계 특성을 얻는다.",
+        "시프트 레지스터와 배타적 논리합으로 PN열을 만들 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-08",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "OFDM과 채널 페이딩",
+      "prompt": "OFDM에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "변조와 다중화를 결합한 방식이다.",
+        "평탄 페이딩(flat fading)을 주파수 선택적인 페이딩으로 바꾸는 효과가 있다.",
+        "인접 서브 채널과 주파수 대역이 겹쳐도 되는 이유는 서로 직교하기 때문이다.",
+        "순환전치(cyclic prefix)는 신호의 직교성을 유지하기 위한 것이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/f16f9bb5cbed93ab606174fd66da388a4e52bbe37d9d661ad37215270c354a93.webp",
+              "alt": "2026년 국가직 7급 통신이론 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "변조와 다중화를 결합한 방식이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "평탄 페이딩(flat fading)을 주파수 선택적인 페이딩으로 바꾸는 효과가 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "인접 서브 채널과 주파수 대역이 겹쳐도 되는 이유는 서로 직교하기 때문이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "순환전치(cyclic prefix)는 신호의 직교성을 유지하기 위한 것이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/f16f9bb5cbed93ab606174fd66da388a4e52bbe37d9d661ad37215270c354a93.webp",
+          "alt": "2026년 국가직 7급 통신이론 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "OFDM에 대한 설명으로 옳지 않은 것은?\n①변조와 다중화를 결합한 방식이다.\n②평탄 페이딩(flat fading)을 주파수 선택적인 페이딩으로 바꾸는 효과가 있다.\n③인접 서브 채널과 주파수 대역이 겹쳐도 되는 이유는 서로 직교하기 때문이다.\n④순환전치(cyclic prefix)는 신호의 직교성을 유지하기 위한 것이다.",
+      "answer": 1,
+      "explanation": "넓은 대역을 좁은 부채널로 나누면 전체 대역에서 주파수 선택적인 채널도 각 부채널 안에서는 평탄하게 근사할 수 있다.",
+      "choiceNotes": [
+        "다수의 반송파에 각각 변조한 데이터를 병렬로 보낸다.",
+        "평탄 페이딩에서 주파수 선택적 페이딩으로 바꾼다는 방향이 반대다.",
+        "유효 심볼 시간 동안 직교하므로 스펙트럼이 겹쳐도 구별할 수 있다.",
+        "지연확산을 덮는 순환전치는 다중경로에서도 부반송파 직교성 유지에 도움을 준다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-09",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "자유공간 손실 차이",
+      "prompt": "정지궤도와 저궤도 위성의 거리가 각각 36,000 km와 600 km일 때 같은 주파수에서 자유공간손실 차이(dB)는? log₁₀2=0.3, log₁₀3=0.48",
+      "options": [
+        "17.8",
+        "21.4",
+        "35.6",
+        "71.2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/de88f9a7fa32a4cfb2bd18d746937ac8b97aff3e08e75978cc5482be032ef667.webp",
+              "alt": "2026년 국가직 7급 통신이론 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "17.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "21.4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "35.6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "71.2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/de88f9a7fa32a4cfb2bd18d746937ac8b97aff3e08e75978cc5482be032ef667.webp",
+          "alt": "2026년 국가직 7급 통신이론 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정지궤도와 저궤도 위성의 거리가 각각 36,000 km와 600 km일 때 같은 주파수에서 자유공간손실 차이(dB)는? log₁₀2=0.3, log₁₀3=0.48\n①17.8\n②21.4\n③35.6\n④71.2",
+      "answer": 2,
+      "explanation": "주파수가 같으면 거리에 대한 항만 남는다. 거리비는 36,000/600=60이다.",
+      "choiceNotes": [
+        "log₁₀60=1.78에 10을 곱한 값이며 거리는 제곱으로 손실에 들어간다.",
+        "두 궤도 고도의 차이보다 비를 먼저 구해야 한다.",
+        "20×(1+0.3+0.48)=35.6 dB다.",
+        "거리 제곱을 반영한 뒤 다시 두 배로 계산했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-10",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "상호정보량의 대칭성",
+      "prompt": "입력 X, 출력 Y인 AWGN 채널의 상호정보량 및 엔트로피에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "I(X,Y)≤min{H(X),H(Y)}",
+        "I(X,Y)=H(X)+H(Y)−H(X,Y)",
+        "I(X,Y)=H(X)−H(X 조건 Y)",
+        "I(X,Y)≠I(Y,X)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/0eeabc58edcc8988eea6145d7c2d042add96d1e593148c5c8b1fa9290fa7e32c.webp",
+              "alt": "2026년 국가직 7급 통신이론 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "I(X,Y)≤min{H(X),H(Y)}"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "I(X,Y)=H(X)+H(Y)−H(X,Y)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "I(X,Y)=H(X)−H(X 조건 Y)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "I(X,Y)≠I(Y,X)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/0eeabc58edcc8988eea6145d7c2d042add96d1e593148c5c8b1fa9290fa7e32c.webp",
+          "alt": "2026년 국가직 7급 통신이론 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입력 X, 출력 Y인 AWGN 채널의 상호정보량 및 엔트로피에 대한 설명으로 옳지 않은 것은?\n①I(X,Y)≤min{H(X),H(Y)}\n②I(X,Y)=H(X)+H(Y)−H(X,Y)\n③I(X,Y)=H(X)−H(X 조건 Y)\n④I(X,Y)≠I(Y,X)",
+      "answer": 3,
+      "explanation": "상호정보량은 두 변수의 순서를 바꿔도 같다. 문제의 H 표기는 통상적인 이산 엔트로피 기준으로 읽는다.",
+      "choiceNotes": [
+        "이산변수에서는 각각의 엔트로피가 상한이다. AWGN의 연속 출력에 대한 미분엔트로피까지 이 상한을 일반화할 수는 없다.",
+        "각각의 엔트로피 합에서 결합 엔트로피를 빼면 공유 정보가 남는다.",
+        "Y를 관측해 감소한 X의 불확실성이 상호정보량이다.",
+        "정의가 두 변수에 대해 대칭이므로 서로 다르다는 주장은 틀리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-11",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "균등분포의 면적 확률",
+      "prompt": "단위구간에서 균등하게 고른 X,Y에 대해 X>0.5, Y>0.5, X<Y가 모두 성립할 확률은?",
+      "options": [
+        "0.125",
+        "0.25",
+        "0.5",
+        "0.75"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/1e34fa90f52e243ff1dae4b8d0327f348322dddb0f2902b318aa6f89670fbcbb.webp",
+              "alt": "2026년 국가직 7급 통신이론 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.125"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.25"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.75"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/1e34fa90f52e243ff1dae4b8d0327f348322dddb0f2902b318aa6f89670fbcbb.webp",
+          "alt": "2026년 국가직 7급 통신이론 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단위구간에서 균등하게 고른 X,Y에 대해 X>0.5, Y>0.5, X<Y가 모두 성립할 확률은?\n①0.125\n②0.25\n③0.5\n④0.75",
+      "answer": 0,
+      "explanation": "독립적으로 고른 두 수가 모두 0.5보다 큰 영역은 단위 정사각형의 1/4이다. 대각선 위 영역은 그 절반이다.",
+      "choiceNotes": [
+        "변 길이 1/2의 직각이등변삼각형 넓이는 1/8이다.",
+        "두 수의 대소 조건을 반영하지 않은 면적이다.",
+        "대소만 비교하고 두 수의 하한을 무시했다.",
+        "둘 중 적어도 하나가 0.5보다 클 확률이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-12",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "곱 신호의 표본화",
+      "prompt": "x(t)=10cos(2000πt)cos(6000πt)를 에일리어싱 없이 표본화하는 최소 주파수(kHz)는?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/aed0f13d5aa7e3d98d20873bbc82eb1ebf5142e572cde8825506d81962678b91.webp",
+              "alt": "2026년 국가직 7급 통신이론 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/aed0f13d5aa7e3d98d20873bbc82eb1ebf5142e572cde8825506d81962678b91.webp",
+          "alt": "2026년 국가직 7급 통신이론 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x(t)=10cos(2000πt)cos(6000πt)를 에일리어싱 없이 표본화하는 최소 주파수(kHz)는?\n①2\n②4\n③6\n④8",
+      "answer": 3,
+      "explanation": "코사인 곱을 합으로 바꾸면 3 kHz와 1 kHz의 합과 차인 4 kHz, 2 kHz가 나온다.",
+      "choiceNotes": [
+        "2 kHz는 낮은 쪽 성분 하나의 주파수다.",
+        "최고 주파수 자체는 통상적인 나이퀴스트율의 절반이다.",
+        "곱하기 전의 3 kHz만 최고 주파수로 보았다.",
+        "최고 주파수 4 kHz의 두 배인 8 kHz다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-13",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "AM 변조지수와 전력효율",
+      "prompt": "s(t)=30cos(200πt)+10cos(160πt)+10cos(240πt)에서 AM 변조지수와 전력효율은?",
+      "options": [
+        "2/3, 1/11",
+        "1/2, 1/9",
+        "1/3, 1/5",
+        "2/3, 2/11"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/222783f964646b11d9bb5ff17ab43333ff4803a7edb329d3fb79f59763b04d16.webp",
+              "alt": "2026년 국가직 7급 통신이론 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/3, 1/11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/2, 1/9"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1/3, 1/5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2/3, 2/11"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/222783f964646b11d9bb5ff17ab43333ff4803a7edb329d3fb79f59763b04d16.webp",
+          "alt": "2026년 국가직 7급 통신이론 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "s(t)=30cos(200πt)+10cos(160πt)+10cos(240πt)에서 AM 변조지수와 전력효율은?\n①2/3, 1/11\n②1/2, 1/9\n③1/3, 1/5\n④2/3, 2/11",
+      "answer": 3,
+      "explanation": "각 측파대의 진폭은 반송파 진폭에 변조지수의 절반을 곱한 값이다. 따라서 10=30m/2다.",
+      "choiceNotes": [
+        "효율에서 측파대 하나의 전력만 분자에 넣었다.",
+        "m=1/2라면 측파대 진폭은 7.5가 되어야 한다.",
+        "측파대 한쪽의 진폭비 1/3을 그대로 변조지수로 썼다.",
+        "m=2/3이며 양쪽 측파대의 전력비는 200/(900+200)=2/11이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-14",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "주변확률과 엔트로피",
+      "prompt": "X,Y의 결합확률표에서 X=0 행은 1/2, 1/4이고 X=1 행은 1/4, 0이다. H(X)는?",
+      "options": [
+        "2−(3/4)log₂3",
+        "2−(1/2)log₂3",
+        "(3/4)log₂3−1",
+        "(1/2)log₂3−1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/5753c6e7894de45ad9b983d322618e291a65061d5910acd9a7ae7c5255b366d9.webp",
+              "alt": "2026년 국가직 7급 통신이론 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2−(3/4)log₂3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2−(1/2)log₂3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(3/4)log₂3−1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(1/2)log₂3−1"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/5753c6e7894de45ad9b983d322618e291a65061d5910acd9a7ae7c5255b366d9.webp",
+          "alt": "2026년 국가직 7급 통신이론 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "X,Y의 결합확률표에서 X=0 행은 1/2, 1/4이고 X=1 행은 1/4, 0이다. H(X)는?\n①2−(3/4)log₂3\n②2−(1/2)log₂3\n③(3/4)log₂3−1\n④(1/2)log₂3−1",
+      "answer": 0,
+      "explanation": "각 행을 더하면 X의 두 확률은 3/4, 1/4다. 각각에 정보량인 음의 밑 2 로그를 곱해 더한다.",
+      "choiceNotes": [
+        "−(3/4)log₂(3/4)−(1/4)log₂(1/4)=2−(3/4)log₂3이다.",
+        "log₂3 항의 가중치는 1/2이 아니라 3/4이다.",
+        "확률의 로그에 붙는 부호와 상수항이 모두 다르다.",
+        "확률질량함수의 엔트로피가 음수가 될 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-15",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "카슨의 법칙",
+      "prompt": "반송파 100 MHz, m(t)=0.5cos(2000πt) V, 주파수 민감도 40 kHz/V인 FM의 카슨 대역폭(kHz)은?",
+      "options": [
+        "82",
+        "80",
+        "42",
+        "40"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/65e9a8bffdb4b96025f420fd2ccdae9ccf485d3323908035fe08ddf7e6bc1c62.webp",
+              "alt": "2026년 국가직 7급 통신이론 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "82"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "80"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "42"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/65e9a8bffdb4b96025f420fd2ccdae9ccf485d3323908035fe08ddf7e6bc1c62.webp",
+          "alt": "2026년 국가직 7급 통신이론 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "반송파 100 MHz, m(t)=0.5cos(2000πt) V, 주파수 민감도 40 kHz/V인 FM의 카슨 대역폭(kHz)은?\n①82\n②80\n③42\n④40",
+      "answer": 2,
+      "explanation": "메시지 주파수는 1 kHz이고 최대 편이는 40×0.5=20 kHz다. 반송파는 대역의 중심을 정한다.",
+      "choiceNotes": [
+        "최대 편이를 40 kHz로 잘못 읽은 결과다.",
+        "민감도에 진폭을 곱하지 않았고 메시지 대역도 빠졌다.",
+        "2×(20+1)=42 kHz다.",
+        "주파수 편이만 두 배 하고 메시지 주파수를 더하지 않았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-16",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "길쌈부호기의 출력",
+      "prompt": "초기값 000인 그림의 길쌈부호기에 1, 1을 순서대로 넣어 위와 아래 출력을 차례로 읽을 때 처음 네 비트는?",
+      "options": [
+        "1,1,0,1",
+        "1,0,0,1",
+        "0,1,0,1",
+        "0,1,1,1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/619fa25d6349b2a8df63643bef4a273d290591060c93fb845a8b859a8be7d57d.webp",
+              "alt": "2026년 국가직 7급 통신이론 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1,1,0,1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1,0,0,1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0,1,0,1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0,1,1,1"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/619fa25d6349b2a8df63643bef4a273d290591060c93fb845a8b859a8be7d57d.webp",
+          "alt": "2026년 국가직 7급 통신이론 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "초기값 000인 그림의 길쌈부호기에 1, 1을 순서대로 넣어 위와 아래 출력을 차례로 읽을 때 처음 네 비트는?\n①1,1,0,1\n②1,0,0,1\n③0,1,0,1\n④0,1,1,1",
+      "answer": 0,
+      "explanation": "세 칸이 왼쪽부터 100, 110으로 바뀐다. 위는 첫째와 둘째, 아래는 첫째와 셋째의 배타적 논리합이다.",
+      "choiceNotes": [
+        "100에서 11, 110에서 01이 차례로 나온다.",
+        "첫 입력 직후 아래쪽도 1과 0의 합이므로 1이다.",
+        "처음 윗출력은 1과 0의 합이라 0이 될 수 없다.",
+        "두 번째 입력 뒤 윗출력은 1과 1의 배타적 논리합이라 0이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-17",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "표본화와 양자화 비트 수",
+      "prompt": "x(t)=5cos(3000πt+π/2)+4cos(2000πt+π/3)을 나이퀴스트율의 두 배로 1분 표본화하고 8비트 양자화할 때 총 kbit는?",
+      "options": [
+        "960",
+        "1440",
+        "1920",
+        "2880"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/5714bbf6a4b08315d29c7f2ddc33a27ac3082d5be4746e3ddf3cb99b439c40c6.webp",
+              "alt": "2026년 국가직 7급 통신이론 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "960"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1440"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1920"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2880"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/5714bbf6a4b08315d29c7f2ddc33a27ac3082d5be4746e3ddf3cb99b439c40c6.webp",
+          "alt": "2026년 국가직 7급 통신이론 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x(t)=5cos(3000πt+π/2)+4cos(2000πt+π/3)을 나이퀴스트율의 두 배로 1분 표본화하고 8비트 양자화할 때 총 kbit는?\n①960\n②1440\n③1920\n④2880",
+      "answer": 3,
+      "explanation": "두 주파수는 1,500 Hz와 1,000 Hz다. 나이퀴스트율 3,000 Hz의 두 배인 초당 6,000개를 표본화한다.",
+      "choiceNotes": [
+        "2,000 Hz로 계산하면 최고 주파수도 반영하지 못한다.",
+        "나이퀴스트율 자체만 사용하고 문제의 두 배 조건을 빠뜨렸다.",
+        "1,000 Hz를 최고 성분으로 간주한 값이다.",
+        "6,000×60×8=2,880,000비트로 2,880 kbit다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-18",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "페이딩의 두 기준",
+      "prompt": "심볼주기 Ts, 신호 대역폭 Bs, 코히런스 시간 Tc와 대역폭 Bc에 따른 채널 분류로 옳은 것은?",
+      "options": [
+        "선택적·느림, Bs<Bc 및 Ts>Tc",
+        "선택적·빠름, Bs>Bc 및 Ts<Tc",
+        "비선택적·빠름, Bs>Bc 및 Ts>Tc",
+        "비선택적·느림, Bs<Bc 및 Ts<Tc"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/cedd39a467b42d2024a2e8ab45e78f9941bf0a96240b79fe46eb5e2f29c8e023.webp",
+              "alt": "2026년 국가직 7급 통신이론 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "선택적·느림, Bs<Bc 및 Ts>Tc"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "선택적·빠름, Bs>Bc 및 Ts<Tc"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비선택적·빠름, Bs>Bc 및 Ts>Tc"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "비선택적·느림, Bs<Bc 및 Ts<Tc"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/cedd39a467b42d2024a2e8ab45e78f9941bf0a96240b79fe46eb5e2f29c8e023.webp",
+          "alt": "2026년 국가직 7급 통신이론 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "심볼주기 Ts, 신호 대역폭 Bs, 코히런스 시간 Tc와 대역폭 Bc에 따른 채널 분류로 옳은 것은?\n①선택적·느림, Bs<Bc 및 Ts>Tc\n②선택적·빠름, Bs>Bc 및 Ts<Tc\n③비선택적·빠름, Bs>Bc 및 Ts>Tc\n④비선택적·느림, Bs<Bc 및 Ts<Tc",
+      "answer": 3,
+      "explanation": "신호 대역폭이 코히런스 대역폭보다 좁으면 신호 전체가 비슷한 채널을 겪는다. 한 심볼 동안 채널이 거의 변하지 않으면 느린 페이딩이다.",
+      "choiceNotes": [
+        "두 부등식은 각각 비선택적, 빠른 페이딩에 해당한다.",
+        "주파수 선택성은 맞지만 심볼이 코히런스 시간보다 짧으면 느린 페이딩이다.",
+        "시간 분류는 맞지만 신호 대역이 넓어 주파수 선택적이다.",
+        "Bs<Bc이면 비선택적이고 Ts<Tc이면 느린 페이딩이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-19",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "밀도함수의 선형변환",
+      "prompt": "확률밀도가 fX인 X에 대해 Y=2X+4이면 Y의 밀도는?",
+      "options": [
+        "fX((y−4)/2)/2",
+        "fX((y−4)/2)",
+        "fX((y−2)/4)/2",
+        "fX((y−2)/4)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/1eb55405bf9bcc51b743dfd7ed1e73043203bb1aee976ce7d401c1d63c135320.webp",
+              "alt": "2026년 국가직 7급 통신이론 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "fX((y−4)/2)/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "fX((y−4)/2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "fX((y−2)/4)/2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "fX((y−2)/4)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/1eb55405bf9bcc51b743dfd7ed1e73043203bb1aee976ce7d401c1d63c135320.webp",
+          "alt": "2026년 국가직 7급 통신이론 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "확률밀도가 fX인 X에 대해 Y=2X+4이면 Y의 밀도는?\n①fX((y−4)/2)/2\n②fX((y−4)/2)\n③fX((y−2)/4)/2\n④fX((y−2)/4)",
+      "answer": 0,
+      "explanation": "Y=2X+4를 거꾸로 풀어 X=(Y−4)/2를 얻는다. 밀도에는 역변환 미분계수의 절댓값도 곱한다.",
+      "choiceNotes": [
+        "인수는 (y−4)/2이고 폭이 두 배로 늘어 밀도는 절반이다.",
+        "앞의 1/2이 없으면 적분한 전체 확률이 2가 된다.",
+        "이동량 4와 배율 2를 서로 바꾸었다.",
+        "밀도 배율도 빠졌고 역변환도 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-20",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "연속분포와 이항확률",
+      "prompt": "x>0에서 밀도 1/(1+x)²인 독립 표본 네 개 중 정확히 두 개가 3보다 클 확률은?",
+      "options": [
+        "9/256",
+        "27/256",
+        "54/256",
+        "81/256"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/0738e19838e39d6fd0c6dc3799b3eb706231716b8ce5e602c8cffb6525970977.webp",
+              "alt": "2026년 국가직 7급 통신이론 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "9/256"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "27/256"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "54/256"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "81/256"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/0738e19838e39d6fd0c6dc3799b3eb706231716b8ce5e602c8cffb6525970977.webp",
+          "alt": "2026년 국가직 7급 통신이론 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x>0에서 밀도 1/(1+x)²인 독립 표본 네 개 중 정확히 두 개가 3보다 클 확률은?\n①9/256\n②27/256\n③54/256\n④81/256",
+      "answer": 2,
+      "explanation": "3부터 무한대까지 밀도를 적분하면 1/(1+3)=1/4이다. 독립인 네 번 중 두 번 성공하는 경우를 센다.",
+      "choiceNotes": [
+        "특정한 두 자리에만 성공을 고정한 확률이다.",
+        "성공 위치를 고르는 조합은 세 가지가 아니라 여섯 가지다.",
+        "6×(1/4)²×(3/4)²=54/256이다.",
+        "모두 3 이하인 경우의 확률이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-21",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "단위계단과 합성곱",
+      "prompt": "x(t)=(exp(−t)+1)u(t), h(t)=3u(t)인 선형 시불변계의 출력은?",
+      "options": [
+        "3(t−exp(−t)+1)u(t)",
+        "3(t−exp(−t)−1)u(t)",
+        "3(exp(−t)−t+1)u(t)",
+        "3(exp(−t)−t−1)u(t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/e2e647f69fb50f94b941f4eee7abacae929123b9fc2779b0b3c487b7c1f363fb.webp",
+              "alt": "2026년 국가직 7급 통신이론 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "3(t−exp(−t)+1)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3(t−exp(−t)−1)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3(exp(−t)−t+1)u(t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3(exp(−t)−t−1)u(t)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/e2e647f69fb50f94b941f4eee7abacae929123b9fc2779b0b3c487b7c1f363fb.webp",
+          "alt": "2026년 국가직 7급 통신이론 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "x(t)=(exp(−t)+1)u(t), h(t)=3u(t)인 선형 시불변계의 출력은?\n①3(t−exp(−t)+1)u(t)\n②3(t−exp(−t)−1)u(t)\n③3(exp(−t)−t+1)u(t)\n④3(exp(−t)−t−1)u(t)",
+      "answer": 0,
+      "explanation": "임펄스응답이 단위계단의 세 배이므로 0부터 t까지 입력을 적분한 뒤 3을 곱한다.",
+      "choiceNotes": [
+        "지수항의 적분은 1−exp(−t)이고 상수항의 적분은 t다.",
+        "적분 하한에서 오는 상수의 부호가 바뀌었다.",
+        "양의 입력을 누적하는데 시간이 지날수록 감소하는 식이다.",
+        "정확한 누적값에 음수를 붙였다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-22",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "리드솔로몬 부호",
+      "prompt": "(7,3) 리드솔로몬 부호의 정정 가능한 심볼 오류 수와 심볼당 비트 수는?",
+      "options": [
+        "1, 4",
+        "2, 3",
+        "2, 4",
+        "1, 3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/96eac1539aab682550f555d2adc7a4409fcc7640f86ba48dcb5c61cb0947e0fa.webp",
+              "alt": "2026년 국가직 7급 통신이론 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1, 4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2, 3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2, 4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1, 3"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/96eac1539aab682550f555d2adc7a4409fcc7640f86ba48dcb5c61cb0947e0fa.webp",
+          "alt": "2026년 국가직 7급 통신이론 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "(7,3) 리드솔로몬 부호의 정정 가능한 심볼 오류 수와 심볼당 비트 수는?\n①1, 4\n②2, 3\n③2, 4\n④1, 3",
+      "answer": 1,
+      "explanation": "검사용 심볼 수는 7−3=4다. 통상적인 전장 부호에서 길이 7은 2³−1과 같다.",
+      "choiceNotes": [
+        "오류 두 개까지 정정할 수 있고 전장 부호의 심볼 길이도 맞지 않는다.",
+        "오류정정 한도는 4/2=2심볼이고 한 심볼은 3비트다.",
+        "4비트 심볼의 통상적인 전장 길이는 15다. 문제에서는 단축을 가정하지 않는다.",
+        "심볼 길이는 맞지만 정정 가능한 오류 개수를 하나 적게 잡았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-23",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "위상법에 의한 단측파대",
+      "prompt": "그림처럼 메시지와 그 힐베르트 변환을 각각 코사인 및 사인 반송파와 곱해 합하는 방식은?",
+      "options": [
+        "DSB-SC",
+        "PM",
+        "SSB",
+        "FM"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/6a8ac594e8ec48da72a9e6c594f2918174fc9f94df7a57af87f69a0fbb176fef.webp",
+              "alt": "2026년 국가직 7급 통신이론 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "DSB-SC"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "PM"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "SSB"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "FM"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/6a8ac594e8ec48da72a9e6c594f2918174fc9f94df7a57af87f69a0fbb176fef.webp",
+          "alt": "2026년 국가직 7급 통신이론 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림처럼 메시지와 그 힐베르트 변환을 각각 코사인 및 사인 반송파와 곱해 합하는 방식은?\n①DSB-SC\n②PM\n③SSB\n④FM",
+      "answer": 2,
+      "explanation": "메시지의 힐베르트 변환과 직교 반송파를 사용한다. 두 경로를 더하면 한쪽 측파대는 상쇄되고 다른 쪽만 남는다.",
+      "choiceNotes": [
+        "위쪽 곱셈기만 보면 양측파대 억압반송파지만 아래 경로가 추가된다.",
+        "메시지를 반송파 위상에 비례시켜 넣는 구조가 아니다.",
+        "직교 변조 신호의 합으로 측파대 하나를 없애는 SSB 위상법이다.",
+        "순간주파수를 메시지에 따라 변화시키는 발진기 구조가 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-24",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "동기검파 비트오류율",
+      "prompt": "같은 높은 Eb/N₀의 AWGN 채널에서 동기검파 방식의 비트오류율 비교로 옳은 것은?",
+      "options": [
+        "16PSK>BFSK>BPSK=QPSK",
+        "BFSK=BPSK>QPSK>16PSK",
+        "QPSK>BPSK>BASK=BFSK",
+        "BPSK>QPSK>BASK=BFSK"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/e0f531ec09668e46ef20b1fcd02b8faddb8a7f0860302e5ceb7bcbf9a9d27358.webp",
+              "alt": "2026년 국가직 7급 통신이론 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "16PSK>BFSK>BPSK=QPSK"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "BFSK=BPSK>QPSK>16PSK"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "QPSK>BPSK>BASK=BFSK"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "BPSK>QPSK>BASK=BFSK"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/e0f531ec09668e46ef20b1fcd02b8faddb8a7f0860302e5ceb7bcbf9a9d27358.webp",
+          "alt": "2026년 국가직 7급 통신이론 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "같은 높은 Eb/N₀의 AWGN 채널에서 동기검파 방식의 비트오류율 비교로 옳은 것은?\n①16PSK>BFSK>BPSK=QPSK\n②BFSK=BPSK>QPSK>16PSK\n③QPSK>BPSK>BASK=BFSK\n④BPSK>QPSK>BASK=BFSK",
+      "answer": 0,
+      "explanation": "같은 비트 에너지에서 통상적인 그레이 매핑 QPSK와 BPSK의 비트오류율은 같다. 직교 BFSK는 대척 신호보다 불리하다.",
+      "choiceNotes": [
+        "높은 신호대잡음비에서 위상 간격이 좁은 16PSK가 가장 불리하고 BFSK, BPSK와 QPSK 순이다.",
+        "BFSK와 BPSK는 신호점 사이 거리가 다르고 16PSK가 가장 낮지 않다.",
+        "QPSK의 두 직교축은 각각 BPSK처럼 검파되므로 앞의 부등호가 틀리다.",
+        "BPSK가 QPSK보다 더 나쁘다는 첫 비교부터 틀리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-communications-25",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "OFDM 전송률",
+      "prompt": "최대 지연확산 1 μs, 16QAM, OFDM 유효 심볼 5 μs, 최소 보호구간에서 12 Mbps를 위한 최소 부반송파 수는?",
+      "options": [
+        "15",
+        "18",
+        "30",
+        "36"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/communications/28c9c03344c883626393540bdd4505387ce05ad71038916c4eab09982e384107.webp",
+              "alt": "2026년 국가직 7급 통신이론 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "18"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "36"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/communications/28c9c03344c883626393540bdd4505387ce05ad71038916c4eab09982e384107.webp",
+          "alt": "2026년 국가직 7급 통신이론 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "최대 지연확산 1 μs, 16QAM, OFDM 유효 심볼 5 μs, 최소 보호구간에서 12 Mbps를 위한 최소 부반송파 수는?\n①15\n②18\n③30\n④36",
+      "answer": 1,
+      "explanation": "보호구간은 최대 지연확산과 같은 1 μs다. 전체 심볼 시간은 6 μs이고 16QAM은 한 부반송파에서 4비트를 보낸다.",
+      "choiceNotes": [
+        "유효 구간 5 μs만 넣으면 보호구간의 시간 비용을 놓친다.",
+        "12×10⁶×6×10⁻⁶=72비트를 4로 나누면 18개다.",
+        "유효 구간만 사용하고 한 심볼을 2비트로 잡은 값이다.",
+        "보호구간은 맞지만 16QAM을 2비트로 계산했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18.pdf",
+        "sha256": "94379a3e1399a40aa53cf295f884bef77afbdd3557c0659ddcef71c1813cff18",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
     }
   ]
 }

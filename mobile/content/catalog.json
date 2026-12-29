@@ -920,6 +920,15 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "electroniccircuits",
+        "name": "전자회로",
+        "short": "전자",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1707,6 +1716,18 @@
           "machining",
           "design",
           "control"
+        ]
+      },
+      {
+        "id": "transmission-7",
+        "grade": "국가직 7급",
+        "name": "전송기술",
+        "source": "national7",
+        "subjectIds": [
+          "physics",
+          "communications",
+          "electromagnetism",
+          "electroniccircuits"
         ]
       }
     ],
@@ -24216,6 +24237,206 @@
         "label": "나이퀴스트 선도의 여유",
         "sourceLabels": [
           "나이퀴스트 선도의 여유"
+        ]
+      },
+      {
+        "id": "unit-4dbd71b739b9",
+        "subjectId": "communications",
+        "label": "반송파를 포함한 양측파대 변조",
+        "sourceLabels": [
+          "반송파를 포함한 양측파대 변조"
+        ]
+      },
+      {
+        "id": "unit-cc1638718c8c",
+        "subjectId": "communications",
+        "label": "선형성과 시불변성",
+        "sourceLabels": [
+          "선형성과 시불변성"
+        ]
+      },
+      {
+        "id": "unit-b88c15ff3050",
+        "subjectId": "communications",
+        "label": "가우스 잡음 채널 용량",
+        "sourceLabels": [
+          "가우스 잡음 채널 용량"
+        ]
+      },
+      {
+        "id": "unit-6362c9d8ccbd",
+        "subjectId": "communications",
+        "label": "8PSK 그레이 부호",
+        "sourceLabels": [
+          "8PSK 그레이 부호"
+        ]
+      },
+      {
+        "id": "unit-bacf5a7fc0cd",
+        "subjectId": "communications",
+        "label": "대역확산 처리이득",
+        "sourceLabels": [
+          "대역확산 처리이득"
+        ]
+      },
+      {
+        "id": "unit-78b62b3b9701",
+        "subjectId": "communications",
+        "label": "위성 궤도와 전파 특성",
+        "sourceLabels": [
+          "위성 궤도와 전파 특성"
+        ]
+      },
+      {
+        "id": "unit-deb917e572a9",
+        "subjectId": "communications",
+        "label": "직접확산과 주파수 도약",
+        "sourceLabels": [
+          "직접확산과 주파수 도약"
+        ]
+      },
+      {
+        "id": "unit-cf60344b6c20",
+        "subjectId": "communications",
+        "label": "OFDM과 채널 페이딩",
+        "sourceLabels": [
+          "OFDM과 채널 페이딩"
+        ]
+      },
+      {
+        "id": "unit-05e19607bcb3",
+        "subjectId": "communications",
+        "label": "자유공간 손실 차이",
+        "sourceLabels": [
+          "자유공간 손실 차이"
+        ]
+      },
+      {
+        "id": "unit-809337b8276a",
+        "subjectId": "communications",
+        "label": "상호정보량의 대칭성",
+        "sourceLabels": [
+          "상호정보량의 대칭성"
+        ]
+      },
+      {
+        "id": "unit-62540e8d23b0",
+        "subjectId": "communications",
+        "label": "균등분포의 면적 확률",
+        "sourceLabels": [
+          "균등분포의 면적 확률"
+        ]
+      },
+      {
+        "id": "unit-247ca7ee47ef",
+        "subjectId": "communications",
+        "label": "곱 신호의 표본화",
+        "sourceLabels": [
+          "곱 신호의 표본화"
+        ]
+      },
+      {
+        "id": "unit-a5ca30da149b",
+        "subjectId": "communications",
+        "label": "AM 변조지수와 전력효율",
+        "sourceLabels": [
+          "AM 변조지수와 전력효율"
+        ]
+      },
+      {
+        "id": "unit-39530cd0bbe2",
+        "subjectId": "communications",
+        "label": "주변확률과 엔트로피",
+        "sourceLabels": [
+          "주변확률과 엔트로피"
+        ]
+      },
+      {
+        "id": "unit-afb01426239a",
+        "subjectId": "communications",
+        "label": "카슨의 법칙",
+        "sourceLabels": [
+          "카슨의 법칙"
+        ]
+      },
+      {
+        "id": "unit-ee61e43753ff",
+        "subjectId": "communications",
+        "label": "길쌈부호기의 출력",
+        "sourceLabels": [
+          "길쌈부호기의 출력"
+        ]
+      },
+      {
+        "id": "unit-e1a3a42636ff",
+        "subjectId": "communications",
+        "label": "표본화와 양자화 비트 수",
+        "sourceLabels": [
+          "표본화와 양자화 비트 수"
+        ]
+      },
+      {
+        "id": "unit-e63ec694d615",
+        "subjectId": "communications",
+        "label": "페이딩의 두 기준",
+        "sourceLabels": [
+          "페이딩의 두 기준"
+        ]
+      },
+      {
+        "id": "unit-d3f855a4eb1e",
+        "subjectId": "communications",
+        "label": "밀도함수의 선형변환",
+        "sourceLabels": [
+          "밀도함수의 선형변환"
+        ]
+      },
+      {
+        "id": "unit-0a83b97b6a10",
+        "subjectId": "communications",
+        "label": "연속분포와 이항확률",
+        "sourceLabels": [
+          "연속분포와 이항확률"
+        ]
+      },
+      {
+        "id": "unit-7b6c39b8528d",
+        "subjectId": "communications",
+        "label": "단위계단과 합성곱",
+        "sourceLabels": [
+          "단위계단과 합성곱"
+        ]
+      },
+      {
+        "id": "unit-6b84823b895e",
+        "subjectId": "communications",
+        "label": "리드솔로몬 부호",
+        "sourceLabels": [
+          "리드솔로몬 부호"
+        ]
+      },
+      {
+        "id": "unit-ce74a805a4e2",
+        "subjectId": "communications",
+        "label": "위상법에 의한 단측파대",
+        "sourceLabels": [
+          "위상법에 의한 단측파대"
+        ]
+      },
+      {
+        "id": "unit-39378872f3bc",
+        "subjectId": "communications",
+        "label": "동기검파 비트오류율",
+        "sourceLabels": [
+          "동기검파 비트오류율"
+        ]
+      },
+      {
+        "id": "unit-5e73e2c2b0a5",
+        "subjectId": "communications",
+        "label": "OFDM 전송률",
+        "sourceLabels": [
+          "OFDM 전송률"
         ]
       }
     ],
