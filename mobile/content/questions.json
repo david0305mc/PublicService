@@ -699997,6 +699997,2961 @@
       "publishReady": true,
       "answerPage": 2,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-01",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "포화도",
+      "prompt": "현장에서 채취한 시료의 습윤단위중량은 15 kN/m3, 건조단위중량은 12 kN/m3이고, 토립자의 비중은 2.7이다. 이 시료의 포화도[%]는? (단, 물의 단위중량은 10 kN/m3이다)",
+      "options": [
+        "42",
+        "48",
+        "54",
+        "60"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/ebef90272d22124f25dc73231d81832e66d118573acbcdbe5865c6477be76a63.webp",
+              "alt": "2026년 국가직 7급 토질역학 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "42"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "48"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "54"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/ebef90272d22124f25dc73231d81832e66d118573acbcdbe5865c6477be76a63.webp",
+          "alt": "2026년 국가직 7급 토질역학 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "현장에서 채취한 시료의 습윤단위중량은 15 kN/m3, 건조단위중량은 12 kN/m3이고, 토립자의 비중은 2.7이다. 이 시료의 포화도[%]는? (단, 물의 단위중량은 10 kN/m3이다)\n①42\n②48\n③54\n④60",
+      "answer": 2,
+      "explanation": "함수비는 15/12−1=0.25다. 간극비는 2.7×10/12−1=1.25이므로 포화도는 0.25×2.7/1.25다.",
+      "choiceNotes": [
+        "먼저 습윤단위중량과 건조단위중량을 구별한다.",
+        "간극비를 1.25로 놓아야 한다.",
+        "0.54를 백분율로 바꾸면 54%다.",
+        "간극 체적에 대한 물의 체적 비율이 0.60보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-02",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "현장 건조밀도",
+      "prompt": "현장의 다짐 정도를 알아보기 위해 모래치환법을 이용한 현장밀도 시험을 수행하였다. 현장에서 흙을 파낸 구멍의 부피는 3,500 cm3 이며, 파낸 흙의 습윤중량은 84 N, 함수비는 20 %이다. 이 흙의 건조단위중량[kN/m3]은?",
+      "options": [
+        "18",
+        "19",
+        "20",
+        "22"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/0f7f806aaf8bd2e9a5cca45bec9c5dd22d301ae457fb3dba00aa7441a4023eca.webp",
+              "alt": "2026년 국가직 7급 토질역학 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "18"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "19"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "22"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/0f7f806aaf8bd2e9a5cca45bec9c5dd22d301ae457fb3dba00aa7441a4023eca.webp",
+          "alt": "2026년 국가직 7급 토질역학 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "현장의 다짐 정도를 알아보기 위해 모래치환법을 이용한 현장밀도 시험을 수행하였다. 현장에서 흙을 파낸 구멍의 부피는 3,500 cm3 이며, 파낸 흙의 습윤중량은 84 N, 함수비는 20 %이다. 이 흙의 건조단위중량[kN/m3]은?\n①18\n②19\n③20\n④22",
+      "answer": 2,
+      "explanation": "습윤흙 무게를 1.2로 나누면 건조무게 70N이다. 구멍 부피는 0.0035㎥다.",
+      "choiceNotes": [
+        "계산한 건조무게보다 작은 63N에 해당한다.",
+        "단위중량 19라면 건조무게는 66.5N이다.",
+        "0.07kN을 0.0035㎥로 나눈 값이다.",
+        "함수비 20%를 습윤무게에 대한 비율로 보지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-03",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "평균압밀도",
+      "prompt": "성토 후 압밀이 완료되었을 때 최종 예상 압밀침하량은 40 cm로 산정되었다. 임의 시점에서 계측한 압밀침하량이 24 cm일 때, 이 시점에서의 평균 압밀도[%]는? (단, 이차압축은 무시한다)",
+      "options": [
+        "40",
+        "50",
+        "60",
+        "70"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/d2ab6d71fdda638844993951608e46fe33506c1528bf6a39c28f83bd3de98f86.webp",
+              "alt": "2026년 국가직 7급 토질역학 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "70"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/d2ab6d71fdda638844993951608e46fe33506c1528bf6a39c28f83bd3de98f86.webp",
+          "alt": "2026년 국가직 7급 토질역학 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "성토 후 압밀이 완료되었을 때 최종 예상 압밀침하량은 40 cm로 산정되었다. 임의 시점에서 계측한 압밀침하량이 24 cm일 때, 이 시점에서의 평균 압밀도[%]는? (단, 이차압축은 무시한다)\n①40\n②50\n③60\n④70",
+      "answer": 2,
+      "explanation": "즉시침하를 제외하면 평균압밀도는 현재 압밀침하량을 최종 압밀침하량으로 나눈 비다.",
+      "choiceNotes": [
+        "40%는 앞으로 남은 비율이다.",
+        "절반이면 침하가 20cm다.",
+        "24/40×100=60%다.",
+        "70%라면 28cm 침하해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-04",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "과압밀비",
+      "prompt": "과압밀비 1.47과 빙설 단위중량으로 산정하는 과거 빙설층 두께 m",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/010a0e8272d9d1e628b200b6644f9c06dc716bd5c094c7fb1628c24f9f3aac4c.webp",
+              "alt": "2026년 국가직 7급 토질역학 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/010a0e8272d9d1e628b200b6644f9c06dc716bd5c094c7fb1628c24f9f3aac4c.webp",
+          "alt": "2026년 국가직 7급 토질역학 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "과압밀비 1.47과 빙설 단위중량으로 산정하는 과거 빙설층 두께 m\n①5\n②6\n③7\n④8",
+      "answer": 1,
+      "explanation": "현재 유효응력은 (20−10)×20=200kPa다. 과거 최대 유효응력은 294kPa이며 9h+18×5+10×15와 같다.",
+      "choiceNotes": [
+        "5m이면 과거 응력은 285kPa다.",
+        "294에서 240을 빼고 9로 나누면 6m다.",
+        "7m를 쓰면 303kPa로 초과한다.",
+        "8m이면 과압밀비가 1.56이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-05",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "주동토압",
+      "prompt": "배면지반의 지표는 수평이고, 높이 6 m인 연직 옹벽에 대해, 뒤채움 흙의 단위중량이 18 kN/m3, 내부마찰각이 30 °, 점착력이 0일 때, 벽체의 단위폭당 작용하는 주동토압의 합력[kN/m]을 Rankine 토압이론으로 구한 값은? (단, 지하수위는 무시한다)",
+      "options": [
+        "108",
+        "216",
+        "324",
+        "972"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/6121aecb3bf1e2a079943f317962a9d2c3310b2d9e47026d87fca005a2137769.webp",
+              "alt": "2026년 국가직 7급 토질역학 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "108"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "216"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "324"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "972"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/6121aecb3bf1e2a079943f317962a9d2c3310b2d9e47026d87fca005a2137769.webp",
+          "alt": "2026년 국가직 7급 토질역학 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "배면지반의 지표는 수평이고, 높이 6 m인 연직 옹벽에 대해, 뒤채움 흙의 단위중량이 18 kN/m3, 내부마찰각이 30 °, 점착력이 0일 때, 벽체의 단위폭당 작용하는 주동토압의 합력[kN/m]을 Rankine 토압이론으로 구한 값은? (단, 지하수위는 무시한다)\n①108\n②216\n③324\n④972",
+      "answer": 0,
+      "explanation": "내부마찰각 30°에서 주동토압계수는 (1−sin30°)/(1+sin30°)=1/3이다.",
+      "choiceNotes": [
+        "삼각형 압력분포의 합력은 18×6²/6=108kN/m다.",
+        "압력도의 면적에 1/2를 곱해야 한다.",
+        "토압계수 1/3이 빠졌다.",
+        "주동 대신 수동토압계수 3을 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-06",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "유선망",
+      "prompt": "유선망에서 단위폭 침투유량 ㎥/s/m 및 A점 간극수압 kPa",
+      "options": [
+        "2×10⁻⁴, 120",
+        "2×10⁻⁴, 140",
+        "1×10⁻⁴, 120",
+        "1×10⁻⁴, 140"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/2853802b38e97a1fe0939d99ce2fd8df17e7a22af3ea213149e20909922e8e2f.webp",
+              "alt": "2026년 국가직 7급 토질역학 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2×10⁻⁴, 120"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2×10⁻⁴, 140"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1×10⁻⁴, 120"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1×10⁻⁴, 140"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/2853802b38e97a1fe0939d99ce2fd8df17e7a22af3ea213149e20909922e8e2f.webp",
+          "alt": "2026년 국가직 7급 토질역학 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "유선망에서 단위폭 침투유량 ㎥/s/m 및 A점 간극수압 kPa\n①2×10⁻⁴, 120\n②2×10⁻⁴, 140\n③1×10⁻⁴, 120\n④1×10⁻⁴, 140",
+      "answer": 0,
+      "explanation": "흐름 통로 4개, 등수두 강하 8개다. A의 잔여 수두 2m에 깊이 10m를 더한다.",
+      "choiceNotes": [
+        "5×10⁻⁵×8×4/8=2×10⁻⁴이고 간극수압은 10×12=120kPa다.",
+        "A에서 남은 수두는 4m가 아니다.",
+        "간극수압은 맞지만 통로 수를 절반으로 잡았다.",
+        "통로 비와 잔여 수두가 모두 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-07",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "흙의 입도",
+      "prompt": "입도분석과 통일분류법에서 옳지 않은 설명",
+      "options": [
+        "침강속도와 직경 제곱",
+        "유효입경 D₁₀",
+        "200번체 50% 미만 통과",
+        "곡률계수만으로 양호한 입도 판정"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/345972e24e83a8d9fff1bbdeb53008604ce042b36b5ad12be3fb539035c556e7.webp",
+              "alt": "2026년 국가직 7급 토질역학 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "침강속도와 직경 제곱"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "유효입경 D₁₀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "200번체 50% 미만 통과"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "곡률계수만으로 양호한 입도 판정"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/345972e24e83a8d9fff1bbdeb53008604ce042b36b5ad12be3fb539035c556e7.webp",
+          "alt": "2026년 국가직 7급 토질역학 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입도분석과 통일분류법에서 옳지 않은 설명\n①침강속도와 직경 제곱\n②유효입경 D₁₀\n③200번체 50% 미만 통과\n④곡률계수만으로 양호한 입도 판정",
+      "answer": 3,
+      "explanation": "입도가 양호한 깨끗한 자갈과 모래는 곡률계수 외에 균등계수도 각각 4 이상과 6 이상이어야 한다.",
+      "choiceNotes": [
+        "스토크스 침강속도는 지름의 제곱에 비례한다.",
+        "D₁₀은 통과율 10%의 입자 크기다.",
+        "절반 넘게 200번체에 남으면 조립토다.",
+        "곡률계수만으로는 입도 양호를 확정할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-08",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "압밀시험",
+      "prompt": "간극비와 유효응력 로그 곡선으로 산정할 수 있는 값",
+      "options": [
+        "압밀계수",
+        "압축지수",
+        "투수계수",
+        "2차 압축지수"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/f6ed8575bb940d9cd2802eafa9b47510b5cddc4a320bba25144f09348f5fc0cc.webp",
+              "alt": "2026년 국가직 7급 토질역학 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "압밀계수"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "압축지수"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "투수계수"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2차 압축지수"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/f6ed8575bb940d9cd2802eafa9b47510b5cddc4a320bba25144f09348f5fc0cc.webp",
+          "alt": "2026년 국가직 7급 토질역학 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "간극비와 유효응력 로그 곡선으로 산정할 수 있는 값\n①압밀계수\n②압축지수\n③투수계수\n④2차 압축지수",
+      "answer": 1,
+      "explanation": "간극비와 유효응력 상용로그 관계에서 처녀압축선 기울기의 절댓값이 압축지수다.",
+      "choiceNotes": [
+        "압밀계수에는 시간과 배수거리 정보가 필요하다.",
+        "Δe를 유효응력비의 상용로그로 나눈다.",
+        "물 흐름에 관한 정보를 추가로 알아야 한다.",
+        "2차 압축은 시간 로그에 따른 변화로 구한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-09",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "인장균열",
+      "prompt": "점착력이 있는 뒤채움의 랭킨 인장균열 깊이 m",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/9332b14453aa2fdba047f7b27cf9b234f01dddc8d6ad0a1c83a1bfd8c3cb37f1.webp",
+              "alt": "2026년 국가직 7급 토질역학 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/9332b14453aa2fdba047f7b27cf9b234f01dddc8d6ad0a1c83a1bfd8c3cb37f1.webp",
+          "alt": "2026년 국가직 7급 토질역학 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "점착력이 있는 뒤채움의 랭킨 인장균열 깊이 m\n①1\n②2\n③3\n④4",
+      "answer": 2,
+      "explanation": "주동토압이 0이 되는 깊이는 2c/(γ√Ka)다. 문제의 근사값으로 √Ka=0.6이다.",
+      "choiceNotes": [
+        "점착력에 2를 곱해 저항 항을 반영한다.",
+        "분모에 단위중량과 계수의 제곱근을 곱한다.",
+        "36/(20×0.6)=3m다.",
+        "주어진 근사값을 쓰면 4m보다 얕다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-10",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "침투유속",
+      "prompt": "단면적이 50 cm2인 완전포화 시료에 대하여 정수위 투수시험을 수행한 결과, 1분 동안 유출된 물의 양이 600 cm3이었다. 이 시료의 간극비가 0.5일 때, 실제침투유속[cm/sec]은?",
+      "options": [
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/c5638408c9f54eaaf79fd2c0ffd95d878a56ab5009ed46a3ec92e4bc6a7d28f1.webp",
+              "alt": "2026년 국가직 7급 토질역학 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/c5638408c9f54eaaf79fd2c0ffd95d878a56ab5009ed46a3ec92e4bc6a7d28f1.webp",
+          "alt": "2026년 국가직 7급 토질역학 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "단면적이 50 cm2인 완전포화 시료에 대하여 정수위 투수시험을 수행한 결과, 1분 동안 유출된 물의 양이 600 cm3이었다. 이 시료의 간극비가 0.5일 때, 실제침투유속[cm/sec]은?\n①0.2\n②0.3\n③0.4\n④0.6",
+      "answer": 3,
+      "explanation": "단면 평균 유속은 600/(50×60)=0.2cm/s다. 간극률은 0.5/1.5=1/3이다.",
+      "choiceNotes": [
+        "전체 면적 기준 유속이다.",
+        "간극률을 곱하거나 단순 가산하지 않는다.",
+        "간극비 0.5를 간극률로 오인했다.",
+        "실제침투유속은 0.2÷(1/3)=0.6cm/s다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-11",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "평판재하시험",
+      "prompt": "모래지반에 대해 30 cm × 30 cm 정방형의 평판재하시험을 한 결과, 300 kPa의 극한지지력을 얻었다면, 동일한 지반에서 4 m × 4 m 정방형 기초의 극한지지력[MPa]은?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/774c3d638534c3dfa914636bd4d6ea5e75615fbc04a4c13e1b0384dbb931284c.webp",
+              "alt": "2026년 국가직 7급 토질역학 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/774c3d638534c3dfa914636bd4d6ea5e75615fbc04a4c13e1b0384dbb931284c.webp",
+          "alt": "2026년 국가직 7급 토질역학 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "모래지반에 대해 30 cm × 30 cm 정방형의 평판재하시험을 한 결과, 300 kPa의 극한지지력을 얻었다면, 동일한 지반에서 4 m × 4 m 정방형 기초의 극한지지력[MPa]은?\n①2\n②4\n③6\n④8",
+      "answer": 1,
+      "explanation": "모래의 극한지지력을 판 폭에 비례시켜 환산한다. 재하판 폭 30cm는 0.3m다.",
+      "choiceNotes": [
+        "폭의 비를 반으로 하면 안 된다.",
+        "300×4/0.3=4000kPa=4MPa다.",
+        "같은 형상의 기초에 별도 형상계수를 더 곱하지 않는다.",
+        "한 변의 폭 4m를 두 번 세지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-12",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "압밀침하",
+      "prompt": "정규압밀 점토층의 최종 압밀침하량 cm",
+      "options": [
+        "40",
+        "50",
+        "60",
+        "70"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/6a9716be3baceedf84467dd93853655b67e32e9ebb54969df0990549d0789cc3.webp",
+              "alt": "2026년 국가직 7급 토질역학 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "70"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/6a9716be3baceedf84467dd93853655b67e32e9ebb54969df0990549d0789cc3.webp",
+          "alt": "2026년 국가직 7급 토질역학 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "정규압밀 점토층의 최종 압밀침하량 cm\n①40\n②50\n③60\n④70",
+      "answer": 2,
+      "explanation": "정규압밀 침하는 CcH/(1+e₀)에 최종·초기 유효응력비의 로그를 곱한다.",
+      "choiceNotes": [
+        "응력비는 100/50=2다.",
+        "계수 0.34×10/1.7은 2m다.",
+        "2×0.3=0.6m이므로 60cm다.",
+        "0.7은 초기 간극비이며 침하량이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-13",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "옹벽 변위",
+      "prompt": "옹벽에 작용하는 수평토압에 대해 설명한 것으로 옳지 않은 것은?",
+      "options": [
+        "내부마찰각이 클수록 주동토압의 값이 감소한다.",
+        "주동토압 상태의 벽체 변위가 수동토압 상태의 벽체 변위보다 크다.",
+        "정지토압 상태에서는 탄성평형으로 가정하여 토압계수를 추정할 수 있다.",
+        "정지토압 상태의 벽체 주변 지반에 대한 모어원은 파괴포락선과 만나지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/d2aebbe624849344e3f7d296863b5265da8fc549e7a783eb61d3a03b2c1e854d.webp",
+              "alt": "2026년 국가직 7급 토질역학 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "내부마찰각이 클수록 주동토압의 값이 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "주동토압 상태의 벽체 변위가 수동토압 상태의 벽체 변위보다 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정지토압 상태에서는 탄성평형으로 가정하여 토압계수를 추정할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정지토압 상태의 벽체 주변 지반에 대한 모어원은 파괴포락선과 만나지 않는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/d2aebbe624849344e3f7d296863b5265da8fc549e7a783eb61d3a03b2c1e854d.webp",
+          "alt": "2026년 국가직 7급 토질역학 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "옹벽에 작용하는 수평토압에 대해 설명한 것으로 옳지 않은 것은?\n①내부마찰각이 클수록 주동토압의 값이 감소한다.\n②주동토압 상태의 벽체 변위가 수동토압 상태의 벽체 변위보다 크다.\n③정지토압 상태에서는 탄성평형으로 가정하여 토압계수를 추정할 수 있다.\n④정지토압 상태의 벽체 주변 지반에 대한 모어원은 파괴포락선과 만나지 않는다.",
+      "answer": 1,
+      "explanation": "흙을 밀어 수동저항을 완전히 발휘하는 데에는 주동상태에 도달할 때보다 큰 변위가 필요하다.",
+      "choiceNotes": [
+        "마찰각이 크면 주동토압계수가 작아진다.",
+        "필요 변위의 대소를 뒤집었다.",
+        "측방 변형을 구속한 탄성평형으로 추정할 수 있다.",
+        "정지상태는 아직 한계평형에 이르지 않았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-14",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "현장 시험",
+      "prompt": "원위치시험에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "표준관입시험으로 지반 내 간극수압을 직접 측정하고, 지반의 투수계수를 구할 수 있다.",
+        "콘관입시험으로 지반의 콘관입저항력과 마찰슬리브 마찰저항력을 측정할 수 있으며, 이를 통해 지반의 강도와 말뚝의 지지력 등을 추정할 수 있다.",
+        "베인 전단시험으로 점토의 비배수전단강도와 예민비를 구할 수 있다.",
+        "프레셔미터 시험으로 측정 지반의 횡방향 변형계수, 횡방향 지반반력계수를 구할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/ebfb81e581b2b4bb9d567135eed6d7e8592685a7128389a8e0f4802dcc3b2cae.webp",
+              "alt": "2026년 국가직 7급 토질역학 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "표준관입시험으로 지반 내 간극수압을 직접 측정하고, 지반의 투수계수를 구할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "콘관입시험으로 지반의 콘관입저항력과 마찰슬리브 마찰저항력을 측정할 수 있으며, 이를 통해 지반의 강도와 말뚝의 지지력 등을 추정할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "베인 전단시험으로 점토의 비배수전단강도와 예민비를 구할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "프레셔미터 시험으로 측정 지반의 횡방향 변형계수, 횡방향 지반반력계수를 구할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/ebfb81e581b2b4bb9d567135eed6d7e8592685a7128389a8e0f4802dcc3b2cae.webp",
+          "alt": "2026년 국가직 7급 토질역학 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "원위치시험에 대한 설명으로 옳지 않은 것은?\n①표준관입시험으로 지반 내 간극수압을 직접 측정하고, 지반의 투수계수를 구할 수 있다.\n②콘관입시험으로 지반의 콘관입저항력과 마찰슬리브 마찰저항력을 측정할 수 있으며, 이를 통해 지반의 강도와 말뚝의 지지력 등을 추정할 수 있다.\n③베인 전단시험으로 점토의 비배수전단강도와 예민비를 구할 수 있다.\n④프레셔미터 시험으로 측정 지반의 횡방향 변형계수, 횡방향 지반반력계수를 구할 수 있다.",
+      "answer": 0,
+      "explanation": "표준관입시험은 관입에 필요한 타격 횟수를 측정한다.",
+      "choiceNotes": [
+        "간극수압을 직접 계측하고 투수계수를 구하는 시험이 아니다.",
+        "콘 저항과 주면마찰로 지반 특성을 추정한다.",
+        "교란 전후 강도를 비교하면 예민비도 얻는다.",
+        "공벽 팽창의 압력과 변위로 횡방향 변형 특성을 평가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-15",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "액상화 예비평가",
+      "prompt": "KDS 17 10 00: 2024 규정에 따르면, 액상화 예비평가 단계에서 지반의 액상화 위험도 평가를 생략하기 어려운 지층은?",
+      "options": [
+        "연중 최고 지하수위보다 5 m 위에 위치한 모래층",
+        "깊이 40 m에 위치한 10 m 두께의 포화자갈층",
+        "깊이 10 m에 위치한 상대밀도가 20 %인 포화모래층",
+        "소성지수가 30이고 세립토성분이 60 %인 점토층"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/9c98b61039aabd2f04da9ec302329b0fa1135866b27c398c4bc77b17e194503a.webp",
+              "alt": "2026년 국가직 7급 토질역학 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "연중 최고 지하수위보다 5 m 위에 위치한 모래층"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "깊이 40 m에 위치한 10 m 두께의 포화자갈층"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "깊이 10 m에 위치한 상대밀도가 20 %인 포화모래층"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "소성지수가 30이고 세립토성분이 60 %인 점토층"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/9c98b61039aabd2f04da9ec302329b0fa1135866b27c398c4bc77b17e194503a.webp",
+          "alt": "2026년 국가직 7급 토질역학 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "KDS 17 10 00: 2024 규정에 따르면, 액상화 예비평가 단계에서 지반의 액상화 위험도 평가를 생략하기 어려운 지층은?\n①연중 최고 지하수위보다 5 m 위에 위치한 모래층\n②깊이 40 m에 위치한 10 m 두께의 포화자갈층\n③깊이 10 m에 위치한 상대밀도가 20 %인 포화모래층\n④소성지수가 30이고 세립토성분이 60 %인 점토층",
+      "answer": 2,
+      "explanation": "KDS 17 10 00의 지하수위·심도·조밀도와 점토거동 기준을 비교한다. 얕고 느슨한 포화모래가 핵심 위험층이다.",
+      "choiceNotes": [
+        "연중 최고 지하수위보다 위에 있다.",
+        "깊이 20m 초과에 해당한다.",
+        "깊이 10m의 느슨한 포화모래는 제시된 정보로 생략하기 어렵다.",
+        "고소성 점토거동을 검토할 층이다. 실제 판정에는 액성한계와 현장함수비 등도 함께 확인한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": [
+        {
+          "label": "KDS 17 10 00 (2024-03-21)",
+          "url": "https://www.kcsc.re.kr/standardCode/viewer/KDS%2017%2010%2000"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-16",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "원호 활동",
+      "prompt": "점토 사면 원호 활동파괴의 안전율",
+      "options": [
+        "2.0",
+        "2.5",
+        "3.0",
+        "3.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/97cd7a77a147b5ebf80b0008766541b8ef4bd30684c703f281af4be4e632e14c.webp",
+              "alt": "2026년 국가직 7급 토질역학 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3.5"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/97cd7a77a147b5ebf80b0008766541b8ef4bd30684c703f281af4be4e632e14c.webp",
+          "alt": "2026년 국가직 7급 토질역학 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "점토 사면 원호 활동파괴의 안전율\n①2.0\n②2.5\n③3.0\n④3.5",
+      "answer": 1,
+      "explanation": "단위폭 흙의 무게는 20×100=2000kN이다. 활동모멘트는 2000×3, 저항모멘트는 50×20×15다.",
+      "choiceNotes": [
+        "활동모멘트 6000에 대해 저항모멘트는 15000이다.",
+        "두 모멘트의 비가 2.5다.",
+        "무게중심의 지레팔은 3m다.",
+        "저항 계산에는 호 길이 20m와 반지름 15m를 쓴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-17",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "모어 원",
+      "prompt": "모어원에서 최대주응력, 최소주응력 및 AB면의 위치",
+      "options": [
+        "C G J",
+        "C G F",
+        "E I J",
+        "E I F"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/4e744e0db4ff1fdeb7911b5c0555ebbc79cec7563c1ffb549feec0b37fe5b147.webp",
+              "alt": "2026년 국가직 7급 토질역학 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "C G J"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C G F"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "E I J"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "E I F"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/4e744e0db4ff1fdeb7911b5c0555ebbc79cec7563c1ffb549feec0b37fe5b147.webp",
+          "alt": "2026년 국가직 7급 토질역학 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "모어원에서 최대주응력, 최소주응력 및 AB면의 위치\n①C G J\n②C G F\n③E I J\n④E I F",
+      "answer": 1,
+      "explanation": "주응력은 전단응력이 0인 가로축 양 끝 C와 G다. 윗면 D에서 AB면까지 실제 45°를 원에서 90° 회전한다.",
+      "choiceNotes": [
+        "J는 전단 부호와 회전 방향이 맞지 않는다.",
+        "압축 양, 반시계 전단 양을 적용하면 D에서 F로 옮겨 간다.",
+        "E와 I는 전단응력의 극값이다.",
+        "AB면 위치만 맞고 두 주응력 위치가 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-18",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "지중응력",
+      "prompt": "직사각형 등분포하중으로 A 아래 8m 지점의 연직응력 증가량 kPa",
+      "options": [
+        "20",
+        "24",
+        "28",
+        "32"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/e2234e59fed695abb0909af39803c790af9b1585d21eaf69a79fa6c35a9c854e.webp",
+              "alt": "2026년 국가직 7급 토질역학 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "24"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "28"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "32"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/e2234e59fed695abb0909af39803c790af9b1585d21eaf69a79fa6c35a9c854e.webp",
+          "alt": "2026년 국가직 7급 토질역학 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "직사각형 등분포하중으로 A 아래 8m 지점의 연직응력 증가량 kPa\n①20\n②24\n③28\n④32",
+      "answer": 2,
+      "explanation": "A를 모서리로 삼아 8m×4m 직사각형에서 2m×4m 부분의 영향을 뺀다.",
+      "choiceNotes": [
+        "작은 부분의 영향만 구했다.",
+        "두 계수의 차이는 0.06이 아니다.",
+        "400×(0.12−0.05)=28kPa다.",
+        "깊이 8m로 나눈 치수비가 각각 0.5와 1, 0.25와 0.5다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-19",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "간극수압계수",
+      "prompt": "Skempton 간극수압계수 A와 B",
+      "options": [
+        "0.5, 1.0",
+        "0.5, 0.5",
+        "1.0, 1.0",
+        "1.0, 0.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/85123dc1c1bd4ce645aa46303533c2638f3fc3f62ea0bb7efae6ea0f31162996.webp",
+              "alt": "2026년 국가직 7급 토질역학 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.5, 1.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0.5, 0.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1.0, 1.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1.0, 0.5"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/85123dc1c1bd4ce645aa46303533c2638f3fc3f62ea0bb7efae6ea0f31162996.webp",
+          "alt": "2026년 국가직 7급 토질역학 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "Skempton 간극수압계수 A와 B\n①0.5, 1.0\n②0.5, 0.5\n③1.0, 1.0\n④1.0, 0.5",
+      "answer": 0,
+      "explanation": "완전포화 상태라 B=1이다. 구속압 증가로 200kPa가 더해져 400kPa가 되고 축차응력으로 150kPa가 추가된다.",
+      "choiceNotes": [
+        "A=150/300=0.5이고 B=1이다.",
+        "포화 조건에서 B를 절반으로 둘 수 없다.",
+        "축차응력 전부가 수압으로 바뀐 것은 아니다.",
+        "두 단계의 수압 증가분을 분리해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-20",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "응력경로",
+      "prompt": "삼축압축시험 응력경로 OAB에서 옳지 않은 설명",
+      "options": [
+        "OA는 K₀ 압밀",
+        "정규압밀 점성토",
+        "압밀비배수 시험",
+        "OA 구간의 전단응력 없음"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/e50089762ef96784876a1892c34b5e1fc0941e031ef0452f3c4fdd4f705b3067.webp",
+              "alt": "2026년 국가직 7급 토질역학 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "OA는 K₀ 압밀"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "정규압밀 점성토"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "압밀비배수 시험"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "OA 구간의 전단응력 없음"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/e50089762ef96784876a1892c34b5e1fc0941e031ef0452f3c4fdd4f705b3067.webp",
+          "alt": "2026년 국가직 7급 토질역학 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "삼축압축시험 응력경로 OAB에서 옳지 않은 설명\n①OA는 K₀ 압밀\n②정규압밀 점성토\n③압밀비배수 시험\n④OA 구간의 전단응력 없음",
+      "answer": 0,
+      "explanation": "OA는 축차응력이 0인 등방압밀 경로다. AB는 전단 중 유효응력 축 좌표가 감소한다.",
+      "choiceNotes": [
+        "수평 변형을 구속하는 K₀ 압밀로 해석할 수 없다.",
+        "양의 과잉간극수압을 만드는 정규압밀 점토의 전형적 경로다.",
+        "압밀 이후 비배수 전단을 가한 경로와 부합한다.",
+        "등방응력에서는 모어원 반지름이 0이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-21",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "극한지지력",
+      "prompt": "Terzaghi 수정 극한지지력 공식의 설명 중 잘못된 것",
+      "options": [
+        "기초 모양에 따른 형상계수",
+        "근입깊이 영향",
+        "점착력으로 지지력계수 결정",
+        "모래지반 기초 폭 영향"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/20aee321d50a785331bb58ed5e12ea9ecc6f36661bda5b87542021499e48d5bf.webp",
+              "alt": "2026년 국가직 7급 토질역학 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "기초 모양에 따른 형상계수"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "근입깊이 영향"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "점착력으로 지지력계수 결정"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "모래지반 기초 폭 영향"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/20aee321d50a785331bb58ed5e12ea9ecc6f36661bda5b87542021499e48d5bf.webp",
+          "alt": "2026년 국가직 7급 토질역학 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "Terzaghi 수정 극한지지력 공식의 설명 중 잘못된 것\n①기초 모양에 따른 형상계수\n②근입깊이 영향\n③점착력으로 지지력계수 결정\n④모래지반 기초 폭 영향",
+      "answer": 2,
+      "explanation": "테르자기 식의 지지력계수는 내부마찰각의 함수다. 점착력은 별도의 항에 들어간다.",
+      "choiceNotes": [
+        "기초 평면 형상에 따라 계수를 보정한다.",
+        "근입깊이가 커지면 상재압 항이 증가한다.",
+        "지지력계수의 결정 인자를 점착력으로 잘못 봤다.",
+        "모래지반은 폭을 포함한 자중 항이 증가한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-22",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "무한사면",
+      "prompt": "모래지반에 형성된 어느 무한 사면의 활동파괴 해석 시 안전율에 대한 설명으로 옳지 않은 것은? (단, 해당 모래의 건조상태 내부마찰각과 완전포화상태 내부마찰각은 같다)",
+      "options": [
+        "수중에 완전히 잠겨 침투가 발생하지 않는 사면과 전체가 완전건조 상태의 사면에 대한 안전율은 같다.",
+        "사면 내부의 일정 깊이 이하에 대해 경사면과 평행하게 침투가 발생하는 습윤상태의 사면에 대한 안전율은 표면까지 완전포화되어 사면의 경사와 평행하게 침투가 발생하는 사면의 안전율보다 크다.",
+        "수중에 완전히 잠겨 있는 사면의 안전율은 사면 내부의 일정 깊이 이하에서 경사면과 평행하게 침투가 발생하고 있는 습윤상태의 사면에 대한 안전율보다 크다.",
+        "완전건조 상태의 사면에 대한 안전율은 표면까지 완전포화되어 사면의 경사와 평행하게 침투가 발생하는 사면의 안전율보다 작다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/e506595d8bea827336959abfb8158fda12e3c734daa4b7a2a28a7a21a4caf3e6.webp",
+              "alt": "2026년 국가직 7급 토질역학 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "수중에 완전히 잠겨 침투가 발생하지 않는 사면과 전체가 완전건조 상태의 사면에 대한 안전율은 같다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "사면 내부의 일정 깊이 이하에 대해 경사면과 평행하게 침투가 발생하는 습윤상태의 사면에 대한 안전율은 표면까지 완전포화되어 사면의 경사와 평행하게 침투가 발생하는 사면의 안전율보다 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "수중에 완전히 잠겨 있는 사면의 안전율은 사면 내부의 일정 깊이 이하에서 경사면과 평행하게 침투가 발생하고 있는 습윤상태의 사면에 대한 안전율보다 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "완전건조 상태의 사면에 대한 안전율은 표면까지 완전포화되어 사면의 경사와 평행하게 침투가 발생하는 사면의 안전율보다 작다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/e506595d8bea827336959abfb8158fda12e3c734daa4b7a2a28a7a21a4caf3e6.webp",
+          "alt": "2026년 국가직 7급 토질역학 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "모래지반에 형성된 어느 무한 사면의 활동파괴 해석 시 안전율에 대한 설명으로 옳지 않은 것은? (단, 해당 모래의 건조상태 내부마찰각과 완전포화상태 내부마찰각은 같다)\n①수중에 완전히 잠겨 침투가 발생하지 않는 사면과 전체가 완전건조 상태의 사면에 대한 안전율은 같다.\n②사면 내부의 일정 깊이 이하에 대해 경사면과 평행하게 침투가 발생하는 습윤상태의 사면에 대한 안전율은 표면까지 완전포화되어 사면의 경사와 평행하게 침투가 발생하는 사면의 안전율보다 크다.\n③수중에 완전히 잠겨 있는 사면의 안전율은 사면 내부의 일정 깊이 이하에서 경사면과 평행하게 침투가 발생하고 있는 습윤상태의 사면에 대한 안전율보다 크다.\n④완전건조 상태의 사면에 대한 안전율은 표면까지 완전포화되어 사면의 경사와 평행하게 침투가 발생하는 사면의 안전율보다 작다.",
+      "answer": 3,
+      "explanation": "마찰성 사면에서 경사와 나란한 침투는 유효수직응력을 낮춘다. 표면까지 포화된 침투사면의 안전율이 가장 작다.",
+      "choiceNotes": [
+        "침투가 없으면 중량 항이 약분되어 같은 마찰각에서 안전율이 같다.",
+        "침투 구간이 작으면 전체 포화 침투보다 유리하다.",
+        "정수압 상태의 수중사면은 평행 침투사면보다 유리하다.",
+        "건조사면의 안전율이 오히려 더 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-23",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "삼축 전단",
+      "prompt": "공학적 성질이 동일한 두 개의 완전포화된 느슨한 모래시료에 대해 동일하게 등방구속압 150 kPa과 시료 내 간극수압 0 kPa을 가하여 등방압밀을 수행하였다. 한 시료는 배수조건에서 축차응력 300 kPa을 가하였을 때 전단파괴가 발생했다. 한편, 다른 시료는 비배수조건에서 축차응력 220 kPa을 가하여 전단파괴가 발생했을 때, 파괴 시 시료 내 간극수압[kPa]은?",
+      "options": [
+        "20",
+        "40",
+        "70",
+        "90"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/721f75377036be4d8367cb01a9ed9aa0329b39162299ed6f383fe41f8ef1f447.webp",
+              "alt": "2026년 국가직 7급 토질역학 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "70"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "90"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/721f75377036be4d8367cb01a9ed9aa0329b39162299ed6f383fe41f8ef1f447.webp",
+          "alt": "2026년 국가직 7급 토질역학 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "공학적 성질이 동일한 두 개의 완전포화된 느슨한 모래시료에 대해 동일하게 등방구속압 150 kPa과 시료 내 간극수압 0 kPa을 가하여 등방압밀을 수행하였다. 한 시료는 배수조건에서 축차응력 300 kPa을 가하였을 때 전단파괴가 발생했다. 한편, 다른 시료는 비배수조건에서 축차응력 220 kPa을 가하여 전단파괴가 발생했을 때, 파괴 시 시료 내 간극수압[kPa]은?\n①20\n②40\n③70\n④90",
+      "answer": 1,
+      "explanation": "배수시험의 파괴 주응력비는 (150+300)/150=3이다. 같은 모래의 비배수 파괴에서도 유효주응력비를 3으로 둔다.",
+      "choiceNotes": [
+        "유효구속압을 먼저 구해야 한다.",
+        "220=(3−1)(150−u)에서 u=40kPa다.",
+        "축차응력 차이를 수압으로 바로 쓸 수 없다.",
+        "90이면 유효구속압이 60에 불과하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-24",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "유사정적 해석",
+      "prompt": "수평 지진계수 적용 전후 점토 사면의 정적 안전율과 동적 안전율의 비",
+      "options": [
+        "1+kₕ",
+        "1+tanθ/kₕ",
+        "1+kₕtanθ",
+        "1+kₕ/tanθ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/e37255fb9405844d38df8dc7a367bcacb428a5207bf01804a6fea369312432cc.webp",
+              "alt": "2026년 국가직 7급 토질역학 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1+kₕ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1+tanθ/kₕ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1+kₕtanθ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1+kₕ/tanθ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/e37255fb9405844d38df8dc7a367bcacb428a5207bf01804a6fea369312432cc.webp",
+          "alt": "2026년 국가직 7급 토질역학 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "수평 지진계수 적용 전후 점토 사면의 정적 안전율과 동적 안전율의 비\n①1+kₕ\n②1+tanθ/kₕ\n③1+kₕtanθ\n④1+kₕ/tanθ",
+      "answer": 3,
+      "explanation": "마찰각 0이면 점착 저항은 일정하다. 활동력은 Wsinθ에서 Wsinθ+kₕWcosθ로 늘어난다.",
+      "choiceNotes": [
+        "지진력과 중량의 파괴면 방향 투영이 다르다.",
+        "지진계수는 분자에 들어간다.",
+        "cosθ를 sinθ로 나누므로 코탄젠트다.",
+        "증가한 활동력을 원래 값으로 나누면 1+kₕ/tanθ다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-soilmechanics-25",
+      "subjectId": "soilmechanics",
+      "kind": "official",
+      "unit": "데이비슨 한계하중",
+      "prompt": "데이비슨 방법의 말뚝 한계하중 kN",
+      "options": [
+        "2250",
+        "3250",
+        "4250",
+        "5250"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/soilmechanics/3501360ee386c76661dd4ff79cd9a43939b5e3285eaf2129b38eb079ceda8cc7.webp",
+              "alt": "2026년 국가직 7급 토질역학 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2250"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3250"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4250"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "5250"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/soilmechanics/3501360ee386c76661dd4ff79cd9a43939b5e3285eaf2129b38eb079ceda8cc7.webp",
+          "alt": "2026년 국가직 7급 토질역학 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "데이비슨 방법의 말뚝 한계하중 kN\n①2250\n②3250\n③4250\n④5250",
+      "answer": 1,
+      "explanation": "오프셋은 4+360/120=7mm다. 교점 침하량 13.5mm 중 탄성압축은 6.5mm다.",
+      "choiceNotes": [
+        "탄성압축 4.5mm에 해당한다.",
+        "0.0065×0.1×40×10⁹/8=3250000N=3250kN이다.",
+        "오프셋을 정확히 빼면 탄성분은 8.5mm보다 작다.",
+        "직경 보정과 고정 오프셋을 모두 제외해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654.pdf",
+        "sha256": "14fb3360daadf810dea4415fe0c913d38d65b5c98d3290abff459144dac92654",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 4,
+      "references": []
     }
   ]
 }
