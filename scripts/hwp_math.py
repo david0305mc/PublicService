@@ -76,7 +76,7 @@ def convert(script):
             value = ['mn', t]
         elif re.fullmatch('[A-Za-z]+', t):
             value = ['mi', t]
-        elif t in '+-=<>():/.,[]°·×':
+        elif t in '+-=<>():/.,[]°·×|':
             value = ['mo', t]
         else:
             raise ValueError('Unsupported HWP token: ' + t)

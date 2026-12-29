@@ -1,4 +1,4 @@
-"""Rebuild the reviewed computer, building and electrical papers in the Flutter bank."""
+"""Rebuild the reviewed grade-9 papers in the Flutter bank."""
 import argparse
 import hashlib
 import importlib.util
@@ -27,6 +27,10 @@ BUILDING = [f'mobile/content/reviews/building-2026-{exam}-{subject}.json'
 ELECTRIC_SUBJECTS = ('electrical', 'machines')
 ELECTRIC = [f'mobile/content/reviews/electric-2026-{exam}-{subject}.json'
             for exam in ('national', 'local') for subject in ELECTRIC_SUBJECTS]
+MACHINE_SUBJECTS = ('machine', 'design')
+MACHINE = [f'mobile/content/reviews/machine-2026-{exam}-{subject}.json'
+           for exam in ('national', 'local') for subject in MACHINE_SUBJECTS]
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS
 NUMBERS = list(range(1, 21))
 
 
@@ -50,8 +54,8 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in ELECTRIC_SUBJECTS and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
-        raise ValueError('전기 원본 표제 또는 책형 불일치')
+    if subject in MATH_SUBJECTS and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+        raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
     verified(r['sourceFile'], r['sourceSha256'])
@@ -241,11 +245,11 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    electric = r['subjectId'] in ELECTRIC_SUBJECTS
+    native_math = r['subjectId'] in MATH_SUBJECTS
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
-                        styles, native_math=electric)
+                        styles, native_math=native_math)
         printed = queue and n == 9
         if printed:
             # All four circled labels are already printed inside the TIFFs.
@@ -258,7 +262,7 @@ def hwpx_paper(r, name):
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+' 반도체 기호'),
-                              styles, native_math=electric) for o, mark in zip(q['options'], '①②③④')]
+                              styles, native_math=native_math) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
         media.extend(dict(path=t['path'], alt=t['alt'], target='option', optionIndex=index, afterParagraph=i)
@@ -283,7 +287,7 @@ def build(path):
     for row, s in zip(rows, r['solutions']):
         # Use the normal explanation and four notes, without civil design headings.
         row.pop('solution')
-        if r['subjectId'] not in ELECTRIC_SUBJECTS:
+        if r['subjectId'] not in MATH_SUBJECTS:
             row['verification'].pop('equations')
         row['verification'].pop('fullPageVisualSelfChecked')
         row['verification']['sourceFormat'] = r['format']
@@ -300,7 +304,7 @@ def build(path):
 def main(check, year, track='dev'):
     if track != 'dev' and year != 2026:
         raise ValueError('신규 직렬은 2026년만 지원합니다.')
-    reviews = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC}[track]
+    reviews = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE}[track]
     built = [build(path.replace('2026', str(year))) for path in reviews]
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
@@ -334,6 +338,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--year', type=int, default=2026)
-    parser.add_argument('--track', choices=['dev', 'building', 'electric'], default='dev')
+    parser.add_argument('--track', choices=['dev', 'building', 'electric', 'machine'], default='dev')
     args = parser.parse_args()
     main(args.check, args.year, args.track)

@@ -105,6 +105,21 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_machine_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2024, 'machine')
+        general, design, local_general, local_design = self.check_papers(dev.MACHINE, (1, 1, 20, 20), (1, 1))
+        self.assertEqual(design[7]['options'][1].count('|'), 2)
+        self.assertIn('초음파탐상법', general[8]['prompt'])
+        for paper, number, value in [
+                (general, 7, 80/(8*2)), (design, 5, 100*9.8/(20**2/4)),
+                (design, 13, 100000/25/500), (design, 17, 300*600/2000),
+                (design, 19, 8*3000*50**3*10/(80000*10**4)),
+                (local_general, 15, 180/(3+6)), (local_design, 6, 4*(34+110)/2),
+                (local_design, 13, (10/2)**3), (local_design, 16, 0.25*2000*0.05*60)]:
+            q = paper[number-1]
+            self.assertAlmostEqual(float(q['options'][q['answer']].replace(',', '')), value)
+
     def test_electric_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'electric')

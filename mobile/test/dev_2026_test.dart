@@ -15,9 +15,11 @@ void main() {
     for (final y in [2026, 2025, 2024, 2023]) (y, 'computer-9'),
     (2026, 'building-9'),
     (2026, 'electric-9'),
+    (2026, 'machine-9'),
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
+      'machine-9' => ['machine', 'design'],
       'electric-9' => ['electrical', 'machines'],
       _ => ['computer', 'security'],
     };
@@ -129,6 +131,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     for (final id in [
+      'national-machine-02',
+      'national-design-05',
+      'local-design-15',
+      'local-machine-05',
       'national-machines-06',
       'national-electrical-09',
       'national-electrical-11',
