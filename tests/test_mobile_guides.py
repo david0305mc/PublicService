@@ -67,13 +67,18 @@ class GuideTests(unittest.TestCase):
             if guide['agency'] != '소방청':
                 continue
             record = self.records[key]
-            self.assertEqual(len(record['originals']), 2 if key == 'firetheory' else 1)
+            self.assertEqual(len(record['originals']), 2 if key in ('firetheory', 'firelaw') else 1)
             for src in record['originals']:
                 with fitz.open(original(src['paper'])) as doc:
                     text = '\n'.join(doc[i].get_text() for i in range(src['startPage'] - 1, src['endPage']))
                 self.assertIn(guide['subject'], re.sub(r'\s', '', text))
                 numbers = iter(map(int, re.findall(r'^\s*(\d+)\s*\.(?!\d)', text, re.M)))
-                expected = list(range(1, len(record['answers']) + 1))
+                answers = record['answers']
+                if 'numbers' in src:
+                    self.assertEqual(src['numbers'], guide['publicNumbers'])
+                    self.assertEqual(len(set(src['numbers'])), 25)
+                    answers = ''.join(answers[i - 1] for i in src['numbers'])
+                expected = list(range(1, len(answers) + 1))
                 self.assertTrue(all(n in numbers for n in expected))
                 with fitz.open(original(src['final'])) as doc:
                     text = doc[src['answerPage'] - 1].get_text()
@@ -81,4 +86,4 @@ class GuideTests(unittest.TestCase):
                 values = list(map(int, re.findall(r'^\d+$', text, re.M)))
                 pairs = sorted(zip(values[::2], values[1::2]))
                 self.assertEqual([n for n, _ in pairs], expected)
-                self.assertEqual(''.join(str(v) for _, v in pairs), record['answers'])
+                self.assertEqual(''.join(str(v) for _, v in pairs), answers)

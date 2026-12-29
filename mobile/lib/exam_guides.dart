@@ -124,6 +124,7 @@ class _GuidePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = guide['items'] as List;
+    final publicNumbers = guide['publicNumbers'] as List?;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(guide['subject'])),
@@ -160,11 +161,17 @@ class _GuidePage extends StatelessWidget {
               );
             }
             final q = items[index - 1];
+            final publicIndex = publicNumbers?.indexOf(q['number']) ?? -1;
             final notes = q['notes'] as List;
             return Card(
               child: ExpansionTile(
                 key: PageStorageKey<int>(q['number']),
-                title: Text("${q['number']}번  ${q['topic']}"),
+                title: Text(
+                  "${publicNumbers == null ? '' : '경채 '}${q['number']}번  ${q['topic']}",
+                ),
+                subtitle: publicIndex < 0
+                    ? null
+                    : Text('공채 ${publicIndex + 1}번'),
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 children: [

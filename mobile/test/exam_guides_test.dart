@@ -13,6 +13,16 @@ void main() {
     expect(items.last['answer'], 3);
   });
 
+  test('fire law cross-references public paper numbers', () async {
+    final guides = await loadExamGuides();
+    final guide = guides.singleWhere((g) => g['subject'] == '소방관계법규');
+    final mapping = guide['publicNumbers'] as List;
+    expect(mapping.length, 25);
+    expect(mapping[3], 5);
+    expect(mapping.last, 38);
+    expect(guide['items'][mapping.last - 1]['answer'], 2);
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
