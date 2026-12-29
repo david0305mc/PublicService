@@ -58,6 +58,7 @@ TECH_SUBJECTS = {
     'disasterlaw': '방재관계법규',
 }
 PAPERS = {
+    'safety': ('안전관리론', 30),
     'disaster': ('재난관리론', 38),
     'landscape': ('조경학', 45),
     'forestry': ('임업경영학', 35),

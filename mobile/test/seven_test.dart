@@ -56,6 +56,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('safety', 'disaster-7'),
     ('disaster', 'disaster-7'),
     ('landscape', 'forestry-7'),
     ('forestry', 'forestry-7'),
