@@ -15,6 +15,7 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 PAPERS = {
+    'statistics': ('통계학', 49),
     'business': ('경영학', 4),
     'labor': ('노동법', 14),
     'economics': ('경제학', 5),
@@ -53,6 +54,11 @@ def final_answers(r, serial):
 
 def validate(r):
     subject, serial = PAPERS[r['subjectId']]
+    if r['subjectId'] == 'statistics':
+        ref = r['trackSource']
+        verified(ref['rawFile'], ref['sha256'])
+        if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
+            raise ValueError('통계 직렬 시험과목표 불일치')
     if ((r['subjectName'], r['year'], r['examType'], r['examDate'], r['answerPublished'],
          r['booklet'], r['sourceUrl'], r['examId']) !=
             (subject, 2026, NATIONAL, '2026-09-19', '2026-09-30', '나', NOTICE+'6020', 'national-7-2026')):
@@ -126,6 +132,15 @@ def build(subject):
 def main(subject, check):
     rows, assets = build(subject)
     catalog = read('mobile/content/catalog.json')
+    if subject == 'statistics':
+        tracks = catalog['curriculum']['tracks']
+        expected = dict(id='statistics-7', grade='국가직 7급', name='통계', source=NATIONAL,
+                        subjectIds=['constitution', 'publiclaw', 'statistics', 'economics'])
+        existing = [t for t in tracks if t['id'] == expected['id']]
+        if not existing:
+            tracks.append(expected)
+        elif existing != [expected]:
+            raise ValueError('통계 직렬 과목 불일치')
     units = catalog['curriculum']['units']
     for q in rows:
         if not any(u['subjectId'] == subject and u['label'] == q['unit'] for u in units):

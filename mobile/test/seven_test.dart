@@ -10,6 +10,7 @@ void main() {
     bank = await QuestionBank.load();
   });
   for (final (subject, track) in [
+    ('statistics', 'statistics-7'),
     ('business', 'audit-7'),
     ('labor', 'labor-7'),
     ('economics', 'admin-7'),
