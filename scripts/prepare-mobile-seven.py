@@ -15,6 +15,7 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 PAPERS = {
+    'trade': ('무역학', 17),
     'customsfull': ('관세법', 7),
     'taxfull': ('세법', 25),
     'accounting': ('회계학', 61),
@@ -61,7 +62,7 @@ def final_answers(r, serial):
 
 def validate(r):
     subject, serial = PAPERS[r['subjectId']]
-    if r['subjectId'] in ('statistics', 'accounting'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -141,6 +142,21 @@ def build(subject):
 def main(subject, check):
     rows, assets = build(subject)
     catalog = read('mobile/content/catalog.json')
+    if subject == 'trade':
+        subjects = catalog['curriculum']['subjects']
+        expected = dict(id='trade', name='무역학', short='무역', icon='book',
+                        description='전문 과목', tint='#eaf5ef', color='#187767')
+        existing = [s for s in subjects if s['id'] == 'trade']
+        if not existing:
+            subjects.append(expected)
+        elif existing != [expected]:
+            raise ValueError('무역학 과목 불일치')
+        customs, = [t for t in catalog['curriculum']['tracks'] if t['id'] == 'customs-7']
+        ids = customs['subjectIds']
+        if ids == ['constitution', 'publiclaw', 'customsfull', 'internationalfull']:
+            ids[-1] = 'trade'
+        if ids != ['constitution', 'publiclaw', 'customsfull', 'trade']:
+            raise ValueError('관세 직렬 과목 불일치')
     if subject == 'accounting':
         tracks = {t['id']: t for t in catalog['curriculum']['tracks']}
         finance = tracks['finance-7']['subjectIds']

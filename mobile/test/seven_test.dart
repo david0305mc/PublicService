@@ -9,7 +9,30 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.load();
   });
+  test('customs track keeps saved international law work', () async {
+    final controller = await StudyController.load(MemoryStorage(), bank);
+    await controller.configureExam('foreign-7', ['national7']);
+    final paper = controller.myPapers.singleWhere(
+      (p) => p.year == 2026 && p.subject == 'internationalfull',
+    );
+    await controller.openPaper(paper);
+    final q = paper.questions.first;
+    await controller.star(q.id);
+    await controller.answer(q, q.key.single, 'sure');
+    await controller.configureExam('customs-7', ['national7']);
+    final restored = await StudyController.load(MemoryStorage(), bank);
+    await restored.restore(controller.export());
+    expect(restored.examTrack!['subjectIds'], [
+      'constitution',
+      'publiclaw',
+      'customsfull',
+      'trade',
+    ]);
+    expect(restored.state['bookmarks'], contains(q.id));
+    expect(restored.paperCorrect(paper), 1);
+  });
   for (final (subject, track) in [
+    ('trade', 'customs-7'),
     ('customsfull', 'customs-7'),
     ('taxfull', 'tax-7'),
     ('accounting', 'audit-7'),
