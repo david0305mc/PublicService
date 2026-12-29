@@ -16,11 +16,19 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'development-7': ('전산개발', ['structures', 'database', 'software', 'security']),
     'transmission-7': ('전송기술', ['physics', 'communications', 'electromagnetism', 'electroniccircuits']),
     'mechanical-7': ('일반기계', ['physics', 'machining', 'design', 'control']),
 }
-TECH_SUBJECTS = {'machining': '기계공작법', 'control': '자동제어', 'electroniccircuits': '전자회로'}
+TECH_SUBJECTS = {
+    'machining': '기계공작법',
+    'control': '자동제어',
+    'electroniccircuits': '전자회로',
+    'structures': '자료구조론',
+    'software': '소프트웨어공학',
+}
 PAPERS = {
+    'structures': ('자료구조론', 37),
     'electroniccircuits': ('전자회로', 43),
     'communications': ('통신이론', 50),
     'control': ('자동제어', 36),
@@ -92,7 +100,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -202,6 +210,8 @@ def include_tech_track(curriculum, track_id):
 def main(subject, check, local=False):
     rows, assets = build(subject, local)
     catalog = read('mobile/content/catalog.json')
+    if subject == 'structures':
+        include_tech_track(catalog['curriculum'], 'development-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':

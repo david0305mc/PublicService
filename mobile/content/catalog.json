@@ -929,6 +929,24 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "structures",
+        "name": "자료구조론",
+        "short": "자료",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "software",
+        "name": "소프트웨어공학",
+        "short": "소프",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1728,6 +1746,18 @@
           "communications",
           "electromagnetism",
           "electroniccircuits"
+        ]
+      },
+      {
+        "id": "development-7",
+        "grade": "국가직 7급",
+        "name": "전산개발",
+        "source": "national7",
+        "subjectIds": [
+          "structures",
+          "database",
+          "software",
+          "security"
         ]
       }
     ],
@@ -24637,6 +24667,206 @@
         "label": "비반전 슈미트 트리거",
         "sourceLabels": [
           "비반전 슈미트 트리거"
+        ]
+      },
+      {
+        "id": "unit-6a4c7dc6963c",
+        "subjectId": "structures",
+        "label": "단순 연결 리스트의 연산",
+        "sourceLabels": [
+          "단순 연결 리스트의 연산"
+        ]
+      },
+      {
+        "id": "unit-9b006e8aecd5",
+        "subjectId": "structures",
+        "label": "거듭제곱 복잡도",
+        "sourceLabels": [
+          "거듭제곱 복잡도"
+        ]
+      },
+      {
+        "id": "unit-af98d60a17dc",
+        "subjectId": "structures",
+        "label": "이중 연결 리스트 삭제",
+        "sourceLabels": [
+          "이중 연결 리스트 삭제"
+        ]
+      },
+      {
+        "id": "unit-49da5ac54dea",
+        "subjectId": "structures",
+        "label": "다차원 배열 주소",
+        "sourceLabels": [
+          "다차원 배열 주소"
+        ]
+      },
+      {
+        "id": "unit-4e5641994711",
+        "subjectId": "structures",
+        "label": "연결 리스트 스택",
+        "sourceLabels": [
+          "연결 리스트 스택"
+        ]
+      },
+      {
+        "id": "unit-844e287e830b",
+        "subjectId": "structures",
+        "label": "반복문과 재귀의 시간",
+        "sourceLabels": [
+          "반복문과 재귀의 시간"
+        ]
+      },
+      {
+        "id": "unit-ee76746ca2a9",
+        "subjectId": "structures",
+        "label": "원형 리스트 노드 삽입",
+        "sourceLabels": [
+          "원형 리스트 노드 삽입"
+        ]
+      },
+      {
+        "id": "unit-47bb1caed367",
+        "subjectId": "structures",
+        "label": "원형 덱 인덱스",
+        "sourceLabels": [
+          "원형 덱 인덱스"
+        ]
+      },
+      {
+        "id": "unit-b4204b537a9d",
+        "subjectId": "structures",
+        "label": "배열 원소 이동",
+        "sourceLabels": [
+          "배열 원소 이동"
+        ]
+      },
+      {
+        "id": "unit-83fb5483e49f",
+        "subjectId": "structures",
+        "label": "이진 탐색 트리의 순회",
+        "sourceLabels": [
+          "이진 탐색 트리의 순회"
+        ]
+      },
+      {
+        "id": "unit-a5143e4c4f7a",
+        "subjectId": "structures",
+        "label": "트리의 필요충분조건",
+        "sourceLabels": [
+          "트리의 필요충분조건"
+        ]
+      },
+      {
+        "id": "unit-4b6d9e4e4dea",
+        "subjectId": "structures",
+        "label": "AVL 트리 회전",
+        "sourceLabels": [
+          "AVL 트리 회전"
+        ]
+      },
+      {
+        "id": "unit-990ab8793462",
+        "subjectId": "structures",
+        "label": "선형 조사의 삭제 표시",
+        "sourceLabels": [
+          "선형 조사의 삭제 표시"
+        ]
+      },
+      {
+        "id": "unit-8e48bd305a9d",
+        "subjectId": "structures",
+        "label": "삽입 정렬의 이동 횟수",
+        "sourceLabels": [
+          "삽입 정렬의 이동 횟수"
+        ]
+      },
+      {
+        "id": "unit-2be891f824c2",
+        "subjectId": "structures",
+        "label": "그래프 표현별 성능",
+        "sourceLabels": [
+          "그래프 표현별 성능"
+        ]
+      },
+      {
+        "id": "unit-3927cf39a639",
+        "subjectId": "structures",
+        "label": "유향 그래프의 깊이 우선 탐색",
+        "sourceLabels": [
+          "유향 그래프의 깊이 우선 탐색"
+        ]
+      },
+      {
+        "id": "unit-7c2f0714075c",
+        "subjectId": "structures",
+        "label": "2-3 트리의 구조",
+        "sourceLabels": [
+          "2-3 트리의 구조"
+        ]
+      },
+      {
+        "id": "unit-d95dd17a691b",
+        "subjectId": "structures",
+        "label": "선형 조사와 충돌 횟수",
+        "sourceLabels": [
+          "선형 조사와 충돌 횟수"
+        ]
+      },
+      {
+        "id": "unit-e62b9595dfbd",
+        "subjectId": "structures",
+        "label": "최소 비용 신장 트리",
+        "sourceLabels": [
+          "최소 비용 신장 트리"
+        ]
+      },
+      {
+        "id": "unit-1dda2c7bd617",
+        "subjectId": "structures",
+        "label": "위상 정렬의 선행 관계",
+        "sourceLabels": [
+          "위상 정렬의 선행 관계"
+        ]
+      },
+      {
+        "id": "unit-f015add3049b",
+        "subjectId": "structures",
+        "label": "퀵 정렬 재귀 호출 수",
+        "sourceLabels": [
+          "퀵 정렬 재귀 호출 수"
+        ]
+      },
+      {
+        "id": "unit-9e1523f68578",
+        "subjectId": "structures",
+        "label": "후위 표기식과 스택",
+        "sourceLabels": [
+          "후위 표기식과 스택"
+        ]
+      },
+      {
+        "id": "unit-09c9de98c4d5",
+        "subjectId": "structures",
+        "label": "포인터 인수와 별칭",
+        "sourceLabels": [
+          "포인터 인수와 별칭"
+        ]
+      },
+      {
+        "id": "unit-a113764b48c7",
+        "subjectId": "structures",
+        "label": "재귀 누적값",
+        "sourceLabels": [
+          "재귀 누적값"
+        ]
+      },
+      {
+        "id": "unit-a4b78e3ca206",
+        "subjectId": "structures",
+        "label": "동적 배열 검색",
+        "sourceLabels": [
+          "동적 배열 검색"
         ]
       }
     ],
