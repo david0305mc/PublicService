@@ -394,6 +394,16 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '관측 기준표'):
             dev.validate(bad)
 
+    def test_procedure_intro(self):
+        rows, = self.check_papers(dev.PROCEDURE_INTRO, (0,), (4, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32132344441413211412')
+        self.assertIn('실황조사서', rows[17]['prompt'])
+        original, _ = dev.build(dev.PROCEDURE[0])
+        for a, b in zip(original[:13], rows[:13]):
+            self.assertNotEqual(a['id'], b['id'])
+            for key in ('prompt', 'options', 'answer', 'choiceNotes', 'references'):
+                self.assertEqual(a[key], b[key])
+
     def test_procedure(self):
         rows, = self.check_papers(dev.PROCEDURE, (0,), (4, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32132344441412231131')

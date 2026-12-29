@@ -44,7 +44,7 @@ void main() {
   ]) {
     final subjects = switch (track) {
       'prosecution-9' || 'narcotics-9' => ['criminal', 'procedure'],
-      'railway-9' => ['criminalgeneral'],
+      'railway-9' => ['criminalgeneral', 'procedureintro'],
       'labor-9' => ['laborintro'],
       'counseling-9' => ['laborintro', 'counseling'],
       'database-9' => ['database', 'algorithms'],
@@ -52,7 +52,7 @@ void main() {
       'landscape-9' => ['landscapeplan', 'landscape'],
       'network-9' => ['network', 'systemsecurity'],
       'migration-9' => ['international'],
-      'corrections-9' => ['corrections'],
+      'corrections-9' => ['corrections', 'procedureintro'],
       'election-9' => ['election'],
       'statistics-9' => ['economicsintro', 'statisticsintro'],
       'communications-9' => ['communications', 'electronics'],
@@ -178,6 +178,7 @@ void main() {
         'economicsintro-18',
         'economicsintro-19',
         'criminalgeneral-18',
+        'procedureintro-18',
         'procedure-09',
         'procedure-13',
         'criminal-12',

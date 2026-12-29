@@ -73,7 +73,9 @@ COMMUNICATIONS = ['mobile/content/reviews/communications-2026-local-communicatio
 CRIMINAL = ['mobile/content/reviews/criminal-2026-national-criminal.json']
 CRIMINAL_GENERAL = ['mobile/content/reviews/criminalgeneral-2026-national-criminalgeneral.json']
 PROCEDURE = ['mobile/content/reviews/procedure-2026-national-procedure.json']
+PROCEDURE_INTRO = ['mobile/content/reviews/procedureintro-2026-national-procedureintro.json']
 TRACKS = {
+    'procedureintro': PROCEDURE_INTRO,
     'procedure': PROCEDURE,
     'criminalgeneral': CRIMINAL_GENERAL,
     'criminal': CRIMINAL,
@@ -222,7 +224,7 @@ def validate(r):
             or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
-    if subject == 'procedure':
+    if subject in ('procedure', 'procedureintro'):
         if (y != 2026 or exam != 'national' or r['answerPage'] != 4
                 or original(source) != (r['subjectName'], r['booklet'])):
             raise ValueError('형사소송법 원본 불일치')
