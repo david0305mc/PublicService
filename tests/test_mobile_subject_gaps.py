@@ -26,15 +26,15 @@ class SubjectGapTests(unittest.TestCase):
             self.assertNotEqual(gaps.normalize(short), gaps.normalize(long))
 
     def test_new_subject_year_limits(self):
-        self.assertEqual(list(gaps.YEARS), list(range(2020, 2027)))
+        self.assertEqual(list(gaps.YEARS), [2026])
         report = gaps.report()
-        self.assertIn('2020~2026년', report)
-        self.assertNotRegex(report, r'\b(?:201[789]|202[789])\b')
+        self.assertIn('2026년 시행 시험', report)
+        self.assertNotRegex(report, r'(?<![0-9a-z])20(?!26)\d{2}(?![0-9a-z])')
 
-    def test_years_do_not_fill_gaps(self):
-        cases = {('local', 2019), ('local', 2020), ('local', 2022), ('local', 2027), ('national', 2024), ('national', 2025)}
-        self.assertEqual(gaps.years(cases, 'local'), '2022, 2020')
-        self.assertEqual(gaps.years(cases, 'national'), '2024~2025')
+    def test_years_exclude_other_exams(self):
+        cases = {('local', 2025), ('local', 2027), ('national', 2025), ('national', 2026)}
+        self.assertEqual(gaps.years(cases, 'local'), '—')
+        self.assertEqual(gaps.years(cases, 'national'), '2026')
         self.assertEqual(gaps.years({}, 'national'), '—')
 
     def test_exception_notes_match_selected_booklet_and_answer_cell(self):
