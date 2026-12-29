@@ -1,4 +1,6 @@
 import sys
+import hashlib
+from urllib.parse import parse_qs, urlparse
 import unittest
 from pathlib import Path
 
@@ -44,6 +46,44 @@ class SubjectGapTests(unittest.TestCase):
         with gaps.fitz.open(gaps.ROOT / 'public/exams/local-2026-answers.pdf') as doc:
             name = '정보봉사개론'
             self.assertIn((name, 2, '23142213141243113224'), list(gaps.candidate_keys(doc.name, 'D')))
+
+    def test_pending_article_dates_and_sources(self):
+        doc = gaps.read('mobile/content/reviews/legal-2026-pending.json')
+        self.assertFalse(doc['publishReady'])
+        self.assertFalse(doc['versionSelectionVerified'])
+        seen = set()
+        for q in doc['questions']:
+            identity = (q['subjectId'], q['examType'], q['number'])
+            self.assertNotIn(identity, seen)
+            seen.add(identity)
+            date = {'national': '2026-04-04', 'local': '2026-06-20'}[q['examType']]
+            self.assertEqual(q['examDate'], date)
+            self.assertTrue(q['articles'])
+            for ref in q['articles']:
+                url = urlparse(ref['sourceUrl'])
+                self.assertEqual(url.hostname, 'www.law.go.kr')
+                params = parse_qs(url.query)
+                self.assertEqual(params['efYd'], [date.replace('-', '')])
+                self.assertEqual(params['lsNm'], [ref['law']])
+                article, _, branch = ref['article'].partition('-')
+                self.assertEqual(params['joNo'], [article.zfill(4) + branch.zfill(2)])
+                self.assertLessEqual(ref['observedEffectiveDate'], date)
+                key = hashlib.sha256(ref['sourceUrl'].encode()).hexdigest()
+                file = gaps.ROOT / f'data/staging/law-review/{key}.html'
+                if file.exists():
+                    gaps.verified(file, ref['sha256'])
+
+    def test_rule_mentions_use_question_numbers_and_keep_multiple_titles(self):
+        rows = [x for x in gaps.read('data/expansion/sources.json')['entries'] if x['year'] == 2026]
+        def source(exam, subject):
+            row, = [x for x in rows if x['examType'] == exam and x['subjectId'] == subject
+                    and gaps.original(x)]
+            return gaps.rule_mentions(row)
+        self.assertEqual(source('local', 'safety')['위험물안전관리법 시행령'], [5, 14])
+        self.assertEqual(source('national', 'disaster')['자연재해대책법령'], [12, 16, 19])
+        titles = source('national', 'criminology')
+        self.assertIn(12, titles['소년법'])
+        self.assertIn(12, titles['보호소년 등의 처우에 관한 법률'])
 
     def test_years_exclude_other_exams(self):
         cases = {('local', 2025), ('local', 2027), ('national', 2025), ('national', 2026)}

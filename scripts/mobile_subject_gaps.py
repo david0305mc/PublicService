@@ -166,6 +166,34 @@ def years(cases, exam):
     return ', '.join(map(str, values))
 
 
+def rule_mentions(row):
+    """Find explicit rule names for manual review. No inference about the applicable edition."""
+    if row['path'].endswith('.hwpx'):
+        draft = read(row['candidateFile'])
+        prompts = {q['number']: ''.join(t.get('text', '') for line in q['promptBlocks'] for t in line)
+                   for q in draft['questions']}
+    else:
+        with fitz.open(ROOT / row['path']) as doc:
+            text = '\n'.join(page.get_text() for page in doc)
+        pieces = re.split(r'(?m)^\s*([1-9]|1[0-9]|20)\.\s+', text)
+        if len(pieces) != 41:
+            raise ValueError('법령 검토용 문항 번호 중복 또는 누락 '+row['displayName'])
+        prompts = {int(n): body.split('①')[0] for n, body in zip(pieces[1::2], pieces[2::2])}
+    if sorted(prompts) != list(range(1, 21)):
+        raise ValueError('법령 검토용 문항 경계 확인 필요 '+row['displayName'])
+    mentions = defaultdict(list)
+    for n, body in prompts.items():
+        text = re.sub(r'^\d+\.\s*', '', ' '.join(body.split()))
+        titles = re.findall(r'[｢「]([^｣」]{2,100})[｣」]', text)
+        match = re.match(r'^([가-힣ㆍ· ]{2,65}?(?:법령|법률|법|시행령|시행규칙|운영 ?요령|안전성능기준))상(?:\s|$)', text)
+        if match:
+            titles.append(match[1])
+        for title in dict.fromkeys(titles):
+            if re.search(r'(?:법|법률|법령|시행령|규칙|요령|기준|규정|조례|지침)$', title):
+                mentions[title].append(n)
+    return mentions
+
+
 def review_queue(bank, missing, matches, order):
     # Keep extracted keys separate from the independently transcribed review files.
     lines = ['', '## 시험지별 검토 대기 목록', '',
@@ -173,6 +201,7 @@ def review_queue(bank, missing, matches, order):
              '문제지 해시로 원본 목록을 검색한다. 회계학의 범위 표기는 추가 확인한다.', '',
              '|과목|시행처·책형|정답표|1~20번 대조 후보|문제지 SHA-256|',
              '|---|---|---|---|---|']
+    rules = []
     refs = {}
     for exam in EXAMS:
         ref = next(q for q in bank['questions'] if q['id'] == f'official-2026-{exam}-mechanics-01')
@@ -185,10 +214,18 @@ def review_queue(bank, missing, matches, order):
             row, = rows
             first_batch(row, name)
             ref, keys = refs[exam]
+            for title, numbers in rule_mentions(row).items():
+                location = ', '.join(map(str, numbers))
+                rules.append(f"|{missing[subject]}|{EXAMS[exam]}직 {ref['examDate']}|{location}|{title}|")
             key, = [value for label, number, value in keys if number == page and
                     (label == name or (label == '회계학(범위표기)' and subject == 'accounting'))]
             lines.append(f"|{missing[subject]}|{EXAMS[exam]}직 {ref['booklet']}|[{page}쪽]({ref['answerSourceUrl']})|"
                          f"`{key or '특이 정답 확인'}`|`{row['sha256']}`|")
+    if rules:
+        lines.extend(['', '## 문항별 법령·기준 검토 후보', '',
+                      '발문에 표시된 명칭을 기준으로 묶었다. 선지·그림 안의 인용이나 생략된 명칭은 따로 확인한다. '
+                      '시험일 시행본과 부칙을 대조한 뒤에만 해설을 확정한다.', '',
+                      '|과목|시행처·시험일|문항|원문 표기|', '|---|---|---|---|', *rules])
     return lines
 
 
