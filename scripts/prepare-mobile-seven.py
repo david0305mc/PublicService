@@ -16,6 +16,7 @@ spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 LOCAL = {'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
 TECH_TRACKS = {
+    'agriculture-7': ('일반농업', ['biointro', 'cultivation', 'foodcrops', 'soilscience']),
     'environment-7': ('일반환경', ['chemintro', 'enveng', 'envplan', 'ecology']),
     'chemical-7': ('화공', ['chemintro', 'chemthermo', 'transport', 'reactions']),
     'civilengineering-7': ('일반토목', ['physics', 'mechanicsfull', 'hydraulics', 'soilmechanics']),
@@ -45,8 +46,13 @@ TECH_SUBJECTS = {
     'enveng': '환경공학',
     'envplan': '환경계획',
     'ecology': '생태학',
+    'biointro': '생물학개론',
+    'cultivation': '재배학',
+    'foodcrops': '식용작물학',
+    'soilscience': '토양학',
 }
 PAPERS = {
+    'biointro': ('생물학개론', 23),
     'ecology': ('생태학', 24),
     'envplan': ('환경계획', 59),
     'enveng': ('환경공학', 60),
@@ -137,7 +143,7 @@ def validate(r):
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
             raise ValueError('지방공무원 시험과목 근거 불일치')
-    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
+    if r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures'):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         if ref['date'] > r['examDate'] or ref['sha256'] != 'eec9bdf6c72a9d0f70c6e35b49e9a833e3c807aeb9a2f12b31fdc57331b8af7a':
@@ -262,6 +268,8 @@ def main(subject, check, local=False):
         include_tech_track(catalog['curriculum'], 'chemical-7')
     if subject == 'enveng':
         include_tech_track(catalog['curriculum'], 'environment-7')
+    if subject == 'biointro':
+        include_tech_track(catalog['curriculum'], 'agriculture-7')
     if subject == 'communications':
         include_tech_track(catalog['curriculum'], 'transmission-7')
     if subject == 'machining':

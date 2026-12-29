@@ -1073,6 +1073,42 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "biointro",
+        "name": "생물학개론",
+        "short": "생물",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "cultivation",
+        "name": "재배학",
+        "short": "재배",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "foodcrops",
+        "name": "식용작물학",
+        "short": "식용",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "soilscience",
+        "name": "토양학",
+        "short": "토양",
+        "icon": "book",
+        "description": "전문 과목",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -1944,6 +1980,18 @@
           "enveng",
           "envplan",
           "ecology"
+        ]
+      },
+      {
+        "id": "agriculture-7",
+        "grade": "국가직 7급",
+        "name": "일반농업",
+        "source": "national7",
+        "subjectIds": [
+          "biointro",
+          "cultivation",
+          "foodcrops",
+          "soilscience"
         ]
       }
     ],
@@ -28613,6 +28661,206 @@
         "label": "자연공존지역",
         "sourceLabels": [
           "자연공존지역"
+        ]
+      },
+      {
+        "id": "unit-cc46620925bf",
+        "subjectId": "biointro",
+        "label": "전사 시작",
+        "sourceLabels": [
+          "전사 시작"
+        ]
+      },
+      {
+        "id": "unit-10f31f995805",
+        "subjectId": "biointro",
+        "label": "종결코돈",
+        "sourceLabels": [
+          "종결코돈"
+        ]
+      },
+      {
+        "id": "unit-bc49350b1029",
+        "subjectId": "biointro",
+        "label": "다당류",
+        "sourceLabels": [
+          "다당류"
+        ]
+      },
+      {
+        "id": "unit-a37354b42236",
+        "subjectId": "biointro",
+        "label": "선택의 유형",
+        "sourceLabels": [
+          "선택의 유형"
+        ]
+      },
+      {
+        "id": "unit-c5b76e31633a",
+        "subjectId": "biointro",
+        "label": "세포막 수송",
+        "sourceLabels": [
+          "세포막 수송"
+        ]
+      },
+      {
+        "id": "unit-951fd3b8540e",
+        "subjectId": "biointro",
+        "label": "효소 억제",
+        "sourceLabels": [
+          "효소 억제"
+        ]
+      },
+      {
+        "id": "unit-b2d5e0274894",
+        "subjectId": "biointro",
+        "label": "과학적 탐구",
+        "sourceLabels": [
+          "과학적 탐구"
+        ]
+      },
+      {
+        "id": "unit-af9797dff9e0",
+        "subjectId": "biointro",
+        "label": "음성 되먹임",
+        "sourceLabels": [
+          "음성 되먹임"
+        ]
+      },
+      {
+        "id": "unit-66758991f568",
+        "subjectId": "biointro",
+        "label": "당대사",
+        "sourceLabels": [
+          "당대사"
+        ]
+      },
+      {
+        "id": "unit-65f2b5fe1fc9",
+        "subjectId": "biointro",
+        "label": "T세포 수용체",
+        "sourceLabels": [
+          "T세포 수용체"
+        ]
+      },
+      {
+        "id": "unit-413ec9b762f6",
+        "subjectId": "biointro",
+        "label": "세포 소기관",
+        "sourceLabels": [
+          "세포 소기관"
+        ]
+      },
+      {
+        "id": "unit-e950f027eacf",
+        "subjectId": "biointro",
+        "label": "기공 열림",
+        "sourceLabels": [
+          "기공 열림"
+        ]
+      },
+      {
+        "id": "unit-8f03eb79ad22",
+        "subjectId": "biointro",
+        "label": "근육 활주",
+        "sourceLabels": [
+          "근육 활주"
+        ]
+      },
+      {
+        "id": "unit-3dfae907b396",
+        "subjectId": "biointro",
+        "label": "생식 내분비",
+        "sourceLabels": [
+          "생식 내분비"
+        ]
+      },
+      {
+        "id": "unit-856585defcbf",
+        "subjectId": "biointro",
+        "label": "오페론의 개념",
+        "sourceLabels": [
+          "오페론의 개념"
+        ]
+      },
+      {
+        "id": "unit-d64a922a506a",
+        "subjectId": "biointro",
+        "label": "성염색체 유전",
+        "sourceLabels": [
+          "성염색체 유전"
+        ]
+      },
+      {
+        "id": "unit-f5d1574cfc81",
+        "subjectId": "biointro",
+        "label": "간과 혈액순환",
+        "sourceLabels": [
+          "간과 혈액순환"
+        ]
+      },
+      {
+        "id": "unit-757240258065",
+        "subjectId": "biointro",
+        "label": "전자전달과 인산화",
+        "sourceLabels": [
+          "전자전달과 인산화"
+        ]
+      },
+      {
+        "id": "unit-b8509c54cece",
+        "subjectId": "biointro",
+        "label": "뇌의 기능",
+        "sourceLabels": [
+          "뇌의 기능"
+        ]
+      },
+      {
+        "id": "unit-b821108e446f",
+        "subjectId": "biointro",
+        "label": "속씨식물 생활사",
+        "sourceLabels": [
+          "속씨식물 생활사"
+        ]
+      },
+      {
+        "id": "unit-aa95dc7a09ec",
+        "subjectId": "biointro",
+        "label": "배엽 분화",
+        "sourceLabels": [
+          "배엽 분화"
+        ]
+      },
+      {
+        "id": "unit-6e65600b984d",
+        "subjectId": "biointro",
+        "label": "광합성 과정",
+        "sourceLabels": [
+          "광합성 과정"
+        ]
+      },
+      {
+        "id": "unit-dfc53bcc07b9",
+        "subjectId": "biointro",
+        "label": "전령RNA 가공",
+        "sourceLabels": [
+          "전령RNA 가공"
+        ]
+      },
+      {
+        "id": "unit-19085db56161",
+        "subjectId": "biointro",
+        "label": "바이러스 분류",
+        "sourceLabels": [
+          "바이러스 분류"
+        ]
+      },
+      {
+        "id": "unit-03f8943aecad",
+        "subjectId": "biointro",
+        "label": "균류의 특성",
+        "sourceLabels": [
+          "균류의 특성"
         ]
       }
     ],
