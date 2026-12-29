@@ -20,9 +20,11 @@ void main() {
     (2026, 'librarian-9'),
     (2026, 'chemical-9'),
     (2026, 'safety-9'),
+    (2026, 'electronics-9'),
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
+      'electronics-9' => ['electronics'],
       'safety-9' => ['safety', 'disaster'],
       'chemical-9' => ['industrialchemistry', 'chemicalengineering'],
       'librarian-9' => ['libraryreference'],
@@ -102,6 +104,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final id in [
+        'electronics-06',
         'computer-10',
         'computer-13',
         'computer-16',
@@ -150,6 +153,9 @@ void main() {
       'national-chemicalengineering-18',
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
+      'national-electronics-16',
+      'national-electronics-09',
+      'local-electronics-20',
       'local-safety-17',
       'local-disaster-14',
       'national-machines-06',
@@ -194,7 +200,9 @@ void main() {
       expect(
         find.byType(Image),
         findsNWidgets(
-          id.endsWith('computer-09')
+          id == 'national-electronics-16'
+              ? 6
+              : id.endsWith('computer-09')
               ? 5
               : id.endsWith('computer-20') || id == 'national-machines-06'
               ? 4

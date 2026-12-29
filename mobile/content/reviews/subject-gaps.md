@@ -2,7 +2,7 @@
 
 신규 과목 작업 대상은 2026년 시행 시험에 한정한다. 기존 수록 자료는 보존한다.
 
-앱 `mobile-4216c11704b04cd435da` 기준. 공식 문항이 없는 63과목은 기존 77과목에서 갱신한 결과다. 이 중 35과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
+앱 `mobile-14f4b44d1ecce7447b2a` 기준. 공식 문항이 없는 62과목은 기존 77과목에서 갱신한 결과다. 이 중 34과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. 나머지 28과목은 2026년 자료를 별도로 확인해야 한다.
 
 ## 2026년 전산개발 80문항 수록 완료
 
@@ -21,45 +21,44 @@
 
 전산개발 → 건축 → 전기 → 일반기계 순으로 전문과목을 묶고, 농업·산림자원·사서는 기존 수록 과목의 짝을 먼저 채운다. 이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년 국가직부터 진행한다.
 
-아래 40건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
+아래 38건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. 추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.
 
 |순서|과목|앱 ID|국가직|지방직|조합 수|
 |---:|---|---|---|---|---:|
 |1|임업경영|`management`|2026|2026|2|
-|2|전자공학개론|`electronics`|2026|2026|2|
-|3|화학|`chemistry`|2026|2026|2|
-|4|환경공학개론|`engineering`|2026|2026|2|
-|5|회계학|`accounting`|2026|2026|2|
-|6|간호관리|`nursing`|—|2026|1|
-|7|경제학개론|`economicsintro`|2026|—|1|
-|8|공중보건|`publichealth`|—|2026|1|
-|9|공직선거법|`election`|2026|—|1|
-|10|관세법개론|`customs`|2026|—|1|
-|11|교정학개론|`corrections`|2026|—|1|
-|12|국제법개론|`international`|2026|—|1|
-|13|네트워크 보안|`network`|2026|—|1|
-|14|노동법개론|`laborintro`|2026|—|1|
-|15|데이터베이스론|`database`|2026|—|1|
-|16|무선공학개론|`wireless`|2026|—|1|
-|17|보건행정|`health`|—|2026|1|
-|18|세법개론|`tax`|2026|—|1|
-|19|알고리즘|`algorithms`|2026|—|1|
-|20|정보시스템 보안|`systemsecurity`|2026|—|1|
-|21|조경계획 및 설계|`landscapeplan`|2026|—|1|
-|22|조경학|`landscape`|2026|—|1|
-|23|지방세법|`localtax`|—|2026|1|
-|24|지역사회간호|`communitynursing`|—|2026|1|
-|25|지적전산학개론|`cadastralcomputing`|—|2026|1|
-|26|지적측량|`cadastralsurvey`|—|2026|1|
-|27|직업상담ㆍ심리학개론|`counseling`|2026|—|1|
-|28|통계학개론|`statisticsintro`|2026|—|1|
-|29|통신이론|`communications`|—|2026|1|
-|30|형법|`criminal`|2026|—|1|
-|31|형법총론|`criminalgeneral`|2026|—|1|
-|32|형사소송법|`procedure`|2026|—|1|
-|33|형사소송법개론|`procedureintro`|2026|—|1|
-|34|형사정책개론|`criminology`|2026|—|1|
-|35|회계원리|`accountingprinciples`|2026|—|1|
+|2|화학|`chemistry`|2026|2026|2|
+|3|환경공학개론|`engineering`|2026|2026|2|
+|4|회계학|`accounting`|2026|2026|2|
+|5|간호관리|`nursing`|—|2026|1|
+|6|경제학개론|`economicsintro`|2026|—|1|
+|7|공중보건|`publichealth`|—|2026|1|
+|8|공직선거법|`election`|2026|—|1|
+|9|관세법개론|`customs`|2026|—|1|
+|10|교정학개론|`corrections`|2026|—|1|
+|11|국제법개론|`international`|2026|—|1|
+|12|네트워크 보안|`network`|2026|—|1|
+|13|노동법개론|`laborintro`|2026|—|1|
+|14|데이터베이스론|`database`|2026|—|1|
+|15|무선공학개론|`wireless`|2026|—|1|
+|16|보건행정|`health`|—|2026|1|
+|17|세법개론|`tax`|2026|—|1|
+|18|알고리즘|`algorithms`|2026|—|1|
+|19|정보시스템 보안|`systemsecurity`|2026|—|1|
+|20|조경계획 및 설계|`landscapeplan`|2026|—|1|
+|21|조경학|`landscape`|2026|—|1|
+|22|지방세법|`localtax`|—|2026|1|
+|23|지역사회간호|`communitynursing`|—|2026|1|
+|24|지적전산학개론|`cadastralcomputing`|—|2026|1|
+|25|지적측량|`cadastralsurvey`|—|2026|1|
+|26|직업상담ㆍ심리학개론|`counseling`|2026|—|1|
+|27|통계학개론|`statisticsintro`|2026|—|1|
+|28|통신이론|`communications`|—|2026|1|
+|29|형법|`criminal`|2026|—|1|
+|30|형법총론|`criminalgeneral`|2026|—|1|
+|31|형사소송법|`procedure`|2026|—|1|
+|32|형사소송법개론|`procedureintro`|2026|—|1|
+|33|형사정책개론|`criminology`|2026|—|1|
+|34|회계원리|`accountingprinciples`|2026|—|1|
 
 ## 시험지별 검토 대기 목록
 
@@ -69,8 +68,6 @@
 |---|---|---|---|---|
 |임업경영|국가직 가|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`32233221333311144124`|`b1868098aef0104b55de08842d2ef4f134d040da0764794470535a504f0e82ff`|
 |임업경영|지방직 D|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`14143231234441233234`|`d9f9b8b64c6c0ec263afeb5cc09ed61e46439229ee844a8303f5e6b9cf9bb6bb`|
-|전자공학개론|국가직 가|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`22214114224311333323`|`d4fdfa15c697c2d45e1a9bb7257bac3214736b49648c78fdf8613f51b515f547`|
-|전자공학개론|지방직 D|[2쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`42211431443432343141`|`ef97957a3433971220903454a0fcf991d3951734f632a3b96f279958ad175508`|
 |화학|국가직 가|[4쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`21422332121244243143`|`005db1f1f3bf0f56206495e3bb6352ee90f9dfff106611ad60412ab3d31eacd9`|
 |화학|지방직 D|[3쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011)|`21432213244122111343`|`89205171aed43d2c4d0bbb36f5a6c9d3d83ac056946ac5daa2d1d234a14b4488`|
 |환경공학개론|국가직 가|[4쪽](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993)|`32123411133224314443`|`6d841253cb23702fbf11028557b1ebdc9a116f010f5f7a299805d101ab73b1d4`|

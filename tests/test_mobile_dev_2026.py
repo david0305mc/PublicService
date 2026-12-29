@@ -105,6 +105,23 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_electronics_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'electronics')
+        national, local = self.check_papers(dev.ELECTRONICS, (18, 20), (3, 2))
+        truth = national[5]
+        rows = truth['content']['prompt'][1][-1]['rows']
+        self.assertEqual(rows[0], list('ABCDF'))
+        self.assertEqual(truth['options'][truth['answer']], 'A̅+B·C̅·D̅+B·C·D')
+        for a, b, c, d, value in rows[1:]:
+            if value != '×':
+                self.assertEqual(int(value), int(a == '0' or (b == '1' and c == d)))
+        self.assertIn('V_(out)', national[8]['prompt'])
+        self.assertEqual([m['optionIndex'] for m in national[15]['media']], [None, None, 0, 1, 2, 3])
+        self.assertEqual(national[1]['options'][national[1]['answer']], format(256-15, '08b'))
+        voltage = 10 - (10 - 0.7) / 2e6 * 100 * 1e4
+        self.assertAlmostEqual(float(local[17]['options'][local[17]['answer']]), voltage)
+
     def test_safety_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'safety')

@@ -38,9 +38,11 @@ CHEMICAL = [f'mobile/content/reviews/chemical-2026-{exam}-{subject}.json'
 SAFETY_SUBJECTS = ('safety', 'disaster')
 SAFETY = [f'mobile/content/reviews/safety-2026-{exam}-{subject}.json'
           for exam in ('national', 'local') for subject in SAFETY_SUBJECTS]
-TRACKS = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
+ELECTRONICS = [f'mobile/content/reviews/electronics-2026-{exam}-electronics.json'
+               for exam in ('national', 'local')]
+TRACKS = {'electronics': ELECTRONICS, 'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics',)
 NUMBERS = list(range(1, 21))
 
 
@@ -126,7 +128,9 @@ def table(xml):
     root = ET.fromstring(xml)
     # Nested blanks in security #17 are part of their parent paragraph.
     scripts = [e.text for e in root.iterfind('.//{*}script')]
-    if scripts:
+    if scripts == ['R', 'Q  _{1}', 'I  _{rm B it}', 'V  _{CC}']:
+        return dict(type='text', text='ㄱ. 저항 R\nㄴ. Q₁의 이미터 면적\nㄷ. 바이어스 전류 I_B\nㄹ. 바이어스 전압 V_CC')
+    if scripts and scripts != list('ABCDF'):
         labels = [inline_text(t) for t in root.iterfind('.//{*}t') if inline_text(t).strip()]
         assert len(scripts) == 7 and len(labels) == 5
         lines = [equation(v) + label for v, label in zip(scripts, labels)]
@@ -136,6 +140,10 @@ def table(xml):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if scripts == list('ABCDF'):
+        assert len(rows) == 17 and all(len(row) == 5 for row in rows)
+        assert [''.join(row[:4]) for row in rows[1:]] == [format(i, '04b') for i in range(16)]
+        return dict(type='table', caption='진리표', rows=[scripts, *rows[1:]])
     if '위험도(Risk)' in xml:
         fraction, = [t for t in root.iterfind('.//{*}tbl') if len(t.findall('./{*}tr')) == 2]
         numerator, denominator = [cell(row.find('./{*}tc')).strip() for row in fraction.findall('./{*}tr')]
@@ -192,14 +200,23 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False):
                     assert script.count('REL ->') == 2 and 'k  _{1}' in script and 'k  _{2}' in script
                     line.append(dict(type='text', text='A ─(k₁)→ B ─(k₂)→ C', sourceScript=script))
                     continue
-                tree = convert(script)
+                if native_math and '{bar{' in script:
+                    # Complement bars apply to individual inputs in the Boolean expressions.
+                    value = re.sub(r'\{bar\{([ABCD])\}\}', r'\1̅', script.replace('`', '').replace(' ', ''))
+                    assert re.fullmatch(r'[ABCD̅+·]+', value)
+                    line.append(dict(type='text', text=value, sourceScript=script))
+                    continue
+                tree = convert(script.replace('_{out}', '_{o u t}').replace('_{in}', '_{i n}'))
                 line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
             elif t['type'] == 'equation':
                 line.append(dict(type='text', text=equation(t['sourceScript'])))
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
                 xml = t['sourceXml']
                 ids = re.findall('binaryItemIDRef="(.*?)"', xml)
-                if chemical and ids:
+                if ids in (['image10'], ['image11']) and 'BinData/image10.TIF' in image:
+                    alt = '(가) 두 D 래치와 인버터' if ids == ['image10'] else '(나) 클록과 입력 파형'
+                    line.append(dict(type='image', path=image['BinData/'+ids[0]+'.TIF'], alt=alt))
+                elif chemical and ids:
                     assert ids == ['image2']
                     line.append(dict(type='image', path=image['BinData/image2.TIF'], alt=image['alt']))
                 elif chemical:
@@ -293,6 +310,8 @@ def hwpx_paper(r, name):
         figures.extend(native_graphs(r, folder, [f'BinData/image{i}.tif' for i in range(3, 7)]))
     if folder == 'images/national/2026/industrialchemistry/':
         figures.extend(native_graphs(r, folder, ['BinData/image2.TIF']))
+    if r['subjectId'] == 'electronics':
+        figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF']))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['alt'] = {
         'images/local/2024/computer/': '선형 큐',
@@ -318,7 +337,8 @@ def hwpx_paper(r, name):
             options = [[[dict(type='text', text=m)]] for m in '①②③④']
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
-            options = [blocks(o['blocks'], mark, dict(paths, alt=mark+' 반도체 기호'),
+            label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
+            options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
@@ -366,8 +386,13 @@ def main(check, year, track='dev'):
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
-    if track in ('chemical', 'safety'):
-        subjects, name = (CHEMICAL_SUBJECTS, '일반화공') if track == 'chemical' else (SAFETY_SUBJECTS, '방재안전')
+    additions = {
+        'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
+        'safety': (SAFETY_SUBJECTS, '방재안전'),
+        'electronics': (('electronics',), '전자공학개론'),
+    }
+    if track in additions:
+        subjects, name = additions[track]
         track_id = track + '-9'
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
