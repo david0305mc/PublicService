@@ -74,7 +74,9 @@ CRIMINAL = ['mobile/content/reviews/criminal-2026-national-criminal.json']
 CRIMINAL_GENERAL = ['mobile/content/reviews/criminalgeneral-2026-national-criminalgeneral.json']
 PROCEDURE = ['mobile/content/reviews/procedure-2026-national-procedure.json']
 PROCEDURE_INTRO = ['mobile/content/reviews/procedureintro-2026-national-procedureintro.json']
+CRIMINOLOGY = ['mobile/content/reviews/criminology-2026-national-criminology.json']
 TRACKS = {
+    'criminology': CRIMINOLOGY,
     'procedureintro': PROCEDURE_INTRO,
     'procedure': PROCEDURE,
     'criminalgeneral': CRIMINAL_GENERAL,
@@ -224,6 +226,22 @@ def validate(r):
             or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
+    if subject == 'criminology':
+        if (y != 2026 or exam != 'national' or r['answerPage'] != 4
+                or original(source) != (r['subjectName'], r['booklet'])):
+            raise ValueError('형사정책개론 원본 불일치')
+        for item in r['solutions']:
+            n = item['number']
+            laws = item.get('legalEvidence', [])
+            if n in (5, 6, 7, 12, 13, 15, 16, 17, 18, 19, 20) and not laws:
+                raise ValueError('형사정책개론 조문 누락')
+            if n in (18, 19) and (len(item.get('cases', [])) != {18: 3, 19: 2}[n] or any(
+                    not c.get('decided') or c['decided'] > r['examDate'] for c in item['cases'])):
+                raise ValueError('형사정책개론 판례 불일치')
+            if n == 20 and [(a['article'], a['observedEffectiveDate']) for a in laws] != [
+                    ('001200', '2023-07-11'), ('000200', '2023-07-11'), ('000700', '2023-07-11'),
+                    ('001704', '2024-01-12')]:
+                raise ValueError('스토킹처벌법 분할 시행 불일치')
     if subject in ('procedure', 'procedureintro'):
         if (y != 2026 or exam != 'national' or r['answerPage'] != 4
                 or original(source) != (r['subjectName'], r['booklet'])):
@@ -1107,6 +1125,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'criminology': (('criminology',), '보호'),
         'criminalgeneral': (('criminalgeneral',), '철도경찰'),
         'landscapeplan': (('landscapeplan', 'landscape'), '조경'),
         'wireless': (('wireless', 'electronics'), '전송기술'),
@@ -1141,7 +1160,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track in ('nursing', 'communitynursing') else 9
-        track_id = {'criminalgeneral': 'railway-9', 'cadastralsurvey': 'cadastral-9', 'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'statisticsintro': 'statistics-9', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
+        track_id = {'criminology': 'protection-9', 'criminalgeneral': 'railway-9', 'cadastralsurvey': 'cadastral-9', 'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'statisticsintro': 'statistics-9', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -1155,6 +1174,8 @@ def main(check, year, track='dev'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'cadastralcomputing', 'cadastralsurvey'])
             if track == 'communications':
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'communications', 'electronics'])
+            if track == 'criminology':
+                entry.update(source='national', subjectIds=['korean', 'english', 'criminology', 'welfare'])
             if track == 'criminalgeneral':
                 entry.update(source='national', subjectIds=['korean', 'english', 'procedureintro', 'criminalgeneral'])
             if track == 'counseling':

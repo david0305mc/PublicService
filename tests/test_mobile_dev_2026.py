@@ -394,6 +394,19 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '관측 기준표'):
             dev.validate(bad)
 
+    def test_criminology(self):
+        rows, = self.check_papers(dev.CRIMINOLOGY, (0,), (4, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12312432243322231314')
+        draft = dev.read('data/expansion/pending/criminology-national-2026-review.json')
+        for q, transcribed in zip(rows, draft['questions']):
+            self.assertEqual(q['prompt'].split(), transcribed['prompt'].split())
+            for option, expected in zip(q['options'], transcribed['options']):
+                self.assertEqual(option.split(), expected.split())
+        bad = dev.read(dev.CRIMINOLOGY[0])
+        bad['solutions'][19]['legalEvidence'].pop()
+        with self.assertRaisesRegex(ValueError, '분할 시행'):
+            dev.validate(bad)
+
     def test_procedure_intro(self):
         rows, = self.check_papers(dev.PROCEDURE_INTRO, (0,), (4, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '32132344441413211412')
