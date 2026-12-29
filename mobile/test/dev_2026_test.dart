@@ -26,6 +26,8 @@ void main() {
     (2026, 'cadastral-9'),
     (2026, 'nursing-8'),
     (2026, 'health-9'),
+    (2026, 'prosecution-9'),
+    (2026, 'narcotics-9'),
     (2026, 'labor-9'),
     (2026, 'counseling-9'),
     (2026, 'database-9'),
@@ -40,6 +42,7 @@ void main() {
     (2026, 'customs-9'),
   ]) {
     final subjects = switch (track) {
+      'prosecution-9' || 'narcotics-9' => ['criminal'],
       'labor-9' => ['laborintro'],
       'counseling-9' => ['laborintro', 'counseling'],
       'database-9' => ['database', 'algorithms'],
@@ -68,6 +71,7 @@ void main() {
       _ => ['computer', 'security'],
     };
     final exams = switch (track) {
+      'prosecution-9' || 'narcotics-9' => ['national'],
       'landscape-9' || 'wireless-9' => ['national'],
       'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
@@ -171,6 +175,8 @@ void main() {
         'economicsintro-15',
         'economicsintro-18',
         'economicsintro-19',
+        'criminal-12',
+        'criminal-17',
         'counseling-17',
         'counseling-20',
         for (var i = 1; i <= 20; i++) 'statisticsintro-${i.toString().padLeft(2, '0')}',

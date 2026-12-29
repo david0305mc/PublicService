@@ -70,7 +70,9 @@ CADASTRAL_SURVEY = ['mobile/content/reviews/cadastralsurvey-2026-local-cadastral
 COUNSELING = ['mobile/content/reviews/counseling-2026-national-counseling.json']
 STATISTICS = ['mobile/content/reviews/statisticsintro-2026-national-statisticsintro.json']
 COMMUNICATIONS = ['mobile/content/reviews/communications-2026-local-communications.json']
+CRIMINAL = ['mobile/content/reviews/criminal-2026-national-criminal.json']
 TRACKS = {
+    'criminal': CRIMINAL,
     'communications': COMMUNICATIONS,
     'statisticsintro': STATISTICS,
     'counseling': COUNSELING,
@@ -216,6 +218,20 @@ def validate(r):
             or r['answerPage'] != {'network': 1, 'systemsecurity': 3, 'landscapeplan': 3}[subject]
             or original(source) != (normalize(r['subjectName']), r['booklet'])):
         raise ValueError(r['subjectName']+' 원본 불일치')
+    if subject == 'criminal':
+        if (y != 2026 or exam != 'national' or r['answerPage'] != 4
+                or original(source) != (r['subjectName'], r['booklet'])):
+            raise ValueError('형법 원본 불일치')
+        for item in r['solutions']:
+            if not item.get('cases') or any(
+                    not c.get('decided') or c['decided'] > r['examDate']
+                    or not c['url'].startswith('https://www.law.go.kr/LSW/precInfoP.do?')
+                    for c in item['cases']):
+                raise ValueError('시험일 판례 불일치')
+            if not item.get('legalEvidence') or any(
+                    {'형법': '2025-12-31', '병역법': '2025-04-01'}.get(a['law']) != a['observedEffectiveDate']
+                    for a in item['legalEvidence']):
+                raise ValueError('형법 시험일 조문 불일치')
     if subject == 'counseling':
         if (y != 2026 or exam != 'national' or r['answerPage'] != 3
                 or original(source) != (normalize(r['subjectName']), r['booklet'])):
@@ -1087,6 +1103,11 @@ def main(check, year, track='dev'):
         'safety': (SAFETY_SUBJECTS, '방재안전'),
         'electronics': (('electronics',), '전자공학개론'),
     }
+    if track == 'criminal':
+        tracks = catalog['curriculum']['tracks']
+        if not any(t['id'] == 'narcotics-9' for t in tracks):
+            tracks.append(dict(id='narcotics-9', grade='9급', name='마약수사', source='national',
+                               subjectIds=['korean', 'english', 'criminal', 'procedure'], available=True))
     if track == 'localtax':
         curriculum = catalog['curriculum']
         tax, = [t for t in curriculum['tracks'] if t['id'] == 'tax-9']
