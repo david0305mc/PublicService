@@ -55,6 +55,8 @@ void main() {
   });
   for (final (subject, track) in [
     ('regional', 'local7'),
+    ('biointro', 'agriculture-local7'),
+    ('biointro', 'forestry-local7'),
     ('labor', 'labor-local7'),
     ('economics', 'economics-local7'),
     ('korean', 'local7'),
@@ -63,7 +65,7 @@ void main() {
     ('publicadmin', 'local7'),
     ('physics', 'electric-local7'),
   ]) {
-    test('local7 $subject paper keeps A booklet and progress', () async {
+    test('local7 $track $subject paper keeps A booklet and progress', () async {
       final controller = await StudyController.load(MemoryStorage(), bank);
       await controller.configureExam(track, ['local7']);
       final paper = controller.myPapers.singleWhere(
