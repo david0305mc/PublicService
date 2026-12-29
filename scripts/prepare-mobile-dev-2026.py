@@ -48,7 +48,8 @@ ACCOUNTING = [f'mobile/content/reviews/accounting-2026-{exam}-accounting.json'
               for exam in ('national', 'local')]
 NURSING = ['mobile/content/reviews/nursing-2026-local-nursing.json']
 ECONOMICS = ['mobile/content/reviews/economics-2026-national-economicsintro.json']
-TRACKS = {'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+PUBLIC_HEALTH = ['mobile/content/reviews/publichealth-2026-local-publichealth.json']
+TRACKS = {'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro')
@@ -76,10 +77,23 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'publichealth':
+        if exam != 'local' or r['answerPage'] != 1:
+            raise ValueError('공중보건 지방직 정답표 불일치')
+        for n, expected_articles in {7: [3], 9: [2], 10: [2], 11: [7],
+                                     12: [15, 22, 56, 88, 89, 90], 13: [9], 19: [4], 20: [14]}.items():
+            solution = r['solutions'][n-1]
+            if [a['article'] for a in solution.get('legalEvidence', [])] != [f'{v:04}00' for v in expected_articles]:
+                raise ValueError('공중보건 검토 조문 불일치')
+            if n in (10, 19, 20):
+                annex = solution['supplement']
+                if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != solution['reference']:
+                    raise ValueError('공중보건 고시·별표 불일치')
+                verified(annex['rawFile'], annex['sha256'])
     if subject == 'nursing':
         if exam != 'local' or r['answerPage'] != 1:
             raise ValueError('간호관리 지방직 정답표 불일치')

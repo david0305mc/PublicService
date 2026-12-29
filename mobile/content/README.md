@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 지방직 공중보건 20문항 (2026-12-30)
+
+6월 20일 지방직 공중보건 D책형 1~20번을 9급 보건 직렬에 수록했다. 앱 `mobile-9dec64a11725fc977868`에 공식 7,638문항과 예제 36문항을 합쳐 7,674문항, 이미지 1,360개가 있다. 기존 7,654문항의 채점 원장을 유지했다.
+
+문제지 두 쪽과 6월 29일 최종정답표 1쪽의 공중보건 행을 대조했다. 무손실 WebP 20개, 자체 해설 20개와 선지별 풀이 80개를 추가했다. 7·9~13·19·20번은 시험일 시행 조문을 대조했다. 10번은 질병관리청고시 제2026-9호, 12번은 의료법 제88~90조, 19번은 먹는물 수질기준 및 검사 등에 관한 규칙 별표 1과 제4조, 20번은 대기환경보전법 시행규칙 별표 7을 확인했다. 전문감수·현행 전체 검토·실기기 확인은 남았다.
+
+원본과 법령 검토 캐시가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-dev-2026.py --track publichealth --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## GitHub Actions에서 사용하는 이미지
 
 `mobile/content/images/`의 검토된 WebP는 앱 빌드 입력이다. 새 문항을 추가할 때 해당 WebP와 이미지 원장을 함께 커밋한다. 원본 PDF·HWP와 생성된 `mobile/assets/bank/`는 제외한다. 새로 체크아웃한 작업 폴더에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check` 순서로 확인한다.

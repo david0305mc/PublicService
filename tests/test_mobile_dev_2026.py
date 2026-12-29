@@ -106,7 +106,22 @@ class DevPapers(unittest.TestCase):
                     dev.validate(bad)
 
     def test_nursing_crops_contain_exact_question(self):
-        review = dev.read(dev.NURSING[0])
+        self.check_pdf_crops(dev.NURSING[0])
+
+    def test_public_health(self):
+        local, = self.check_papers(dev.PUBLIC_HEALTH, (20,), (None, 1))
+        self.assertEqual(''.join(str(q['answer']+1) for q in local), '42142444324133311243')
+        self.check_pdf_crops(dev.PUBLIC_HEALTH[0])
+        self.assertEqual(int(local[15]['options'][local[15]['answer']]), 10 * 1000 * 10 * 300 // 1000000)
+        self.assertEqual(len(local[11]['references']), 6)
+        for n in (10, 19, 20):
+            bad = dev.read(dev.PUBLIC_HEALTH[0])
+            bad['solutions'][n-1]['supplement']['asOf'] = '2026-07-15'
+            with self.assertRaisesRegex(ValueError, '고시·별표'):
+                dev.validate(bad)
+
+    def check_pdf_crops(self, path):
+        review = dev.read(path)
         scale = review['pdfRenderScale']
         with dev.fitz.open(ROOT / review['sourceFile']) as doc:
             for region, solution in zip(review['regions'], review['solutions']):

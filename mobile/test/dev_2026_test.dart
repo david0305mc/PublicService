@@ -23,6 +23,7 @@ void main() {
     (2026, 'electronics-9'),
     (2026, 'environment-9'),
     (2026, 'nursing-8'),
+    (2026, 'health-9'),
     (2026, 'statistics-9'),
     (2026, 'tax-9'),
     (2026, 'customs-9'),
@@ -30,6 +31,7 @@ void main() {
     final subjects = switch (track) {
       'statistics-9' => ['economicsintro'],
       'nursing-8' => ['nursing'],
+      'health-9' => ['publichealth'],
       'building-9' => ['construction', 'structure'],
       'tax-9' || 'customs-9' => ['accounting'],
       'environment-9' => ['chemistry', 'engineering'],
@@ -44,7 +46,7 @@ void main() {
     };
     final exams = switch (track) {
       'statistics-9' => ['national'],
-      'librarian-9' || 'nursing-8' => ['local'],
+      'librarian-9' || 'nursing-8' || 'health-9' => ['local'],
       _ => ['national', 'local'],
     };
     test('$year $track papers restore all graded answers', () async {
@@ -194,6 +196,8 @@ void main() {
       'national-economicsintro-08',
       'national-economicsintro-17',
       'national-chemistry-19',
+      'local-publichealth-12',
+      'local-publichealth-20',
       'local-nursing-12',
       'local-nursing-17',
       'local-accounting-13',
