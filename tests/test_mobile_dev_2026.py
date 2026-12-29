@@ -354,6 +354,15 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(-2*(int(answer(19)[:-1])-2), -4)
         self.assertEqual(answer(20), f'{1.5*4+0.5*6:g}%감소')
 
+    def test_cadastral_computing(self):
+        local, = self.check_papers(dev.CADASTRAL_COMPUTING, (20,), (None, 2))
+        self.assertEqual(''.join(str(q['answer']+1) for q in local), '42412142324213344311')
+        self.check_pdf_crops(dev.CADASTRAL_COMPUTING[0])
+        bad = dev.read(dev.CADASTRAL_COMPUTING[0])
+        bad['solutions'][17]['supplement']['asOf'] = '2026-06-21'
+        with self.assertRaisesRegex(ValueError, '규정 출처'):
+            dev.validate(bad)
+
     def test_community_nursing(self):
         local, = self.check_papers(dev.COMMUNITY_NURSING, (20,), (None, 2))
         self.assertEqual(''.join(str(q['answer']+1) for q in local), '41341243242132433234')

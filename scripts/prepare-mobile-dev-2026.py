@@ -65,7 +65,9 @@ LANDSCAPEPLAN = ['mobile/content/reviews/landscapeplan-2026-national-landscapepl
 LANDSCAPE = ['mobile/content/reviews/landscape-2026-national-landscape.json']
 LOCALTAX = ['mobile/content/reviews/localtax-2026-local-localtax.json']
 COMMUNITY_NURSING = ['mobile/content/reviews/communitynursing-2026-local-communitynursing.json']
+CADASTRAL_COMPUTING = ['mobile/content/reviews/cadastralcomputing-2026-local-cadastralcomputing.json']
 TRACKS = {
+    'cadastralcomputing': CADASTRAL_COMPUTING,
     'communitynursing': COMMUNITY_NURSING,
     'localtax': LOCALTAX,
     'landscape': LANDSCAPE,
@@ -107,7 +109,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -291,6 +293,28 @@ def validate(r):
                 if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != solution['reference']:
                     raise ValueError('공중보건 고시·별표 불일치')
                 verified(annex['rawFile'], annex['sha256'])
+    if subject == 'cadastralcomputing':
+        if exam != 'local' or r['answerPage'] != 2:
+            raise ValueError('지적전산학개론 지방직 정답표 불일치')
+        base = '공간정보의 구축 및 관리 등에 관한 법률'
+        for n, law, article in [(1, base+' 시행규칙', 69), (6, base, 2), (7, base+' 시행령', 7),
+                                (8, base, 76), (19, '국가공간정보센터 운영규정', 4)]:
+            evidence = r['solutions'][n-1].get('legalEvidence', [])
+            if [(a['law'], a['article']) for a in evidence] != [(law, f'{article:04}00')]:
+                raise ValueError('지적전산학개론 근거 조문 불일치')
+        for n, term in [(4, '행정경계전산파일'), (7, '직각좌표의기준'), (18, '위치정확성확보')]:
+            item = r['solutions'][n-1]
+            annex = item['supplement']
+            if annex['asOf'] != r['examDate'] or annex['sourceUrl'] != item['reference']:
+                raise ValueError('지적전산학개론 규정 출처 불일치')
+            path = verified(annex['rawFile'], annex['sha256'])
+            if path.suffix == '.pdf':
+                with fitz.open(path) as pdf:
+                    body = pdf[0].get_text()
+            else:
+                body = path.read_text(encoding='utf8')
+            if term not in normalize(body):
+                raise ValueError('지적전산학개론 규정 내용 누락')
     if subject == 'communitynursing':
         if exam != 'local' or r['answerPage'] != 2:
             raise ValueError('지역사회간호 지방직 정답표 불일치')
@@ -915,6 +939,7 @@ def main(check, year, track='dev'):
         'election': (('election',), '선거행정'),
         'economics': (('economicsintro',), '통계'),
         'nursing': (('nursing',), '간호'),
+        'cadastralcomputing': (('cadastralcomputing',), '지적'),
         'communitynursing': (('communitynursing',), '간호'),
         'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
         'safety': (SAFETY_SUBJECTS, '방재안전'),
@@ -930,7 +955,7 @@ def main(check, year, track='dev'):
     if track in additions:
         subjects, name = additions[track]
         grade = 8 if track in ('nursing', 'communitynursing') else 9
-        track_id = {'communitynursing': 'nursing-8', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
+        track_id = {'cadastralcomputing': 'cadastral-9', 'communitynursing': 'nursing-8', 'economics': 'statistics-9', 'laborintro': 'labor-9', 'landscapeplan': 'landscape-9'}.get(track, f'{track}-{grade}')
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
@@ -940,6 +965,8 @@ def main(check, year, track='dev'):
                          subjectIds=['korean', 'english', *subjects], available=True)
             if track in ('nursing', 'communitynursing'):
                 entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
+            if track == 'cadastralcomputing':
+                entry.update(source='local', subjectIds=['korean', 'english', 'history', 'cadastralcomputing', 'cadastralsurvey'])
             if track == 'laborintro':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])
                 curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
