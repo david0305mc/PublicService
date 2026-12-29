@@ -28,6 +28,7 @@ TECH_SUBJECTS = {
     'software': '소프트웨어공학',
 }
 PAPERS = {
+    'software': ('소프트웨어공학', 26),
     'database': ('데이터베이스론', 15),
     'structures': ('자료구조론', 37),
     'electroniccircuits': ('전자회로', 43),
