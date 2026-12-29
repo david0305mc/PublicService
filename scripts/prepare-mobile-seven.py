@@ -15,6 +15,7 @@ civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
 PAPERS = {
+    'customsfull': ('관세법', 7),
     'taxfull': ('세법', 25),
     'accounting': ('회계학', 61),
     'civilprocedure': ('민사소송법', 20),
@@ -97,7 +98,7 @@ def validate(r):
             if (len(a['choiceNotes']) != 4 or len(a['options']) != 4
                     or not all(v.strip() for v in [*a['choiceNotes'], *a['options'], a['summary'], a['prompt']])):
                 raise ValueError('선지 또는 해설 누락')
-            if r['subjectId'] in ('constitution', 'labor', 'internationalfull', 'civillaw', 'civilprocedure', 'taxfull') and not a['evidence']:
+            if r['subjectId'] in ('constitution', 'labor', 'internationalfull', 'civillaw', 'civilprocedure', 'taxfull', 'customsfull') and not a['evidence']:
                 raise ValueError('법령·판례 검토 근거 누락')
             if r['subjectId'] == 'accounting' and a['number'] in (4, 5, 19) and not a['evidence']:
                 raise ValueError('정부회계 근거 누락')
