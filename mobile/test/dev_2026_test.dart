@@ -22,10 +22,12 @@ void main() {
     (2026, 'safety-9'),
     (2026, 'electronics-9'),
     (2026, 'environment-9'),
+    (2026, 'nursing-8'),
     (2026, 'tax-9'),
     (2026, 'customs-9'),
   ]) {
     final subjects = switch (track) {
+      'nursing-8' => ['nursing'],
       'building-9' => ['construction', 'structure'],
       'tax-9' || 'customs-9' => ['accounting'],
       'environment-9' => ['chemistry', 'engineering'],
@@ -38,53 +40,53 @@ void main() {
       'electric-9' => ['electrical', 'machines'],
       _ => ['computer', 'security'],
     };
-    final exams = track == 'librarian-9' ? ['local'] : ['national', 'local'];
-    test(
-      '$year $track papers restore all graded answers',
-      () async {
-        final c = await StudyController.load(MemoryStorage(), bank);
-        await c.configureExam(track, exams);
-        final papers = c.myPapers
-            .where((p) => p.year == year && subjects.contains(p.subject))
-            .toList();
-        expect(papers, hasLength(subjects.length * exams.length));
-        for (final p in papers) {
-          expect(p.questions, hasLength(20));
-          expect(p.partiallyReviewed, isFalse);
+    final exams = ['librarian-9', 'nursing-8'].contains(track)
+        ? ['local']
+        : ['national', 'local'];
+    test('$year $track papers restore all graded answers', () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.configureExam(track, exams);
+      final papers = c.myPapers
+          .where((p) => p.year == year && subjects.contains(p.subject))
+          .toList();
+      expect(papers, hasLength(subjects.length * exams.length));
+      for (final p in papers) {
+        if (track == 'nursing-8') expect(p.coverTitle, '지방직\n8급');
+        expect(p.questions, hasLength(20));
+        expect(p.partiallyReviewed, isFalse);
+        expect(
+          p.booklet,
+          {
+            2026: ['가', 'D'],
+            2025: ['나', 'B'],
+            2024: ['가', 'C'],
+            2023: ['나', 'B'],
+          }[year]![p.questions.first.id.contains('-local-') ? 1 : 0],
+        );
+        await c.openPaper(p);
+        await c.star(p.questions.first.id);
+        for (final q in p.questions) {
           expect(
-            p.booklet,
-            {
-              2026: ['가', 'D'],
-              2025: ['나', 'B'],
-              2024: ['가', 'C'],
-              2023: ['나', 'B'],
-            }[year]![p.questions.first.id.contains('-local-') ? 1 : 0],
+            q.key,
+            hasLength(q.id == 'official-2023-national-computer-17' ? 2 : 1),
           );
-          await c.openPaper(p);
-          await c.star(p.questions.first.id);
-          for (final q in p.questions) {
-            expect(
-              q.key,
-              hasLength(q.id == 'official-2023-national-computer-17' ? 2 : 1),
-            );
-            await c.answer(q, q.key.last, 'sure');
-            if (q != p.questions.last) await c.next();
-          }
+          await c.answer(q, q.key.last, 'sure');
+          if (q != p.questions.last) await c.next();
         }
-        final restored = await StudyController.load(MemoryStorage(), bank);
-        await restored.restore(c.export());
-        expect(restored.attempts, hasLength(papers.length * 20));
-        expect(restored.attempts.every((a) => a['correct'] == true), isTrue);
-        for (final p in papers) {
-          const total = 20;
-          expect(restored.paperTotal(p), total);
-          expect(restored.paperDone(p), total);
-          expect(restored.paperCorrect(p), total);
-          expect(restored.paperCheckpoint(p)!['index'], 19);
-          expect(restored.state['bookmarks'], contains(p.questions.first.id));
-        }
-      },
-    );
+      }
+      final restored = await StudyController.load(MemoryStorage(), bank);
+      await restored.restore(c.export());
+      expect(restored.attempts, hasLength(papers.length * 20));
+      expect(restored.attempts.every((a) => a['correct'] == true), isTrue);
+      for (final p in papers) {
+        const total = 20;
+        expect(restored.paperTotal(p), total);
+        expect(restored.paperDone(p), total);
+        expect(restored.paperCorrect(p), total);
+        expect(restored.paperCheckpoint(p)!['index'], 19);
+        expect(restored.state['bookmarks'], contains(p.questions.first.id));
+      }
+    });
   }
   test(
     '2023 LEFT JOIN accepts exactly choices one and two after restore',
@@ -177,6 +179,8 @@ void main() {
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
       'national-chemistry-19',
+      'local-nursing-12',
+      'local-nursing-17',
       'local-accounting-13',
       'local-accounting-20',
       'local-engineering-19',

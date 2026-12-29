@@ -46,7 +46,8 @@ ENVIRONMENT = [f'mobile/content/reviews/environment-2026-{exam}-engineering.json
                for exam in ('national', 'local')]
 ACCOUNTING = [f'mobile/content/reviews/accounting-2026-{exam}-accounting.json'
               for exam in ('national', 'local')]
-TRACKS = {'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+NURSING = ['mobile/content/reviews/nursing-2026-local-nursing.json']
+TRACKS = {'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering')
@@ -56,13 +57,14 @@ NUMBERS = list(range(1, 21))
 def validate(r):
     y = r["year"]
     exam, subject = r['examType'], r['subjectId']
+    grade = 8 if subject == 'nursing' else 9
     expected = {
         2026: [('가', '04-04', '04-13'), ('D', '06-20', '06-29')],
         2023: [('나', '04-08', '04-17'), ('B', '06-10', '06-19')],
         2024: [('가', '03-23', '04-01'), ('C', '06-22', '07-01')],
         2025: [('나', '04-05', '04-14'), ('B', '06-21', '06-30')],
     }[y][exam == 'local']
-    if (r['booklet'], r['examDate'], r['answerPublished']) != (expected[0], f'{y}-{expected[1]}', f'{y}-{expected[2]}') or r['examId'] != f'{exam}-9-{y}':
+    if (r['booklet'], r['examDate'], r['answerPublished']) != (expected[0], f'{y}-{expected[1]}', f'{y}-{expected[2]}') or r['examId'] != f'{exam}-{grade}-{y}':
         raise ValueError('시험일 또는 책형 불일치')
     source, = [x for x in read('data/expansion/sources.json')['entries']
                if x['examType'] == exam and x['year'] == y and x['path'] == r['sourceFile']]
@@ -73,10 +75,18 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'nursing':
+        if exam != 'local' or r['answerPage'] != 1:
+            raise ValueError('간호관리 지방직 정답표 불일치')
+        for number, articles in {12: [('의료법 시행규칙', '001500')],
+                                 17: [('간호법', '001200'), ('의료법', '000200')]}.items():
+            evidence = r['solutions'][number-1].get('legalEvidence', [])
+            if [(a['law'], a['article']) for a in evidence] != articles:
+                raise ValueError('간호관리 근거 조문 불일치')
     verified(r['sourceFile'], r['sourceSha256'])
     filename = f'{exam}-{y}-answers.pdf'
     if r['answerFile'] != 'public/exams/'+filename or r['answerSha256'] != read('data/exam-hashes.json')[filename]:
@@ -476,6 +486,8 @@ def build(path):
     else:
         rows, assets = civil.build_pdf_paper(dict(r, pending=[]), name)
     for row, s in zip(rows, r['solutions']):
+        if r['subjectId'] == 'nursing':
+            row.update(examId=r['examId'], examName='지방직 8급')
         if r['subjectId'] == 'accounting':
             # Keep the paper-wide assumptions available during single-question practice.
             notice = r['instructions']
@@ -507,20 +519,25 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'nursing': (('nursing',), '간호'),
         'chemical': (CHEMICAL_SUBJECTS, '일반화공'),
         'safety': (SAFETY_SUBJECTS, '방재안전'),
         'electronics': (('electronics',), '전자공학개론'),
     }
     if track in additions:
         subjects, name = additions[track]
-        track_id = track + '-9'
+        grade = 8 if track == 'nursing' else 9
+        track_id = f'{track}-{grade}'
         curriculum = catalog['curriculum']
         for subject in curriculum['subjects']:
             if subject['id'] in subjects and subject['description'] == '전문 과목 · 자료 준비 중':
                 subject['description'] = '전문 과목'
         if not any(t['id'] == track_id for t in curriculum['tracks']):
-            curriculum['tracks'].append(dict(id=track_id, grade='9급', name=name,
-                                             subjectIds=['korean', 'english', *subjects], available=True))
+            entry = dict(id=track_id, grade=f'{grade}급', name=name,
+                         subjectIds=['korean', 'english', *subjects], available=True)
+            if track == 'nursing':
+                entry.update(source='local', subjectIds=['korean', 'english', 'history', 'nursing', 'communitynursing'])
+            curriculum['tracks'].append(entry)
     units = catalog['curriculum']['units']
     for q in questions:
         if not any(u['subjectId'] == q['subjectId'] and u['label'] == q['unit'] for u in units):

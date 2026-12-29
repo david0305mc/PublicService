@@ -55,6 +55,33 @@ void main() {
     });
   }
 
+  testWidgets('8급 간호 selects only local papers and restores the track', (
+    tester,
+  ) async {
+    phone(tester);
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    await tester.pumpWidget(GongbuApp(controller: c));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('내 시험 설정'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, '8급'));
+    await tester.pumpAndSettle();
+    expect(find.text('간호'), findsOneWidget);
+    await tester.ensureVisible(find.text('내 시험 저장'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('내 시험 저장'));
+    await tester.pumpAndSettle();
+    final restored = await StudyController.load(storage, bank);
+    expect(restored.examTitle, '8급 간호');
+    expect(restored.myPapers.every((p) => p.source == 'local'), isTrue);
+    final nursing = restored.myPapers.singleWhere(
+      (p) => p.subject == 'nursing',
+    );
+    expect(nursing.questions, hasLength(20));
+    expect(nursing.coverTitle, '지방직\n8급');
+  });
+
   testWidgets(
     'exam type groups realtor stages and preserves draft and saved settings',
     (tester) async {

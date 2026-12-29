@@ -105,6 +105,34 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_nursing_crops_contain_exact_question(self):
+        review = dev.read(dev.NURSING[0])
+        scale = review['pdfRenderScale']
+        with dev.fitz.open(ROOT / review['sourceFile']) as doc:
+            for region, solution in zip(review['regions'], review['solutions']):
+                rect = dev.fitz.Rect(*(v / scale for v in region['pixels']))
+                page = doc[region['page'] - 1]
+                text = page.get_text(clip=rect)
+                expected = str(solution['number']) + '.' + solution['indexPrompt']
+                expected += ''.join(k+v for k, v in zip('①②③④', solution['indexOptions']))
+                # The PDF draws law title brackets separately from the text layer.
+                expected = expected.replace('｢', '').replace('｣', '')
+                self.assertEqual(''.join(text.split()), ''.join(expected.split()))
+
+    def test_nursing_paper(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'nursing')
+        local, = self.check_papers(dev.NURSING, (20,), (None, 1))
+        self.assertEqual(''.join(str(q['answer']+1) for q in local), '23314121242243241343')
+        self.assertTrue(all(q['examId'] == 'local-8-2026' for q in local))
+        self.assertEqual(local[11]['options'][1], '수술기록')
+        self.assertEqual([a['label'] for a in local[16]['references']], ['간호법', '의료법'])
+        for index in (11, 16):
+            bad = dev.read(dev.NURSING[0])
+            bad['solutions'][index]['legalEvidence'].pop()
+            with self.assertRaisesRegex(ValueError, '근거 조문'):
+                dev.validate(bad)
+
     def test_accounting_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'accounting')

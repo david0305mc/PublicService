@@ -1107,7 +1107,7 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
       tracks.firstWhere((t) => t['id'] == trackId);
   String groupOf(Map<String, dynamic> item) {
     if (item['programId'] == 'realtor') return 'realtor';
-    if (item['grade'] == '9급' || item['grade'] == '국가직 7급') {
+    if (const ['국가직 7급', '8급', '9급'].contains(item['grade'])) {
       return 'civil-service';
     }
     return item['grade'] as String;
@@ -1219,7 +1219,7 @@ class _ExamSetupState extends State<_ExamSetupSheet> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: ['국가직 7급', '9급']
+                children: ['국가직 7급', '8급', '9급']
                     .where((g) => tracks.any((t) => t['grade'] == g))
                     .map(
                       (g) => ChoiceChip(

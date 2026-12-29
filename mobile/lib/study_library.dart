@@ -26,7 +26,7 @@ class StudyPaper {
   String get coverTitle => source == 'national'
       ? '국가직\n9급'
       : source == 'local'
-      ? '지방직\n9급'
+      ? examName.replaceFirst(' ', '\n')
       : source == 'hann'
       ? '한국사\n심화'
       : examName.replaceFirst(' ', '\n');
