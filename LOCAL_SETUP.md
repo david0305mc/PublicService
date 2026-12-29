@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 지방직 7급 화학개론 20문항 (2026-12-30)
+
+10월 31일 지방직 7급 화학개론 A책형 1~20번을 수록했다. 앱 `mobile-2a0cb6ae04844f7450d4`는 공식 9,984문항과 예제 36문항을 합쳐 10,020문항, 이미지 3,284개다. 기존 10,000문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --local --subject chemintro --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 지방직 7급 지역개발론 20문항 (2026-12-30)
 
 10월 31일 지방직 7급 지역개발론 A책형 1~20번을 수록했다. 앱 `mobile-4316bda0a231054aeeb6`는 공식 9,964문항과 예제 36문항을 합쳐 10,000문항, 이미지 3,264개다. 기존 9,980문항의 채점 원장을 유지했다.

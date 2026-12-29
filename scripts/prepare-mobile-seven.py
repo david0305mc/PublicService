@@ -14,7 +14,19 @@ spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mob
 civil = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(civil)
 NATIONAL = 'national7'
-LOCAL = {'developmentlocal': ('지역개발론', 8), 'biointro': ('생물학개론', 6), 'labor': ('노동법', 4), 'economics': ('경제학원론', 2), 'korean': ('국어(한문 포함)', 3), 'constitution': ('헌법', 11), 'publiclaw': ('행정법', 9), 'publicadmin': ('행정학', 10), 'regional': ('지방자치론', 7), 'physics': ('물리학개론', 5)}
+LOCAL = {
+    'economics': ('경제학원론', 2),
+    'korean': ('국어(한문 포함)', 3),
+    'labor': ('노동법', 4),
+    'physics': ('물리학개론', 5),
+    'biointro': ('생물학개론', 6),
+    'regional': ('지방자치론', 7),
+    'developmentlocal': ('지역개발론', 8),
+    'publiclaw': ('행정법', 9),
+    'publicadmin': ('행정학', 10),
+    'constitution': ('헌법', 11),
+    'chemintro': ('화학개론', 12),
+}
 TECH_TRACKS = {
     'personnel-7': ('인사조직', ['constitution', 'publiclaw', 'publicadmin', 'personnel']),
     'protection-7': ('보호', ['constitution', 'procedure', 'psychology', 'penology']),
@@ -171,7 +183,7 @@ def validate(r):
     if r['subjectId'] not in papers:
         raise ValueError('시행처와 과목 불일치')
     subject, serial = papers[r['subjectId']]
-    if local and r['subjectId'] in ('biointro', 'physics', 'economics', 'labor', 'developmentlocal'):
+    if local and r['subjectId'] in ('biointro', 'chemintro', 'physics', 'economics', 'labor', 'developmentlocal'):
         ref = r['localTrackSource']
         verified(ref['rawFile'], ref['sha256'])
         if (ref['label'], ref['date'], ref['asOf']) != ('지방공무원 임용령 제46조', '2026-06-30', r['examDate']):
@@ -182,7 +194,7 @@ def validate(r):
         if (ref['sha256'] != '774d0dc9c7cefd1ee2771731bcc7d3f1a962c09ed0658d2b3a10b1d73c789c33'
                 or ref['asOf'] != r['examDate'] or ref['date'] > r['examDate']):
             raise ValueError('일반행정 선택과목 근거 불일치')
-    if (local and r['subjectId'] in ('biointro', 'physics', 'labor')) or (not local and r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures')):
+    if (local and r['subjectId'] in ('biointro', 'chemintro', 'physics', 'labor')) or (not local and r['subjectId'] in ('statistics', 'accounting', 'trade', 'physics', 'machining', 'communications', 'publiclaw', 'personnel', 'psychology', 'pedagogy', 'election', 'disaster', 'silviculture', 'biointro', 'enveng', 'chemintro', 'mechanicsfull', 'archplan', 'algorithms', 'structures')):
         ref = r['trackSource']
         verified(ref['rawFile'], ref['sha256'])
         expected_digest = (
@@ -363,7 +375,9 @@ def main(subject, check, local=False):
     if subject == 'mechanicsfull':
         include_tech_track(catalog['curriculum'], 'civilengineering-7')
     if subject == 'chemintro':
-        include_tech_track(catalog['curriculum'], 'chemical-7')
+        include_tech_track(catalog['curriculum'], 'chemical-7', local)
+        if local:
+            include_tech_track(catalog['curriculum'], 'environment-7', True)
     if subject == 'enveng':
         include_tech_track(catalog['curriculum'], 'environment-7')
     if subject == 'biointro':

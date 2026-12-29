@@ -55,6 +55,8 @@ void main() {
   });
   for (final (subject, track) in [
     ('regional', 'local7'),
+    ('chemintro', 'chemical-local7'),
+    ('chemintro', 'environment-local7'),
     ('developmentlocal', 'developmentlocal-local7'),
     ('biointro', 'agriculture-local7'),
     ('biointro', 'forestry-local7'),
