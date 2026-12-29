@@ -105,6 +105,22 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_chemical_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'chemical')
+        for i, pages in enumerate([(1, 1), (4, 3)]):
+            national, local = self.check_papers(dev.CHEMICAL[i::2], (2-i, 20), pages)
+            if i == 0:
+                self.assertIn('Fe₂O₃ㆍnH₂O', national[13]['prompt'])
+                self.assertIn('M̄w', national[6]['prompt'])
+                self.assertEqual(len(national[17]['media']), 1)
+                self.assertEqual(local[6]['options'][local[6]['answer']], '1,100')
+            else:
+                self.assertTrue(all('∑' in value for value in national[2]['options']))
+                self.assertIn('C₃H₈(g)+5O₂(g)→3CO₂(g)+4H₂O(l)', national[9]['prompt'])
+                self.assertIn('A ─(k₁)→ B ─(k₂)→ C', national[16]['prompt'])
+                self.assertEqual(local[18]['options'][local[18]['answer']], str(200-50-30))
+
     def test_library_paper(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'library')

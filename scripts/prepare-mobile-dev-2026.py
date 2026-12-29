@@ -32,9 +32,12 @@ MACHINE = [f'mobile/content/reviews/machine-2026-{exam}-{subject}.json'
            for exam in ('national', 'local') for subject in MACHINE_SUBJECTS]
 FOOD = [f'mobile/content/reviews/food-2026-{exam}-food.json' for exam in ('national', 'local')]
 LIBRARY = ['mobile/content/reviews/library-2026-local-libraryreference.json']
+CHEMICAL_SUBJECTS = ('industrialchemistry', 'chemicalengineering')
+CHEMICAL = [f'mobile/content/reviews/chemical-2026-{exam}-{subject}.json'
+            for exam in ('national', 'local') for subject in CHEMICAL_SUBJECTS]
 TRACKS = {'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
-          'food': FOOD, 'library': LIBRARY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS
+          'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL}
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS
 NUMBERS = list(range(1, 21))
 
 
@@ -137,7 +140,33 @@ def table(xml):
     return dict(type='text', text='  '.join(rows[0]))
 
 
-def blocks(source, prefix, image, styles, *, native_math=False):
+def chemical_box(xml):
+    # One-cell source boxes also contain styled formula fragments and inline equations.
+    root = ET.fromstring(xml)
+    assert len(root.findall('.//{*}tc')) == 1
+    lines = []
+    for paragraph in root.findall('.//{*}p'):
+        parts = []
+        for node in paragraph.iter():
+            tag = node.tag.split('}')[-1]
+            if tag == 't':
+                parts.append(inline_text(node))
+            elif tag == 'script':
+                if node.text.startswith('DELTA H'):
+                    parts.append('  ΔH°₂₉₈')
+                else:
+                    value = math_label(convert(node.text)).replace('->', '→')
+                    parts.append(value.replace('(1)/(2)', '½'))
+        line = ''.join(parts).strip()
+        for digit in '1234567890':
+            line = line.replace('_('+digit+')', digit)
+        line = re.sub(r'(?<=[CHOe])([0-9]+)', lambda m: m[1].translate(str.maketrans(
+            '0123456789', '₀₁₂₃₄₅₆₇₈₉')), line)
+        lines.append(line)
+    return dict(type='text', text='\n'.join(lines))
+
+
+def blocks(source, prefix, image, styles, *, native_math=False, chemical=False):
     result = []
     for paragraph in source:
         line = []
@@ -145,14 +174,29 @@ def blocks(source, prefix, image, styles, *, native_math=False):
             if t['type'] == 'text':
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
             elif t['type'] == 'equation' and native_math:
-                tree = convert(t['sourceScript'])
+                script = t['sourceScript']
+                if chemical and script.startswith('{bar{M'):
+                    assert script in ('{bar{M  _{n}}}', '{bar{M  _{w}}}')
+                    line.append(dict(type='text', text='M̄', sourceScript=script))
+                    line.append(dict(type='text', text=script[-4], sub=True))
+                    continue
+                if chemical and 'REL ->' in script:
+                    assert script.count('REL ->') == 2 and 'k  _{1}' in script and 'k  _{2}' in script
+                    line.append(dict(type='text', text='A ─(k₁)→ B ─(k₂)→ C', sourceScript=script))
+                    continue
+                tree = convert(script)
                 line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
             elif t['type'] == 'equation':
                 line.append(dict(type='text', text=equation(t['sourceScript'])))
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
                 xml = t['sourceXml']
                 ids = re.findall('binaryItemIDRef="(.*?)"', xml)
-                if ids:
+                if chemical and ids:
+                    assert ids == ['image2']
+                    line.append(dict(type='image', path=image['BinData/image2.TIF'], alt=image['alt']))
+                elif chemical:
+                    line.append(chemical_box(xml))
+                elif ids:
                     assert ids == ['image3','image4','image5','image6']
                     for mark, member in zip('ㄱㄴㄷㄹ', ids):
                         line.extend([dict(type='text', text=mark+'.'),
@@ -182,10 +226,9 @@ def plain(lines):
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
 
 
-def native_graphs(r, folder):
+def native_graphs(r, folder, members):
     with zipfile.ZipFile(ROOT/r['sourceFile']) as z:
-        for i in range(3, 7):
-            member = f'BinData/image{i}.tif'
+        for member in members:
             raw = z.read(member)
             im = Image.open(io.BytesIO(raw)).convert('RGB')
             buf = io.BytesIO()
@@ -239,7 +282,9 @@ def hwpx_paper(r, name):
                             **{k: a[k] for k in ('sha256','bytes','width','height','sourceMember',
                                                  'sourceMemberSha256','lossless','resized')}))
     if folder == 'images/local/2025/computer/':
-        figures.extend(native_graphs(r, folder))
+        figures.extend(native_graphs(r, folder, [f'BinData/image{i}.tif' for i in range(3, 7)]))
+    if folder == 'images/national/2026/industrialchemistry/':
+        figures.extend(native_graphs(r, folder, ['BinData/image2.TIF']))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['alt'] = {
         'images/local/2024/computer/': '선형 큐',
@@ -249,11 +294,11 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    native_math = r['subjectId'] in MATH_SUBJECTS
+    flags = dict(native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS)
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
-                        styles, native_math=native_math)
+                        styles, **flags)
         printed = queue and n == 9
         if printed:
             # All four circled labels are already printed inside the TIFFs.
@@ -266,7 +311,7 @@ def hwpx_paper(r, name):
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+' 반도체 기호'),
-                              styles, native_math=native_math) for o, mark in zip(q['options'], '①②③④')]
+                              styles, **flags) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
         media.extend(dict(path=t['path'], alt=t['alt'], target='option', optionIndex=index, afterParagraph=i)
@@ -313,6 +358,14 @@ def main(check, year, track='dev'):
     questions = [q for rows, _ in built for q in rows]
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
+    if track == 'chemical':
+        curriculum = catalog['curriculum']
+        for subject in curriculum['subjects']:
+            if subject['id'] in CHEMICAL_SUBJECTS and subject['description'] == '전문 과목 · 자료 준비 중':
+                subject['description'] = '전문 과목'
+        if not any(t['id'] == 'chemical-9' for t in curriculum['tracks']):
+            curriculum['tracks'].append(dict(id='chemical-9', grade='9급', name='일반화공',
+                                             subjectIds=['korean', 'english', *CHEMICAL_SUBJECTS], available=True))
     units = catalog['curriculum']['units']
     for q in questions:
         if not any(u['subjectId'] == q['subjectId'] and u['label'] == q['unit'] for u in units):
