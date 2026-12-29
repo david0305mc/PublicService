@@ -108,6 +108,16 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_corrections(self):
+        rows, = self.check_papers(dev.CORRECTIONS, (0,), (1, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '43144211333122312342')
+        self.assertEqual(len(rows[15]['references']), 4)
+        self.assertIn('검찰집행사무규칙', rows[16]['references'][1]['label'])
+        bad = dev.read(dev.CORRECTIONS[0])
+        del bad['solutions'][7]['legalEvidence']
+        with self.assertRaisesRegex(ValueError, '시행본'):
+            dev.validate(bad)
+
     def test_customs(self):
         rows, = self.check_papers(dev.CUSTOMS, (0,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '14134242243322313334')

@@ -51,7 +51,9 @@ ECONOMICS = ['mobile/content/reviews/economics-2026-national-economicsintro.json
 PUBLIC_HEALTH = ['mobile/content/reviews/publichealth-2026-local-publichealth.json']
 ELECTION = ['mobile/content/reviews/election-2026-national-election.json']
 CUSTOMS = ['mobile/content/reviews/customs-2026-national-customs.json']
-TRACKS = {'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+CORRECTIONS = ['mobile/content/reviews/corrections-2026-national-corrections.json']
+TRACKS = {
+    'corrections': CORRECTIONS, 'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro')
@@ -79,10 +81,28 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'corrections':
+        base = '형의 집행 및 수용자의 처우에 관한 법률'
+        versions = {base: '2022-12-27', base + ' 시행령': '2026-01-02',
+                    base + ' 시행규칙': '2026-02-05', '자유형등에 관한 검찰집행사무규칙': '2023-08-21'}
+        if exam != 'national' or r['answerPage'] != 1:
+            raise ValueError('교정학개론 국가직 정답표 불일치')
+        if len(r.get('historySources', [])) != 4:
+            raise ValueError('근대 행형제도 사료 누락')
+        for item in r['solutions']:
+            if item['number'] in (5, 15, 16, 20):
+                if not item.get('reference'):
+                    raise ValueError('교정학 이론·사료 누락')
+                continue
+            if not item.get('legalEvidence') or any(
+                versions.get(law['law']) != law['observedEffectiveDate']
+                for law in item['legalEvidence']
+            ):
+                raise ValueError('교정학개론 시행본 불일치')
     if subject == 'customs':
         versions = {'관세법': '2026-01-01', '관세법 시행령': '2026-04-03',
                     '관세법 시행규칙': '2026-04-01'}
@@ -593,6 +613,8 @@ def build(path):
             row['references'] = list(s['cases'])
         if 'reference' in s:
             row['references'] = [dict(url=s['reference'], label='검토 근거')]
+        if r['subjectId'] == 'corrections' and s['number'] == 16:
+            row['references'] = r['historySources']
         if 'legalEvidence' in s:
             row.setdefault('references', []).extend(dict(url=a['sourceUrl'], label=a['law']) for a in s['legalEvidence'])
     return rows, assets
