@@ -1,5 +1,11 @@
 # PC 로컬 실행
 
+## 2026년 국가직 7급 국제법 25문항 (2026-12-30)
+
+9월 19일 국가직 7급 2차 국제법 나책형 1~25번을 수록했다. 앱 `mobile-1f9b37f510e041420ac3`는 공식 8,366문항과 예제 36문항을 합쳐 8,402문항, 이미지 1,667개다. 기존 8,377문항의 채점 원장을 유지했다.
+
+원본과 검토 자료가 있는 환경에서 `.venv/bin/python scripts/prepare-mobile-seven.py --subject internationalfull --check`로 대조한다. 별도 체크아웃에서 `npm run mobile:content`, `npm run mobile:content:check`, `npm run mobile:web:check`로 재현성을 확인한다.
+
 ## 2026년 국가직 7급 통계학 25문항 (2026-12-30)
 
 9월 19일 국가직 7급 2차 통계학 나책형 1~25번을 수록했다. 앱 `mobile-91fc379c2ac8a943b4f7`는 공식 8,341문항과 예제 36문항을 합쳐 8,377문항, 이미지 1,642개다. 기존 8,352문항의 채점 원장을 유지했다.
