@@ -23,7 +23,8 @@ REVIEWS_2020 = [f'mobile/content/reviews/civil-{exam}-2020-{paper}.json'
                 for exam in ('national', 'local') for paper in ('mechanics', 'design')]
 REVIEWS_2019 = [path.replace("2020", "2019") for path in REVIEWS_2020]
 REVIEWS_2018 = [path.replace("2020", "2018") for path in REVIEWS_2020]
-REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN, *REVIEWS_2020, *REVIEWS_2019, *REVIEWS_2018]
+REVIEWS_2017 = [path.replace("2020", "2017") for path in REVIEWS_2020]
+REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN, *REVIEWS_2020, *REVIEWS_2019, *REVIEWS_2018, *REVIEWS_2017]
 
 
 def read(path):
@@ -99,7 +100,7 @@ def make_record(review, name, number, solution, prompt, options, prompt_blocks, 
 
 
 def build_pdf_paper(review, name):
-    # The official 2018 PDFs preserve the complete typeset questions and choices.
+    # The official 2017 and 2018 PDFs preserve the complete typeset questions and choices.
     assert review['format'] == 'pdf' and not review['pending']
     items = review['solutions']
     assert [s['number'] for s in items] == list(range(1, 21))
@@ -130,7 +131,7 @@ def build(review_path=REVIEW):
     name = {'national': '국가직', 'local': '지방직'}[exam]
     booklet = review['booklet']
     year = review['year']
-    assert booklet == {2018: {'national': '가', 'local': 'B'}, 2019: {'national': '나', 'local': 'A'}, 2021: {'national': '나', 'local': 'A'}, 2020: {'national': '가', 'local': 'B'}}[year][exam]
+    assert booklet == {2017: {'national': '나', 'local': 'B'}, 2018: {'national': '가', 'local': 'B'}, 2019: {'national': '나', 'local': 'A'}, 2021: {'national': '나', 'local': 'A'}, 2020: {'national': '가', 'local': 'B'}}[year][exam]
     assert review['examDate'].startswith(f'{year}-')
     for standard in review.get('standardClauseChecks', []):
         response = (ROOT / standard['responseFile']).read_bytes()
@@ -145,7 +146,7 @@ def build(review_path=REVIEW):
         contents = {r['doc_cont_seq'] for r in json.loads(response)['result']['document']}
         assert set(standard['contentSeqs']) <= contents
     files = [('sourceFile', 'sourceSha256'), ('answerFile', 'answerSha256')]
-    if year != 2018:
+    if year not in (2017, 2018):
         files.append(('companionPdf', 'companionSha256'))
     for file, digest in files:
         assert sha((ROOT / review[file]).read_bytes()) == review[digest], file
@@ -175,7 +176,7 @@ def build(review_path=REVIEW):
             answers[7] = None
         assert len(answers) == 20
         assert [int(a) if a is not None else None for a in answers] == review['answers']
-    if year == 2018:
+    if year in (2017, 2018):
         return build_pdf_paper(review, name)
     staged = extract_hwp(ROOT / review['sourceFile'], ROOT)
     assert staged['questionCount'] == 20

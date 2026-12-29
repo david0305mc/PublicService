@@ -1,0 +1,1135 @@
+{
+  "schemaVersion": 1,
+  "id": "national-2017-civil",
+  "subjectId": "civil",
+  "subjectName": "토목설계",
+  "year": 2017,
+  "examType": "national",
+  "booklet": "나",
+  "examDate": "2017-04-08",
+  "answerPublished": "2017-04-21",
+  "format": "pdf",
+  "sourceFile": "data/originals/archives/5769cdbe366530c6e10438a66ccc1f3427e99749aac42fe212ed06db03930838/7dad1770af0b30b4e36922483631b79da9aacf9c090b40a682c2f9c2fc8fff87.pdf",
+  "sourceSha256": "7dad1770af0b30b4e36922483631b79da9aacf9c090b40a682c2f9c2fc8fff87",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3170",
+  "answerFile": "public/exams/national-2017-answers.pdf",
+  "answerSha256": "047548b65b42a65a0cddca88b17db32a48767bb42abb3f3cb185f61be56728e8",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3177",
+  "answerPage": 3,
+  "answers": [
+    3,
+    4,
+    1,
+    1,
+    2,
+    1,
+    4,
+    3,
+    1,
+    2,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    1,
+    2,
+    4,
+    4
+  ],
+  "checkedAt": "2026-12-29",
+  "review": "공식 PDF의 문제·선지와 해당 책형의 최종정답을 대조했다. 앱에는 문항 전체를 무손실 이미지로 표시한다. 색인 문구는 검색용 요약이며 원문과 구분한다. 해설은 자체 검산이며 전문감수 및 현행 기준 전체 검토 전이다.",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pending": [],
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "철근콘크리트 · 중립축",
+      "indexPrompt": "직사각형보의 등가 압축블록 깊이로 인장철근량 결정",
+      "indexOptions": [
+        "850",
+        "1550",
+        "1700",
+        "3400"
+      ],
+      "formula": "As=0.85fck ba/fy",
+      "summary": "압축블록 합력은 0.85×20×300×100=510,000 N이다. 인장철근 항복강도 300 N/mm²로 나누면 1,700 mm²이다.",
+      "choiceNotes": [
+        "철근 인장력을 절반으로 줄이지 않는다.",
+        "압축응력은 17 MPa이다.",
+        "콘크리트 압축력과 철근 인장력이 같다.",
+        "계산된 단면적의 두 배다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1",
+          "scope": "힘의 평형 및 직사각형 압축응력블록."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "사용성 · 추가 장기처짐",
+      "indexPrompt": "압축철근비 0.02인 단순보의 5년 뒤 총처짐",
+      "indexOptions": [
+        "20",
+        "25",
+        "30",
+        "40"
+      ],
+      "formula": "δ총=(1+ξ/(1+50ρ′))δ즉시",
+      "summary": "5년의 시간계수는 2이다. 2/(1+50×0.02)=1이므로 추가 처짐 20 mm와 즉시처짐 20 mm를 합한다.",
+      "choiceNotes": [
+        "즉시처짐만의 값이다.",
+        "추가 처짐은 5 mm보다 크다.",
+        "시간계수는 1이 아니라 2다.",
+        "총처짐은 40 mm이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 30 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "식 (4.2-4)",
+          "scope": "5년 이상 시간계수 2 및 추가 처짐 산정."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "철근콘크리트 · 균열모멘트",
+      "indexPrompt": "보통골재 직사각형 단면의 균열모멘트",
+      "indexOptions": [
+        "315",
+        "420",
+        "3150",
+        "4200"
+      ],
+      "formula": "Mcr=fr Ig/yt",
+      "summary": "파괴계수는 0.63√25=3.15 MPa이다. 전체 높이 1,000 mm를 써서 단면계수 600×1,000²/6=10⁸ mm³를 곱하면 315 kN·m이다.",
+      "choiceNotes": [
+        "총단면 기준 균열모멘트다.",
+        "파괴계수는 4.2 MPa가 아니다.",
+        "N·mm에서 kN·m로 10⁶을 나눈다.",
+        "단위와 파괴계수를 모두 확인한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 30 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "식 (4.2-2)와 (4.2-3)",
+          "scope": "파괴계수와 균열모멘트."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "콘크리트 재료 · 절대용적 배합",
+      "indexPrompt": "물 시멘트비와 실측 단위중량으로 굵은골재량 계산",
+      "indexOptions": [
+        "1120",
+        "1220",
+        "1260",
+        "1400"
+      ],
+      "formula": "G=총중량−W−C−S",
+      "summary": "시멘트량은 140/0.5=280 kgf/m³이다. 실측 단위중량 2,300에서 140, 280, 760을 빼면 1,120 kgf/m³이다.",
+      "choiceNotes": [
+        "주어진 중량을 모두 반영했다.",
+        "잔골재량은 760이다.",
+        "물 무게를 따로 빼야 한다.",
+        "시멘트 무게 280이 빠졌다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "철근콘크리트 · 전단설계",
+      "indexPrompt": "전단철근 없이 75 kN을 지지하는 최소 유효깊이",
+      "indexOptions": [
+        "600",
+        "750",
+        "850",
+        "1000"
+      ],
+      "formula": "Vu≤φVc/2",
+      "summary": "일반 보의 최소 전단철근 생략 한계를 적용한다. φVc/2=0.75×√16×400d/12=100d N이다. 75,000 N에 필요한 d는 750 mm이다.",
+      "choiceNotes": [
+        "한계가 60 kN에 그친다.",
+        "75 kN과 같아지는 깊이다.",
+        "조건은 만족하나 최소가 아니다.",
+        "한계가 100 kN으로 여유가 있다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.3.3 및 식 (4.2-1)",
+          "scope": "일반 보 최소 전단철근 필요 경계와 콘크리트 전단강도."
+        },
+        {
+          "title": "KDS 14 20 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "3.3",
+          "scope": "전단 강도감소계수 및 변화구간 보간."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "기초판 · 뚫림전단",
+      "indexPrompt": "정사각형 기둥 확대기초의 뚫림전단 위험둘레",
+      "indexOptions": [
+        "3600",
+        "4000",
+        "4400",
+        "4500"
+      ],
+      "formula": "bo=4(c+d)",
+      "summary": "기둥 각 면에서 유효깊이의 절반 200 mm씩 떨어진 선을 잇는다. 한 변은 500+2×200=900 mm이다.",
+      "choiceNotes": [
+        "네 변의 합이 3,600 mm이다.",
+        "전체 두께 500을 쓰지 않는다.",
+        "면마다 더하는 길이는 200이다.",
+        "기초판 외곽 둘레와 다르다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.11.1",
+          "scope": "뚫림전단 위험단면."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "옹벽 · 안정",
+      "indexPrompt": "삼각형 옹벽 전도 및 활동 안전율",
+      "indexOptions": [
+        "3.0과 1.5",
+        "3.0과 1.8",
+        "6.0과 1.5",
+        "6.0과 1.8"
+      ],
+      "formula": "FS전도=Wx/(Hh), FS활동=μW/H",
+      "summary": "왼쪽 모서리에서 도심까지 4/3 m다. 저항모멘트 120을 전도모멘트 20으로 나누면 6이다. 마찰력 0.4×90=36 kN이므로 활동 안전율은 1.8이다.",
+      "choiceNotes": [
+        "도심거리와 마찰력을 다시 확인한다.",
+        "전도축은 왼쪽 끝이다.",
+        "활동 안전율은 36/20이다.",
+        "두 조건을 모두 만족한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 74 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2074%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1.2",
+          "scope": "활동과 전도 안전율 및 허용지지력 검토."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "프리스트레스트콘크리트 · 편심",
+      "indexPrompt": "절곡 긴장재 단순보의 전단력이 0인 위치",
+      "indexOptions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "formula": "V=wL/2−wx−P sinθ",
+      "summary": "왼쪽 반력은 200 kN이다. 주어진 근사식에서 sinθ=2×0.4/10=0.08이므로 긴장재 수직분력은 80 kN이다. 120−40x=0을 푼다.",
+      "choiceNotes": [
+        "80 kN이 남는다.",
+        "40 kN이 남는다.",
+        "지점에서 3 m 떨어진 곳이다.",
+        "전단력이 −40 kN이다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "강구조 · 리벳 접합",
+      "indexPrompt": "이중전단 리벳의 전단 및 지압 강도",
+      "indexOptions": [
+        "26π",
+        "52π",
+        "108",
+        "216"
+      ],
+      "formula": "min(2τA,σb dt)",
+      "summary": "전단 한도는 2×130×π×20²/4=26π kN이다. 지압에는 가운데 20 mm와 바깥판 합계 18 mm 중 작은 두께를 써서 108 kN이다. 작은 값이 지배한다.",
+      "choiceNotes": [
+        "이중전단이 지배한다.",
+        "전단면은 두 개다.",
+        "지압에 의한 한도다.",
+        "바깥판 두께를 합한 뒤 다시 두 배 하지 않는다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "콘크리트 재료 · 크리프",
+      "indexPrompt": "옥외 기둥 연직 고정하중에 의한 크리프 변형률",
+      "indexOptions": [
+        "0.0001",
+        "0.0002",
+        "0.0003",
+        "0.003"
+      ],
+      "formula": "ε크리프=φσ/Ec",
+      "summary": "응력 80,000/200²=2 MPa로 초기 탄성변형률은 0.0001이다. 공식 답 ②는 옥외 간이계수 2를 적용한 크리프 성분이다. 재령과 환경을 반영하는 상세 계산과 구분한다.",
+      "choiceNotes": [
+        "즉시 탄성변형률이다.",
+        "초기값의 두 배인 추가 변형률이다.",
+        "즉시변형까지 합한 값이다.",
+        "휨 극한변형률과 구별한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 01 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2001%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "식 (3.1-1)",
+          "scope": "크리프 성분과 초기 변형을 구분한다. 옥외 간이계수 2를 일률적으로 정하는 근거는 아니다."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "옹벽 · 안정",
+      "indexPrompt": "옹벽의 안정조건 중 틀린 설명",
+      "indexOptions": [
+        "활동 저항 1.5배",
+        "최대반력 제한",
+        "전도 저항 2배",
+        "허용지지력은 극한의 3배 이상"
+      ],
+      "formula": "허용지지력=극한지지력/안전율",
+      "summary": "지지력에 안전율을 적용할 때 극한값을 안전율로 나눈다. 허용지지력이 극한지지력의 세 배 이상이라는 관계는 거꾸로다.",
+      "choiceNotes": [
+        "수평력 대비 활동저항 하한이다.",
+        "최대 지반반력은 허용 한도를 넘지 않는다.",
+        "전도모멘트에 대한 저항 기준이다.",
+        "안전율을 곱해 허용치를 키우지 않는다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 74 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2074%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1.2",
+          "scope": "활동과 전도 안전율 및 허용지지력 검토."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "콘크리트 재료 · 쪼갬인장강도",
+      "indexPrompt": "원주 공시체 쪼갬인장강도",
+      "indexOptions": [
+        "1.5",
+        "2.0",
+        "3.5",
+        "4.0"
+      ],
+      "formula": "ft=2P/(πdL)",
+      "summary": "π=3을 사용하면 2×270,000/(3×150×300)=4 N/mm²이다.",
+      "choiceNotes": [
+        "원형 단면에 대한 압축시험이 아니다.",
+        "분자의 계수 2가 빠졌다.",
+        "문제에서 π를 3으로 정했다.",
+        "4 MPa로 환산된다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "확대기초 · 편심 지반반력",
+      "indexPrompt": "편심 모멘트를 받는 폭 6 m 기초판 지반응력",
+      "indexOptions": [
+        "10과 6",
+        "10과 8",
+        "12과 6",
+        "12과 8"
+      ],
+      "formula": "q=P/B±6M/B²",
+      "summary": "단위폭 평균압력은 60/6=10 kN/m²이고 휨에 의한 변동은 6×12/36=2 kN/m²이다. 양 끝은 12와 8이다.",
+      "choiceNotes": [
+        "평균이 8이 되어 하중과 맞지 않는다.",
+        "10은 최댓값이 아닌 평균이다.",
+        "최소값은 10에서 2를 뺀다.",
+        "양 끝 평균과 편차가 모두 맞다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "콘크리트 슬래브 · 하중 전달",
+      "indexPrompt": "두 방향 슬래브의 중앙 집중하중 중 ab 방향 분담",
+      "indexOptions": [
+        "50",
+        "60.5",
+        "62.5",
+        "125"
+      ],
+      "formula": "Pab=P×L긴³/(L짧³+L긴³)",
+      "summary": "ab는 3 m 단경간 방향이다. 두 방향 중앙 처짐을 같게 두면 76×5³/(3³+5³)=62.5 kN이다.",
+      "choiceNotes": [
+        "단순 경간비가 아닌 세제곱비다.",
+        "분모는 27+125이다.",
+        "짧은 방향의 분담량이 더 크다.",
+        "전체 하중보다 클 수 없다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "철근콘크리트 · 설계휨강도",
+      "indexPrompt": "T형보 플랜지 돌출부에 대응하는 인장철근 면적",
+      "indexOptions": [
+        "3400",
+        "4000",
+        "5100",
+        "5200"
+      ],
+      "formula": "Asf=0.85fck(b−bw)tf/fy",
+      "summary": "복부를 뺀 폭은 1,000−400=600 mm이다. 0.85×30×600×100/300=5,100 mm²이다.",
+      "choiceNotes": [
+        "복부 폭 400만 사용했다.",
+        "플랜지 두께는 100 mm다.",
+        "양쪽 돌출부의 압축력에 대응한다.",
+        "압축응력은 25.5 MPa이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1",
+          "scope": "힘의 평형 및 직사각형 압축응력블록."
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "철근콘크리트 · 전단설계",
+      "indexPrompt": "캔틸레버 위험단면의 전단철근 공칭강도",
+      "indexOptions": [
+        "52",
+        "66.7",
+        "75",
+        "120.5"
+      ],
+      "formula": "Vs=Vu/φ−Vc",
+      "summary": "고정단에서 d만큼 떨어진 단면에 Vu=50×3=150 kN이다. Vc=5×300×500/6=125 kN이므로 Vs=150/0.75−125=75 kN이다.",
+      "choiceNotes": [
+        "설계강도와 공칭강도를 구분한다.",
+        "감소계수는 전체 공칭강도에 작용한다.",
+        "φ(Vc+Vs)=150 kN이다.",
+        "고정단 면의 전단력을 쓰지 않는다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1 및 식 (4.2-1)",
+          "scope": "전단 위험단면과 콘크리트 전단강도."
+        },
+        {
+          "title": "KDS 14 20 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "3.3",
+          "scope": "전단 강도감소계수 및 변화구간 보간."
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "철근콘크리트 · 강도감소계수",
+      "indexPrompt": "등가 압축블록 깊이 170 mm인 보의 강도감소계수",
+      "indexOptions": [
+        "0.817",
+        "0.833",
+        "0.842",
+        "0.850"
+      ],
+      "formula": "φ=0.65+0.20(εt−0.002)/0.003",
+      "summary": "c=170/0.85=200 mm이다. εt=0.003×300/200=0.0045이다. 변화구간에서 0.65+0.20×2.5/3=0.81667을 반올림한다.",
+      "choiceNotes": [
+        "소수 셋째 자리로 0.817이다.",
+        "변화구간 폭은 0.003이다.",
+        "a와 c를 구별한다.",
+        "인장지배 한계 0.005에 못 미친다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "3.3",
+          "scope": "전단 강도감소계수 및 변화구간 보간."
+        },
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1~4.1.2",
+          "scope": "응력블록 계수와 고강도 철근의 인장지배 한계."
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "프리스트레스트콘크리트 · 편심",
+      "indexPrompt": "중심 긴장재를 둔 단순보에서 인장을 방지하는 최소 긴장력",
+      "indexOptions": [
+        "150",
+        "270",
+        "390",
+        "430"
+      ],
+      "formula": "P/A≥M/Z",
+      "summary": "최대 모멘트는 4×6²/8=18 kN·m이다. 중심 긴장재이므로 P≥6M/h=6×18/0.4=270 kN이다.",
+      "choiceNotes": [
+        "하연에 인장이 남는다.",
+        "압축과 휨인장이 같아지는 값이다.",
+        "조건은 만족하지만 최소가 아니다.",
+        "주어진 긴장재에 편심은 없다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "철근콘크리트 · 균형변형률",
+      "indexPrompt": "항복강도 500 MPa 철근의 인장지배 최소 깊이",
+      "indexOptions": [
+        "200",
+        "280",
+        "320",
+        "370"
+      ],
+      "formula": "εt≥2.5fy/Es",
+      "summary": "항복변형률 0.0025에 2.5를 곱하면 한계 0.00625다. 0.003(d−120)/120≥0.00625에서 d≥370 mm이다.",
+      "choiceNotes": [
+        "인장변형률은 0.002이다.",
+        "0.004에 그친다.",
+        "0.005는 이 고강도 철근에 부족하다.",
+        "정확히 0.00625이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1~4.1.2",
+          "scope": "응력블록 계수와 고강도 철근의 인장지배 한계."
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "강구조 · 인장부재",
+      "indexPrompt": "리벳 구멍을 공제한 강판의 허용 인장력",
+      "indexOptions": [
+        "135",
+        "155",
+        "175",
+        "195"
+      ],
+      "formula": "P=σ허용 An",
+      "summary": "총폭은 50+80+50=180 mm이다. 횡단면마다 지름 25 mm 구멍 두 개를 빼면 순폭은 130 mm이다. 150×130×10=195,000 N이다.",
+      "choiceNotes": [
+        "전체 여섯 구멍을 한 단면에서 빼지 않는다.",
+        "순폭은 130 mm이다.",
+        "구멍의 지름을 두 번 공제한다.",
+        "순면적 1,300 mm²에 대응한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 31 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.2.2",
+          "scope": "리벳 구멍을 제외한 순단면 개념 비교."
+        }
+      ]
+    }
+  ],
+  "pdfRenderScale": 3.3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        35,
+        322,
+        975,
+        780
+      ],
+      "pixelSha256": "b66935fef695c3861cec7cb53002c3b563657c0e1f77ed27604a931dbd7a1591"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        35,
+        848,
+        975,
+        1304
+      ],
+      "pixelSha256": "d651ea9de804763158a5d661cdb4eb199b2c69bfc095a07635da181968633dbe"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        35,
+        1375,
+        975,
+        2124
+      ],
+      "pixelSha256": "57a4299044bf608aee7661f0079f0b56462e5fcb2bf6507a3f6ebe592557edda"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        35,
+        2187,
+        975,
+        2709
+      ],
+      "pixelSha256": "9f5a768e6cbccdfd3af6d69545bb7cc2bd855aac51b97bd0e6ebcc903f94b757"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        990,
+        134,
+        1928,
+        570
+      ],
+      "pixelSha256": "87914934aed904fed9a8ed7bbe00d8db94715eb845710b6940f13140bad8686b"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        990,
+        631,
+        1928,
+        1707
+      ],
+      "pixelSha256": "fd0402e568f46fddf286115740459b172c3dc5620f4335da9ae129dba8682861"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "pixels": [
+        990,
+        1769,
+        1928,
+        2708
+      ],
+      "pixelSha256": "c4de3d9eea0c22958cf17bac138af2d4e5b4e246bc2ba54f3f71044da4f45db1"
+    },
+    {
+      "number": 8,
+      "page": 2,
+      "pixels": [
+        35,
+        134,
+        975,
+        1011
+      ],
+      "pixelSha256": "30bb8aee98b7ea0c7aa799cc12250b915066afdcd1e6019110dc4e5220c56866"
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        35,
+        1065,
+        975,
+        1700
+      ],
+      "pixelSha256": "cca920ae982574052f6ac427669eeea989272f09f75b87f5e3f03d68ffa736ff"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        35,
+        1753,
+        975,
+        2157
+      ],
+      "pixelSha256": "896739257237b43f1653c0b106495c8f1bf71b0603c0a4dd6b8a3fbe911e0a11"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        35,
+        2211,
+        975,
+        2708
+      ],
+      "pixelSha256": "45d8ec768c6664891085a6ed279bafb00a6b98a6ba28a7d8135a03ab6d1f9e4c"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        990,
+        134,
+        1928,
+        438
+      ],
+      "pixelSha256": "0580a11720cf9e6fb1945d32a2ba596bf7e175c837e928f90546d95ea71009d5"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        990,
+        478,
+        1928,
+        1334
+      ],
+      "pixelSha256": "332c3d3e6cff23eb6a7a13b5fabbe524f2d0652252995fb81ecfbd3d6bf55a12"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        990,
+        1374,
+        1928,
+        1985
+      ],
+      "pixelSha256": "42813174f3143dc3b1479ff0a8e1a155c48f638fa5ca6ca94f0904773ff745c8"
+    },
+    {
+      "number": 15,
+      "page": 2,
+      "pixels": [
+        990,
+        2025,
+        1928,
+        2708
+      ],
+      "pixelSha256": "fb0f83ac364d2d52287fdf7f101a816096ac5e04d70ef168f9d61821f47959f8"
+    },
+    {
+      "number": 16,
+      "page": 3,
+      "pixels": [
+        35,
+        134,
+        975,
+        1097
+      ],
+      "pixelSha256": "02ca9b006c8e5880ce577fae606f2ec02b2387d9a2f69b88f33d7b17c3401be6"
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        35,
+        1187,
+        975,
+        1776
+      ],
+      "pixelSha256": "0df3f005806a535338574d55540049fbdb10756ef2c57240ac051f6a9b91c401"
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        35,
+        1865,
+        975,
+        2705
+      ],
+      "pixelSha256": "98a1abd414c9200629aab6923c9f73ccac450371d6b9567fc74927e1e5ad1da4"
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        990,
+        134,
+        1928,
+        697
+      ],
+      "pixelSha256": "c8fc0cacca3f241b4ddfa1958143741a5df189d16e7086c8b52968dd2a27f0ee"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        990,
+        780,
+        1928,
+        1511
+      ],
+      "pixelSha256": "3868badcc95489207d87c986f6b8f2fd4481173d89e6e5a6c4c1a1f463a4458c"
+    }
+  ],
+  "standardClauseChecks": [
+    {
+      "code": "KDS 14 20 20",
+      "numbers": [
+        1,
+        15
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 633,
+      "clause": "4.1.1",
+      "contentSeqs": [
+        "1077085",
+        "1077091",
+        "1077092"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142020-2016-06-30.json",
+      "responseSha256": "64d2577390ab44a11d2a426f039e8c5a9ecda308ede5c3afb227f69135f44957",
+      "responseBytes": 339083,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142020-revisions.json",
+      "revisionInfoSha256": "57b4a5f0c1e0e7fd2dbb0f6a85bb2e97f7c33772728958a89af9cb6bc3a91d09",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 20",
+        "ymd": "2016-06-30"
+      },
+      "result": "힘의 평형 및 직사각형 압축응력블록.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 30",
+      "numbers": [
+        2
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 635,
+      "clause": "식 (4.2-4)",
+      "contentSeqs": [
+        "1077748",
+        "1077749",
+        "1077751"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142030-2016-06-30.json",
+      "responseSha256": "62c2ffee9cb23041996e956df64ca7e974db76c22522537502086ec0d00e205d",
+      "responseBytes": 282692,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142030-revisions.json",
+      "revisionInfoSha256": "b969af3f943cac96faa6071256456db673e0d11c40f6d1e31d0f2bc02f185cd2",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 30",
+        "ymd": "2016-06-30"
+      },
+      "result": "5년 이상 시간계수 2 및 추가 처짐 산정.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 30",
+      "numbers": [
+        3
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 635,
+      "clause": "식 (4.2-2)와 (4.2-3)",
+      "contentSeqs": [
+        "1077745",
+        "1077746"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142030-2016-06-30.json",
+      "responseSha256": "62c2ffee9cb23041996e956df64ca7e974db76c22522537502086ec0d00e205d",
+      "responseBytes": 282692,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142030-revisions.json",
+      "revisionInfoSha256": "b969af3f943cac96faa6071256456db673e0d11c40f6d1e31d0f2bc02f185cd2",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 30",
+        "ymd": "2016-06-30"
+      },
+      "result": "파괴계수와 균열모멘트.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        5
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.3.3 및 식 (4.2-1)",
+      "contentSeqs": [
+        "1077420",
+        "1077368"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "일반 보 최소 전단철근 필요 경계와 콘크리트 전단강도.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        6
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.11.1",
+      "contentSeqs": [
+        "1077614",
+        "1077615"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "뚫림전단 위험단면.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 74",
+      "numbers": [
+        7,
+        11
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 10,
+      "clause": "4.1.1.2",
+      "contentSeqs": [
+        "1073741",
+        "1073743",
+        "1073744"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2074%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/142074-2016-06-30.json",
+      "responseSha256": "83bb85b90aeba47dd9754e45fd3b766115720f36c99b870ec1d796150f729500",
+      "responseBytes": 134757,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/142074-revisions.json",
+      "revisionInfoSha256": "a0fe8a5461c6ebc487577df9ccae937a225394f3e4dfe9b74f3593886fb66582",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 74",
+        "ymd": "2016-06-30"
+      },
+      "result": "활동과 전도 안전율 및 허용지지력 검토.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 01",
+      "numbers": [
+        10
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 631,
+      "clause": "식 (3.1-1)",
+      "contentSeqs": [
+        "1076362",
+        "1076364"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2001%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/142001-2016-06-30.json",
+      "responseSha256": "b3f0e1504bd85a3337a8ab797eca75d43ee4131fbada49e7817c5de1340d641c",
+      "responseBytes": 674418,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/142001-revisions.json",
+      "revisionInfoSha256": "5147f535363f81bf6c52e23bc6e6f6f22d2a9671d0e2e5a925a215fff3115c43",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 01",
+        "ymd": "2016-06-30"
+      },
+      "result": "크리프 성분과 초기 변형을 구분한다. 옥외 간이계수 2를 일률적으로 정하는 근거는 아니다.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        16
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.1 및 식 (4.2-1)",
+      "contentSeqs": [
+        "1077361",
+        "1077368"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "전단 위험단면과 콘크리트 전단강도.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 10",
+      "numbers": [
+        5,
+        16,
+        17
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 632,
+      "clause": "3.3",
+      "contentSeqs": [
+        "1076884",
+        "1076887",
+        "1076888",
+        "1076889"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142010-2016-06-30.json",
+      "responseSha256": "4bd3fe4ff5f879d357abdf9fcbbd50b9902d080bdbb94a091396cec6bb1bf575",
+      "responseBytes": 177593,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142010-revisions.json",
+      "revisionInfoSha256": "e988d37ba2c584a6f20f06ef330ddb61a84674907ed67f92a48a20b10985881f",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 10",
+        "ymd": "2016-06-30"
+      },
+      "result": "전단 강도감소계수 및 변화구간 보간.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 20",
+      "numbers": [
+        17,
+        19
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 633,
+      "clause": "4.1.1~4.1.2",
+      "contentSeqs": [
+        "1077087",
+        "1077094",
+        "1077099"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142020-2016-06-30.json",
+      "responseSha256": "64d2577390ab44a11d2a426f039e8c5a9ecda308ede5c3afb227f69135f44957",
+      "responseBytes": 339083,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142020-revisions.json",
+      "revisionInfoSha256": "57b4a5f0c1e0e7fd2dbb0f6a85bb2e97f7c33772728958a89af9cb6bc3a91d09",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 20",
+        "ymd": "2016-06-30"
+      },
+      "result": "응력블록 계수와 고강도 철근의 인장지배 한계.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 31 10",
+      "numbers": [
+        20
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 642,
+      "clause": "4.1.2.2",
+      "contentSeqs": [
+        "1080307",
+        "1080310"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/143110-2016-06-30.json",
+      "responseSha256": "aff12a24899f637e513b0cf7bc2631792e3b2cb28fbe84f388f5006656d8aaf9",
+      "responseBytes": 5242157,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/143110-revisions.json",
+      "revisionInfoSha256": "432cc61a29c962761c49a1a410bcf5b578456e56252c054440e1f3bd14cc2944",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 31 10",
+        "ymd": "2016-06-30"
+      },
+      "result": "리벳 구멍을 제외한 순단면 개념 비교.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    }
+  ],
+  "limits": [
+    "문제에 명시된 2012·2014·2015년 구판 전체 감수 전이다. 2016년 KDS는 후속 비교 자료로 사용했다."
+  ]
+}

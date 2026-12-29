@@ -1,5 +1,19 @@
 # 앱 전용 콘텐츠
 
+## 2017년 일반토목 80문항 (2026-12-29)
+
+앱 `mobile-f48669d2d0f1b052ea79`에 2017년 정기시험 국가직 나책형과 지방직 B책형의 응용역학개론·토목설계를 각 20문항씩 추가했다. 80문항 모두 채점하며 선지별 자체 해설 320개와 문항 이미지 80개(2,356,054 B)를 수록했다. 전체 6,673문항(공식 6,637개와 예제 36개), 이미지 771개(13,438,252 B)다. 기존 6,593문항의 ID와 채점 원장은 유지했다. 2017~2026년 일반토목 정기시험 전문문항은 799/800개 수록, 798개 채점이다. 2018년 지방직 토목설계 8번은 공식 정답 없음으로 계속 채점에서 제외한다.
+
+[국가직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3177)은 4월 8일 시행·4월 21일 공고, [지방직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3209)은 6월 17일 시행·6월 30일 공고다. 공식 문제지 12쪽에서 선지까지 포함한 문항별 원문을 무손실로 잘라 확대할 수 있게 했다. 검색용 문구는 요약이다. 국가직은 과목명과 같은 줄의 나책형, 지방직은 두 행 중 위쪽 B책형 정답을 적용했고 마·D책형 정답을 넣으면 검증이 실패함을 확인했다. 추가선발은 이번 범위에서 제외했다.
+
+지방직 응용역학 14번은 공식 답 ④의 비 12가 무응력 경계이고 이를 넘어야 압축이 됨을 해설에 명시했다. 국가직 토목설계 10번은 공식 답과 대응하는 옥외 간이계수 2를 상세 크리프 계산과 구분했다. 토목설계는 2016년 KDS 25개 항목을 비교 자료로 기록했다. 문제에서 인용한 2012·2014·2015년판 전체 감수는 남아 있다.
+
+검토 원장은 `mobile/content/reviews/civil-{national,local}-2017-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2018/standards/`, `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 기본 대상은 2017~2021년 원장 20개, 문항 399개, 이미지 332개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
+
+원본·정답·픽셀 재현, 앱 콘텐츠 검사, 웹 고정 4,291개, JS 구문 112개, Node 150개, Python 433개, Flutter 172개와 정적 분석을 확인했다. 360 폭 원문 확대와 80건 채점·복원·즐겨찾기·이어 풀기를 검사했다. 전문감수·현행 기준 전체 검토·실기기 확인은 남아 있다. 웹·APK/AAB·Play·후원 변경은 없다.
+
+다음은 공인중개사 2024년 중개사법 33번과 2026년 제37회 2차 2교시 24번의 보류 근거 재검토다. 이어서 2021년 국가직 응용역학 7번의 한계평형 조건을 재검토한다. 새 근거 확인 전까지 세 문항은 보류한다.
+
 ## 2018년 일반토목 80문항 (2026-12-29)
 
 앱 `mobile-1163bc5a9d05ed40c756`에 2018년 국가직 가책형과 지방직 B책형의 응용역학개론·토목설계를 각 20문항씩 추가했다. 80문항 중 79문항을 채점하고 지방직 토목설계 8번은 공식 ‘정답 없음’으로 채점에서 제외한다. 선지 해설 320개와 문항 이미지 80개(2,539,800 B)를 수록했다. 전체 6,593문항(공식 6,557개와 예제 36개), 일반토목 전문문항 719개, 이미지 691개(11,082,198 B)다. 기존 6,513문항의 ID와 채점 원장은 유지했다.
@@ -8,7 +22,7 @@
 
 HWP 4개가 보호 문서여서 공식 PDF 12쪽을 대조하고 문제와 선지를 함께 무손실로 잘라 확대할 수 있게 했다. 앱은 문항 이미지를 한 번 표시하고 선택 버튼에는 번호만 표시한다. 검색용 문구와 선지 요약은 원문의 전체 텍스트 전사가 아니다. 토목설계는 2016년 KDS 25개 검토 항목을 기록했다. 병기된 과거 기준의 모든 판본을 감수하지 않았다.
 
-검토 원장은 `mobile/content/reviews/civil-{national,local}-2018-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2018/standards/`, `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 기본 대상은 2018~2021년 원장 16개, 문항 319개, 이미지 252개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
+검토 원장은 `mobile/content/reviews/civil-{national,local}-2018-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2018/standards/`, `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 당시 기본 대상은 2018~2021년 원장 16개, 문항 319개, 이미지 252개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
 
 원본·정답·픽셀 재현, 앱 콘텐츠 검사, 웹 고정 4,291개, JS 구문 112개, Node 150개, Python 430개, Flutter 170개와 정적 분석을 확인했다. 360 폭에서 원본 이미지 확대, 79건 채점·복원과 1건 채점 제외를 검사했다. 전문감수·현행 기준 전체 검토·실기기 확인은 남아 있다. 웹·APK/AAB·Play·후원 변경은 없다.
 

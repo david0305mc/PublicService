@@ -1,0 +1,1242 @@
+{
+  "schemaVersion": 1,
+  "id": "local-2017-civil",
+  "subjectId": "civil",
+  "subjectName": "토목설계",
+  "year": 2017,
+  "examType": "local",
+  "booklet": "B",
+  "examDate": "2017-06-17",
+  "answerPublished": "2017-06-30",
+  "format": "pdf",
+  "sourceFile": "data/originals/archives/33599488b739aa0cf5295d0119f9eef1ebf53dfe7900f335c560c055a291e558/87dd3ade5e0326288b6244b7ebd82049de267e71af383ccefd95918975c2e163.pdf",
+  "sourceSha256": "87dd3ade5e0326288b6244b7ebd82049de267e71af383ccefd95918975c2e163",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3206",
+  "answerFile": "public/exams/local-2017-answers.pdf",
+  "answerSha256": "d038864f475ad6373eab13af60c23ccfa2343b149a4d450f1f363ef09e28eccf",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3209",
+  "answerPage": 3,
+  "answers": [
+    3,
+    3,
+    1,
+    2,
+    4,
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    1,
+    2,
+    4,
+    1,
+    4,
+    2,
+    3,
+    2,
+    4
+  ],
+  "checkedAt": "2026-12-29",
+  "review": "공식 PDF의 문제·선지와 해당 책형의 최종정답을 대조했다. 앱에는 문항 전체를 무손실 이미지로 표시한다. 색인 문구는 검색용 요약이며 원문과 구분한다. 해설은 자체 검산이며 전문감수 및 현행 기준 전체 검토 전이다.",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pending": [],
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "교량 · 한계상태",
+      "indexPrompt": "통계적으로 중요한 하중조합에서 강도와 안정성을 확보하는 한계상태",
+      "indexOptions": [
+        "사용",
+        "피로와 파단",
+        "극한",
+        "극단상황"
+      ],
+      "formula": "극한한계상태는 강도와 안정성을 검토한다",
+      "summary": "설계수명 중 예상하는 중요한 하중조합에서 국부 및 전체 강도와 안정성을 확보하는 것은 극한한계상태다.",
+      "choiceNotes": [
+        "정상적인 사용 중 변형과 균열 등을 다룬다.",
+        "반복하중과 파단을 다룬다.",
+        "문제의 강도 및 안정성 조건에 해당한다.",
+        "지진이나 충돌 같은 예외적 사건과 구분한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 24 10 11 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2010%2011%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "극한한계상태",
+          "scope": "설계수명 중 중요한 하중조합의 국부 및 전체 강도와 안정성."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "철근콘크리트 탄성해석 · 비균열 환산단면",
+      "indexPrompt": "휨균열 단철근 직사각형보 인장철근의 응력",
+      "indexOptions": [
+        "100",
+        "120",
+        "140",
+        "160"
+      ],
+      "formula": "fs=(Es/Ec)fc(d−c)/c",
+      "summary": "탄성계수비는 210/30=7이다. 선형 변형률 분포에서 철근과 압축연단의 변형률 크기 비는 300/150=2다. 7×10×2=140 MPa이다.",
+      "choiceNotes": [
+        "탄성계수비와 거리비가 모두 필요하다.",
+        "탄성계수비는 7이다.",
+        "압축연단 응력의 14배이다.",
+        "중립축부터 철근까지 300 mm다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "철근콘크리트 · 중립축",
+      "indexPrompt": "T형보를 직사각형으로 해석할 수 있는 최대 철근량",
+      "indexOptions": [
+        "3400",
+        "1700",
+        "340",
+        "170"
+      ],
+      "formula": "As=0.85fck btf/fy",
+      "summary": "압축블록이 플랜지 아래면에 닿는 경계에서 a=100 mm다. 0.85×20×800×100/400=3,400 mm²이다.",
+      "choiceNotes": [
+        "전체 플랜지 폭을 반영했다.",
+        "폭을 반으로 줄이지 않는다.",
+        "플랜지 두께는 100 mm이다.",
+        "철근 항복강도는 400 MPa이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1~4.1.2",
+          "scope": "변형률 분포와 철근 항복 상한, 균형변형률."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "강구조 · 필릿용접",
+      "indexPrompt": "양쪽 필릿용접부의 전단응력",
+      "indexOptions": [
+        "250",
+        "300",
+        "325",
+        "350"
+      ],
+      "formula": "τ=P/(2×0.7sℓ)",
+      "summary": "용접기호의 길이 250 mm와 다리길이 10 mm를 쓴다. 목두께를 7 mm로 근사하면 두 줄의 면적은 3,500 mm²이다. 1,050,000/3,500=300 MPa이다.",
+      "choiceNotes": [
+        "겹침 길이 300과 용접 길이를 구별한다.",
+        "두 용접선을 모두 포함했다.",
+        "판 두께는 목두께가 아니다.",
+        "전단면적은 3,500 mm²이다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "철근콘크리트 · 최소 휨철근량",
+      "indexPrompt": "정모멘트 보의 최소 인장철근량에 대한 틀린 설명",
+      "indexOptions": [
+        "소요량의 4/3 예외",
+        "두 식 중 큰 값",
+        "균열 후 급파괴 방지",
+        "철근 항복과 콘크리트 극한 동시 도달"
+      ],
+      "formula": "최소철근량은 균열 뒤 급격한 파괴를 막는다",
+      "summary": "④의 동시 도달 조건은 균형변형률의 정의다. 최소철근은 균열 후 철근이 인장력을 이어받을 수 있도록 둔다.",
+      "choiceNotes": [
+        "모든 단면에서 소요량보다 1/3 이상 더 배치하는 예외다.",
+        "두 하한 중 큰 값을 적용한다.",
+        "최소철근량의 취지에 맞는다.",
+        "균형철근량과 혼동했다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.2.2",
+          "scope": "최소철근량과 1/3 추가배근 예외."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "철근콘크리트 · 환산단면",
+      "indexPrompt": "탄성 범위의 중심축하중 단주 콘크리트 응력",
+      "indexOptions": [
+        "10",
+        "12",
+        "15",
+        "18"
+      ],
+      "formula": "σc=σs Ec/Es",
+      "summary": "부착된 철근과 콘크리트는 축변형률이 같다. 탄성계수비는 200/25=8이므로 콘크리트 응력은 120/8=15 MPa이다.",
+      "choiceNotes": [
+        "면적비로 응력을 나누지 않는다.",
+        "탄성계수비는 10이 아니다.",
+        "두 재료의 변형률이 같다.",
+        "탄성거동이라 강도비를 적용하지 않는다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "철근콘크리트 · 균형변형률",
+      "indexPrompt": "균형단면의 압축연단에서 중립축까지 거리",
+      "indexOptions": [
+        "200",
+        "250",
+        "300",
+        "350"
+      ],
+      "formula": "c=dεcu/(εcu+εy)",
+      "summary": "철근 항복변형률은 300/200,000=0.0015이다. 콘크리트 극한변형률 0.003을 적용하면 c=450×0.003/0.0045=300 mm이다.",
+      "choiceNotes": [
+        "중립축은 깊이의 절반보다 아래다.",
+        "항복변형률을 0.0015로 쓴다.",
+        "유효깊이의 2/3이다.",
+        "인장측 거리는 150 mm이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1~4.1.2",
+          "scope": "변형률 분포와 철근 항복 상한, 균형변형률."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "철근콘크리트 · 강도설계 가정",
+      "indexPrompt": "휨과 압축 설계가정 중 잘못된 설명",
+      "indexOptions": [
+        "극한변형률 0.003",
+        "항복 뒤 극한강도까지 증가",
+        "깊은보와 스트럿 타이",
+        "여러 압축응력 분포"
+      ],
+      "formula": "설계용 철근 응력은 항복강도로 제한한다",
+      "summary": "해당 설계가정에서는 항복 전 Esεs, 항복 이후 fy를 쓴다. 실제 재료의 변형경화를 설계식에 포함해 극한강도까지 증가시킨다는 설명은 틀리다.",
+      "choiceNotes": [
+        "압축연단 극한변형률 가정이다.",
+        "항복강도를 상한으로 둔다.",
+        "깊은보는 비선형 분포 또는 스트럿 타이 모델을 검토한다.",
+        "실험과 일치하는 응력분포를 사용할 수 있다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.1~4.1.2",
+          "scope": "변형률 분포와 철근 항복 상한, 균형변형률."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "철근콘크리트 · 장주효과",
+      "indexPrompt": "비횡구속 원형 기둥에서 세장효과를 무시할 수 있는 최대 높이",
+      "indexOptions": [
+        "2.2",
+        "2.5",
+        "3.6",
+        "4.5"
+      ],
+      "formula": "kℓ/r≤22",
+      "summary": "원형 회전반지름은 600/4=150 mm이다. 1.5ℓ/150≤22를 풀면 ℓ≤2,200 mm이다.",
+      "choiceNotes": [
+        "한계 높이 2.2 m다.",
+        "세장비 25로 초과한다.",
+        "직경을 회전반지름으로 쓰지 않는다.",
+        "유효길이계수가 1보다 크다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 20 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.4.1",
+          "scope": "비횡구속 세장비와 원형단면 회전반지름."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "철근콘크리트 · 전단설계",
+      "indexPrompt": "단순보 위험단면에서 전단철근의 설계전단력",
+      "indexOptions": [
+        "114",
+        "135",
+        "152",
+        "186"
+      ],
+      "formula": "φVs=Vu−φVc",
+      "summary": "위험단면은 지점에서 0.6 m이다. Vu=60(5−0.6)=264 kN이고 Vc=5×400×600/6=200 kN이다. 264−0.75×200=114 kN이다.",
+      "choiceNotes": [
+        "감소계수를 적용한 기여량이다.",
+        "위험단면 거리를 반영한다.",
+        "감소 전 공칭강도다.",
+        "콘크리트의 설계분담은 150 kN이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1 및 4.2",
+          "scope": "전단 위험단면과 콘크리트 전단강도."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "프리스트레스트콘크리트 · 손실",
+      "indexPrompt": "유효프리스트레스 손실 원인의 조합",
+      "indexOptions": [
+        "ㄱ ㄴ ㄹ",
+        "ㄱ ㄷ ㄹ ㅁ",
+        "ㄱ ㄴ ㄷ ㅁ",
+        "ㄴ ㄷ ㄹ ㅁ"
+      ],
+      "formula": "정착 활동·수축·마찰·릴랙세이션",
+      "summary": "정착장치 활동, 건조수축, 덕트 마찰과 긴장재 릴랙세이션은 모두 손실 원인이다. 공칭압축강도 자체는 손실 현상이 아니다.",
+      "choiceNotes": [
+        "마찰과 릴랙세이션이 빠졌다.",
+        "건조수축을 빠뜨렸다.",
+        "ㄹ을 제외한 네 항목이다.",
+        "정착장치 활동도 포함한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 60 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2060%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.3",
+          "scope": "유효프리스트레스 손실 항목."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "강구조 · 엇모배치 순단면",
+      "indexPrompt": "엇모배치 볼트판의 ABFGHIJ 파괴 경로 피치 범위",
+      "indexOptions": [
+        "30≤p<40",
+        "40≤p<50",
+        "70≤p<80",
+        "80≤p<100"
+      ],
+      "formula": "bn=b−nd+Σp²/(4g)",
+      "summary": "사선 다섯 구멍 경로의 순폭은 240−5×20+4p²/(4×40)=140+p²/40이다. 세 구멍 직선 경로의 180보다 작으려면 p<40 mm이다. 제시 구간 중 ①이 해당한다.",
+      "choiceNotes": [
+        "사선 순폭이 직선 순폭보다 작다.",
+        "40에서 두 순폭이 같아진다.",
+        "피치가 커지면 사선 보정량이 커진다.",
+        "직선 경로가 더 불리하다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 31 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.2.2",
+          "scope": "엇모배치 피치와 게이지 보정."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "강구조 · 강도저항계수",
+      "indexPrompt": "하중저항계수설계법 강도저항계수 중 틀린 값",
+      "indexOptions": [
+        "총단면 항복 0.90",
+        "유효순단면 파단 0.85",
+        "중심압축 0.90",
+        "비틀림 없는 휨 0.90"
+      ],
+      "formula": "인장재의 총단면 항복과 유효순단면 파단을 구분",
+      "summary": "문제에서 지정한 강구조 설계법에서 유효순단면 파단에는 0.75를 사용한다. 0.85라고 한 ②가 공식 정답이다.",
+      "choiceNotes": [
+        "총단면 항복은 0.90이다.",
+        "항복보다 낮은 파단계수 0.75를 적용한다.",
+        "해당 압축부재의 계수다.",
+        "해당 휨부재의 계수다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 31 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.3",
+          "scope": "총단면 항복과 유효순단면 파단의 구분만 대조. 2014년판 전체 대조 전."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "사용성 · 추가 장기처짐",
+      "indexPrompt": "지속하중 5년 이상의 추가 장기처짐",
+      "indexOptions": [
+        "2.5",
+        "5.0",
+        "7.5",
+        "10.0"
+      ],
+      "formula": "δ추가=ξδ즉시/(1+50ρ′)",
+      "summary": "5년 이상에서 ξ=2이고 ρ′=0.02이다. 추가계수는 2/(1+1)=1이다. 즉시처짐 10 mm에 1을 곱한다.",
+      "choiceNotes": [
+        "시간계수를 두 번 나누지 않는다.",
+        "분자에 2를 적용한다.",
+        "시간계수는 1.5가 아니다.",
+        "총처짐 20 mm 중 추가분은 10 mm이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 30 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "식 (4.2-4)",
+          "scope": "5년 이상 장기처짐의 추가분."
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "프리스트레스트콘크리트 · 균열등급",
+      "indexPrompt": "PSC 휨부재 비균열등급의 인장연단응력",
+      "indexOptions": [
+        "0.63√fck 이하",
+        "0.63√fck 초과 1.0√fck 이하",
+        "1.0√fck 초과",
+        "1.15√fck 초과"
+      ],
+      "formula": "ft≤0.63√fck",
+      "summary": "사용하중을 받는 미리 압축된 인장구역의 연단응력을 비교한다. 0.63√fck와 같을 때까지 비균열등급이다.",
+      "choiceNotes": [
+        "상한을 포함한다.",
+        "부분균열등급 구간이다.",
+        "완전균열등급에 해당한다.",
+        "비균열 상한을 초과한다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 60 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2060%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1.2",
+          "scope": "비균열등급 한계."
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "철근콘크리트 · 전단설계",
+      "indexPrompt": "전단철근의 배치와 간격에 관한 잘못된 설명",
+      "indexOptions": [
+        "최소 전단철근 역할",
+        "일반 간격 제한",
+        "고전단에서 절반",
+        "지간 중앙 방향 45°선에 수직 교차"
+      ],
+      "formula": "경사스터럽은 반력점 방향의 45°선과 교차",
+      "summary": "중간 높이에서 반력점 쪽으로 그은 45°선과 한 번 이상 교차하도록 배치한다. ④는 지간 중앙 쪽이라 했고 수직 교차까지 요구했다.",
+      "choiceNotes": [
+        "균열 확대를 억제한다.",
+        "해당 조건에서 d/2와 600 mm를 모두 지킨다.",
+        "문턱값 초과 시 최대 간격을 절반으로 줄인다.",
+        "선의 방향과 교차 조건이 잘못됐다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 22 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.3.2",
+          "scope": "경사스터럽의 반력점 방향 교차 조건 및 간격."
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "확대기초 · 중심압축 지지력",
+      "indexPrompt": "기초판 자중을 포함하는 정사각형 확대기초 한 변 최소길이",
+      "indexOptions": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "formula": "q=(D+L)/ℓ²+γct",
+      "summary": "기초판 자중은 면적당 24×0.5=12 kN/m²이다. 5,700/ℓ²≤240−12에서 ℓ²≥25 m²이다.",
+      "choiceNotes": [
+        "지반반력이 허용치를 넘는다.",
+        "5 m에서 정확히 240 kN/m²이다.",
+        "조건은 충족하지만 최소가 아니다.",
+        "허용지지력 검토에는 제시된 사용하중을 쓴다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 70 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2070%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.2 기초판",
+          "scope": "기초판 면적 결정과 허용지지력."
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "철근콘크리트 · 연속보 근사해법",
+      "indexPrompt": "연속보 근사해법 적용조건 중 틀린 설명",
+      "indexOptions": [
+        "활하중 3배 이내",
+        "일정 단면과 2경간 이상",
+        "인접 경간 차이 30% 이하",
+        "등분포하중"
+      ],
+      "formula": "인접 경간 차이≤짧은 경간의 20%",
+      "summary": "경간의 불균등을 제한하는 값은 짧은 경간의 20%이다. 30%까지 허용한 ③은 기준을 벗어난다.",
+      "choiceNotes": [
+        "활하중은 고정하중의 세 배 이하다.",
+        "단면이 일정하고 두 경간 이상이어야 한다.",
+        "한도가 20%다.",
+        "등분포하중 조건이 필요하다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 10 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "근사해법",
+          "scope": "짧은 경간의 20% 이내 등 적용 요건."
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "프리스트레스트콘크리트 · 편심",
+      "indexPrompt": "편심 긴장재가 있는 PSC 단순보 중앙 하연응력",
+      "indexOptions": [
+        "20.5 인장",
+        "21.5 압축",
+        "22.5 인장",
+        "23.5 압축"
+      ],
+      "formula": "σ하=P/A+Pe/Z−M/Z",
+      "summary": "A=0.48 m², Z=0.08 m³이고 외력모멘트는 1,000 kN·m이다. 축압축 10 MPa와 편심압축 24 MPa에서 휨인장 12.5 MPa를 빼면 압축 21.5 MPa이다.",
+      "choiceNotes": [
+        "긴장재가 하연을 압축한다.",
+        "10+24−12.5의 결과다.",
+        "응력 부호가 반대다.",
+        "경간 중앙 모멘트는 wL²/8이다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "철근 정착 · 인장 겹침이음",
+      "indexPrompt": "철근 정착 및 이음에 대한 옳은 설명",
+      "indexOptions": [
+        "압축 갈고리 유효",
+        "세 가닥 다발 33% 증가",
+        "기본 정착길이 0.25식",
+        "D35 초과 철근끼리 인장 겹침 불가"
+      ],
+      "formula": "인장부 D35 초과 철근끼리의 겹침 제한",
+      "summary": "압축부의 이종 지름 예외와 구분한다. 문제의 D35 초과 철근끼리 인장부 겹침이음을 할 수 없다는 ④가 맞다.",
+      "choiceNotes": [
+        "압축 정착에서 갈고리 효과를 인정하지 않는다.",
+        "세 가닥은 20%, 네 가닥은 33%다.",
+        "기본길이 산정과 보정 후 최소 300 mm 적용을 구별한다.",
+        "인장부의 대구경 철근 제한이다."
+      ],
+      "references": [
+        {
+          "title": "KDS 14 20 52 : 2016 후속 기준 비교",
+          "url": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2052%3A2016-06-30",
+          "revisionDate": "2016-06-30",
+          "clause": "4.1과 4.5",
+          "scope": "갈고리, 다발 및 대구경 철근 겹침 제한과 예외."
+        }
+      ]
+    }
+  ],
+  "pdfRenderScale": 3.3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        35,
+        322,
+        975,
+        953
+      ],
+      "pixelSha256": "d353b1f62d349c62643d678d7b0024f32532f4ee080159ae3326ab7704aa8f0a"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        35,
+        1044,
+        975,
+        1707
+      ],
+      "pixelSha256": "c0a7cf98addf275cf0b8626cccfa85ffbf5458092c5b2b07acafa302e4655561"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        35,
+        1797,
+        975,
+        2702
+      ],
+      "pixelSha256": "1ba5ee6101b0db320ef56406bd6c1c1dccab1768635f2191ae5cd029d3b163c7"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        990,
+        134,
+        1928,
+        893
+      ],
+      "pixelSha256": "063b6d4882420bcfb0e3c61377979a82fb9fdb7309458aa3f53cd1e85638da0e"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        990,
+        981,
+        1928,
+        1898
+      ],
+      "pixelSha256": "b88c366ad4a4b8fe0100c9506bc3545c917201286790735bc153e7404fdcfc2f"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        990,
+        1987,
+        1928,
+        2708
+      ],
+      "pixelSha256": "74c80b63f2a0bffd80948c9f16f73c1e8bde65e0fc710df5db601c68cb46c42e"
+    },
+    {
+      "number": 7,
+      "page": 2,
+      "pixels": [
+        35,
+        134,
+        975,
+        612
+      ],
+      "pixelSha256": "bfc130dacbd77d5ec96eb6ddb12fcdf92169f1fa84a5e1864c4f4c806c80754f"
+    },
+    {
+      "number": 8,
+      "page": 2,
+      "pixels": [
+        35,
+        673,
+        975,
+        1421
+      ],
+      "pixelSha256": "e41b80e1d71eb3c9541293f2c66b57173b463964c32c1e4f65009bb378926475"
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        35,
+        1483,
+        975,
+        1853
+      ],
+      "pixelSha256": "432e20b5bc13ac9c94dfeb4dab2770aaa91858ca3713eb0582d97be691033776"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        35,
+        1914,
+        975,
+        2697
+      ],
+      "pixelSha256": "4998f5b65740a4993d7ac68f6dda29d09c33c3ee3eca82a340751674998c3c2b"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        990,
+        134,
+        1928,
+        764
+      ],
+      "pixelSha256": "9e7dd94d7d072c6881ce319fa86cc571c14a4f496703f2d3c8753958f69f46cf"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        990,
+        823,
+        1928,
+        1653
+      ],
+      "pixelSha256": "a57fb514006c2dc1d66c8816db1836c90bcc860ef5400a84741086c6ba2d7af1"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        990,
+        1713,
+        1928,
+        2271
+      ],
+      "pixelSha256": "0aab694464a748b865f46cf98239d61fb01de3543626f82337b13adc98e4ba0b"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        990,
+        2333,
+        1928,
+        2703
+      ],
+      "pixelSha256": "4daae735322a42a39608bc318a5d6dd3cbaea752eb55617e0e1a648d98b9ad05"
+    },
+    {
+      "number": 15,
+      "page": 3,
+      "pixels": [
+        35,
+        134,
+        975,
+        683
+      ],
+      "pixelSha256": "d847f8882164129419c48d6f8e3c4f9601cbe198f443efb79a4daf6f7f1b4f52"
+    },
+    {
+      "number": 16,
+      "page": 3,
+      "pixels": [
+        35,
+        765,
+        975,
+        1678
+      ],
+      "pixelSha256": "1fc048e8846f3cc056ce4eee09afd14ee274a7cc45b49d2f58396b6fa44fae03"
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        35,
+        1761,
+        975,
+        2705
+      ],
+      "pixelSha256": "56924f4eb7a167d6ffec69bf81547ad092959144e564fb57db3c294a3aa810fc"
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        990,
+        134,
+        1928,
+        578
+      ],
+      "pixelSha256": "0d2304e8f799e614d34666c054d0eb2944eea6d93926ef0b58fea4b0068cc738"
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        990,
+        664,
+        1928,
+        1580
+      ],
+      "pixelSha256": "18ca7ac2fec6eac4d312dcb5cc1656a763f7c931f05cf6767aade2a9c4fd32fe"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        990,
+        1666,
+        1928,
+        2369
+      ],
+      "pixelSha256": "a32ad22f9c4f78c75ab6d6640d787f2af996817357f2a3e8c5b7350b0228b2f9"
+    }
+  ],
+  "standardClauseChecks": [
+    {
+      "code": "KDS 24 10 11",
+      "numbers": [
+        1
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 652,
+      "clause": "극한한계상태",
+      "contentSeqs": [
+        "1118963",
+        "1118964"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2024%2010%2011%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/241011-2016-06-30.json",
+      "responseSha256": "5b20613cf48b47fa8cc2afffca0ea2d019d0dc276c94b618c387de5495f0d112",
+      "responseBytes": 1324638,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/241011-revisions.json",
+      "revisionInfoSha256": "f3e3ab2e2749698acbe7e6396ab3b5322e6108ccc6cfb9dedfd32add07120630",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 24 10 11",
+        "ymd": "2016-06-30"
+      },
+      "result": "설계수명 중 중요한 하중조합의 국부 및 전체 강도와 안정성.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 20",
+      "numbers": [
+        3,
+        7,
+        8
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 633,
+      "clause": "4.1.1~4.1.2",
+      "contentSeqs": [
+        "1077086",
+        "1077087",
+        "1077088",
+        "1077090",
+        "1077092",
+        "1077097"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142020-2016-06-30.json",
+      "responseSha256": "64d2577390ab44a11d2a426f039e8c5a9ecda308ede5c3afb227f69135f44957",
+      "responseBytes": 339083,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142020-revisions.json",
+      "revisionInfoSha256": "57b4a5f0c1e0e7fd2dbb0f6a85bb2e97f7c33772728958a89af9cb6bc3a91d09",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 20",
+        "ymd": "2016-06-30"
+      },
+      "result": "변형률 분포와 철근 항복 상한, 균형변형률.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 20",
+      "numbers": [
+        5
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 633,
+      "clause": "4.2.2",
+      "contentSeqs": [
+        "1077115",
+        "1077116",
+        "1077118"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142020-2016-06-30.json",
+      "responseSha256": "64d2577390ab44a11d2a426f039e8c5a9ecda308ede5c3afb227f69135f44957",
+      "responseBytes": 339083,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142020-revisions.json",
+      "revisionInfoSha256": "57b4a5f0c1e0e7fd2dbb0f6a85bb2e97f7c33772728958a89af9cb6bc3a91d09",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 20",
+        "ymd": "2016-06-30"
+      },
+      "result": "최소철근량과 1/3 추가배근 예외.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 20",
+      "numbers": [
+        9
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 633,
+      "clause": "4.4.1",
+      "contentSeqs": [
+        "1077152",
+        "1077153",
+        "1077161"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2020%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142020-2016-06-30.json",
+      "responseSha256": "64d2577390ab44a11d2a426f039e8c5a9ecda308ede5c3afb227f69135f44957",
+      "responseBytes": 339083,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142020-revisions.json",
+      "revisionInfoSha256": "57b4a5f0c1e0e7fd2dbb0f6a85bb2e97f7c33772728958a89af9cb6bc3a91d09",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 20",
+        "ymd": "2016-06-30"
+      },
+      "result": "비횡구속 세장비와 원형단면 회전반지름.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        10
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.1 및 4.2",
+      "contentSeqs": [
+        "1077361",
+        "1077368"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "전단 위험단면과 콘크리트 전단강도.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 60",
+      "numbers": [
+        11
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 5,
+      "clause": "4.3",
+      "contentSeqs": [
+        "1073137",
+        "1073138",
+        "1073139",
+        "1073140",
+        "1073141",
+        "1073142",
+        "1073143"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2060%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/142060-2016-06-30.json",
+      "responseSha256": "cca06db464dc9eba213f43c3cf360f44de8e7338377d2675220a8bf8dbfef4d7",
+      "responseBytes": 246110,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/142060-revisions.json",
+      "revisionInfoSha256": "4a71cc5aa7f59cd1e456812a4f119e22d30458077a9145791594afd5b0a98efc",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 60",
+        "ymd": "2016-06-30"
+      },
+      "result": "유효프리스트레스 손실 항목.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 31 10",
+      "numbers": [
+        12
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 642,
+      "clause": "4.1.2.2",
+      "contentSeqs": [
+        "1080313",
+        "1080314"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/143110-2016-06-30.json",
+      "responseSha256": "aff12a24899f637e513b0cf7bc2631792e3b2cb28fbe84f388f5006656d8aaf9",
+      "responseBytes": 5242157,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/143110-revisions.json",
+      "revisionInfoSha256": "432cc61a29c962761c49a1a410bcf5b578456e56252c054440e1f3bd14cc2944",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 31 10",
+        "ymd": "2016-06-30"
+      },
+      "result": "엇모배치 피치와 게이지 보정.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 31 10",
+      "numbers": [
+        13
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 642,
+      "clause": "4.1.3",
+      "contentSeqs": [
+        "1080328",
+        "1080330",
+        "1080336"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2031%2010%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/143110-2016-06-30.json",
+      "responseSha256": "aff12a24899f637e513b0cf7bc2631792e3b2cb28fbe84f388f5006656d8aaf9",
+      "responseBytes": 5242157,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/143110-revisions.json",
+      "revisionInfoSha256": "432cc61a29c962761c49a1a410bcf5b578456e56252c054440e1f3bd14cc2944",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 31 10",
+        "ymd": "2016-06-30"
+      },
+      "result": "총단면 항복과 유효순단면 파단의 구분만 대조. 2014년판 전체 대조 전.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 30",
+      "numbers": [
+        14
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 635,
+      "clause": "식 (4.2-4)",
+      "contentSeqs": [
+        "1077748",
+        "1077749",
+        "1077751"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2030%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142030-2016-06-30.json",
+      "responseSha256": "62c2ffee9cb23041996e956df64ca7e974db76c22522537502086ec0d00e205d",
+      "responseBytes": 282692,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142030-revisions.json",
+      "revisionInfoSha256": "b969af3f943cac96faa6071256456db673e0d11c40f6d1e31d0f2bc02f185cd2",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 30",
+        "ymd": "2016-06-30"
+      },
+      "result": "5년 이상 장기처짐의 추가분.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 60",
+      "numbers": [
+        15
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 5,
+      "clause": "4.1.2",
+      "contentSeqs": [
+        "1073107",
+        "1073108"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2060%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/142060-2016-06-30.json",
+      "responseSha256": "cca06db464dc9eba213f43c3cf360f44de8e7338377d2675220a8bf8dbfef4d7",
+      "responseBytes": 246110,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/142060-revisions.json",
+      "revisionInfoSha256": "4a71cc5aa7f59cd1e456812a4f119e22d30458077a9145791594afd5b0a98efc",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 60",
+        "ymd": "2016-06-30"
+      },
+      "result": "비균열등급 한계.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 22",
+      "numbers": [
+        16
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 634,
+      "clause": "4.3.2",
+      "contentSeqs": [
+        "1077416",
+        "1077417",
+        "1077418"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2022%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142022-2016-06-30.json",
+      "responseSha256": "2851580a3531cf39796d74cd780ea315d389030b000aa932d3bab97521837584",
+      "responseBytes": 926113,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142022-revisions.json",
+      "revisionInfoSha256": "4ebb43043dab8283bd661b9a0356b37733cb3eb34304a237df730a774436a20d",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 22",
+        "ymd": "2016-06-30"
+      },
+      "result": "경사스터럽의 반력점 방향 교차 조건 및 간격.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 70",
+      "numbers": [
+        17
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 638,
+      "clause": "4.2 기초판",
+      "contentSeqs": [
+        "1078681"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2070%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2018/standards/142070-2016-06-30.json",
+      "responseSha256": "842dc07b689a9706a2edadffa48df5b59dbdda7a49a9a4d27c97f07a5ac456ad",
+      "responseBytes": 518062,
+      "revisionInfoFile": "data/staging/mobile-civil-2018/standards/142070-revisions.json",
+      "revisionInfoSha256": "eb074c3b6538aa9cfed3d81e23fe83a5639a5cac07b143a9359a4f44dc2cc54b",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 70",
+        "ymd": "2016-06-30"
+      },
+      "result": "기초판 면적 결정과 허용지지력.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 10",
+      "numbers": [
+        18
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 632,
+      "clause": "근사해법",
+      "contentSeqs": [
+        "1076905",
+        "1076906",
+        "1076907",
+        "1076908",
+        "1076909",
+        "1076910"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2010%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142010-2016-06-30.json",
+      "responseSha256": "4bd3fe4ff5f879d357abdf9fcbbd50b9902d080bdbb94a091396cec6bb1bf575",
+      "responseBytes": 177593,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142010-revisions.json",
+      "revisionInfoSha256": "e988d37ba2c584a6f20f06ef330ddb61a84674907ed67f92a48a20b10985881f",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 10",
+        "ymd": "2016-06-30"
+      },
+      "result": "짧은 경간의 20% 이내 등 적용 요건.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    },
+    {
+      "code": "KDS 14 20 52",
+      "numbers": [
+        20
+      ],
+      "revisionDate": "2016-06-30",
+      "documentYear": "2016",
+      "officialDocInfoSeq": 3,
+      "clause": "4.1과 4.5",
+      "contentSeqs": [
+        "2080360",
+        "2080398",
+        "2080410",
+        "2080491",
+        "2080516"
+      ],
+      "viewerUrl": "https://kcsc.re.kr/standardCode/viewer/KDS%2014%2020%2052%3A2016-06-30",
+      "responseFile": "data/staging/mobile-civil-2019/standards/142052-2016-06-30.json",
+      "responseSha256": "00d65ec624774759a33fe2ea82d9af90ff972b7d68286a9780a758f1d436fbfe",
+      "responseBytes": 336823,
+      "revisionInfoFile": "data/staging/mobile-civil-2019/standards/142052-revisions.json",
+      "revisionInfoSha256": "15006cabd12ba7ebe3acfe84ce6fefc613a319bbadb749b8b13ad2c011be12af",
+      "publicReadEndpoint": "https://kcsc.re.kr/api/standardCode/getCodeDetailInfo.do",
+      "request": {
+        "docCode": "KDS 14 20 52",
+        "ymd": "2016-06-30"
+      },
+      "result": "갈고리, 다발 및 대구경 철근 겹침 제한과 예외.",
+      "checkedAt": "2026-12-29",
+      "officialClauseSelfChecked": true,
+      "expertReviewed": false,
+      "currentStandardReviewed": false
+    }
+  ],
+  "limits": [
+    "문제에 명시된 2012·2014·2015년 구판 전체 감수 전이다. 2016년 KDS는 후속 비교 자료로 사용했다."
+  ]
+}

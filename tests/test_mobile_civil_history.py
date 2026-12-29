@@ -275,5 +275,46 @@ class Civil2018Tests(unittest.TestCase):
         self.assertAlmostEqual(horizontal/12000, 37.5)
 
 
+class Civil2017Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.papers = [module.build(path) for path in module.REVIEWS_2017]
+
+    def test_regular_booklets_and_final_keys(self):
+        keys = ['23223442121233434124', '34112143124443331244', '31114213314434212244', '33124332113124142324']
+        for i, (rows, images) in enumerate(self.papers):
+            self.assertEqual(''.join(str(q['answer'] + 1) for q in rows), keys[i])
+            self.assertEqual(len({a['path'] for a in images}), 20)
+            for n, (q, image) in enumerate(zip(rows, images), 1):
+                self.assertEqual(q['booklet'], '나' if i < 2 else 'B')
+                self.assertEqual(q['examDate'], '2017-04-08' if i < 2 else '2017-06-17')
+                self.assertEqual(q['number'], n)
+                self.assertEqual(len(q['choiceNotes']), 4)
+                self.assertFalse(q['verification']['expertReviewed'])
+                self.assertTrue(q['original']['includesChoices'])
+                self.assertEqual(q['original']['sha256'], image['sourceSha256'])
+                self.assertEqual(q['content']['prompt'][0][0]['path'], image['path'])
+                self.assertTrue(image['lossless'])
+
+    def test_second_booklet_keys_rejected(self):
+        for path, other in zip(module.REVIEWS_2017, ['33233412124232431124', '24142113121442334244',
+                                                   '34111212314134312344', '32121333113424442224']):
+            review = module.read(path)
+            review['answers'] = list(map(int, other))
+            with patch.object(module, 'read', return_value=review), self.assertRaises(AssertionError):
+                module.build(path)
+
+    def test_mechanics_and_design_calculations(self):
+        self.assertEqual(1.5*15*16*1000/(400*600), 1.5)
+        self.assertEqual(60*3-20*3**2/2, 90)
+        self.assertEqual(.85*20*300*100/300, 1700)
+        self.assertEqual(round(.65+.2*(.003*(500/(170/.85)-1)-.002)/.003, 3), .817)
+        self.assertEqual(120*(1+2.5*500/200000/.003), 370)
+        self.assertAlmostEqual(199800/(2*(1+(.0055/50)/.001)), 90000)
+        self.assertEqual(10*6**3/(3*100000)*1000, 7.2)
+        self.assertEqual(60*(5-.6)-.75*5*400*600/6000, 114)
+        self.assertEqual((3000+2700)/(240-24*.5), 25)
+
+
 if __name__ == '__main__':
     unittest.main()
