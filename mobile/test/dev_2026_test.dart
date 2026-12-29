@@ -35,7 +35,8 @@ void main() {
       'nursing-8' => ['nursing'],
       'health-9' => ['publichealth'],
       'building-9' => ['construction', 'structure'],
-      'tax-9' || 'customs-9' => ['accounting'],
+      'tax-9' => ['accounting'],
+      'customs-9' => ['accounting', 'customs'],
       'environment-9' => ['chemistry', 'engineering'],
       'electronics-9' => ['electronics'],
       'safety-9' => ['safety', 'disaster'],
@@ -57,7 +58,13 @@ void main() {
       final papers = c.myPapers
           .where((p) => p.year == year && subjects.contains(p.subject))
           .toList();
-      expect(papers, hasLength(subjects.length * exams.length));
+      if (track == 'customs-9') {
+        expect(papers.where((p) => p.subject == 'accounting'), hasLength(2));
+        final customs = papers.singleWhere((p) => p.subject == 'customs');
+        expect(customs.questions.first.id, 'official-2026-national-customs-01');
+      } else {
+        expect(papers, hasLength(subjects.length * exams.length));
+      }
       for (final p in papers) {
         if (track == 'nursing-8') expect(p.coverTitle, '지방직\n8급');
         expect(p.questions, hasLength(20));
@@ -124,6 +131,9 @@ void main() {
         'economicsintro-15',
         'economicsintro-18',
         'economicsintro-19',
+        'customs-11',
+        'customs-13',
+        'customs-17',
         'accounting-06',
         'accounting-09',
         'accounting-20',

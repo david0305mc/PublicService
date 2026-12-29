@@ -108,6 +108,20 @@ class DevPapers(unittest.TestCase):
     def test_nursing_crops_contain_exact_question(self):
         self.check_pdf_crops(dev.NURSING[0])
 
+    def test_customs(self):
+        rows, = self.check_papers(dev.CUSTOMS, (0,), (1, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '14134242243322313334')
+        for n in (11, 13, 17):
+            self.assertIn('ㄹ.', rows[n-1]['prompt'])
+        bad = dev.read(dev.CUSTOMS[0])
+        bad['solutions'][10]['legalEvidence'][1]['observedEffectiveDate'] = '2026-04-05'
+        with self.assertRaisesRegex(ValueError, '관세법령'):
+            dev.validate(bad)
+        bad = dev.read(dev.CUSTOMS[0])
+        bad['solutions'][2]['supplement']['effectiveDate'] = '2026-01-01'
+        with self.assertRaisesRegex(ValueError, '정부조직법'):
+            dev.validate(bad)
+
     def test_election(self):
         rows, = self.check_papers(dev.ELECTION, (0,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '41324422132423134141')

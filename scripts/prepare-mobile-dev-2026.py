@@ -50,7 +50,8 @@ NURSING = ['mobile/content/reviews/nursing-2026-local-nursing.json']
 ECONOMICS = ['mobile/content/reviews/economics-2026-national-economicsintro.json']
 PUBLIC_HEALTH = ['mobile/content/reviews/publichealth-2026-local-publichealth.json']
 ELECTION = ['mobile/content/reviews/election-2026-national-election.json']
-TRACKS = {'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+CUSTOMS = ['mobile/content/reviews/customs-2026-national-customs.json']
+TRACKS = {'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro')
@@ -78,10 +79,28 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
+    if subject == 'customs':
+        versions = {'관세법': '2026-01-01', '관세법 시행령': '2026-04-03',
+                    '관세법 시행규칙': '2026-04-01'}
+        if exam != 'national' or r['answerPage'] != 1:
+            raise ValueError('관세법개론 국가직 정답표 불일치')
+        for item in r['solutions']:
+            if not item.get('legalEvidence') or any(
+                versions.get(law['law']) != law['observedEffectiveDate']
+                for law in item['legalEvidence']
+            ):
+                raise ValueError('관세법령 시행본 불일치')
+            if item['number'] in (3, 13, 14):
+                annex = item['supplement']
+                text = verified(annex['rawFile'], annex['sha256']).read_text(encoding='utf8')
+                if (annex['asOf'] != r['examDate'] or annex['effectiveDate'] != '2026-01-02'
+                        or annex['sourceUrl'] != item['reference']
+                        or '⑨ 관세법 일부를' not in text or '“기획재정부령”을 각각 “재정경제부령”' not in text):
+                    raise ValueError('정부조직법 부칙 불일치')
     if subject == 'election':
         if exam != 'national' or r['answerPage'] != 1:
             raise ValueError('공직선거법 국가직 정답표 불일치')
