@@ -990,6 +990,7 @@ String sourceLabelV2(String source) =>
       'national': '국가직',
       'local': '지방직',
       'national7': '국가직 7급',
+      'psat7': '국가직 7급 1차',
       'local7': '지방직 7급',
       'hann': '한국사능력검정',
       'realtor-stage1': '공인중개사 1차',

@@ -1190,6 +1190,33 @@
         "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
+      },
+      {
+        "id": "verbal",
+        "name": "언어논리",
+        "short": "언어",
+        "icon": "book",
+        "description": "공직적격성평가",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "judgment",
+        "name": "상황판단",
+        "short": "상황",
+        "icon": "book",
+        "description": "공직적격성평가",
+        "tint": "#eaf5ef",
+        "color": "#187767"
+      },
+      {
+        "id": "datainterpretation",
+        "name": "자료해석",
+        "short": "자료",
+        "icon": "book",
+        "description": "공직적격성평가",
+        "tint": "#eaf5ef",
+        "color": "#187767"
       }
     ],
     "tracks": [
@@ -2236,6 +2263,17 @@
           "enveng",
           "envplan",
           "ecology"
+        ]
+      },
+      {
+        "id": "psat7",
+        "grade": "국가직 7급",
+        "name": "1차 PSAT",
+        "source": "psat7",
+        "subjectIds": [
+          "verbal",
+          "judgment",
+          "datainterpretation"
         ]
       }
     ],
@@ -34106,6 +34144,206 @@
         "sourceLabels": [
           "형식 전하"
         ]
+      },
+      {
+        "id": "unit-14ea6ebcdef1",
+        "subjectId": "verbal",
+        "label": "사실 일치와 시대 순서",
+        "sourceLabels": [
+          "사실 일치와 시대 순서"
+        ]
+      },
+      {
+        "id": "unit-7a15eec1a285",
+        "subjectId": "verbal",
+        "label": "사건의 전후 관계",
+        "sourceLabels": [
+          "사건의 전후 관계"
+        ]
+      },
+      {
+        "id": "unit-0904d7456b3c",
+        "subjectId": "verbal",
+        "label": "핵심 논지 파악",
+        "sourceLabels": [
+          "핵심 논지 파악"
+        ]
+      },
+      {
+        "id": "unit-69d9242ba281",
+        "subjectId": "verbal",
+        "label": "관점 간 공통점",
+        "sourceLabels": [
+          "관점 간 공통점"
+        ]
+      },
+      {
+        "id": "unit-0bfb3b6dc780",
+        "subjectId": "verbal",
+        "label": "필요조건의 결합",
+        "sourceLabels": [
+          "필요조건의 결합"
+        ]
+      },
+      {
+        "id": "unit-048dd2e8efa2",
+        "subjectId": "verbal",
+        "label": "정의에 따른 사례 분류",
+        "sourceLabels": [
+          "정의에 따른 사례 분류"
+        ]
+      },
+      {
+        "id": "unit-62de3447e3d3",
+        "subjectId": "verbal",
+        "label": "문맥상 진술 수정",
+        "sourceLabels": [
+          "문맥상 진술 수정"
+        ]
+      },
+      {
+        "id": "unit-0f38e1611846",
+        "subjectId": "verbal",
+        "label": "단어의 의미 변화",
+        "sourceLabels": [
+          "단어의 의미 변화"
+        ]
+      },
+      {
+        "id": "unit-34ae3a9bd799",
+        "subjectId": "verbal",
+        "label": "가설과 비교 자료",
+        "sourceLabels": [
+          "가설과 비교 자료"
+        ]
+      },
+      {
+        "id": "unit-9674ac54159f",
+        "subjectId": "verbal",
+        "label": "신청 조건과 이용 제한",
+        "sourceLabels": [
+          "신청 조건과 이용 제한"
+        ]
+      },
+      {
+        "id": "unit-b096bee2cc84",
+        "subjectId": "verbal",
+        "label": "필요조건과 충분조건",
+        "sourceLabels": [
+          "필요조건과 충분조건"
+        ]
+      },
+      {
+        "id": "unit-a8838d95125d",
+        "subjectId": "verbal",
+        "label": "분류 기준의 독립성",
+        "sourceLabels": [
+          "분류 기준의 독립성"
+        ]
+      },
+      {
+        "id": "unit-99dd2ad2dd6e",
+        "subjectId": "verbal",
+        "label": "논쟁의 전제와 판단 유보",
+        "sourceLabels": [
+          "논쟁의 전제와 판단 유보"
+        ]
+      },
+      {
+        "id": "unit-7c83ec7564dd",
+        "subjectId": "verbal",
+        "label": "변수의 비례 관계",
+        "sourceLabels": [
+          "변수의 비례 관계"
+        ]
+      },
+      {
+        "id": "unit-975ab4d78a32",
+        "subjectId": "verbal",
+        "label": "성분비와 유전자 변이",
+        "sourceLabels": [
+          "성분비와 유전자 변이"
+        ]
+      },
+      {
+        "id": "unit-858a7f8aa891",
+        "subjectId": "verbal",
+        "label": "연역 논증의 보완",
+        "sourceLabels": [
+          "연역 논증의 보완"
+        ]
+      },
+      {
+        "id": "unit-d5a01ff5be78",
+        "subjectId": "verbal",
+        "label": "집합의 포함과 배제",
+        "sourceLabels": [
+          "집합의 포함과 배제"
+        ]
+      },
+      {
+        "id": "unit-539d183eb842",
+        "subjectId": "verbal",
+        "label": "조건명제의 진릿값",
+        "sourceLabels": [
+          "조건명제의 진릿값"
+        ]
+      },
+      {
+        "id": "unit-f94905c8433d",
+        "subjectId": "verbal",
+        "label": "실험의 변수 통제",
+        "sourceLabels": [
+          "실험의 변수 통제"
+        ]
+      },
+      {
+        "id": "unit-2c5bd9d10b2a",
+        "subjectId": "verbal",
+        "label": "제거 실험과 가설 평가",
+        "sourceLabels": [
+          "제거 실험과 가설 평가"
+        ]
+      },
+      {
+        "id": "unit-471d2a3e4d4d",
+        "subjectId": "verbal",
+        "label": "정의와 시간 범위",
+        "sourceLabels": [
+          "정의와 시간 범위"
+        ]
+      },
+      {
+        "id": "unit-7b5b63d5193f",
+        "subjectId": "verbal",
+        "label": "견해 대조와 판단 유보",
+        "sourceLabels": [
+          "견해 대조와 판단 유보"
+        ]
+      },
+      {
+        "id": "unit-a3654ebeceec",
+        "subjectId": "verbal",
+        "label": "절차와 담당 기관",
+        "sourceLabels": [
+          "절차와 담당 기관"
+        ]
+      },
+      {
+        "id": "unit-cdf2541abd10",
+        "subjectId": "verbal",
+        "label": "제시된 규정의 적용",
+        "sourceLabels": [
+          "제시된 규정의 적용"
+        ]
+      },
+      {
+        "id": "unit-5e006d191c78",
+        "subjectId": "verbal",
+        "label": "가상 조문의 해석",
+        "sourceLabels": [
+          "가상 조문의 해석"
+        ]
       }
     ],
     "exams": {
@@ -34341,6 +34579,16 @@
             "questions": 40
           }
         ]
+      },
+      "psat7-choice": {
+        "programId": "civil-service",
+        "optionCount": 5,
+        "questionsPerSubject": 25,
+        "subjectCounts": [
+          3
+        ],
+        "scoreMode": "normalized",
+        "maxPoints": 100
       }
     }
   }
