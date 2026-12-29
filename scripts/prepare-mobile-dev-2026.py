@@ -40,9 +40,12 @@ SAFETY = [f'mobile/content/reviews/safety-2026-{exam}-{subject}.json'
           for exam in ('national', 'local') for subject in SAFETY_SUBJECTS]
 ELECTRONICS = [f'mobile/content/reviews/electronics-2026-{exam}-electronics.json'
                for exam in ('national', 'local')]
-TRACKS = {'electronics': ELECTRONICS, 'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
+CHEMISTRY = [f'mobile/content/reviews/chemistry-2026-{exam}-chemistry.json'
+             for exam in ('national', 'local')]
+TRACKS = {'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+          'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics',)
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry')
 NUMBERS = list(range(1, 21))
 
 
@@ -182,7 +185,61 @@ def chemical_box(xml):
     return dict(type='text', text='\n'.join(lines))
 
 
-def blocks(source, prefix, image, styles, *, native_math=False, chemical=False):
+def chemistry_text(script):
+    """Render the reviewed HWP chemistry notation in plain text, including table cells."""
+    formula = script.replace('`', ' ')
+    formula = re.sub(r'\b(?:rm|it)\b', '', formula)
+    words = set(re.findall(r'\b[a-z]{3,}\b', formula))
+    if words - {'amine', 'ketone', 'over', 'vert', 'log'}:
+        raise ValueError('미검토 화학 명령 ' + script)
+    formula = ''.join(formula.split())
+    special = {
+        'DELTAG^{o}': 'ΔG°',
+        'K_{sp}=10^{-9.8}': 'Ksp = 10^(−9.8)',
+        'm_{l}': 'mₗ', 'pi': 'π',
+        'Pt(s)vertSn^{2+}(aq),Sn^{4+}(aq)DLINEAg^{+}(aq)vertAg(s)':
+            'Pt(s) │ Sn²⁺(aq), Sn⁴⁺(aq) ‖ Ag⁺(aq) │ Ag(s)',
+    }
+    if formula in special:
+        return special[formula]
+    formula = formula.replace('EXARROW', ' ⇌ ').replace('TIMES', ' × ')
+    formula = formula.replace('{1}over{2}', '½').replace('10^{-9.8}', '(10^(−9.8))')
+    formula = formula.replace('{}^', '^').replace('-', '−')
+    sub = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
+    sup = str.maketrans('0123456789+−m', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐ')
+    formula = re.sub(r'_\{(\d+)\}', lambda m: m[1].translate(sub), formula)
+    formula = re.sub(r'\^\{([0-9+−m]+)\}', lambda m: m[1].translate(sup), formula)
+    formula = re.sub(r'(?<=[⁰¹²³⁴⁵⁶⁷⁸⁹])(?=[23][sp])', ' ', formula)
+    if '{' in formula or '}' in formula or re.search('[A-Z]{5}', formula):
+        raise ValueError('미검토 화학 수식 ' + script)
+    return formula
+
+
+def chemistry_box(xml):
+    root = ET.fromstring(xml)
+
+    def cell(c):
+        lines = []
+        for p in c.findall('./{*}subList/{*}p'):
+            parts = []
+            for node in p.iter():
+                if node.tag.endswith('}script'):
+                    parts.append(chemistry_text(node.text))
+                elif node.tag.endswith('}t'):
+                    parts.append(inline_text(node))
+            lines.append(''.join(parts).strip().replace('s-1', 's⁻¹').replace('\t', '  '))
+        return '\n'.join(lines)
+
+    rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if len(rows) == 1:
+        assert len(rows[0]) == 1
+        return dict(type='text', text=rows[0][0])
+    caption = {(2, 4): '동위원소 존재 비율', (4, 3): '초기 농도와 생성 속도'}[len(rows), len(rows[0])]
+    assert all(len(row) == len(rows[0]) and all(row) for row in rows)
+    return dict(type='table', caption=caption, rows=rows)
+
+
+def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False):
     result = []
     for paragraph in source:
         line = []
@@ -191,6 +248,9 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False):
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
             elif t['type'] == 'equation' and native_math:
                 script = t['sourceScript']
+                if chemistry and ' over ' not in script:
+                    line.append(dict(type='text', text=chemistry_text(script), sourceScript=script))
+                    continue
                 if chemical and script.startswith('{bar{M'):
                     assert script in ('{bar{M  _{n}}}', '{bar{M  _{w}}}')
                     line.append(dict(type='text', text='M̄', sourceScript=script))
@@ -213,7 +273,10 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False):
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
                 xml = t['sourceXml']
                 ids = re.findall('binaryItemIDRef="(.*?)"', xml)
-                if ids in (['image10'], ['image11']) and 'BinData/image10.TIF' in image:
+                if chemistry:
+                    assert not ids
+                    line.append(chemistry_box(xml))
+                elif ids in (['image10'], ['image11']) and 'BinData/image10.TIF' in image:
                     alt = '(가) 두 D 래치와 인버터' if ids == ['image10'] else '(나) 클록과 입력 파형'
                     line.append(dict(type='image', path=image['BinData/'+ids[0]+'.TIF'], alt=alt))
                 elif chemical and ids:
@@ -321,7 +384,8 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    flags = dict(native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS)
+    flags = dict(native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 chemistry=r['subjectId'] == 'chemistry')
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),

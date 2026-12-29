@@ -21,9 +21,11 @@ void main() {
     (2026, 'chemical-9'),
     (2026, 'safety-9'),
     (2026, 'electronics-9'),
+    (2026, 'environment-9'),
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
+      'environment-9' => ['chemistry'],
       'electronics-9' => ['electronics'],
       'safety-9' => ['safety', 'disaster'],
       'chemical-9' => ['industrialchemistry', 'chemicalengineering'],
@@ -104,6 +106,10 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final id in [
+        'chemistry-06',
+        'chemistry-09',
+        'chemistry-10',
+        'chemistry-12',
         'electronics-06',
         'computer-10',
         'computer-13',
@@ -114,7 +120,10 @@ void main() {
       ]) {
         final q = bank.byId['official-2026-national-$id']!;
         expect(q.body, contains('paper-choices'));
-        if (id == 'computer-13') expect(q.body, contains('<table'));
+        if (['computer-13', 'chemistry-06', 'chemistry-10'].contains(id)) {
+          expect(q.body, contains('<table'));
+        }
+        if (id == 'chemistry-12') expect(q.body, contains('Sn⁴⁺'));
         if (id == 'computer-18') {
           expect(
             q.body,
@@ -153,6 +162,9 @@ void main() {
       'national-chemicalengineering-18',
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
+      'national-chemistry-19',
+      'local-chemistry-13',
+      'local-chemistry-19',
       'national-electronics-16',
       'national-electronics-09',
       'local-electronics-20',

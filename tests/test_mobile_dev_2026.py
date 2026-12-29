@@ -105,6 +105,29 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_chemistry_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'chemistry')
+        national, local = self.check_papers(dev.CHEMISTRY, (3, 20), (4, 3))
+        self.assertEqual(national[0]['options'][national[0]['answer']], 'CH₂O')
+        self.assertIn('cFe(OH)₂(s)', national[1]['prompt'])
+        isotope = national[5]['content']['prompt'][1][-1]['rows']
+        self.assertEqual(isotope[0][1:], ['ᵐA', 'ᵐ⁺¹A', 'ᵐ⁺²A'])
+        self.assertEqual(int(national[5]['options'][national[5]['answer']]), 30 - 2 * int(isotope[1][-1]))
+        self.assertIn('2p⁵ 3s¹', national[6]['prompt'])
+        self.assertIn('Ag⁺(aq)', national[8]['prompt'])
+        self.assertIn('ln(10^(−9.8))', national[8]['options'][national[8]['answer']])
+        rates = national[9]['content']['prompt'][1][-1]['rows']
+        self.assertEqual(rates[1:], [['0.1', '0.01', '2 × 10⁻⁵'],
+                                    ['0.1', '0.02', '4 × 10⁻⁵'],
+                                    ['0.2', '0.01', '8 × 10⁻⁵']])
+        self.assertIn('Sn²⁺(aq), Sn⁴⁺(aq) ‖ Ag⁺(aq)', national[11]['prompt'])
+        self.assertEqual(national[12]['prompt'].count('⇌'), 3)
+        self.assertEqual(local[9]['options'][local[9]['answer']], '0.00800')
+        self.assertEqual(local[12]['options'][local[12]['answer']], '−200')
+        with self.assertRaises(ValueError):
+            dev.chemistry_text('unsupported{X}')
+
     def test_electronics_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'electronics')
