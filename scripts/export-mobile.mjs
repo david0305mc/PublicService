@@ -63,7 +63,7 @@ const bank = {
   questions: questions.map(q => ({
     ...q,
     // Keep the existing full transcription, underlines and original choices.
-    bodyHtml: nativeHtml(hasTranscript(q) ? transcript(q) : renderQuestionText(q), q),
+    bodyHtml: nativeHtml(hasTranscript(q) && !q.original?.includesChoices ? transcript(q) : renderQuestionText(q), q),
     answerLabelsOnly: hasTranscript(q),
     optionsHtml: q.options.map((_, i) => nativeHtml(renderQuestionText(q, 'option', i), q)),
     solutionHtml: detailedSolution(q),

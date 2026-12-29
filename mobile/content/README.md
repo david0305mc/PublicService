@@ -1,5 +1,19 @@
 # 앱 전용 콘텐츠
 
+## 2018년 일반토목 80문항 (2026-12-29)
+
+앱 `mobile-1163bc5a9d05ed40c756`에 2018년 국가직 가책형과 지방직 B책형의 응용역학개론·토목설계를 각 20문항씩 추가했다. 80문항 중 79문항을 채점하고 지방직 토목설계 8번은 공식 ‘정답 없음’으로 채점에서 제외한다. 선지 해설 320개와 문항 이미지 80개(2,539,800 B)를 수록했다. 전체 6,593문항(공식 6,557개와 예제 36개), 일반토목 전문문항 719개, 이미지 691개(11,082,198 B)다. 기존 6,513문항의 ID와 채점 원장은 유지했다.
+
+[국가직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3376)은 4월 7일 시행·4월 18일 공고, [지방직 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3399)은 5월 19일 시행·6월 1일 공고다. 지방직 토목설계 8번은 가답안 ②가 취소됐다. 최종표의 두 줄짜리 ‘정답 없음’을 한 칸으로 읽고 `voided=true`, `answer=null`로 보존한다. 보기와 일치하지 않는 계산 결과는 자체 검산으로 구분했다.
+
+HWP 4개가 보호 문서여서 공식 PDF 12쪽을 대조하고 문제와 선지를 함께 무손실로 잘라 확대할 수 있게 했다. 앱은 문항 이미지를 한 번 표시하고 선택 버튼에는 번호만 표시한다. 검색용 문구와 선지 요약은 원문의 전체 텍스트 전사가 아니다. 토목설계는 2016년 KDS 25개 검토 항목을 기록했다. 병기된 과거 기준의 모든 판본을 감수하지 않았다.
+
+검토 원장은 `mobile/content/reviews/civil-{national,local}-2018-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2018/standards/`, `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 기본 대상은 2018~2021년 원장 16개, 문항 319개, 이미지 252개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
+
+원본·정답·픽셀 재현, 앱 콘텐츠 검사, 웹 고정 4,291개, JS 구문 112개, Node 150개, Python 430개, Flutter 170개와 정적 분석을 확인했다. 360 폭에서 원본 이미지 확대, 79건 채점·복원과 1건 채점 제외를 검사했다. 전문감수·현행 기준 전체 검토·실기기 확인은 남아 있다. 웹·APK/AAB·Play·후원 변경은 없다.
+
+다음은 2017년 국가직·지방직 일반토목 80문항이다. 2021년 국가직 응용역학 7번, 2024년 공인중개사 중개사법 33번과 제37회 2차 2교시 24번은 계속 보류한다.
+
 ## 2019년 일반토목 80문항 (2026-12-29)
 
 앱 `mobile-cc32dd937c19de9e9622`에 2019년 국가직 나책형과 지방직 A책형 응용역학개론·토목설계를 과목별 20문항씩 수록했다. 80문항에 선지별 해설 320개와 도면 54개(265,276 B)를 추가했다. 전체 6,513문항(공식 6,477개와 예제 36개), 일반토목 전문문항 639개, 이미지 611개(8,542,398 B)다. 기존 6,433문항의 ID와 채점 원장은 그대로다.
@@ -8,7 +22,7 @@
 
 국가직은 문제에 명시된 과거 기준과 자체 계산을 사용하고 2016년 KDS를 비교 자료로 활용했다. 당시 판본 전체를 검토하지 않았다. 지방직 토목설계 13번은 KDS 14 30 25의 허용응력설계 표를 적용했다. 20번은 KDS 24 17 11의 2016년판과 2019년 개정판 모두 위험도계수의 기준 재현주기가 500년이므로 공식 정답 ①을 유지했다. ③은 판본별 등급 구분과 지방도 교량의 중요도 조건에 주의하도록 해설에 명시했다.
 
-검토 원장은 `mobile/content/reviews/civil-{national,local}-2019-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 기본 대상은 2019~2021년 원장 12개, 문항 239개, 도면 172개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
+검토 원장은 `mobile/content/reviews/civil-{national,local}-2019-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 당시 기본 대상은 2019~2021년 원장 12개, 문항 239개, 도면 172개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
 
 모바일 콘텐츠 재생성·무결성, 웹 고정 4,291개, JS 구문 112개, Node 150개, Python 426개, Flutter 168개와 정적 분석을 확인했다. Flutter에서 네 시험지 채점과 백업 복원, 360 폭 수식·도면 선지를 검사했다. 전문감수·현행 기준 전체 검토·실기기 확인은 남아 있다. 웹·APK/AAB·Play·후원 변경은 없다.
 

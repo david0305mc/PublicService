@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "id": "national-2018-mechanics",
+  "subjectId": "mechanics",
+  "subjectName": "응용역학개론",
+  "year": 2018,
+  "examType": "national",
+  "booklet": "가",
+  "examDate": "2018-04-07",
+  "answerPublished": "2018-04-18",
+  "format": "pdf",
+  "sourceFile": "data/originals/archives/16f38f6bfb22fad316e911e627b36af957fcfc1ddc6bb0299ec36f501d153c25/dd100c2767ee850e3729f351aa392f787d6d1806dcf1ca6d4bfe49d167d954fc.pdf",
+  "sourceSha256": "dd100c2767ee850e3729f351aa392f787d6d1806dcf1ca6d4bfe49d167d954fc",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3369",
+  "answerFile": "public/exams/national-2018-answers.pdf",
+  "answerSha256": "51e6198baa690454d06046f6f9cc08553a9749e9e87c74ed509c92a46364eb42",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3376",
+  "answerPage": 2,
+  "answers": [
+    1,
+    4,
+    3,
+    4,
+    1,
+    1,
+    2,
+    2,
+    2,
+    4,
+    3,
+    1,
+    1,
+    2,
+    3,
+    4,
+    4,
+    3,
+    2,
+    4
+  ],
+  "checkedAt": "2026-12-29",
+  "review": "공식 PDF의 문제·선지와 해당 책형의 최종정답을 대조했다. 앱에는 문항 전체를 무손실 이미지로 표시한다. 색인 문구는 검색용 요약이며 원문과 구분한다. 해설은 자체 검산이며 전문감수 및 현행 기준 전체 검토 전이다.",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "pending": [],
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "단면 성질 · 합성도심",
+      "indexPrompt": "정사각형에서 사분원을 뺀 도심 거리",
+      "indexOptions": [
+        "2r/[3(4−π)]",
+        "3r/[4(4−π)]",
+        "(3π−4)r/(3π)",
+        "(π−1)r/π"
+      ],
+      "formula": "ȳ=ΣAy/ΣA",
+      "summary": "정사각형의 면적모멘트 r³/2에서 사분원의 πr²/4×4r/(3π)를 뺀다. r³/6을 남은 면적 (4−π)r²/4로 나눈다.",
+      "choiceNotes": [
+        "남은 영역의 모멘트와 면적을 모두 반영했다.",
+        "사분원 도심의 계수는 4/(3π)다.",
+        "사분원 자체의 도심을 윗변에서 잰 값이다.",
+        "남은 면적에 4−π가 필요하다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "축력과 변형 · 축방향 변위",
+      "indexPrompt": "봉의 C점 수평변위를 0으로 하는 하중 Q",
+      "indexOptions": [
+        "1.5P",
+        "2.0P",
+        "2.5P",
+        "3.0P"
+      ],
+      "formula": "δ=ΣNL/EA",
+      "summary": "AB의 인장력 Q−P, BC의 압축력 P가 각각 L과 2L에서 작용한다. (Q−P)L−2PL=0이므로 Q=3P이다.",
+      "choiceNotes": [
+        "C가 1.5PL/EA만큼 왼쪽으로 간다.",
+        "두 구간의 길이가 다르다.",
+        "0.5PL/EA의 단축이 남는다.",
+        "AB 신장과 BC 단축이 같다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "구조역학 · 영향선",
+      "indexPrompt": "이동하중에 의한 B점 최대 휨모멘트",
+      "indexOptions": [
+        "9.5",
+        "10.0",
+        "13.2",
+        "14.5"
+      ],
+      "formula": "M=ΣPη",
+      "summary": "B의 영향선 높이는 2×3/5=1.2 m이다. 10 kN을 B에 두면 5 kN은 왼쪽 밖이고 3 kN은 B 오른쪽 2 m에 있다. 10×1.2+3×0.4=13.2 kN·m이다.",
+      "choiceNotes": [
+        "최대 하중 하나의 기여보다 작다.",
+        "10 kN의 영향선 높이는 1.2다.",
+        "B와 그 오른쪽의 기여를 합한다.",
+        "지점 밖 하중의 기여를 잘못 더했다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "구조역학 · 단순보 최대휨모멘트",
+      "indexPrompt": "단순보에서 최대 모멘트가 발생하는 위치",
+      "indexOptions": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "formula": "V=dM/dx",
+      "summary": "B반력은 (12×3+12×6)/9=12 kN이고 A도 12 kN이다. x=6 m 직전의 전단력은 0이고 직후는 −12 kN이다.",
+      "choiceNotes": [
+        "전단력이 6 kN이다.",
+        "4 kN이 남는다.",
+        "2 kN이 남는다.",
+        "모멘트가 증가하다 감소하는 경계다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "축력과 변형 · 온도 구속",
+      "indexPrompt": "양단 고정 탄성 완전소성 봉의 온도 하강과 반력",
+      "indexOptions": [
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "formula": "σ=min(EαΔT의 크기, fy)",
+      "summary": "수축을 막아 생기는 인장응력은 200,000×5×10⁻⁵×10=100 MPa이다. 항복 전이므로 200 mm²를 곱해 20 kN을 얻는다.",
+      "choiceNotes": [
+        "탄성 범위의 반력이다.",
+        "필요 응력 150 MPa에 못 미친다.",
+        "항복하중이며 아직 도달하지 않았다.",
+        "완전소성 한도도 초과한다."
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "정역학 · 삼각형 분포하중",
+      "indexPrompt": "삼각형 분포하중과 우력에 의한 반력비",
+      "indexOptions": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "1/5"
+      ],
+      "formula": "ΣMA=0",
+      "summary": "합력 3w는 A에서 4 m에 작용한다. B반력이 2w이므로 12×2w=4×3w+3×2에서 w=1/2 kN/m이다.",
+      "choiceNotes": [
+        "시계방향 우력 6을 포함한다.",
+        "합력을 삼각형 중앙에 놓지 않는다.",
+        "두 힘의 거리는 2 m다.",
+        "하중의 세기와 합력을 구별한다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "정역학 · 라멘",
+      "indexPrompt": "라멘 경사 부재 AB의 n 단면 전단력",
+      "indexOptions": [
+        "6",
+        "9",
+        "12",
+        "15"
+      ],
+      "formula": "V=P cosθ",
+      "summary": "AB의 수평과 수직 투영은 3, 4 m이다. 수직하중 중 축에 수직인 성분은 15×3/5=9 kN이다.",
+      "choiceNotes": [
+        "수평 투영 비율은 3/5다.",
+        "부재에 직각인 성분이다.",
+        "축방향 성분이다.",
+        "전체 하중 크기다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "구조역학 · 휨모멘트도",
+      "indexPrompt": "사다리꼴 분포하중의 C점 모멘트",
+      "indexOptions": [
+        "25",
+        "26",
+        "27",
+        "28"
+      ],
+      "formula": "MC=RAx−ΣPℓ",
+      "summary": "등분포 18 kN과 삼각형 9 kN의 모멘트로 RA=12 kN이다. C 왼쪽의 등분포와 삼각형이 각각 9, 1 kN·m를 빼므로 36−9−1=26이다.",
+      "choiceNotes": [
+        "삼각하중의 팔길이는 1 m이다.",
+        "왼쪽 3 m의 두 하중을 반영한다.",
+        "삼각형 부분을 빠뜨렸다.",
+        "하향 분포하중의 모멘트를 빼야 한다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "구조역학 · 세장비",
+      "indexPrompt": "직사각형 압축부재의 세장비 제한과 최대 길이",
+      "indexOptions": [
+        "6√3",
+        "8√3",
+        "10√3",
+        "12√3"
+      ],
+      "formula": "λ=L/rmin",
+      "summary": "약축 회전반지름은 b/√12이다. L/b의 한계는 48/√12=8√3이다.",
+      "choiceNotes": [
+        "세장비가 36이라 여유가 있다.",
+        "한계 48이다.",
+        "세장비 60으로 초과한다.",
+        "세장비 72로 초과한다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "재료역학 · 열변형",
+      "indexPrompt": "트러스 AB 온도 상승 시 B점 수평변위",
+      "indexOptions": [
+        "1.0",
+        "1.5",
+        "2.0",
+        "2.5"
+      ],
+      "formula": "δAB=αΔTL",
+      "summary": "5 m인 AB는 2 mm 늘어난다. BC는 길이 변화가 없어 B의 수직변위가 0이다. 수평변위에 4/5를 곱한 값이 2 mm이다.",
+      "choiceNotes": [
+        "변위가 축 신장보다 커야 한다.",
+        "경사 투영을 역으로 적용한다.",
+        "AB 자체의 신장이다.",
+        "2÷0.8=2.5 mm이다."
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "구조역학 · 중첩법",
+      "indexPrompt": "캔틸레버 자유단 처짐을 상쇄하는 모멘트",
+      "indexOptions": [
+        "PL/3",
+        "2PL/3",
+        "PL/2",
+        "PL"
+      ],
+      "formula": "PL³/(3EI)=ML²/(2EI)",
+      "summary": "자유단 하중과 반대 방향으로 휘는 끝모멘트의 처짐을 같게 놓으면 M=2PL/3이다.",
+      "choiceNotes": [
+        "필요한 처짐의 절반만 상쇄한다.",
+        "두 처짐의 크기가 같다.",
+        "자유단 회전각을 상쇄하는 값이다.",
+        "고정단 모멘트 상쇄 조건과 다르다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "구조역학 · 보의 처짐",
+      "indexPrompt": "중간 모멘트를 받는 캔틸레버 B와 C의 처짐비",
+      "indexOptions": [
+        "3.0",
+        "3.5",
+        "4.0",
+        "4.5"
+      ],
+      "formula": "δC=δB+θBL",
+      "summary": "AB는 일정 곡률이므로 δB=ML²/(2EI), θB=ML/EI이다. 곡률이 없는 BC에서 2δB만큼 더 내려간다.",
+      "choiceNotes": [
+        "δB와 추가량 2δB의 합이다.",
+        "BC에 별도 곡률이 없다.",
+        "전 길이에 모멘트가 작용하지 않는다.",
+        "직선 연장 구간의 길이는 L이다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "평면응력 · 주응력",
+      "indexPrompt": "평면응력요소 중 최대전단응력이 가장 큰 경우",
+      "indexOptions": [
+        "−σ와 2σ",
+        "σ와 2σ",
+        "−σ/2와 σ",
+        "−σ와 σ"
+      ],
+      "formula": "τmax=(σmax−σmin)/2",
+      "summary": "전단성분이 없는 두 방향 응력을 비교한다. ①은 인장 2σ와 압축 σ의 차이가 3σ로 가장 크다.",
+      "choiceNotes": [
+        "최대전단응력은 1.5σ이다.",
+        "두 방향 모두 인장이다. 면내 최대는 0.5σ이다.",
+        "면내 최대는 0.75σ이다.",
+        "면내 최대는 σ이다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "부정정 구조 · 케이블 적합조건",
+      "indexPrompt": "길이가 다른 세 케이블에 지지된 강체보의 AD 장력",
+      "indexOptions": [
+        "W/2",
+        "W/3",
+        "W/4",
+        "2W/3"
+      ],
+      "formula": "2δE=δD+δF",
+      "summary": "중앙 모멘트 평형으로 양 끝 장력은 T로 같다. 강체의 변위 적합조건은 2×2L×TE=(L+3L)T이므로 세 장력이 같아진다.",
+      "choiceNotes": [
+        "중앙 케이블도 힘을 받는다.",
+        "3T=W이다.",
+        "길이만으로 장력을 배분할 수 없다.",
+        "양 끝 장력 합이다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "단면 성질 · 평행축정리",
+      "indexPrompt": "높이가 다른 세 사각형의 x축 단면 2차모멘트 비",
+      "indexOptions": [
+        "1:4:19",
+        "1:4:20",
+        "1:7:19",
+        "1:7:20"
+      ],
+      "formula": "I=Ic+Ay²",
+      "summary": "도심 거리는 h/2, 3h/2, 5h/2이다. bh³/12를 단위로 4, 28, 76이므로 1 대 7 대 19이다.",
+      "choiceNotes": [
+        "B의 비는 7이다.",
+        "B와 C 모두 평행축 항을 다시 계산한다.",
+        "세 단면에 도심축 항을 더한 결과다.",
+        "C의 비는 76/4이다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "구조역학 · 모멘트면적법과 최대처짐각",
+      "indexPrompt": "중앙 집중하중 단순보의 D점 처짐각",
+      "indexOptions": [
+        "5PL²/(6EI)",
+        "5PL²/(12EI)",
+        "5PL²/(24EI)",
+        "5PL²/(36EI)"
+      ],
+      "formula": "Δθ=∫M/(EI)dx",
+      "summary": "중앙 C의 회전은 0이다. C와 D의 모멘트 PL/2, PL/3의 평균에 CD 길이 L/3을 곱하고 EI로 나눈다.",
+      "choiceNotes": [
+        "두 모멘트의 합만 취할 수 없다.",
+        "평균에 구간 길이를 반영한다.",
+        "CD는 L/2가 아니다.",
+        "사다리꼴 면적이 5PL²/36이다."
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "축력과 변형 · 변형 적합",
+      "indexPrompt": "단차가 있는 양단 고정 봉 CD의 수직응력",
+      "indexOptions": [
+        "P/(3A)",
+        "P/(6A)",
+        "2P/(5A)",
+        "P/(5A)"
+      ],
+      "formula": "k=EA/L",
+      "summary": "BC와 CD의 축강성 비는 6 대 1.5로 4 대 1이다. CD가 부담하는 압축력은 P/5이고 단면적은 A이다.",
+      "choiceNotes": [
+        "면적만으로 배분하지 않는다.",
+        "두 강성의 합에 대한 비를 쓴다.",
+        "길이비와 면적비를 함께 적용한다.",
+        "응력의 크기는 P/(5A)다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "트러스 · 절점법",
+      "indexPrompt": "트러스 CB의 부재력",
+      "indexOptions": [
+        "5.0",
+        "7.5",
+        "10.0",
+        "12.5"
+      ],
+      "formula": "ΣFy=0",
+      "summary": "A점 모멘트로 RB=18 kN이다. D절점에서 BD는 압축 12 kN이므로 B에서 CB의 수직성분 크기는 6 kN이다. 6÷(3/5)=10 kN이다.",
+      "choiceNotes": [
+        "6 kN보다 커야 한다.",
+        "수직 투영은 4/5가 아니다.",
+        "CB의 압축력 크기다.",
+        "BD의 하중을 먼저 뺀다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "재료역학 · 편심압축",
+      "indexPrompt": "편심축력을 받는 짧은 기둥의 최소 치수",
+      "indexOptions": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "formula": "σmax=P/A+Pe/Z",
+      "summary": "A=2a², Z=2a³/3, e=2a/3이다. 최대압축응력은 15,000/a² MPa이고 150 이하이면 a≥10 mm이다.",
+      "choiceNotes": [
+        "600 MPa로 초과한다.",
+        "한계압축응력에 도달한다.",
+        "허용되지만 최소가 아니다.",
+        "응력이 37.5 MPa로 여유가 있다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "정역학 · 케이블과 강체보",
+      "indexPrompt": "경사 케이블에 지지된 강체보 F의 수직변위",
+      "indexOptions": [
+        "4√3PL/(3EA)",
+        "8√3PL/(3EA)",
+        "16√3PL/(3EA)",
+        "32√3PL/(3EA)"
+      ],
+      "formula": "δF=2δD",
+      "summary": "C점 모멘트에서 T sin30°=2P이다. 길이 2L/√3에 장력 4P가 작용한다. 케이블 신장을 sin30°로 나누고 강체 팔길이 비 2를 곱한다.",
+      "choiceNotes": [
+        "장력은 4P이다.",
+        "케이블 자체의 신장이다.",
+        "D의 수직변위다.",
+        "F는 D보다 두 배 움직인다."
+      ]
+    }
+  ],
+  "pdfRenderScale": 3.3,
+  "regions": [
+    {
+      "number": 1,
+      "page": 1,
+      "pixels": [
+        35,
+        330,
+        975,
+        1301
+      ],
+      "pixelSha256": "c103bef29a82b5b3b983c4d8043a69f479d4b5d9a46ca8577fc551101ee50636"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "pixels": [
+        35,
+        1376,
+        975,
+        1998
+      ],
+      "pixelSha256": "242559fd36a040502906a10be07901372fae24b6a94e273a9504a63cc2a0fb36"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        35,
+        2069,
+        975,
+        2708
+      ],
+      "pixelSha256": "7f544c7f96453136dcbd54538f682da5e39a6cb7130b27bd51440a60bda09533"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "pixels": [
+        990,
+        134,
+        1928,
+        774
+      ],
+      "pixelSha256": "c881ee4aec5664d922efe62e614b92876015bea81cc8bee603e77ae233bf65c0"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "pixels": [
+        990,
+        823,
+        1928,
+        1849
+      ],
+      "pixelSha256": "67917cf5617ed4520a16e5d46a1bef5c33db815f6b9d448d3b6ba2f11fd1198a"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "pixels": [
+        990,
+        1903,
+        1928,
+        2701
+      ],
+      "pixelSha256": "cd5dce9783b27cc1710bf5040f068151939e6cda39b2a52b43af5b4b16ea1fbb"
+    },
+    {
+      "number": 7,
+      "page": 2,
+      "pixels": [
+        35,
+        134,
+        975,
+        774
+      ],
+      "pixelSha256": "e03282674dbb061bee2cf2d5c14d1992c626d3235ff38ade3a8ea2659a91a478"
+    },
+    {
+      "number": 8,
+      "page": 2,
+      "pixels": [
+        35,
+        828,
+        975,
+        1359
+      ],
+      "pixelSha256": "ace123441d4b36f53ddc5c0451f327e79e52456b782f60474c95cb2170354db0"
+    },
+    {
+      "number": 9,
+      "page": 2,
+      "pixels": [
+        35,
+        1413,
+        975,
+        1990
+      ],
+      "pixelSha256": "d455cdb69bdd381bc37e77ea2207016f306c839f03e9cd98e54a96317d3a06fe"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "pixels": [
+        35,
+        2044,
+        975,
+        2705
+      ],
+      "pixelSha256": "0a7476091171095cbefa2df742178b604ee12ecb8b36798a4160d5aeed1dfc51"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "pixels": [
+        990,
+        134,
+        1928,
+        631
+      ],
+      "pixelSha256": "a4ea835919e2beaabc6c3d0587260464eec4f6b0763a0e4cc879ee1be7449a57"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "pixels": [
+        990,
+        673,
+        1928,
+        1104
+      ],
+      "pixelSha256": "e692c6d7d68d9e0dd576d8ed280f8b9b17e08ada7240b95f48ce3547e6e07c16"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "pixels": [
+        990,
+        1143,
+        1928,
+        1805
+      ],
+      "pixelSha256": "5b9edb57721b5c81e75f18d1b4c592afa8daa3e24bf70a350fb094a516a3543e"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "pixels": [
+        990,
+        1843,
+        1928,
+        2703
+      ],
+      "pixelSha256": "bc94dcbb05c8719e4949a82889d7899f4bc296a1854700b2aacb7f46a3c9e470"
+    },
+    {
+      "number": 15,
+      "page": 3,
+      "pixels": [
+        35,
+        134,
+        975,
+        899
+      ],
+      "pixelSha256": "241681c926001eeb9487a2c51af51d2eba9faae34e076454c80f93e396ad4906"
+    },
+    {
+      "number": 16,
+      "page": 3,
+      "pixels": [
+        35,
+        970,
+        975,
+        1799
+      ],
+      "pixelSha256": "0bdc99ade676ae85bad1bff919dd68b22abc17923eb9b11c362d0c91495d08eb"
+    },
+    {
+      "number": 17,
+      "page": 3,
+      "pixels": [
+        35,
+        1872,
+        975,
+        2702
+      ],
+      "pixelSha256": "56f8ae0c1c1d69b4269e2588c87909225ac95075ecee25aad8e1cfe9b10c3ddc"
+    },
+    {
+      "number": 18,
+      "page": 3,
+      "pixels": [
+        990,
+        134,
+        1928,
+        770
+      ],
+      "pixelSha256": "f6c17426c6326679b7a363e1a93065584a7a2a8a35dd33eb577ea9591487ca96"
+    },
+    {
+      "number": 19,
+      "page": 3,
+      "pixels": [
+        990,
+        820,
+        1928,
+        1780
+      ],
+      "pixelSha256": "f8fe88390b4ef2ee54c8b4e665f3a45143eafb7b408bf67c0c8fa8b812838894"
+    },
+    {
+      "number": 20,
+      "page": 3,
+      "pixels": [
+        990,
+        1830,
+        1928,
+        2699
+      ],
+      "pixelSha256": "c97650200457b4d3c01f699b72957c8d48117861bfb8c0f1c8cfc4804eccec7c"
+    }
+  ]
+}

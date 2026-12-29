@@ -22,7 +22,8 @@ LOCAL_DESIGN = 'mobile/content/reviews/civil-local-2021-design.json'
 REVIEWS_2020 = [f'mobile/content/reviews/civil-{exam}-2020-{paper}.json'
                 for exam in ('national', 'local') for paper in ('mechanics', 'design')]
 REVIEWS_2019 = [path.replace("2020", "2019") for path in REVIEWS_2020]
-REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN, *REVIEWS_2020, *REVIEWS_2019]
+REVIEWS_2018 = [path.replace("2020", "2018") for path in REVIEWS_2020]
+REVIEWS = [REVIEW, DESIGN_REVIEW, LOCAL_MECHANICS, LOCAL_DESIGN, *REVIEWS_2020, *REVIEWS_2019, *REVIEWS_2018]
 
 
 def read(path):
@@ -33,6 +34,95 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def render_regions(review, drawings, file_key, hash_key):
+    pdf_file, pdf_hash = review[file_key], review[hash_key]
+    exam, year, subject = review['examType'], review['year'], review['subjectId']
+    figures, assets = {}, []
+    with fitz.open(ROOT / pdf_file) as pdf:
+        for page_no in sorted({d['page'] for d in drawings}):
+            scale = review['pdfRenderScale']
+            pix = pdf[page_no - 1].get_pixmap(matrix=fitz.Matrix(scale, scale))
+            page = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+            for drawing in (d for d in drawings if d['page'] == page_no):
+                x, y, right, bottom = drawing['pixels']
+                assert 0 <= x < right <= page.width and 0 <= y < bottom <= page.height
+                cut = page.crop(drawing['pixels'])
+                raw = sha(cut.tobytes())
+                assert raw == drawing['pixelSha256']
+                output = io.BytesIO()
+                # Full questions with typeset text need less encoder search than vector diagrams.
+                method = 2 if review.get('format') == 'pdf' else 6
+                cut.save(output, format='WEBP', lossless=True, quality=100, method=method)
+                data = output.getvalue()
+                with Image.open(io.BytesIO(data)) as check:
+                    assert check.size == cut.size and check.convert('RGB').tobytes() == cut.tobytes()
+                relative = f'images/{exam}/{year}/{subject}/{sha(data)}.webp'
+                destination = ROOT / 'mobile/content' / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(data)
+                figures[drawing.get('nativeXmlSha256', drawing['number'])] = relative
+                assets.append(dict(path=relative, sha256=sha(data), bytes=len(data), width=cut.width,
+                                   height=cut.height, sourceFile=pdf_file,
+                                   sourceSha256=pdf_hash, page=page_no, renderScale=scale,
+                                   sourceCropPixels=drawing['pixels'], pixelSha256=raw,
+                                   lossless=True, resized=False, reviewedAt=review['checkedAt']))
+
+    return figures, assets
+
+
+def make_record(review, name, number, solution, prompt, options, prompt_blocks, option_blocks, media, pending):
+    exam, year, subject = review['examType'], review['year'], review['subjectId']
+    booklet = review['booklet']
+    answer = review['answers'][number - 1]
+    solution = dict(solution, answer=answer, authorship='공:부 자체 작성', reviewStatus='self-checked',
+                    symbols=solution.get('symbols', '기호와 길이·힘·응력의 단위는 원문 및 풀이의 표기를 따른다.'), memory=solution.get('memory', solution['formula']),
+                    mistake=solution.get('mistake', '그림의 지점 조건과 치수, 요구한 물리량 및 단위를 함께 확인한다.'),
+                    expertReviewed=False, currentStandardReviewed=False, steps=solution.get('steps', [solution['summary']]), references=solution.get('references', []))
+    row = dict(id=f'official-{year}-{exam}-{subject}-{number:02}', subjectId=subject, kind='official',
+               unit=solution['unit'], prompt=prompt, options=options, content=dict(prompt=prompt_blocks, options=option_blocks), media=media,
+               text=prompt + '\n' + '\n'.join(m + o for m, o in zip('①②③④', options)), answer=answer - 1 if answer is not None else None,
+               explanation=solution['summary'], choiceNotes=solution['choiceNotes'], solution=solution,
+               explanationSource='공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전', source='인사혁신처',
+               year=year, number=number, booklet=booklet, examDate=review['examDate'], examType=exam,
+               examName=f'{name} 9급', examId=f'{exam}-9-{year}', answerPublished=review['answerPublished'],
+               sourceUrl=review['sourceUrl'], answerSourceUrl=review['answerSourceUrl'],
+               sourceSha256=review['sourceSha256'], answerSha256=review['answerSha256'],
+               original=dict(file=review['sourceFile'], sha256=review['sourceSha256'], format=review.get('format', 'hwp')),
+               verification=dict(officialAnswersVerified=True, transcriptionSelfChecked=True, fullPageVisualSelfChecked=True,
+                                 answer='official-final-key-matched', figures='lossless-source-pixels-matched', equations='supported-subset-converted',
+                                 explanation='self-checked', paperReviewStatus='partial-review-pending' if pending else 'complete-self-reviewed',
+                                 publishedQuestionCount=20-len(pending), originalQuestionCount=20, pendingOriginalNumbers=sorted(pending),
+                                 expertReviewed=False, currentStandardReviewed=False, checkedAt=review['checkedAt']), publishReady=True)
+    if answer is None:
+        row['voided'] = True
+    return row
+
+
+def build_pdf_paper(review, name):
+    # The official 2018 PDFs preserve the complete typeset questions and choices.
+    assert review['format'] == 'pdf' and not review['pending']
+    items = review['solutions']
+    assert [s['number'] for s in items] == list(range(1, 21))
+    assert [r['number'] for r in review['regions']] == list(range(1, 21))
+    figures, assets = render_regions(review, review['regions'], 'sourceFile', 'sourceSha256')
+    rows = []
+    for item in items:
+        solution = item.copy()
+        n = solution['number']
+        prompt, options = solution.pop('indexPrompt'), solution.pop('indexOptions')
+        assert prompt and len(options) == len(solution['choiceNotes']) == 4
+        assert all(options) and all(solution['choiceNotes'])
+        alt = f"{review['year']} {name} {review['subjectName']} {n}번 문제와 선지 원본"
+        token = dict(type='image', path=figures[n], alt=alt)
+        media = [dict(path=figures[n], alt=alt, target='prompt', optionIndex=None, afterParagraph=0)]
+        option_blocks = [[[dict(type='text', text=o)]] for o in options]
+        row = make_record(review, name, n, solution, prompt, options, [[token]], option_blocks, media, set())
+        row['original']['includesChoices'] = True
+        row['verification']['equations'] = 'preserved-in-original-pdf-crop'
+        rows.append(row)
+    return rows, assets
+
+
 def build(review_path=REVIEW):
     review = read(review_path)
     subject = review['subjectId']
@@ -40,7 +130,7 @@ def build(review_path=REVIEW):
     name = {'national': '국가직', 'local': '지방직'}[exam]
     booklet = review['booklet']
     year = review['year']
-    assert booklet == {2019: {'national': '나', 'local': 'A'}, 2021: {'national': '나', 'local': 'A'}, 2020: {'national': '가', 'local': 'B'}}[year][exam]
+    assert booklet == {2018: {'national': '가', 'local': 'B'}, 2019: {'national': '나', 'local': 'A'}, 2021: {'national': '나', 'local': 'A'}, 2020: {'national': '가', 'local': 'B'}}[year][exam]
     assert review['examDate'].startswith(f'{year}-')
     for standard in review.get('standardClauseChecks', []):
         response = (ROOT / standard['responseFile']).read_bytes()
@@ -54,12 +144,15 @@ def build(review_path=REVIEW):
         assert standard['revisionDate'] <= review['examDate']
         contents = {r['doc_cont_seq'] for r in json.loads(response)['result']['document']}
         assert set(standard['contentSeqs']) <= contents
-    for file, digest in [('sourceFile', 'sourceSha256'), ('companionPdf', 'companionSha256'), ('answerFile', 'answerSha256')]:
+    files = [('sourceFile', 'sourceSha256'), ('answerFile', 'answerSha256')]
+    if year != 2018:
+        files.append(('companionPdf', 'companionSha256'))
+    for file, digest in files:
         assert sha((ROOT / review[file]).read_bytes()) == review[digest], file
     with fitz.open(ROOT / review['answerFile']) as pdf:
         page = pdf[review['answerPage'] - 1]
-        if year == 2019 or booklet == 'B':
-            first, second = {'나': ('나', '라'), 'A': ('Ⓐ', 'Ⓒ'), 'B': ('B', 'D')}[booklet]
+        if year in (2018, 2019) or booklet == 'B':
+            first, second = {'가': ('가', '다'), '나': ('나', '라'), 'A': ('Ⓐ', 'Ⓒ'), 'B': ('B', 'D')}[booklet]
             # The subject spans two rows. Only the first booklet is published.
             words = page.get_text('words')
             label, = [w for w in words if w[4] == review['subjectName']]
@@ -72,7 +165,18 @@ def build(review_path=REVIEW):
             marker = 'Ⓐ' if booklet == 'A' else booklet
             pattern = re.escape(review['subjectName']) + r'\s+' + marker + r'\s+'
             answers, = [re.split(pattern, line)[1].split() for line in lines if re.search(pattern, line)]
-        assert list(map(int, answers)) == review['answers']
+        if year == 2018 and exam == 'local' and subject == 'civil':
+            # The final key splits 정답 없음 vertically in a single cell.
+            cell = [w for w in words if w[0] > upper[2] and upper[1] - 4 < w[1] < label[1]]
+            top, = [w for w in cell if w[4] == '정답']
+            bottom, = [w for w in cell if w[4] == '없음']
+            assert abs(top[0] - bottom[0]) < 1 and top[1] < bottom[1]
+            assert answers[7] == '정답'
+            answers[7] = None
+        assert len(answers) == 20
+        assert [int(a) if a is not None else None for a in answers] == review['answers']
+    if year == 2018:
+        return build_pdf_paper(review, name)
     staged = extract_hwp(ROOT / review['sourceFile'], ROOT)
     assert staged['questionCount'] == 20
     assert staged['issues'] == review.get('stagingIssues', ['option-boundary-review-required:15'])
@@ -111,7 +215,9 @@ def build(review_path=REVIEW):
             if crop:
                 cut = original.crop(crop)
                 output = io.BytesIO()
-                cut.save(output, format='WEBP', lossless=True, quality=100, method=6)
+                # Full questions with typeset text need less encoder search than vector diagrams.
+                method = 2 if review.get('format') == 'pdf' else 6
+                cut.save(output, format='WEBP', lossless=True, quality=100, method=method)
                 data = output.getvalue()
                 with Image.open(io.BytesIO(data)) as check:
                     assert check.convert('RGB').tobytes() == cut.convert('RGB').tobytes()
@@ -134,32 +240,7 @@ def build(review_path=REVIEW):
     # HWP vector groups have no embedded image. Render the matching official
     # PDF at the reviewed scale and verify each encoded crop pixel for pixel.
     if drawings:
-        with fitz.open(ROOT / review['companionPdf']) as pdf:
-            for page_no in sorted({d['page'] for d in drawings}):
-                scale = review['pdfRenderScale']
-                pix = pdf[page_no - 1].get_pixmap(matrix=fitz.Matrix(scale, scale))
-                page = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
-                for drawing in (d for d in drawings if d['page'] == page_no):
-                    x, y, right, bottom = drawing['pixels']
-                    assert 0 <= x < right <= page.width and 0 <= y < bottom <= page.height
-                    cut = page.crop(drawing['pixels'])
-                    raw = sha(cut.tobytes())
-                    assert raw == drawing['pixelSha256']
-                    output = io.BytesIO()
-                    cut.save(output, format='WEBP', lossless=True, quality=100, method=6)
-                    data = output.getvalue()
-                    with Image.open(io.BytesIO(data)) as check:
-                        assert check.size == cut.size and check.convert('RGB').tobytes() == cut.tobytes()
-                    relative = f'images/{exam}/{year}/{subject}/{sha(data)}.webp'
-                    destination = ROOT / 'mobile/content' / relative
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    destination.write_bytes(data)
-                    figures[drawing['nativeXmlSha256']] = relative
-                    assets.append(dict(path=relative, sha256=sha(data), bytes=len(data), width=cut.width,
-                                       height=cut.height, sourceFile=review['companionPdf'],
-                                       sourceSha256=review['companionSha256'], page=page_no, renderScale=scale,
-                                       sourceCropPixels=drawing['pixels'], pixelSha256=raw,
-                                       lossless=True, resized=False, reviewedAt=review['checkedAt']))
+        figures, assets = render_regions(review, drawings, 'companionPdf', 'companionSha256')
 
     records = []
     for source in copy.deepcopy(staged['questions']):
@@ -267,26 +348,7 @@ def build(review_path=REVIEW):
             return '\n\n'.join(''.join(token_text(t) for t in b).strip() for b in raw)
 
         prompt, options = text(prompt_blocks), [text(o) for o in option_blocks]
-        answer = review['answers'][number - 1]
-        solution = dict(solution, answer=answer, authorship='공:부 자체 작성', reviewStatus='self-checked',
-                        symbols=solution.get('symbols', '기호와 길이·힘·응력의 단위는 원문 및 풀이의 표기를 따른다.'), memory=solution.get('memory', solution['formula']),
-                        mistake=solution.get('mistake', '그림의 지점 조건과 치수, 요구한 물리량 및 단위를 함께 확인한다.'),
-                        expertReviewed=False, currentStandardReviewed=False, steps=solution.get('steps', [solution['summary']]), references=solution.get('references', []))
-        records.append(dict(id=f'official-{year}-{exam}-{subject}-{number:02}', subjectId=subject, kind='official',
-                            unit=solution['unit'], prompt=prompt, options=options, content=dict(prompt=prompt_blocks, options=option_blocks), media=media,
-                            text=prompt + '\n' + '\n'.join(m + o for m, o in zip('①②③④', options)), answer=answer - 1,
-                            explanation=solution['summary'], choiceNotes=solution['choiceNotes'], solution=solution,
-                            explanationSource='공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전', source='인사혁신처',
-                            year=year, number=number, booklet=booklet, examDate=review['examDate'], examType=exam,
-                            examName=f'{name} 9급', examId=f'{exam}-9-{year}', answerPublished=review['answerPublished'],
-                            sourceUrl=review['sourceUrl'], answerSourceUrl=review['answerSourceUrl'],
-                            sourceSha256=review['sourceSha256'], answerSha256=review['answerSha256'],
-                            original=dict(file=review['sourceFile'], sha256=review['sourceSha256'], format='hwp'),
-                            verification=dict(officialAnswersVerified=True, transcriptionSelfChecked=True, fullPageVisualSelfChecked=True,
-                                              answer='official-final-key-matched', figures='lossless-source-pixels-matched', equations='supported-subset-converted',
-                                              explanation='self-checked', paperReviewStatus='partial-review-pending' if pending else 'complete-self-reviewed',
-                                              publishedQuestionCount=20-len(pending), originalQuestionCount=20, pendingOriginalNumbers=sorted(pending),
-                                              expertReviewed=False, currentStandardReviewed=False, checkedAt=review['checkedAt']), publishReady=True))
+        records.append(make_record(review, name, number, solution, prompt, options, prompt_blocks, option_blocks, media, pending))
     return records, assets
 
 

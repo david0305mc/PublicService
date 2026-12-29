@@ -223,5 +223,57 @@ class Civil2019Tests(unittest.TestCase):
         self.assertAlmostEqual(.85*.8*35/255*3/7, .04)
 
 
+class Civil2018Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.papers = [module.build(path) for path in module.REVIEWS_2018]
+
+    def test_final_keys_and_voided_question(self):
+        keys = ['14341122243112344324', '33224311214231344232', '23341242343211221231', '1413324X144422313231']
+        for i, (rows, images) in enumerate(self.papers):
+            self.assertEqual(''.join('X' if q.get('voided') else str(q['answer'] + 1) for q in rows), keys[i])
+            for n, q in enumerate(rows, 1):
+                self.assertEqual(q['booklet'], '가' if i < 2 else 'B')
+                self.assertEqual(q['number'], n)
+                self.assertEqual(len(q['choiceNotes']), 4)
+                self.assertFalse(q['verification']['expertReviewed'])
+        void = self.papers[3][0][7]
+        self.assertIsNone(void['answer'])
+        self.assertIsNone(void['solution']['answer'])
+        self.assertIn('정답 없음', void['solution']['formula'])
+
+    def test_full_originals(self):
+        for rows, images in self.papers:
+            self.assertEqual(len({a['path'] for a in images}), 20)
+            for q, image in zip(rows, images):
+                self.assertTrue(q['original']['includesChoices'])
+                self.assertEqual(q['original']['format'], 'pdf')
+                self.assertEqual(image['sourceSha256'], q['sourceSha256'])
+                self.assertEqual(q['content']['prompt'][0][0]['path'], image['path'])
+                self.assertEqual(q['media'][0]['path'], image['path'])
+                self.assertTrue(image['lossless'])
+                self.assertFalse(image['resized'])
+
+    def test_changed_key_or_pixels_rejected(self):
+        path = module.REVIEWS_2018[3]
+        for change in ['key', 'pixels']:
+            review = module.read(path)
+            if change == 'key':
+                review['answers'][7] = 2
+            else:
+                review['regions'][0]['pixels'][0] += 1
+            with patch.object(module, 'read', return_value=review), self.assertRaises(AssertionError):
+                module.build(path)
+
+    def test_calculations(self):
+        self.assertEqual(10*1.2 + 3*.4, 13.2)
+        self.assertEqual((4050-1500)*300/(.85*30*200), 150)
+        self.assertEqual(10*(190-50+44**2/(4*110)), 1444)
+        self.assertAlmostEqual((200/200000 + 50/10000)*1000, 6)
+        self.assertEqual(.75*(min(.6*400*800, .6*200*1300) + 400*200)/1000, 177)
+        horizontal = (300e6/(300*500**2/6) - 12)/(1/(300*500) + 250/(300*500**2/6))
+        self.assertAlmostEqual(horizontal/12000, 37.5)
+
+
 if __name__ == '__main__':
     unittest.main()
