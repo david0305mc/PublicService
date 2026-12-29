@@ -66,6 +66,7 @@ TECH_SUBJECTS = {
     'personnel': '인사ㆍ조직론',
 }
 PAPERS = {
+    'procedure': ('형사소송법', 55),
     'criminal': ('형법', 54),
     'publicadmin': ('행정학', 52),
     'publiclaw': ('행정법', 51),
