@@ -55,6 +55,7 @@ void main() {
   });
   for (final (subject, track) in [
     ('regional', 'local7'),
+    ('korean', 'local7'),
     ('constitution', 'local7'),
     ('publiclaw', 'local7'),
     ('publicadmin', 'local7'),
