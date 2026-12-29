@@ -12,7 +12,7 @@ import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'mobile/content/reviews/subject-gaps.md'
-YEARS = range(2017, 2027)
+YEARS = range(2020, 2027)
 EXAMS = {'national': '국가', 'local': '지방'}
 # Paired tracks first, then subjects complementing papers already in the app.
 FIRST = ['computer', 'security', 'construction', 'structure', 'electrical',
@@ -96,6 +96,8 @@ def inventory():
     sources = read('data/expansion/sources.json')['entries']
     files = defaultdict(list)
     for row in sources:
+        if row["year"] not in YEARS:
+            continue
         verified(row['path'], row['sha256'])
         pair = original(row)
         if pair:
@@ -164,10 +166,10 @@ def report():
     old = {s['subjectId'] for s in read('data/expansion/coverage.json')['subjects'] if not s['official']}
     comparison = '기존 목록과 일치한다' if old == set(missing) else f'기존 {len(old)}과목에서 갱신한 결과다'
     completed = {q['id'] for q in bank['questions'] if q['kind'] == 'official'}
-    next_year = next((year for year in range(2025, 2016, -1)
+    next_year = next((year for year in reversed(YEARS)
                       if not all(f'official-{year}-{e}-{s}-{n:02}' in completed
                                  for e in EXAMS for s in FIRST[:2] for n in range(1,21))), None)
-    next_task = f'다음은 {next_year}년 전산개발이다.' if next_year else '전산개발 10개년 수록 완료.'
+    next_task = f'다음은 {next_year}년 전산개발이다.' if next_year else '전산개발 7개년 수록 완료.'
     dev_done = all(f'official-2026-{e}-{s}-{n:02}' in completed
                    for e in EXAMS for s in FIRST[:2] for n in range(1, 21))
     hashes = read('data/exam-hashes.json')
@@ -182,13 +184,15 @@ def report():
     lines = [
         '# 공무원 미수록 과목 대조표',
         '',
+        '신규 과목 작업 대상은 2020~2026년 시행 시험에 한정한다. 기존 수록 자료는 보존한다.',
+        '',
         f"앱 `{bank['contentVersion']}` 기준. 공식 문항이 없는 {len(missing)}과목은 {comparison}. "
         f"이 중 {len(order)}과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. "
         f"나머지 {len(only_key)}과목은 2025 국가직 7급 2차 정답표에서 과목명을 확인했고 {len(other)}과목은 별도 조사 대상이다.",
         '',
         '## 2026년 전산개발 80문항 '+('수록 완료' if dev_done else '착수 자료'),
         '',
-        '두 전문과목 모두 10개년 양 시행처에 자료가 있고, 최신 회차에 한글 파일과 PDF가 있어 두 형식을 함께 검증할 수 있다. '
+        '두 전문과목 모두 7개년 양 시행처에 자료가 있고, 최신 회차에 한글 파일과 PDF가 있어 두 형식을 함께 검증할 수 있다. '
         '수록을 시작한 과목은 전체 미수록 목록에서 제외한다. 원본 해시로 `data/expansion/sources.json`에서 파일을 찾는다.',
         '',
         '|시행처|과목|책형|원본|최종정답 쪽|문제지 SHA-256|',
@@ -211,7 +215,7 @@ def report():
         '## 9급 미수록 과목 착수 순서',
         '',
         '전산개발 → 건축 → 전기 → 일반기계 순으로 전문과목을 묶고, 농업·산림자원·사서는 기존 수록 과목의 짝을 먼저 채운다. '
-        '이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년부터 과거로, 같은 해는 국가직부터 진행한다.',
+        '이후에는 자료가 많은 과목부터 동률이면 가나다순으로 진행한다. 각 묶음은 2026년부터 2020년까지만 역순으로, 같은 해는 국가직부터 진행한다.',
         '',
         f'아래 {total}건은 과목·시행처·연도 조합 수다. 같은 회차의 파일 형식과 책형은 중복 집계하지 않았다. '
         '추가선발·교육청 시험은 제외했다. —는 이번 범위에서 대응 자료를 찾지 못했다는 뜻이다.',
@@ -234,8 +238,8 @@ def report():
           for exam, year, name, kind in issues if kind == '정답 특이 행'
           for book, number, answer in [SPECIAL[exam, year, name]]],
         '',
-        '- 2026 국가직 파일명 건죽구조는 HWPX 본문 표제에서 건축구조를 확인했다. 직업상담·심리학개론의 가운뎃점 표기와 2017년 파일명 (9)는 검색에만 정규화했다.',
-        '- 지방직 2017~2019년 지역사회간호학은 지역사회간호 후보로 묶었다. 지방직 회계학은 출제 범위 표기를 재검토한다. 2023년 B책형은 범위 표기가 다른 두 문제지와 정답 행을 따로 보존하고 한 조합으로 셌다.',
+        '- 2026 국가직 파일명 건죽구조는 HWPX 본문 표제에서 건축구조를 확인했다. 직업상담·심리학개론의 가운뎃점 표기만 검색에만 정규화했다.',
+        '- 지방직 회계학은 출제 범위 표기를 재검토한다. 2023년 B책형은 범위 표기가 다른 두 문제지와 정답 행을 따로 보존하고 한 조합으로 셌다.',
         '- 일반·개론·총론 과목은 구분한다. 본문 검토 전에는 동일 과목 확정이나 앱 수록, 채점 승인을 하지 않는다.',
         '',
         '## 추가 원본 조사',
@@ -251,7 +255,7 @@ def report():
         '## 재현 방법',
         '',
         '앱 자료 생성 후 `.venv/bin/python scripts/mobile_subject_gaps.py --check`로 이 목록을 대조한다. '
-        '기존 원본 목록의 각 파일과 정답 PDF를 SHA-256으로 확인한다. 9급은 같은 연도·시행처의 앱 응용역학 책형을 기준으로 파일명과 정답 행을 연결한다. '
+        '2020~2026년 원본 목록의 각 파일과 정답 PDF를 SHA-256으로 확인한다. 9급은 같은 연도·시행처의 앱 응용역학 책형을 기준으로 파일명과 정답 행을 연결한다. '
         '원본 목록에 이용허락 확인이 남은 파일은 수록 전 별도 확인한다.',
     ]
     if any(kind == '원본 대응 확인' for *_, kind in issues):
@@ -269,4 +273,4 @@ if __name__ == '__main__':
             raise SystemExit('미수록 과목 대조표 불일치')
     else:
         REPORT.write_text(content, encoding='utf8')
-    print(content.splitlines()[2])
+    print(next(line for line in content.splitlines() if line.startswith('앱 ')))

@@ -25,9 +25,15 @@ class SubjectGapTests(unittest.TestCase):
         for short, long in [('형법', '형법총론'), ('경제학', '경제학개론'), ('회계학', '회계학(감사)')]:
             self.assertNotEqual(gaps.normalize(short), gaps.normalize(long))
 
+    def test_new_subject_year_limits(self):
+        self.assertEqual(list(gaps.YEARS), list(range(2020, 2027)))
+        report = gaps.report()
+        self.assertIn('2020~2026년', report)
+        self.assertNotRegex(report, r'\b(?:201[789]|202[789])\b')
+
     def test_years_do_not_fill_gaps(self):
-        cases = {('local', 2017), ('local', 2019), ('national', 2024), ('national', 2025)}
-        self.assertEqual(gaps.years(cases, 'local'), '2019, 2017')
+        cases = {('local', 2019), ('local', 2020), ('local', 2022), ('local', 2027), ('national', 2024), ('national', 2025)}
+        self.assertEqual(gaps.years(cases, 'local'), '2022, 2020')
         self.assertEqual(gaps.years(cases, 'national'), '2024~2025')
         self.assertEqual(gaps.years({}, 'national'), '—')
 
