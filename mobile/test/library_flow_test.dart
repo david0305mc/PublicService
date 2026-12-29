@@ -178,7 +178,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('일반토목').last);
+      // Additional tracks can put this entry outside the lazily built menu.
+      final civil = find.text('일반토목');
+      await tester.scrollUntilVisible(
+        civil,
+        120,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(civil);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('내 시험 저장'));
       await tester.tap(find.text('내 시험 저장'));

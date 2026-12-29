@@ -44,7 +44,9 @@ CHEMISTRY = [f'mobile/content/reviews/chemistry-2026-{exam}-chemistry.json'
              for exam in ('national', 'local')]
 ENVIRONMENT = [f'mobile/content/reviews/environment-2026-{exam}-engineering.json'
                for exam in ('national', 'local')]
-TRACKS = {'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
+ACCOUNTING = [f'mobile/content/reviews/accounting-2026-{exam}-accounting.json'
+              for exam in ('national', 'local')]
+TRACKS = {'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
 MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering')
@@ -71,7 +73,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -82,6 +84,23 @@ def validate(r):
     with fitz.open(verified(r['answerFile'], r['answerSha256'])) as doc:
         words = doc[r['answerPage']-1].get_text('words')
         label, = [w for w in words if w[4] == r['subjectName']]
+        if subject == 'accounting':
+            # The local answer row is aligned with the second of three title lines.
+            if exam == 'local':
+                scope = normalize(r['scope'])
+                with fitz.open(ROOT/r['sourceFile']) as paper:
+                    header = normalize(paper[0].get_text())
+                names = sorted((w for w in words if 54 < w[0] < 180 and -2 < w[1]-label[1] < 27),
+                               key=lambda w: (round(w[1]/5), w[0]))
+                if scope != normalize(''.join(w[4] for w in names)) or scope not in header:
+                    raise ValueError('회계학 출제 범위 불일치')
+                label, = [w for w in names if w[4] == '(회계원리,']
+            else:
+                with zipfile.ZipFile(ROOT/r['sourceFile']) as archive:
+                    root = ET.fromstring(archive.read('Contents/section0.xml'))
+                    header = normalize(''.join(t.text or '' for t in root.iterfind('.//{*}t'))[:400])
+            if not r['instructions'] or normalize(r['instructions']) not in header:
+                raise ValueError('회계학 공통 조건 불일치')
         book, *key = [normalize(w[4]) for w in sorted(words) if w[0] > 170 and abs(w[1]-label[1]) < 4]
         # The PDF splits the two accepted choices in one cell into two words.
         if key[16:18] == ['1,', '2']:
@@ -129,7 +148,7 @@ def equation(script):
     return ' '.join(value.replace(' )', ')').replace('=D', '= D').replace('=E', '= E').split())
 
 
-def table(xml):
+def table(xml, accounting=False):
     root = ET.fromstring(xml)
     # Nested blanks in security #17 are part of their parent paragraph.
     scripts = [e.text for e in root.iterfind('.//{*}script')]
@@ -145,6 +164,26 @@ def table(xml):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if accounting:
+        if '매출채권' in xml and '소모품비' in xml:
+            ledgers = []
+            for tbl in root.iterfind('.//{*}tbl'):
+                title, *entries = [[cell(c).strip() for c in tr.findall('./{*}tc')]
+                                   for tr in tbl.findall('./{*}tr')]
+                assert len(title) == 1 and all(len(row) == 2 for row in entries)
+                ledgers.append(dict(type='table', caption=title[0],
+                                    rows=[['차변', '대변'], *[row for row in entries if any(row)]]))
+            assert [t['caption'] for t in ledgers] == ['매출채권', '소모품비']
+            return ledgers
+        if rows == [['']]:
+            return dict(type='text', text='□')
+        if len(rows) > 1:
+            caption = {(5, 4): '원가자료', (3, 2): '생산량별 고정원가', (3, 3): '자본 변동',
+                       (4, 3): '재무 자료', (5, 2): '생산 자료'}[len(rows), len(rows[0])]
+            if caption == '생산 자료':
+                assert rows[0][1].endswith('완성도 )')
+                rows[0][1] = rows[0][1].replace('완성도 )', '완성도 □)')
+            return dict(type='table', caption=caption, rows=rows)
     if scripts == list('ABCDF'):
         assert len(rows) == 17 and all(len(row) == 5 for row in rows)
         assert [''.join(row[:4]) for row in rows[1:]] == [format(i, '04b') for i in range(16)]
@@ -244,7 +283,7 @@ def chemistry_box(xml):
     return dict(type='table', caption=caption, rows=rows)
 
 
-def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False):
+def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False):
     result = []
     for paragraph in source:
         line = []
@@ -297,7 +336,10 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
                         line.extend([dict(type='text', text=mark+'.'),
                                      dict(type='image', path=image['BinData/'+member+'.tif'], alt=mark+' 그래프')])
                 else:
-                    box = table(xml)
+                    box = table(xml, accounting)
+                    if isinstance(box, list):
+                        line.extend(box)
+                        continue
                     if box.get('text', '').startswith('HMAC('):
                         box['text'] = box['text'].replace('K+', 'K⁺')
                     line.append(box)
@@ -316,7 +358,8 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
 def plain(lines):
     def text(t):
         if t['type'] == 'table':
-            return '\n'.join(' '.join(row) for row in t['rows'])
+            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비') else ''
+            return caption + '\n'.join(' '.join(row) for row in t['rows'])
         return t.get('text', t.get('label', t.get('alt')))
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
 
@@ -392,7 +435,7 @@ def hwpx_paper(r, name):
     }.get(folder)
     rows = []
     flags = dict(native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
-                 chemistry=r['subjectId'] == 'chemistry')
+                 chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
         n = q['number']
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
@@ -433,6 +476,12 @@ def build(path):
     else:
         rows, assets = civil.build_pdf_paper(dict(r, pending=[]), name)
     for row, s in zip(rows, r['solutions']):
+        if r['subjectId'] == 'accounting':
+            # Keep the paper-wide assumptions available during single-question practice.
+            notice = r['instructions']
+            row['content']['prompt'].append([dict(type='text', text=notice)])
+            row['text'] = row['text'].replace(row['prompt'], row['prompt'] + '\n' + notice, 1)
+            row['prompt'] += '\n' + notice
         # Use the normal explanation and four notes, without civil design headings.
         row.pop('solution')
         if r['subjectId'] not in MATH_SUBJECTS:

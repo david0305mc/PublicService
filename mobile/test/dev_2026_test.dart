@@ -22,9 +22,12 @@ void main() {
     (2026, 'safety-9'),
     (2026, 'electronics-9'),
     (2026, 'environment-9'),
+    (2026, 'tax-9'),
+    (2026, 'customs-9'),
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
+      'tax-9' || 'customs-9' => ['accounting'],
       'environment-9' => ['chemistry', 'engineering'],
       'electronics-9' => ['electronics'],
       'safety-9' => ['safety', 'disaster'],
@@ -106,6 +109,9 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final id in [
+        'accounting-06',
+        'accounting-09',
+        'accounting-20',
         'engineering-05',
         'engineering-08',
         'engineering-14',
@@ -125,6 +131,11 @@ void main() {
         expect(q.body, contains('paper-choices'));
         if (['computer-13', 'chemistry-06', 'chemistry-10'].contains(id)) {
           expect(q.body, contains('<table'));
+        }
+        if (id == 'accounting-09') {
+          expect('<table'.allMatches(q.body), hasLength(2));
+          expect(q.body, contains('매출채권'));
+          expect(q.body, contains('소모품비'));
         }
         if (id == 'chemistry-12') expect(q.body, contains('Sn⁴⁺'));
         if (id == 'computer-18') {
@@ -166,6 +177,8 @@ void main() {
       'local-industrialchemistry-17',
       'local-chemicalengineering-19',
       'national-chemistry-19',
+      'local-accounting-13',
+      'local-accounting-20',
       'local-engineering-19',
       'local-engineering-20',
       'local-chemistry-13',

@@ -105,6 +105,30 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_accounting_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'accounting')
+        national, local = self.check_papers(dev.ACCOUNTING, (0, 20), (4, 3))
+        for q in national + local:
+            self.assertIn('한국채택국제회계기준', q['prompt'])
+        bad = dev.read(dev.ACCOUNTING[1])
+        bad['scope'] = '회계학(감사)'
+        with self.assertRaisesRegex(ValueError, '출제 범위'):
+            dev.validate(bad)
+        ledgers = [t for line in national[8]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual([t['caption'] for t in ledgers], ['매출채권', '소모품비'])
+        self.assertEqual(ledgers[0]['rows'][1][1].split(), ['현금', '42,000'])
+        self.assertEqual(ledgers[1]['rows'][1][0].split(), ['현금', '10,000'])
+        self.assertEqual(national[19]['prompt'].count('□'), 2)
+        self.assertEqual(national[19]['answer'], 0)
+        self.assertEqual(len(local[13]['references']), 4)
+        self.assertIn('joNo=002900', national[17]['references'][0]['url'])
+        self.assertIn('joNo=000900', local[14]['references'][0]['url'])
+        ex_rights = (9000*1000 + 2000*500)/11000
+        shares = round((9000*1000/ex_rights + 11000)/2)
+        self.assertEqual(local[19]['options'][local[19]['answer']], f'{shares:,}주')
+        self.assertEqual(local[12]['options'][local[12]['answer']], '￦17,000')
+
     def test_environment_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2025, 'environment')

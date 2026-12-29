@@ -198,7 +198,7 @@ def review_queue(bank, missing, matches, order):
     # Keep extracted keys separate from the independently transcribed review files.
     lines = ['', '## 시험지별 검토 대기 목록', '',
              '문제지 표제·번호와 최종정답 20칸을 기계 대조했다. 정답 후보는 지면 대조용이며 앱 채점에는 사용하지 않는다. '
-             '문제지 해시로 원본 목록을 검색한다. 회계학의 범위 표기는 추가 확인한다.', '',
+             '문제지 해시로 원본 목록을 검색한다.', '',
              '|과목|시행처·책형|정답표|1~20번 대조 후보|문제지 SHA-256|',
              '|---|---|---|---|---|']
     rules = []
@@ -294,7 +294,7 @@ def report():
           for exam, year, name, kind in issues if kind == '정답 특이 행'
           for book, number, answer in [SPECIAL[exam, year, name]]],
         '- 2026 국가직 파일명 건죽구조는 HWPX 본문 표제에서 건축구조를 확인했다. 직업상담·심리학개론의 가운뎃점 표기를 검색에만 정규화했다.',
-        '- 지방직 회계학은 출제 범위 표기를 재검토한다.',
+        '- 2026년 지방직 회계학은 문제지와 정답표에서 회계원리, 원가회계 및 정부회계 포함 표기를 대조했다.',
         '- 일반·개론·총론 과목은 구분한다. 본문 검토 전에는 동일 과목 확정이나 앱 수록, 채점 승인을 하지 않는다.',
         '',
         '## 추가 원본 조사',
