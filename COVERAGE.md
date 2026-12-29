@@ -1,5 +1,13 @@
 # 수록 및 검수 현황
 
+## 2026년 국가직 7급 1차 자료해석 공식 문항 (2026-12-30)
+
+7월 18일 사책형과 7월 27일 확정 정답 3쪽을 대조했다. 7·9번의 다음 단에 이어지는 보기와 19·20번의 공통 표를 보존했다. 7급 PSAT 세 영역 총 75문항과 선지 풀이 375개 수록을 마쳤다. 25문항과 무손실 WebP 25개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6015) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6016) · [공공데이터포털](https://www.data.go.kr/data/15060913/fileData.do).
+
+앱 10,095문항(공식 10,059개, 예제 36개), 이미지 3,359개, `mobile-b03f9b3cb25e04d7f60c`. 전문 감수와 실기기 확인은 남았다.
+
+채점용 공식 문항이 없는 14과목은 별도 추적한다. 다음은 국가직 5급 1차 언어논리 검토다.
+
 ## 2026년 국가직 7급 1차 상황판단 공식 문항 (2026-12-30)
 
 7월 18일 사책형 1~25번과 7월 27일 확정 정답 2쪽을 대조했다. 지문 속 규정만 적용했고 19·20번에는 공통 자료를 각각 연결했다. 21번 순열과 22번 정수 조합을 별도로 검산했다. 25문항과 무손실 WebP 25개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6015) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6016) · [공공데이터포털](https://www.data.go.kr/data/15060913/fileData.do).

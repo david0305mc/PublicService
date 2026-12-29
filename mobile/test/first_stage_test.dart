@@ -14,7 +14,7 @@ void main() {
       final papers = controller.myPapers;
       expect(
         papers.map((p) => p.subject),
-        unorderedEquals(['verbal', 'judgment']),
+        unorderedEquals(['verbal', 'datainterpretation', 'judgment']),
       );
       for (final paper in papers) {
         expect(paper.questions, hasLength(25));
