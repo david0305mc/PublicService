@@ -154,6 +154,18 @@ class DevPapers(unittest.TestCase):
         self.assertEqual(db.execute('SELECT sno FROM student').fetchall(), [(300,)])
         db.close()
 
+    def test_wireless(self):
+        rows, = self.check_papers(dev.WIRELESS, (0,), (2, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '33441211431124224223')
+        self.assertIn('M(f-f_(c))+M(f+f_(c))', rows[6]['options'][0])
+        self.assertIn('(1)/(4)', rows[10]['options'][3])
+        self.assertTrue(any(t.get('sup') and t['text'] == '8' for t in rows[10]['content']['prompt'][0]))
+        self.assertEqual(rows[13]['options'][0], '(1)/(2)배')
+        for n, result in [(10, 16000*8//(2*8000)), (13, 2*(100+10)), (14, (9//3)**2)]:
+            q = rows[n-1]
+            self.assertEqual(q['options'][q['answer']].rstrip('배'), str(result))
+        self.assertIn('철회', rows[19]['references'][0]['label'])
+
     def test_network(self):
         rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')

@@ -522846,6 +522846,3276 @@
           "label": "검토 근거"
         }
       ]
+    },
+    {
+      "id": "official-2026-national-wireless-01",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "푸리에 변환",
+      "prompt": "푸리에 변환에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "sinc 함수의 푸리에 변환은 사각파 함수 모양을 갖는다.",
+        "임펄스 함수 δ(t)의 푸리에 변환은 1이다.",
+        "코사인 함수의 푸리에 변환은 사인 함수 모양을 갖는다.",
+        "주기 임펄스 함수의 푸리에 변환은 주기 임펄스 함수 모양을 갖는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "푸리에 변환에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  sinc 함수의 푸리에 변환은 사각파 함수 모양을 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  임펄스 함수 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "delta (t)",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "δ"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "δ(t)"
+              },
+              {
+                "type": "text",
+                "text": "의 푸리에 변환은 1이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  코사인 함수의 푸리에 변환은 사인 함수 모양을 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주기 임펄스 함수의 푸리에 변환은 주기 임펄스 함수 모양을 "
+              },
+              {
+                "type": "text",
+                "text": "갖는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "푸리에 변환에 대한 설명으로 옳지 않은 것은?\n①sinc 함수의 푸리에 변환은 사각파 함수 모양을 갖는다.\n②임펄스 함수 δ(t)의 푸리에 변환은 1이다.\n③코사인 함수의 푸리에 변환은 사인 함수 모양을 갖는다.\n④주기 임펄스 함수의 푸리에 변환은 주기 임펄스 함수 모양을 갖는다.",
+      "answer": 2,
+      "explanation": "코사인은 양과 음의 두 복소지수 성분으로 분해되므로 주파수 영역에는 두 개의 임펄스가 나타난다.",
+      "choiceNotes": [
+        "sinc와 직사각형 함수는 푸리에 변환 쌍이다. 정의에 따라 폭과 높이는 달라진다.",
+        "원점의 단위 임펄스는 모든 주파수에서 변환값이 1이다.",
+        "순수 코사인의 스펙트럼은 ±반송 주파수에 위치한 선 스펙트럼이다. 사인 곡선은 나오지 않는다.",
+        "일정 간격의 임펄스 열은 주파수 영역에서도 일정 간격의 임펄스 열로 나타난다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-02",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "변조 방식의 대역폭",
+      "prompt": "동일한 기저대역 정보신호를 아날로그 변조할 때 변조된 신호의 대역폭이 가장 좁은 방식은?",
+      "options": [
+        "DSB-SC(double sideband-suppressed carrier)",
+        "DSB-TC(double sideband-transmitted carrier)",
+        "SSB(single sideband)",
+        "협대역 FM(narrow band frequency modulation)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동일한 기저대역 정보신호를 아날로그 변조할 때 변조된 신호의 "
+            },
+            {
+              "type": "text",
+              "text": "대역폭이 가장 좁은 방식은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  DSB-SC(double sideband-suppressed carrier)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  DSB-TC(double sideband-transmitted carrier)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  SSB(single sideband)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  협대역 FM(narrow band frequency modulation)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동일한 기저대역 정보신호를 아날로그 변조할 때 변조된 신호의 대역폭이 가장 좁은 방식은?\n①DSB-SC(double sideband-suppressed carrier)\n②DSB-TC(double sideband-transmitted carrier)\n③SSB(single sideband)\n④협대역 FM(narrow band frequency modulation)",
+      "answer": 2,
+      "explanation": "기저대역 폭을 B라고 두면 한쪽 측파대만 보내는 SSB가 B만 사용한다.",
+      "choiceNotes": [
+        "반송파를 억제해도 상·하측파대가 모두 있어 폭은 2B다.",
+        "반송파를 보내는 양측파대 방식도 점유 폭은 2B다.",
+        "SSB는 상측파대 또는 하측파대 하나만 이용해 대역폭이 가장 좁다.",
+        "협대역 FM도 근사적으로 반송파 양쪽의 주된 측파대를 포함하므로 약 2B를 차지한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-03",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "마이크로파 전파",
+      "prompt": "마이크로파에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "비, 눈, 안개 등 기상조건에 따라 감쇠될 수 있다.",
+        "단파에 비하여 고지향성을 갖는 안테나의 소형화에 유리하다.",
+        "마이크로파 응용 분야로는 위성통신, 레이더 등이 있다.",
+        "자유공간 경로 손실은 주파수가 낮을수록 증가하는 경향이 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  마이크로파에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  비, 눈, 안개 등 기상조건에 따라 감쇠될 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  단파에 비하여 고지향성을 갖는 안테나의 소형화에 유리하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  마이크로파 응용 분야로는 위성통신, 레이더 등이 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  자유공간 경로 손실은 주파수가 낮을수록 증가하는 경향이 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "마이크로파에 대한 설명으로 옳지 않은 것은?\n①비, 눈, 안개 등 기상조건에 따라 감쇠될 수 있다.\n②단파에 비하여 고지향성을 갖는 안테나의 소형화에 유리하다.\n③마이크로파 응용 분야로는 위성통신, 레이더 등이 있다.\n④자유공간 경로 손실은 주파수가 낮을수록 증가하는 경향이 있다.",
+      "answer": 3,
+      "explanation": "같은 거리에서 자유공간 경로 손실은 주파수의 제곱에 비례한다.",
+      "choiceNotes": [
+        "강우나 안개 등에 의한 산란과 흡수로 감쇠가 생길 수 있다.",
+        "파장이 짧아 같은 지향성을 얻는 데 필요한 안테나 크기를 줄일 수 있다.",
+        "높은 지향성과 넓은 대역을 이용할 수 있어 위성통신과 레이더에 활용한다.",
+        "주파수가 낮아지면 파장이 길어져 같은 거리의 자유공간 경로 손실은 작아진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-04",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "전력비와 데시벨",
+      "prompt": "신호의 전력이 10 [dB] 증가한다는 의미는?",
+      "options": [
+        "신호의 전력이 변함없다.",
+        "신호의 전력이 2배가 된다.",
+        "신호의 전력이 5배가 된다.",
+        "신호의 전력이 10배가 된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  신호의 전력이 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dB] 증가한다는 의미는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  신호의 전력이 변함없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  신호의 전력이 2배가 된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  신호의 전력이 5배가 된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  신호의 전력이 10배가 된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "신호의 전력이 10 [dB] 증가한다는 의미는?\n①신호의 전력이 변함없다.\n②신호의 전력이 2배가 된다.\n③신호의 전력이 5배가 된다.\n④신호의 전력이 10배가 된다.",
+      "answer": 3,
+      "explanation": "전력비를 R라 하면 증가량은 10 log₁₀ R이다. 10 dB라면 log₁₀ R가 1이다.",
+      "choiceNotes": [
+        "전력비 1은 0 dB에 해당한다.",
+        "2배는 약 3 dB 증가다.",
+        "5배는 약 7 dB 증가다.",
+        "10의 1제곱이므로 전력은 10배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-05",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "전리층 전파",
+      "prompt": "다음 중 전리층에서 반사되는 특성을 이용하는 통신에 가장 적합한 주파수 대역은?",
+      "options": [
+        "HF(high frequency)",
+        "VHF(very high frequency)",
+        "UHF(ultra high frequency)",
+        "SHF(super high frequency)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  다음 중 전리층에서 반사되는 특성을 이용하는 통신에 가장 적합한 주파수 대역은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  HF(high frequency)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  VHF(very high frequency)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  UHF(ultra high frequency)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  SHF(super high frequency)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 중 전리층에서 반사되는 특성을 이용하는 통신에 가장 적합한 주파수 대역은?\n①HF(high frequency)\n②VHF(very high frequency)\n③UHF(ultra high frequency)\n④SHF(super high frequency)",
+      "answer": 0,
+      "explanation": "전리층을 통해 전파가 다시 지표로 돌아와 먼 곳까지 전달되는 대표적인 대역을 찾는다.",
+      "choiceNotes": [
+        "HF는 3~30 MHz의 단파로 전리층을 이용한 장거리 통신에 적합하다.",
+        "VHF도 특수 조건에서 멀리 전파될 수 있지만 보통 가시거리 통신에 사용한다.",
+        "UHF는 통상 전리층을 통과하므로 제시한 전파 방식의 대표 대역이 아니다.",
+        "SHF는 직진성이 강하며 위성 링크 등에 쓰인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-06",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "잔류측파대 변조",
+      "prompt": "잔류대역폭이 메시지 대역폭의 25 %인 VSB(vestigial sideband) 변조 방식에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "측파대 성형필터(VSB-shaping filter)를 사용한다.",
+        "직류성분이 없을 때만 사용이 가능하다.",
+        "DSB 방식보다 더 좁은 대역폭이 사용된다.",
+        "텔레비전 신호를 전송하기에 알맞다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  잔류대역폭이 메시지 대역폭의 25"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "%인 VSB(vestigial sideband) 변조 방식에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  측파대 성형필터(VSB-shaping filter)를 사용한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  직류성분이 없을 때만 사용이 가능하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  DSB 방식보다 더 좁은 대역폭이 사용된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  텔레비전 신호를 전송하기에 알맞다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "잔류대역폭이 메시지 대역폭의 25 %인 VSB(vestigial sideband) 변조 방식에 대한 설명으로 옳지 않은 것은?\n①측파대 성형필터(VSB-shaping filter)를 사용한다.\n②직류성분이 없을 때만 사용이 가능하다.\n③DSB 방식보다 더 좁은 대역폭이 사용된다.\n④텔레비전 신호를 전송하기에 알맞다.",
+      "answer": 1,
+      "explanation": "VSB는 한쪽 측파대 전체와 다른 쪽 일부를 남겨 저주파 성분 근처의 필터 설계를 쉽게 한다.",
+      "choiceNotes": [
+        "측파대 일부를 알맞게 남기도록 성형필터를 사용한다.",
+        "직류 부근 성분도 전송할 수 있다. 직류가 없어야 한다는 제한은 없다.",
+        "메시지 폭이 B이면 잔류 폭이 0.25B이므로 총 1.25B다. 양측파대의 2B보다 작다.",
+        "낮은 주파수 성분이 중요한 아날로그 텔레비전 영상 신호에 쓰였다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-07",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "주파수 이동",
+      "prompt": "정보신호 m(t)를 반송파 신호 cos(2πf_(c)t)를 이용하여 DSB-SC 변조한 신호의 푸리에 변환을 바르게 나타낸 것은? (단, m(t)의 푸리에 변환이 M(f)이다)",
+      "options": [
+        "(1)/(2)[M(f-f_(c))+M(f+f_(c))]",
+        "(1)/(2)M(f)",
+        "M(f)",
+        "(1)/(2)[M(f-f_(c))+M(f+f_(c))] ＋ (1)/(2)M(f)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정보신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "m(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 반송파 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "cos(2 pi f  _{c} t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "cos(2πf_(c)t)"
+            },
+            {
+              "type": "text",
+              "text": "를 이용하여 DSB-SC "
+            },
+            {
+              "type": "text",
+              "text": "변조한 신호의 푸리에 변환을 바르게 나타낸 것은? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "m(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "푸리에 변환이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "M`(f)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "M"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "f"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "M(f)"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2} [M`(f-f  _{c} )`+`M`(f+f  _{c} )]",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "["
+                  ],
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "]"
+                  ]
+                ],
+                "label": "(1)/(2)[M(f-f_(c))+M(f+f_(c))]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2} M`(f)",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "(1)/(2)M(f)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "M`(f)",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "M(f)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2} [M`(f-f  _{c} )`+`M`(f+f  _{c} )]",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "["
+                  ],
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "]"
+                  ]
+                ],
+                "label": "(1)/(2)[M(f-f_(c))+M(f+f_(c))]"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＋"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2} M`(f)",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "M"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "(1)/(2)M(f)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정보신호 m(t)를 반송파 신호 cos(2πf_(c)t)를 이용하여 DSB-SC 변조한 신호의 푸리에 변환을 바르게 나타낸 것은? (단, m(t)의 푸리에 변환이 M(f)이다)\n①(1)/(2)[M(f-f_(c))+M(f+f_(c))]\n②(1)/(2)M(f)\n③M(f)\n④(1)/(2)[M(f-f_(c))+M(f+f_(c))] ＋ (1)/(2)M(f)",
+      "answer": 0,
+      "explanation": "시간 영역에서 코사인을 곱하면 원래 스펙트럼이 양·음의 반송 주파수만큼 각각 이동하고 진폭은 절반씩 된다.",
+      "choiceNotes": [
+        "두 이동본을 합한 뒤 1/2을 곱한 식이 코사인의 복소지수 전개와 일치한다.",
+        "크기만 절반으로 줄이고 주파수 이동을 빠뜨렸다.",
+        "원래의 기저대역 스펙트럼만 남아 있어 변조 효과가 없다.",
+        "두 이동본 외에 원위치의 스펙트럼까지 더했다. 주어진 곱에는 그 항이 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-08",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "레이더 거리 분해능",
+      "prompt": "펄스파 레이더의 거리 분해능에 영향을 주는 핵심 요소는?",
+      "options": [
+        "송신 파형의 펄스폭",
+        "송신 신호의 전력",
+        "송신 안테나 이득",
+        "송신 펄스 반복 주파수"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  펄스파 레이더의 거리 분해능에 영향을 주는 핵심 요소는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  송신 파형의 펄스폭"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  송신 신호의 전력"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  송신 안테나 이득"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  송신 펄스 반복 주파수"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "펄스파 레이더의 거리 분해능에 영향을 주는 핵심 요소는?\n①송신 파형의 펄스폭\n②송신 신호의 전력\n③송신 안테나 이득\n④송신 펄스 반복 주파수",
+      "answer": 0,
+      "explanation": "펄스 압축을 쓰지 않는 기본 펄스 레이더에서는 두 반사파가 시간상 분리되는지가 핵심이다.",
+      "choiceNotes": [
+        "펄스폭이 짧을수록 가까이 붙은 두 표적의 반사파를 구별하기 쉽다.",
+        "송신전력은 주로 탐지 가능한 신호의 세기에 영향을 준다.",
+        "안테나 이득은 신호 세기와 연관되고 빔폭은 각도 분해능과 관련된다.",
+        "펄스 반복 주파수는 주로 거리 모호성과 관련된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-09",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "안테나 특성",
+      "prompt": "안테나 성능을 나타내는 지표로 적합하지 않은 것은?",
+      "options": [
+        "이득",
+        "효율",
+        "지향성",
+        "선형성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  안테나 성능을 나타내는 지표로 적합하지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  이득"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  효율"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  지향성"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  선형성"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "안테나 성능을 나타내는 지표로 적합하지 않은 것은?\n①이득\n②효율\n③지향성\n④선형성",
+      "answer": 3,
+      "explanation": "안테나의 기본 방사 성능은 어느 방향으로 얼마나 효율적으로 전력을 내보내는지로 평가한다.",
+      "choiceNotes": [
+        "이득은 기준 안테나와 비교한 특정 방향의 방사 성능이다.",
+        "효율은 입력 전력 중 실제 방사되는 전력의 비율이다.",
+        "지향성은 평균에 비해 특정 방향으로 방사가 얼마나 집중되는지를 나타낸다.",
+        "선형성은 주로 증폭기 등의 입출력 왜곡을 평가하는 지표다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-10",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "PCM 전송률",
+      "prompt": "신호 cos(16,000πt) ＋ sin(4,000πt ＋ π)를 Nyquist 표본화율로 t ＝ 0 [s]에서 시작하여 표본화한다. 초당 16,000 [byte]로 신호를 PCM(pulse coded modulation) 전송할 때, 표본당 비트(bit) 수는?",
+      "options": [
+        "1",
+        "2",
+        "8",
+        "16"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "cos",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "cos"
+                ]
+              ],
+              "label": "cos"
+            },
+            {
+              "type": "text",
+              "text": "(16,000"
+            },
+            {
+              "type": "equation",
+              "sourceScript": "pi t",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ]
+              ],
+              "label": "πt"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＋"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "sin",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "sin"
+                ]
+              ],
+              "label": "sin"
+            },
+            {
+              "type": "text",
+              "text": "(4,000"
+            },
+            {
+              "type": "equation",
+              "sourceScript": "pi t",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ]
+              ],
+              "label": "πt"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＋"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "pi ",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "π"
+                ]
+              ],
+              "label": "π"
+            },
+            {
+              "type": "text",
+              "text": ")를 Nyquist 표본화율로 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "t",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "t"
+                ]
+              ],
+              "label": "t"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "equation",
+              "sourceScript": "s",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "s"
+                ]
+              ],
+              "label": "s"
+            },
+            {
+              "type": "text",
+              "text": "]에서 시작하여 표본화한다. 초당 16,000"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[byte]로 신호를 "
+            },
+            {
+              "type": "text",
+              "text": "PCM(pulse coded modulation) 전송할 때, 표본당 비트(bit) 수는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  16"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "신호 cos(16,000πt) ＋ sin(4,000πt ＋ π)를 Nyquist 표본화율로 t ＝ 0 [s]에서 시작하여 표본화한다. 초당 16,000 [byte]로 신호를 PCM(pulse coded modulation) 전송할 때, 표본당 비트(bit) 수는?\n①1\n②2\n③8\n④16",
+      "answer": 2,
+      "explanation": "각주파수를 2π로 나누면 8 kHz와 2 kHz다. 최고 주파수의 두 배인 초당 16000개를 표본화한다.",
+      "choiceNotes": [
+        "초당 바이트 수를 표본 수로 나눈 1은 바이트 단위다.",
+        "나이퀴스트 배수 2는 표본화율 산정에 쓰이며 비트 수가 아니다.",
+        "16000 byte/s를 128000 bit/s로 바꾸고 16000 sample/s로 나누면 표본당 8비트다.",
+        "최고 주파수 8000을 그대로 표본화율로 쓰면 16이 된다. 두 배로 표본화해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-11",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "파장과 안테나",
+      "prompt": "다음 설명 중 옳지 않은 것은? (단, 전파의 속도는 3 × 108 [m/s]이다)",
+      "options": [
+        "파장이 1 ～ 10 [μm]인 신호는 마이크로파이다.",
+        "파장이 1 ～ 10 [mm]인 신호는 밀리미터파이다.",
+        "동작 주파수가 높을수록 안테나의 크기를 줄일 수 있다.",
+        "자유공간에서 주파수가 300 [MHz]인 신호에 대한 (1)/(4)파장 모노폴 안테나의 길이는 25 [cm]이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 설명 중 옳지 않은 것은? (단, 전파의 속도는 3"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "×"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": "8",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "[m/s]이다"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  파장이 1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "～"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "["
+              },
+              {
+                "type": "equation",
+                "sourceScript": "mu ",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "μ"
+                  ]
+                ],
+                "label": "μ"
+              },
+              {
+                "type": "text",
+                "text": "m]인 신호는 마이크로파이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  파장이 1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "～"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[mm]인 신호는 밀리미터파이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  동작 주파수가 높을수록 안테나의 크기를 줄일 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "자유공간에서 주파수가 300"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[MHz]인 신호에 대한 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {4}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(4)"
+              },
+              {
+                "type": "text",
+                "text": "파장 모노폴 "
+              },
+              {
+                "type": "text",
+                "text": "안테나의 길이는 25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[cm]이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 설명 중 옳지 않은 것은? (단, 전파의 속도는 3 × 108 [m/s]이다)\n①파장이 1 ～ 10 [μm]인 신호는 마이크로파이다.\n②파장이 1 ～ 10 [mm]인 신호는 밀리미터파이다.\n③동작 주파수가 높을수록 안테나의 크기를 줄일 수 있다.\n④자유공간에서 주파수가 300 [MHz]인 신호에 대한 (1)/(4)파장 모노폴 안테나의 길이는 25 [cm]이다.",
+      "answer": 0,
+      "explanation": "미터 접두사를 먼저 확인한다. 마이크로미터와 밀리미터 사이에는 1000배 차이가 있다.",
+      "choiceNotes": [
+        "1~10 μm는 적외선 영역이다. 마이크로파라는 이름이 마이크로미터 파장을 뜻하지 않는다.",
+        "1~10 mm는 밀리미터파의 파장 범위다.",
+        "같은 파장 비율로 설계하면 주파수가 높을수록 길이를 줄일 수 있다.",
+        "300 MHz에서 파장은 1 m이고 그 4분의 1은 25 cm다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-12",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "주파수 변조",
+      "prompt": "아날로그 FM 변조기법의 특성으로 옳은 것은?",
+      "options": [
+        "변조된 신호의 진폭이 일정하므로 비선형 왜곡에 강하다.",
+        "정보신호의 진폭에 상관없이 변조된 신호의 대역폭이 일정하다.",
+        "Carson의 법칙으로 근사화할 경우 변조된 신호의 대역폭은 기저대역 정보신호의 대역폭과 상관없다.",
+        "변조지수에 상관없이 기저대역 정보신호와 변조된 신호가 선형관계를 갖는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  아날로그 FM 변조기법의 특성으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  변조된 신호의 진폭이 일정하므로 비선형 왜곡에 강하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정보신호의 진폭에 상관없이 변조된 신호의 대역폭이 일정하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Carson의 법칙으로 근사화할 경우 변조된 신호의 대역폭은 "
+              },
+              {
+                "type": "text",
+                "text": "기저대역 정보신호의 대역폭과 상관없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  변조지수에 상관없이 기저대역 정보신호와 변조된 신호가 선형관계를 갖는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "아날로그 FM 변조기법의 특성으로 옳은 것은?\n①변조된 신호의 진폭이 일정하므로 비선형 왜곡에 강하다.\n②정보신호의 진폭에 상관없이 변조된 신호의 대역폭이 일정하다.\n③Carson의 법칙으로 근사화할 경우 변조된 신호의 대역폭은 기저대역 정보신호의 대역폭과 상관없다.\n④변조지수에 상관없이 기저대역 정보신호와 변조된 신호가 선형관계를 갖는다.",
+      "answer": 0,
+      "explanation": "이상적인 FM 파형은 포락선 크기가 일정하고 정보에 따라 순시주파수가 달라진다.",
+      "choiceNotes": [
+        "일정한 포락선 덕분에 진폭 방향의 비선형 왜곡에 비교적 강하다.",
+        "정보신호의 최대 진폭이 바뀌면 최대 주파수 편이가 달라져 필요한 대역폭도 달라진다.",
+        "Carson 근사식은 최대 주파수 편이와 기저대역 폭을 더한 뒤 두 배 한다.",
+        "정보가 위상 함수 안에 들어가므로 임의의 변조지수에서 선형 관계가 성립하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": [
+        {
+          "url": "https://dspfirst.gatech.edu/chapters/03spect/demos/spectrog/carson/",
+          "label": "검토 근거"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-national-wireless-13",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "Carson 법칙",
+      "prompt": "주파수가 10 [kHz]인 정현파 신호 m(t)를 아날로그 FM 변조할 때, 순시주파수 f_(i)(t)=10^(8)+10^(5)m(t)라면 변조된 신호의 대역폭[kHz]은? (단, |m(t)|의 최댓값은 1이고, Carson의 법칙에 의한 근사 대역폭을 가정한다)",
+      "options": [
+        "200",
+        "220",
+        "240",
+        "260"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "주파수가 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kHz]인 정현파 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "m(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 아날로그 FM 변조할 때, "
+            },
+            {
+              "type": "text",
+              "text": "순시주파수 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "f  _{i} (t)=10  ^{8} +10  ^{5} m(t)",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "i"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "msup",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "8"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "msup",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "5"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "f_(i)(t)=10^(8)+10^(5)m(t)"
+            },
+            {
+              "type": "text",
+              "text": "라면 변조된 신호의 대역폭[kHz]은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "LEFT | m(t) RIGHT |",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "|"
+                ],
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "|"
+                ]
+              ],
+              "label": "|m(t)|"
+            },
+            {
+              "type": "text",
+              "text": "의 최댓값은 1이고, Carson의 법칙에 의한 근사 대역폭을 "
+            },
+            {
+              "type": "text",
+              "text": "가정한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  200"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  220"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  240"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  260"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주파수가 10 [kHz]인 정현파 신호 m(t)를 아날로그 FM 변조할 때, 순시주파수 f_(i)(t)=10^(8)+10^(5)m(t)라면 변조된 신호의 대역폭[kHz]은? (단, |m(t)|의 최댓값은 1이고, Carson의 법칙에 의한 근사 대역폭을 가정한다)\n①200\n②220\n③240\n④260",
+      "answer": 1,
+      "explanation": "순시주파수의 상수항은 중심 주파수다. 가변항의 최대 크기 10⁵ Hz가 최대 편이 100 kHz가 된다.",
+      "choiceNotes": [
+        "편이만 두 배 하고 메시지 주파수의 기여분을 빠뜨렸다.",
+        "근사 대역폭은 2 × (100 + 10) = 220 kHz다.",
+        "10 kHz를 더할 때 두 번 더한 값이다.",
+        "260 kHz가 되려면 편이 100 kHz에서 메시지 주파수가 30 kHz여야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": [
+        {
+          "url": "https://dspfirst.gatech.edu/chapters/03spect/demos/spectrog/carson/",
+          "label": "검토 근거"
+        }
+      ]
+    },
+    {
+      "id": "official-2026-national-wireless-14",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "자유공간 수신전력",
+      "prompt": "자유공간에서 무지향성의 송신 안테나와 수신 안테나 사이의 거리를 3 [km]에서 9 [km]로 증가시킬 때, 수신전력을 동일하게 유지하기 위하여 필요한 송신전력은 멀어지기 이전에 비해 몇 배인가?",
+      "options": [
+        "(1)/(2)배",
+        "2배",
+        "3배",
+        "9배"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "자유공간에서 무지향성의 송신 안테나와 수신 안테나 사이의 거리를 "
+            },
+            {
+              "type": "text",
+              "text": "3"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[km]에서 9"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[km]로 증가시킬 때, 수신전력을 동일하게 유지하기 위하여 필요한 송신전력은 멀어지기 이전에 비해 몇 배인가?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(2)"
+              },
+              {
+                "type": "text",
+                "text": "배"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2배"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3배"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  9배"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자유공간에서 무지향성의 송신 안테나와 수신 안테나 사이의 거리를 3 [km]에서 9 [km]로 증가시킬 때, 수신전력을 동일하게 유지하기 위하여 필요한 송신전력은 멀어지기 이전에 비해 몇 배인가?\n①(1)/(2)배\n②2배\n③3배\n④9배",
+      "answer": 3,
+      "explanation": "주파수와 안테나 이득이 일정하면 수신전력은 송신전력에 비례하고 거리의 제곱에 반비례한다.",
+      "choiceNotes": [
+        "거리가 늘어날 때 송신전력을 절반으로 줄이면 수신전력이 더 작아진다.",
+        "2배로는 거리 증가로 인한 9배의 손실을 보상하지 못한다.",
+        "거리는 3배지만 전력 보상에는 거리비의 제곱을 사용한다.",
+        "송신전력을 (9/3)² = 9배로 하면 같은 수신전력이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-15",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "위성항법",
+      "prompt": "무선항법시스템에서 3차원 위치정보와 수신기 시간오차를 구하기 위하여 필요한 최소 위성 수는? (단, 위성들은 서로 동기화되었고, 수신기는 위성과 동기화되지 않았다)",
+      "options": [
+        "3개",
+        "4개",
+        "5개",
+        "6개"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  무선항법시스템에서 3차원 위치정보와 수신기 시간오차를 구하기 위하여 필요한 최소 위성 수는? (단, 위성들은 서로 동기화되었고, 수신기는 위성과 동기화되지 않았다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  5개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  6개"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "무선항법시스템에서 3차원 위치정보와 수신기 시간오차를 구하기 위하여 필요한 최소 위성 수는? (단, 위성들은 서로 동기화되었고, 수신기는 위성과 동기화되지 않았다)\n①3개\n②4개\n③5개\n④6개",
+      "answer": 1,
+      "explanation": "수신기의 공간 좌표 세 개와 수신기 시계 오차 하나를 동시에 풀어야 한다.",
+      "choiceNotes": [
+        "위성 세 개의 관측만으로는 시계 오차까지 포함한 네 미지수를 정할 수 없다.",
+        "독립적인 의사거리 관측 네 개가 필요하므로 최소 위성 수는 네 개다.",
+        "다섯 번째 관측은 여유 정보를 주지만 필수 최소 개수에는 들어가지 않는다.",
+        "여섯 개로도 계산할 수 있으나 미지수 수보다 많다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-16",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "셀룰러 주파수 재사용",
+      "prompt": "총 가용 채널 수가 정해진 셀룰러 이동통신시스템에서 주파수 재사용에 대한 설명으로 옳지 않은 것은? (단, 셀 크기는 일정하다)",
+      "options": [
+        "클러스터 크기가 증가할수록 동일채널 간섭이 감소한다.",
+        "클러스터 크기가 작아질수록 각 셀에 할당되는 채널 수는 감소한다.",
+        "한정된 주파수 자원으로 가입자 수를 증가시키기 위한 방법이다.",
+        "동일채널 간섭을 줄이기 위하여 인접한 셀들은 서로 다른 주파수 대역을 사용한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "총 가용 채널 수가 정해진 셀룰러 이동통신시스템에서 주파수 재사용에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은? (단, 셀 크기는 일정하다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  클러스터 크기가 증가할수록 동일채널 간섭이 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "클러스터 크기가 작아질수록 각 셀에 할당되는 채널 수는 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  한정된 주파수 자원으로 가입자 수를 증가시키기 위한 방법이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동일채널 간섭을 줄이기 위하여 인접한 셀들은 서로 다른 주파수 "
+              },
+              {
+                "type": "text",
+                "text": "대역을 사용한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "총 가용 채널 수가 정해진 셀룰러 이동통신시스템에서 주파수 재사용에 대한 설명으로 옳지 않은 것은? (단, 셀 크기는 일정하다)\n①클러스터 크기가 증가할수록 동일채널 간섭이 감소한다.\n②클러스터 크기가 작아질수록 각 셀에 할당되는 채널 수는 감소한다.\n③한정된 주파수 자원으로 가입자 수를 증가시키기 위한 방법이다.\n④동일채널 간섭을 줄이기 위하여 인접한 셀들은 서로 다른 주파수 대역을 사용한다.",
+      "answer": 1,
+      "explanation": "가용 채널 수를 C, 클러스터 내 셀 수를 N이라 하면 균등 배분 시 셀당 C/N개를 쓴다.",
+      "choiceNotes": [
+        "같은 셀 크기에서 클러스터가 커지면 동일 채널 셀 사이의 거리가 늘어 간섭이 줄어든다.",
+        "분모인 N이 작아지면 셀당 채널 수는 오히려 늘어난다.",
+        "떨어져 있는 셀에 같은 채널을 다시 배치하면 한정된 자원으로 더 많은 가입자를 수용한다.",
+        "전통적인 주파수 재사용 계획에서는 이웃 셀에 서로 다른 채널군을 배정한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-17",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "위성통신 궤도",
+      "prompt": "지구국과 위성 간 통신시스템의 특성으로 옳지 않은 것은?",
+      "options": [
+        "저궤도 위성은 정지궤도 위성보다 도플러 편이가 크다.",
+        "정지궤도 위성은 저궤도 위성보다 전송 지연이 길다.",
+        "태양, 지구, 위성의 정렬 상태에 따라 통신품질이 변할 수 있다.",
+        "일정한 통신품질 제공을 위하여 정지궤도 위성은 하루에 2회 지구를 공전한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  지구국과 위성 간 통신시스템의 특성으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  저궤도 위성은 정지궤도 위성보다 도플러 편이가 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정지궤도 위성은 저궤도 위성보다 전송 지연이 길다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  태양, 지구, 위성의 정렬 상태에 따라 통신품질이 변할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "일정한 통신품질 제공을 위하여 정지궤도 위성은 하루에 2회 지구를 "
+              },
+              {
+                "type": "text",
+                "text": "공전한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "지구국과 위성 간 통신시스템의 특성으로 옳지 않은 것은?\n①저궤도 위성은 정지궤도 위성보다 도플러 편이가 크다.\n②정지궤도 위성은 저궤도 위성보다 전송 지연이 길다.\n③태양, 지구, 위성의 정렬 상태에 따라 통신품질이 변할 수 있다.\n④일정한 통신품질 제공을 위하여 정지궤도 위성은 하루에 2회 지구를 공전한다.",
+      "answer": 3,
+      "explanation": "정지궤도 위성은 지구 자전과 같은 방향으로 같은 각속도로 공전하므로 지상에서 정지해 보인다.",
+      "choiceNotes": [
+        "저궤도 위성은 지상 관측자에 대한 상대속도 변화가 커서 도플러 영향도 크다.",
+        "정지궤도는 저궤도보다 전파가 이동하는 거리가 길어 지연이 늘어난다.",
+        "안테나가 태양과 위성을 같은 방향으로 바라보면 태양 잡음 등으로 품질이 저하될 수 있다.",
+        "공전 주기는 약 23시간 56분인 항성일이다. 하루 두 번 공전하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-18",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "펄스 레이더의 거리",
+      "prompt": "펄스파 레이더에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "안테나의 이득이 클수록 최대 탐지거리가 증가한다.",
+        "최대 탐지거리는 송신 펄스의 주기에 반비례한다.",
+        "목표물의 유효 반사면적이 클수록 최대 탐지거리가 증가한다.",
+        "표적으로부터 반사된 신호를 이용하여 표적과의 거리를 계산한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  펄스파 레이더에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  안테나의 이득이 클수록 최대 탐지거리가 증가한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  최대 탐지거리는 송신 펄스의 주기에 반비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  목표물의 유효 반사면적이 클수록 최대 탐지거리가 증가한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "표적으로부터 반사된 신호를 이용하여 표적과의 거리를 계산한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "펄스파 레이더에 대한 설명으로 옳지 않은 것은?\n①안테나의 이득이 클수록 최대 탐지거리가 증가한다.\n②최대 탐지거리는 송신 펄스의 주기에 반비례한다.\n③목표물의 유효 반사면적이 클수록 최대 탐지거리가 증가한다.\n④표적으로부터 반사된 신호를 이용하여 표적과의 거리를 계산한다.",
+      "answer": 1,
+      "explanation": "신호 세기로 결정되는 탐지 한계와 다음 펄스 전에 반사파를 받아 구별할 수 있는 거리를 나눠 생각한다.",
+      "choiceNotes": [
+        "다른 조건이 같으면 안테나 이득이 커질수록 더 먼 표적을 탐지할 수 있다.",
+        "거리 모호성이 없는 한계는 반복 주기에 비례한다. 주기에 반비례한다는 설명이 틀렸다.",
+        "표적의 유효 반사면적이 크면 같은 거리에서 더 강한 반사파를 받는다.",
+        "송신 후 반사파가 돌아올 때까지 걸린 시간으로 왕복 경로의 절반을 구한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-19",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "이동통신 다중화",
+      "prompt": "이동통신시스템에 적용되는 기술에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "다중 안테나를 이용한 공간다중화기법으로 전송률을 높일 수 있다.",
+        "다중 안테나를 이용하여 송신 다이버시티 이득을 얻기 위해서는 송신 안테나 간 상관도가 클수록 효과적이다.",
+        "OFDMA(orthogonal frequency division multiple access) 신호는 PAPR(peak-to-average-power ratio)이 큰 특성을 갖는다.",
+        "SC-FDMA(single carrier-frequency division multiple access)는 OFDMA에 비해 PAPR이 작기 때문에 상향링크에 적합한 방식이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  이동통신시스템에 적용되는 기술에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다중 안테나를 이용한 공간다중화기법으로 전송률을 높일 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  다중 안테나를 이용하여 송신 다이버시티 이득을 얻기 위해서는 송신 안테나 간 상관도가 클수록 효과적이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "OFDMA(orthogonal frequency division multiple access) 신호는 "
+              },
+              {
+                "type": "text",
+                "text": "PAPR(peak-to-average-power ratio)이 큰 특성을 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SC-FDMA(single carrier-frequency division multiple access)는 "
+              },
+              {
+                "type": "text",
+                "text": "OFDMA에 비해 PAPR이 작기 때문에 상향링크에 적합한 방식이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "이동통신시스템에 적용되는 기술에 대한 설명으로 옳지 않은 것은?\n①다중 안테나를 이용한 공간다중화기법으로 전송률을 높일 수 있다.\n②다중 안테나를 이용하여 송신 다이버시티 이득을 얻기 위해서는 송신 안테나 간 상관도가 클수록 효과적이다.\n③OFDMA(orthogonal frequency division multiple access) 신호는 PAPR(peak-to-average-power ratio)이 큰 특성을 갖는다.\n④SC-FDMA(single carrier-frequency division multiple access)는 OFDMA에 비해 PAPR이 작기 때문에 상향링크에 적합한 방식이다.",
+      "answer": 1,
+      "explanation": "다이버시티는 서로 다른 경로의 페이딩이 한꺼번에 심해질 가능성을 줄여 신뢰도를 높인다.",
+      "choiceNotes": [
+        "공간다중화는 독립적인 데이터 흐름을 동시에 보내 전송률을 높인다.",
+        "안테나 경로 간 상관도가 낮을수록 서로 다른 페이딩을 겪어 다이버시티 효과가 커진다.",
+        "여러 부반송파의 위상이 겹치면 큰 피크가 생겨 평균 대비 최대전력 비가 높다.",
+        "SC-FDMA는 상대적으로 피크가 작아 단말 전력 효율이 중요한 상향링크에 적합하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2
+    },
+    {
+      "id": "official-2026-national-wireless-20",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "WPAN 표준화 이력",
+      "prompt": "WPAN 통신 규격에 대한 설명으로 옳은 것은?",
+      "options": [
+        "IEEE 802.15.1은 UWB(ultra wideband) 표준이며, 스펙트럼밀도가 낮다.",
+        "IEEE 802.15.1은 UWB 표준이며, 스펙트럼밀도가 높다.",
+        "IEEE 802.15.3a는 UWB 표준이며, 스펙트럼밀도가 낮다.",
+        "IEEE 802.15.3a는 UWB 표준이며, 스펙트럼밀도가 높다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  WPAN 통신 규격에 대한 설명으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IEEE 802.15.1은 UWB(ultra wideband) 표준이며, 스펙트럼"
+              },
+              {
+                "type": "text",
+                "text": "밀도가 낮다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  IEEE 802.15.1은 UWB 표준이며, 스펙트럼밀도가 높다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  IEEE 802.15.3a는 UWB 표준이며, 스펙트럼밀도가 낮다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  IEEE 802.15.3a는 UWB 표준이며, 스펙트럼밀도가 높다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "WPAN 통신 규격에 대한 설명으로 옳은 것은?\n①IEEE 802.15.1은 UWB(ultra wideband) 표준이며, 스펙트럼밀도가 낮다.\n②IEEE 802.15.1은 UWB 표준이며, 스펙트럼밀도가 높다.\n③IEEE 802.15.3a는 UWB 표준이며, 스펙트럼밀도가 낮다.\n④IEEE 802.15.3a는 UWB 표준이며, 스펙트럼밀도가 높다.",
+      "answer": 2,
+      "explanation": "공식 정답은 ③이다. 출제 문구의 802.15.3a는 UWB를 검토한 고속 WPAN 물리계층 표준화 프로젝트를 가리킨다. IEEE는 이 프로젝트가 철회됐다고 명시하므로 확정 표준으로 외우지 않는다.",
+      "choiceNotes": [
+        "802.15.1은 블루투스를 기반으로 한 규격이다. UWB와 연결한 부분이 틀렸다.",
+        "802.15.1의 기술을 잘못 연결했고 UWB의 일반적인 전력 스펙트럼 밀도 특성과도 다르다.",
+        "넓은 대역에 전력을 분산해 단위 주파수당 전력이 낮다는 특성과 당시 프로젝트 명칭을 연결한 선지다.",
+        "같은 총전력이라면 대역폭이 넓을수록 평균 전력 스펙트럼 밀도가 낮아진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2026-04-04",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2026",
+      "answerPublished": "2026-04-13",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5986",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5993",
+      "sourceSha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+      "answerSha256": "74e0fdc70783174ab05bc394a4846d2f28ce5ec9630ba30d7be8def24fc7473b",
+      "original": {
+        "file": "data/originals/archives/b63301c26cfaa82fd671c5c8fb229abec0dae601f5eb7690d857e0c33d2f0517/635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac.hwpx",
+        "sha256": "635c0dc9553848fbd80450a4a700d1fefca4e667811759e1cc6a8151800f9fac",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "references": [
+        {
+          "label": "IEEE TG3a 철회 기록",
+          "url": "https://www.ieee802.org/15/pub/TG3a.html"
+        },
+        {
+          "label": "IEEE 802.15.1과 블루투스",
+          "url": "https://www.ieee802.org/15/pub/TG1.html"
+        },
+        {
+          "label": "ITU-R SM.1755 UWB 특성",
+          "url": "https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1755-0-200605-I%21%21PDF-E.pdf"
+        }
+      ]
     }
   ]
 }

@@ -56,7 +56,9 @@ INTERNATIONAL = ['mobile/content/reviews/international-2026-national-internation
 NETWORK = ['mobile/content/reviews/network-2026-national-network.json']
 LABORINTRO = ['mobile/content/reviews/laborintro-2026-national-laborintro.json']
 DATABASE = ['mobile/content/reviews/database-2026-national-database.json']
+WIRELESS = ['mobile/content/reviews/wireless-2026-national-wireless.json']
 TRACKS = {
+    'wireless': WIRELESS,
     'database': DATABASE,
     'laborintro': LABORINTRO,
     'network': NETWORK,
@@ -64,7 +66,7 @@ TRACKS = {
     'corrections': CORRECTIONS, 'customs': CUSTOMS, 'election': ELECTION, 'publichealth': PUBLIC_HEALTH, 'economics': ECONOMICS, 'nursing': NURSING, 'accounting': ACCOUNTING, 'environment': ENVIRONMENT, 'electronics': ELECTRONICS, 'chemistry': CHEMISTRY,
           'dev': REVIEWS, 'building': BUILDING, 'electric': ELECTRIC, 'machine': MACHINE,
           'food': FOOD, 'library': LIBRARY, 'chemical': CHEMICAL, 'safety': SAFETY}
-MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro')
+MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFETY_SUBJECTS + ('electronics', 'chemistry', 'engineering', 'economicsintro', 'wireless')
 NUMBERS = list(range(1, 21))
 
 
@@ -315,6 +317,10 @@ def table(xml, accounting=False):
                 assert rows[0][1].endswith('완성도 )')
                 rows[0][1] = rows[0][1].replace('완성도 )', '완성도 □)')
             return dict(type='table', caption=caption, rows=rows)
+    if rows in ([['1'], ['4']], [['1'], ['2']]):
+        script = '{1} over {' + rows[1][0] + '}'
+        tree = convert(script)
+        return dict(type='equation', sourceScript=script, math=tree, label=math_label(tree))
     if scripts == list('ABCDF'):
         assert len(rows) == 17 and all(len(row) == 5 for row in rows)
         assert [''.join(row[:4]) for row in rows[1:]] == [format(i, '04b') for i in range(16)]
@@ -757,6 +763,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'wireless': (('wireless', 'electronics'), '전송기술'),
         'database': (('database', 'algorithms'), '데이터'),
         'laborintro': (('laborintro',), '고용노동'),
         'network': (('network', 'systemsecurity'), '정보보호'),
@@ -784,7 +791,7 @@ def main(check, year, track='dev'):
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])
                 curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
                     source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'], available=True))
-            if track in ('network', 'database'):
+            if track in ('network', 'database', 'wireless'):
                 entry.update(source='national')
             if track == 'election':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'election'])

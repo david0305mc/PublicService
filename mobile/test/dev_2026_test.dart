@@ -27,6 +27,7 @@ void main() {
     (2026, 'labor-9'),
     (2026, 'counseling-9'),
     (2026, 'database-9'),
+    (2026, 'wireless-9'),
     (2026, 'network-9'),
     (2026, 'migration-9'),
     (2026, 'corrections-9'),
@@ -38,6 +39,7 @@ void main() {
     final subjects = switch (track) {
       'labor-9' || 'counseling-9' => ['laborintro'],
       'database-9' => ['database'],
+      'wireless-9' => ['wireless', 'electronics'],
       'network-9' => ['network'],
       'migration-9' => ['international'],
       'corrections-9' => ['corrections'],
@@ -59,6 +61,7 @@ void main() {
       _ => ['computer', 'security'],
     };
     final exams = switch (track) {
+      'wireless-9' => ['national'],
       'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
       'librarian-9' || 'nursing-8' || 'health-9' => ['local'],
@@ -157,6 +160,10 @@ void main() {
         'laborintro-17',
         for (final n in ['06', '08', '11', '13', '15', '16', '17', '19'])
           'database-$n',
+        'wireless-07',
+        'wireless-11',
+        'wireless-13',
+        'wireless-14',
         'network-04',
         'network-17',
         'international-03',
