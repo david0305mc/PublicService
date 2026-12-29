@@ -1,0 +1,41 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gongbu_mobile/exam_guides.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('guide assets include both ends of the shared fire paper', () async {
+    final guides = await loadExamGuides();
+    final items =
+        guides.singleWhere((g) => g['subject'] == '소방학개론')['items'] as List;
+    expect(items.length, 25);
+    expect(items.first['answer'], 4);
+    expect(items.last['answer'], 3);
+  });
+
+  testWidgets('solutions stay collapsed until selected', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 740));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final data = await tester.runAsync(loadExamGuides);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+          child: ExamGuides(loader: () async => data!),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('소방학개론'), 200);
+    await tester.tap(find.text('소방학개론'));
+    await tester.pumpAndSettle();
+    expect(find.text('공식 정답 4번'), findsNothing);
+    final first = find.textContaining('시보임용 기간');
+    await tester.ensureVisible(first);
+    await tester.tap(first);
+    await tester.pumpAndSettle();
+    expect(find.text('공식 정답 4번'), findsOneWidget);
+    expect(find.textContaining('감봉 기간은 포함시킨'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

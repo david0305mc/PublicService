@@ -306,6 +306,14 @@ def report():
         '',
         '7급·경찰·소방·계리 등 해당 시험별 공개 범위와 원본을 조사한다. 생물학개론을 생물로 대체하지 않는다.',
         '',
+        '## 자료실 기출 해설집',
+        '',
+        '공식 문제지와 함께 보는 자체 풀이로, 원문·이미지를 싣지 않는다. 채점 문항과 미수록 과목 집계는 그대로 유지한다.',
+        '',
+        *[f"- {g['exam']} {g['subject']} 해설 {len(g['items'])}개, 보류 {len(g['pending'])}개"
+          for path in sorted((ROOT / 'mobile/content/guidebooks').glob('*.json'))
+          for g in [json.loads(path.read_text())]],
+        '',
         '## 재현 방법',
         '',
         '앱 자료 생성 후 `.venv/bin/python scripts/mobile_subject_gaps.py --check`로 이 목록을 대조한다. '

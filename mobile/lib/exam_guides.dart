@@ -1,0 +1,201 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+typedef ExamGuideData = Map<String, dynamic>;
+
+Future<List<ExamGuideData>> loadExamGuides() async {
+  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  final paths =
+      manifest
+          .listAssets()
+          .where(
+            (p) => p.startsWith('content/guidebooks/') && p.endsWith('.json'),
+          )
+          .toList()
+        ..sort();
+  return Future.wait(
+    paths.map(
+      (p) async => jsonDecode(await rootBundle.loadString(p)) as ExamGuideData,
+    ),
+  );
+}
+
+class ExamGuides extends StatefulWidget {
+  const ExamGuides({super.key, this.loader = loadExamGuides});
+  final Future<List<ExamGuideData>> Function() loader;
+
+  @override
+  State<ExamGuides> createState() => _ExamGuidesState();
+}
+
+class _ExamGuidesState extends State<ExamGuides> {
+  late final guides = widget.loader();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('기출 해설집')),
+    body: SafeArea(
+      child: FutureBuilder<List<ExamGuideData>>(
+        future: guides,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('해설집을 열 수 없습니다.'));
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+            children: [
+              const Text(
+                '공식 문제지를 펼치고 번호를 선택하면 정답과 선지별 풀이를 확인할 수 있어요. 해설집은 채점이나 학습 기록에 포함되지 않습니다.',
+                style: TextStyle(height: 1.6),
+              ),
+              const SizedBox(height: 16),
+              for (final guide in snapshot.data!)
+                Card(
+                  child: ListTile(
+                    title: Text(guide['subject']),
+                    subtitle: Text(
+                      "${guide['exam']} · 해설 ${guide['items'].length}개",
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => _GuidePage(guide: guide),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    ),
+  );
+}
+
+class _SourceLink extends StatelessWidget {
+  const _SourceLink(this.label, this.url);
+  final String label;
+  final String url;
+
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    icon: const Icon(Icons.open_in_new, size: 17),
+    label: Text(label),
+    onPressed: () async {
+      try {
+        if (await launchUrl(
+          Uri.parse(url),
+          mode: LaunchMode.externalApplication,
+        )) {
+          return;
+        }
+      } catch (_) {
+        // The official URL remains selectable if no browser handles it.
+      }
+      if (!context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('링크를 열 수 없습니다'),
+          content: SelectableText(url),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('닫기'),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+class _GuidePage extends StatelessWidget {
+  const _GuidePage({required this.guide});
+  final ExamGuideData guide;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = guide['items'] as List;
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(guide['subject'])),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 40),
+          itemCount: items.length + 1,
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return Padding(
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(guide['exam'], style: theme.textTheme.titleMedium),
+                    Text("${guide['agency']} · ${guide['examDate']} 시행"),
+                    Text("최종정답 공개 ${guide['answerPublished']}"),
+                    const SizedBox(height: 8),
+                    Text(
+                      guide['instructions'],
+                      style: const TextStyle(height: 1.5),
+                    ),
+                    Wrap(
+                      children: [
+                        for (final link in guide['links'])
+                          _SourceLink(link['label'], link['url']),
+                      ],
+                    ),
+                    const Text('공:부 자체 해설 · 시험일 기준 · 전문 감수 전'),
+                    for (final hold in guide['pending'])
+                      Text("${hold['number']}번은 검토 중입니다."),
+                  ],
+                ),
+              );
+            }
+            final q = items[index - 1];
+            final notes = q['notes'] as List;
+            return Card(
+              child: ExpansionTile(
+                key: PageStorageKey<int>(q['number']),
+                title: Text("${q['number']}번  ${q['topic']}"),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                children: [
+                  Text(
+                    "공식 정답 ${q['answer']}번",
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(q['summary'], style: const TextStyle(height: 1.6)),
+                  const Divider(height: 24),
+                  for (var i = 0; i < notes.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(
+                        "${'①②③④⑤'[i]}  ${notes[i]}",
+                        style: const TextStyle(height: 1.5),
+                      ),
+                    ),
+                  for (final id in q['sources'])
+                    _SourceLink(
+                      guide['sources'][id]['label'],
+                      guide['sources'][id]['url'],
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

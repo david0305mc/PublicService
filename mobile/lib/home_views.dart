@@ -609,6 +609,18 @@ extension _HomeLibraryViews on _HomeState {
                           ),
                       ],
                     ),
+                    if (libraryProgram == 'all' || libraryProgram == 'civil-service')
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.menu_book_outlined),
+                          label: const Text('공식 문제지와 함께 보는 기출 해설집'),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(builder: (_) => const ExamGuides()),
+                          ),
+                        ),
+                      ),
                     if (c.examConfigured)
                       FilterChip(
                         label: Text('내 시험 · ${c.examTitle}'),

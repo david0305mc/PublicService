@@ -1,0 +1,84 @@
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+import fitz
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from mobile_subject_gaps import ROOT, verified
+
+CONTENT = ROOT / 'mobile/content'
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def original(entry):
+    return verified(entry['path'], entry['sha256'])
+
+
+class GuideTests(unittest.TestCase):
+    def setUp(self):
+        self.guides = {p.stem: read(p) for p in (CONTENT / 'guidebooks').glob('*.json')}
+        self.records = {k: read(CONTENT / 'reviews' / f'guide-{k}.json') for k in self.guides}
+
+    def test_coverage(self):
+        self.assertIn('firetheory', self.guides)
+        for key, guide in self.guides.items():
+            record = self.records[key]
+            self.assertEqual(record['id'], key)
+            self.assertTrue(guide['examDate'].startswith('2026-'))
+            self.assertLessEqual(guide['examDate'], guide['answerPublished'])
+            for field in ('examDate', 'answerPublished'):
+                self.assertEqual(record[field], guide[field])
+            self.assertFalse(record['expertReviewed'])
+            self.assertFalse(record['currentStandardReviewed'])
+            answers = record['answers']
+            numbers = [i['number'] for i in guide['items'] + guide['pending']]
+            self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
+            for item in guide['pending']:
+                self.assertTrue(item['reason'])
+            for item in guide['items']:
+                self.assertEqual(set(item), {'number', 'topic', 'answer', 'summary', 'notes', 'sources'})
+                self.assertEqual(str(item['answer']), answers[item['number'] - 1])
+                self.assertIn(item['answer'], range(1, 5))
+                self.assertEqual(len(item['notes']), 4)
+                self.assertEqual(len(set(item['notes'])), 4)
+                self.assertGreater(len(item['summary']), 12)
+                self.assertTrue(all(len(n) > 7 for n in item['notes']))
+
+    def test_evidence(self):
+        for key, guide in self.guides.items():
+            record = self.records[key]
+            used = {s for item in guide['items'] for s in item['sources']}
+            self.assertEqual(used, set(guide['sources']))
+            self.assertEqual(used, set(record['evidence']))
+            for link in guide['links'] + list(guide['sources'].values()):
+                self.assertTrue(link['url'].startswith('https://'))
+            for ref in record['evidence'].values():
+                original(ref)
+                self.assertLessEqual(ref['date'], guide['examDate'])
+
+    def test_fire_papers_and_final_answers(self):
+        for key, guide in self.guides.items():
+            if guide['agency'] != '소방청':
+                continue
+            record = self.records[key]
+            self.assertEqual(len(record['originals']), 2 if key == 'firetheory' else 1)
+            for src in record['originals']:
+                with fitz.open(original(src['paper'])) as doc:
+                    text = '\n'.join(doc[i].get_text() for i in range(src['startPage'] - 1, src['endPage']))
+                self.assertIn(guide['subject'], re.sub(r'\s', '', text))
+                numbers = iter(map(int, re.findall(r'^\s*(\d+)\s*\.(?!\d)', text, re.M)))
+                expected = list(range(1, len(record['answers']) + 1))
+                self.assertTrue(all(n in numbers for n in expected))
+                with fitz.open(original(src['final'])) as doc:
+                    text = doc[src['answerPage'] - 1].get_text()
+                self.assertIn(guide['subject'], re.sub(r'\s', '', text))
+                values = list(map(int, re.findall(r'^\d+$', text, re.M)))
+                pairs = sorted(zip(values[::2], values[1::2]))
+                self.assertEqual([n for n, _ in pairs], expected)
+                self.assertEqual(''.join(str(v) for _, v in pairs), record['answers'])

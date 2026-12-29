@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'exam_guides.dart';
 import 'study.dart';
 import 'study_brand.dart';
 import 'login_screen.dart';
