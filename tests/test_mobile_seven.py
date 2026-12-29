@@ -84,7 +84,7 @@ class Seven(unittest.TestCase):
             'constitution': '2341214133443231322314442',
         }
         self.assertEqual(set(keys), set(seven.PAPERS))
-        local_keys = {'korean': '33222341134443211434', 'constitution': '11223433314321442144', 'publiclaw': '23131234423424141231', 'publicadmin': '23424114114324332124', 'regional': '24431224313322113134', 'physics': '22312143434213421443'}
+        local_keys = {'economics': '13432144232422232111', 'korean': '33222341134443211434', 'constitution': '11223433314321442144', 'publiclaw': '23131234423424141231', 'publicadmin': '23424114114324332124', 'regional': '24431224313322113134', 'physics': '22312143434213421443'}
         self.assertEqual(set(local_keys), set(seven.LOCAL))
         for local, subject, answers in [
             (flag, key, value)
@@ -115,6 +115,12 @@ class Seven(unittest.TestCase):
                     self.assertEqual(q['answer'] + 1, int(answers[q['number'] - 1]))
                     self.assertEqual(len(q['choiceNotes']), 4)
                     self.assertFalse(q['verification']['expertReviewed'])
+
+    def test_local_economics_duplicate_must_match(self):
+        r = seven.read('mobile/content/reviews/economics-2026-local7-economics.json')
+        r['samePaper']['serial'] = 2
+        with self.assertRaisesRegex(ValueError, '중복 시험지'):
+            seven.validate(r)
 
     def test_missing_continuation_rejected(self):
         r = seven.read('mobile/content/reviews/algorithms-2026-national7-algorithms.json')
