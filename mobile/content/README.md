@@ -1,5 +1,11 @@
 # 앱 전용 콘텐츠
 
+## 일반토목 800문항 수록 (2026-12-29)
+
+앱 `mobile-c591a82c74240c8c25f7`에 2021년 국가직 응용역학개론 나책형 7번과 원본 도면을 추가했다. 2017~2026년 국가직·지방직 정기시험 일반토목은 800/800문항 수록, 799문항 채점이다. 2018년 지방직 토목설계 8번은 공식 정답 없음으로 계속 채점에서 제외한다. 앱 전체 6,674문항(공식 6,638개, 예제 36개), 이미지 772개다.
+
+[원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931)은 평형만 제시한다. 장력 10 N의 수평 성분은 8 N, 수직항력은 10 N이다. [정지마찰의 한계](https://engineeringstatics.org/Chapter_09-dry-friction)를 적용하면 |F − 8| ≤ 3이다. [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934) ② 5 N만 채점한다. 오른쪽으로 미끄러지기 직전이라는 가정은 자체 해설에 명시했다. ③ 8 N과 ④ 10 N도 일반 평형이 가능하다. 출제기관이 이 가정을 확인한 것은 아니다.
+
 ## 2017년 일반토목 80문항 (2026-12-29)
 
 앱 `mobile-f48669d2d0f1b052ea79`에 2017년 정기시험 국가직 나책형과 지방직 B책형의 응용역학개론·토목설계를 각 20문항씩 추가했다. 80문항 모두 채점하며 선지별 자체 해설 320개와 문항 이미지 80개(2,356,054 B)를 수록했다. 전체 6,673문항(공식 6,637개와 예제 36개), 이미지 771개(13,438,252 B)다. 기존 6,593문항의 ID와 채점 원장은 유지했다. 2017~2026년 일반토목 정기시험 전문문항은 799/800개 수록, 798개 채점이다. 2018년 지방직 토목설계 8번은 공식 정답 없음으로 계속 채점에서 제외한다.
@@ -11,8 +17,6 @@
 검토 원장은 `mobile/content/reviews/civil-{national,local}-2017-{mechanics,design}.json`이다. 원본과 `data/staging/mobile-civil-2018/standards/`, `data/staging/mobile-civil-2019/standards/`, `data/staging/mobile-civil-2020/standards/`, `data/staging/mobile-civil-2021-design/standards/`의 공개 응답 캐시를 사용한다. `.venv/bin/python scripts/prepare-mobile-civil-history.py` 후 `npm run mobile:content`를 실행한다. 기본 대상은 2017~2021년 원장 20개, 문항 399개, 이미지 332개다. 재현 검사는 가져오기 명령의 `--check` 및 `npm run mobile:content:check`로 수행한다.
 
 원본·정답·픽셀 재현, 앱 콘텐츠 검사, 웹 고정 4,291개, JS 구문 112개, Node 150개, Python 433개, Flutter 172개와 정적 분석을 확인했다. 360 폭 원문 확대와 80건 채점·복원·즐겨찾기·이어 풀기를 검사했다. 전문감수·현행 기준 전체 검토·실기기 확인은 남아 있다. 웹·APK/AAB·Play·후원 변경은 없다.
-
-다음은 공인중개사 2024년 중개사법 33번과 2026년 제37회 2차 2교시 24번의 보류 근거 재검토다. 이어서 2021년 국가직 응용역학 7번의 한계평형 조건을 재검토한다. 새 근거 확인 전까지 세 문항은 보류한다.
 
 ## 2018년 일반토목 80문항 (2026-12-29)
 

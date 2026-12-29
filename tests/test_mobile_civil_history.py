@@ -19,14 +19,14 @@ class MobileCivilHistoryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.records, cls.images = module.build()
 
-    def test_final_key_gap_and_original_choice_images(self):
-        self.assertEqual([q['number'] for q in self.records], [n for n in range(1, 21) if n != 7])
+    def test_complete_final_key_and_original_choice_images(self):
+        self.assertEqual([q['number'] for q in self.records], list(range(1, 21)))
         review = module.read(module.REVIEW)
         for q in self.records:
             self.assertEqual(q['answer'] + 1, review['answers'][q['number'] - 1])
             self.assertEqual(len(q['choiceNotes']), 4)
             self.assertFalse(q['verification']['expertReviewed'])
-            self.assertEqual(q['verification']['pendingOriginalNumbers'], [7])
+            self.assertEqual(q['verification']['pendingOriginalNumbers'], [])
         q = next(q for q in self.records if q['number'] == 15)
         self.assertEqual(len(q['media']), 5)
         self.assertEqual([m['optionIndex'] for m in q['media']], [None, 0, 1, 2, 3])
@@ -50,6 +50,15 @@ class MobileCivilHistoryTests(unittest.TestCase):
         horizontal = tension * 4 / 5
         lower, upper = horizontal - .3 * normal, horizontal + .3 * normal
         self.assertEqual((lower, upper), (5, 11))
+        q = self.records[6]
+        self.assertEqual(q['options'], ['3', '5', '8', '10'])
+        self.assertEqual([int(f) - horizontal for f in q['options']], [-5, -3, 0, 2])
+        self.assertEqual(q['answer'], 1)
+        self.assertEqual(int(q['options'][q['answer']]), lower)
+        self.assertIn('5~11 N', q['explanation'])
+        self.assertIn('직전', q['explanation'])
+        self.assertNotIn('최소', q['prompt'])
+        self.assertEqual(len(q['media']), 1)
         self.assertTrue(all(lower <= f <= upper for f in [5, 8, 10]))
 
     def test_checked_authoring_matches_app_only_output(self):

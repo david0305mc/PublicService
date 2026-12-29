@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gongbu_mobile/main.dart';
@@ -12,7 +14,7 @@ void main() {
     bank = await QuestionBank.load();
   });
   test(
-    '2021 mechanics preserves 19 answers, missing number and backup checkpoint',
+    '2021 mechanics preserves 20 answers, official key and backup checkpoint',
     () async {
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
@@ -20,34 +22,17 @@ void main() {
       final paper = c.myPapers.singleWhere(
         (p) => p.year == 2021 && p.subject == 'mechanics',
       );
-      expect(paper.questions, hasLength(19));
+      expect(paper.questions, hasLength(20));
       expect(paper.booklet, '나');
-      expect(paper.partiallyReviewed, true);
-      expect(paper.questions.map((q) => q.data['number']), [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-      ]);
+      expect(paper.partiallyReviewed, false);
       expect(
-        bank.byId.containsKey('official-2021-national-mechanics-07'),
-        false,
+        paper.questions.map((q) => q.data['number']),
+        List.generate(20, (i) => i + 1),
       );
+      final spring = paper.questions[6];
+      expect(spring.id, 'official-2021-national-mechanics-07');
+      expect(spring.key, [1]);
+      expect(spring.data['explanation'], contains('5~11 N'));
       await c.openPaper(paper);
       for (var i = 0; i < paper.questions.length; i++) {
         final q = paper.questions[i];
@@ -56,11 +41,62 @@ void main() {
       }
       final restored = await StudyController.load(MemoryStorage(), bank);
       await restored.restore(c.export());
-      expect(restored.attempts, hasLength(19));
+      expect(restored.attempts, hasLength(20));
       expect(restored.attempts.every((a) => a['correct'] == true), true);
-      expect(restored.paperCheckpoint(paper)!['index'], 18);
+      expect(restored.paperCheckpoint(paper)!['index'], 19);
       final older = bank.byId['official-2022-national-mechanics-01']!;
       expect(older.revision, 1);
+    },
+  );
+
+  test(
+    'old 19-question paper resumes on the same original after load and restore',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final paper =
+          bank.paperForQuestion['official-2021-national-mechanics-07']!;
+      final added = paper.questions[6].id;
+      final eighth = paper.questions[7];
+      await c.openPaper(paper);
+      await c.answer(
+        paper.questions.first,
+        paper.questions.first.key.single,
+        'sure',
+      );
+      await c.star(eighth.id);
+      final old = jsonDecode(c.export());
+      for (final checkpoint in [
+        old['mobileSession'],
+        old['mobilePaperSessions'][paper.id],
+      ]) {
+        checkpoint['ids'].removeAt(6);
+        checkpoint['revisions'].remove(added);
+        checkpoint['index'] = 6;
+      }
+      final backup = jsonEncode(old);
+      final loaded = await StudyController.load(
+        MemoryStorage()..value = backup,
+        bank,
+      );
+      await c.restore(backup);
+      for (final controller in [loaded, c]) {
+        for (final session in [
+          controller.session!,
+          controller.paperCheckpoint(paper)!,
+        ]) {
+          expect(session['ids'][session['index']], eighth.id);
+          expect(session['ids'][6], added);
+          expect(session['answers'].containsKey(added), false);
+          expect(
+            session['answers'].containsKey(paper.questions.first.id),
+            true,
+          );
+        }
+        expect(controller.state['bookmarks'], contains(eighth.id));
+        await controller.openPaper(paper);
+        expect(controller.session!['index'], 7);
+        expect(controller.attempts, hasLength(1));
+      }
     },
   );
 
@@ -71,6 +107,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    final spring = bank.byId['official-2021-national-mechanics-07']!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: PaperHtml(spring.body)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsOneWidget);
+    expect(tester.takeException(), isNull);
     final q = bank.byId['official-2021-national-mechanics-15']!;
     await tester.pumpWidget(
       MaterialApp(

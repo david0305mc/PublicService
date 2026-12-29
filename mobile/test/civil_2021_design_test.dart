@@ -13,7 +13,7 @@ void main() {
     bank = await QuestionBank.load();
   });
   test(
-    '2021 design saves twenty answers and keeps mechanics gap distinct',
+    '2021 design saves twenty answers and keeps mechanics records distinct',
     () async {
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
@@ -27,8 +27,8 @@ void main() {
       expect(paper.booklet, '나');
       expect(paper.questions, hasLength(20));
       expect(paper.partiallyReviewed, false);
-      expect(mechanics.questions, hasLength(19));
-      expect(mechanics.partiallyReviewed, true);
+      expect(mechanics.questions, hasLength(20));
+      expect(mechanics.partiallyReviewed, false);
       await c.openPaper(paper);
       await c.star(paper.questions[17].id);
       for (var i = 0; i < paper.questions.length; i++) {

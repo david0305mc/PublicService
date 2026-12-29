@@ -93,7 +93,7 @@ def make_record(review, name, number, solution, prompt, options, prompt_blocks, 
                                  answer='official-final-key-matched', figures='lossless-source-pixels-matched', equations='supported-subset-converted',
                                  explanation='self-checked', paperReviewStatus='partial-review-pending' if pending else 'complete-self-reviewed',
                                  publishedQuestionCount=20-len(pending), originalQuestionCount=20, pendingOriginalNumbers=sorted(pending),
-                                 expertReviewed=False, currentStandardReviewed=False, checkedAt=review['checkedAt']), publishReady=True)
+                                 expertReviewed=False, currentStandardReviewed=False, checkedAt=solution.get('checkedAt', review['checkedAt'])), publishReady=True)
     if answer is None:
         row['voided'] = True
     return row
@@ -202,7 +202,7 @@ def build(review_path=REVIEW):
     assert {s['number'] for s in review['solutions']} == set(range(1, 21)) - pending
     assert all(p['officialAnswer'] == review['answers'][p['number'] - 1] for p in review['pending'])
 
-    def image_asset(member, crop=None):
+    def image_asset(member, crop=None, checked_at=None):
         image = images[member]
         data = (ROOT / image['optimizedFile']).read_bytes()
         assert sha(data) == image['sha256']
@@ -235,7 +235,7 @@ def build(review_path=REVIEW):
                                sourceFile=review['sourceFile'], sourceSha256=review['sourceSha256'],
                                sourceMember=member, sourceMemberSha256=image['sourceMemberSha256'],
                                optimizedSourceSha256=image['sha256'], sourceCropPixels=image['cropPixels'],
-                               reviewedCrop=crop, lossless=True, resized=False, reviewedAt=review['checkedAt']))
+                               reviewedCrop=crop, lossless=True, resized=False, reviewedAt=checked_at or review['checkedAt']))
         return relative
 
     # HWP vector groups have no embedded image. Render the matching official
@@ -312,7 +312,7 @@ def build(review_path=REVIEW):
                         member = token['sourceMember']
                         if 'path' not in token:
                             if member not in figures:
-                                figures[member] = image_asset(member)
+                                figures[member] = image_asset(member, checked_at=solution.get("checkedAt"))
                             token['path'] = figures[member]
                         label = '응용역학' if subject == 'mechanics' else review['subjectName']
                         token['alt'] = f'{year} {name} {label} {number}번 ' + ('원본 도면' if option is None else f'선지 {option + 1} 원본 도면')
