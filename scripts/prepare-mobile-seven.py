@@ -30,6 +30,7 @@ TECH_SUBJECTS = {
     'artificialintelligence': '인공지능',
 }
 PAPERS = {
+    'artificialintelligence': ('인공지능', 33),
     'algorithms': ('알고리즘', 31),
     'security': ('정보보호론', 44),
     'software': ('소프트웨어공학', 26),
