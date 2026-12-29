@@ -31,6 +31,28 @@ void main() {
     expect(restored.state['bookmarks'], contains(q.id));
     expect(restored.paperCorrect(paper), 1);
   });
+  test('correction track keeps saved criminal law work', () async {
+    final controller = await StudyController.load(MemoryStorage(), bank);
+    await controller.configureExam('prosecution-7', ['national7']);
+    final paper = controller.myPapers.singleWhere(
+      (p) => p.year == 2026 && p.subject == 'criminal',
+    );
+    await controller.openPaper(paper);
+    final q = paper.questions.first;
+    await controller.star(q.id);
+    await controller.answer(q, q.key.single, 'sure');
+    await controller.configureExam('correction-7', ['national7']);
+    final restored = await StudyController.load(MemoryStorage(), bank);
+    await restored.restore(controller.export());
+    expect(restored.examTrack!['subjectIds'], [
+      'constitution',
+      'correctionfull',
+      'procedure',
+      'publiclaw',
+    ]);
+    expect(restored.state['bookmarks'], contains(q.id));
+    expect(restored.paperCorrect(paper), 1);
+  });
   for (final (subject, track) in [
     ('regional', 'local7'),
     ('physics', 'electric-local7'),
@@ -56,6 +78,7 @@ void main() {
   }
   for (final (subject, track) in [
     ('circuits', 'electric-7'),
+    ('criminal', 'prosecution-7'),
     ('publicadmin', 'admin-7'),
     ('publiclaw', 'admin-7'),
     ('publiclaw', 'correction-7'),
