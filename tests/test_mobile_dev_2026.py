@@ -105,6 +105,14 @@ class DevPapers(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dev.validate(bad)
 
+    def test_food_papers(self):
+        with self.assertRaises(ValueError):
+            dev.main(True, 2025, 'food')
+        national, local = self.check_papers(dev.FOOD, (0, 20), (2, 1))
+        for n in (10, 14, 18):
+            self.assertIn('ㄹ.', national[n-1]['prompt'])
+        self.assertEqual(local[14]['options'][local[14]['answer']], '벼멸구')
+
     def test_machine_papers(self):
         with self.assertRaises(ValueError):
             dev.main(True, 2024, 'machine')

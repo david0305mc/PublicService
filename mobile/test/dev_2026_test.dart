@@ -16,22 +16,24 @@ void main() {
     (2026, 'building-9'),
     (2026, 'electric-9'),
     (2026, 'machine-9'),
+    (2026, 'farmer-9'),
   ]) {
     final subjects = switch (track) {
       'building-9' => ['construction', 'structure'],
+      'farmer-9' => ['food'],
       'machine-9' => ['machine', 'design'],
       'electric-9' => ['electrical', 'machines'],
       _ => ['computer', 'security'],
     };
     test(
-      '$year $track national and local papers restore all 80 graded answers',
+      '$year $track national and local papers restore all graded answers',
       () async {
         final c = await StudyController.load(MemoryStorage(), bank);
         await c.configureExam(track, ['national', 'local']);
         final papers = c.myPapers
             .where((p) => p.year == year && subjects.contains(p.subject))
             .toList();
-        expect(papers, hasLength(4));
+        expect(papers, hasLength(subjects.length * 2));
         for (final p in papers) {
           expect(p.questions, hasLength(20));
           expect(p.partiallyReviewed, isFalse);
@@ -57,7 +59,7 @@ void main() {
         }
         final restored = await StudyController.load(MemoryStorage(), bank);
         await restored.restore(c.export());
-        expect(restored.attempts, hasLength(80));
+        expect(restored.attempts, hasLength(papers.length * 20));
         expect(restored.attempts.every((a) => a['correct'] == true), isTrue);
         for (final p in papers) {
           const total = 20;
@@ -135,6 +137,7 @@ void main() {
       'national-design-05',
       'local-design-15',
       'local-machine-05',
+      'local-food-15',
       'national-machines-06',
       'national-electrical-09',
       'national-electrical-11',
