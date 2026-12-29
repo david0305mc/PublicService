@@ -21,6 +21,7 @@ TECH_TRACKS = {
 }
 TECH_SUBJECTS = {'machining': '기계공작법', 'control': '자동제어', 'electroniccircuits': '전자회로'}
 PAPERS = {
+    'electroniccircuits': ('전자회로', 43),
     'communications': ('통신이론', 50),
     'control': ('자동제어', 36),
     'design': ('기계설계', 13),

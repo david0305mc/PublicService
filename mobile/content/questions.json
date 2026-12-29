@@ -664338,6 +664338,2956 @@
       "publishReady": true,
       "answerPage": 4,
       "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-01",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "논리회로 간소화",
+      "prompt": "그림처럼 A와 B의 논리곱, 두 입력을 각각 반전한 논리곱을 OR로 연결한 결과와 같은 게이트는?",
+      "options": [
+        "NOR",
+        "XOR",
+        "NAND",
+        "XNOR"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/7d955da1122f9292a60478be87cb881aaf14481f1bbc61a247a02e6f90732d6a.webp",
+              "alt": "2026년 국가직 7급 전자회로 1번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "NOR"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "XOR"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "NAND"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "XNOR"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/7d955da1122f9292a60478be87cb881aaf14481f1bbc61a247a02e6f90732d6a.webp",
+          "alt": "2026년 국가직 7급 전자회로 1번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림처럼 A와 B의 논리곱, 두 입력을 각각 반전한 논리곱을 OR로 연결한 결과와 같은 게이트는?\n①NOR\n②XOR\n③NAND\n④XNOR",
+      "answer": 3,
+      "explanation": "위 AND는 A와 B가 모두 1인 경우, 아래 AND는 둘 다 0인 경우를 검출한다. 두 출력을 OR로 합친다.",
+      "choiceNotes": [
+        "NOR라면 두 입력이 모두 1일 때 0을 출력한다.",
+        "XOR는 두 입력이 서로 다를 때 1이다.",
+        "NAND는 두 입력이 서로 달라도 1이다.",
+        "두 입력이 같을 때만 1이 되는 XNOR다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-02",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "RC 위상천이 발진기",
+      "prompt": "다수의 RC 회로로 구성된 네트워크와 이득이 －K인 연산증폭기를 사용한 다음 회로에 대한 설명으로 옳지 않은 것은? (단, 연산증폭기는 이상적이다)",
+      "options": [
+        "위상 천이 발진기로 동작할 수 있다.",
+        "RC 회로 네트워크는 발진을 위해 180도의 위상 천이를 만들 수 있어야 한다.",
+        "일정한 주파수의 발진을 위해서는 최소 2개의 RC 회로가 있어야 한다.",
+        "발진을 시작하려면 K는 루프 이득이 1보다 큰 값이 되도록 선택되어야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/9ac8f3824ad0df2b75ad49d41a2ccc4873df060ca10f183a563d758345e79eb3.webp",
+              "alt": "2026년 국가직 7급 전자회로 2번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "위상 천이 발진기로 동작할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "RC 회로 네트워크는 발진을 위해 180도의 위상 천이를 만들 수 있어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "일정한 주파수의 발진을 위해서는 최소 2개의 RC 회로가 있어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "발진을 시작하려면 K는 루프 이득이 1보다 큰 값이 되도록 선택되어야 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/9ac8f3824ad0df2b75ad49d41a2ccc4873df060ca10f183a563d758345e79eb3.webp",
+          "alt": "2026년 국가직 7급 전자회로 2번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다수의 RC 회로로 구성된 네트워크와 이득이 －K인 연산증폭기를 사용한 다음 회로에 대한 설명으로 옳지 않은 것은? (단, 연산증폭기는 이상적이다)\n①위상 천이 발진기로 동작할 수 있다.\n②RC 회로 네트워크는 발진을 위해 180도의 위상 천이를 만들 수 있어야 한다.\n③일정한 주파수의 발진을 위해서는 최소 2개의 RC 회로가 있어야 한다.\n④발진을 시작하려면 K는 루프 이득이 1보다 큰 값이 되도록 선택되어야 한다.",
+      "answer": 2,
+      "explanation": "반전 증폭기의 위상 반전 180°에 더해 RC망이 180°를 만들어야 한다. 유한한 발진 주파수에서 한 단이 제공하는 크기는 90° 미만이다.",
+      "choiceNotes": [
+        "RC망과 반전 증폭기를 돌려 연결하는 위상천이 발진기 구조다.",
+        "한 바퀴 위상 변화가 360°가 되어야 신호가 보강된다.",
+        "두 단으로는 유한 주파수에서 180°에 닿지 못해 이 구성에서는 최소 세 단이 필요하다.",
+        "초기 미세 신호를 키우려면 위상 조건을 만족하는 주파수에서 루프 이득 크기가 1보다 커야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-03",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "윈브리지 증폭단",
+      "prompt": "그림의 윈브리지 발진기에서 비반전 증폭단의 폐루프 이득은? 귀환 저항 R₁, 접지 저항 R₂이다.",
+      "options": [
+        "(R₁+R₂)/R₁",
+        "(R₁+R₂)/R₂",
+        "R₁/(R₁+R₂)",
+        "R₂/(R₁+R₂)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/69d4407aa69927bb1cb4564d4b2b859f458113696e9615ccc3b69d3d7396c8de.webp",
+              "alt": "2026년 국가직 7급 전자회로 3번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(R₁+R₂)/R₁"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(R₁+R₂)/R₂"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "R₁/(R₁+R₂)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "R₂/(R₁+R₂)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/69d4407aa69927bb1cb4564d4b2b859f458113696e9615ccc3b69d3d7396c8de.webp",
+          "alt": "2026년 국가직 7급 전자회로 3번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 윈브리지 발진기에서 비반전 증폭단의 폐루프 이득은? 귀환 저항 R₁, 접지 저항 R₂이다.\n①(R₁+R₂)/R₁\n②(R₁+R₂)/R₂\n③R₁/(R₁+R₂)\n④R₂/(R₁+R₂)",
+      "answer": 1,
+      "explanation": "비반전 증폭단의 음의 귀환 경로에서 출력전압을 R₁과 R₂로 나눈 전압이 반전 입력에 걸린다.",
+      "choiceNotes": [
+        "접지로 내려가는 저항은 R₁이 아니라 R₂다.",
+        "비반전 이득은 1+R₁/R₂=(R₁+R₂)/R₂다.",
+        "출력 중 R₁에 걸리는 전압 비율이다.",
+        "음의 귀환율을 그대로 썼다. 증폭단 이득은 이 비의 역수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-04",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "다이오드 리미터",
+      "prompt": "다이오드 강하 0.7 V, 입력 최대 ±10 V인 양방향 제한 회로에서 +6.7 V와 −3.7 V로 제한하려면 VA와 VB(V)는?",
+      "options": [
+        "3, 3",
+        "3, 6",
+        "6, 3",
+        "6, 6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/31191b56d1e4bfc3902a030c061730474ab3dec1167bf481786b61963ab6ab14.webp",
+              "alt": "2026년 국가직 7급 전자회로 4번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6, 3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "6, 6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/31191b56d1e4bfc3902a030c061730474ab3dec1167bf481786b61963ab6ab14.webp",
+          "alt": "2026년 국가직 7급 전자회로 4번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다이오드 강하 0.7 V, 입력 최대 ±10 V인 양방향 제한 회로에서 +6.7 V와 −3.7 V로 제한하려면 VA와 VB(V)는?\n①3, 3\n②3, 6\n③6, 3\n④6, 6",
+      "answer": 2,
+      "explanation": "양의 방향은 VA+0.7 V, 음의 방향은 −(VB+0.7) V에서 각각 제한된다.",
+      "choiceNotes": [
+        "양의 쪽이 3.7 V에서 잘리므로 낮다.",
+        "양과 음의 제한 높이를 서로 바꾼 조합이다.",
+        "6.7−0.7=6 V, 3.7−0.7=3 V다.",
+        "음의 쪽이 −6.7 V가 되어 그림과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-05",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "CMOS 논리",
+      "prompt": "그림처럼 상단 p채널 3개가 직렬이고 하단 n채널 3개가 병렬인 CMOS 논리회로는?",
+      "options": [
+        "AND",
+        "OR",
+        "NAND",
+        "NOR"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/9f17f975e64cedf576a14466bfecb669a9058542052426317fe381fb5af191d5.webp",
+              "alt": "2026년 국가직 7급 전자회로 5번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "AND"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "OR"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "NAND"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "NOR"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/9f17f975e64cedf576a14466bfecb669a9058542052426317fe381fb5af191d5.webp",
+          "alt": "2026년 국가직 7급 전자회로 5번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림처럼 상단 p채널 3개가 직렬이고 하단 n채널 3개가 병렬인 CMOS 논리회로는?\n①AND\n②OR\n③NAND\n④NOR",
+      "answer": 3,
+      "explanation": "아래쪽 n채널 트랜지스터가 병렬이므로 입력 중 하나만 높아도 출력은 접지로 연결된다.",
+      "choiceNotes": [
+        "모든 입력이 1이면 오히려 출력은 0이다.",
+        "입력이 하나라도 1이면 OR와 반대 출력을 낸다.",
+        "NAND의 풀다운 회로는 직렬이어야 한다.",
+        "세 입력이 모두 0일 때만 위쪽 직렬 경로가 열려 출력이 높아진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-06",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "반파정류 평활",
+      "prompt": "이상적 반파정류기에서 입력 최대 100 V, 60 Hz, 부하 10 kΩ, 최대 리플 2 Vpp일 때 평활 커패시터(μF)는?",
+      "options": [
+        "20.8",
+        "41.7",
+        "83.3",
+        "166.6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/74fa188480576bb096dca0421506cbeb501118ab5cc86eb1dd32ef911b58db00.webp",
+              "alt": "2026년 국가직 7급 전자회로 6번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "20.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "41.7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "83.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "166.6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/74fa188480576bb096dca0421506cbeb501118ab5cc86eb1dd32ef911b58db00.webp",
+          "alt": "2026년 국가직 7급 전자회로 6번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "이상적 반파정류기에서 입력 최대 100 V, 60 Hz, 부하 10 kΩ, 최대 리플 2 Vpp일 때 평활 커패시터(μF)는?\n①20.8\n②41.7\n③83.3\n④166.6",
+      "answer": 2,
+      "explanation": "작은 리플 근사에서 부하전류는 100 V/10 kΩ=10 mA다. 반파정류이므로 충전 사이 시간은 약 1/60초다.",
+      "choiceNotes": [
+        "이 용량이면 계산상 리플이 약 8 V까지 커진다.",
+        "충전 주파수를 두 배인 120 Hz로 잡은 전파정류 결과다.",
+        "C≒I/(fΔV)=0.01/(60×2) F로 약 83.3 μF다.",
+        "리플을 1 V로 잘못 넣으면 두 배 용량이 나온다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-07",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "고정 바이어스 트랜지스터",
+      "prompt": "그림의 접지 이미터 회로에서 VCC=15 V, VBB=2 V, VBE=0.7 V, β=100, 베이스 저항 50 kΩ, 컬렉터 저항 5 kΩ일 때 출력(V)은?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/5490c53fbceca4248147aa14fb11ba564c27135f912b04873b39f646d3456d89.webp",
+              "alt": "2026년 국가직 7급 전자회로 7번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/5490c53fbceca4248147aa14fb11ba564c27135f912b04873b39f646d3456d89.webp",
+          "alt": "2026년 국가직 7급 전자회로 7번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 접지 이미터 회로에서 VCC=15 V, VBB=2 V, VBE=0.7 V, β=100, 베이스 저항 50 kΩ, 컬렉터 저항 5 kΩ일 때 출력(V)은?\n①1\n②2\n③3\n④4",
+      "answer": 1,
+      "explanation": "베이스전류는 (2−0.7)/50 kΩ=26 μA이고 컬렉터전류는 2.6 mA다.",
+      "choiceNotes": [
+        "1 V가 되려면 컬렉터 저항에서 14 V가 떨어져야 한다.",
+        "5 kΩ의 전압강하는 13 V여서 출력은 15−13=2 V다.",
+        "3 V에 해당하는 컬렉터전류 2.4 mA는 계산보다 작다.",
+        "4 V라면 저항 강하가 11 V에 그친다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-08",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "다단 연산증폭기",
+      "prompt": "그림처럼 10 kΩ과 20 kΩ의 반전단, 60 kΩ과 10 kΩ의 반전단, 귀환 저항 20 kΩ과 접지 저항 10 kΩ의 비반전단을 연결했다. 전체 전압이득은?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/08cfcc05381497d0032d31eb4528327d0caea16d56d6134ddbeb6c0a45331f2e.webp",
+              "alt": "2026년 국가직 7급 전자회로 8번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/08cfcc05381497d0032d31eb4528327d0caea16d56d6134ddbeb6c0a45331f2e.webp",
+          "alt": "2026년 국가직 7급 전자회로 8번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림처럼 10 kΩ과 20 kΩ의 반전단, 60 kΩ과 10 kΩ의 반전단, 귀환 저항 20 kΩ과 접지 저항 10 kΩ의 비반전단을 연결했다. 전체 전압이득은?\n①1\n②2\n③3\n④4",
+      "answer": 0,
+      "explanation": "앞의 두 단은 반전 증폭기이고 마지막 단은 비반전 증폭기다. 각 이득을 곱한다.",
+      "choiceNotes": [
+        "첫 단 −2, 둘째 −1/6, 셋째 3을 곱하면 1이다.",
+        "첫 단의 이득 크기만 반영했다.",
+        "마지막 단의 이득만 취하면 앞 두 단의 감쇠가 빠진다.",
+        "세 단의 이득은 합이 아니라 곱으로 구한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-09",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "상보 출력단 바이어스",
+      "prompt": "그림의 상보 출력단에서 전원 20 V, 바이어스 저항 각 100 Ω, 다이오드 및 베이스 이미터 전압 각 0.7 V, 정지 컬렉터 전류가 0이다. IT(mA), VB₂(V)는?",
+      "options": [
+        "93, 9.3",
+        "93, 10.7",
+        "107, 9.3",
+        "107, 10.7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/da77d1541a9c5b7ed5b887897fb92c5446751c3c53cfb55e878067a68a4ee41a.webp",
+              "alt": "2026년 국가직 7급 전자회로 9번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "93, 9.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "93, 10.7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "107, 9.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "107, 10.7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/da77d1541a9c5b7ed5b887897fb92c5446751c3c53cfb55e878067a68a4ee41a.webp",
+          "alt": "2026년 국가직 7급 전자회로 9번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 상보 출력단에서 전원 20 V, 바이어스 저항 각 100 Ω, 다이오드 및 베이스 이미터 전압 각 0.7 V, 정지 컬렉터 전류가 0이다. IT(mA), VB₂(V)는?\n①93, 9.3\n②93, 10.7\n③107, 9.3\n④107, 10.7",
+      "answer": 0,
+      "explanation": "직류에서 결합 커패시터가 차단되고 두 다이오드가 1.4 V를 차지한다. 두 저항에 남은 전압은 18.6 V다.",
+      "choiceNotes": [
+        "18.6/200=0.093 A이며 아래 저항의 전압은 9.3 V다.",
+        "10.7 V는 위쪽 베이스의 전위다.",
+        "두 다이오드 강하를 전원에 더하면 전류가 과대해진다.",
+        "107 mA는 저항에 전원보다 큰 21.4 V가 걸려야 가능하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-10",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "제너 기준 정전압 회로",
+      "prompt": "입력 30 V인 그림의 직렬 안정화 회로에서 베이스 이미터 전압 0.7 V, 제너전압 4.3 V이다. 출력 분압은 5 kΩ과 2.5 kΩ이다. 안정화 출력(V)은?",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/c81e7b2db09f99a08c0a2834df3e98f0dd138b18f781d41b764bb91fc4df1f3e.webp",
+              "alt": "2026년 국가직 7급 전자회로 10번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/c81e7b2db09f99a08c0a2834df3e98f0dd138b18f781d41b764bb91fc4df1f3e.webp",
+          "alt": "2026년 국가직 7급 전자회로 10번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입력 30 V인 그림의 직렬 안정화 회로에서 베이스 이미터 전압 0.7 V, 제너전압 4.3 V이다. 출력 분압은 5 kΩ과 2.5 kΩ이다. 안정화 출력(V)은?\n①5\n②10\n③15\n④20",
+      "answer": 2,
+      "explanation": "검출 트랜지스터가 동작하는 분압점은 4.3+0.7=5 V다. 공식 답은 검출부가 분압기에 주는 부하를 무시한 근사값이다.",
+      "choiceNotes": [
+        "5 V는 출력이 아니라 분압점의 기준전압이다.",
+        "10 V가 되려면 분압비가 1/2이어야 한다.",
+        "2.5/(5+2.5)=1/3이므로 5 V의 세 배인 15 V다.",
+        "출력 20 V에서 무부하 분압값은 약 6.67 V로 기준을 넘는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-11",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "이득 대역폭 곱",
+      "prompt": "개방이득 A(s)=10⁵/(1+s/10), 접지 저항 R, 귀환 저항 49R인 비반전 증폭기의 대역폭(rad/s)은?",
+      "options": [
+        "10",
+        "50",
+        "20000",
+        "100000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/63695ef7689665bdef9bf2db152cbec57b89dd5934da416d9ec80f64eb88dbc7.webp",
+              "alt": "2026년 국가직 7급 전자회로 11번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/63695ef7689665bdef9bf2db152cbec57b89dd5934da416d9ec80f64eb88dbc7.webp",
+          "alt": "2026년 국가직 7급 전자회로 11번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "개방이득 A(s)=10⁵/(1+s/10), 접지 저항 R, 귀환 저항 49R인 비반전 증폭기의 대역폭(rad/s)은?\n①10\n②50\n③20000\n④100000",
+      "answer": 2,
+      "explanation": "단일 극점 연산증폭기의 단위이득 각주파수는 약 10⁵×10=10⁶ rad/s다. 비반전단 이득은 1+49=50이다.",
+      "choiceNotes": [
+        "10은 개방루프 극점 주파수다.",
+        "50은 저주파 폐루프 이득의 근삿값이다.",
+        "10⁶/50=20,000 rad/s가 보기 중 근삿값이다. 정확한 폐루프 극점 크기는 20,010 rad/s다.",
+        "10⁵은 개방 직류이득으로 대역폭과 차원이 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-12",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "JK 플립플롭 파형",
+      "prompt": "두 JK 플립플롭은 처음 0이다. 그림의 파형에 따라 T3~T4와 T6~T7에서 Q1,Q2를 차례로 읽은 결과는?",
+      "options": [
+        "01, 10",
+        "10, 11",
+        "11, 00",
+        "11, 10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/95e4f1b5477bbd87833c83f37d4151c874bc4bd037f33e9ff2df2454f877fcdb.webp",
+              "alt": "2026년 국가직 7급 전자회로 12번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "01, 10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "10, 11"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "11, 00"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "11, 10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/95e4f1b5477bbd87833c83f37d4151c874bc4bd037f33e9ff2df2454f877fcdb.webp",
+          "alt": "2026년 국가직 7급 전자회로 12번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "두 JK 플립플롭은 처음 0이다. 그림의 파형에 따라 T3~T4와 T6~T7에서 Q1,Q2를 차례로 읽은 결과는?\n①01, 10\n②10, 11\n③11, 00\n④11, 10",
+      "answer": 2,
+      "explanation": "Q1은 원래 클록의 상승, Q2는 반전 클록을 받아 원래 클록의 하강에서 바뀐다. K는 1이며 J가 1이면 반전, 0이면 초기화된다.",
+      "choiceNotes": [
+        "T3에서 Q1도 반전되어 1이다. T5에는 다시 0이 된다.",
+        "T2의 하강에서 Q2가 1로 바뀐 것을 반영하지 않았다.",
+        "T2와 T3에서 차례로 1이 되고 T4와 T5에서 각각 0이 되어 두 구간은 11과 00이다.",
+        "두 번째 구간에서 Q1은 T5의 초기화 이후 아직 다음 상승 에지를 만나지 않았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-13",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "다이오드 최대 역전압",
+      "prompt": "입력 12sin(2π×60t) V, 전원 9 V, 두 다이오드 순방향 강하 각 3 V, 변압비 1 대 3인 그림에서 D₁ 최대 역전압(V)은?",
+      "options": [
+        "57",
+        "60",
+        "63",
+        "69"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/dc4d41f05fc546f59c2c0e0d517265080712f96308badf156343dd2ef57ee45f.webp",
+              "alt": "2026년 국가직 7급 전자회로 13번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "57"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "60"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "63"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "69"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/dc4d41f05fc546f59c2c0e0d517265080712f96308badf156343dd2ef57ee45f.webp",
+          "alt": "2026년 국가직 7급 전자회로 13번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입력 12sin(2π×60t) V, 전원 9 V, 두 다이오드 순방향 강하 각 3 V, 변압비 1 대 3인 그림에서 D₁ 최대 역전압(V)은?\n①57\n②60\n③63\n④69",
+      "answer": 3,
+      "explanation": "2차 측 진폭은 36 V다. 음의 정점에서 D₁이 도통해 공통 노드를 9−3=6 V에 고정한다. 커패시터가 충전되면 노드는 72 V 폭으로 움직인다.",
+      "choiceNotes": [
+        "역전압을 구하려면 노드 최댓값에서 애노드 전위를 빼야 한다.",
+        "D₂가 음의 정점을 정한다고 보면 더 높은 전위에서 먼저 도통하는 D₁을 놓친다.",
+        "커패시터에 저장되는 전압과 교류 진폭의 합을 확인해야 한다.",
+        "공통 노드 최대는 6+72=78 V다. 애노드의 9 V를 빼면 69 V다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-14",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "JK와 SR의 변환",
+      "prompt": "JK 플립플롭에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "SR 입력에 JQ와 KQ̅ 사용",
+        "AND 2개, NAND 4개로 구현 가능",
+        "게이트를 추가하지 않고 T 플립플롭 구현 가능",
+        "J=K=1이면 T=1처럼 동작"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/8bbbaf62c4905e07c2054186a82fbf6704ba8f67b94cfe1136768477f9a2ac61.webp",
+              "alt": "2026년 국가직 7급 전자회로 14번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "SR 입력에 JQ와 KQ̅ 사용"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "AND 2개, NAND 4개로 구현 가능"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "게이트를 추가하지 않고 T 플립플롭 구현 가능"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "J=K=1이면 T=1처럼 동작"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/8bbbaf62c4905e07c2054186a82fbf6704ba8f67b94cfe1136768477f9a2ac61.webp",
+          "alt": "2026년 국가직 7급 전자회로 14번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "JK 플립플롭에 대한 설명으로 옳지 않은 것은?\n①SR 입력에 JQ와 KQ̅ 사용\n②AND 2개, NAND 4개로 구현 가능\n③게이트를 추가하지 않고 T 플립플롭 구현 가능\n④J=K=1이면 T=1처럼 동작",
+      "answer": 0,
+      "explanation": "J로 세트하려면 현재 출력이 0이어야 하며 K로 리셋하려면 1이어야 한다. 따라서 S=JQ̅, R=KQ다.",
+      "choiceNotes": [
+        "두 AND에 연결할 현재 출력과 반전 출력이 거꾸로다.",
+        "입력 조건을 만드는 AND와 게이팅 및 기억용 NAND를 결합해 구현할 수 있다.",
+        "J와 K를 함께 묶어 T를 넣으면 유지와 반전 동작을 얻는다.",
+        "둘 다 1이면 유효 클록에서 상태가 토글된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-15",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "JFET 가변 이득",
+      "prompt": "그림의 이상적 연산증폭기에서 n채널 JFET 게이트 전압을 0부터 차단전압까지 바꿀 때 전압이득의 최댓값과 최솟값 차이는?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/d60dd8ef9942ee1d7b781d4e4b28e053941f377b883b8d96f289e5b19eed4226.webp",
+              "alt": "2026년 국가직 7급 전자회로 15번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "40"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/d60dd8ef9942ee1d7b781d4e4b28e053941f377b883b8d96f289e5b19eed4226.webp",
+          "alt": "2026년 국가직 7급 전자회로 15번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 이상적 연산증폭기에서 n채널 JFET 게이트 전압을 0부터 차단전압까지 바꿀 때 전압이득의 최댓값과 최솟값 차이는?\n①10\n②20\n③30\n④40",
+      "answer": 0,
+      "explanation": "JFET를 이상적인 스위치로 보면 켜졌을 때 접지 측은 10 kΩ 두 개의 병렬이고 차단 시 하나만 남는다.",
+      "choiceNotes": [
+        "최대 이득 1+100/5=21에서 최소 이득 1+100/10=11을 빼면 10이다.",
+        "20은 도통 때 귀환 저항과 접지 등가저항의 비다.",
+        "두 상태의 저항비를 더해 구할 수 없다.",
+        "도통 상태의 이득부터 40보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-16",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "시프트 레지스터의 에지",
+      "prompt": "그림의 4비트 SR 시프트 레지스터가 0101에서 시작한다. 표시 시점 T1에 q₁q₂q₃q₄는?",
+      "options": [
+        "1000",
+        "0100",
+        "1010",
+        "1101"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/246feeceab8279953dee08f608d46ec98fec7cba9ba1ef1ac4edcd442eaa714d.webp",
+              "alt": "2026년 국가직 7급 전자회로 16번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "1000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1010"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "1101"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/246feeceab8279953dee08f608d46ec98fec7cba9ba1ef1ac4edcd442eaa714d.webp",
+          "alt": "2026년 국가직 7급 전자회로 16번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 4비트 SR 시프트 레지스터가 0101에서 시작한다. 표시 시점 T1에 q₁q₂q₃q₄는?\n①1000\n②0100\n③1010\n④1101",
+      "answer": 2,
+      "explanation": "각 클록 입력에 반전 표시가 있으므로 하강할 때마다 X가 첫 칸에 들어가고 뒤의 값은 한 칸씩 이동한다.",
+      "choiceNotes": [
+        "첫 하강 직후 상태는 1010으로 1000과 다르다.",
+        "T1 전 세 번째 하강에서는 X가 1이라 첫 칸이 0인 답은 맞지 않는다.",
+        "0101에서 입력 1, 0, 1을 받아 1010→0101→1010이 된다.",
+        "두 번째 하강 때 들어온 0은 T1에서 둘째 칸에 있어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-17",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "능동 저역통과 필터",
+      "prompt": "그림의 동일 저항 두 개와 C₁, C₂를 쓴 필터에서 H(s)=1/(1+2RC₂s+Xs²)일 때 X는?",
+      "options": [
+        "C₁C₂R",
+        "C₂R²",
+        "C₁R²",
+        "C₁C₂R²"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/5d094d6b4e369ee8829f04d8320e3143e39db625fbb32981f4bc338057f93f90.webp",
+              "alt": "2026년 국가직 7급 전자회로 17번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "C₁C₂R"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C₂R²"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C₁R²"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "C₁C₂R²"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/5d094d6b4e369ee8829f04d8320e3143e39db625fbb32981f4bc338057f93f90.webp",
+          "alt": "2026년 국가직 7급 전자회로 17번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 동일 저항 두 개와 C₁, C₂를 쓴 필터에서 H(s)=1/(1+2RC₂s+Xs²)일 때 X는?\n①C₁C₂R\n②C₂R²\n③C₁R²\n④C₁C₂R²",
+      "answer": 3,
+      "explanation": "출력 전압을 V로 두면 두 저항 사이 노드 전압은 (1+sRC₂)V다. 이 노드의 전류식을 정리하면 입력은 (1+2sRC₂+s²R²C₁C₂)V다.",
+      "choiceNotes": [
+        "저항 인자가 하나 부족해 시간 제곱의 단위가 되지 않는다.",
+        "입력에 연결된 C₁이 이차항에서 빠졌다.",
+        "출력 쪽 C₂를 빼면 두 에너지 저장 요소의 결합이 나타나지 않는다.",
+        "두 RC 시정수의 곱인 R²C₁C₂다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-18",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "트랜지스터 직류 동작점",
+      "prompt": "그림의 고정 바이어스 회로에서 IC=5 mA, VCE=5.7 V, VCC=10.7 V, VBE=0.7 V, β=100일 때 RB와 RC(kΩ)는?",
+      "options": [
+        "200, 1",
+        "200, 2",
+        "400, 1",
+        "400, 2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/465a22fff7d1457d90df0e0e15b8e0b4986ea87119c24fca28865243816149d6.webp",
+              "alt": "2026년 국가직 7급 전자회로 18번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "200, 1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "200, 2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "400, 1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "400, 2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/465a22fff7d1457d90df0e0e15b8e0b4986ea87119c24fca28865243816149d6.webp",
+          "alt": "2026년 국가직 7급 전자회로 18번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 고정 바이어스 회로에서 IC=5 mA, VCE=5.7 V, VCC=10.7 V, VBE=0.7 V, β=100일 때 RB와 RC(kΩ)는?\n①200, 1\n②200, 2\n③400, 1\n④400, 2",
+      "answer": 0,
+      "explanation": "베이스전류는 5 mA/100=50 μA다. 두 저항에는 각각 10 V와 5 V가 걸린다.",
+      "choiceNotes": [
+        "10 V/50 μA=200 kΩ이며 5 V/5 mA=1 kΩ이다.",
+        "컬렉터 저항 2 kΩ이면 전압강하가 10 V가 된다.",
+        "베이스 저항이 400 kΩ이면 전류가 25 μA로 줄어든다.",
+        "두 저항 모두 주어진 전류에 필요한 값의 두 배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-19",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "LC 동조회로",
+      "prompt": "동조회로의 L=1 μH이고 AM 대역이 540~1600 kHz일 때 필요한 C 범위(nF)는?",
+      "options": [
+        "19.8~86.9",
+        "9.9~86.9",
+        "19.8~173.8",
+        "9.9~173.8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/966abe9014337999aa381d111c8ccc48b82d119c4fae71d200a7cd4b12f75632.webp",
+              "alt": "2026년 국가직 7급 전자회로 19번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "19.8~86.9"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9.9~86.9"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "19.8~173.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "9.9~173.8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/966abe9014337999aa381d111c8ccc48b82d119c4fae71d200a7cd4b12f75632.webp",
+          "alt": "2026년 국가직 7급 전자회로 19번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "동조회로의 L=1 μH이고 AM 대역이 540~1600 kHz일 때 필요한 C 범위(nF)는?\n①19.8~86.9\n②9.9~86.9\n③19.8~173.8\n④9.9~173.8",
+      "answer": 1,
+      "explanation": "C=1/(4π²f²L)이므로 최저 주파수에서 최대 용량이 필요하다. 주파수를 Hz, 인덕턴스를 H로 환산한다.",
+      "choiceNotes": [
+        "최고 주파수 1.6 MHz에 필요한 최소 용량의 두 배로 시작한다.",
+        "1.6 MHz에서 약 9.9 nF, 540 kHz에서 약 86.9 nF다.",
+        "두 끝값을 모두 두 배로 잡았다.",
+        "최저 주파수에서 필요한 용량은 173.8 nF의 절반이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-20",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "LED 구동 스위치",
+      "prompt": "그림의 LED 구동 전류 40 mA, 전원 10 V, 포화전압 0.2 V, LED 전압 1.8 V, β=100, RB=5 kΩ, VBE=0.7 V이다. 최소 베이스전류의 3배를 쓸 때 RC(Ω)와 입력(V)은?",
+      "options": [
+        "200, 6",
+        "200, 6.7",
+        "300, 6",
+        "300, 6.7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/b869449d650dc6217f1bff3f301a55f9abaa357eee258583a3a4b157b9337208.webp",
+              "alt": "2026년 국가직 7급 전자회로 20번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "200, 6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "200, 6.7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "300, 6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "300, 6.7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/b869449d650dc6217f1bff3f301a55f9abaa357eee258583a3a4b157b9337208.webp",
+          "alt": "2026년 국가직 7급 전자회로 20번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 LED 구동 전류 40 mA, 전원 10 V, 포화전압 0.2 V, LED 전압 1.8 V, β=100, RB=5 kΩ, VBE=0.7 V이다. 최소 베이스전류의 3배를 쓸 때 RC(Ω)와 입력(V)은?\n①200, 6\n②200, 6.7\n③300, 6\n④300, 6.7",
+      "answer": 1,
+      "explanation": "저항에 걸리는 전압은 10−1.8−0.2=8 V다. 베이스 구동전류는 3×40/100=1.2 mA로 한다.",
+      "choiceNotes": [
+        "6 V는 베이스 저항 전압만 계산한 결과다.",
+        "8/0.04=200 Ω이고 입력은 1.2 mA×5 kΩ+0.7 V=6.7 V다.",
+        "300 Ω에서 40 mA를 흘리려면 저항에만 12 V가 필요하다.",
+        "입력은 맞지만 300 Ω으로는 필요한 컬렉터전류에 못 미친다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-21",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "슬루율과 삼각파",
+      "prompt": "전압 팔로어에 ±10 V 삼각파를 넣는다. 슬루율 8 V/μs에서 왜곡 없는 최대 주파수(kHz)는?",
+      "options": [
+        "10",
+        "20",
+        "100",
+        "200"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/b8ff77fd6581d0f8672504decd9ffa5699c8455441eca5b329930d75fdb0a057.webp",
+              "alt": "2026년 국가직 7급 전자회로 21번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "200"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/b8ff77fd6581d0f8672504decd9ffa5699c8455441eca5b329930d75fdb0a057.webp",
+          "alt": "2026년 국가직 7급 전자회로 21번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "전압 팔로어에 ±10 V 삼각파를 넣는다. 슬루율 8 V/μs에서 왜곡 없는 최대 주파수(kHz)는?\n①10\n②20\n③100\n④200",
+      "answer": 3,
+      "explanation": "반주기 동안 −10 V에서 +10 V까지 20 V가 변한다. 기울기 크기는 40/T이므로 반주기는 최소 2.5 μs다.",
+      "choiceNotes": [
+        "10 kHz는 허용 기울기를 다 쓰지 못한다.",
+        "20 kHz에서 필요한 기울기는 0.8 V/μs다.",
+        "100 kHz는 슬루율의 절반인 4 V/μs만 요구한다.",
+        "최소 주기 5 μs의 역수는 200 kHz다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 21,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-22",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "MOSFET 기생 용량",
+      "prompt": "MOSFET의 입력, 역전달, 출력 커패시턴스가 각각 5, 2, 10 pF이다. Cgd, Cgs, Cds(pF)는?",
+      "options": [
+        "2, 3, 7",
+        "2, 3, 8",
+        "3, 2, 8",
+        "3, 2, 7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/832d89c0efe58e20be9197688ad416132e20e12248dcbc2466030e52c32d2afb.webp",
+              "alt": "2026년 국가직 7급 전자회로 22번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "2, 3, 7"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "2, 3, 8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 2, 8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "3, 2, 7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/832d89c0efe58e20be9197688ad416132e20e12248dcbc2466030e52c32d2afb.webp",
+          "alt": "2026년 국가직 7급 전자회로 22번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "MOSFET의 입력, 역전달, 출력 커패시턴스가 각각 5, 2, 10 pF이다. Cgd, Cgs, Cds(pF)는?\n①2, 3, 7\n②2, 3, 8\n③3, 2, 8\n④3, 2, 7",
+      "answer": 1,
+      "explanation": "역전달 용량은 Cgd다. 입력 용량은 Cgs+Cgd이고 출력 용량은 Cds+Cgd다.",
+      "choiceNotes": [
+        "Cds가 7이면 출력 용량이 9 pF밖에 되지 않는다.",
+        "Cgd=2, Cgs=5−2=3, Cds=10−2=8 pF다.",
+        "첫 두 용량이 바뀌었고 출력 합도 11 pF다.",
+        "입출력 합은 맞아도 역전달 용량이 3 pF가 되어 모순이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 22,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-23",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "반전 적분기",
+      "prompt": "R=10 kΩ, C=0.01 μF인 반전 적분기에 100 μs마다 +5와 −5 V가 바뀌는 신호를 넣는다. 초기전압 0일 때 출력 파형은?",
+      "options": [
+        "0과 −5 V 사이 삼각파",
+        "0과 +5 V 사이 삼각파",
+        "0과 −7.5 V 사이 삼각파",
+        "0과 +7.5 V 사이 삼각파"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/a0e199aadebb87cfcda23f75eafc5cd5b4f4839ac6a49ead44f85dab301b71c9.webp",
+              "alt": "2026년 국가직 7급 전자회로 23번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "0과 −5 V 사이 삼각파"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0과 +5 V 사이 삼각파"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0과 −7.5 V 사이 삼각파"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "0과 +7.5 V 사이 삼각파"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/a0e199aadebb87cfcda23f75eafc5cd5b4f4839ac6a49ead44f85dab301b71c9.webp",
+          "alt": "2026년 국가직 7급 전자회로 23번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "R=10 kΩ, C=0.01 μF인 반전 적분기에 100 μs마다 +5와 −5 V가 바뀌는 신호를 넣는다. 초기전압 0일 때 출력 파형은?\n①0과 −5 V 사이 삼각파\n②0과 +5 V 사이 삼각파\n③0과 −7.5 V 사이 삼각파\n④0과 +7.5 V 사이 삼각파",
+      "answer": 0,
+      "explanation": "RC=100 μs다. 입력이 +5 V인 첫 100 μs 동안 출력은 −5 V만큼 변하고 이어진 음의 입력 구간에 원점으로 돌아온다.",
+      "choiceNotes": [
+        "반전 방향과 5 V의 변화폭이 모두 맞다.",
+        "양의 입력일 때 출력 기울기는 음수여야 한다.",
+        "방향은 맞지만 한 구간이 한 시정수라 변화량은 5 V다.",
+        "첫 구간의 기울기 부호와 최댓값이 모두 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 23,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-24",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "반파정류의 평균전력",
+      "prompt": "입력 220 Vrms, 60 Hz, 저항 10 Ω인 이상 반파정류기 설명으로 옳지 않은 것은? 입력 최댓값을 Vm으로 둔다.",
+      "options": [
+        "평균전압 Vm/π",
+        "평균전류 Vm/(10π)",
+        "실효전류 Vm/20",
+        "부하전력 220²/(10π)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/857d930d4036408db0377a678849d5ba5bf6020b629965134db5b7350d7eeb4e.webp",
+              "alt": "2026년 국가직 7급 전자회로 24번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "평균전압 Vm/π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "평균전류 Vm/(10π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "실효전류 Vm/20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "부하전력 220²/(10π)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/857d930d4036408db0377a678849d5ba5bf6020b629965134db5b7350d7eeb4e.webp",
+          "alt": "2026년 국가직 7급 전자회로 24번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "입력 220 Vrms, 60 Hz, 저항 10 Ω인 이상 반파정류기 설명으로 옳지 않은 것은? 입력 최댓값을 Vm으로 둔다.\n①평균전압 Vm/π\n②평균전류 Vm/(10π)\n③실효전류 Vm/20\n④부하전력 220²/(10π)",
+      "answer": 3,
+      "explanation": "반파정류된 정현파의 평균전압은 최댓값/π이고 실효전압은 최댓값/2다. 저항 전력에는 실효값을 쓴다.",
+      "choiceNotes": [
+        "양의 반주기를 한 주기에 걸쳐 평균하면 Vm/π다.",
+        "평균전압을 10 Ω으로 나누면 제시한 평균전류다.",
+        "실효전류는 Vm/(2×10) A다.",
+        "Vm²/(4R)=220²/(2×10)=2,420 W다. 분모의 π가 잘못됐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 24,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
+    },
+    {
+      "id": "official-2026-national7-electroniccircuits-25",
+      "subjectId": "electroniccircuits",
+      "kind": "official",
+      "unit": "비반전 슈미트 트리거",
+      "prompt": "그림의 양의 귀환 비교기에서 입력 저항 400 Ω, 귀환 저항 1.2 kΩ, 기준 3 V, 포화 ±15 V이다. 히스테리시스 곡선은?",
+      "options": [
+        "−1과 9 V, 반전형",
+        "−5와 5 V, 반전형",
+        "−1과 9 V, 비반전형",
+        "−5와 5 V, 비반전형"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "image",
+              "path": "images/national7/2026/electroniccircuits/aa59b80879c218c6fb26edb37c8d7a4f90956269a04ae597720d303dcdbcf471.webp",
+              "alt": "2026년 국가직 7급 전자회로 25번 문제와 선지 원본"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "−1과 9 V, 반전형"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−5와 5 V, 반전형"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−1과 9 V, 비반전형"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "−5와 5 V, 비반전형"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national7/2026/electroniccircuits/aa59b80879c218c6fb26edb37c8d7a4f90956269a04ae597720d303dcdbcf471.webp",
+          "alt": "2026년 국가직 7급 전자회로 25번 문제와 선지 원본",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "그림의 양의 귀환 비교기에서 입력 저항 400 Ω, 귀환 저항 1.2 kΩ, 기준 3 V, 포화 ±15 V이다. 히스테리시스 곡선은?\n①−1과 9 V, 반전형\n②−5와 5 V, 반전형\n③−1과 9 V, 비반전형\n④−5와 5 V, 비반전형",
+      "answer": 2,
+      "explanation": "전환 순간 비반전 단자의 전압이 3 V라서 3Vin+Vout=12다. 출력이 낮을 때는 9 V, 높을 때는 −1 V가 입력 문턱이다.",
+      "choiceNotes": [
+        "문턱 숫자는 맞지만 입력이 증가할 때 출력이 내려가는 방향으로 그려졌다.",
+        "기준전압에 따른 문턱 이동과 전환 방향이 모두 맞지 않는다.",
+        "입력이 9 V를 넘으면 +15 V로 올라가고 −1 V 아래로 내려가면 −15 V로 바뀐다.",
+        "기준 3 V 때문에 두 문턱의 중앙은 0 V가 아니라 4 V다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2026,
+      "number": 25,
+      "booklet": "나",
+      "examDate": "2026-09-19",
+      "examType": "national7",
+      "examName": "국가직 7급",
+      "examId": "national-7-2026",
+      "answerPublished": "2026-09-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6020",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6024",
+      "sourceSha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+      "answerSha256": "6b9c1a05480423b69d16656ad9132f10569372cc524ef7064d69287fd50519c6",
+      "original": {
+        "file": "data/originals/archives/1c3b3c900955197d37ccc25c6cfd04df88147c24beac570bbaf3809906bc0292/4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328.pdf",
+        "sha256": "4d4e6a61b3f40fcba55b73c02f1619709e05e6ea0b05c6ae85fb112a1db2e328",
+        "format": "pdf",
+        "includesChoices": true
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "fullPageVisualSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "preserved-in-original-pdf-crop",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 25,
+        "originalQuestionCount": 25,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-30",
+        "sourceFormat": "pdf",
+        "answerBasis": "official-final-pdf",
+        "answerAttachment": 2
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "references": []
     }
   ]
 }
