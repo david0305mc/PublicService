@@ -55,7 +55,9 @@ CORRECTIONS = ['mobile/content/reviews/corrections-2026-national-corrections.jso
 INTERNATIONAL = ['mobile/content/reviews/international-2026-national-international.json']
 NETWORK = ['mobile/content/reviews/network-2026-national-network.json']
 LABORINTRO = ['mobile/content/reviews/laborintro-2026-national-laborintro.json']
+DATABASE = ['mobile/content/reviews/database-2026-national-database.json']
 TRACKS = {
+    'database': DATABASE,
     'laborintro': LABORINTRO,
     'network': NETWORK,
     'international': INTERNATIONAL,
@@ -87,7 +89,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -263,12 +265,16 @@ def equation(script):
         if not match:
             raise ValueError('전단강도 수식 오류')
         return 'φVₛ = (' + match[1].replace(' TIMES ', ' × ') + ') / ' + match[2]
+    if script.strip() == 'log  _{2} n':
+        return 'log₂ n'
+    if script.strip() in ('T  _{1}', 'T  _{2}', 'T  _{3}', 'T  _{i}', 'T  _{j}'):
+        return 'T' + dict(zip('123ij', '₁₂₃ᵢⱼ'))[script.strip()[-2]]
     if 'THETA' in script:
         return {'THETA(n)': 'Θ(n)', 'THETA (n^2})': 'Θ(n²)',
                 'THETA(logn)': 'Θ(log n)', 'THETA(n {rm log}n)': 'Θ(n log n)'}[script.strip()]
     value = script.strip().replace('`', '').replace('OPLUS', '⊕')
     value = re.sub(r' _\{([^}]+)\}', lambda m: {
-        '1': '₁', 'K': 'ₖ', 'i': 'ᵢ', 'i-1': 'ᵢ₋₁', 'j': 'ⱼ', 'N': '₍N₎'
+        '1': '₁', '2': '₂', '3': '₃', 'K': 'ₖ', 'i': 'ᵢ', 'i-1': 'ᵢ₋₁', 'j': 'ⱼ', 'N': '₍N₎'
     }[m[1]], value)
     return ' '.join(value.replace(' )', ')').replace('=D', '= D').replace('=E', '= E').split())
 
@@ -441,7 +447,60 @@ def economics_box(xml):
     return parts[:-1]
 
 
-def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False):
+def database_box(xml, image, styles):
+    """Read nested relations separately and keep the printed schedule coordinates."""
+    root = ET.fromstring(xml)
+
+    def cell(c):
+        lines = []
+        for para in c.findall('./{*}subList/{*}p'):
+            parts = []
+            for node in para.iter():
+                tag = node.tag.split('}')[-1]
+                if tag == 't':
+                    parts.append(inline_text(node))
+                elif tag == 'script':
+                    parts.append(equation(node.text))
+            lines.append(''.join(parts).replace('\t', '  ').strip())
+        return '\n'.join(lines).strip()
+
+    def grid(tbl):
+        rows = [[''] * int(tbl.get('colCnt')) for _ in range(int(tbl.get('rowCnt')))]
+        for c in tbl.findall('./{*}tr/{*}tc'):
+            addr = c.find('./{*}cellAddr')
+            rows[int(addr.get('rowAddr'))][int(addr.get('colAddr'))] = cell(c)
+        return rows
+
+    nested = root.find('.//{*}tbl')
+    if nested is not None:
+        titles, *rows = grid(nested)
+        result = [dict(type='text', text='<릴레이션>')]
+        headers = nested.findall('./{*}tr')[1].findall('./{*}tc')
+        for start, title in enumerate(titles):
+            if not title:
+                continue
+            end = rows[0].index('', start) if '' in rows[0][start:] else len(titles)
+            keys = [col-start for col in range(start, end)
+                    if any(styles[r.get('charPrIDRef')].get('underline')
+                           for r in headers[col].iterfind('.//{*}run'))]
+            t = dict(type='table', caption=title, rows=[row[start:end] for row in rows])
+            if keys:
+                t['underlinedColumns'] = keys
+            result.append(t)
+        return result
+    pics = root.findall('.//{*}img')
+    if pics:
+        assert [pic.get('binaryItemIDRef') for pic in pics] == ['image3']
+        return [dict(type='image', path=image['BinData/image3.TIF'], alt='사원 개체와 세 속성의 ERD')]
+    rows = grid(root)
+    if rows[0][0] in ('시간', 'S:'):
+        return [dict(type='table', caption='실행 순서', rows=rows)]
+    if rows[0][0] in ('고객번호', '제품번호'):
+        return [dict(type='table', caption='질의 결과', rows=rows)]
+    return [dict(type='text', text='\n'.join(v for row in rows for v in row if v))]
+
+
+def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False):
     result = []
     for paragraph in source:
         line = []
@@ -480,7 +539,9 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
                 xml = t['sourceXml']
                 ids = re.findall('binaryItemIDRef="(.*?)"', xml)
-                if economics:
+                if database:
+                    line.extend(database_box(xml, image, styles))
+                elif economics:
                     assert not ids
                     line.extend(economics_box(xml))
                 elif chemistry:
@@ -522,7 +583,7 @@ def blocks(source, prefix, image, styles, *, native_math=False, chemical=False, 
 def plain(lines):
     def text(t):
         if t['type'] == 'table':
-            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비') else ''
+            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비', '사원', '부서', '제품', '주문', '고객') else ''
             return caption + '\n'.join(' '.join(row) for row in t['rows'])
         return t.get('text', t.get('label', t.get('alt')))
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
@@ -587,10 +648,13 @@ def hwpx_paper(r, name):
         figures.extend(native_graphs(r, folder, [f'BinData/image{i}.tif' for i in range(3, 7)]))
     if folder == 'images/national/2026/industrialchemistry/':
         figures.extend(native_graphs(r, folder, ['BinData/image2.TIF']))
+    if r['subjectId'] == 'database':
+        figures.extend(native_graphs(r, folder, ['BinData/image3.TIF']))
     if r['subjectId'] == 'electronics':
         figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF']))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['alt'] = {
+        'images/national/2026/database/': '3단계 스키마와 사상 관계',
         'images/national/2026/network/': 'ESP 터널 모드의 헤더와 보호 범위 (가)~(다)',
         'images/local/2024/computer/': '선형 큐',
         'images/national/2026/security/': '블록 암호 복호화 원본 그림',
@@ -599,7 +663,7 @@ def hwpx_paper(r, name):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    flags = dict(economics=r['subjectId'] == 'economicsintro',
+    flags = dict(database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
                  native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] == 'accounting')
     for q, s in zip(draft['questions'], r['solutions']):
@@ -628,6 +692,8 @@ def hwpx_paper(r, name):
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
+            if r['subjectId'] == 'database':
+                label = ' 선행 그래프'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
@@ -691,6 +757,7 @@ def main(check, year, track='dev'):
     images = [a for _, assets in built for a in assets]
     catalog = read('mobile/content/catalog.json')
     additions = {
+        'database': (('database', 'algorithms'), '데이터'),
         'laborintro': (('laborintro',), '고용노동'),
         'network': (('network', 'systemsecurity'), '정보보호'),
         'election': (('election',), '선거행정'),
@@ -717,7 +784,7 @@ def main(check, year, track='dev'):
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'laborintro'])
                 curriculum['tracks'].append(dict(id='counseling-9', grade='9급', name='직업상담',
                     source='national', subjectIds=['korean', 'english', 'laborintro', 'counseling'], available=True))
-            if track == 'network':
+            if track in ('network', 'database'):
                 entry.update(source='national')
             if track == 'election':
                 entry.update(source='national', subjectIds=['korean', 'english', 'law', 'election'])

@@ -118,6 +118,42 @@ class DevPapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '시험일 시행본'):
             dev.validate(bad)
 
+    def test_database(self):
+        import sqlite3
+        rows, = self.check_papers(dev.DATABASE, (6,), (2, None))
+        self.assertEqual(''.join(str(q['answer']+1) for q in rows), '43134332421314313422')
+        self.assertEqual([sum(bool(t.get('underline')) for line in option for t in line)
+                          for option in rows[7]['content']['options']], [2, 3, 2, 3])
+        self.assertEqual(len(rows[15]['media']), 4)
+        self.assertIn('Tⱼ는 대기한다', rows[18]['options'][1])
+        for n in (6, 11, 13):
+            q = rows[n-1]
+            db = sqlite3.connect(':memory:')
+            tables = [t for line in q['content']['prompt'] for t in line if t['type'] == 'table']
+            for t in tables:
+                cols, *records = t['rows']
+                if n == 6:
+                    self.assertEqual(t['underlinedColumns'], [0])
+                db.execute(f"CREATE TABLE {t['caption']} ({', '.join(cols)})")
+                for record in records:
+                    values = [int(v) if v.isdigit() else v.replace('－', '-') for v in record]
+                    db.execute(f"INSERT INTO {t['caption']} VALUES ({', '.join('?' for _ in cols)})", values)
+            query = q['prompt'].split('<SQL문>')[1]
+            if n == 6:
+                db.execute(query)
+                self.assertEqual(db.execute('SELECT 부서코드 FROM 사원 EXCEPT SELECT 부서코드 FROM 부서').fetchall(), [(180,)])
+            else:
+                result = [['NULL' if v is None else str(v) for v in row] for row in db.execute(query)]
+                option = q['content']['options'][q['answer']]
+                self.assertEqual(result, next(t['rows'][1:] for line in option for t in line if t['type'] == 'table'))
+            db.close()
+        db = sqlite3.connect(':memory:')
+        db.execute('PRAGMA foreign_keys=ON')
+        db.executescript(rows[16]['prompt'].split('\n', 1)[1])
+        self.assertEqual(db.execute('SELECT count(*) FROM department').fetchone(), (2,))
+        self.assertEqual(db.execute('SELECT sno FROM student').fetchall(), [(300,)])
+        db.close()
+
     def test_network(self):
         rows, = self.check_papers(dev.NETWORK, (1,), (1, None))
         self.assertEqual(''.join(str(q['answer']+1) for q in rows), '12443143123124443134')

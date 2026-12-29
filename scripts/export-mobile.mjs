@@ -41,7 +41,18 @@ function tex(tree) {
 function nativeHtml(html, question) {
   function visit(value) {
     if (!value || typeof value !== 'object') return;
-    if (value.type === 'equation') {
+    if (value.type === 'table' && value.underlinedColumns) {
+      // Preserve the printed primary keys in the Flutter copy of the relation.
+      const header = '<caption>' + value.caption + '</caption><tbody><tr>';
+      if (!html.includes(header)) return;
+      const start = html.indexOf(header) + header.length;
+      const end = html.indexOf('</tr>', start);
+      let column = 0;
+      const cells = html.slice(start, end).replace(/<th scope="col">([^<]*)<\/th>/g,
+        (cell, text) => value.underlinedColumns.includes(column++)
+          ? '<th scope="col"><u>' + text + '</u></th>' : cell);
+      html = html.slice(0, start) + cells + html.slice(end);
+    } else if (value.type === 'equation') {
       const original = renderMath(value.math, value.label);
       html = html.replaceAll(original, original.replace('<math ', `<math data-tex="${escapeAttribute(tex(value.math))}" `));
     } else Object.values(value).forEach(visit);

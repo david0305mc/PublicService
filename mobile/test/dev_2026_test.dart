@@ -26,6 +26,7 @@ void main() {
     (2026, 'health-9'),
     (2026, 'labor-9'),
     (2026, 'counseling-9'),
+    (2026, 'database-9'),
     (2026, 'network-9'),
     (2026, 'migration-9'),
     (2026, 'corrections-9'),
@@ -36,6 +37,7 @@ void main() {
   ]) {
     final subjects = switch (track) {
       'labor-9' || 'counseling-9' => ['laborintro'],
+      'database-9' => ['database'],
       'network-9' => ['network'],
       'migration-9' => ['international'],
       'corrections-9' => ['corrections'],
@@ -57,7 +59,7 @@ void main() {
       _ => ['computer', 'security'],
     };
     final exams = switch (track) {
-      'labor-9' || 'counseling-9' || 'network-9' => ['national'],
+      'database-9' || 'labor-9' || 'counseling-9' || 'network-9' => ['national'],
       'statistics-9' || 'election-9' || 'corrections-9' || 'migration-9' => ['national'],
       'librarian-9' || 'nursing-8' || 'health-9' => ['local'],
       _ => ['national', 'local'],
@@ -113,6 +115,16 @@ void main() {
       }
     });
   }
+  test('database keys and join clauses survive the mobile export', () {
+    final six = bank.byId['official-2026-national-database-06']!;
+    expect(six.body, contains('<u>사번</u>'));
+    expect(six.body, contains('<u>부서코드</u>'));
+    final eight = bank.byId['official-2026-national-database-08']!;
+    expect(eight.options.first, isNot(contains('<u>전화번호</u>')));
+    expect(eight.options[1], contains('<u>전화번호</u>'));
+    final join = bank.byId['official-2026-national-database-13']!;
+    expect('LEFT JOIN'.allMatches(join.body), hasLength(2));
+  });
   test(
     '2023 LEFT JOIN accepts exactly choices one and two after restore',
     () async {
@@ -143,6 +155,8 @@ void main() {
         'economicsintro-19',
         'laborintro-13',
         'laborintro-17',
+        for (final n in ['06', '08', '11', '13', '15', '16', '17', '19'])
+          'database-$n',
         'network-04',
         'network-17',
         'international-03',

@@ -629,7 +629,7 @@
         "name": "데이터베이스론",
         "short": "데",
         "icon": "book",
-        "description": "전문 과목 · 자료 준비 중",
+        "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
       },
@@ -656,7 +656,7 @@
         "name": "알고리즘",
         "short": "알",
         "icon": "book",
-        "description": "전문 과목 · 자료 준비 중",
+        "description": "전문 과목",
         "tint": "#eaf5ef",
         "color": "#187767"
       },
@@ -1503,6 +1503,19 @@
           "english",
           "law",
           "laborintro"
+        ],
+        "available": true,
+        "source": "national"
+      },
+      {
+        "id": "database-9",
+        "grade": "9급",
+        "name": "데이터",
+        "subjectIds": [
+          "korean",
+          "english",
+          "database",
+          "algorithms"
         ],
         "available": true,
         "source": "national"
@@ -16414,6 +16427,166 @@
         "label": "최저임금의 산입과 주지",
         "sourceLabels": [
           "최저임금의 산입과 주지"
+        ]
+      },
+      {
+        "id": "unit-77e3f2a23c60",
+        "subjectId": "database",
+        "label": "데이터베이스의 정의",
+        "sourceLabels": [
+          "데이터베이스의 정의"
+        ]
+      },
+      {
+        "id": "unit-47d25230a261",
+        "subjectId": "database",
+        "label": "개체와 관계",
+        "sourceLabels": [
+          "개체와 관계"
+        ]
+      },
+      {
+        "id": "unit-8648829e2f17",
+        "subjectId": "database",
+        "label": "관계 모델의 키",
+        "sourceLabels": [
+          "관계 모델의 키"
+        ]
+      },
+      {
+        "id": "unit-e836299bcfe8",
+        "subjectId": "database",
+        "label": "3단계 스키마",
+        "sourceLabels": [
+          "3단계 스키마"
+        ]
+      },
+      {
+        "id": "unit-b96c14634c67",
+        "subjectId": "database",
+        "label": "관계 대수",
+        "sourceLabels": [
+          "관계 대수"
+        ]
+      },
+      {
+        "id": "unit-228195427444",
+        "subjectId": "database",
+        "label": "무결성 제약조건",
+        "sourceLabels": [
+          "무결성 제약조건"
+        ]
+      },
+      {
+        "id": "unit-0d4db6fe9733",
+        "subjectId": "database",
+        "label": "시스템 카탈로그",
+        "sourceLabels": [
+          "시스템 카탈로그"
+        ]
+      },
+      {
+        "id": "unit-537695c0ed0c",
+        "subjectId": "database",
+        "label": "다중값 속성의 변환",
+        "sourceLabels": [
+          "다중값 속성의 변환"
+        ]
+      },
+      {
+        "id": "unit-8ad01b595eb6",
+        "subjectId": "database",
+        "label": "함수 종속",
+        "sourceLabels": [
+          "함수 종속"
+        ]
+      },
+      {
+        "id": "unit-0366b6dde323",
+        "subjectId": "database",
+        "label": "분산 데이터베이스 투명성",
+        "sourceLabels": [
+          "분산 데이터베이스 투명성"
+        ]
+      },
+      {
+        "id": "unit-ca955d07afb0",
+        "subjectId": "database",
+        "label": "그룹별 집계",
+        "sourceLabels": [
+          "그룹별 집계"
+        ]
+      },
+      {
+        "id": "unit-1d69c6bd211a",
+        "subjectId": "database",
+        "label": "덤프와 복구",
+        "sourceLabels": [
+          "덤프와 복구"
+        ]
+      },
+      {
+        "id": "unit-fc1ea2e90567",
+        "subjectId": "database",
+        "label": "왼쪽 외부 조인",
+        "sourceLabels": [
+          "왼쪽 외부 조인"
+        ]
+      },
+      {
+        "id": "unit-d51904a3ca2d",
+        "subjectId": "database",
+        "label": "2단계 로킹",
+        "sourceLabels": [
+          "2단계 로킹"
+        ]
+      },
+      {
+        "id": "unit-04d736b2a00c",
+        "subjectId": "database",
+        "label": "트랜잭션 격리 수준",
+        "sourceLabels": [
+          "트랜잭션 격리 수준"
+        ]
+      },
+      {
+        "id": "unit-812a81a1e35d",
+        "subjectId": "database",
+        "label": "선행 그래프",
+        "sourceLabels": [
+          "선행 그래프"
+        ]
+      },
+      {
+        "id": "unit-75f0a70a4396",
+        "subjectId": "database",
+        "label": "참조 동작과 삭제",
+        "sourceLabels": [
+          "참조 동작과 삭제"
+        ]
+      },
+      {
+        "id": "unit-ca265f1ea04c",
+        "subjectId": "database",
+        "label": "데이터베이스 접근 제어",
+        "sourceLabels": [
+          "데이터베이스 접근 제어"
+        ]
+      },
+      {
+        "id": "unit-20ed48a41ddd",
+        "subjectId": "database",
+        "label": "교착상태 예방",
+        "sourceLabels": [
+          "교착상태 예방"
+        ]
+      },
+      {
+        "id": "unit-c05794a36291",
+        "subjectId": "database",
+        "label": "비트맵 인덱스",
+        "sourceLabels": [
+          "비트맵 인덱스"
         ]
       }
     ],
