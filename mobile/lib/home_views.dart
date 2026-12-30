@@ -454,7 +454,7 @@ extension _HomeLibraryViews on _HomeState {
         if (recent.isEmpty)
           panel(
             const Text(
-              '아직 학습한 시험지가 없어요. 자료실에서 첫 기출을 골라보세요.',
+              '아직 학습한 시험지가 없어요. 기출문제에서 첫 시험지를 골라보세요.',
               style: TextStyle(height: 1.7),
             ),
           ),
@@ -1039,7 +1039,7 @@ extension _HomeLibraryViews on _HomeState {
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: () => updateView(() => tab = 1),
-                  child: const Text('자료실에서 찾아보기'),
+                  child: const Text('기출문제에서 찾아보기'),
                 ),
               ],
             ),

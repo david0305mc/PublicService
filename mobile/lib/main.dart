@@ -464,7 +464,7 @@ class _HomeState extends State<Home> {
     builder: (context, _) => Scaffold(
       appBar: AppBar(
         title: Text(
-          ['스마트 기출', '학습자료실', '내 책장', '복습', '마이페이지'][tab],
+          ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
         actions: [
@@ -545,7 +545,7 @@ class _HomeState extends State<Home> {
           NavigationDestination(
             icon: Icon(Icons.manage_search_outlined),
             selectedIcon: Icon(Icons.manage_search_rounded),
-            label: '학습자료실',
+            label: '기출문제',
           ),
           NavigationDestination(
             icon: Icon(Icons.collections_bookmark_outlined),

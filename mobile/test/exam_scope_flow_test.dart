@@ -89,6 +89,9 @@ void main() {
     await other.configureExam('realtor-stage2', ['realtor-stage2']);
     await c.restore(other.export());
     await tester.pumpAndSettle();
+    // Applying the filter left the list scrolled past the exam choices.
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 2000));
+    await tester.pumpAndSettle();
     expect(chosen(tester, '내 시험 · 공인중개사 2차'), isTrue);
     expect(find.widgetWithText(ChoiceChip, '자격증 전체'), findsOneWidget);
     expect(find.text('필터 적용 중'), findsNothing);

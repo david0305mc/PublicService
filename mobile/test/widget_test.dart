@@ -166,7 +166,7 @@ void main() {
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       expect(find.text('스마트 기출'), findsOneWidget);
-      await tester.tap(find.text('학습자료실'));
+      await tester.tap(find.text('기출문제'));
       await tester.pumpAndSettle();
       expect(find.text('필요한 기출을 내 책장에 담아보세요.'), findsOneWidget);
       expect(tester.takeException(), isNull);
