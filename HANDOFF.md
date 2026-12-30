@@ -150,3 +150,9 @@
 - 앱 mobile-d4a9409be0031148dc04, 11,128문항. 이전 11,108개 원장 일치. 9급 누적 6,229개. Python 19개 통과, 웹 4,291개 일치.
 - 이미지 검사와 Node 53개, Flutter 전체 462개 통과. 360 논리 픽셀 화면에서 15번 분수 표시 검증 포함. 전문감수·현행 전수검토는 미완료.
 - 다음은 2025년 국가직 식용작물 나책형 1번부터. 지방직 식용작물은 이미지 후보 1건이 있어 추가 확인 필요. 국가직·지방직 재배학개론, 임업경영, 조림에는 이미지 후보가 없다. 5개년 미수록 5,331개 번호에는 무효 문항도 포함한다.
+
+### 2025년 국가직 식용작물 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-food.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 4번의 수술 6개와 꽃밥당 화분낭 4개는 [UC Davis 벼꽃 해부 자료](https://labs.plb.ucdavis.edu/rost/Rice/Reproduction/flower/flower.html) 참조.
+- 앱 mobile-ef8dc87b6998ec2ae265, 기존 11,128문항 원장 유지, 총 11,148문항. 9급 누적 6,249개. Python 19개, Node 53개, Flutter 462개 통과. 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,311개 번호에 무효 문항 포함. 다음은 지방직 2025 식용작물 B책형 1번부터, 8번 뿌리 그림 포함.
