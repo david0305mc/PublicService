@@ -609,6 +609,14 @@ def table(xml, accounting=False, algorithms=False):
         return dict(type='table', caption='치수 구분(mm)과 공차 등급별 공차(μm)',
                     rows=[['치수 구분', *cells[1][1:]],
                           *[[' '.join(row[:2]), *row[2:]] for row in cells[2:]]])
+    if scripts == ['C`D``', 'A`B']:
+        cells = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
+                 for tr in root.findall('./{*}tr')]
+        gray = ['00', '01', '11', '10']
+        assert cells[0][1:] == [row[0] for row in cells[1:]] == gray
+        assert all(len(row) == 5 for row in cells)
+        cells[0][0] = 'AB / CD'
+        return dict(type='table', caption='카르노 맵 (행 AB, 열 CD)', rows=cells)
     if algorithms and len(scripts) == 1:
         assert scripts[0].startswith('f(n)=7n')
         return dict(type='text', text=equation(scripts[0]))
@@ -1133,6 +1141,17 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     assert script.count('REL ->') == 2 and 'k  _{1}' in script and 'k  _{2}' in script
                     line.append(dict(type='text', text='A ─(k₁)→ B ─(k₂)→ C', sourceScript=script))
                     continue
+                if image.get('electronics_2025') and '{bar{A`B``}}' in script:
+                    # A single bar spans the product, not two independent complements.
+                    assert script in ('{bar{A`B``}}', 'A`B+ {bar{A`B``}}')
+                    value = script.replace('{bar{A`B``}}', '¬(AB)').replace('`', '')
+                    line.append(dict(type='text', text=value, sourceScript=script))
+                    continue
+                if image.get('electronics_2025') and ' ANGLE ' in script:
+                    assert re.fullmatch(r'10? ANGLE -?\d+ *` *°', script)
+                    value = script.replace(' ANGLE ', '∠').replace('`', '').replace(' ', '')
+                    line.append(dict(type='text', text=value, sourceScript=script))
+                    continue
                 if native_math and '{bar{' in script:
                     # Complement bars apply to individual inputs in the Boolean expressions.
                     value = re.sub(r'\{bar\{([ABCD])\}\}', r'\1̅', script.replace('`', '').replace(' ', ''))
@@ -1141,6 +1160,8 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     continue
                 # Separate the rate constant and time in the first-order decay exponent.
                 display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                if image.get('electronics_2025') and display in ('under{``tau  _{1}``', 'under{``tau  _{2}``'):
+                    display += '}'
                 if image.get('machines_2025'):
                     # Keep sourceScript intact. Interpret the aligned subscripts in 15,
                     # and close the final angle group in the phasor diagram in 19.
@@ -1328,6 +1349,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         figures.extend(native_graphs(r, folder, ['BinData/image3.tif'], check_images=check_images))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
+    paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
     paths['machines_2025'] = folder == 'images/national/2025/machines/'
     paths['database_2025'] = folder == 'images/national/2025/database/'
     paths['alt'] = {
@@ -1396,6 +1418,13 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if paths['electronics_2025']:
+            paths['alt'] = {1: '베이스와 컬렉터의 전원이 분리된 회로', 2: 'A와 B를 입력으로 하는 논리회로',
+                            4: '두 임피던스의 분압 회로', 6: '컬렉터에서 베이스로 이어지는 저항 회로',
+                            7: '양의 귀환 비교기', 8: '다이오드 브리지', 9: '연산증폭기와 RC 회로',
+                            11: '다이오드가 연결된 555 타이머', 12: '저항 5개의 브리지 회로',
+                            13: '두 트랜지스터의 접속', 15: '두 입력의 연산증폭기', 16: 'CMOS 회로와 진리표',
+                            18: 'D 플립플롭 4개와 시간별 입력 파형'}.get(n)
         if paths['machines_2025']:
             paths['alt'] = {6: '다이오드 두 개와 직렬 RL 부하', 7: '속도별 토크와 출력',
                             8: '삼상 구동회로와 역기전력 및 전류 파형', 10: '스위치와 인덕터가 있는 변환 회로',
@@ -1420,6 +1449,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
+            if paths['electronics_2025']:
+                label = ' 입출력 전달특성'
             if r['subjectId'] == 'database':
                 label = ' 선행 그래프'
             if r['subjectId'] == 'algorithms':

@@ -287,6 +287,21 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('sin {theta', str(rows[18]['content']['options'][3]))
         self.assertIn('Ṽ', rows[18]['options'][2])
 
+    def test_electronics_group_complement_and_gray_code(self):
+        rows = read('mobile/content/nine-history/national-2025-electronics.json')['questions']
+        self.assertEqual(rows[1]['options'][0], '¬(AB)')
+        self.assertEqual(rows[1]['options'][3], 'A̅B+AB̅')
+        self.assertEqual(rows[4]['options'][3], '10∠110°')
+        self.assertEqual(len(rows[6]['media']), 5)
+        table, = [t for line in rows[18]['content']['prompt'] for t in line if t['type'] == 'table']
+        cells = table['rows']
+        for ab, row in zip(['00', '01', '11', '10'], cells[1:]):
+            self.assertEqual(ab, row[0])
+            a, b = map(int, ab)
+            for cd, value in zip(cells[0][1:], row[1:]):
+                c, d = map(int, cd)
+                self.assertEqual(int(value), (not a and not b and c) or (b and not c) or not d)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

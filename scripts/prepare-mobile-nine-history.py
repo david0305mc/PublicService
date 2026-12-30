@@ -56,6 +56,24 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'electronics'): [
+            ('BinData/image2.tif', 'a37c862ff901b2bd98418cd1f6a53b632e02924b1ddb3e38e7fac04ab8716241', 1, 'prompt'),
+            ('BinData/image3.tif', '28537c8a637d2b4bb6693c351529ccf91c7d99d55ee067511d640ab6bb052eda', 2, 'prompt'),
+            ('BinData/image4.tif', '27216645a2cda7f51637be8e5d74ff1b41f18db8fd6722f8620044c4a2819c34', 4, 'prompt'),
+            ('BinData/image5.tif', '7981e182091d8d54c0cf1043b1bb3128f2b3991ea8bc666d14f30e47bb6ce6c7', 6, 'prompt'),
+            ('BinData/image6.tif', '0f134efc6ff12796cf5f4d5644fa985f06b013d2e69c79936941f9d1fba01043', 7, 'prompt'),
+            ('BinData/image7.tif', '75b03a4fd7773e7c760d74456ddd19744f836f97611d778bd1fa7bd4f123577d', 7, 'option'),
+            ('BinData/image8.tif', '3c2deca9b10484615af475045c200f5d67f18f90d498e49c40c05f47f1383862', 7, 'option'),
+            ('BinData/image9.tif', '9f584355c77a7566d2409f03cdd9313df92f46e827487db6008198a3e428d722', 7, 'option'),
+            ('BinData/image10.tif', 'bf5f1e015979db4e9b172a2e87bc9e0f5c0485f82b3086af5f409ec0b54c6373', 7, 'option'),
+            ('BinData/image11.tif', '0e5d8d9b327a9953d2f2ac2f910d49a8dcc658dd48b0ca9dfb41b94347fc73fd', 8, 'prompt'),
+            ('BinData/image12.tif', '08ddd3bb9d24e442ff5dbb4e15a4805aabacc5aba80559193560cde53bc34ae9', 9, 'prompt'),
+            ('BinData/image13.tif', '1eca03ae260bcbb952756a79dfb50486acf6977ae7bc744460d049baeca31745', 11, 'prompt'),
+            ('BinData/image14.tif', 'e6a06fd2db38fe550abbc51ae52a29fb338ca25c99607bc2af33e9bb4686115a', 12, 'prompt'),
+            ('BinData/image15.tif', '6db441be95c2bcbd0b88e147d679cd358f473ee5793da65796dc58a4a2bb9759', 13, 'prompt'),
+            ('BinData/image16.tif', '877b61e9e293cf00efd74ff610fcf85eda5da7f7ca10676f02531e39fc01e9a6', 15, 'prompt'),
+            ('BinData/image17.tif', '559f090d2bfaecf341f72a1ceb2eebb2106d813b7f088434bd8271750f5e5aec', 16, 'prompt'),
+            ('BinData/image18.tif', 'baadcf9c30d719c661f7ff4c2d1a08b8f3ad8d9cb5e804c24da2fa5980b5e726', 18, 'prompt')],
         ('national', 2025, 'machines'): [
             ('BinData/image2.tif', '8b3f65283c36e4d55ec8a4e422637cf4d58d55609e63b00a903bebc70601e1fa', 6, 'prompt'),
             ('BinData/image3.tif', '4609a31e5e1ae86120575d8cf03d8d442b7528d611c6a309eac8b0db7f5de067', 7, 'prompt'),
