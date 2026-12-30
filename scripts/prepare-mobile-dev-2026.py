@@ -1283,6 +1283,20 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if script == 'rmmm':
                     line.append(dict(type='text', text='mm', sourceScript=script))
                     continue
+                if image.get('local_electrical'):
+                    code = ''.join(script.replace('`', '').split())
+                    if 'dot' in code or 'TRIANGLE' in code:
+                        value = {
+                            '{dot{Z_{L}}}=R_{L}+jX_{L}': 'ŻL＝RL＋jXL',
+                            '{dot{Z_{ab}}}': 'Żab', '{dot{Z_{1}}}=8+j6': 'Ż₁＝8＋j6',
+                            '{dot{Z_{2}}}=24+j18': 'Ż₂＝24＋j18', '{dot{Z}}=16+j12': 'Ż＝16＋j12',
+                            '{dot{Z_{L}}}': 'ŻL', 'TRIANGLE': 'Δ', 'TRIANGLE-TRIANGLE': 'Δ-Δ'
+                        }[code]
+                        for part in re.split('(L|ab)', value):
+                            if part:
+                                line.append(dict(type='text', text=part, sourceScript=script, sub=part in ('L','ab')))
+                        continue
+                    display = display.replace('th', 't h')
                 if image.get('electrical_2025'):
                     # The HWP choices for 6 omit a closing group in 5√3.
                     display = display.replace('5{sqrt3', '5 sqrt {3}').replace('ft', 'f t')
@@ -1503,6 +1517,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['chemistry_2025'] = folder == 'images/national/2025/chemistry/'
+    paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
     paths['machines_2025'] = folder == 'images/national/2025/machines/'
@@ -1585,6 +1600,15 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if local_industrial:
             paths['alt'] = {11: '폴리프로필렌의 두 입체 구조', 19: '바이오에탄올 공정의 네 단계',
                             20: 'E2 반응의 반응물과 시약'}.get(n)
+        if paths['local_electrical']:
+            paths['alt'] = {2: '전압원과 전류원이 있는 저항 회로', 3: '커패시터의 두 연결 방식',
+                            5: '교류 전원과 부하', 6: '단자 a와 b 사이의 회로', 7: 'Y 결선된 3상 부하',
+                            8: '직류 전원과 RLC 소자', 10: '커패시터 네 개의 연결',
+                            11: 'Y 부하와 Δ 부하의 병렬 연결', 12: '원회로와 테브난 등가회로',
+                            13: '두 코일과 극성 표시', 14: '이상 변압기의 권선과 저항',
+                            16: '전류원과 병렬 RLC 회로', 17: '교류 전압과 부하 임피던스',
+                            18: '노드 A와 B에 연결된 전류원과 저항', 19: '스위치 두 개가 있는 RLC 회로',
+                            20: '스위치와 커패시터가 있는 회로'}.get(n)
         if folder == 'images/local/2025/machines/':
             paths['alt'] = '주권선과 보조권선이 있는 단상 유도전동기 회로'
         if folder == 'images/local/2025/design/':

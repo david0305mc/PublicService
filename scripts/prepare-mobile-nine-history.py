@@ -56,6 +56,23 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2025, 'electrical'): [
+            ('BinData/image2.tif', 'a139a872d600306cff75ad523a4413eac24df63c4d384e5985cd9508634f052e', 2, 'prompt'),
+            ('BinData/image3.tif', '515007f820d20c03846512c805a28d450fc934610d4f074107c07027b1bbea42', 3, 'prompt'),
+            ('BinData/image4.tif', 'e174d6156f02ab071b978afd39eafda65a1be9a2e779926b238bbed26742a840', 5, 'prompt'),
+            ('BinData/image5.tif', 'd1365ea30265f80ab1e3d592f3a67d14c937e0ce985269d5ad22185ed0a99d5f', 6, 'prompt'),
+            ('BinData/image6.tif', 'c5a256ea40688fce6d4130c75c189f2255c5c921333957d17dfd4479ec8de7cb', 7, 'prompt'),
+            ('BinData/image7.tif', '17c3c57ba88c9326591c2af1851088fcc4c23ef9a16211c5308f4d90685c69d9', 8, 'prompt'),
+            ('BinData/image8.tif', 'de212e3c1a611f18e389ad4b8c5131e8910b2ed8df77b12d8277ecb2473f536b', 10, 'prompt'),
+            ('BinData/image9.tif', '16becdf6709ca17ce6094097e66cbb72e08a41ebcbf04523440919022497027d', 11, 'prompt'),
+            ('BinData/image10.tif', '253faff7e162295eca8a04d150973b098d69654375effde24e5ac029fa240b60', 12, 'prompt'),
+            ('BinData/image11.tif', 'e508d7fd0f186e0902071187be2a3c938527d04a5ec650eb7aa7e070a9cb94a0', 13, 'prompt'),
+            ('BinData/image12.tif', '80f135ca50fe19b1d2ca1d3e700f321c184893ed72f46a52857a8a520b3aabd3', 14, 'prompt'),
+            ('BinData/image13.tif', 'f07431735a8beb5837732b6b17ae7a73ac17ca4b86f1dc6c7104dd6660eda085', 16, 'prompt'),
+            ('BinData/image14.tif', '86032d9a190f5b71dd350f1daf3aedfd7d5779e4402ef425818f00b3e61dc41b', 17, 'prompt'),
+            ('BinData/image15.tif', '1d74a86cae92d5139c93a2e0829dfb7bdf69582fedb7cb5df00e03fe457f1872', 18, 'prompt'),
+            ('BinData/image16.tif', 'fa1612d99af462ab79ea1abe9ada1e822b5b13211d0559098b394f70a7758a68', 19, 'prompt'),
+            ('BinData/image17.tif', '96349bc5b7e83ce5097ea24b517334df8c7a19c32ffd3b78e59ebb2b9ec07a3e', 20, 'prompt')],
         ('local', 2025, 'machines'): [
             ('BinData/image2.tif', '6db37050b0ad0dbaaeb514f1b0046942e0635cc3a89b49a3ae034324ff1c395d', 10, 'prompt')],
         ('local', 2025, 'design'): [

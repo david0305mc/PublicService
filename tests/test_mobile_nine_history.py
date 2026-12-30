@@ -397,6 +397,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([q['number'] for q in rows if q['media']], [10])
         self.assertIn('√', rows[11]['options'][2])
 
+    def test_local_electrical_phasors(self):
+        rows = read('mobile/content/nine-history/local-2025-electrical.json')['questions']
+        self.assertEqual(sum(len(q['media']) for q in rows), 16)
+        self.assertIn('Żab', rows[5]['prompt'])
+        self.assertIn('Δ-Δ', rows[14]['prompt'])
+        self.assertEqual([t['text'] for line in rows[4]['content']['prompt']
+                          for t in line if t.get('sub') and t['text'] == 'L'], ['L'] * 3)
+        self.assertTrue(all('TRIANGLE' not in q['text'] and 'dot{' not in q['text'] for q in rows))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
