@@ -114,6 +114,7 @@ void main() {
       '2024-03-16',
       '2023-08-19',
       '2023-03-25',
+      '2022-08-20',
     };
     final papers = sheets.where((g) => dates.contains(g['examDate']));
     expect(papers.length, dates.length * 3);
@@ -122,8 +123,18 @@ void main() {
     );
     const counts = {'헌법': 20, '형사법': 40, '경찰학': 40};
     for (final paper in papers) {
-      expect(paper['solutionCount'], counts[paper['subject']]);
-      expect(paper['items'], hasLength(counts[paper['subject']]!));
+      final excluded =
+          paper['examDate'] == '2022-08-20' && paper['subject'] == '경찰학';
+      final expected = excluded ? 39 : counts[paper['subject']]!;
+      expect(paper['solutionCount'], expected);
+      expect(paper['items'], hasLength(expected));
+      if (excluded) {
+        expect(paper['pending'], [
+          {'number': 31},
+        ]);
+        expect(paper['items'][30]['number'], 32);
+        expect(paper['items'][30]['answer'], 2);
+      }
       for (final item in paper['items']) {
         expect(item['points'], isNull);
         expect(item['summary'], contains('시험 당시 기준'));
