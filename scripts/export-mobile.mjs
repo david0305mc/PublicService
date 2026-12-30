@@ -69,6 +69,12 @@ function nativeHtml(html, question) {
   }
   return html.replace(/<\/?button\b[^>]*>/g, '');
 }
+// Paper-wide instructions are shown separately so the graded question stays unchanged.
+function paperInstructions(q) {
+  if (!q.paperInstructions) return '';
+  const text = q.paperInstructions.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return `<p>${text}</p>`;
+}
 const bank = {
   schemaVersion: 1,
   contentVersion: version,
@@ -83,7 +89,7 @@ const bank = {
   questions: questions.map(q => ({
     ...q,
     // Keep the existing full transcription, underlines and original choices.
-    bodyHtml: nativeHtml(hasTranscript(q) && !q.original?.includesChoices ? transcript(q) : renderQuestionText(q), q),
+    bodyHtml: paperInstructions(q) + nativeHtml(hasTranscript(q) && !q.original?.includesChoices ? transcript(q) : renderQuestionText(q), q),
     answerLabelsOnly: hasTranscript(q),
     optionsHtml: q.options.map((_, i) => nativeHtml(renderQuestionText(q, 'option', i), q)),
     solutionHtml: detailedSolution(q),

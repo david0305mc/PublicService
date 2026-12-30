@@ -47,6 +47,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([row[0] for row in adjusted['rows'][1:]], ['선급비용', '미지급비용', '선수수익', '미수수익'])
         self.assertTrue(adjusted['rows'][-1][-1].endswith('4,000'))
 
+    def test_accounting_cost_tables(self):
+        rows = read('mobile/content/nine-history/national-2025-accounting.json')['questions']
+        def tables(number):
+            return [t for line in rows[number-1]['content']['prompt'] for t in line if t['type'] == 'table']
+        drivers, usage = tables(13)
+        self.assertEqual(drivers['rows'][1][0], '제품준비')
+        self.assertEqual(usage['rows'][1][-1], '10회')
+        self.assertEqual(tables(17)[0]['caption'], '수정 전후 시산표')
+        self.assertEqual(tables(19)[0]['rows'][1][-1], '120시간')
+        self.assertTrue(tables(20)[0]['rows'][-1][1].endswith('500,000'))
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

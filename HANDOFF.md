@@ -234,3 +234,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-accountingprinciples.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 회계원리 11개 문항의 번호와 마침표가 서로 다른 글자 모양으로 저장된 것을 확인했다. 5번 기초·기말 자산과 부채, 14번 수정 전후 시산표를 원자료와 대조해 표 제목과 셀을 검사했다. 제1115호 재매입약정과 제1037호 현재의무, 제1038호 내부창출 항목, 19번 시험 당시 제1001호 한138.2 일반산식 대조.
 - 앱 mobile-96a677b84d7a9626da0c, 기존 11,388문항 원장 유지, 총 11,408문항. 9급 누적 6,509개. Python 26개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,051개 번호에 무효 문항 포함. 다음은 2025 국가직 회계학 나책형 1번 국가·지방 회계기준.
+
+### 2025년 국가직 회계학 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-accounting.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 1·9번은 시험일 기준 국가회계기준에 관한 규칙(2025-01-01 시행)과 지방자치단체 회계기준에 관한 규칙(2021-09-07 시행)을 대조했다. 회계원리와 문구·선지·정답이 일치하는 13개는 해설을 재사용하고 원본과 ID를 구분했다. 13·17·19·20번 원가표 등 5개 검증. 회계원리 20개는 화면에 공통 조건만 추가해 콘텐츠 버전을 갱신했고 기존 11,408개 채점 해시와 버전을 전부 보존했다.
+- 앱 mobile-5806a92dfff91693d44f, 기존 11,408문항 원장 유지, 총 11,428문항. 9급 누적 6,529개. Python 27개, Node 44개, Flutter 43개, 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,031개 번호에 무효 문항 포함. 다음은 2025 지방직 회계학 B책형 1번과 10번의 원본 분개 표 선지 확인.

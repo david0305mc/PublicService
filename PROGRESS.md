@@ -3083,3 +3083,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 환경공학개론](mobile/content/reviews/nine-local-2025-engineering.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,849개 수록.
 
 [국가직 회계원리](mobile/content/reviews/nine-national-2025-accountingprinciples.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,869개 수록.
+
+[국가직 회계학](mobile/content/reviews/nine-national-2025-accounting.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,889개 수록.

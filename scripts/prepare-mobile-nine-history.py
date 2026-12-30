@@ -6,6 +6,7 @@ import runpy
 import shutil
 import tempfile
 import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from mobile_nine_audit import ROOT, key_rows, normalize, original, read, verified
@@ -70,7 +71,17 @@ def build(r, *, check=True):
     require(len(images) == len(expected) and len(rows) == 20, '내용 확인 필요')
     require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==
             [(n, target, a['path']) for (_, _, n, target), a in zip(expected, images)], '그림 위치')
+    instructions = None
+    if year == 2025 and subject in ('accountingprinciples', 'accounting'):
+        instructions = ('본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 '
+                        '기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, '
+                        '자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음')
+        with zipfile.ZipFile(raw) as z:
+            section = ET.fromstring(z.read('Contents/section0.xml'))
+        require(instructions in ''.join(section.itertext()), '회계 공통 조건')
     for q in rows:
+        if instructions:
+            q['paperInstructions'] = instructions
         option = q['content']['options'][2]
         # The HWPX uses a horizontal cell border as the fraction bar.
         if (exam, year, subject, q['number']) == ('local', 2025, 'machine', 15):

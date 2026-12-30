@@ -646,6 +646,15 @@ def table(xml, accounting=False, algorithms=False):
             return dict(type='text', text='□')
         if len(rows) > 1:
             headers = [''.join(value.split()) for value in rows[0]]
+            if headers == ['활동', '원가동인', '최대활동량', '총원가']:
+                return dict(type='table', caption='활동별 원가', rows=rows)
+            if headers == ['기초원가', '제품준비횟수', '기계작업시간', '검사수행횟수']:
+                return dict(type='table', caption='제품 원가와 활동량', rows=rows)
+            if headers == ['제조간접원가예산', '예정직접노무시간', '실제직접노무시간']:
+                return dict(type='table', caption='제조간접원가 배부 자료', rows=rows)
+            if headers[0] == '○기초원가' and len(rows) == 4:
+                assert len(rows[0]) == 2 and '당기제품제조원가' in rows[-1][0]
+                return dict(type='table', caption='제조원가 자료', rows=[['항목', '금액'], *rows])
             if headers == ['구분', '기초잔액', '기말잔액']:
                 assert [row[0].strip() for row in rows[1:]] == ['자산', '부채']
                 return dict(type='table', caption='자산·부채 잔액', rows=rows)
@@ -1125,7 +1134,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     for q, s in zip(included, r['solutions']):
         assert q['number'] == s['number']
         n = q['number']
-        if (r['subjectId'], r['year'], r['examType']) == ('accountingprinciples', 2025, 'national'):
+        if r['subjectId'] in ('accountingprinciples', 'accounting') and r['year'] == 2025 and r['examType'] == 'national':
             # In some HWP runs the period is styled as the first character of the stem.
             first = q['promptBlocks'][0]
             if first[0]['text'].strip() == str(n) and first[1]['text'].startswith('.\t'):
