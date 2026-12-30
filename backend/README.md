@@ -45,7 +45,7 @@ JWT는 `jose`로 고정된 Google·Apple 공개키, RS256 서명, issuer, 허용
 
 ## API
 
-모든 응답은 `no-store`. 요청 ID만 진단에 사용하며 토큰·요청 본문·사용자 식별자를 로그에 남기지 않는다. 네이티브 앱은 Origin 헤더 없이 호출할 수 있다. 웹 연동이 필요하면 `ALLOWED_ORIGINS`에 정확한 HTTPS 출처를 등록하며 와일드카드는 사용하지 않는다.
+모든 응답은 `no-store`. 요청 ID만 진단에 사용하며 토큰·요청 본문·사용자 식별자를 로그에 남기지 않는다. 네이티브 앱은 Origin 헤더 없이 호출할 수 있다. 웹 연동이 필요하면 `ALLOWED_ORIGINS`에 정확한 HTTPS 출처를 등록하며 와일드카드는 사용하지 않는다. 지금은 [삭제 페이지](../mobile/privacy-site/README.md)의 `https://david0305mc.github.io`만 등록했다(소스 기준, 아직 배포 전).
 
 | 경로 | 인증 | 응답 |
 |---|---|---|
@@ -57,6 +57,7 @@ JWT는 `jose`로 고정된 Google·Apple 공개키, RS256 서명, issuer, 허용
 | `GET /v1/me` | 앱 세션 | 서버가 검증한 `account`와 제공자 |
 | `POST /v1/sync` | 앱 세션 | 바뀐 항목 저장과 다른 기기의 변경 받기 |
 | `POST /v1/account/delete` | 앱 세션 | 계정, 모든 세션, 학습 기록 삭제 |
+| `POST /v1/account/delete-by-login` | Google·Apple ID 토큰 | 앱 없이 웹 페이지에서 삭제. 계정이 없으면 만들지 않고 `deleted:false` |
 
 동기화 요청 예시(설명용 데이터):
 

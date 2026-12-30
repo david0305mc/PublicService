@@ -52,3 +52,11 @@ export async function deleteAccount(db, user) {
     .concat(db.prepare('DELETE FROM users WHERE id = ?').bind(user.id)));
   return {ok: true};
 }
+
+// For the web page used without the app. A fresh ID token is enough, so no
+// session is opened and asking never creates an account.
+export async function deleteAccountByLogin(db, user) {
+  const known = await db.prepare('SELECT 1 AS found FROM users WHERE id = ?').bind(user.id).first();
+  if (known) await deleteAccount(db, user);
+  return {ok: true, deleted: Boolean(known)};
+}

@@ -1,5 +1,5 @@
 import {ApiError, authenticate, authConfig, values} from './auth.js';
-import {createSession, deleteAccount, endSession, readSession, SESSION_DAYS} from './session.js';
+import {createSession, deleteAccount, deleteAccountByLogin, endSession, readSession, SESSION_DAYS} from './session.js';
 import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_ITEMS, readBody, sync} from './sync.js';
 
 const security = {
@@ -17,7 +17,7 @@ export function createWorker(verify = authenticate) {
     try {
       if (!allowed || origin === 'null') throw new ApiError(403, 'ORIGIN_NOT_ALLOWED');
       const {pathname,search} = new URL(request.url);
-      const methods = {'/healthz':'GET','/readyz':'GET','/v1/config':'GET','/v1/session':'POST','/v1/session/end':'POST','/v1/me':'GET','/v1/sync':'POST','/v1/account/delete':'POST'};
+      const methods = {'/healthz':'GET','/readyz':'GET','/v1/config':'GET','/v1/session':'POST','/v1/session/end':'POST','/v1/me':'GET','/v1/sync':'POST','/v1/account/delete':'POST','/v1/account/delete-by-login':'POST'};
       if (!methods[pathname]) throw new ApiError(404, 'NOT_FOUND');
       if (request.method === 'OPTIONS') return new Response(null,{status:204,headers:{...headers,'access-control-allow-methods':methods[pathname],'access-control-allow-headers':'Authorization, Content-Type','access-control-max-age':'600'}});
       if (request.method !== methods[pathname]) return Response.json({error:'METHOD_NOT_ALLOWED',requestId},{status:405,headers:{...headers,allow:methods[pathname]}});
@@ -31,11 +31,16 @@ export function createWorker(verify = authenticate) {
         return json({ok:true,environment:env.APP_ENV,database:'ready',schemaVersion:2});
       }
       const db = () => env.DB.withSession('first-primary');
-      // Google/Apple ID tokens are accepted here only. Everything else needs
-      // the app session this returns.
+      // Google/Apple ID tokens are accepted here and for deletion from the web
+      // page. Everything else needs the app session this returns.
       if (pathname === '/v1/session') {
         const user = await verify(request, env);
         return json(await createSession(db(),user));
+      }
+      if (pathname === '/v1/account/delete-by-login') {
+        const user = await verify(request, env);
+        if ((await readBody(request))?.confirm !== 'DELETE') throw new ApiError(400,'CONFIRMATION_REQUIRED');
+        return json(await deleteAccountByLogin(db(),user));
       }
       if (!request.headers.get('authorization')) throw new ApiError(401,'LOGIN_REQUIRED');
       const store = db();

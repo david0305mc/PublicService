@@ -28,7 +28,7 @@ test('real migration and readiness distinguish environments; health is not DB re
 });
 test('private endpoints reject missing identity without touching the database or trusting identity headers',async()=>{
   const worker=createWorker();
-  for(const [path,method] of [['/v1/me','GET'],['/v1/sync','POST'],['/v1/session','POST'],['/v1/session/end','POST'],['/v1/account/delete','POST']]){
+  for(const [path,method] of [['/v1/me','GET'],['/v1/sync','POST'],['/v1/session','POST'],['/v1/session/end','POST'],['/v1/account/delete','POST'],['/v1/account/delete-by-login','POST']]){
     const response=await worker.fetch(request(path,{method,headers:{'oai-authenticated-user-id':'forged','cf-access-authenticated-user-email':'owner@example.com'}}),{DB:{withSession(){throw Error('database touched');}}});
     assert.equal(response.status,401);assert.equal((await response.json()).error,'LOGIN_REQUIRED');
   }
@@ -185,6 +185,24 @@ test('routes: login token to session, sync, confirmed deletion, limits and origi
   assert.equal((await post('/v1/account/delete',JSON.stringify({account:bob.id,confirm:'DELETE'}),token)).status,400);
   assert.equal((await post('/v1/account/delete',JSON.stringify({account:alice.id,confirm:'DELETE'}),token)).status,200);
   assert.equal((await post('/v1/sync',JSON.stringify(call()),token)).status,401);db.close();
+});
+test('the web page deletes an account with a login token and never creates one',async()=>{
+  const {db,binding}=await database();const page='https://david0305mc.github.io';
+  const worker=createWorker(async r=>r.headers.get('authorization')==='Bearer bob'?bob:alice);
+  const env={DB:binding,ALLOWED_ORIGINS:page};
+  const send=(who,body,origin=page)=>worker.fetch(request('/v1/account/delete-by-login',{method:'POST',headers:{authorization:`Bearer ${who}`,origin,'content-type':'application/json'},body:JSON.stringify(body)}),env);
+  const s=await member(binding);await member(binding,bob);await sync(binding,alice,call([row('star:q1',true)]),NOW);await sync(binding,bob,call([row('star:q1',true)]),NOW);
+  for(const body of [{},{confirm:true},null])assert.equal((await send('alice',body)).status,400);
+  assert.equal((await send('alice',{confirm:'DELETE'},'https://evil.example')).status,403);
+  assert.equal(db.prepare('SELECT count(*) n FROM users').get().n,2);
+  const done=await send('alice',{confirm:'DELETE'});
+  assert.equal(done.headers.get('access-control-allow-origin'),page);assert.deepEqual(await done.json(),{ok:true,deleted:true});
+  for(const table of ['users','sessions','sync_accounts','sync_items'])assert.equal(db.prepare(`SELECT count(*) n FROM ${table}`).get().n,1,table);
+  await assert.rejects(readSession(binding,as(s.token),NOW),{code:'INVALID_SESSION'});
+  assert.deepEqual(await (await send('alice',{confirm:'DELETE'})).json(),{ok:true,deleted:false});
+  assert.equal(db.prepare('SELECT count(*) n FROM users').get().n,1);
+  const preflight=await worker.fetch(request('/v1/account/delete-by-login',{method:'OPTIONS',headers:{origin:page}}),env);
+  assert.equal(preflight.status,204);assert.match(preflight.headers.get('access-control-allow-headers'),/Authorization/);db.close();
 });
 test('environment config has separate DBs and no credentials',async()=>{
   const config=JSON.parse(await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8'));
