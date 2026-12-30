@@ -246,6 +246,7 @@ def report():
         pending = '·'.join(str(p['number']) for p in data['pending']) or '없음'
         lines.append(f"|{data['subject']}|{public}|{special}|{pending}|")
     lines.extend([
+        '', '[응급처치학개론 보류 4문항의 문제지 쪽수와 검토 근거](fire-2026-emergency-holds.md)',
         '', '## 운전면허 한국어', '',
         f"[11월 30일 시행판]({driver[0]['sourceUrl']})의 1·2종 보통, 대형·특수 문제은행을 기준으로 한다. "
         f"문자형 단일정답 {len(driver)}개는 앱에서 채점한다.", '',
