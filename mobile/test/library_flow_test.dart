@@ -100,6 +100,26 @@ void main() {
     expect(nursing.coverTitle, '지방직\n8급');
   });
 
+  test('library cards tell every paper apart without a title', () {
+    String card(StudyPaper p) =>
+        [p.coverTitle, p.subjectName, p.year, p.cardLabel].join('|');
+    final cards = <String, String>{};
+    for (final p in bank.papers) {
+      expect(cards[card(p)], isNull, reason: '${p.id} ${cards[card(p)]}');
+      cards[card(p)] = p.id;
+    }
+    StudyPaper named(String name) =>
+        bank.papers.firstWhere((p) => p.examName == name);
+    expect(named('국가직 9급 추가선발').coverTitle, '국가직\n9급 추가선발');
+    final hann = named('제81회 한국사능력검정시험 심화');
+    expect(hann.coverTitle, '제81회\n한능검');
+    expect(hann.cardLabel, isNot(contains('책형')));
+    final realtor = named('제36회 공인중개사 2차 1교시');
+    expect(realtor.coverTitle, '공인중개사\n2차 1교시');
+    expect(realtor.cardLabel, startsWith('제36회 · '));
+    expect(realtor.cardLabel, endsWith(' · A책형'));
+  });
+
   testWidgets(
     'choose civil exam, save a real paper, study, and resume from home',
     (tester) async {
@@ -137,8 +157,9 @@ void main() {
       );
       await tester.enterText(find.byType(TextField), paper.title);
       await tester.pumpAndSettle();
-      expect(title, findsOneWidget);
-      await tester.tap(title);
+      // The card says it once, on the cover.
+      expect(title, findsNothing);
+      await tester.tap(find.text(paper.cardLabel));
       await tester.pumpAndSettle();
       await tester.tap(find.text('내 책장에 담기'));
       await tester.pumpAndSettle();

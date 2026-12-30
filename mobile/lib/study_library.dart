@@ -80,13 +80,19 @@ class StudyPaper {
       ? '${questions.length}문항 일부 수록 · 나머지 검토 중'
       : '${questions.length}문항 수록';
   String get title => '$year년 $examName $subjectName';
-  String get coverTitle => source == 'national'
-      ? '국가직\n9급'
-      : source == 'local'
-      ? examName.replaceFirst(' ', '\n')
-      : source == 'hann'
-      ? '한국사\n심화'
-      : examName.replaceFirst(' ', '\n');
+  /// The library card shows only the cover, so this, the subject, year and
+  /// [cardLabel] together must tell every paper apart.
+  String get coverTitle => source == 'hann'
+      ? '$_round\n한능검'
+      : examName.replaceFirst(RegExp(r'^제\d+회 '), '').replaceFirst(' ', '\n');
+  String get _round => RegExp(r'^제\d+회').stringMatch(examName) ?? '';
+
+  /// What the cover does not say: round, amount and booklet.
+  String get cardLabel => [
+    if (source != 'hann' && _round.isNotEmpty) _round,
+    '${questions.length}문항${partiallyReviewed ? '(일부)' : ''}',
+    if (source != 'hann' && booklet != '미표기') '$booklet책형',
+  ].join(' · ');
 }
 
 List<StudyPaper> buildStudyPapers(QuestionBank bank) {

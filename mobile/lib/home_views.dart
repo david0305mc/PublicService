@@ -644,7 +644,7 @@ extension _HomeLibraryViews on _HomeState {
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Keep room for two title lines, subject, year and save action.
+        // Keep room for the cover title, subject, year and save action.
         final columns = switch (constraints.maxWidth) {
           >= 650 => 3,
           < 360 => 1,
@@ -763,7 +763,7 @@ extension _HomeLibraryViews on _HomeState {
                   crossAxisCount: columns,
                   crossAxisSpacing: 14,
                   mainAxisSpacing: 12,
-                  mainAxisExtent: width / _PaperCover.ratio + 130 * scale,
+                  mainAxisExtent: width / _PaperCover.ratio + 10 + 54 * scale,
                 ),
               ),
             ),
@@ -1117,19 +1117,23 @@ class _PaperCover extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    paper.coverTitle,
-                    textScaler: MediaQuery.textScalerOf(context)
-                        .clamp(maxScaleFactor: 1.15),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: compact ? 13 : 22,
-                      fontWeight: FontWeight.w800,
-                      height: 1.25,
+                  // Long names shrink instead of losing their last words.
+                  for (final line in paper.coverTitle.split('\n'))
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        line,
+                        textScaler: MediaQuery.textScalerOf(context)
+                            .clamp(maxScaleFactor: 1.15),
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: compact ? 13 : 22,
+                          fontWeight: FontWeight.w800,
+                          height: 1.25,
+                        ),
+                      ),
                     ),
-                  ),
                   if (!compact) const SizedBox(height: 10),
                   if (!compact)
                     Text(
@@ -1204,18 +1208,7 @@ class _PaperTile extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          paper.title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 14,
-            height: 1.4,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '${paper.coverageLabel} · 책형 ${paper.booklet}',
+          paper.cardLabel,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 12, color: Colors.black54),
@@ -1223,6 +1216,8 @@ class _PaperTile extends StatelessWidget {
         const SizedBox(height: 5),
         Text(
           '${controller.paperStatus(paper)} · ${controller.paperDone(paper)}/${controller.paperTotal(paper)}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
