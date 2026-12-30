@@ -1,5 +1,13 @@
 # PC 로컬 실행
 
+## 2026년 기상직 7급 물리기상학 자체 해설집 (2026-12-30)
+
+9월 19일 나책형 [기상청 문제 공고](https://www.kma.go.kr/kma/news/recruit.jsp?bid=recruit&mode=view&num=3623)와 [9월 29일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6022)의 전공별 정답 행을 대조했다. 복사·구름물리·경계층 수지 24문항과 선지별 풀이 96개를 반영했다. 7번의 공식 정답은 ④이나 충돌효율의 범위와 두 물방울의 종단속도 차에 관한 가정 확인이 필요해 보류했다. 기상직 두 급수 합계 115문항 중 113개 풀이와 보류 2건이다.
+
+자료실의 독립 해설집은 누적 23과목 24권 533개 풀이, 보류 7개다. 공식 시험지는 링크에서 별도로 열며 문제 원문과 그림은 앱에 복제하지 않는다. 채점·기록은 기존 10,300문항과 이미지 3,564개, `mobile-fb16ccab9cf70ce645a5`를 유지한다. 전문 감수와 실기기 확인은 남았다.
+
+원본이 보관된 환경에서 `.venv/bin/python -m unittest discover -s tests -p test_mobile_guides.py`로 출처 해시·정답·해설을 확인한다. 앱은 `mobile/content/guidebooks/`에서 해설집을 읽는다.
+
 ## 2026년 기상직 7급 일기분석 및 예보법 자체 해설집 (2026-12-30)
 
 9월 19일 나책형 [기상청 문제 공고](https://www.kma.go.kr/kma/news/recruit.jsp?bid=recruit&mode=view&num=3623)와 [9월 29일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6022)의 전공별 정답 행을 대조했다. 8월 운영 기준인 기상법 시행령 별표 1과 예보업무규정 별표 11을 확인하고 강풍 탐지율·폭염중대경보·관측 전문을 계산했다. 25문항과 선지별 풀이 100개를 반영했다.
