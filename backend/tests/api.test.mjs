@@ -234,11 +234,14 @@ test('environment config has separate DBs and no credentials',async()=>{
   const config=JSON.parse((await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8')).replace(/^\s*\/\/.*$/gm,''));
   assert.deepEqual(config.triggers.crons,['17 18 * * *']);
   assert.notEqual(config.env.development.d1_databases[0].database_id,config.env.production.d1_databases[0].database_id);
-  // Production stays locked until release. Android tokens name both the web
-  // client (aud) and the Android client (azp), so development lists both.
+  // Android tokens name both the web client (aud) and the Android client (azp),
+  // so both must be listed. Play signs installs with three other certificates,
+  // each with its own Android client; only production serves Play installs.
   const app=await readFile(new URL('../../mobile/lib/google_account.dart',import.meta.url),'utf8');
   const ids=['googleWebClientId','googleAndroidClientId'].map(name=>app.match(new RegExp(`${name} =\\s*'([^']+)'`))[1]);
-  for(const stage of ['development','production'])assert.deepEqual(config.env[stage].vars.GOOGLE_CLIENT_IDS.split(','),ids);
+  const play=['nugtsd3b636c0a6vrovs0lbu7f4ov8pn','1su6p1b72cjfrr340qv2uokt3de6far9','1rrdel5tsnjv5a658a4iik5bv7r142q7'].map(id=>`903313117552-${id}.apps.googleusercontent.com`);
+  assert.deepEqual(config.env.development.vars.GOOGLE_CLIENT_IDS.split(','),ids);
+  assert.deepEqual(config.env.production.vars.GOOGLE_CLIENT_IDS.split(','),[...ids,...play]);
   for(const stage of ['development','production'])assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'');
   assert(!JSON.stringify(config).includes('CF_API_TOKEN'));assert.equal(config.preview_urls,false);
 });

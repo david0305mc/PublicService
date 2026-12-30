@@ -17,6 +17,18 @@ Android Google 버튼을 공식 `google_sign_in` 7.2.0 SDK에 연결했다. 첫 
 |등록된 패키지|`kr.smartgichul.app`|
 |등록된 공개 인증서 SHA-1|`E4:A6:9C:C2:D1:6D:8F:3D:DF:68:63:C5:A0:02:31:5C:C9:4A:56:71`|
 
+### Play 설치본용 Android 클라이언트 (2026-12-30 등록)
+
+Play는 Android 버전에 따라 다른 인증서로 서명한다. 패키지는 모두 `kr.smartgichul.app`이다. 운영 서버의 `GOOGLE_CLIENT_IDS`에도 넣었다. Play에서 키를 바꾸면 새 지문을 다시 등록하고 서버에도 넣는다.
+
+|대상|SHA-1|Client ID|
+|---|---|---|
+|Android 16 이하|`BE:B8:B6:03:8E:85:D7:FF:A9:59:B4:F3:96:75:10:4A:AC:7A:55:0A`|`903313117552-nugtsd3b636c0a6vrovs0lbu7f4ov8pn.apps.googleusercontent.com`|
+|Android 17 이상(기존 방식)|`24:FA:7C:6C:F8:0F:68:85:E9:34:7E:2A:8A:91:4B:9F:31:61:46:F3`|`903313117552-1su6p1b72cjfrr340qv2uokt3de6far9.apps.googleusercontent.com`|
+|Android 17 이상(양자 내성)|`25:83:74:CB:79:2E:B1:B7:81:0A:51:33:F4:AB:2E:1A:E4:2C:51:53`|`903313117552-1rrdel5tsnjv5a658a4iik5bv7r142q7.apps.googleusercontent.com`|
+
+동의 화면은 2026-12-30 현재 "테스트 중"이다. 등록한 테스트 사용자만 로그인할 수 있으므로 공개 전에 브랜딩의 홈페이지·개인정보처리방침 링크를 채우고 게시한다.
+
 `mobile/lib/google_account.dart`가 Web ID를 `serverClientId`로 전달한다. Android ID를 `clientId`에 대신 넣지 않는다. Firebase나 `google-services.json`을 추가하지 않는다. 이 인증서로 서명한 Android 앱이 필요하며, 다른 디버그/Play 배포 인증서는 해당 패키지·SHA-1 조합을 별도 등록해야 한다. 이 작업에서 APK를 빌드하거나 검사하지 않았다.
 
 Google을 선택해 SDK 인증과 로컬 선호 설정 저장이 모두 성공해야 연결 상태를 표시한다. 처음 실행/게스트 선택 시 Google을 자동으로 실행하지 않으며, 직전에 Google을 선택한 경우에만 시작 시 SDK의 경량 인증 복원을 시도한다. 게스트로 전환하거나 로그아웃하면 늦게 도착한 복원 결과를 무시한다. 마이페이지의 Google 로그아웃·연결 해제는 SDK의 signOut/disconnect를 호출하고 기존 학습 기록은 유지한다. 계정이 다르더라도 현재 기록은 **이 기기의 기록**이며 계정 소유 클라우드 기록으로 간주하지 않는다.

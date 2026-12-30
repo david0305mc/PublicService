@@ -9,8 +9,9 @@
 - Play Console 데이터 보안 답변을 동기화 기준으로 저장했다. 검토 제출은 하지 않았다. [답변 기록](mobile/PLAY_DATA_SAFETY_SUBMISSION.md)
 - 동기화를 켠 0.4.0+9 빌드 설정은 브랜치 `claude/sync-release`에 두었다. **main에서 APK를 빌드하면 자동 공개되므로 2027-01-06 전에는 합치지 않는다.** 시험 빌드 `.deployment/sync-release-0.4.0-9-20261230.apk`(126,470,517B, SHA-256 `0c97d517f8742cddec2d789063bbc5d409f6ebad2a748fd3322d02aaf5de1204`)는 공개하지 않았다.
 - 에뮬레이터에서 0.4.0으로 덮어 설치, 만료 안내, 실제 Google 로그인, 운영 DB 저장을 확인했다.
+- Play 앱 서명 인증서 3개를 Android OAuth 클라이언트로 등록하고 운영 서버 허용 목록에 넣어 다시 배포했다(`85d2ce7c`). Play 설치본 실제 로그인은 확인하지 않았다. [등록값](mobile/LOGIN_SETUP.md)
 
-남은 것: 공개 주소에서 실제 계정 삭제 확인(로그인 창은 사용자가 직접 눌러야 함). Play 앱 서명 키의 SHA-1이 Google 로그인에 등록되지 않아 Play 설치본에서는 로그인이 안 된다. Android OAuth 클라이언트를 추가하고 서버 `GOOGLE_CLIENT_IDS`에도 넣어야 한다. 2027-01-06 작업 순서는 [privacy-site/README.md](mobile/privacy-site/README.md)에 있다.
+남은 것: 공개 주소에서 실제 계정 삭제 확인(로그인 창은 사용자가 직접 눌러야 함). Google 로그인 동의 화면이 아직 "테스트 중"이라 테스트 사용자 2명만 로그인할 수 있다. **공개 전에 홈페이지·개인정보처리방침 주소를 넣고 게시해야 한다.** 2027-01-06 작업 순서는 [privacy-site/README.md](mobile/privacy-site/README.md)에 있다.
 
 ## 개인정보처리방침 동기화 버전 초안 (2026-12-30)
 
