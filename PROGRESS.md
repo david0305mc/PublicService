@@ -3129,3 +3129,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 형사소송법](mobile/content/reviews/nine-national-2025-procedure.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,309개 수록.
 
 [국가직 형사소송법개론](mobile/content/reviews/nine-national-2025-procedureintro.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,329개 수록.
+
+[국가직 데이터베이스론](mobile/content/reviews/nine-national-2025-database.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,349개 수록.

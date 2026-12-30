@@ -182,6 +182,30 @@ void main() {
     expect(restored.myPapers.map((p) => p.subject), contains('accountingprinciples'));
     expect(restored.myPapers.every((p) => p.source == 'national'), isTrue);
   });
+  testWidgets('2025 database relations and schedules at phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['03', '07', '09', '10', '12', '15', '18']) {
+      final q = bank.byId['official-2025-national-database-$number']!;
+      expect(q.body, contains('<table'));
+      if (number == '07') {
+        expect(q.body, contains('<u>CID</u>'));
+        expect(q.body, contains('π'));
+        expect(q.body, contains('σ'));
+      }
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   test('database keys and join clauses survive the mobile export', () {
     final six = bank.byId['official-2026-national-database-06']!;
     expect(six.body, contains('<u>사번</u>'));

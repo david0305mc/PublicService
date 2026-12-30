@@ -56,6 +56,8 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'database'): [
+            ('BinData/image2.tif', '63fb56ab34486eda6f242a9cfe76831c4fee095b76b8ee2f6bc45fe44e11d29d', 14, 'prompt')],
         ('local', 2025, 'food'): [
             ('BinData/image2.tif', 'bb50061d17a9aa1981ea1c5c54555da04279f65ad079d4dc501667be8fc8df82', 8, 'prompt')],
     }.get((exam, year, subject), [])

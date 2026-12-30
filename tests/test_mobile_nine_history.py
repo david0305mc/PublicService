@@ -147,6 +147,22 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('지름의 1/10,000이', rows[14]['options'][2])
         self.assertIn(rows[14]['options'][2], rows[14]['text'])
 
+    def test_database_2025(self):
+        rows = read('mobile/content/nine-history/national-2025-database.json')['questions']
+
+        def tokens(number, kind):
+            return [t for line in rows[number - 1]['content']['prompt'] for t in line if t['type'] == kind]
+
+        self.assertEqual([t['caption'] for t in tokens(3, 'table')], ['R', 'S'])
+        self.assertEqual([t['underlinedColumns'] for t in tokens(7, 'table')], [[0], [0, 1]])
+        self.assertEqual([t['text'] for t in tokens(7, 'text') if t.get('sub')],
+                         ['Name, CID', "Dept＝'컴퓨터공학'∨Grade＝'B'", 'N'])
+        self.assertEqual(tokens(12, 'table')[0]['rows'][5], ['', '(가)', ''])
+        self.assertEqual(tokens(12, 'table')[0]['rows'][15], ['', '', '(나)'])
+        self.assertEqual(tokens(14, 'image')[0]['alt'], '직원과 과제의 할당 관계')
+        self.assertEqual(len(tokens(18, 'table')[0]['rows']), 11)
+        self.assertIn('HAVING SUM(B) > 10', rows[17]['text'])
+
     def test_food(self):
         for exam, key in [('national', '41332432411422243342'), ('local', '12441322333134131144')]:
             rows = read(f'mobile/content/nine-history/{exam}-2025-food.json')['questions']

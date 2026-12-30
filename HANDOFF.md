@@ -372,3 +372,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-procedureintro.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 형사소송법과 1~13번 원문·정답 일치를 확인하고 교정·철도경찰 원장에 별도 ID로 반영했다. 시험일 형사소송법 제148·218·286조의3·301조의2·308조, 대법원 2011도15137의 공범 시효와 [제출권한 없는 자에게서 받은 압수물](https://www.law.go.kr/LSW/precInfoP.do?precSeq=215519)의 증거능력을 대조했다.
 - 앱 mobile-75ff4407865745936430, 기존 11,848문항 원장 유지, 총 11,868문항. 9급 누적 6,969개. Python 37개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,591개 번호에 무효 문항 포함. 다음은 2025 국가직 데이터베이스론 나책형 1번 트랜잭션 원자성. 14번 관계도와 7·12·18번 표를 별도로 대조한다.
+
+### 2025년 국가직 데이터베이스론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-database.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 7번 학생·수강 키 밑줄과 관계대수 첨자, 12번 2단계 잠금 순서, 14번 관계도(WebP 1개), 18번 중첩 표를 원본과 대조했다. HWPX에서 뽑은 행으로 SQLite에서 7번 자연조인 3행, 9번 IN 5행, 18번 T＝3을 재현했다. 17번은 공식 정답 ㄱ·ㄷ을 유지하고 BCNF의 엄밀한 슈퍼키 조건을 명시했다.
+- 앱 mobile-5c7fca6f90076d6835e8, 기존 11,868문항 원장 유지, 총 11,888문항. 9급 누적 6,989개. Python 38개, Node 53개, Flutter 전체 466개와 이미지 3,628개·웹 고정 4,291개 검사 통과. 깨끗한 체크아웃의 생성 및 인덱스 일치 확인. 세법개론부터 6개 과목 120개 ID와 정답, 선지 해설 480개 대조.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,571개 번호에 무효 문항 포함. 다음은 2025 국가직 건축계획 나책형 1번 척도조정.

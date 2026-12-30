@@ -877,6 +877,45 @@ def database_box(xml, image, styles):
         return rows
 
     nested = root.find('.//{*}tbl')
+    if image.get('database_2025'):
+        scripts = [n.text for n in root.iterfind('.//{*}script')]
+        if scripts:
+            assert scripts == ['pi', 'sigma']
+            tokens = []
+            for run in root.iterfind('.//{*}run'):
+                for node in run.iter():
+                    if node.tag.endswith('}script'):
+                        tokens.append(dict(type='text', text={'pi': 'π', 'sigma': 'σ'}[node.text]))
+                    elif node.tag.endswith('}t') and node.text:
+                        tokens.append(dict(type='text', text=inline_text(node), **styles[run.get('charPrIDRef')]))
+            return tokens
+        if nested is not None and nested.get('rowCnt') == '12':
+            title, *data = grid(nested)
+            assert title == ['R', ''] and data[0] == ['A', 'B']
+            return [dict(type='table', caption='R', rows=data),
+                    dict(type='text', text='\n'+cell(root.findall('./{*}tr/{*}tc')[1]))]
+        rows = grid(root)
+        first = rows[0][0]
+        if first == 'R':
+            assert rows[0] == ['R', '', '', 'S', ''] and len(rows) == 5
+            return [dict(type='table', caption=rows[0][i], rows=[r[i:i+2] for r in rows[1:]])
+                    for i in (0, 3)]
+        if first in ('학생', '수강', '사원'):
+            headers = root.findall('./{*}tr')[1].findall('./{*}tc')
+            keys = [i for i, c in enumerate(headers) if any(
+                styles[r.get('charPrIDRef')].get('underline') for r in c.iterfind('.//{*}run'))]
+            return [dict(type='table', caption=first, rows=rows[1:], underlinedColumns=keys)]
+        if first in ('Name', 'S', 'T'):
+            return [dict(type='table', caption='질의 결과', rows=rows)]
+        if first == '시간':
+            assert rows[0] == ['시간', 'T1', 'T2']
+            return [dict(type='table', caption='실행 순서', rows=rows)]
+        if len(rows) == 2 and len(rows[0]) == 4:
+            assert all(not r[0] and not r[2] for r in rows)
+            return [dict(type='table', caption='잠금 연산', rows=[['(가)', '(나)'], *[r[1::2] for r in rows]])]
+        assert len(rows) == 1 and len(rows[0]) == 1
+        return [dict(type='text', text=first)]
+
     if nested is not None:
         titles, *rows = grid(nested)
         result = [dict(type='text', text='<릴레이션>')]
@@ -1091,7 +1130,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
 def plain(lines):
     def text(t):
         if t['type'] == 'table':
-            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비', '사원', '부서', '제품', '주문', '고객') else ''
+            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비', '사원', '부서', '제품', '주문', '고객', 'R', 'S', '학생', '수강') else ''
             return caption + '\n'.join(' '.join(row) for row in t['rows'])
         return t.get('text', t.get('label', t.get('alt')))
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
@@ -1180,12 +1219,14 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         figures.extend(native_graphs(r, folder, [f'BinData/image{i}.tif' for i in range(3, 7)]))
     if folder == 'images/national/2026/industrialchemistry/':
         figures.extend(native_graphs(r, folder, ['BinData/image2.TIF']))
-    if r['subjectId'] == 'database':
+    if folder == 'images/national/2026/database/':
         figures.extend(native_graphs(r, folder, ['BinData/image3.TIF']))
     if r['subjectId'] == 'electronics':
         figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF']))
     paths = {a['sourceMember']: a['path'] for a in figures}
+    paths['database_2025'] = folder == 'images/national/2025/database/'
     paths['alt'] = {
+        'images/national/2025/database/': '직원과 과제의 할당 관계',
         'images/national/2026/database/': '3단계 스키마와 사상 관계',
         'images/national/2026/network/': 'ESP 터널 모드의 헤더와 보호 범위 (가)~(다)',
         'images/local/2024/computer/': '선형 큐',
