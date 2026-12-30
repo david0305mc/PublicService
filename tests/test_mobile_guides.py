@@ -259,16 +259,23 @@ class GuideTests(unittest.TestCase):
                 with zipfile.ZipFile(original(src['archive'])) as archive:
                     self.assertEqual(sum(archive.read(n) == paper.read_bytes() for n in archive.namelist()
                                          if n.endswith('.pdf')), 1)
+                track = ''.join(guide['exam'].split('차 ')[-1].split())
+                paper_track = {
+                    'kcg2dept': '해경학과(경장)',
+                    'kcg3physics': '오염방제기관',
+                }.get(key, track)
+                paper_round = '3차' if third else '2차'
                 start, end = src['pages']
                 with fitz.open(paper) as pdf:
                     for i in range(start, end + 1):
                         header = ''.join(pdf[i-1].get_text().split())[:100]
+                        self.assertIn(f'2026년도{paper_round}해양경찰청', header)
+                        self.assertIn('문제지' + paper_track, header)
                         self.assertIn(guide['subject'].replace(' ', ''), header)
                         self.assertIn(f'{i-start+1}/{end-start+1}', header)
                 with fitz.open(original(src['final'])) as pdf:
                     data = pdf[src['answerPage']-1].get_text()
                 compact = ''.join(data.split())
-                track = ''.join(guide['exam'].split('차 ')[-1].split())
                 if key == 'kcg2dept':
                     shared = original(src['sharedPaper'])
                     with zipfile.ZipFile(original(src['archive'])) as archive:
