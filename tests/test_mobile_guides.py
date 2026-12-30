@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import sys
@@ -287,6 +288,17 @@ class GuideTests(unittest.TestCase):
                 with fitz.open(paper) as pdf:
                     for i in range(start, end + 1):
                         header = ''.join(pdf[i-1].get_text().split())[:100]
+                        if key == 'kcg2ems' and i == 6:
+                            # This inspected page is a scan. Its first question has an empty box.
+                            page = pdf[i - 1]
+                            self.assertEqual(header, '')
+                            scan = page.get_images()[0]
+                            self.assertEqual(scan[2:4], (1516, 2143))
+                            digest = hashlib.sha256(pdf.extract_image(scan[0])['image']).hexdigest()
+                            self.assertEqual(digest, src['scanSha256'])
+                            self.assertEqual((track, guide['subject'], start, end), ('구급(순경)', '응급구조실무', 6, 7))
+                            self.assertIn(1, [item['number'] for item in guide['pending']])
+                            continue
                         self.assertIn(f'2026년도{paper_round}해양경찰청', header)
                         self.assertIn('문제지' + paper_track, header)
                         self.assertIn(guide['subject'].replace(' ', ''), header)
