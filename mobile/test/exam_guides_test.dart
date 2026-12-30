@@ -110,6 +110,18 @@ void main() {
     }
   });
 
+  test('environmental engineering keeps the official numbering', () async {
+    final guide = (await loadExamGuides()).singleWhere(
+      (g) => g['exam'] == '2026 해양경찰 2차 오염방제환경(9급)' && g['subject'] == '환경공학개론',
+    );
+    const answers = '33421132142124132221';
+    for (final q in guide['items']) {
+      expect(q['answer'].toString(), answers[(q['number'] as int) - 1]);
+    }
+    expect(guide['items'].length + guide['pending'].length, 20);
+    expect(guide['items'].last['number'], 20);
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
