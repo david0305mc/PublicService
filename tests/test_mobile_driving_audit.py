@@ -66,6 +66,39 @@ class DrivingTests(unittest.TestCase):
         self.assertEqual(len(expected), len(published) + len(rows))
         self.assertIn(f'{len(expected)}문항 중 {len(published)}문항을 수록', report)
 
+    def test_2026_ko_coverage_partition(self):
+        content = ROOT / 'mobile/content'
+        rows = json.loads(OUTPUT.read_text())['rows']
+        reports = content / 'reviews'
+        review = (reports / 'driving-ko-coverage.md').read_text()
+        candidates = re.findall(
+            r'^\| (\d+) \| (\d+) \| ([1-4]) \| \[(\d{4}-\d\d(?:-\d\d)? (?:MP4|WMV))\]'
+            r'\(https://www\.safedriving\.or\.kr/subExamBoard/selectSubExamBoardMovie\.do'
+            r'\?bbscttSn=(\d+)&menuCd=MN-PO-1153\) \| ([^|]+) \| ([^|\n]+) \|$',
+            review, re.M)
+        self.assertEqual([(int(n), int(page), key) for n, page, key, *_ in candidates],
+                         [(n, page, key) for n, page, _, key, _ in rows if 966 <= n <= 1000])
+        self.assertEqual(len({r[4] for r in candidates}), 35)
+        self.assertEqual(len({r[-1] for r in candidates}), 35)
+        self.assertEqual({int(r[0]): r[5] for r in candidates if r[5] not in
+                          ('번호만', '질문·보기·답 일치')},
+                         {981: '질문 변경', 985: '② 변경', 986: '부기 삭제'})
+        self.assertEqual(sum(r[5] == '질문·보기·답 일치' for r in candidates), 11)
+
+        def numbers(files):
+            return [item['number'] for path in files
+                    for item in json.loads(path.read_text())['items']]
+
+        scored = numbers((content / 'driving').glob('*.json'))
+        guides = numbers((content / 'guidebooks').glob('driving*.json'))
+        singles = (reports / 'driving-ko-single-holds.md').read_text()
+        held = [int(n) for n in re.findall(r'^\| (\d+) \|', singles, re.M)]
+        ambiguous = [n for n, *_, mode in rows if mode == 'hold']
+        videos = [int(r[0]) for r in candidates]
+        groups = (scored, guides, held, ambiguous, videos)
+        self.assertEqual(list(map(len, groups)), [688, 400, 12, 1, 35])
+        self.assertEqual(sorted(n for group in groups for n in group), list(range(1, 1137)))
+
     def test_reject_malformed(self):
         example = '1. 예시\n① 가 ② 나 ③ 다 ④ 라\n■ 정답：3\n'
         for old, new in [('①', '②'), ('3', '5'), ('3', '2, 3'),
