@@ -1,0 +1,5382 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-national-electronics-01",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "선택 신호와 입출력 수",
+      "prompt": "n개의 선택 신호를 가진 멀티플렉서의 입력 개수와 m개의 선택 신호를 가진 디멀티플렉서의 출력 개수는?\n입력 개수    출력 개수",
+      "options": [
+        "n  2^(m)",
+        "2^(n)  m",
+        "2^(n)  2^(m)",
+        "n  m"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "n",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "n"
+                ]
+              ],
+              "label": "n"
+            },
+            {
+              "type": "text",
+              "text": "개의 선택 신호를 가진 멀티플렉서의 입력 개수와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ]
+              ],
+              "label": "m"
+            },
+            {
+              "type": "text",
+              "text": "개의 선택 "
+            },
+            {
+              "type": "text",
+              "text": "신호를 가진 디멀티플렉서의 출력 개수는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "입력 개수",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "출력 개수",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "n",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "n"
+                  ]
+                ],
+                "label": "n"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2 ^{m}",
+                "math": [
+                  "mrow",
+                  [
+                    "msup",
+                    [
+                      "mn",
+                      "2"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "m"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "2^(m)"
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2 ^{n}",
+                "math": [
+                  "mrow",
+                  [
+                    "msup",
+                    [
+                      "mn",
+                      "2"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "n"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "2^(n)"
+              },
+              {
+                "type": "text",
+                "text": "  ",
+                "sup": true
+              },
+              {
+                "type": "equation",
+                "sourceScript": "m",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "m"
+                  ]
+                ],
+                "label": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2 ^{n}",
+                "math": [
+                  "mrow",
+                  [
+                    "msup",
+                    [
+                      "mn",
+                      "2"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "n"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "2^(n)"
+              },
+              {
+                "type": "text",
+                "text": "  ",
+                "sup": true
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2 ^{m}",
+                "math": [
+                  "mrow",
+                  [
+                    "msup",
+                    [
+                      "mn",
+                      "2"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "m"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "2^(m)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "n",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "n"
+                  ]
+                ],
+                "label": "n"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "m",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "m"
+                  ]
+                ],
+                "label": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "n개의 선택 신호를 가진 멀티플렉서의 입력 개수와 m개의 선택 신호를 가진 디멀티플렉서의 출력 개수는?\n입력 개수    출력 개수\n①n  2^(m)\n②2^(n)  m\n③2^(n)  2^(m)\n④n  m",
+      "answer": 2,
+      "explanation": "선택선 한 개마다 0과 1 두 상태가 있다. n개로는 2ⁿ개 입력 중 하나를 고르고 m개로는 2ᵐ개 출력 중 하나를 고른다.",
+      "choiceNotes": [
+        "입력 수를 선택선 수와 같게 세었다.",
+        "출력 쪽에서도 선택선 조합을 모두 세어야 한다.",
+        "양쪽 모두 선택선 수를 지수로 쓴다.",
+        "n과 m은 각각 선택선 수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-02",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "멀티바이브레이터의 안정 상태",
+      "prompt": "멀티바이브레이터에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "플립플롭은 쌍안정 멀티바이브레이터이다.",
+        "단안정 멀티바이브레이터는 단일 펄스를 발생시킬 수 있다.",
+        "멀티바이브레이터는 쌍안정, 단안정, 비안정으로 분류된다.",
+        "비안정 멀티바이브레이터는 외부 트리거 펄스 신호에 의해 동작한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "멀티바이브레이터에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "플립플롭은 쌍안정 멀티바이브레이터이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단안정 멀티바이브레이터는 단일 펄스를 발생시킬 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "멀티바이브레이터는 쌍안정, 단안정, 비안정으로 분류된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비안정 멀티바이브레이터는 외부 트리거 펄스 신호에 의해 동작"
+              },
+              {
+                "type": "text",
+                "text": "한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "멀티바이브레이터에 대한 설명으로 옳지 않은 것은?\n①플립플롭은 쌍안정 멀티바이브레이터이다.\n②단안정 멀티바이브레이터는 단일 펄스를 발생시킬 수 있다.\n③멀티바이브레이터는 쌍안정, 단안정, 비안정으로 분류된다.\n④비안정 멀티바이브레이터는 외부 트리거 펄스 신호에 의해 동작한다.",
+      "answer": 3,
+      "explanation": "비안정 회로에는 머무를 안정 상태가 없어 스스로 두 상태를 오간다. 주기마다 외부 트리거를 가할 필요가 없다.",
+      "choiceNotes": [
+        "플립플롭은 두 안정 상태 중 하나를 보존한다.",
+        "단안정 회로는 자극을 받으면 잠시 상태를 바꾸고 복귀한다.",
+        "안정 상태 수가 2, 1, 0인지에 따라 분류한다.",
+        "외부 트리거가 필수라는 설명은 자려 발진과 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-03",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "부하전압변동률",
+      "prompt": "부하전압변동률이 10 [%]인 전원공급기의 전부하(full-load) 전압이 100 [V]일 때 이 전원공급기의 무부하(no-load) 전압[V]은?",
+      "options": [
+        "90",
+        "100",
+        "110",
+        "120"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "부하전압변동률이 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[%]"
+            },
+            {
+              "type": "text",
+              "text": "인 전원공급기의 전부하("
+            },
+            {
+              "type": "text",
+              "text": "full-load) "
+            },
+            {
+              "type": "text",
+              "text": "전압이 "
+            },
+            {
+              "type": "text",
+              "text": "100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "일 때 이 전원공급기의 무부하("
+            },
+            {
+              "type": "text",
+              "text": "no-load) "
+            },
+            {
+              "type": "text",
+              "text": "전압"
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "90"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "110"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "120"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "부하전압변동률이 10 [%]인 전원공급기의 전부하(full-load) 전압이 100 [V]일 때 이 전원공급기의 무부하(no-load) 전압[V]은?\n①90\n②100\n③110\n④120",
+      "answer": 2,
+      "explanation": "무부하 전압에서 전부하 전압을 뺀 차이를 전부하 전압으로 나눈 값이 0.1이다. 차이는 10 V이므로 무부하 전압은 110 V다.",
+      "choiceNotes": [
+        "90 V라면 변동률이 음수가 된다.",
+        "두 전압이 같으면 변동률은 0이다.",
+        "100 V에 차이 10 V를 더한 값이다.",
+        "120 V는 변동률 20%에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-04",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "접합형 전계효과 트랜지스터",
+      "prompt": "JFET에 대한 설명으로 옳은 것은?",
+      "options": [
+        "드레인 전류 I_(D)는 게이트와 소스 사이의 전압 V_(GS)의 영향을 받지 않는다.",
+        "JFET의 채널 양 끝은 드레인과 소스이다.",
+        "핀치－오프 전압에서의 드레인 전류 I_(D)는 0이다.",
+        "n채널 JFET의 n형 영역은 게이트와 연결되어 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "JFET"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "드레인 전류 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "I _{D}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "I"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "D"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "I_(D)"
+              },
+              {
+                "type": "text",
+                "text": "는 게이트와 소스 사이의 전압 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "V _{GS}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "V"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "G"
+                      ],
+                      [
+                        "mi",
+                        "S"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "V_(GS)"
+              },
+              {
+                "type": "text",
+                "text": "의 영향을 "
+              },
+              {
+                "type": "text",
+                "text": "받지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "JFET"
+              },
+              {
+                "type": "text",
+                "text": "의 채널 양 끝은 드레인과 소스이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "핀치"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "오프 전압에서의 드레인 전류 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "I _{D}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "I"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "D"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "I_(D)"
+              },
+              {
+                "type": "text",
+                "text": "는 0이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n"
+              },
+              {
+                "type": "text",
+                "text": "채널 "
+              },
+              {
+                "type": "text",
+                "text": "JFET"
+              },
+              {
+                "type": "text",
+                "text": "의 "
+              },
+              {
+                "type": "text",
+                "text": "n"
+              },
+              {
+                "type": "text",
+                "text": "형 영역은 게이트와 연결되어 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "JFET에 대한 설명으로 옳은 것은?\n①드레인 전류 I_(D)는 게이트와 소스 사이의 전압 V_(GS)의 영향을 받지 않는다.\n②JFET의 채널 양 끝은 드레인과 소스이다.\n③핀치－오프 전압에서의 드레인 전류 I_(D)는 0이다.\n④n채널 JFET의 n형 영역은 게이트와 연결되어 있다.",
+      "answer": 1,
+      "explanation": "소스와 드레인 사이에 전류가 흐르는 통로가 채널이다. 게이트 접합의 공핍층 폭이 바뀌면 채널의 유효 폭도 변한다.",
+      "choiceNotes": [
+        "게이트와 소스 간 전압으로 드레인 전류를 조절한다.",
+        "소스와 드레인이 채널의 양 끝에 접속된다.",
+        "드레인 전압 증가로 핀치오프가 시작되면 전류가 포화된다. 게이트 전압에 의한 차단과 구분한다.",
+        "n채널에서 게이트 쪽은 채널과 접합하는 p형이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-05",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "TCP/IP의 계층",
+      "prompt": "TCP/IP 프로토콜을 구성하는 계층이 아닌 것은?",
+      "options": [
+        "응용(application) 계층",
+        "네트워크(network) 계층",
+        "전송(transport) 계층",
+        "세션(session) 계층"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TCP/IP "
+            },
+            {
+              "type": "text",
+              "text": "프로토콜을 구성하는 계층이 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "응용("
+              },
+              {
+                "type": "text",
+                "text": "application) "
+              },
+              {
+                "type": "text",
+                "text": "계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "네트워크("
+              },
+              {
+                "type": "text",
+                "text": "network) "
+              },
+              {
+                "type": "text",
+                "text": "계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송("
+              },
+              {
+                "type": "text",
+                "text": "transport) "
+              },
+              {
+                "type": "text",
+                "text": "계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "세션("
+              },
+              {
+                "type": "text",
+                "text": "session) "
+              },
+              {
+                "type": "text",
+                "text": "계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TCP/IP 프로토콜을 구성하는 계층이 아닌 것은?\n①응용(application) 계층\n②네트워크(network) 계층\n③전송(transport) 계층\n④세션(session) 계층",
+      "answer": 3,
+      "explanation": "TCP/IP에서는 응용 프로그램 사이의 대화 관리 기능을 응용 계층에서 다룬다. OSI의 세션 계층을 독립 계층으로 두지 않는다.",
+      "choiceNotes": [
+        "HTTP 등 응용 프로토콜이 속한다.",
+        "IP가 경로를 따라 패킷을 전달하는 인터넷 계층을 가리킨다.",
+        "TCP와 UDP가 속하는 계층이다.",
+        "세션은 OSI 7계층 중 제5계층이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-06",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "최소항의 합과 곱",
+      "prompt": "세 개의 이진 변수 A,B,C를 가지는 논리 함수 F와 G가 F(A,B,C) ＝ Σm(1,3,6), G(A,B,C) ＝ Σm(1,2,4,6)일 때 F+G와 F·G의 최소항(minterm) 전개는?\nF+G    FㆍG",
+      "options": [
+        "Σm(1,2,3,4,5,6)  Σm(1)",
+        "Σm(1,2,4,8)  Σm(2,4,16)",
+        "Σm(2,4,8,16)  Σm(24,36)",
+        "Σm(1,2,3,4,6)  Σm(1,6)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "세 개의 이진 변수 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "A,``B,``C``",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mi",
+                  "B"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "A,B,C"
+            },
+            {
+              "type": "text",
+              "text": "를 가지는 논리 함수 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "F``",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "F"
+                ]
+              ],
+              "label": "F"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "G``",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "G"
+                ]
+              ],
+              "label": "G"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "F``(A,``B,``C``)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "F"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "A"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mi",
+                  "B"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mi",
+                  "C"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "F(A,B,C)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "Σm(1,3,6)",
+              "sourceScript": "summ(1,``3,``6)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "G``(A,``B,``C`)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "G"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "A"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mi",
+                  "B"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mi",
+                  "C"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "G(A,B,C)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "Σm(1,2,4,6)",
+              "sourceScript": "SUMm{(1,``2,``4,``6)"
+            },
+            {
+              "type": "text",
+              "text": "일 때 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "F``+G`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "F"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mi",
+                  "G"
+                ]
+              ],
+              "label": "F+G"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "F``ㆍG`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "F"
+                ],
+                [
+                  "mo",
+                  "·"
+                ],
+                [
+                  "mi",
+                  "G"
+                ]
+              ],
+              "label": "F·G"
+            },
+            {
+              "type": "text",
+              "text": "의 최소항("
+            },
+            {
+              "type": "text",
+              "text": "minterm) "
+            },
+            {
+              "type": "text",
+              "text": "전개는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "F+G",
+              "sourceScript": "{under{``F``+G```}}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "FㆍG",
+              "sourceScript": "under{``F``ㆍG``"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(1,2,3,4,5,6)",
+                "sourceScript": "summ(1,``2,``3,``4,``5,``6)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(1)",
+                "sourceScript": "summ(1)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(1,2,4,8)",
+                "sourceScript": "summ(1,``2,``4,``8)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(2,4,16)",
+                "sourceScript": "summ(2,``4,``16)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(2,4,8,16)",
+                "sourceScript": "summ(2,``4,``8,``16)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(24,36)",
+                "sourceScript": "summ(24,``36)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(1,2,3,4,6)",
+                "sourceScript": "summ(1,``2,``3,``4,``6)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Σm(1,6)",
+                "sourceScript": "summ(1,``6)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "세 개의 이진 변수 A,B,C를 가지는 논리 함수 F와 G가 F(A,B,C) ＝ Σm(1,3,6), G(A,B,C) ＝ Σm(1,2,4,6)일 때 F+G와 F·G의 최소항(minterm) 전개는?\nF+G    FㆍG\n①Σm(1,2,3,4,5,6)  Σm(1)\n②Σm(1,2,4,8)  Σm(2,4,16)\n③Σm(2,4,8,16)  Σm(24,36)\n④Σm(1,2,3,4,6)  Σm(1,6)",
+      "answer": 3,
+      "explanation": "논리합은 두 함수 중 하나라도 1인 번호를, 논리곱은 모두 1인 번호를 모은다. 합집합은 1, 2, 3, 4, 6이고 교집합은 1, 6이다.",
+      "choiceNotes": [
+        "5는 어느 함수에도 없고 6은 양쪽에 있다.",
+        "세 변수로 만들 수 있는 번호는 0부터 7까지다.",
+        "번호 자체를 곱해 24나 36을 만들지 않는다.",
+        "합에서는 중복을 한 번만 쓰고 곱에서는 공통 번호만 남겼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-07",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "슈미트 트리거",
+      "prompt": "슈미트 트리거 회로의 응용 분야가 아닌 것은?",
+      "options": [
+        "D/A 변환",
+        "구형파 발생",
+        "전압 비교",
+        "잡음 제거"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "슈미트 트리거 회로의 응용 분야가 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "D/A "
+              },
+              {
+                "type": "text",
+                "text": "변환"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "구형파 발생"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전압 비교"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "잡음 제거"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "슈미트 트리거 회로의 응용 분야가 아닌 것은?\n①D/A 변환\n②구형파 발생\n③전압 비교\n④잡음 제거",
+      "answer": 0,
+      "explanation": "상승할 때와 하강할 때의 전환 문턱이 다르다. 이를 이용해 작은 잡음에 반복해서 전환되는 것을 막고 출력을 두 상태로 정리한다.",
+      "choiceNotes": [
+        "여러 비트의 값에 대응하는 아날로그 크기를 만드는 기능은 없다.",
+        "저항과 커패시터로 충방전을 반복시키면 구형파를 얻는다.",
+        "입력 전압과 문턱 전압의 관계로 상태를 정한다.",
+        "두 문턱 사이에서 흔들리는 입력으로 인한 오동작을 줄인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-08",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "병렬 조정기의 직렬 저항 손실",
+      "prompt": "다음 선형 병렬 전압 조정기(shunt regulator)의 R_(1)에서 소모되는 최대 전력[W]은? (단, 입력의 범위는 0 ≤ V_(in) ≤ 10 [V]이며, 모든 회로 소자는 이상적이다)\n입력에서 출력으로 직렬 연결된 R1은 10 Ω이다. R2는 1 kΩ, 출력 분압 저항 R3과 R4는 각각 10 kΩ이고 트랜지스터가 출력과 접지 사이에 있다.",
+      "options": [
+        "5",
+        "10",
+        "50",
+        "100"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 선형 병렬 전압 조정기("
+            },
+            {
+              "type": "text",
+              "text": "shunt regulator)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "R _{``1}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "R"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "R_(1)"
+            },
+            {
+              "type": "text",
+              "text": "에서 소모되는 "
+            },
+            {
+              "type": "text",
+              "text": "최대 전력"
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 입력의 범위는 0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "≤"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "V _{rmi n}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "i"
+                    ],
+                    [
+                      "mi",
+                      "n"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "V_(in)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "≤"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이며, 모든 "
+            },
+            {
+              "type": "text",
+              "text": "회로 소자는 이상적이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/afda82bc4ed3f8ee53f5d8d2dcb9d452cfeaeb990ec5d189e1b2304ef8189a6f.webp",
+              "alt": "입력에서 출력으로 직렬 연결된 R1은 10 Ω이다. R2는 1 kΩ, 출력 분압 저항 R3과 R4는 각각 10 kΩ이고 트랜지스터가 출력과 접지 사이에 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/afda82bc4ed3f8ee53f5d8d2dcb9d452cfeaeb990ec5d189e1b2304ef8189a6f.webp",
+          "alt": "입력에서 출력으로 직렬 연결된 R1은 10 Ω이다. R2는 1 kΩ, 출력 분압 저항 R3과 R4는 각각 10 kΩ이고 트랜지스터가 출력과 접지 사이에 있다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 선형 병렬 전압 조정기(shunt regulator)의 R_(1)에서 소모되는 최대 전력[W]은? (단, 입력의 범위는 0 ≤ V_(in) ≤ 10 [V]이며, 모든 회로 소자는 이상적이다)\n입력에서 출력으로 직렬 연결된 R1은 10 Ω이다. R2는 1 kΩ, 출력 분압 저항 R3과 R4는 각각 10 kΩ이고 트랜지스터가 출력과 접지 사이에 있다.\n①5\n②10\n③50\n④100",
+      "answer": 1,
+      "explanation": "입력이 최대 10 V이고 출력이 0 V까지 내려갈 때 직렬 저항에 최대 10 V가 걸린다. 이때 손실은 10²÷10 = 10 W다.",
+      "choiceNotes": [
+        "5 W는 저항 양단 전압이 약 7.07 V일 때의 값이다.",
+        "10 Ω에 최대 1 A가 흘러 10 W를 소모한다.",
+        "50 W에는 약 22.36 V가 필요해 입력 한도를 넘는다.",
+        "전압의 제곱을 저항 10 Ω으로 나눠야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-09",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "트랜지스터 증폭기의 위상",
+      "prompt": "트랜지스터 증폭기 회로에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "공통 컬렉터 회로의 입력 신호와 출력 신호는 동일한 위상을 가진다.",
+        "공통 베이스 회로의 입력 신호와 출력 신호는 180 °의 위상차를 가진다.",
+        "공통 이미터 회로의 입력 신호와 출력 신호는 180 °의 위상차를 가진다.",
+        "증폭기로 동작하기 위해서는 베이스－이미터 접합은 순방향 바이어스, 베이스－컬렉터 접합은 역방향 바이어스가 걸려야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "트랜지스터 증폭기 회로에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공통 컬렉터 회로의 입력 신호와 출력 신호는 동일한 위상을 "
+              },
+              {
+                "type": "text",
+                "text": "가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공통 베이스 회로의 입력 신호와 출력 신호는 180"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": "의 위상차를 "
+              },
+              {
+                "type": "text",
+                "text": "가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공통 이미터 회로의 입력 신호와 출력 신호는 180"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": "의 위상차를 "
+              },
+              {
+                "type": "text",
+                "text": "가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "증폭기로 동작하기 위해서는 베이스"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "이미터 접합은 순방향 "
+              },
+              {
+                "type": "text",
+                "text": "바이어스, 베이스"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "컬렉터 접합은 역방향 바이어스가 걸려야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "트랜지스터 증폭기 회로에 대한 설명으로 옳지 않은 것은?\n①공통 컬렉터 회로의 입력 신호와 출력 신호는 동일한 위상을 가진다.\n②공통 베이스 회로의 입력 신호와 출력 신호는 180 °의 위상차를 가진다.\n③공통 이미터 회로의 입력 신호와 출력 신호는 180 °의 위상차를 가진다.\n④증폭기로 동작하기 위해서는 베이스－이미터 접합은 순방향 바이어스, 베이스－컬렉터 접합은 역방향 바이어스가 걸려야 한다.",
+      "answer": 1,
+      "explanation": "공통 베이스에서 이미터 전압이 오르면 베이스와 이미터 사이의 전압이 줄어 컬렉터 전류가 감소한다. 컬렉터 저항의 전압강하가 줄어 출력 전압이 상승한다.",
+      "choiceNotes": [
+        "공통 컬렉터의 이미터 전압은 입력을 따라간다.",
+        "공통 베이스의 전압 이득은 양수이므로 위상이 반전되지 않는다.",
+        "공통 이미터에서는 입력 증가에 따라 컬렉터 전압이 낮아진다.",
+        "두 접합을 각각 순방향과 역방향으로 두면 순방향 활성 영역이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-10",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "최대 전력 전달",
+      "prompt": "다음 회로에서 부하 저항 R_(L)에 최대 전력이 전달되기 위해 필요한 R_(L) [Ω]의 값과 전달되는 최대 전력 P_(L) [W]은?\n18 V 전원에 6 Ω 저항이 직렬로 연결되고 그 뒤에 12 Ω과 부하가 병렬로 연결된다.\nR_(L)    P_(L)",
+      "options": [
+        "4  9",
+        "4  18",
+        "6  9",
+        "6  18"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 회로에서 부하 저항 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "R_L",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "R"
+                  ],
+                  [
+                    "mi",
+                    "L"
+                  ]
+                ]
+              ],
+              "label": "R_(L)"
+            },
+            {
+              "type": "text",
+              "text": "에 최대 전력이 전달되기 위해 필요한 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "R_L",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "R"
+                  ],
+                  [
+                    "mi",
+                    "L"
+                  ]
+                ]
+              ],
+              "label": "R_(L)"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "의 값과 전달되는 최대 전력 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "P_L",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mi",
+                    "L"
+                  ]
+                ]
+              ],
+              "label": "P_(L)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/312f98cd28b40fff4e00b10a10b68d49bcb7c7b910a47d906caf23c41c6a44cf.webp",
+              "alt": "18 V 전원에 6 Ω 저항이 직렬로 연결되고 그 뒤에 12 Ω과 부하가 병렬로 연결된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "under{``R_L``",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "R"
+                  ],
+                  [
+                    "mi",
+                    "L"
+                  ]
+                ]
+              ],
+              "label": "R_(L)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "under{``P_L``",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mi",
+                    "L"
+                  ]
+                ]
+              ],
+              "label": "P_(L)"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "sub": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "9"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "18"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "9"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "18"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/312f98cd28b40fff4e00b10a10b68d49bcb7c7b910a47d906caf23c41c6a44cf.webp",
+          "alt": "18 V 전원에 6 Ω 저항이 직렬로 연결되고 그 뒤에 12 Ω과 부하가 병렬로 연결된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 회로에서 부하 저항 R_(L)에 최대 전력이 전달되기 위해 필요한 R_(L) [Ω]의 값과 전달되는 최대 전력 P_(L) [W]은?\n18 V 전원에 6 Ω 저항이 직렬로 연결되고 그 뒤에 12 Ω과 부하가 병렬로 연결된다.\nR_(L)    P_(L)\n①4  9\n②4  18\n③6  9\n④6  18",
+      "answer": 0,
+      "explanation": "부하를 떼면 분압으로 18×12÷18 = 12 V가 걸린다. 전압원을 단락하면 6 Ω과 12 Ω의 병렬값은 4 Ω이다. 같은 저항을 연결할 때 부하 전압은 6 V다.",
+      "choiceNotes": [
+        "부하 4 Ω에서 6²÷4 = 9 W다.",
+        "부하와 내부 저항이 나눠 갖는 전력의 합이 18 W다.",
+        "6 Ω만으로는 병렬인 12 Ω을 반영하지 못한다.",
+        "부하가 6 Ω이면 전류는 1.2 A이고 전력은 8.64 W다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-11",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "직렬 RLC의 위상",
+      "prompt": "다음 회로에서 I(t)=5cos(100t) [A]일 때, V(t) [V]는?\n1 Ω, 20 mH, 10 mF가 직렬이다. 전원 위쪽이 양극이고 전류는 시계 방향이다.",
+      "options": [
+        "5√(2)cos(100t+45°)",
+        "5√(2)cos(100t-45°)",
+        "10√(2)cos(100t+45°)",
+        "10√(2)cos(100t-45°)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 회로에서 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "I`(t)=5 {rm cos}(100`t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "I"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mn",
+                  "5"
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "100"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "I(t)=5cos(100t)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "V `(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "V"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "V(t)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/17dbdf01ff2d4b9e0ed677a04913b0d2930d0faf8bc8b7f8f0232604965a40bf.webp",
+              "alt": "1 Ω, 20 mH, 10 mF가 직렬이다. 전원 위쪽이 양극이고 전류는 시계 방향이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "5 sqrt {2} cos(100`t+45°)",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "5"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "100"
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mn",
+                    "45"
+                  ],
+                  [
+                    "mo",
+                    "°"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "5√(2)cos(100t+45°)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "5 sqrt {2} cos(100`t-45°)",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "5"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "100"
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mn",
+                    "45"
+                  ],
+                  [
+                    "mo",
+                    "°"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "5√(2)cos(100t-45°)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10 sqrt {2} cos(100`t+45°)",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "100"
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mn",
+                    "45"
+                  ],
+                  [
+                    "mo",
+                    "°"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "10√(2)cos(100t+45°)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10 sqrt {2} cos(100`t-45°)",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "100"
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mn",
+                    "45"
+                  ],
+                  [
+                    "mo",
+                    "°"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "10√(2)cos(100t-45°)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/17dbdf01ff2d4b9e0ed677a04913b0d2930d0faf8bc8b7f8f0232604965a40bf.webp",
+          "alt": "1 Ω, 20 mH, 10 mF가 직렬이다. 전원 위쪽이 양극이고 전류는 시계 방향이다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 회로에서 I(t)=5cos(100t) [A]일 때, V(t) [V]는?\n1 Ω, 20 mH, 10 mF가 직렬이다. 전원 위쪽이 양극이고 전류는 시계 방향이다.\n①5√(2)cos(100t+45°)\n②5√(2)cos(100t-45°)\n③10√(2)cos(100t+45°)\n④10√(2)cos(100t-45°)",
+      "answer": 0,
+      "explanation": "각주파수 100 rad/s에서 유도 리액턴스는 2 Ω, 용량 리액턴스의 크기는 1 Ω이다. 합성 임피던스는 1+j로 크기 √2, 위상 45°다.",
+      "choiceNotes": [
+        "전류 진폭 5에 √2를 곱하고 위상에 45°를 더한다.",
+        "유도성이므로 전압이 전류보다 앞선다.",
+        "위상은 맞지만 전압 진폭이 두 배다.",
+        "임피던스 크기와 위상 부호가 모두 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-12",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "pn 접합과 공핍층",
+      "prompt": "pn 접합의 바이어스에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "역방향 바이어스가 계속 증가하면 항복 전압에 도달한다.",
+        "순방향 바이어스가 인가되면 전류는 p에서 n 방향으로 흐를 수 있다.",
+        "역방향 바이어스가 인가되면 pn 접합의 공핍영역은 줄어든다.",
+        "순방향 바이어스는 p쪽 전극에 양(＋)의 전압, n쪽 전극에 음(－)의 전압을 인가한 상태이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "pn "
+            },
+            {
+              "type": "text",
+              "text": "접합의 바이어스에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "역방향 바이어스가 계속 증가하면 항복 전압에 도달한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "순방향 바이어스가 인가되면 전류는 "
+              },
+              {
+                "type": "text",
+                "text": "p"
+              },
+              {
+                "type": "text",
+                "text": "에서 "
+              },
+              {
+                "type": "text",
+                "text": "n "
+              },
+              {
+                "type": "text",
+                "text": "방향으로 흐를 수 "
+              },
+              {
+                "type": "text",
+                "text": "있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "역방향 바이어스가 인가되면 "
+              },
+              {
+                "type": "text",
+                "text": "pn "
+              },
+              {
+                "type": "text",
+                "text": "접합의 공핍영역은 줄어든다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "순방향 바이어스는 "
+              },
+              {
+                "type": "text",
+                "text": "p"
+              },
+              {
+                "type": "text",
+                "text": "쪽 전극에 양("
+              },
+              {
+                "type": "text",
+                "text": "＋)"
+              },
+              {
+                "type": "text",
+                "text": "의 전압, "
+              },
+              {
+                "type": "text",
+                "text": "n"
+              },
+              {
+                "type": "text",
+                "text": "쪽 전극에 음("
+              },
+              {
+                "type": "text",
+                "text": "－)"
+              },
+              {
+                "type": "text",
+                "text": "의 "
+              },
+              {
+                "type": "text",
+                "text": "전압을 인가한 상태이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "pn 접합의 바이어스에 대한 설명으로 옳지 않은 것은?\n①역방향 바이어스가 계속 증가하면 항복 전압에 도달한다.\n②순방향 바이어스가 인가되면 전류는 p에서 n 방향으로 흐를 수 있다.\n③역방향 바이어스가 인가되면 pn 접합의 공핍영역은 줄어든다.\n④순방향 바이어스는 p쪽 전극에 양(＋)의 전압, n쪽 전극에 음(－)의 전압을 인가한 상태이다.",
+      "answer": 2,
+      "explanation": "역전압을 높이면 다수 운반자가 접합에서 멀어져 고정 이온이 드러난 영역이 넓어진다. 순방향에서는 장벽이 낮아지고 공핍층이 좁아진다.",
+      "choiceNotes": [
+        "충분히 큰 역전압에서 항복이 일어난다.",
+        "순방향 관습적 전류는 p에서 n으로 흐른다.",
+        "역방향에서 공핍층 폭이 커지므로 설명이 반대다.",
+        "p쪽 전위를 n쪽보다 높이는 것이 순방향이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-13",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "공통 베이스 전압이득",
+      "prompt": "다음 BJT 증폭기 회로의 전압이득 (V_(out))/(V_(in))은? (단, 직류 전류이득 β_DC ＝ 250, 교류 이미터 저항 r′ₑ ＝ 20 [Ω], C ＝ ∞, 다이오드의 순방향 전압은 0.7 [V]이다)\n베이스는 48 kΩ과 12 kΩ으로 분압하고 C로 접지한다. 이미터는 입력과 연결되고 접지까지 1 kΩ이다. 컬렉터 저항과 부하는 각각 10 kΩ이다.",
+      "options": [
+        "100",
+        "150",
+        "250",
+        "300"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 "
+            },
+            {
+              "type": "text",
+              "text": "BJT "
+            },
+            {
+              "type": "text",
+              "text": "증폭기 회로의 전압이득 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{V _{rm out it}} over {V _{rm  i n  it}}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "V"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "o"
+                        ],
+                        [
+                          "mi",
+                          "u"
+                        ],
+                        [
+                          "mi",
+                          "t"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "V"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "i"
+                        ],
+                        [
+                          "mi",
+                          "n"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(V_(out))/(V_(in))"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 직류 전류이득 "
+            },
+            {
+              "type": "text",
+              "text": "β_DC",
+              "sourceScript": "beta  _{`rmDC}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "250, 교류 이미터 저항 "
+            },
+            {
+              "type": "text",
+              "text": "r′ₑ",
+              "sourceScript": "r`' _{e} `"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "C`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "C"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "∞",
+              "sourceScript": "inf"
+            },
+            {
+              "type": "text",
+              "text": ", 다이오드의 "
+            },
+            {
+              "type": "text",
+              "text": "순방향 전압은 0.7"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/fa9163d1887a9895c838ab76f40e01b4319882b83950054484164e7734f8e489.webp",
+              "alt": "베이스는 48 kΩ과 12 kΩ으로 분압하고 C로 접지한다. 이미터는 입력과 연결되고 접지까지 1 kΩ이다. 컬렉터 저항과 부하는 각각 10 kΩ이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "150"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "250"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "300"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/fa9163d1887a9895c838ab76f40e01b4319882b83950054484164e7734f8e489.webp",
+          "alt": "베이스는 48 kΩ과 12 kΩ으로 분압하고 C로 접지한다. 이미터는 입력과 연결되고 접지까지 1 kΩ이다. 컬렉터 저항과 부하는 각각 10 kΩ이다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 BJT 증폭기 회로의 전압이득 (V_(out))/(V_(in))은? (단, 직류 전류이득 β_DC ＝ 250, 교류 이미터 저항 r′ₑ ＝ 20 [Ω], C ＝ ∞, 다이오드의 순방향 전압은 0.7 [V]이다)\n베이스는 48 kΩ과 12 kΩ으로 분압하고 C로 접지한다. 이미터는 입력과 연결되고 접지까지 1 kΩ이다. 컬렉터 저항과 부하는 각각 10 kΩ이다.\n①100\n②150\n③250\n④300",
+      "answer": 2,
+      "explanation": "교류에서 커패시터를 단락하면 베이스가 접지되고 컬렉터에는 10 kΩ 두 개가 병렬로 걸린다. 전류 전달비를 1로 근사하면 이득은 5,000÷20 = 250이다.",
+      "choiceNotes": [
+        "100을 얻으려면 등가 부하가 2 kΩ이어야 한다.",
+        "150은 등가 부하 3 kΩ에 해당한다.",
+        "교류 부하 5 kΩ을 주어진 이미터 저항으로 나눈 결과다.",
+        "300이 되려면 부하가 6 kΩ이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-14",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "이득 대역폭 곱",
+      "prompt": "다음 연산증폭기 회로의 대역폭(bandwidth)[kHz]은? (단, 단위이득(unity-gain) 대역폭은 3 [MHz], 롤－오프(roll-off)는 －20 [dB/dec]이다)\n비반전 단자에 입력, 출력에서 반전 단자까지 99 kΩ, 반전 단자에서 접지까지 1 kΩ.",
+      "options": [
+        "0.3",
+        "3",
+        "30",
+        "300"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 연산증폭기 회로의 대역폭("
+            },
+            {
+              "type": "text",
+              "text": "bandwidth)[kHz]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 단위이득"
+            },
+            {
+              "type": "text",
+              "text": "(unity-gain) "
+            },
+            {
+              "type": "text",
+              "text": "대역폭은 3"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[MHz], "
+            },
+            {
+              "type": "text",
+              "text": "롤"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "오프("
+            },
+            {
+              "type": "text",
+              "text": "roll-off)"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "－20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dB/dec]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/6e70f83d206e5315a9d81ebb9e74bb564c35df8962f82a433f301f813e242652.webp",
+              "alt": "비반전 단자에 입력, 출력에서 반전 단자까지 99 kΩ, 반전 단자에서 접지까지 1 kΩ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "300"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/6e70f83d206e5315a9d81ebb9e74bb564c35df8962f82a433f301f813e242652.webp",
+          "alt": "비반전 단자에 입력, 출력에서 반전 단자까지 99 kΩ, 반전 단자에서 접지까지 1 kΩ.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 연산증폭기 회로의 대역폭(bandwidth)[kHz]은? (단, 단위이득(unity-gain) 대역폭은 3 [MHz], 롤－오프(roll-off)는 －20 [dB/dec]이다)\n비반전 단자에 입력, 출력에서 반전 단자까지 99 kΩ, 반전 단자에서 접지까지 1 kΩ.\n①0.3\n②3\n③30\n④300",
+      "answer": 2,
+      "explanation": "비반전 증폭기의 폐루프 이득은 1+99÷1 = 100이다. 한 데케이드에 20 dB씩 감소하므로 대역폭은 3,000 kHz를 100으로 나눈다.",
+      "choiceNotes": [
+        "0.3 kHz는 이득이 10,000일 때의 값이다.",
+        "이득 1,000에 해당하는 대역폭이다.",
+        "100×30 kHz가 단위이득 대역폭과 같다.",
+        "300 kHz는 이득이 10일 때의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-15",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "개방 루프 출력 포화",
+      "prompt": "귀환(feedback)이 없는 연산증폭기의 비반전 입력 단자는 접지되어 있고 반전 입력 단자의 전압은 5 [mV]일 때, 연산증폭기의 출력 전압[V]은? (단, 연산증폭기의 개방 루프 이득은 3×10^(4), 최대 출력 전압은 10 [V], 최소 출력 전압은 -10 [V]이다)",
+      "options": [
+        "－5",
+        "－10",
+        "－15",
+        "－50"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "귀환("
+            },
+            {
+              "type": "text",
+              "text": "feedback)"
+            },
+            {
+              "type": "text",
+              "text": "이 없는 연산증폭기의 비반전 입력 단자는 접지되어 "
+            },
+            {
+              "type": "text",
+              "text": "있고 반전 입력 단자의 전압은 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mV]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 연산증폭기의 출력 "
+            },
+            {
+              "type": "text",
+              "text": "전압"
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 연산증폭기의 개방 루프 이득은 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "3 TIMES  10 ^{4}",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "3"
+                ],
+                [
+                  "mo",
+                  "×"
+                ],
+                [
+                  "msup",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "4"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "3×10^(4)"
+            },
+            {
+              "type": "text",
+              "text": ", 최대 출력 "
+            },
+            {
+              "type": "text",
+              "text": "전압은 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V], "
+            },
+            {
+              "type": "text",
+              "text": "최소 출력 전압은 -10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "15"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "귀환(feedback)이 없는 연산증폭기의 비반전 입력 단자는 접지되어 있고 반전 입력 단자의 전압은 5 [mV]일 때, 연산증폭기의 출력 전압[V]은? (단, 연산증폭기의 개방 루프 이득은 3×10^(4), 최대 출력 전압은 10 [V], 최소 출력 전압은 -10 [V]이다)\n①－5\n②－10\n③－15\n④－50",
+      "answer": 1,
+      "explanation": "차동 입력은 0−0.005 = −0.005 V이다. 개방 루프 이득을 곱한 −150 V는 출력 하한보다 낮아 실제 출력은 −10 V에 머문다.",
+      "choiceNotes": [
+        "입력의 밀리볼트 수치를 그대로 볼트로 쓰지 않는다.",
+        "음의 포화 전압이 출력 하한이다.",
+        "−15 V도 허용된 최솟값보다 작다.",
+        "−50 V는 주어진 출력 범위를 벗어난다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-16",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "RC 충전 시정수",
+      "prompt": "다음 회로에서 V_(C) (t)＝ 6.32 [V]가 될 때, 시간 t [s]는? (단, V_(C) (0)＝ 0 [V], e^(-1) ＝ 0.368이다)\n10 V 전원, 스위치, 100 kΩ, 20 μF가 직렬이며 t가 0일 때 스위치를 닫는다.",
+      "options": [
+        "0.2",
+        "2",
+        "20",
+        "200"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 회로에서 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "V _{C}`",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "C"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "V_(C)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "t",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "t"
+                ]
+              ],
+              "label": "t"
+            },
+            {
+              "type": "text",
+              "text": ")＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "6.32"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "가 될 때, 시간 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "t",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "t"
+                ]
+              ],
+              "label": "t"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[s]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "V _{C}`",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "C"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "V_(C)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(0)＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V], "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "e ^{-1}",
+              "math": [
+                "mrow",
+                [
+                  "msup",
+                  [
+                    "mi",
+                    "e"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "e^(-1)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0.368"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/7402b4f78cef2c97265d4927b7fe4031ae1d850db670dcab2c8314b153755fc5.webp",
+              "alt": "10 V 전원, 스위치, 100 kΩ, 20 μF가 직렬이며 t가 0일 때 스위치를 닫는다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/7402b4f78cef2c97265d4927b7fe4031ae1d850db670dcab2c8314b153755fc5.webp",
+          "alt": "10 V 전원, 스위치, 100 kΩ, 20 μF가 직렬이며 t가 0일 때 스위치를 닫는다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 회로에서 V_(C) (t)＝ 6.32 [V]가 될 때, 시간 t [s]는? (단, V_(C) (0)＝ 0 [V], e^(-1) ＝ 0.368이다)\n10 V 전원, 스위치, 100 kΩ, 20 μF가 직렬이며 t가 0일 때 스위치를 닫는다.\n①0.2\n②2\n③20\n④200",
+      "answer": 1,
+      "explanation": "커패시터 전압이 최종값의 0.632배가 되는 시간은 한 시정수다. 저항 100,000 Ω에 용량 20×10⁻⁶ F를 곱하면 2 s다.",
+      "choiceNotes": [
+        "0.2초는 시정수의 10분의 1이다.",
+        "2초 후에는 10×(1−0.368) = 6.32 V이다.",
+        "20초는 열 시정수로 이미 10 V에 가깝다.",
+        "200초는 시정수의 100배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-17",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "SCR의 래칭",
+      "prompt": "SCR 사이리스터에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "직류 출력 전압의 크기를 조절하는 정류기에 사용된다.",
+        "전류는 애노드(anode)에서 캐소드(cathode)로 흐른다.",
+        "턴온(turn-on)된 후에는 게이트 신호가 없어도 턴온 상태를 유지할 수 있다.",
+        "게이트 신호를 이용하여 턴온(turn-on)과 턴오프(turn-off)를 할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SCR "
+            },
+            {
+              "type": "text",
+              "text": "사이리스터에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "직류 출력 전압의 크기를 조절하는 정류기에 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전류는 애노드("
+              },
+              {
+                "type": "text",
+                "text": "anode)"
+              },
+              {
+                "type": "text",
+                "text": "에서 캐소드("
+              },
+              {
+                "type": "text",
+                "text": "cathode)"
+              },
+              {
+                "type": "text",
+                "text": "로 흐른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "턴온("
+              },
+              {
+                "type": "text",
+                "text": "turn-on)"
+              },
+              {
+                "type": "text",
+                "text": "된 후에는 게이트 신호가 없어도 턴온 상태를 "
+              },
+              {
+                "type": "text",
+                "text": "유지할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "게이트 신호를 이용하여 턴온("
+              },
+              {
+                "type": "text",
+                "text": "turn-on)"
+              },
+              {
+                "type": "text",
+                "text": "과 턴오프("
+              },
+              {
+                "type": "text",
+                "text": "turn-off)"
+              },
+              {
+                "type": "text",
+                "text": "를 "
+              },
+              {
+                "type": "text",
+                "text": "할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SCR 사이리스터에 대한 설명으로 옳지 않은 것은?\n①직류 출력 전압의 크기를 조절하는 정류기에 사용된다.\n②전류는 애노드(anode)에서 캐소드(cathode)로 흐른다.\n③턴온(turn-on)된 후에는 게이트 신호가 없어도 턴온 상태를 유지할 수 있다.\n④게이트 신호를 이용하여 턴온(turn-on)과 턴오프(turn-off)를 할 수 있다.",
+      "answer": 3,
+      "explanation": "일반 SCR은 일단 도통해 래칭되면 게이트 제어를 잃는다. 애노드 전류를 유지전류 아래로 내려야 꺼진다.",
+      "choiceNotes": [
+        "점호각으로 평균 정류전압을 조절한다.",
+        "순방향 도통 시 주전류 방향이 맞다.",
+        "유지전류 이상이면 게이트 신호가 없어도 도통할 수 있다.",
+        "일반 SCR의 게이트로 턴오프까지 제어할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-18",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "피상전력과 실효값",
+      "prompt": "전력에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "복소전력의 크기는 피상전력과 동일하다.",
+        "피상전력은 전압 피크치와 전류 피크치의 곱으로 정의된다.",
+        "회로에 인가되는 전압과 전류가 직류이면 공급되는 평균전력은 전압과 전류의 곱이 된다.",
+        "정현파 회로의 전압각이 θ, 전류각이 φ일 때, 역률은 cos(θ-φ)이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전력에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "복소전력의 크기는 피상전력과 동일하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "피상전력은 전압 피크치와 전류 피크치의 곱으로 정의된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "회로에 인가되는 전압과 전류가 직류이면 공급되는 평균전력은 "
+              },
+              {
+                "type": "text",
+                "text": "전압과 전류의 곱이 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정현파 회로의 전압각이 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "theta ",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "θ"
+                  ]
+                ],
+                "label": "θ"
+              },
+              {
+                "type": "text",
+                "text": ", 전류각이 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": " phi ",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "φ"
+                  ]
+                ],
+                "label": "φ"
+              },
+              {
+                "type": "text",
+                "text": "일 때, 역률은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "cos( theta - phi )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "θ"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mi",
+                    "φ"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "cos(θ-φ)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전력에 대한 설명으로 옳지 않은 것은?\n①복소전력의 크기는 피상전력과 동일하다.\n②피상전력은 전압 피크치와 전류 피크치의 곱으로 정의된다.\n③회로에 인가되는 전압과 전류가 직류이면 공급되는 평균전력은 전압과 전류의 곱이 된다.\n④정현파 회로의 전압각이 θ, 전류각이 φ일 때, 역률은 cos(θ-φ)이다.",
+      "answer": 1,
+      "explanation": "피상전력은 전압 실효값과 전류 실효값의 곱이다. 정현파에서는 두 피크값을 각각 √2로 나누므로 피크값 곱의 절반이다.",
+      "choiceNotes": [
+        "복소전력의 크기는 유효전력과 무효전력의 제곱합의 제곱근이다.",
+        "두 피크값을 그대로 곱하면 정현파의 피상전력보다 두 배 크다.",
+        "직류의 순간전력은 일정하므로 평균도 같은 값이다.",
+        "정현파의 역률은 전압과 전류 위상차의 코사인이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-19",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "조합 논리 회로",
+      "prompt": "조합 논리 회로에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "인코더는 코드화된 정보를 원래의 형태로 복원하여 출력하는 회로이다.",
+        "전가산기 n개를 연결하면 n비트 가산기를 만들 수 있다.",
+        "반가산기는 1비트 두 개를 입력받아 합(sum)과 캐리(carry)를 계산하는 회로이다.",
+        "패리티(parity) 발생기는 데이터에 1비트를 추가하여 1의 개수를 짝수 또는 홀수로 맞추는 회로이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "조합 논리 회로에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인코더는 코드화된 정보를 원래의 형태로 복원하여 출력하는 "
+              },
+              {
+                "type": "text",
+                "text": "회로이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전가산기 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "n",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "n"
+                  ]
+                ],
+                "label": "n"
+              },
+              {
+                "type": "text",
+                "text": "개를 연결하면 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "n",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "n"
+                  ]
+                ],
+                "label": "n"
+              },
+              {
+                "type": "text",
+                "text": "비트 가산기를 만들 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반가산기는 1비트 두 개를 입력받아 합("
+              },
+              {
+                "type": "text",
+                "text": "sum)"
+              },
+              {
+                "type": "text",
+                "text": "과 캐리("
+              },
+              {
+                "type": "text",
+                "text": "carry)"
+              },
+              {
+                "type": "text",
+                "text": "를 "
+              },
+              {
+                "type": "text",
+                "text": "계산하는 회로이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "패리티("
+              },
+              {
+                "type": "text",
+                "text": "parity) "
+              },
+              {
+                "type": "text",
+                "text": "발생기는 데이터에 1비트를 추가하여 1의 개수를 "
+              },
+              {
+                "type": "text",
+                "text": "짝수 또는 홀수로 맞추는 회로이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "조합 논리 회로에 대한 설명으로 옳지 않은 것은?\n①인코더는 코드화된 정보를 원래의 형태로 복원하여 출력하는 회로이다.\n②전가산기 n개를 연결하면 n비트 가산기를 만들 수 있다.\n③반가산기는 1비트 두 개를 입력받아 합(sum)과 캐리(carry)를 계산하는 회로이다.\n④패리티(parity) 발생기는 데이터에 1비트를 추가하여 1의 개수를 짝수 또는 홀수로 맞추는 회로이다.",
+      "answer": 0,
+      "explanation": "인코더는 활성 입력을 코드로 바꾼다. 반대로 입력 코드를 해석해 대응하는 출력선을 활성화하는 회로가 디코더다.",
+      "choiceNotes": [
+        "복호하는 회로의 역할을 인코더로 설명했다.",
+        "각 자리의 자리올림 출력을 다음 자리의 입력에 연결한다.",
+        "반가산기는 배타적 논리합으로 합을, 논리곱으로 캐리를 구한다.",
+        "원래 데이터의 1 개수에 맞춰 패리티 비트를 정한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-electronics-20",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "NAND 회로의 전개",
+      "prompt": "다음 논리 회로에서 출력 Z의 논리식은?\nA와 D를 NAND에 넣고 출력을 C의 보수와 NAND한 뒤 B와 NAND한다. 아래에서는 A와 D 각각의 보수를 NAND한다. 두 경로의 출력을 마지막 NAND에 넣는다.",
+      "options": [
+        "BC + ABD + ¬A·¬D",
+        "B·¬C + ABD + ¬A·¬D",
+        "B·¬C + ABD + AD",
+        "¬B·C + A·¬B·D + ¬A·¬D"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 논리 회로에서 출력 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "Z`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "Z"
+                ]
+              ],
+              "label": "Z"
+            },
+            {
+              "type": "text",
+              "text": "의 논리식은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/electronics/f1b303f4d53730a887957bee4276a3f4312f82725af33f4727296910413b7e1f.webp",
+              "alt": "A와 D를 NAND에 넣고 출력을 C의 보수와 NAND한 뒤 B와 NAND한다. 아래에서는 A와 D 각각의 보수를 NAND한다. 두 경로의 출력을 마지막 NAND에 넣는다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/electronics/9a6b132e02d9383b5df914a8cc28905f65614d903f2a68f2205d7105aba6624e.webp",
+                "alt": "BC + ABD + ¬A·¬D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/electronics/60a5adb9243a72bab2a9b4955ff4f853093a42392a22922669ac54b032df42a6.webp",
+                "alt": "B·¬C + ABD + ¬A·¬D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/electronics/ecce51a56ec54a819138a6dff6c70be0d0610cffb30fa507b7f9de3596291936.webp",
+                "alt": "B·¬C + ABD + AD"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/electronics/5a82be92e3d2bc47713674bf5d469122738f08f7fd454b459cdc8f3db435374d.webp",
+                "alt": "¬B·C + A·¬B·D + ¬A·¬D"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/electronics/f1b303f4d53730a887957bee4276a3f4312f82725af33f4727296910413b7e1f.webp",
+          "alt": "A와 D를 NAND에 넣고 출력을 C의 보수와 NAND한 뒤 B와 NAND한다. 아래에서는 A와 D 각각의 보수를 NAND한다. 두 경로의 출력을 마지막 NAND에 넣는다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        },
+        {
+          "path": "images/national/2024/electronics/9a6b132e02d9383b5df914a8cc28905f65614d903f2a68f2205d7105aba6624e.webp",
+          "alt": "BC + ABD + ¬A·¬D",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/electronics/60a5adb9243a72bab2a9b4955ff4f853093a42392a22922669ac54b032df42a6.webp",
+          "alt": "B·¬C + ABD + ¬A·¬D",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/electronics/ecce51a56ec54a819138a6dff6c70be0d0610cffb30fa507b7f9de3596291936.webp",
+          "alt": "B·¬C + ABD + AD",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/electronics/5a82be92e3d2bc47713674bf5d469122738f08f7fd454b459cdc8f3db435374d.webp",
+          "alt": "¬B·C + A·¬B·D + ¬A·¬D",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 논리 회로에서 출력 Z의 논리식은?\nA와 D를 NAND에 넣고 출력을 C의 보수와 NAND한 뒤 B와 NAND한다. 아래에서는 A와 D 각각의 보수를 NAND한다. 두 경로의 출력을 마지막 NAND에 넣는다.\n①BC + ABD + ¬A·¬D\n②B·¬C + ABD + ¬A·¬D\n③B·¬C + ABD + AD\n④¬B·C + A·¬B·D + ¬A·¬D",
+      "answer": 0,
+      "explanation": "위쪽 두 번째 출력은 ¬(¬(AD)·¬C) = AD+C이다. 이를 B와 NAND한 결과와 아래쪽 ¬(¬A·¬D)를 마지막 NAND에 넣으면 B(AD+C)+¬A·¬D가 된다.",
+      "choiceNotes": [
+        "괄호를 풀면 BC와 ABD, 그리고 ¬A·¬D가 남는다.",
+        "두 번째 NAND에서 C의 보수가 다시 반전된다.",
+        "아래쪽 경로에서 마지막에 남는 곱은 두 보수의 곱이다.",
+        "B는 마지막 NAND를 거치면서 원래 극성으로 나타난다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685.hwp",
+        "sha256": "b4e6c661745c82aed5178c47de58d1e39633e35af0fc4156d22a58d3251a9685",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}

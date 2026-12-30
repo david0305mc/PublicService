@@ -654,6 +654,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([o.count('∫') for o in rows[16]['options']], [1, 1, 1, 2])
         self.assertIn('48te^(-2t)', rows[19]['options'][3])
 
+    def test_2024_electronics_minterms(self):
+        rows = read('mobile/content/nine-history/national-2024-electronics.json')['questions']
+        self.assertIn('Σm(1,2,4,6)', rows[5]['prompt'])
+        self.assertIn('Σm(1,6)', rows[5]['options'][3])
+        self.assertIn('5√(2)cos(100t+45°)', rows[10]['options'][0])
+        self.assertIn('V_(out)', rows[12]['prompt'])
+        images = rows[19]['media']
+        self.assertEqual([m['optionIndex'] for m in images], [None, 0, 1, 2, 3])
+        self.assertEqual(images[1]['alt'], 'BC + ABD + ¬A·¬D')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

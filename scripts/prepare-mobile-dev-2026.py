@@ -1466,6 +1466,20 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         continue
                     display = display.replace('te ^', 't e ^')
                     display = display.replace('RLCs','R L C s').replace('LCs','L C s').replace('Ls','L s')
+                if image.get('electronics_2024'):
+                    code = ''.join(script.replace(chr(96), '').split())
+                    if re.fullmatch(r'(summ|SUMm[{])[(][0-9,]+[)]', code):
+                        value = 'Σm' + code[code.index('('):]
+                        line.append(dict(type='text', text=value, sourceScript=script))
+                        continue
+                    labels = {'under{FㆍG': 'FㆍG', '{under{F+G}}': 'F+G', 'inf': '∞',
+                              "r'_{e}": 'r′ₑ', 'beta_{rmDC}': 'β_DC'}
+                    if code in labels:
+                        line.append(dict(type='text', text=labels[code], sourceScript=script))
+                        continue
+                    display = {'under{R_L': 'R_L', 'under{P_L': 'P_L', 'V_{rmin}': 'V_{i n}',
+                               '{V_{rmoutit}}over{V_{rminit}}': '{V_{o u t}} over {V_{i n}}'}.get(code, display)
+                    display = display.replace('{rm cos}', 'cos').replace('ㆍ', '·')
                 if image.get('electrical_2025'):
                     # The HWP choices for 6 omit a closing group in 5√3.
                     display = display.replace('5{sqrt3', '5 sqrt {3}').replace('ft', 'f t')
@@ -1773,6 +1787,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['electrical_2024'] = folder == 'images/national/2024/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
+    paths['electronics_2024'] = folder == 'images/national/2024/electronics/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
     paths['machines_2025'] = folder == 'images/national/2025/machines/'
     paths['database_2025'] = folder == 'images/national/2025/database/'
@@ -1944,6 +1959,16 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                             15: '전압원과 전류원 및 단자 a, b', 17: '직렬 RLC 방전 회로',
                             18: '삼상 전원과 선로 및 델타 부하', 19: '직렬 저항과 병렬 RLC 부하',
                             20: '권수비 1 대 10 변압기와 부하저항'}.get(n)
+        if paths['electronics_2024']:
+            paths['alt'] = {
+                8: '입력에서 출력으로 직렬 연결된 R1은 10 Ω이다. R2는 1 kΩ, 출력 분압 저항 R3과 R4는 각각 10 kΩ이고 트랜지스터가 출력과 접지 사이에 있다.',
+                10: '18 V 전원에 6 Ω 저항이 직렬로 연결되고 그 뒤에 12 Ω과 부하가 병렬로 연결된다.',
+                11: '1 Ω, 20 mH, 10 mF가 직렬이다. 전원 위쪽이 양극이고 전류는 시계 방향이다.',
+                13: '베이스는 48 kΩ과 12 kΩ으로 분압하고 C로 접지한다. 이미터는 입력과 연결되고 접지까지 1 kΩ이다. 컬렉터 저항과 부하는 각각 10 kΩ이다.',
+                14: '비반전 단자에 입력, 출력에서 반전 단자까지 99 kΩ, 반전 단자에서 접지까지 1 kΩ.',
+                16: '10 V 전원, 스위치, 100 kΩ, 20 μF가 직렬이며 t가 0일 때 스위치를 닫는다.',
+                20: 'A와 D를 NAND에 넣고 출력을 C의 보수와 NAND한 뒤 B와 NAND한다. 아래에서는 A와 D 각각의 보수를 NAND한다. 두 경로의 출력을 마지막 NAND에 넣는다.',
+            }.get(n)
         if paths['electronics_2025']:
             paths['alt'] = {1: '베이스와 컬렉터의 전원이 분리된 회로', 2: 'A와 B를 입력으로 하는 논리회로',
                             4: '두 임피던스의 분압 회로', 6: '컬렉터에서 베이스로 이어지는 저항 회로',
@@ -2009,6 +2034,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
+        if paths['electronics_2024'] and n == 20:
+            for option, formula in zip(options, ('BC + ABD + ¬A·¬D', 'B·¬C + ABD + ¬A·¬D',
+                                                 'B·¬C + ABD + AD', '¬B·C + A·¬B·D + ¬A·¬D')):
+                token, = [t for row in option for t in row if t['type'] == 'image']
+                token['alt'] = formula
         if folder == 'images/national/2024/database/':
             database_2024(n, prompt, options)
         if folder == 'images/national/2024/tax/' and n in (7, 20):
