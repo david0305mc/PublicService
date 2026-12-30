@@ -52,6 +52,16 @@ class ReviewedNineHistory(unittest.TestCase):
             token, = [t for line in option for t in line if t['type'] == 'equation']
             self.assertIn('over', token['sourceScript'])
 
+    def test_local_forest_income_and_matrix(self):
+        rows = read('mobile/content/nine-history/local-2025-management.json')['questions']
+        self.assertIn('임업소득 / 임업조수익', rows[1]['prompt'])
+        self.assertIn('π', rows[11]['prompt'])
+        table, = [t for line in rows[19]['content']['prompt'] for t in line if t['type']=='table']
+        self.assertEqual(table['caption'], '임상 분류 오차행렬')
+        cells = table['rows']
+        self.assertEqual(sum(int(cells[i][i]) for i in range(1, 4)), 255)
+        self.assertEqual(cells[-1][-1], '300')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

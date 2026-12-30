@@ -606,6 +606,15 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if '임업소득임업조수익' in rows[0][0]:
+        # A two-row nested table with a shared horizontal border is a fraction.
+        fraction, = [t for t in root.iterfind('.//{*}tbl') if len(t.findall('./{*}tr')) == 2]
+        fields = [cell(row.find('./{*}tc')) for row in fraction.findall('./{*}tr')]
+        assert fields == ['임업소득', '임업조수익'] and len(rows) == len(rows[0]) == 1
+        return dict(type='text', text=rows[0][0].replace(''.join(fields), ' / '.join(fields)))
+    if rows[0][1:] == ['침엽수림', '활엽수림', '혼효림', '합계']:
+        assert len(rows) == 5 and all(len(row) == 5 for row in rows)
+        return dict(type='table', caption='임상 분류 오차행렬', rows=rows)
     if rows[0] == ['개발사업 유형', '권장달성목표', '세부내용']:
         assert [len(row) for row in rows] == [3, 3, 2, 3, 2]
         for i in (2, 4):

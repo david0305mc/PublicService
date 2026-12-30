@@ -220,13 +220,23 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('2025 national forest formulae at phone width', (tester) async {
+  testWidgets('2025 forest formulae and matrix at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    for (final number in ['13', '20']) {
-      final q = bank.byId['official-2025-national-management-$number']!;
+    for (final id in [
+      'national-management-13',
+      'national-management-20',
+      'local-management-02',
+      'local-management-11',
+      'local-management-20',
+    ]) {
+      final q = bank.byId['official-2025-$id']!;
+      if (id == 'local-management-02') {
+        expect(q.body, contains('임업소득 / 임업조수익'));
+      }
+      expect(q.body, isNot(contains('프로세스')));
       expect(q.body, isNot(contains('LEFT')));
       expect(q.body, isNot(contains('prime')));
       await tester.pumpWidget(
