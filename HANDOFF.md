@@ -348,3 +348,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-tax.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 국가법령정보센터 시험일 시행 국세기본법 제55조, 국세징수법 및 시행령, 법인세법 제13조·시행령 제75조, 부가가치세법 제12·70조, 상증세법 제60조와 소득세법 제50·51·77조 등을 확인했다. 12번 표 7행 3열과 공통 지시문을 회귀 검사하고 2024년 귀속 공제 6명×150만 원＋100만 원, 17번 분납 800만 원과 7월 31일을 대조했다.
 - 앱 mobile-b3c005256b338583ba3b, 기존 11,768문항 원장 유지, 총 11,788문항. 9급 누적 6,889개. Python 37개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,671개 번호에 무효 문항 포함. 다음은 2025 국가직 형법 나책형 1번 법률의 착오.
+
+### 2025년 국가직 형법 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-criminal.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 시험일 형법 제16·22·25·26·34·40·48·49·316조와 [대법원 2017도13211](https://www.law.go.kr/LSW/precInfoP.do?precSeq=192976)의 건축자재 방치, [포크레인 절도 판결](https://www.law.go.kr/LSW/precInfoP.do?precSeq=107260), [위험운전치사상과 재물손괴의 죄수](https://www.law.go.kr/LSW/precInfoP.do?precSeq=215547) 등을 확인했다.
+- 앱 mobile-978768d54ab15fbb3c14, 기존 11,788문항 원장 유지, 총 11,808문항. 9급 누적 6,909개. Python 37개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,651개 번호에 무효 문항 포함. 다음은 2025 국가직 형법총론 나책형 1번 법률의 착오.
