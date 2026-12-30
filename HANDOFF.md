@@ -540,3 +540,9 @@
 - [2025-08-30 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5965)와 [2025-09-08 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5972) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2025-history.json) 대조. 공식 ZIP·PDF 및 최종정답 해시, 공공데이터포털의 이용 조건과 HWPX 본문을 페이지별로 대조했다. 20문항과 선지 해설 80개 수록. 한국사 PDF 3쪽과 5·18번 연표, [부여의 법률](https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_006_0010), [국학](https://encykorea.aks.ac.kr/Article/E0006550), [형평사](https://encykorea.aks.ac.kr/Article/E0063567), [정읍 발언](https://encykorea.aks.ac.kr/Article/E0073452)을 대조했다. 기존 단일 연도로 고정된 검사 2개를 연도·채점 분류별로 구분하고 두 연도 기록의 동시 복원을 확인했다.
 - 앱 mobile-fb08bf7a49c35552d842, 기존 12,408문항 원장 유지, 총 12,428문항. 9급 누적 7,529개. Python 69개, Node 44개, Flutter 185개, 이미지 3,806개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,031개 번호에 무효 문항 포함. 다음은 2025 지역인재 영어 가책형 1번 규정 준수. 영어와 국어 40개 남음.
+
+### 2025년 지역인재 영어 가책형
+
+- [2025-08-30 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5965)와 [2025-09-08 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5972) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2025-english.json) 대조. 공식 ZIP·PDF 및 최종정답 해시, 공공데이터포털의 이용 조건과 HWPX 본문을 페이지별로 대조했다. 20문항과 선지 해설 80개 수록. 영어 PDF 5쪽의 공통 지시문과 6~7·8~9번 공동 지문을 개별 문항에서도 읽을 수 있게 배치하고 4번 대화와 12번 행사 안내문을 원본 그림과 대조했다. 지역인재 수록분을 다시 생성해 픽셀·문항 원장까지 대조했다.
+- 앱 mobile-149c71365a9f58db8c75, 기존 12,428문항 원장 유지, 총 12,448문항. 9급 누적 7,549개. Python 70개, Node 44개, Flutter 205개, 이미지 3,826개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,011개 번호에 무효 문항 포함. 다음은 2025 지역인재 국어 가책형 1번 공공언어 다듬기. 국어 20개 남음.
