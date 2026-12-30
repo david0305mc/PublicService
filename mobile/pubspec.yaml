@@ -1,7 +1,7 @@
 name: gongbu_mobile
 description: 공무원·자격시험 오프라인 기출 학습 앱 스마트 기출
 publish_to: none
-version: 0.3.2+5
+version: 0.3.3+6
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
@@ -26,6 +26,7 @@ dependencies:
   google_sign_in: ^7.2.0
   in_app_purchase: ^3.3.2
   in_app_purchase_android: ^0.5.5
+  package_info_plus: ^9.0.1
 
 dev_dependencies:
   flutter_test:

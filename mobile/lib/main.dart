@@ -21,6 +21,7 @@ import 'google_account_card.dart';
 import 'support_purchase.dart';
 import 'support_page.dart';
 import 'privacy_links.dart';
+import 'app_update.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
@@ -37,15 +38,18 @@ class GongbuApp extends StatefulWidget {
     this.controller,
     this.googleGateway,
     this.supportStore,
+    this.updateController,
   });
   final StudyController? controller;
   final GoogleAccountGateway? googleGateway;
   final SupportStore? supportStore;
+  final AppUpdateController? updateController;
   @override
   State<GongbuApp> createState() => _GongbuAppState();
 }
 
 class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
+  late final updates = widget.updateController ?? AppUpdateController();
   late final supportPurchase = SupportPurchase(
     widget.supportStore ?? GooglePlaySupportStore(),
   );
@@ -56,10 +60,14 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(updates.check());
+    });
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(updates.check());
     if (state == AppLifecycleState.resumed && supportPurchase.store.supported) {
       unawaited(supportPurchase.load());
     }
@@ -70,6 +78,7 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     googleSession.dispose();
     supportPurchase.dispose();
+    if (widget.updateController == null) updates.dispose();
     super.dispose();
   }
 
@@ -78,73 +87,77 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
     session: googleSession,
     child: SupportScope(
       purchase: supportPurchase,
-      child: MaterialApp(
-        title: '스마트 기출',
-        debugShowCheckedModeBanner: false,
-        locale: const Locale('ko'),
-        supportedLocales: const [Locale('ko')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData(
-          useMaterial3: true,
-          scaffoldBackgroundColor: paper,
-          colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
-              .copyWith(
-                primary: pine,
-                onSurface: ink,
-                secondaryContainer: const Color(0xFFD7F5E7),
-                onSecondaryContainer: pine,
-              ),
-          navigationBarTheme: NavigationBarThemeData(
-            backgroundColor: Colors.white,
-            elevation: 0,
-            height: 72,
-            indicatorColor: const Color(0xFFD7F5E7),
-            labelTextStyle: WidgetStateProperty.resolveWith((states) {
-              final active = states.contains(WidgetState.selected);
-              return TextStyle(
-                fontSize: 12,
-                color: active ? pine : const Color(0xFF536562),
-                fontWeight: active ? FontWeight.w800 : FontWeight.w500,
-              );
-            }),
-          ),
-          appBarTheme: const AppBarTheme(
-            centerTitle: false,
-            titleSpacing: 20,
-            backgroundColor: paper,
-            surfaceTintColor: Colors.transparent,
-          ),
-          cardTheme: CardThemeData(
-            color: Colors.white,
-            elevation: 0,
-            margin: const EdgeInsets.only(bottom: 12),
-            shape: RoundedRectangleBorder(
-              side: const BorderSide(color: Color(0xFFE0EAE6)),
-              borderRadius: BorderRadius.circular(20),
+      child: AppUpdateScope(
+        controller: updates,
+        child: MaterialApp(
+          title: '스마트 기출',
+          debugShowCheckedModeBanner: false,
+          builder: (context, child) => AppUpdateNotice(child: child!),
+          locale: const Locale('ko'),
+          supportedLocales: const [Locale('ko')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: paper,
+            colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
+                .copyWith(
+                  primary: pine,
+                  onSurface: ink,
+                  secondaryContainer: const Color(0xFFD7F5E7),
+                  onSecondaryContainer: pine,
+                ),
+            navigationBarTheme: NavigationBarThemeData(
+              backgroundColor: Colors.white,
+              elevation: 0,
+              height: 72,
+              indicatorColor: const Color(0xFFD7F5E7),
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                final active = states.contains(WidgetState.selected);
+                return TextStyle(
+                  fontSize: 12,
+                  color: active ? pine : const Color(0xFF536562),
+                  fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                );
+              }),
             ),
-          ),
-          filledButtonTheme: FilledButtonThemeData(
-            style: FilledButton.styleFrom(
-              textStyle: Theme.of(context).textTheme.labelLarge
-                  ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
-              minimumSize: const Size(48, 52),
+            appBarTheme: const AppBarTheme(
+              centerTitle: false,
+              titleSpacing: 20,
+              backgroundColor: paper,
+              surfaceTintColor: Colors.transparent,
+            ),
+            cardTheme: CardThemeData(
+              color: Colors.white,
+              elevation: 0,
+              margin: const EdgeInsets.only(bottom: 12),
               shape: RoundedRectangleBorder(
+                side: const BorderSide(color: Color(0xFFE0EAE6)),
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            filledButtonTheme: FilledButtonThemeData(
+              style: FilledButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+                minimumSize: const Size(48, 52),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+            inputDecorationTheme: InputDecorationTheme(
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide.none,
               ),
             ),
           ),
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: Colors.white,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide.none,
-            ),
-          ),
+          home: widget.controller == null
+              ? const Bootstrap()
+              : LoginGate(controller: widget.controller!),
         ),
-        home: widget.controller == null
-            ? const Bootstrap()
-            : LoginGate(controller: widget.controller!),
       ),
     ),
   );
@@ -1126,6 +1139,8 @@ class _HomeState extends State<Home> {
           ],
         ),
       ),
+      if (AppUpdateScope.maybeOf(context) != null)
+        panel(const AppUpdateSettings()),
       panel(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1158,10 +1173,7 @@ class _HomeState extends State<Home> {
               style: TextStyle(height: 1.8),
             ),
             const SizedBox(height: 12),
-            Text(
-              '앱 0.2.0 · 자료 ${c.bank.version}',
-              style: const TextStyle(fontSize: 12),
-            ),
+            Text('자료 ${c.bank.version}', style: const TextStyle(fontSize: 12)),
           ],
         ),
       ),
