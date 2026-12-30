@@ -4,6 +4,25 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'shared navigation items use local numbering without altering the source',
+    () async {
+      final guides = (await loadExamGuides()).where(
+        (g) => g['exam'].contains('해양경찰 3차'),
+      );
+      final nav = guides.singleWhere(
+        (g) => g['subject'] == '항해학' && g['exam'].contains('해수산계고'),
+      );
+      final ship = guides.singleWhere((g) => g['subject'] == '선박일반');
+      final items = nav['items'] as List;
+      expect(items.map((q) => q['number']), List.generate(20, (i) => i + 1));
+      expect(items.map((q) => q['answer']).join(), '43324211242341122312');
+      expect(items[10]['summary'], ship['items'][5]['summary']);
+      expect(ship['items'][5]['number'], 6);
+      final key = items[14]['sources'].single;
+      expect(nav['sources'][key], ship['sources']['ais']);
+    },
+  );
   test('guide assets include both ends of the shared fire paper', () async {
     final guides = await loadExamGuides();
     final items =

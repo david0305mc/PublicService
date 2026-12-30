@@ -24,11 +24,38 @@ Future<List<ExamGuideData>> loadExamGuides() async {
           )
           .toList()
         ..sort();
-  return Future.wait(
+  final guides = await Future.wait(
     paths.map(
       (p) async => jsonDecode(await rootBundle.loadString(p)) as ExamGuideData,
     ),
   );
+  final byId = {
+    for (var i = 0; i < paths.length; i++)
+      paths[i].split('/').last.replaceFirst('.json', ''): guides[i],
+  };
+  for (final guide in guides) {
+    final shared = guide['shared'] as ExamGuideData?;
+    if (shared == null) continue;
+    final source = byId[shared['guide']]!;
+    final originals = {
+      for (final item in source['items']) item['number']: item,
+    };
+    final items = guide['items'] as List;
+    final numbers = shared['numbers'] as List;
+    for (var i = 0; i < numbers.length; i++) {
+      if (numbers[i] == null) continue;
+      final item = originals[numbers[i]] as ExamGuideData;
+      final references = <String>[];
+      for (final key in item['sources']) {
+        final id = "${shared['guide']}/$key";
+        guide['sources'][id] = source['sources'][key];
+        references.add(id);
+      }
+      items.add({...item, 'number': i + 1, 'sources': references});
+    }
+    items.sort((a, b) => (a['number'] as int).compareTo(b['number']));
+  }
+  return guides;
 }
 
 class ExamGuides extends StatefulWidget {

@@ -1,0 +1,213 @@
+{
+  "subject": "항해학",
+  "exam": "2026 해양경찰 3차 해수산계고(순경)",
+  "agency": "해양경찰청",
+  "examDate": "2026-10-24",
+  "answerPublished": "2026-10-29",
+  "booklet": "",
+  "instructions": "기출문제 묶음의 해수산계고(순경) PDF 10~12쪽(표지 포함)을 보세요. 항해학 정답은 변경 사항이 반영된 정답안 PDF 5쪽과 대조했습니다. 함정요원 13~15쪽, 해상교통관제 9~11쪽과 공통입니다. 1~5번과 11~15번은 같은 회차 선박일반 1~10번의 해설을 해당 번호에 연결했습니다.",
+  "links": [
+    {
+      "label": "공식 문제·정답",
+      "url": "https://www.kcg.go.kr/kcg/na/ntt/selectNttInfo.do?mi=2797&nttSn=73231"
+    },
+    {
+      "label": "시험 일정",
+      "url": "https://www.kcg.go.kr/seohaecgh/na/ntt/selectNttInfo.do?mi=2764&nttSn=72575"
+    }
+  ],
+  "sources": {
+    "iala": {
+      "label": "IALA R1001 · 해상부표식",
+      "url": "https://www.iala.int/content/uploads/woocommerce_uploads/2017/06/R1001-The-IALA-Maritime-Buoyage-System-Ed1.1-June-2017.pdf#page=19"
+    },
+    "tide": {
+      "label": "미국 해양대기청 · 조석과 조류 용어",
+      "url": "https://www.tidesandcurrents.noaa.gov/glossary.html"
+    },
+    "sart": {
+      "label": "IMO SN/Circ.197 · 수색구조 응답기",
+      "url": "https://navcen.uscg.gov/sites/default/files/pdf/marcomms/imo/SN_Circulars/SN%20Circ197.pdf#page=2"
+    },
+    "areas": {
+      "label": "IMO · GMDSS 해역 구분",
+      "url": "https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/Documents%20relevant%20to%20GMDSS/COMSAR.1-Circ.32-Rev.2.pdf#page=13"
+    },
+    "id": {
+      "label": "미국 해안경비대 · 조난통신 식별 정보",
+      "url": "https://www.navcen.uscg.gov/sites/default/files/pdf/gmdss/GMDSS_Data_Elements.pdf#page=1"
+    },
+    "mob": {
+      "label": "뉴욕주 선박 운항 지침 · 해상 추락",
+      "url": "https://parks.ny.gov/documents/recreation/boating/VesselOperatorsLicenseGuide.pdf#page=78"
+    }
+  },
+  "items": [
+    {
+      "number": 6,
+      "topic": "레이더 파장과 분해능",
+      "summary": "일반적으로 S대역의 원거리 탐지에 관한 ㄱ만 옳다.",
+      "notes": [
+        "파장이 긴 S대역은 강수에 의한 감쇠가 비교적 작다.",
+        "ㄱ만 맞으며 X대역은 약 3cm, S대역은 약 10cm다.",
+        "같은 거리에서 옆으로 나란한 두 물표는 방위 분해능으로 구별한다.",
+        "비와 눈에도 보통 S대역이 유리하다."
+      ],
+      "answer": 2,
+      "sources": []
+    },
+    {
+      "number": 7,
+      "topic": "북방위표지의 색",
+      "summary": "북방위표지는 위쪽의 검은 부분과 아래쪽의 노란 부분으로 구분한다.",
+      "notes": [
+        "위가 흑색이고 아래가 황색이다.",
+        "검은 부분이 아래면 남방위다.",
+        "붉은색은 방위표지의 도색 조합에 없다.",
+        "적색과 녹색은 측방표지 계열에서 본다."
+      ],
+      "answer": 1,
+      "sources": [
+        "iala"
+      ]
+    },
+    {
+      "number": 8,
+      "topic": "선회 궤적 측정",
+      "summary": "일정한 타각을 준 뒤 선체가 그리는 궤적에서 종거·횡거와 선회경을 구한다.",
+      "notes": [
+        "선회시험은 전진 거리와 옆으로 벗어난 거리를 함께 본다.",
+        "긴급정지는 역전 뒤 정지 성능을 본다.",
+        "지그재그는 반복적인 반대 조타에 대한 응답을 본다.",
+        "관성정지는 추진력을 없앤 뒤의 타력을 본다."
+      ],
+      "answer": 1,
+      "sources": []
+    },
+    {
+      "number": 9,
+      "topic": "교량 부근의 거짓상",
+      "summary": "수로를 가로지르는 구조물이 반사면 역할을 하는 거울면 반사를 구별한다.",
+      "notes": [
+        "일반적인 간접 반사보다 문제에 제시한 반사면 형태를 본다.",
+        "철교나 고가선에 의한 거울면 반사가 해당한다.",
+        "제2차 소인은 멀리서 늦게 돌아온 반사파와 관련된다.",
+        "측엽은 주 빔 양옆의 안테나 방사 특성 때문에 생긴다."
+      ],
+      "answer": 2,
+      "sources": []
+    },
+    {
+      "number": 10,
+      "topic": "용적 지표와 중량",
+      "summary": "물에 떠 있는 선박의 무게는 밀어낸 물의 무게와 같다.",
+      "notes": [
+        "재화중량은 만재배수량에서 경하배수량을 뺀다.",
+        "총톤수는 폐위공간 용적을 기초로 한다.",
+        "순톤수는 영업에 쓰는 공간 등으로 계산한다.",
+        "수면 아래 체적에 해당하는 물의 무게가 배수량이다."
+      ],
+      "answer": 4,
+      "sources": []
+    },
+    {
+      "number": 16,
+      "topic": "조난안전통신의 식별",
+      "summary": "ㄱ의 네 해역 구분은 맞다. 해상이동업무식별번호는 무선 호출부호와 별개다.",
+      "notes": [
+        "A1부터 A4까지의 해역 구분을 인정한다.",
+        "ㄱ만 맞으며 ㄴ의 MMSI와 호출부호는 서로 다른 식별자다.",
+        "레이더 SART는 탐색 레이더의 전파에 응답한다.",
+        "위성을 통한 경보 장비와 현장 탐색용 응답기를 나눠야 한다."
+      ],
+      "answer": 2,
+      "sources": [
+        "sart",
+        "areas",
+        "id"
+      ]
+    },
+    {
+      "number": 17,
+      "topic": "표준항 조고 보정",
+      "summary": "표준항의 높이에 대한 다른 지점의 상대적인 높이는 비율로 적용한다.",
+      "notes": [
+        "조승은 기준면에서 고조면까지의 높이다.",
+        "조고비는 두 지점 사이의 높이 환산에 쓴다.",
+        "조시차는 시각을 보정할 때 쓴다.",
+        "조차는 고조와 저조 사이의 높이 차다."
+      ],
+      "answer": 2,
+      "sources": [
+        "tide"
+      ]
+    },
+    {
+      "number": 18,
+      "topic": "선수에서의 추락과 선미 이동",
+      "summary": "통상적인 전진 중 대형선의 초기 조타를 묻는다. 선미와 추진기를 추락자에게서 멀어지게 한다.",
+      "notes": [
+        "직진하면 추락자가 추진기 쪽에 남을 수 있다.",
+        "기관만 멈춰도 선체는 곧바로 정지하지 않는다.",
+        "추락한 쪽으로 선수를 돌려 선미를 반대쪽으로 빼는 원리다.",
+        "반대쪽으로 선수를 돌리면 선미가 추락자 쪽으로 갈 수 있다."
+      ],
+      "answer": 3,
+      "sources": [
+        "mob"
+      ]
+    },
+    {
+      "number": 19,
+      "topic": "자차계수의 성격",
+      "summary": "침로에 따라 달라지지 않는 상수항 A를 주기적으로 변하는 성분과 구분한다.",
+      "notes": [
+        "A는 설치 정렬 등을 점검하며 일반적인 자석 수정의 대상과 구별한다.",
+        "B는 반원차의 사인 성분이다.",
+        "C는 반원차의 코사인 성분이다.",
+        "D는 사분원차의 사인 성분이다."
+      ],
+      "answer": 1,
+      "sources": []
+    },
+    {
+      "number": 20,
+      "topic": "여름의 해양성 열대기단",
+      "summary": "고온다습하며 한반도 남동쪽 해상에서 영향을 주는 기단을 고른다.",
+      "notes": [
+        "양쯔강 기단은 봄가을의 비교적 건조한 날씨와 관련된다.",
+        "북태평양 기단이 여름철 덥고 습한 공기를 공급한다.",
+        "시베리아 기단은 한랭하고 건조하다.",
+        "오호츠크해 기단은 습하지만 서늘하다."
+      ],
+      "answer": 2,
+      "sources": []
+    }
+  ],
+  "pending": [],
+  "shared": {
+    "guide": "kcg3ship",
+    "numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6,
+      7,
+      8,
+      9,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

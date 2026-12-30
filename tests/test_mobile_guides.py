@@ -40,6 +40,17 @@ class GuideTests(unittest.TestCase):
             self.assertFalse(record['currentStandardReviewed'])
             answers = record['answers']
             numbers = [i['number'] for i in guide['items'] + guide['pending']]
+            if 'shared' in guide:
+                shared = guide['shared']
+                source = self.guides[shared['guide']]
+                self.assertEqual(source['examDate'], guide['examDate'])
+                self.assertNotIn('shared', source)
+                self.assertEqual(len(shared['numbers']), len(answers))
+                by_number = {item['number']: item for item in source['items']}
+                for number, other in enumerate(shared['numbers'], 1):
+                    if other is not None:
+                        self.assertEqual(str(by_number[other]['answer']), answers[number - 1])
+                        numbers.append(number)
             self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
             for item in guide['pending']:
                 self.assertTrue(item['reason'])
