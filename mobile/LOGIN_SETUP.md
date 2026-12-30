@@ -27,7 +27,7 @@ Play는 Android 버전에 따라 다른 인증서로 서명한다. 패키지는 
 |Android 17 이상(기존 방식)|`24:FA:7C:6C:F8:0F:68:85:E9:34:7E:2A:8A:91:4B:9F:31:61:46:F3`|`903313117552-1su6p1b72cjfrr340qv2uokt3de6far9.apps.googleusercontent.com`|
 |Android 17 이상(양자 내성)|`25:83:74:CB:79:2E:B1:B7:81:0A:51:33:F4:AB:2E:1A:E4:2C:51:53`|`903313117552-1rrdel5tsnjv5a658a4iik5bv7r142q7.apps.googleusercontent.com`|
 
-동의 화면은 2026-12-30 현재 "테스트 중"이다. 등록한 테스트 사용자만 로그인할 수 있으므로 공개 전에 브랜딩의 홈페이지·개인정보처리방침 링크를 채우고 게시한다.
+동의 화면은 2026-12-30에 "프로덕션 단계"로 게시했다. 홈페이지와 개인정보처리방침 링크는 모두 `https://david0305mc.github.io/smart-gichul-privacy/`이다. 로고나 민감한 권한을 추가하면 Google 심사가 필요해진다.
 
 `mobile/lib/google_account.dart`가 Web ID를 `serverClientId`로 전달한다. Android ID를 `clientId`에 대신 넣지 않는다. Firebase나 `google-services.json`을 추가하지 않는다. 이 인증서로 서명한 Android 앱이 필요하며, 다른 디버그/Play 배포 인증서는 해당 패키지·SHA-1 조합을 별도 등록해야 한다. 이 작업에서 APK를 빌드하거나 검사하지 않았다.
 
