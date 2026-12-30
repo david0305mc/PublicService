@@ -16,6 +16,20 @@ void main() {
     }
   });
 
+  test('Basic history uses four choices and its own paper', () async {
+    final guides = await loadExamGuides();
+    final basic = guides.where((g) => g['subject'] == '한국사 기본');
+    expect(basic, isNotEmpty);
+    for (final guide in basic) {
+      final items = guide['items'] as List;
+      expect(items.length, 50);
+      expect(items.every((q) => q['notes'].length == 4), isTrue);
+      final first = guide['exam'].contains('제77회');
+      expect(guide['links'].first['url'], endsWith(first ? '/5274' : '/5279'));
+      expect(items.first['answer'], first ? 3 : 4);
+    }
+  });
+
   test('Hann guides keep five choices and distinct paper links', () async {
     final guides = await loadExamGuides();
     for (final entry in {77: '5275', 78: '5277', 79: '5280'}.entries) {
