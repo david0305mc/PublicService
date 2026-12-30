@@ -4,6 +4,18 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('Hann 79 loads all five choices including answer five', () async {
+    final guides = await loadExamGuides();
+    final guide = guides.singleWhere(
+      (g) => g['agency'] == '국사편찬위원회' && g['exam'].contains('제79회'),
+    );
+    final items = guide['items'] as List;
+    expect(items.length, 50);
+    expect(items.every((q) => q['notes'].length == 5), isTrue);
+    expect(guideAnswerLabel(items[8]['answer']), '공식 정답 5번');
+    expect(guide['links'].first['url'], endsWith('/5280'));
+  });
+
   test(
     'shared navigation items use local numbering without altering the source',
     () async {
