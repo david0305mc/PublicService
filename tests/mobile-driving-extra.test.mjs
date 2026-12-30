@@ -11,6 +11,13 @@ test('Driving supplement preserves keys and isolates pending records', async () 
   const numbers = new Set(items.map(q => q.number));
   assert.equal(numbers.size, items.length);
   assert.equal(reviews.length, 35);
+  assert.equal(items.filter(q => q.scene).length, 35);
+  assert.equal(new Set(reviews.map(v => v.sha256)).size, 35);
+  for (const n of [970,972,984,985,986,994,997,1000]) {
+    const v = reviews[n-966];
+    assert.ok(v.reviewWindow && !v.hold);
+    assert.equal(items.find(q => q.number === n).sourceNote, v.sourceNote);
+  }
   assert.equal(new Set(reviews.map(v => v.url)).size, 35);
   for (const [n, page, count, key, mode] of source.rows) {
     const video = n >= 966 && n <= 1000;

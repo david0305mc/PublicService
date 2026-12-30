@@ -65,12 +65,25 @@ void main() {
         .cast<ExamGuideData>()
         .where((q) => q['scene'] != null)
         .toList();
-    expect(items.first['number'], 966);
+    expect(items.map((q) => q['number']), List.generate(35, (i) => 966 + i));
     await t.pumpWidget(
-      MaterialApp(home: DrivingQuestion(items: items, start: 0)),
+      MaterialApp(
+        home: DrivingQuestion(items: items, start: 994 - 966),
+      ),
     );
     expect(find.text('영상 상황 설명'), findsOneWidget);
     expect(find.text('공식 원본 동영상 보기'), findsOneWidget);
     expect(find.text('공식 해설'), findsNothing);
+    expect(find.text('원문 확인 안내'), findsNothing);
+    final choice = find.textContaining('3. 경운기');
+    await t.ensureVisible(choice);
+    await t.tap(choice);
+    await t.pump();
+    await t.ensureVisible(find.text('정답 제출'));
+    await t.tap(find.text('정답 제출'));
+    await t.pump();
+    expect(find.text('원문 확인 안내'), findsOneWidget);
+    await t.scrollUntilVisible(find.text('공식 해설'), 180);
+    expect(find.text('공식 해설'), findsOneWidget);
   });
 }

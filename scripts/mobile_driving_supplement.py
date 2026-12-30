@@ -76,6 +76,8 @@ def practice(rows):
                     or any(len(option) > 12 and option in scene for option in q['options'])):
                 raise ValueError(f'{n}: scene review required')
             q = dict(q, scene=scene, url=v['url'])
+            if v.get('sourceNote'):
+                q['sourceNote'] = v['sourceNote']
         if signature in seen:
             raise ValueError(f'{n}: duplicate question')
         seen.add(signature)

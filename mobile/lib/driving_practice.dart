@@ -165,6 +165,11 @@ class _DrivingQuestionState extends State<DrivingQuestion> {
             ),
             if (points != null) Text('${correct ? points : 0} / $points점'),
             const SizedBox(height: 12),
+            if (q['sourceNote'] != null) ...[
+              Text('원문 확인 안내', style: title),
+              Text(q['sourceNote']),
+              const SizedBox(height: 12),
+            ],
             Text('공식 해설', style: title),
             Text(
               q['explanation'] == '' ? '원본 해설란이 비어 있습니다.' : q['explanation'],
