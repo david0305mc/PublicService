@@ -26,6 +26,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final c = await StudyController.load(MemoryStorage(), bank);
+      await c.skipExamIntro();
       final before = c.export();
       final opened = <Uri>[];
       final updates = AppUpdateController(
@@ -64,6 +65,7 @@ void main() {
       final updates = AppUpdateController(gateway: gateway, now: () => now);
       addTearDown(updates.dispose);
       final c = await StudyController.load(MemoryStorage(), bank);
+      await c.skipExamIntro();
       final q = bank.byId['official-2024-national-mechanics-01']!;
       await c.start([q]);
       await c.star(q.id);

@@ -22,6 +22,7 @@ import 'support_purchase.dart';
 import 'support_page.dart';
 import 'privacy_links.dart';
 import 'app_update.dart';
+part 'exam_picker.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
@@ -246,12 +247,19 @@ class _LoginGateState extends State<LoginGate> {
     return ListenableBuilder(
       listenable: Listenable.merge([widget.controller, ?session]),
       builder: (context, _) =>
-          widget.controller.guestEntryAccepted || (session?.signedIn ?? false)
-          ? Home(controller: widget.controller)
-          : LoginScreen(
+          !widget.controller.guestEntryAccepted && !(session?.signedIn ?? false)
+          ? LoginScreen(
               controller: widget.controller,
               onGuest: widget.controller.continueAsGuest,
-            ),
+            )
+          : widget.controller.needsExamIntro
+          ? ExamPicker(
+              controller: widget.controller,
+              onPicked: (exam) =>
+                  widget.controller.configureExam(exam.trackId, exam.sources),
+              onSkip: widget.controller.skipExamIntro,
+            )
+          : Home(controller: widget.controller),
     );
   }
 }

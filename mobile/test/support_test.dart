@@ -235,6 +235,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final controller = await StudyController.load(MemoryStorage(), bank);
+    await controller.skipExamIntro();
     final appStore = FakeSupportStore();
     addTearDown(appStore.updates.close);
     await tester.pumpWidget(

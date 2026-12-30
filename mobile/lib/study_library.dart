@@ -32,6 +32,17 @@ List<String> examSourcesOf(Map<String, dynamic> track) =>
     ? [track['source'] as String]
     : const ['national', 'local'];
 
+/// Realtor stages read better after the exam name.
+String examTitleOf(Map<String, dynamic> track) =>
+    track['programId'] == 'realtor'
+    ? '${track['name']} ${track['grade']}'
+    : '${track['grade']} ${track['name']}';
+
+Set<String> examSubjectsOf(Map<String, dynamic> track) => {
+  ...(track['subjectIds'] as List).cast<String>(),
+  if (track['grade'] == '9급') 'history',
+};
+
 /// Reads saved recent exams, dropping only the entries that are malformed.
 List<ExamSelection> _savedRecentExams(Object? raw) => [
   if (raw is List)
@@ -124,11 +135,34 @@ extension LibraryStudy on StudyController {
 
   String get examTitle => !examConfigured || examTrack == null
       ? '내 시험 설정'
-      : '${examTrack!['grade']} ${examTrack!['name']}';
-  Set<String> get examSubjects => {
-    ...((examTrack?['subjectIds'] as List?) ?? []).cast<String>(),
-    if (examTrack?['grade'] == '9급') 'history',
-  };
+      : examTitleOf(examTrack!);
+  Set<String> get examSubjects =>
+      examTrack == null ? const {} : examSubjectsOf(examTrack!);
+
+  /// First launch, or an earlier version's user who never chose an exam.
+  bool get needsExamIntro =>
+      !examConfigured &&
+      bank.tracks.isNotEmpty &&
+      state['settings']['mobileExamIntroSeen'] != true;
+  Future<void> skipExamIntro() => change((s) {
+    s['settings']['mobileExamIntroSeen'] = true;
+    s['edits']['setting:mobileExamIntroSeen'] =
+        DateTime.now().millisecondsSinceEpoch;
+  });
+
+  List<StudyPaper> papersFor(Map<String, dynamic> track, List<String> sources) {
+    final subjects = examSubjectsOf(track);
+    return bank.papers
+        .where(
+          (p) => subjects.contains(p.subject) && sources.contains(p.source),
+        )
+        .toList();
+  }
+
+  Set<String> missingSubjects(Map<String, dynamic> track) =>
+      examSubjectsOf(track).difference(
+        papersFor(track, examSourcesOf(track)).map((p) => p.subject).toSet(),
+      );
   bool matchesMyExam(Question q) {
     if (!examConfigured || examTrack == null) return true;
     final track = examTrack!;
