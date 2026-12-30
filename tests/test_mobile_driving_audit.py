@@ -51,6 +51,21 @@ class DrivingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(source, documents)
 
+    def test_single_choice_review_boundary(self):
+        entries = json.loads(OUTPUT.read_text())['rows']
+        expected = {n: (page, int(key)) for n, page, _, key, mode in entries
+                    if mode == 'one' and not 681 <= n <= 1000}
+        published = [item['number'] for p in (ROOT / 'mobile/content/driving').glob('*.json')
+                     for item in json.loads(p.read_text())['items']]
+        report = OUTPUT.with_name('driving-ko-single-holds.md').read_text()
+        rows = re.findall(r'^\| (\d+) \| (\d+) \| ([①②③④]) \|', report, re.M)
+        held = {int(n): (int(page), '①②③④'.index(mark)+1) for n, page, mark in rows}
+        self.assertEqual(len(held), len(rows))
+        self.assertEqual(len(published), len(set(published)))
+        self.assertEqual(held, {n: expected[n] for n in expected.keys() - set(published)})
+        self.assertEqual(len(expected), len(published) + len(rows))
+        self.assertIn(f'{len(expected)}문항 중 {len(published)}문항을 수록', report)
+
     def test_reject_malformed(self):
         example = '1. 예시\n① 가 ② 나 ③ 다 ④ 라\n■ 정답：3\n'
         for old, new in [('①', '②'), ('3', '5'), ('3', '2, 3'),
