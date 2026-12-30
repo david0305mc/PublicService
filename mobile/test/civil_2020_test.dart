@@ -10,7 +10,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   test(
     '2020 national and local papers restore eighty independent answers',

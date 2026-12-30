@@ -161,7 +161,7 @@ extension TimedStudy on StudyController {
       'startedAt': at,
       'updatedAt': at,
     };
-  });
+  }, needs: paper.questions);
 
   Future<void> chooseMockAnswer(int? selected, {DateTime? now}) async {
     final time = now ?? DateTime.now();

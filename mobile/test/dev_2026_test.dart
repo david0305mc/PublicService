@@ -10,7 +10,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   for (final (year, track) in [
     for (final y in [2026, 2025, 2024, 2023]) (y, 'computer-9'),

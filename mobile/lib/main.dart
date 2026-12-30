@@ -24,6 +24,7 @@ import 'privacy_links.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
+part 'question_text.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -258,6 +259,7 @@ class _HomeState extends State<Home> {
   String query = '';
   String questionQuery = '';
   final librarySearch = TextEditingController();
+  late final textSearch = _TextSearch(c.bank);
   bool includeSamples = false;
   bool starsOnly = false;
   String reviewFilter = 'due';
@@ -280,16 +282,17 @@ class _HomeState extends State<Home> {
   @override
   void dispose() {
     librarySearch.dispose();
+    textSearch.dispose();
     super.dispose();
   }
 
   Future<void> perform(Future<void> Function() action) async {
     try {
       await action();
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('저장하지 못했습니다. 다시 시도해 주세요.')),
+          SnackBar(content: Text(_failure(error, '저장하지 못했습니다. 다시 시도해 주세요.'))),
         );
       }
     }
@@ -343,19 +346,32 @@ class _HomeState extends State<Home> {
     });
   }
 
+  Iterable<Question> get candidates => c.bank.questions.where(
+    (q) =>
+        (subject == null || q.subject == subject) &&
+        (year == null || q.year == year) &&
+        (exam == null || q.data['examType'] == exam) &&
+        (includeSamples || q.official) &&
+        (!starsOnly || c.bookmarks.contains(q.id)),
+  );
+  // Reading every exam's text would undo the split, so a full-text search
+  // needs a subject, an exam, bookmarks or my exam to narrow it.
+  bool get textScopeChosen => subject != null || exam != null || starsOnly;
+  void searchText() => textSearch.search(
+    questionQuery.toLowerCase(),
+    textScopeChosen
+        ? candidates.toList()
+        : c.examConfigured
+        ? candidates.where(c.matchesMyExam).toList()
+        : const [],
+  );
   List<Question> get filtered =>
-      c.bank.questions
+      candidates
           .where(
             (q) =>
-                (subject == null || q.subject == subject) &&
-                (year == null || q.year == year) &&
-                (exam == null || q.data['examType'] == exam) &&
-                (includeSamples || q.official) &&
-                (!starsOnly || c.bookmarks.contains(q.id)) &&
-                (questionQuery.isEmpty ||
-                    '${q.data['text'] ?? q.prompt} ${q.data['unit']}'
-                        .toLowerCase()
-                        .contains(questionQuery.toLowerCase())),
+                questionQuery.isEmpty ||
+                q.matchesIndex(questionQuery.toLowerCase()) ||
+                textSearch.matches.contains(q.id),
           )
           .toList()
         ..sort(
@@ -509,7 +525,11 @@ class _HomeState extends State<Home> {
     child: Padding(padding: const EdgeInsets.all(20), child: child),
   );
   Widget practice({StateSetter? update}) {
-    final refresh = update ?? setState;
+    void refresh(VoidCallback action) {
+      (update ?? setState)(action);
+      searchText();
+    }
+
     final pool = filtered;
     final years =
         c.bank.questions.map((q) => q.year).where((y) => y > 0).toSet().toList()
@@ -580,6 +600,30 @@ class _HomeState extends State<Home> {
           ),
           onChanged: (v) => refresh(() => questionQuery = v),
         ),
+        if (questionQuery.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: textSearch.failed
+                ? Row(
+                    children: [
+                      const Expanded(child: Text('지문을 찾는 중 자료를 열지 못했습니다.')),
+                      TextButton(
+                        onPressed: searchText,
+                        child: const Text('다시 시도'),
+                      ),
+                    ],
+                  )
+                : Text(
+                    textSearch.searching
+                        ? '지문 전체에서 찾는 중…'
+                        : textScopeChosen
+                        ? '고른 범위의 지문 전체에서 찾았어요.'
+                        : c.examConfigured
+                        ? '지문 전체는 내 시험(${c.examTitle})에서만 찾았어요. 다른 시험은 과목이나 시행처를 골라 주세요.'
+                        : '단원과 지문 앞부분에서 찾았어요. 과목이나 시행처를 고르면 지문 전체에서 찾습니다.',
+                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                  ),
+          ),
         Wrap(
           spacing: 8,
           children: [
@@ -617,7 +661,7 @@ class _HomeState extends State<Home> {
   Widget questionTile(Question q) => Card(
     child: ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      title: Text(q.prompt, maxLines: 2, overflow: TextOverflow.ellipsis),
+      title: Text(q.preview, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: 6),
         child: Text(
@@ -1257,14 +1301,26 @@ class PaperHtml extends StatelessWidget {
   );
 }
 
-class Reader extends StatefulWidget {
+class Reader extends StatelessWidget {
   const Reader({super.key, required this.controller});
   final StudyController controller;
   @override
-  State<Reader> createState() => _ReaderState();
+  Widget build(BuildContext context) => _QuestionTextGate(
+    bank: controller.bank,
+    questions: controller.canResume ? controller.sessionQuestions : const [],
+    title: '문제 풀이',
+    builder: (_) => _ReaderView(controller: controller),
+  );
 }
 
-class _ReaderState extends State<Reader> with WidgetsBindingObserver {
+class _ReaderView extends StatefulWidget {
+  const _ReaderView({required this.controller});
+  final StudyController controller;
+  @override
+  State<_ReaderView> createState() => _ReaderViewState();
+}
+
+class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
   StudyController get c => widget.controller;
   int? selected;
   String confidence = 'sure';
@@ -1361,10 +1417,12 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
   Future<void> perform(Future<void> Function() action) async {
     try {
       await action();
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('처리하지 못했습니다. 기록을 확인한 뒤 다시 시도해 주세요.')),
+          SnackBar(
+            content: Text(_failure(error, '처리하지 못했습니다. 기록을 확인한 뒤 다시 시도해 주세요.')),
+          ),
         );
       }
     }

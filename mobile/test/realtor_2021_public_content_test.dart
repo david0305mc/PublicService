@@ -9,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
 
   test('2021 complete first session restores eighty answers and grades every accepted broker key combination', () async {

@@ -9,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   test('2023 realty accepts every official questions15 and27 choice and restores forty practice answers', () async {
     for (final accepted in [0, 1, 2, 3, 4]) {

@@ -9,7 +9,7 @@ void main() {
   test(
     'first stage five-choice papers restore fifth answer and bookmark',
     () async {
-      final bank = await QuestionBank.load();
+      final bank = await QuestionBank.loadAll();
       final controller = await StudyController.load(MemoryStorage(), bank);
       await controller.configureExam('psat7', ['psat7']);
       final papers = controller.myPapers;
@@ -84,7 +84,7 @@ void main() {
   test(
     'regional talent restores only selected papers and keeps prior progress',
     () async {
-      final bank = await QuestionBank.load();
+      final bank = await QuestionBank.loadAll();
       final controller = await StudyController.load(MemoryStorage(), bank);
       await controller.configureExam('regional9', ['regional9']);
       final papers = controller.myPapers;

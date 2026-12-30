@@ -9,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   test('2024 final session saves submits and restores forty answers while broker33 stays withheld', () async {
     final storage = MemoryStorage();

@@ -8,7 +8,7 @@ import 'study_test.dart' show MemoryStorage;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
-  setUpAll(() async => bank = await QuestionBank.load());
+  setUpAll(() async => bank = await QuestionBank.loadAll());
 
   test('separate only standalone choices across the entire bank', () {
     for (final q in bank.questions) {

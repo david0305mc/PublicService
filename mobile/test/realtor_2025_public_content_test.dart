@@ -9,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   test('2025 complete second stage session restores eighty answers and preserves subject checkpoints', () async {
     final exam = buildTimedExams(bank).singleWhere(

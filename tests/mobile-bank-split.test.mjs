@@ -87,11 +87,18 @@ test('damaged split files are detected', () => {
 
 test('every question field the Flutter app reads is carried by the split files', async () => {
   const directory = new URL('../mobile/lib/', import.meta.url), used = new Set();
+  let checked = false;
   for (const file of (await readdir(directory)).filter(f => f.endsWith('.dart'))) {
     const code = await readFile(new URL(file, directory), 'utf8');
-    for (const [, field] of code.matchAll(/\bdata\['(\w+)'\]/g)) used.add(field);
+    for (const [, field] of code.matchAll(/\b(?:data\[|_text\()'(\w+)'[\])]/g)) used.add(field);
+    // The app must drop exactly the fields that a pack can restore.
+    const dropped = code.match(/_textFields = \[([^\]]+)\]/);
+    if (dropped) {
+      assert.deepEqual([...dropped[1].matchAll(/'(\w+)'/g)].map(m => m[1]).sort(), [...BODY_FIELDS].sort());
+      checked = true;
+    }
   }
-  assert.ok(used.has('bodyHtml'));
+  assert.ok(checked && used.has('bodyHtml') && used.has('examType'));
   const carried = new Set([...PAPER_FIELDS, ...ROW_FIELDS, ...BODY_FIELDS, ...Object.keys(runtimeQuestion(question('a')))]);
   assert.deepEqual([...used].filter(field => !carried.has(field)), []);
 });

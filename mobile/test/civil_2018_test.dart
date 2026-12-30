@@ -10,7 +10,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   test('2018 national and local papers restore 79 answers and skip the voided item', () async {
     final c = await StudyController.load(MemoryStorage(), bank);

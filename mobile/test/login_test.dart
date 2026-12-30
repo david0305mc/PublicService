@@ -12,7 +12,7 @@ import 'google_fake.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
-  setUpAll(() async => bank = await QuestionBank.load());
+  setUpAll(() async => bank = await QuestionBank.loadAll());
 
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
     testWidgets(

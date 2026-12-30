@@ -14,7 +14,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
     if (const bool.fromEnvironment('CAPTURE_LIBRARY')) {
       for (final entry in {
         'Roboto': '/System/Library/Fonts/AppleSDGothicNeo.ttc',

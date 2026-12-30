@@ -7,7 +7,7 @@ import 'unsplit_bank.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('2020 broker restores both accepted question8 choices and separates practice years', () async {
-    final bank = await QuestionBank.load();
+    final bank = await QuestionBank.loadAll();
     for (final answer in [2, 3]) {
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
@@ -49,7 +49,7 @@ void main() {
   test(
     '2020 realty restores its own checkpoint and opens the complete timed exam',
     () async {
-      final bank = await QuestionBank.load();
+      final bank = await QuestionBank.loadAll();
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
       await c.configureExam('realtor-stage1', ['realtor-stage1']);
@@ -86,7 +86,7 @@ void main() {
     },
   );
   test('app realtor eighty questions keep fifth-choice grading and saved study across exams', () async {
-    final bank = await QuestionBank.load();
+    final bank = await QuestionBank.loadAll();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage1', ['realtor-stage1']);
@@ -120,7 +120,7 @@ void main() {
     expect(reopened.attempts.last['answer'], 4);
   });
   test('stage2 subjects preserve checkpoints, partial coverage, tables and stage1 records', () async {
-    final bank = await QuestionBank.load();
+    final bank = await QuestionBank.loadAll();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
@@ -225,7 +225,7 @@ void main() {
     );
   });
   test('2018 complete subjects preserve separate checkpoints and unlock the eighty question timed exam', () async {
-    final bank = await QuestionBank.load();
+    final bank = await QuestionBank.loadAll();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage1', ['realtor-stage1']);
@@ -261,7 +261,7 @@ void main() {
     expect(reopened.attempts, hasLength(2));
   });
   test('2019 realty saves distinct checkpoints, keeps table cells and opens the complete timed exam', () async {
-    final bank = await QuestionBank.load();
+    final bank = await QuestionBank.loadAll();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage1', ['realtor-stage1']);
@@ -309,7 +309,7 @@ void main() {
     expect(reopened.attempts, hasLength(2));
   });
   test('2019 complete subjects keep practice checkpoints separate and unlock the timed exam', () async {
-    final bank = await QuestionBank.load();
+    final bank = await QuestionBank.loadAll();
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);

@@ -21,11 +21,45 @@ class Question {
   final Map<String, dynamic> data;
   String get id => data['id'] as String;
   String get subject => data['subjectId'] as String;
-  String get prompt => data['prompt'] as String;
-  String get body => data['bodyHtml'] as String;
+  // Long text comes from the question's pack and can be dropped again. Reading
+  // it too early is a missing load, so fail instead of showing an empty page.
+  static const _textFields = [
+    'bodyHtml',
+    'optionsHtml',
+    'solutionHtml',
+    'explanation',
+    'choiceNotes',
+    'review',
+    'prompt',
+    'text',
+  ];
+  bool get hasText => data.containsKey('bodyHtml');
+  dynamic _text(String field) =>
+      hasText ? data[field] : throw StateError('문항 본문을 아직 읽지 않았습니다: $id');
+  void _dropText() {
+    _textFields.forEach(data.remove);
+    _view = null;
+  }
+
+  String get prompt => _text('prompt') as String;
+  String get body => _text('bodyHtml') as String;
+  String get explanation => _text('explanation') as String? ?? '해설 준비 중';
+  String get solutionHtml => _text('solutionHtml') as String? ?? '';
+  List<dynamic> get choiceNotes => _text('choiceNotes') as List? ?? const [];
+  Object? get review => _text('review');
+  // Always available, for lists. The generator cuts it at 80 characters.
+  String get preview {
+    final text = data['preview'] as String? ?? prompt;
+    return text.runes.length < 80 ? text : '$text…';
+  }
+
+  bool matchesIndex(String query) =>
+      '$preview ${data['unit']}'.toLowerCase().contains(query);
   // Keep the original transcript intact. Only split the standalone answer
   // list. The indexed options can be abbreviated or lack passage underlines.
-  late final presentation = _presentation();
+  ({String stem, List<String> choices})? _view;
+  ({String stem, List<String> choices}) get presentation =>
+      _view ??= _presentation();
   ({String stem, List<String> choices}) _presentation() {
     if (data['answerLabelsOnly'] != true) return (stem: body, choices: options);
     const marker = '<ol class="paper-choices">';
@@ -48,7 +82,7 @@ class Question {
 
   int get year => (data['year'] as int?) ?? 0;
   int get revision => (data['gradingRevision'] as int?) ?? 1;
-  List<String> get options => (data['optionsHtml'] as List).cast<String>();
+  List<String> get options => (_text('optionsHtml') as List).cast<String>();
   List<int> get key => data['voided'] == true || data['answer'] == null
       ? []
       : ((data['acceptedAnswers'] as List?)?.cast<int>() ??
@@ -65,6 +99,14 @@ class Question {
       : '스마트 기출 자체 예제';
 }
 
+/// A question pack could not be read. No study record has been changed.
+class QuestionTextException implements Exception {
+  const QuestionTextException(this.path);
+  final String path;
+  @override
+  String toString() => '문항 본문을 읽지 못했습니다: $path';
+}
+
 class QuestionBank {
   QuestionBank(
     this.version,
@@ -72,12 +114,16 @@ class QuestionBank {
     this.questions, {
     this.tracks = const [],
     this.examRules = const {},
+    this._assets,
+    this._maxPacks,
   });
   final String version;
   final List<Map<String, dynamic>> subjects;
   final List<Question> questions;
   final List<Map<String, dynamic>> tracks;
   final Map<String, dynamic> examRules;
+  final AssetBundle? _assets;
+  final int? _maxPacks;
   late final List<StudyPaper> papers = buildStudyPapers(this);
   late final paperById = {for (final paper in papers) paper.id: paper};
   late final paperForQuestion = {
@@ -88,43 +134,153 @@ class QuestionBank {
   String subjectName(String id) =>
       subjects.firstWhere((s) => s['id'] == id)['name'] as String;
 
-  // The index lists every question; its text lives in one pack per exam and
-  // subject. All packs are still read at startup (mobile/BANK_SPLIT_DESIGN.md).
-  static Future<QuestionBank> load({AssetBundle? bundle}) async {
+  // The index lists every question with its key and preview. Question text lives
+  // in one pack per exam and subject, read on demand (mobile/BANK_SPLIT_DESIGN.md).
+  static Future<QuestionBank> load({
+    AssetBundle? bundle,
+    int? maxPacks = 8,
+  }) async {
     final assets = bundle ?? rootBundle;
     final index = await _readBankFile(assets, 'index.json');
-    if (index['schemaVersion'] != 2) {
+    if (index['schemaVersion'] != _schema) {
       throw const FormatException('지원하지 않는 문제 자료입니다.');
     }
-    final bank = QuestionBank(
+    return QuestionBank(
       index['contentVersion'] as String,
       (index['subjects'] as List).cast<Map<String, dynamic>>(),
       _indexQuestions(index),
       tracks: ((index['tracks'] as List?) ?? []).cast<Map<String, dynamic>>(),
       examRules: (index['examRules'] as Map?)?.cast<String, dynamic>() ?? {},
+      assets: assets,
+      maxPacks: maxPacks,
     );
+  }
+
+  /// Reads every pack and keeps it. For content tests, not for the app.
+  static Future<QuestionBank> loadAll({AssetBundle? bundle}) async {
+    final bank = await load(bundle: bundle, maxPacks: null);
+    await bank.ensureLoaded(bank.questions);
+    return bank;
+  }
+
+  static const _schema = 2;
+  late final Map<String, List<Question>> _byPack = () {
     final packs = <String, List<Question>>{};
-    for (final q in bank.questions) {
+    for (final q in questions) {
       (packs[q.packPath] ??= []).add(q);
     }
-    for (final entry in packs.entries) {
-      final pack = await _readBankFile(assets, entry.key);
-      final bodies = pack['questions'];
-      if (pack['schemaVersion'] != index['schemaVersion'] ||
-          pack['contentVersion'] != bank.version ||
-          bodies is! Map<String, dynamic> ||
-          bodies.length != entry.value.length) {
-        throw FormatException('목록과 본문 자료가 다릅니다: ${entry.key}');
+    return packs;
+  }();
+  // Least recently used first.
+  final _loaded = <String>{};
+  final _loading = <String, Future<void>>{};
+  final _pins = <String, int>{};
+
+  /// Keeps the text of [questions] in memory until [release]. Load it with
+  /// [ensureLoaded]; holding alone does not read anything.
+  void hold(Iterable<Question> questions) {
+    for (final path in {for (final q in questions) q.packPath}) {
+      _pins[path] = (_pins[path] ?? 0) + 1;
+    }
+  }
+
+  void release(Iterable<Question> questions) {
+    for (final path in {for (final q in questions) q.packPath}) {
+      final left = (_pins[path] ?? 0) - 1;
+      left > 0 ? _pins[path] = left : _pins.remove(path);
+    }
+    _trim();
+  }
+
+  /// Reads the packs [questions] still need. Throws [QuestionTextException].
+  Future<void> ensureLoaded(Iterable<Question> questions) async {
+    final wanted = questions.toList();
+    final missing = <String>{};
+    for (final path in {for (final q in wanted) q.packPath}) {
+      if (_loaded.remove(path)) _loaded.add(path);
+    }
+    for (final q in wanted) {
+      if (!q.hasText) missing.add(q.packPath);
+    }
+    if (missing.isEmpty) return;
+    hold(wanted);
+    try {
+      await Future.wait([
+        for (final path in missing)
+          _loading[path] ??= _loadPack(path).whenComplete(() {
+            // Do not return the removed future; it would wait for itself.
+            _loading.remove(path);
+          }),
+      ]);
+    } finally {
+      release(wanted);
+    }
+  }
+
+  Future<void> _loadPack(String path) async {
+    final bodies = await _readPack(path);
+    for (final q in _byPack[path]!) {
+      q.data.addAll(bodies[q.id]!);
+    }
+    _loaded.add(path);
+    _trim();
+  }
+
+  Future<Map<String, Map<String, dynamic>>> _readPack(String path) async {
+    try {
+      final pack = await _readBankFile(_assets!, path);
+      final bodies = (pack['questions'] as Map)
+          .cast<String, Map<String, dynamic>>();
+      final expected = _byPack[path]!;
+      if (pack['schemaVersion'] != _schema ||
+          pack['contentVersion'] != version ||
+          bodies.length != expected.length ||
+          expected.any((q) => bodies[q.id]?['bodyHtml'] is! String)) {
+        throw const FormatException('목록과 본문 자료가 다릅니다.');
       }
-      for (final q in entry.value) {
-        final body = bodies[q.id];
-        if (body is! Map<String, dynamic>) {
-          throw FormatException('문항 본문이 없습니다: ${q.id}');
-        }
-        q.data.addAll(body);
+      return bodies;
+    } catch (_) {
+      throw QuestionTextException(path);
+    }
+  }
+
+  void _trim() {
+    final limit = _maxPacks;
+    if (limit == null) return;
+    for (final path in _loaded.toList()) {
+      if (_loaded.length <= limit) return;
+      if (_pins.containsKey(path)) continue;
+      _loaded.remove(path);
+      for (final q in _byPack[path]!) {
+        q._dropText();
       }
     }
-    return bank;
+  }
+
+  /// IDs of [questions] whose full text contains [query] (lower case). Packs are
+  /// read one at a time and not kept. Returns null once [cancelled] is true.
+  Future<Set<String>?> searchText(
+    String query,
+    Iterable<Question> questions, {
+    required bool Function() cancelled,
+  }) async {
+    final scope = <String, List<Question>>{};
+    for (final q in questions) {
+      (scope[q.packPath] ??= []).add(q);
+    }
+    final found = <String>{};
+    for (final entry in scope.entries) {
+      if (cancelled()) return null;
+      final bodies = entry.value.every((q) => q.hasText)
+          ? {for (final q in entry.value) q.id: q.data}
+          : await _readPack(entry.key);
+      for (final q in entry.value) {
+        final body = bodies[q.id]!;
+        final text = (body['text'] ?? body['prompt']) as String;
+        if (text.toLowerCase().contains(query)) found.add(q.id);
+      }
+    }
+    return cancelled() ? null : found;
   }
 
   static Future<Map<String, dynamic>> _readBankFile(
@@ -387,11 +543,16 @@ class StudyController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> change(void Function(Map<String, dynamic>) update) async {
+  // Text needed by the change is read first. If that fails, nothing is saved.
+  Future<void> change(
+    void Function(Map<String, dynamic>) update, {
+    Iterable<Question> needs = const [],
+  }) async {
     if (busy) throw StateError('기록을 저장하고 있습니다.');
     busy = true;
     notifyListeners();
     try {
+      await bank.ensureLoaded(needs);
       final next = jsonDecode(jsonEncode(state)) as Map<String, dynamic>;
       update(next);
       // Publish the UI state only after SQLite has committed successfully.
@@ -419,7 +580,7 @@ class StudyController extends ChangeNotifier {
       'mode': mode,
       'updatedAt': DateTime.now().millisecondsSinceEpoch,
     };
-  });
+  }, needs: questions);
   Future<void> answer(
     Question q,
     int selected,

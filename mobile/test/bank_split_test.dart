@@ -73,7 +73,7 @@ void main() {
   group('real content', () {
     late QuestionBank bank, before;
     setUpAll(() async {
-      bank = await QuestionBank.load();
+      bank = await QuestionBank.loadAll();
       // The unsplit bank, with the two derived flags computed from its sources.
       before = QuestionBank(
         unsplitBank['contentVersion'] as String,
@@ -170,7 +170,7 @@ void main() {
   });
 
   test('interleaved papers, defaults and review flags are restored', () async {
-    final bank = await QuestionBank.load(bundle: _FakeBundle(_files()));
+    final bank = await QuestionBank.loadAll(bundle: _FakeBundle(_files()));
     expect(bank.questions.map((q) => q.id), ['a1', 's1', 'a2']);
     expect(bank.questions.map((q) => q.revision), [1, 1, 3]);
     expect(bank.questions.map((q) => q.body), ['첫째', '예제', '둘째']);
@@ -194,8 +194,8 @@ void main() {
       final files = _files();
       damage(files);
       await expectLater(
-        QuestionBank.load(bundle: _FakeBundle(files)),
-        throwsFormatException,
+        QuestionBank.loadAll(bundle: _FakeBundle(files)),
+        throwsA(anyOf(isFormatException, isA<QuestionTextException>())),
       );
     }
   });

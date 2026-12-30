@@ -9,14 +9,9 @@ class _Explanation extends StatelessWidget {
     children: [
       const Text('스마트 기출 자체 해설', style: TextStyle(fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
-      Text(
-        q.data['explanation'] as String? ?? '해설 준비 중',
-        style: const TextStyle(fontSize: 16, height: 1.7),
-      ),
-      if ((q.data['solutionHtml'] as String? ?? '').isNotEmpty)
-        PaperHtml(q.data['solutionHtml'] as String),
-      for (final entry
-          in ((q.data['choiceNotes'] as List?) ?? []).asMap().entries)
+      Text(q.explanation, style: const TextStyle(fontSize: 16, height: 1.7)),
+      if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
+      for (final entry in q.choiceNotes.asMap().entries)
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Text(
@@ -24,11 +19,11 @@ class _Explanation extends StatelessWidget {
             style: const TextStyle(height: 1.6),
           ),
         ),
-      if (q.data['review'] != null)
+      if (q.review != null)
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(
-            '법령 검토 메모: ${q.data['review']}\n이 학습은 출제 당시 공식 정답 기준입니다.',
+            '법령 검토 메모: ${q.review}\n이 학습은 출제 당시 공식 정답 기준입니다.',
             style: const TextStyle(fontSize: 12),
           ),
         ),

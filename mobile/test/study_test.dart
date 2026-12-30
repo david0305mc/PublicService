@@ -58,7 +58,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late QuestionBank bank;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
   });
   test('bundled questions retain full source, options and scoring keys', () {
     expect(bank.questions.length, greaterThan(3800));

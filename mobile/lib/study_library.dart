@@ -267,7 +267,7 @@ extension LibraryStudy on StudyController {
       'updatedAt': DateTime.now().millisecondsSinceEpoch,
     };
     archivePaperSession(s);
-  });
+  }, needs: paper.questions);
   Future<void> markBackupCreated({DateTime? now}) async {
     final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
     await storage.writeLastBackupAt(at);

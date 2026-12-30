@@ -110,12 +110,15 @@ class MockLobby extends StatelessWidget {
                                       ),
                                     );
                                   }
-                                } catch (_) {
+                                } catch (error) {
                                   if (context.mounted) {
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
+                                      SnackBar(
                                         content: Text(
-                                          '시작하지 못했습니다. 저장 상태를 확인해 주세요.',
+                                          _failure(
+                                            error,
+                                            '시작하지 못했습니다. 저장 상태를 확인해 주세요.',
+                                          ),
                                         ),
                                       ),
                                     );
@@ -180,14 +183,31 @@ class MockLobby extends StatelessWidget {
   );
 }
 
-class TimedExamScreen extends StatefulWidget {
+class TimedExamScreen extends StatelessWidget {
   const TimedExamScreen({super.key, required this.controller});
   final StudyController controller;
   @override
-  State<TimedExamScreen> createState() => _TimedExamScreenState();
+  Widget build(BuildContext context) => _QuestionTextGate(
+    bank: controller.bank,
+    questions: controller.validMock
+        ? [
+            for (final id in controller.activeMock!['ids'])
+              controller.bank.byId[id]!,
+          ]
+        : const [],
+    title: '모의고사',
+    builder: (_) => _TimedExamView(controller: controller),
+  );
 }
 
-class _TimedExamScreenState extends State<TimedExamScreen>
+class _TimedExamView extends StatefulWidget {
+  const _TimedExamView({required this.controller});
+  final StudyController controller;
+  @override
+  State<_TimedExamView> createState() => _TimedExamViewState();
+}
+
+class _TimedExamViewState extends State<_TimedExamView>
     with WidgetsBindingObserver {
   StudyController get c => widget.controller;
   Timer? timer;
@@ -496,7 +516,16 @@ class MockResultScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => _QuestionTextGate(
+    bank: controller.bank,
+    questions: [
+      for (final id in result['ids'] as List) ?controller.bank.byId[id],
+    ],
+    title: '모의고사 결과',
+    builder: results,
+  );
+
+  Widget results(BuildContext context) {
     final c = controller;
     final hann = result['profile'] == 'hann-advanced';
     final score = result['score'] as num;
@@ -578,13 +607,9 @@ class MockResultScreen extends StatelessWidget {
                         correct: (row['key'] as List).cast<int>(),
                       ),
                       const Divider(),
-                      Text(q.data['explanation'] as String? ?? '해설 준비 중'),
-                      if ((q.data['solutionHtml'] as String? ?? '').isNotEmpty)
-                        PaperHtml(q.data['solutionHtml'] as String),
-                      for (final entry
-                          in ((q.data['choiceNotes'] as List?) ?? [])
-                              .asMap()
-                              .entries)
+                      Text(q.explanation),
+                      if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
+                      for (final entry in q.choiceNotes.asMap().entries)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: Text('${entry.key + 1}번 · ${entry.value}'),

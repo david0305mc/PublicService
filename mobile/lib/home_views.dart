@@ -609,7 +609,8 @@ extension _HomeLibraryViews on _HomeState {
                           ),
                       ],
                     ),
-                    if (libraryProgram == 'all' || libraryProgram == 'civil-service')
+                    if (libraryProgram == 'all' ||
+                        libraryProgram == 'civil-service')
                       Align(
                         alignment: Alignment.centerLeft,
                         child: TextButton.icon(
@@ -617,7 +618,9 @@ extension _HomeLibraryViews on _HomeState {
                           label: const Text('공식 문제지와 함께 보는 기출 해설집'),
                           onPressed: () => Navigator.push(
                             context,
-                            MaterialPageRoute<void>(builder: (_) => const ExamGuides()),
+                            MaterialPageRoute<void>(
+                              builder: (_) => const ExamGuides(),
+                            ),
                           ),
                         ),
                       ),
@@ -713,7 +716,7 @@ extension _HomeLibraryViews on _HomeState {
                             appBar: AppBar(title: const Text('문항별 검색')),
                             body: StatefulBuilder(
                               builder: (context, update) => ListenableBuilder(
-                                listenable: c,
+                                listenable: Listenable.merge([c, textSearch]),
                                 builder: (context, _) =>
                                     practice(update: update),
                               ),

@@ -10,7 +10,7 @@ void main() {
   late QuestionBank bank;
   late TimedExam paper;
   setUpAll(() async {
-    bank = await QuestionBank.load();
+    bank = await QuestionBank.loadAll();
     paper = buildTimedExams(bank)
         .firstWhere((p) => p.profile == 'realtor-stage1' && p.available);
   });
