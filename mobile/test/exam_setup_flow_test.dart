@@ -220,7 +220,7 @@ void main() {
       }
     }
     seen.add('공무원 $civil');
-    expect(seen, ['자격증 3', '공무원 ${bank.tracks.length - 3}']);
+    expect(seen, ['자격증 4', '공무원 ${bank.tracks.length - 4}']);
   });
 
   for (final entry in {
