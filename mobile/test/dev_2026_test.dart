@@ -465,6 +465,8 @@ void main() {
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
     for (var n = 1; n <= 20; n++)
+      ('regional9-korean-${n.toString().padLeft(2, '0')}', 1),
+    for (var n = 1; n <= 20; n++)
       ('regional9-english-${n.toString().padLeft(2, '0')}', 1),
     for (var n = 1; n <= 20; n++)
       ('regional9-history-${n.toString().padLeft(2, '0')}', 1),

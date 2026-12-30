@@ -95,6 +95,7 @@ void main() {
           (2026, 'english'),
           (2026, 'history'),
           (2025, 'english'),
+          (2025, 'korean'),
           (2025, 'history'),
         ]),
       );
