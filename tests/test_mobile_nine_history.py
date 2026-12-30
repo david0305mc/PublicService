@@ -637,6 +637,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('재난대비훈련', rows[16]['options'])
         self.assertEqual(rows[19]['answer'], 2)
 
+    def test_2024_machines_rotors(self):
+        rows = read('mobile/content/nine-history/national-2024-machines.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']], [12, 13])
+        self.assertIn('철심 안', rows[11]['media'][0]['alt'])
+        self.assertIn('병렬', rows[12]['media'][0]['alt'])
+        self.assertIn('V_(i)=100', rows[12]['prompt'])
+        self.assertIn('3+j4', rows[16]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

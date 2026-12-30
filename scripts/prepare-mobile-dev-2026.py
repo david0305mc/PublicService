@@ -1869,6 +1869,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {8: '직원과 프로젝트의 다대다 참여 관계와 근무 시간',
                             11: '검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간',
                             15: '왼쪽 외부 조인 기호'}.get(n)
+        if folder == 'images/national/2024/machines/':
+            paths['alt'] = {12: '회전자 바깥에 자석 네 개를 붙인 Type 1과 철심 안에 자석 네 개를 넣은 Type 2. 두 그림 모두 위쪽 d축과 왼쪽 위 q축 표시',
+                            13: '입력과 직렬인 L 뒤에 아래로 스위치 S, 오른쪽으로 다이오드 D가 연결되고 출력에는 C와 R이 병렬인 회로'}.get(n)
         if paths['wireless_2024']:
             paths['alt'] = {10: '600 MHz 송신기 방향과 30 m/s 수신기 이동 방향 사이의 각 θ',
                             18: '지연 1, 2, 4 μs에서 각각 −3, −3, −6 dB인 전력지연 프로파일'}.get(n)

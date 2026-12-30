@@ -1,0 +1,4001 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-national-machines-01",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기의 슬립",
+      "prompt": "주파수가 60 [Hz]이고 극수가 4인 유도전동기가 1,728 [rpm]으로 회전하고 있을 때, 슬립은?",
+      "options": [
+        "0.01",
+        "0.025",
+        "0.04",
+        "0.05"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "주파수가 60"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "이고 극수가 4인 유도전동기가 1,728"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "으로 "
+            },
+            {
+              "type": "text",
+              "text": "회전하고 있을 때, 슬립은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.01"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.025"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.04"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.05"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주파수가 60 [Hz]이고 극수가 4인 유도전동기가 1,728 [rpm]으로 회전하고 있을 때, 슬립은?\n①0.01\n②0.025\n③0.04\n④0.05",
+      "answer": 2,
+      "explanation": "동기속도는 120×60÷4 = 1,800 rpm이다. 동기속도와 회전자 속도의 차이 72 rpm을 동기속도로 나누면 0.04가 된다.",
+      "choiceNotes": [
+        "0.01이면 속도 차이는 18 rpm이다.",
+        "0.025이면 속도 차이는 45 rpm이다.",
+        "72÷1,800은 0.04다.",
+        "0.05이면 회전자 속도는 1,710 rpm이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-02",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류전동기 속도제어",
+      "prompt": "직류전동기의 속도제어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "전원전압의 주파수를 변경하여 속도를 제어하는 방법",
+        "전기자회로에 직렬로 저항을 연결하여 속도를 제어하는 방법",
+        "전기자에 가해지는 단자전압을 변화시켜 속도를 조정하는 방법",
+        "계자전류의 가감으로 계자자속을 변화시켜 속도를 제어하는 방법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "직류전동기의 속도제어에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전원전압의 주파수를 변경하여 속도를 제어하는 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자회로에 직렬로 저항을 연결하여 속도를 제어하는 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자에 가해지는 단자전압을 변화시켜 속도를 조정하는 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "계자전류의 가감으로 계자자속을 변화시켜 속도를 제어하는 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직류전동기의 속도제어에 대한 설명으로 옳지 않은 것은?\n①전원전압의 주파수를 변경하여 속도를 제어하는 방법\n②전기자회로에 직렬로 저항을 연결하여 속도를 제어하는 방법\n③전기자에 가해지는 단자전압을 변화시켜 속도를 조정하는 방법\n④계자전류의 가감으로 계자자속을 변화시켜 속도를 제어하는 방법",
+      "answer": 0,
+      "explanation": "직류전동기의 속도는 단자전압에서 전기자회로의 저항 강하를 뺀 값에 비례하고 계자자속에 반비례한다. 식에 포함되는 세 요소를 찾는다.",
+      "choiceNotes": [
+        "직류전원의 주파수는 이 속도식의 조정 변수가 아니다.",
+        "직렬저항을 더하면 전압강하가 변한다.",
+        "전기자 단자전압을 바꾸면 역기전력이 변한다.",
+        "계자전류를 바꾸면 극당 자속이 달라진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-03",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기발전기의 병렬운전",
+      "prompt": "동기발전기의 병렬운전 조건에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  기전력의 위상이 같을 것 ㄴ.  기전력의 크기가 같을 것 ㄷ.  발전기의 용량이 같을 것 ㄹ.  기전력의 주파수가 같을 것",
+      "options": [
+        "ㄱ, ㄷ",
+        "ㄱ, ㄴ, ㄹ",
+        "ㄴ, ㄷ, ㄹ",
+        "ㄱ, ㄴ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동기발전기의 병렬운전 조건에 대한 설명으로 옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "기전력의 위상이 같을 것"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "기전력의 크기가 같을 것"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "발전기의 용량이 같을 것"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "기전력의 주파수가 같을 것"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동기발전기의 병렬운전 조건에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  기전력의 위상이 같을 것 ㄴ.  기전력의 크기가 같을 것 ㄷ.  발전기의 용량이 같을 것 ㄹ.  기전력의 주파수가 같을 것\n①ㄱ, ㄷ\n②ㄱ, ㄴ, ㄹ\n③ㄴ, ㄷ, ㄹ\n④ㄱ, ㄴ, ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "병렬로 연결할 때에는 두 기전력의 크기, 위상, 주파수를 맞춘다. 서로 다른 용량의 발전기도 병렬로 운전할 수 있다.",
+      "choiceNotes": [
+        "위상은 맞춰야 하지만 용량의 일치는 필수 조건이 아니다.",
+        "ㄱ의 위상, ㄴ의 크기, ㄹ의 주파수가 모두 필요하다.",
+        "위상 조건이 빠지고 불필요한 용량 조건이 들어갔다.",
+        "ㄷ까지 포함하면 용량이 다른 발전기를 잘못 배제한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-04",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류기 전기자 권선",
+      "prompt": "직류기의 전기자 권선법에 대한 설명으로 옳은 것은?",
+      "options": [
+        "단중 파권은 대형기기에 주로 사용된다.",
+        "단중 중권은 고전압, 소전류에 적합하다.",
+        "단중 파권에서 전기자 병렬회로의 수는 항상 2이다.",
+        "단중 중권은 병렬회로 사이에 균압결선이 필요하지 않다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "직류기의 전기자 권선법에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단중 파권은 대형기기에 주로 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단중 중권은 고전압, 소전류에 적합하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단중 파권에서 전기자 병렬회로의 수는 항상 2이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단중 중권은 병렬회로 사이에 균압결선이 필요하지 않다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직류기의 전기자 권선법에 대한 설명으로 옳은 것은?\n①단중 파권은 대형기기에 주로 사용된다.\n②단중 중권은 고전압, 소전류에 적합하다.\n③단중 파권에서 전기자 병렬회로의 수는 항상 2이다.\n④단중 중권은 병렬회로 사이에 균압결선이 필요하지 않다.",
+      "answer": 2,
+      "explanation": "단중 파권의 병렬회로 수는 극수에 관계없이 2이고, 단중 중권에서는 극수와 같다. 병렬회로가 많으면 전류를 나눠 흘리기 유리하다.",
+      "choiceNotes": [
+        "대형 대전류 기기에는 통상 중권을 쓴다.",
+        "중권은 저전압 대전류에 적합하다.",
+        "단중 파권은 극수를 바꿔도 두 경로를 이룬다.",
+        "중권에서는 경로별 유기전압 차이로 인한 순환전류를 줄이기 위해 균압결선을 쓴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-05",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 정격전류",
+      "prompt": "정격용량이 10 [kVA]인 이상변압기(ideal transformer)의 1차측 정격전압이 5 [kV]이고 2차측 정격전압이 100 [V]일 때, 2차측의 정격전류[A]는?",
+      "options": [
+        "2",
+        "20",
+        "50",
+        "100"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정격용량이 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kVA]"
+            },
+            {
+              "type": "text",
+              "text": "인 이상변압기("
+            },
+            {
+              "type": "text",
+              "text": "ideal transformer)"
+            },
+            {
+              "type": "text",
+              "text": "의 1차측 "
+            },
+            {
+              "type": "text",
+              "text": "정격전압이 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kV]"
+            },
+            {
+              "type": "text",
+              "text": "이고 2차측 정격전압이 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 2차측의 "
+            },
+            {
+              "type": "text",
+              "text": "정격전류"
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정격용량이 10 [kVA]인 이상변압기(ideal transformer)의 1차측 정격전압이 5 [kV]이고 2차측 정격전압이 100 [V]일 때, 2차측의 정격전류[A]는?\n①2\n②20\n③50\n④100",
+      "answer": 3,
+      "explanation": "이상변압기의 2차측 피상전력은 10,000 VA다. 이를 2차측 정격전압 100 V로 나누면 100 A가 된다.",
+      "choiceNotes": [
+        "5,000 V로 나누면 1차측 전류 2 A가 나온다.",
+        "100 V에서 20 A이면 2 kVA에 그친다.",
+        "50은 1차 전압을 2차 전압으로 나눈 전압비다.",
+        "100 V와 100 A를 곱하면 정격용량과 일치한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-06",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기발전기 전기자반작용",
+      "prompt": "3상 원통형(비철극기) 동기발전기의 전기자반작용에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "전기자전류가 무부하 유기기전력보다 위상이 (π)/(2) [rad] 앞선 경우에 전기자기자력은 횡축반작용(증자작용)을 한다.",
+        "전기자전류가 무부하 유기기전력보다 위상이 (π)/(2) [rad] 뒤진 경우에 전기자기자력은 직축반작용(감자작용)을 한다.",
+        "전기자전류가 무부하 유기기전력과 동상인 경우에 전기자기자력은 주자계에 대하여 교차자화작용을 한다.",
+        "전기자전류에 의한 회전자속이 계자자속에 영향을 미치는 현상을 전기자반작용이라 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "3상 원통형(비철극기) 동기발전기의 전기자반작용에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자전류가 무부하 유기기전력보다 위상이 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{pi } over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(π)/(2)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[rad] "
+              },
+              {
+                "type": "text",
+                "text": "앞선 경우에 "
+              },
+              {
+                "type": "text",
+                "text": "전기자기자력은 횡축반작용(증자작용)을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자전류가 무부하 유기기전력보다 위상이 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{pi } over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(π)/(2)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[rad] "
+              },
+              {
+                "type": "text",
+                "text": "뒤진 경우에 "
+              },
+              {
+                "type": "text",
+                "text": "전기자기자력은 직축반작용(감자작용)을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자전류가 무부하 유기기전력과 동상인 경우에 전기자기자력은 "
+              },
+              {
+                "type": "text",
+                "text": "주자계에 대하여 교차자화작용을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자전류에 의한 회전자속이 계자자속에 영향을 미치는 현상을 "
+              },
+              {
+                "type": "text",
+                "text": "전기자반작용이라 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "3상 원통형(비철극기) 동기발전기의 전기자반작용에 대한 설명으로 옳지 않은 것은?\n①전기자전류가 무부하 유기기전력보다 위상이 (π)/(2) [rad] 앞선 경우에 전기자기자력은 횡축반작용(증자작용)을 한다.\n②전기자전류가 무부하 유기기전력보다 위상이 (π)/(2) [rad] 뒤진 경우에 전기자기자력은 직축반작용(감자작용)을 한다.\n③전기자전류가 무부하 유기기전력과 동상인 경우에 전기자기자력은 주자계에 대하여 교차자화작용을 한다.\n④전기자전류에 의한 회전자속이 계자자속에 영향을 미치는 현상을 전기자반작용이라 한다.",
+      "answer": 0,
+      "explanation": "전기자전류가 무부하 기전력보다 90° 앞서면 계자자속을 강화하는 직축반작용이 생긴다. 증자라는 설명은 맞지만 축의 명칭이 틀렸다.",
+      "choiceNotes": [
+        "진상 90°일 때 증자작용은 직축에서 일어난다.",
+        "지상 90°이면 직축방향에서 주자속을 약화한다.",
+        "동상에서는 주자계와 직각인 교차자화가 일어난다.",
+        "전기자전류의 자기장이 계자에 영향을 미치는 현상을 설명한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-07",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 유도전압",
+      "prompt": "철심의 단면적이 0.05 [m2]인 단상변압기의 1차측 전압은 1,332  [V], 주파수는 50 [Hz]이다. 철심의 최대자속밀도가 1.2 [T]일 때, 2차측에 199.8 [V]의 유도전압을 발생하려면 2차측 권선의 턴수는? (단, 철심에서 외부로의 누설 자속은 무시한다)",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철심의 단면적이 0.05"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[m"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "인 단상변압기의 1차측 전압은 1,332"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " [V], "
+            },
+            {
+              "type": "text",
+              "text": "주파수는 50"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "이다. 철심의 최대자속밀도가 1.2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[T]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 2차측에 "
+            },
+            {
+              "type": "text",
+              "text": "199.8"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "의 유도전압을 발생하려면 2차측 권선의 턴수는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "철심에서 외부로의 누설 자속은 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "15"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철심의 단면적이 0.05 [m2]인 단상변압기의 1차측 전압은 1,332  [V], 주파수는 50 [Hz]이다. 철심의 최대자속밀도가 1.2 [T]일 때, 2차측에 199.8 [V]의 유도전압을 발생하려면 2차측 권선의 턴수는? (단, 철심에서 외부로의 누설 자속은 무시한다)\n①5\n②10\n③15\n④20",
+      "answer": 2,
+      "explanation": "최대자속은 1.2×0.05 = 0.06 Wb이다. 한 턴당 유도전압은 4.44×50×0.06 = 13.32 V이므로 199.8÷13.32 = 15턴이다.",
+      "choiceNotes": [
+        "5턴이면 유도전압은 66.6 V다.",
+        "10턴이면 유도전압은 133.2 V다.",
+        "15턴에서 199.8 V가 유도된다.",
+        "20턴이면 266.4 V로 요구값을 넘는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-08",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기전동기의 V곡선",
+      "prompt": "동기전동기의 위상특성곡선(V곡선)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "역률이 1인 경우 전기자전류는 최소가 된다.",
+        "계자전류를 가감함으로써 전기자전류의 위상을 조정할 수 있다.",
+        "역률 1인 상태에서 계자전류를 증가시키면 역률은 지상으로 되고 전기자전류는 증가한다.",
+        "공급전압과 부하를 일정하게 유지하면서 계자전류를 변화시켜 전기자전류의 변화를 나타낸 곡선이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동기전동기의 위상특성곡선("
+            },
+            {
+              "type": "text",
+              "text": "V"
+            },
+            {
+              "type": "text",
+              "text": "곡선)에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "역률이 1인 경우 전기자전류는 최소가 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "계자전류를 가감함으로써 전기자전류의 위상을 조정할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "underline": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "역률 1인 상태에서 계자전류를 증가시키면 역률은 지상으로 되고 "
+              },
+              {
+                "type": "text",
+                "text": "전기자전류는 증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공급전압과 부하를 일정하게 유지하면서 계자전류를 변화시켜 "
+              },
+              {
+                "type": "text",
+                "text": "전기자전류의 변화를 나타낸 곡선이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동기전동기의 위상특성곡선(V곡선)에 대한 설명으로 옳지 않은 것은?\n①역률이 1인 경우 전기자전류는 최소가 된다.\n②계자전류를 가감함으로써 전기자전류의 위상을 조정할 수 있다.\n③역률 1인 상태에서 계자전류를 증가시키면 역률은 지상으로 되고 전기자전류는 증가한다.\n④공급전압과 부하를 일정하게 유지하면서 계자전류를 변화시켜 전기자전류의 변화를 나타낸 곡선이다.",
+      "answer": 2,
+      "explanation": "일정 부하에서 전기자전류가 가장 작은 지점은 역률 1이다. 이 지점에서 계자전류를 늘리면 과여자가 되어 진상전류가 흐른다.",
+      "choiceNotes": [
+        "같은 유효전력을 공급할 때 역률 1에서 전류가 최소다.",
+        "여자 상태를 바꾸면 무효전류 성분을 조절할 수 있다.",
+        "전류가 증가하되 위상은 진상이 된다.",
+        "공급전압과 부하를 고정하고 두 전류의 관계를 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-09",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "농형유도전동기의 설계 유형",
+      "prompt": "농형유도전동기는 심구효과를 어느 정도 이용하는지에 따라 몇 가지 유형으로 나누어진다. 대표적으로 NEMA 분류법에서는 농형유도전동기를 A, B, C, D의 4가지 설계 유형으로 나누고 있다. 각 설계 유형에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "A형은 회전자 도체 단면적이 크며, C형과 D형보다 전부하시 운전효율이 높다.",
+        "B형의 회전자 슬롯은 심구형이며, A형보다 높은 기동토크를 갖는다.",
+        "C형의 회전자 슬롯은 이중 농형이며, B형보다 높은 기동토크를 갖는다.",
+        "D형은 회전자 도체 단면적이 작으며, C형보다 높은 기동토크를 갖는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "농형유도전동기는 심구효과를 어느 정도 이용하는지에 따라 몇 가지 "
+            },
+            {
+              "type": "text",
+              "text": "유형으로 나누어진다. 대표적으로 "
+            },
+            {
+              "type": "text",
+              "text": "NEMA "
+            },
+            {
+              "type": "text",
+              "text": "분류법에서는 농형유도"
+            },
+            {
+              "type": "text",
+              "text": "전동기를 "
+            },
+            {
+              "type": "text",
+              "text": "A, B, C, D"
+            },
+            {
+              "type": "text",
+              "text": "의 4가지 설계 유형으로 나누고 있다. 각 설계 "
+            },
+            {
+              "type": "text",
+              "text": "유형에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "형은 회전자 도체 단면적이 크며, "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "형과 "
+              },
+              {
+                "type": "text",
+                "text": "D"
+              },
+              {
+                "type": "text",
+                "text": "형보다 전부하시 "
+              },
+              {
+                "type": "text",
+                "text": "운전효율이 높다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": "형의 회전자 슬롯은 심구형이며, "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "형보다 높은 기동토크를 갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "형의 회전자 슬롯은 이중 농형이며, "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": "형보다 높은 기동토크를 "
+              },
+              {
+                "type": "text",
+                "text": "갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "D"
+              },
+              {
+                "type": "text",
+                "text": "형은 회전자 도체 단면적이 작으며, "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "형보다 높은 기동토크를 "
+              },
+              {
+                "type": "text",
+                "text": "갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "농형유도전동기는 심구효과를 어느 정도 이용하는지에 따라 몇 가지 유형으로 나누어진다. 대표적으로 NEMA 분류법에서는 농형유도전동기를 A, B, C, D의 4가지 설계 유형으로 나누고 있다. 각 설계 유형에 대한 설명으로 옳지 않은 것은?\n①A형은 회전자 도체 단면적이 크며, C형과 D형보다 전부하시 운전효율이 높다.\n②B형의 회전자 슬롯은 심구형이며, A형보다 높은 기동토크를 갖는다.\n③C형의 회전자 슬롯은 이중 농형이며, B형보다 높은 기동토크를 갖는다.\n④D형은 회전자 도체 단면적이 작으며, C형보다 높은 기동토크를 갖는다.",
+      "answer": 1,
+      "explanation": "NEMA A형과 B형은 모두 보통 기동토크 유형이다. B형의 특징은 심구효과로 기동전류를 제한하는 데 있다.",
+      "choiceNotes": [
+        "A형은 회전자 저항이 작아 정상 운전에서 동손이 작다.",
+        "심구형을 사용해도 A형보다 높은 기동토크가 B형의 분류 기준은 아니다.",
+        "C형은 이중 농형 구조로 높은 기동토크를 얻는다.",
+        "D형은 회전자 저항을 높여 매우 큰 기동토크를 얻는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-10",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기 전력 흐름",
+      "prompt": "전부하에서 슬립 0.08로 회전하고 있는 3상 유도전동기가 있다. 전동기의 1차 입력이 115 [kW]일 때 다음 설명으로 옳지 않은 것은? (단, 전동기의 철손 및 1차 동손의 합은 15 [kW]이고, 기계손 및 표유부하손은 무시한다)",
+      "options": [
+        "기계적 출력은 92 [kW]이다.",
+        "2차 효율은 80 [%]이다.",
+        "동기 와트는 100 [kW]이다.",
+        "회전자 동손은 8 [kW]이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전부하에서 슬립 0.08로 회전하고 있는 3상 유도전동기가 있다. "
+            },
+            {
+              "type": "text",
+              "text": "전동기의 1차 입력이 115"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kW]"
+            },
+            {
+              "type": "text",
+              "text": "일 때 다음 설명으로 옳지 않은 것은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 전동기의 철손 및 1차 동손의 합은 15"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kW]"
+            },
+            {
+              "type": "text",
+              "text": "이고, 기계손 및 "
+            },
+            {
+              "type": "text",
+              "text": "표유부하손은 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기계적 출력은 92"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[kW]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2차 효율은 80"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[%]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동기 와트는 100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[kW]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "회전자 동손은 8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[kW]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전부하에서 슬립 0.08로 회전하고 있는 3상 유도전동기가 있다. 전동기의 1차 입력이 115 [kW]일 때 다음 설명으로 옳지 않은 것은? (단, 전동기의 철손 및 1차 동손의 합은 15 [kW]이고, 기계손 및 표유부하손은 무시한다)\n①기계적 출력은 92 [kW]이다.\n②2차 효율은 80 [%]이다.\n③동기 와트는 100 [kW]이다.\n④회전자 동손은 8 [kW]이다.",
+      "answer": 1,
+      "explanation": "2차 입력은 115−15 = 100 kW다. 회전자 동손은 그중 슬립만큼인 8 kW이고 나머지 92 kW가 기계출력이다.",
+      "choiceNotes": [
+        "기계손 등을 무시하면 100−8 = 92 kW이다.",
+        "2차 효율은 1−0.08 = 0.92로 92%다.",
+        "공극을 건너 회전자로 전달되는 전력은 100 kW다.",
+        "2차 입력에 슬립 0.08을 곱하면 8 kW다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-11",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류기 유기기전력",
+      "prompt": "4극 단중 중권 직류기가 1,200 [rpm]의 속도로 회전할 때 생성되는 유기기전력[V]은? (단, 매극당 유효자속이 0.01 [Wb]이고, 전기자 총도체수는 150이다)",
+      "options": [
+        "15",
+        "30",
+        "60",
+        "1,800"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "4극 단중 중권 직류기가 1,200"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "의 속도로 회전할 때 생성되는 "
+            },
+            {
+              "type": "text",
+              "text": "유기기전력"
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 매극당 유효자속이 0.01"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Wb]"
+            },
+            {
+              "type": "text",
+              "text": "이고, 전기자 "
+            },
+            {
+              "type": "text",
+              "text": "총도체수는 150이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "15"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "60"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,800"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "4극 단중 중권 직류기가 1,200 [rpm]의 속도로 회전할 때 생성되는 유기기전력[V]은? (단, 매극당 유효자속이 0.01 [Wb]이고, 전기자 총도체수는 150이다)\n①15\n②30\n③60\n④1,800",
+      "answer": 1,
+      "explanation": "유기기전력은 극수×극당 자속×총도체수×분당 회전수÷(60×병렬회로 수)이다. 단중 중권에서는 극수와 병렬회로 수가 같아 0.01×150×1,200÷60 = 30 V다.",
+      "choiceNotes": [
+        "극수와 병렬회로 수는 서로 상쇄되므로 추가로 2로 나누지 않는다.",
+        "초당 20회전과 자속·도체수의 곱은 30 V다.",
+        "병렬회로를 파권처럼 2로 두면 60 V가 된다.",
+        "분당 회전수를 초당 회전수로 바꾸지 않은 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-12",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "영구자석 동기전동기",
+      "prompt": "그림과 같은 두 가지 회전자 타입의 영구자석 동기전동기에 대한 설명으로 옳지 않은 것은?\n회전자 바깥에 자석 네 개를 붙인 Type 1과 철심 안에 자석 네 개를 넣은 Type 2. 두 그림 모두 위쪽 d축과 왼쪽 위 q축 표시",
+      "options": [
+        "Type 1은 제작이 간단하고 약계자 제어영역이 작다.",
+        "Type 2는 자석이 회전자 철심 내부에 있어 고속동작에 유리하다.",
+        "Type 1은 전기자전류를 q축과 전기적으로 90 °가 되도록 제어하면 최대토크를 얻을 수 있다.",
+        "Type 2는 자석이 전기자권선과 떨어져 있어서 열에 의한 감자의 염려가 작다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 두 가지 회전자 타입의 영구자석 동기전동기에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/machines/0cb1cec42e486b45bb6d51fa39cd75043b63736379f1aa47bd248751f1dcdfd0.webp",
+              "alt": "회전자 바깥에 자석 네 개를 붙인 Type 1과 철심 안에 자석 네 개를 넣은 Type 2. 두 그림 모두 위쪽 d축과 왼쪽 위 q축 표시"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Type"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "1은 제작이 간단하고 약계자 제어영역이 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Type"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "2는 자석이 회전자 철심 내부에 있어 고속동작에 유리하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Type"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "1은 전기자전류를 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "q",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "q"
+                  ]
+                ],
+                "label": "q"
+              },
+              {
+                "type": "text",
+                "text": "축과 전기적으로 90"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": "가 되도록 제어"
+              },
+              {
+                "type": "text",
+                "text": "하면 최대토크를 얻을 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Type"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "2는 자석이 전기자권선과 떨어져 있어서 열에 의한 감자의 "
+              },
+              {
+                "type": "text",
+                "text": "염려가 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/machines/0cb1cec42e486b45bb6d51fa39cd75043b63736379f1aa47bd248751f1dcdfd0.webp",
+          "alt": "회전자 바깥에 자석 네 개를 붙인 Type 1과 철심 안에 자석 네 개를 넣은 Type 2. 두 그림 모두 위쪽 d축과 왼쪽 위 q축 표시",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 두 가지 회전자 타입의 영구자석 동기전동기에 대한 설명으로 옳지 않은 것은?\n회전자 바깥에 자석 네 개를 붙인 Type 1과 철심 안에 자석 네 개를 넣은 Type 2. 두 그림 모두 위쪽 d축과 왼쪽 위 q축 표시\n①Type 1은 제작이 간단하고 약계자 제어영역이 작다.\n②Type 2는 자석이 회전자 철심 내부에 있어 고속동작에 유리하다.\n③Type 1은 전기자전류를 q축과 전기적으로 90 °가 되도록 제어하면 최대토크를 얻을 수 있다.\n④Type 2는 자석이 전기자권선과 떨어져 있어서 열에 의한 감자의 염려가 작다.",
+      "answer": 2,
+      "explanation": "Type 1은 표면부착형이다. 돌극 효과를 무시할 때 같은 전류로 최대 토크를 내려면 전류를 q축에 일치시켜야 한다. q축과 90°이면 토크를 내는 q축 성분이 사라진다.",
+      "choiceNotes": [
+        "표면에 붙이는 구조는 제작이 비교적 쉽고 약계자 범위가 좁다.",
+        "매입형은 철심이 자석을 지지해 고속 회전에 유리하다.",
+        "최대 토크를 내려면 d축과 전기각 90°를 이뤄야 한다.",
+        "매입된 자석은 전기자권선과 거리가 있어 권선 발열의 직접적 영향이 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-13",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "승압형 컨버터",
+      "prompt": "그림과 같은 컨버터회로에서 입력전압 V_(i)=100 [V]이고 듀티비(duty ratio)가 0.5일 때, 출력전압 V_(o) [V]는? (단, 모든 소자는 이상적으로 동작하고, 커패시턴스 C와 인덕턴스 L은 충분히 크다고 가정한다)\n입력과 직렬인 L 뒤에 아래로 스위치 S, 오른쪽으로 다이오드 D가 연결되고 출력에는 C와 R이 병렬인 회로",
+      "options": [
+        "50",
+        "100",
+        "150",
+        "200"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 컨버터회로에서 입력전압 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "V _{i} `=`100",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "i"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mn",
+                  "100"
+                ]
+              ],
+              "label": "V_(i)=100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이고 듀티비("
+            },
+            {
+              "type": "text",
+              "text": "duty "
+            },
+            {
+              "type": "text",
+              "text": "ratio)"
+            },
+            {
+              "type": "text",
+              "text": "가 0.5일 때, 출력전압 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "V _{o}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "o"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "V_(o)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, 모든 소자는 이상적으로 "
+            },
+            {
+              "type": "text",
+              "text": "동작하고, 커패시턴스 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "C``",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "C"
+            },
+            {
+              "type": "text",
+              "text": "와 인덕턴스 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "L`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "L"
+                ]
+              ],
+              "label": "L"
+            },
+            {
+              "type": "text",
+              "text": "은 충분히 크다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/machines/6d992ad0d6f327459118979b49750c1990a2a32ff5b368271f9ffbfc38e69c89.webp",
+              "alt": "입력과 직렬인 L 뒤에 아래로 스위치 S, 오른쪽으로 다이오드 D가 연결되고 출력에는 C와 R이 병렬인 회로"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "150"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/machines/6d992ad0d6f327459118979b49750c1990a2a32ff5b368271f9ffbfc38e69c89.webp",
+          "alt": "입력과 직렬인 L 뒤에 아래로 스위치 S, 오른쪽으로 다이오드 D가 연결되고 출력에는 C와 R이 병렬인 회로",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 컨버터회로에서 입력전압 V_(i)=100 [V]이고 듀티비(duty ratio)가 0.5일 때, 출력전압 V_(o) [V]는? (단, 모든 소자는 이상적으로 동작하고, 커패시턴스 C와 인덕턴스 L은 충분히 크다고 가정한다)\n입력과 직렬인 L 뒤에 아래로 스위치 S, 오른쪽으로 다이오드 D가 연결되고 출력에는 C와 R이 병렬인 회로\n①50\n②100\n③150\n④200",
+      "answer": 3,
+      "explanation": "입력 인덕터 뒤에서 스위치와 다이오드로 갈라지는 승압 회로다. 정상상태에서 인덕터 평균전압이 0이므로 출력전압은 100÷(1−0.5) = 200 V다.",
+      "choiceNotes": [
+        "입력에 듀티비를 곱한 50 V는 강압 회로의 값이다.",
+        "100 V는 승압이 없는 경우에 해당한다.",
+        "입력의 절반을 더하는 방식으로 전압비를 구하지 않는다.",
+        "듀티비가 0.5이면 승압비는 2다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-14",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "전력용 반도체의 제어",
+      "prompt": "전력용 반도체 스위치 중 턴온(turn-on) 제어는 가능하나 턴오프(turn-off) 제어는 불가능한 소자는?",
+      "options": [
+        "다이오드",
+        "BJT",
+        "IGBT",
+        "SCR"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전력용 반도체 스위치 중 턴온("
+            },
+            {
+              "type": "text",
+              "text": "turn-on) "
+            },
+            {
+              "type": "text",
+              "text": "제어는 가능하나 턴오프("
+            },
+            {
+              "type": "text",
+              "text": "turn-"
+            },
+            {
+              "type": "text",
+              "text": "off) "
+            },
+            {
+              "type": "text",
+              "text": "제어는 불가능한 소자는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다이오드"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "BJT"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IGBT"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SCR"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전력용 반도체 스위치 중 턴온(turn-on) 제어는 가능하나 턴오프(turn-off) 제어는 불가능한 소자는?\n①다이오드\n②BJT\n③IGBT\n④SCR",
+      "answer": 3,
+      "explanation": "일반 SCR은 게이트로 도통을 시작한 뒤 게이트 신호를 제거해도 도통을 유지한다. 꺼지려면 전류가 유지전류 아래로 내려가야 한다.",
+      "choiceNotes": [
+        "다이오드에는 턴온을 명령할 제어단자가 없다.",
+        "BJT는 베이스 구동으로 켜고 끌 수 있다.",
+        "IGBT는 게이트 전압으로 양쪽 동작을 제어한다.",
+        "일반 SCR의 게이트는 턴온만 제어한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-15",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "단상유도전동기 기동토크",
+      "prompt": "다음 중 정격 토크에 대한 기동토크비가 가장 작은 단상유도전동기는?",
+      "options": [
+        "콘덴서기동형",
+        "반발기동형",
+        "분상기동형",
+        "셰이딩코일형"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 중 정격 토크에 대한 기동토크비가 가장 작은 단상유도전동기는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "콘덴서기동형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반발기동형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "분상기동형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "셰이딩코일형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 중 정격 토크에 대한 기동토크비가 가장 작은 단상유도전동기는?\n①콘덴서기동형\n②반발기동형\n③분상기동형\n④셰이딩코일형",
+      "answer": 3,
+      "explanation": "셰이딩코일은 자극 일부의 자속을 지연시켜 약한 이동자계를 만든다. 구조는 단순하지만 네 기동 방식 중 정격 토크 대비 기동토크가 가장 작다.",
+      "choiceNotes": [
+        "콘덴서로 두 권선 전류의 위상차를 크게 해 높은 기동토크를 얻는다.",
+        "반발기동은 큰 기동토크가 필요한 부하에 유리하다.",
+        "분상기동은 보조권선을 써서 셰이딩코일형보다 큰 기동토크를 낸다.",
+        "자극 일부의 자속 지연만 이용하므로 기동토크가 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-16",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류분권기의 운전 전환",
+      "prompt": "단자전압 220 [V], 전기자저항 0.2 [Ω]인 직류분권발전기의 회전수가 1,200 [rpm]일 때, 전기자전류는 100 [A]이다. 이 발전기의 단자전압과 전기자전류를 기존과 동일한 값으로 하여 전동기로 운전할 때의 회전수[rpm]는? (단, 전기자반작용에 의한 전압강하와 브러시의 접촉에 의한 전압강하는 무시한다)",
+      "options": [
+        "1,000",
+        "1,100",
+        "1,200",
+        "1,440"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "단자전압 220"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V], "
+            },
+            {
+              "type": "text",
+              "text": "전기자저항"
+            },
+            {
+              "type": "text",
+              "text": " 0.2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "인 직류분권발전기의 회전수가 "
+            },
+            {
+              "type": "text",
+              "text": "1,200"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 전기자전류는 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "이다. 이 발전기의 단자전압과 "
+            },
+            {
+              "type": "text",
+              "text": "전기자전류를 기존과 동일한 값으로 하여 전동기로 운전할 때의 회전수"
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, 전기자반작용에 의한 전압강하와 브러시의 접촉에 "
+            },
+            {
+              "type": "text",
+              "text": "의한 전압강하는 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,440"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "단자전압 220 [V], 전기자저항 0.2 [Ω]인 직류분권발전기의 회전수가 1,200 [rpm]일 때, 전기자전류는 100 [A]이다. 이 발전기의 단자전압과 전기자전류를 기존과 동일한 값으로 하여 전동기로 운전할 때의 회전수[rpm]는? (단, 전기자반작용에 의한 전압강하와 브러시의 접촉에 의한 전압강하는 무시한다)\n①1,000\n②1,100\n③1,200\n④1,440",
+      "answer": 0,
+      "explanation": "저항 강하는 100×0.2 = 20 V다. 발전기 기전력은 220+20 = 240 V, 전동기 역기전력은 220−20 = 200 V다. 분권계자 전압이 같으므로 속도는 기전력에 비례한다.",
+      "choiceNotes": [
+        "1,200×200÷240 = 1,000 rpm이다.",
+        "단자전압을 두 운전 상태의 기전력 중 하나로 볼 수 없다.",
+        "저항 강하의 부호가 달라지므로 속도도 달라진다.",
+        "발전기와 전동기의 기전력 비를 반대로 적용한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-17",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 백분율 리액턴스 강하",
+      "prompt": "10 [kVA], 1,000/100 [V] 변압기에서 1차측으로 환산한 등가 임피던스가 3+j4 [Ω]일 때 이 변압기의 %리액턴스 강하[%]는?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kVA], 1,000/100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V] "
+            },
+            {
+              "type": "text",
+              "text": "변압기에서 1차측으로 환산한 등가 "
+            },
+            {
+              "type": "text",
+              "text": "임피던스가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "3+j4",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "3"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mi",
+                  "j"
+                ],
+                [
+                  "mn",
+                  "4"
+                ]
+              ],
+              "label": "3+j4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "일 때 이 변압기의 %리액턴스 강하"
+            },
+            {
+              "type": "text",
+              "text": "[%]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "10 [kVA], 1,000/100 [V] 변압기에서 1차측으로 환산한 등가 임피던스가 3+j4 [Ω]일 때 이 변압기의 %리액턴스 강하[%]는?\n①3\n②4\n③5\n④10",
+      "answer": 1,
+      "explanation": "1차 정격전류는 10,000÷1,000 = 10 A다. 임피던스의 허수부 4 Ω에 의한 전압강하는 40 V이므로 정격전압 1,000 V의 4%다.",
+      "choiceNotes": [
+        "3%는 저항 3 Ω에 의한 강하다.",
+        "40÷1,000×100 = 4%다.",
+        "5%는 임피던스 크기 5 Ω을 적용한 결과다.",
+        "10은 1차 정격전류의 암페어 수치다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-18",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 절연유의 성질",
+      "prompt": "변압기에 사용되는 절연유의 요구 특성으로 옳지 않은 것은?",
+      "options": [
+        "절연 내력이 커야 한다.",
+        "공기보다 투자율이 높아야 한다.",
+        "유동성이 풍부하고 비열이 커야 한다.",
+        "절연 재료 및 금속과 접하여도 화학 작용을 일으키지 않아야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "변압기에 사용되는 절연유의 요구 특성으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "절연 내력이 커야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공기보다 투자율이 높아야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "유동성이 풍부하고 비열이 커야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "절연 재료 및 금속과 접하여도 화학 작용을 일으키지 않아야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "변압기에 사용되는 절연유의 요구 특성으로 옳지 않은 것은?\n①절연 내력이 커야 한다.\n②공기보다 투자율이 높아야 한다.\n③유동성이 풍부하고 비열이 커야 한다.\n④절연 재료 및 금속과 접하여도 화학 작용을 일으키지 않아야 한다.",
+      "answer": 1,
+      "explanation": "절연유는 전기적으로 절연하면서 열을 운반한다. 주자속의 통로는 철심이 담당하므로 절연유의 높은 투자율은 필수 조건이 아니다.",
+      "choiceNotes": [
+        "높은 절연 내력은 절연 파괴 방지에 필요하다.",
+        "절연유에 공기보다 높은 투자율을 요구하지 않는다.",
+        "유동성과 비열이 크면 열의 이동과 흡수에 유리하다.",
+        "접촉 재료의 변질이나 부식을 막으려면 화학적으로 안정해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-19",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "팬의 부하 특성",
+      "prompt": "2,500 [rpm]의 정격속도를 가진 유도전동기로 팬(Fan)을 1,000 [rpm]의 속도로 구동하고 있다. 이 팬의 속도를 2,000 [rpm]으로 증가시킬 때 유도전동기의 출력은 속도 1,000 [rpm]일 때보다 몇 배로 증가해야 하는가? (단, 팬은 정상 상태로 구동하고 있다)",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "2,500"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "의 정격속도를 가진 유도전동기로 팬("
+            },
+            {
+              "type": "text",
+              "text": "Fan)"
+            },
+            {
+              "type": "text",
+              "text": "을 1,000"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "속도로 구동하고 있다. 이 팬의 속도를 2,000"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "으로 증가시킬 때 "
+            },
+            {
+              "type": "text",
+              "text": "유도전동기의 출력은 속도 1,000"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rpm]"
+            },
+            {
+              "type": "text",
+              "text": "일 때보다 몇 배로 증가해야 "
+            },
+            {
+              "type": "text",
+              "text": "하는가? (단, 팬은 정상 상태로 구동하고 있다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "2,500 [rpm]의 정격속도를 가진 유도전동기로 팬(Fan)을 1,000 [rpm]의 속도로 구동하고 있다. 이 팬의 속도를 2,000 [rpm]으로 증가시킬 때 유도전동기의 출력은 속도 1,000 [rpm]일 때보다 몇 배로 증가해야 하는가? (단, 팬은 정상 상태로 구동하고 있다)\n①2\n②4\n③6\n④8",
+      "answer": 3,
+      "explanation": "동일한 팬에서 부하 토크는 속도의 제곱에 비례한다. 출력은 토크와 각속도의 곱이므로 운전속도가 2배이면 출력은 2의 세제곱인 8배가 된다.",
+      "choiceNotes": [
+        "2는 운전속도의 비다.",
+        "4는 부하 토크의 비다.",
+        "토크비와 속도비를 더하지 않고 곱해야 한다.",
+        "토크비 4에 속도비 2를 곱하면 8이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-machines-20",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "전력변환기의 분류",
+      "prompt": "전력변환기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "인버터는 직류를 교류로 변환하는 전력변환기이다.",
+        "직류－직류 컨버터에서 입력전압보다 출력전압을 크게 할 수 있다.",
+        "교류를 직류로 변환하는 전력변환기는 다이오드 정류기, 위상 제어 정류기 등이 있다.",
+        "교류를 교류로 직접 변환하면서 전압과 주파수를 동시에 가변하는 전력변환기는 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전력변환기에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인버터는 직류를 교류로 변환하는 전력변환기이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "직류"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "직류 컨버터에서 입력전압보다 출력전압을 크게 할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "교류를 직류로 변환하는 전력변환기는 다이오드 정류기, 위상 제어 "
+              },
+              {
+                "type": "text",
+                "text": "정류기 등이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "교류를 교류로 직접 변환하면서 전압과 주파수를 동시에 가변하는 "
+              },
+              {
+                "type": "text",
+                "text": "전력변환기는 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전력변환기에 대한 설명으로 옳지 않은 것은?\n①인버터는 직류를 교류로 변환하는 전력변환기이다.\n②직류－직류 컨버터에서 입력전압보다 출력전압을 크게 할 수 있다.\n③교류를 직류로 변환하는 전력변환기는 다이오드 정류기, 위상 제어 정류기 등이 있다.\n④교류를 교류로 직접 변환하면서 전압과 주파수를 동시에 가변하는 전력변환기는 없다.",
+      "answer": 3,
+      "explanation": "사이클로컨버터는 중간 직류 단계를 거치지 않고 교류에서 다른 교류를 만들며 출력전압과 주파수를 조정할 수 있다. 따라서 이런 장치가 없다는 설명은 틀렸다.",
+      "choiceNotes": [
+        "직류 입력으로 교류를 얻는 장치는 인버터다.",
+        "승압형 컨버터를 이용하면 직류 출력전압을 높일 수 있다.",
+        "다이오드 정류와 위상 제어 정류 모두 교류를 직류로 바꾼다.",
+        "사이클로컨버터가 직접 변환의 반례다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba.hwp",
+        "sha256": "b2c682aa58eba6ddafe0b70fc5200e8899735e1a1da02173af21b5315af8f8ba",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}
