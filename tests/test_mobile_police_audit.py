@@ -37,6 +37,7 @@ class PoliceSourceTests(unittest.TestCase):
         for tag, title, counts in [
             ('const', '헌법', {2: 6, 3: 6, 4: 5, 5: 3}),
             ('criminal', '형사법', {6: 6, 7: 6, 8: 6, 9: 6, 10: 6, 11: 6, 12: 4}),
+            ('science', '경찰학', {13: 8, 14: 10, 15: 9, 16: 9, 17: 4}),
         ]:
             with self.subTest(subject=title):
                 file = ROOT / f'mobile/content/reviews/police-2026-1-{tag}-review.md'
@@ -53,6 +54,9 @@ class PoliceSourceTests(unittest.TestCase):
                 self.assertEqual([int(row[0]) for row in rows], list(range(1, len(rows)+1)))
                 self.assertEqual([int(row[1]) for row in rows], pages)
                 self.assertEqual(len(set(row[3] for row in rows)), len(rows))
+                if tag == 'science':
+                    self.assertIn('9번은 최초 가답안 ④에서 정정 가답안 ③', text)
+                    self.assertEqual(audit['answers'][title][8], '3')
                 for row in rows:
                     self.assertEqual(len(row), 5)
                     self.assertTrue(row[2] and row[3])
