@@ -88,6 +88,7 @@ def report():
         require(numbers == set(range(1, 21)), '지역인재 문항 번호')
 
     hann = []
+    hann_guides = []
     for session, level in HANN:
         basic = level == '기본'
         code = 'basic' if basic else 'advanced'
@@ -100,6 +101,7 @@ def report():
             require(source['finalAnswerConfirmed'], f'한능검 {session}회 정답')
             book = guide(('hannbasic' if basic else 'hann') + str(session))
             used = numbered(book['items'], '한능검 해설')
+            hann_guides.append(book)
             url = source['sourceUrl']
         require(used == set(range(1, 51)), f'한능검 {session}회 번호')
         hann.append((f'[{session}회 {level}]({url})', len(graded_session), 0 if graded_session else len(used)))
@@ -171,6 +173,14 @@ def report():
     ]
     for name, all_years, year, how_many, reason in rows:
         lines.append(f'|{name}|{all_years:,}|{year:,}|{how_many}|{reason}|')
+    books = [*guides.values(), *hann_guides]
+    reviewed = [item for book in books for item in book['items']]
+    require(all('쪽' in item['summary'].splitlines()[0] for item in reviewed), '자료실 쪽수 누락')
+    lines.extend([
+        '', f"자료실 {len(books)}권의 해설 {len(reviewed):,}개에는 문제지의 시작 쪽수를 표시했다. "
+        f"선지별 풀이를 합하면 {sum(len(item['notes']) for item in reviewed):,}개다. "
+        '한능검은 배점, 운전면허는 고를 답의 개수, 소방관계법규의 공통 문항은 공채와 경채 쪽수를 함께 표시한다.',
+    ])
     available = set().union(*(set(mapping) for mapping in papers.values()))
     missing_subjects = '·'.join(sorted(names[s] for s in track_subjects - available)) or '없음'
     status = (f'세 시행처를 합쳐도 2026년 기출이 없는 과목은 {missing_subjects}이다.'
@@ -227,11 +237,14 @@ def report():
         '', '## 경찰 순경 공채', '',
         f"[1차]({police[0]['paperUrl']})는 [정정 가답안]({police[0]['keyUrl']})까지만 확인했다. "
         f"[2차]({police[1]['paperUrl']})는 [최종답안]({police[1]['keyUrl']})에 따라 자료실 풀이를 제공한다.", '',
-        '|과목|1차 보류|2차 해설|', '|---|---:|---:|',
+        '|과목|1차 보류|2차 해설|1차 검토 기록|', '|---|---:|---:|---|',
     ])
     for name in POLICE:
         label = guides[name]['subject']
-        lines.append(f"|{label}|{len(police[0]['answers'][label])}|{len(guides[name]['items'])}|")
+        pending_file = f"police-2026-1-{name[len('police2'):]}-review.md"
+        require(REPORT.with_name(pending_file).is_file(), '경찰 1차 검토 기록 누락')
+        lines.append(f"|{label}|{len(police[0]['answers'][label])}|{len(guides[name]['items'])}|"
+                     f"[쪽수·쟁점]({pending_file})|")
     lines.extend([
         '', '## 소방 공채·경채', '',
         '소방학개론과 소방관계법규는 공통 해설을 재사용한다. 공채의 소방관계법규는 '

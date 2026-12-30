@@ -17,6 +17,9 @@ class CoverageTests(unittest.TestCase):
                     '|자료조직개론|—|20|—|', '|재배학개론|20|20|—|', '|조림|20|20|—|',
                     '|지방세법|—|19|—|', '|소방관계법규|25|40|없음|'):
             self.assertIn(row, result)
+        self.assertIn('자료실 33권의 해설 1,216개', result)
+        self.assertIn('선지별 풀이를 합하면 5,198개', result)
+        self.assertEqual(result.count('[쪽수·쟁점](police-2026-1-'), 3)
         self.assertNotIn('해양경찰', result)
         self.assertNotIn('5급', result)
 

@@ -11,6 +11,8 @@
 |소방 공채·경채|0|0|126|경채 응급처치학개론 4개|
 |운전면허 한국어|688|688|400|문자 12개·사진 1개·동영상 35개|
 
+자료실 33권의 해설 1,216개에는 문제지의 시작 쪽수를 표시했다. 선지별 풀이를 합하면 5,198개다. 한능검은 배점, 운전면허는 고를 답의 개수, 소방관계법규의 공통 문항은 공채와 경채 쪽수를 함께 표시한다.
+
 ## 9급 국가직·지방직·지역인재
 
 앱 35개 과정에 연결된 과목은 중복을 빼면 59개다. 세 시행처를 합치면 모든 과목에 2026년 기출이 있다. 채점 누계에는 과거 추가선발을 포함했다. 8급은 제외했다.
@@ -133,11 +135,11 @@
 
 [1차](https://public.jinhakapply.com/PoliceV2/Notice/View.aspx?CurrentPage=1&QANdx=140915&CategoryID=9)는 [정정 가답안](https://public.jinhakapply.com/PoliceV2/Notice/View.aspx?CurrentPage=1&QANdx=140917&CategoryID=9)까지만 확인했다. [2차](https://public.jinhakapply.com/PoliceV2/Notice/View.aspx?CurrentPage=1&QANdx=141039&CategoryID=9)는 [최종답안](https://public.jinhakapply.com/PoliceV2/Notice/View.aspx?CurrentPage=1&QANdx=141042&CategoryID=9)에 따라 자료실 풀이를 제공한다.
 
-|과목|1차 보류|2차 해설|
-|---|---:|---:|
-|헌법|20|20|
-|형사법|40|40|
-|경찰학|40|40|
+|과목|1차 보류|2차 해설|1차 검토 기록|
+|---|---:|---:|---|
+|헌법|20|20|[쪽수·쟁점](police-2026-1-const-review.md)|
+|형사법|40|40|[쪽수·쟁점](police-2026-1-criminal-review.md)|
+|경찰학|40|40|[쪽수·쟁점](police-2026-1-science-review.md)|
 
 ## 소방 공채·경채
 
