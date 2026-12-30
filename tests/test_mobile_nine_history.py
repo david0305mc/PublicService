@@ -504,6 +504,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[17]['content']['prompt'][1][0]['rows'][1],
                          ['H', '(5, －1)', '(a, 0)'])
 
+    def test_2024_industrial_chemistry_boundary(self):
+        rows = read('mobile/content/nine-history/national-2024-industrialchemistry.json')['questions']
+        self.assertNotIn('①', rows[7]['prompt'])
+        self.assertEqual(rows[7]['options'][0], '페놀 수지(phenol resin)')
+        self.assertEqual([m['optionIndex'] for m in rows[13]['media']], [None, 0, 1, 2, 3])
+        self.assertIn('−1.6 V vs. SHE', rows[17]['prompt'])
+        self.assertIn('B⁺(aq)', rows[17]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

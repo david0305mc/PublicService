@@ -1265,6 +1265,19 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if image.get('local_industrial'):
                     line.append(dict(type='text', text=industrial_formula(script), sourceScript=script))
                     continue
+                if image.get('industrial_2024'):
+                    key = ''.join(script.replace('`', '').split())
+                    value = {'rmE_{red}^{o}': 'E°', 'rmSHE': 'SHE',
+                             'rmA^{2+}(itaq)+2rme^-': 'A²⁺(aq) + 2e⁻', 'rmA(its)': 'A(s)',
+                             'rmB^{+}(itaq)+rme^-': 'B⁺(aq) + e⁻', 'rmB(its)': 'B(s)',
+                             '-1.6rmVvs.rmSHE': '−1.6 V vs. SHE',
+                             '-0.2rmVvs.rmSHE': '−0.2 V vs. SHE'}[key]
+                    if key == 'rmE_{red}^{o}':
+                        line.append(dict(type='text', text=value, sourceScript=script))
+                        line.append(dict(type='text', text='red', sub=True))
+                    else:
+                        line.append(dict(type='text', text=value, sourceScript=script))
+                    continue
                 if image.get('industrial_2025') and script in ('s', 'aq'):
                     line.append(dict(type='text', text=script, sourceScript=script))
                     continue
@@ -1539,6 +1552,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     beam = folder == 'images/national/2025/structure/'
     if beam:
         expected = ['option-boundary-review-required:20']
+    industrial_2024 = folder == 'images/national/2024/industrialchemistry/'
+    if industrial_2024:
+        expected = ['option-boundary-review-required:8']
     if journals:
         expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
@@ -1602,6 +1618,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['local_industrial'] = local_industrial
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
+    paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['local_chemistry'] = folder == 'images/local/2025/chemistry/'
     paths['chemistry_2025'] = paths['local_chemistry'] or folder == 'images/national/2025/chemistry/'
@@ -1724,6 +1741,16 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if folder == 'images/national/2025/network/':
             paths['alt'] = {8: '세 시스템의 LAN 주소', 9: 'IPv4 헤더의 필드 위치',
                             11: 'Go-Back-N 송수신 순서'}.get(n)
+        if industrial_2024:
+            paths['alt'] = {11: '고분자 (가)부터 (라)까지의 반복 단위', 13: '불포화 에스터와 말론산 에스터의 반응',
+                            14: '벤젠과 염화 아세틸의 반응', 20: '2족과 13~15족 원소의 주기율표'}.get(n)
+            if n == 8:
+                # The HWP puts the first option on the last line of the description.
+                last = q['promptBlocks'][-1]
+                cut, = [i for i, t in enumerate(last) if t.get('text') == '①']
+                assert ''.join(t['text'] for t in last[cut:]).strip() == '①\t페놀 수지(phenol resin)'
+                q['options'].insert(0, dict(number=1, blocks=[last[cut:]]))
+                del last[cut:]
         if paths['industrial_2025']:
             paths['alt'] = {10: '알켄의 수화 반응', 14: '고분자의 반복 단위',
                             18: '고분자 세 종류의 응력과 변형 곡선'}.get(n)
@@ -1790,7 +1817,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
             if folder == 'images/national/2025/statisticsintro/':
                 label = ' 산점도'
-            if local_industrial or paths['industrial_2025']:
+            if local_industrial or industrial_2024 or paths['industrial_2025']:
                 label = ' 구조식'
             if paths['chemistry_2025']:
                 label = ' 속도상수 식' if n == 10 else ' 전체반응'

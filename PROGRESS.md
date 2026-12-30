@@ -3195,3 +3195,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 건축구조](mobile/content/reviews/nine-national-2024-structure.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,969개 수록.
 
 [국가직 경제학개론](mobile/content/reviews/nine-national-2024-economicsintro.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,989개 수록.
+
+[국가직 공업화학](mobile/content/reviews/nine-national-2024-industrialchemistry.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,009개 수록.
