@@ -447,6 +447,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('ln 10', rows[8]['prompt'])
         self.assertIn('ΔS', rows[18]['prompt'])
 
+    def test_regional_2025_history(self):
+        r = read('mobile/content/reviews/nine-regional9-2025-history.json')
+        self.assertEqual(''.join(map(str, r['answers'])), '41122231242143343124')
+        rows = read('mobile/content/nine-history/regional9-2025-history.json')['questions']
+        self.assertEqual([v['answer'] + 1 for v in rows], r['answers'])
+        self.assertTrue(all(q['original']['includesChoices'] for q in rows))
+        self.assertTrue(all('2025년 지역인재' in q['media'][0]['alt'] for q in rows))
+        r['answers'][0] = 1 + r['answers'][0] % 4
+        with self.assertRaisesRegex(ValueError, '정답표'):
+            builder['build'](r)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

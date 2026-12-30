@@ -464,6 +464,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    for (var n = 1; n <= 20; n++)
+      ('regional9-history-${n.toString().padLeft(2, '0')}', 1),
     ('local-chemicalengineering-05', 1),
     ('local-chemicalengineering-14', 1),
     ('local-chemistry-07', 1),

@@ -534,3 +534,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2025-chemicalengineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 5번 촉매 반응 단계, 14번 전단응력 그래프, 6~7번 역반응·농도와 17번 병류 열교환 면적 0.21 m²를 대조했다. [층류 마찰계수](https://pages.mtu.edu/~fmorriso/cm310/MEB.pdf#page=25) 참고. 2025 지방직 37과목 740개 수록 완료.
 - 앱 mobile-fb2c9cc4075fd15b872c, 기존 12,388문항 원장 유지, 총 12,408문항. 9급 누적 7,509개. Python 64개, Node 44개, Flutter 163개, 이미지 3,786개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,051개 번호에 무효 문항 포함. 다음은 2025 지역인재 한국사 가책형 1번 고구려와 부여. 지역인재 60개 남음.
+
+### 2025년 지역인재 한국사 가책형
+
+- [2025-08-30 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5965)와 [2025-09-08 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5972) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2025-history.json) 대조. 공식 ZIP·PDF 및 최종정답 해시, 공공데이터포털의 이용 조건과 HWPX 본문을 페이지별로 대조했다. 20문항과 선지 해설 80개 수록. 한국사 PDF 3쪽과 5·18번 연표, [부여의 법률](https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_006_0010), [국학](https://encykorea.aks.ac.kr/Article/E0006550), [형평사](https://encykorea.aks.ac.kr/Article/E0063567), [정읍 발언](https://encykorea.aks.ac.kr/Article/E0073452)을 대조했다. 기존 단일 연도로 고정된 검사 2개를 연도·채점 분류별로 구분하고 두 연도 기록의 동시 복원을 확인했다.
+- 앱 mobile-fb08bf7a49c35552d842, 기존 12,408문항 원장 유지, 총 12,428문항. 9급 누적 7,529개. Python 69개, Node 44개, Flutter 185개, 이미지 3,806개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,031개 번호에 무효 문항 포함. 다음은 2025 지역인재 영어 가책형 1번 규정 준수. 영어와 국어 40개 남음.

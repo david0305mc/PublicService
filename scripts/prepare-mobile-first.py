@@ -1,4 +1,4 @@
-"""Verify and append reviewed 2026 first-stage examination papers for Flutter."""
+"""Verify and append reviewed first-stage examination papers for Flutter."""
 import argparse
 import io
 import hashlib
@@ -52,15 +52,18 @@ def evidence(r, part):
     return verified(r[part+'File'], r[part+'Sha256'])
 
 
-def verify_parallel_text(path, pdf, subject):
+def verify_parallel_text(path, pdf, subject, *, suffix=None):
     # The portal supplies HWPX. Pin the official PDF separately and match each
     # page against the corresponding HWPX, ignoring layout and typeset symbols.
     def letters(text):
         return re.sub('[^가-힣a-zA-Z0-9]', '', text)
 
     with zipfile.ZipFile(path) as archive:
-        item, = [i for i in archive.namelist()
-                 if i.endswith('.hwpx') and i.encode('cp437').decode('cp949').startswith(subject)]
+        def matches(item):
+            name = item.encode('cp437').decode('cp949')
+            return name.endswith(suffix) if suffix else name.startswith(subject)
+
+        item, = [i for i in archive.namelist() if i.endswith('.hwpx') and matches(i)]
         with zipfile.ZipFile(io.BytesIO(archive.read(item))) as z:
             text = letters(''.join(''.join(el.itertext()) for k in z.namelist()
                                    if re.fullmatch(r'Contents/section\d+.xml', k)
@@ -99,7 +102,7 @@ def final_answers(path, spec, subject):
     return page, [v for _, v in pairs]
 
 
-def validate(r):
+def validate_2026_sources(r):
     exam, subject = r['examType'], r['subjectId']
     spec = paper_spec(exam, subject)
     title = spec['subjects'][subject]
@@ -131,6 +134,41 @@ def validate(r):
                 raise ValueError('공식 묶음에 없는 시험지')
     if (r['answerPage'], r['answers']) != final_answers(evidence(r, 'answer'), spec, subject):
         raise ValueError('정답표 대조 실패')
+
+
+def validate_regional_sources(r, spec):
+    from mobile_nine_audit import regional_rows
+
+    year, title = r['year'], spec['subjects'][r['subjectId']]
+    meta, = [m for m in read('mobile/content/reviews/regional9-2022-2025.json') if m['year'] == year]
+    if meta.get('termsNote') != '이용허락범위 제한 없음':
+        raise ValueError('지역인재 이용 조건 확인 필요')
+    expected = dict(subjectName=title, examId=f'regional9-{year}', examDate=meta['examDate'],
+                    answerPublished=meta['answerPublished'], booklet=meta['booklet'],
+                    sourceUrl=NOTICE+str(meta['problemPost']), answerSourceUrl=NOTICE+str(meta['finalPost']),
+                    catalogUrl=meta['catalogUrl'], termsNote=meta['termsNote'], format='pdf',
+                    archiveSha256=meta['catalogSha256'], publicSha256=meta['archiveSha256'],
+                    answerSha256=meta['answerSha256'], sourceSha256=meta['papers'][title],
+                    expertReviewed=False, currentStandardReviewed=False)
+    for key, value in expected.items():
+        if r[key] != value:
+            raise ValueError('지역인재 출처 불일치 '+key)
+    for part in ('public', 'answer'):
+        evidence(r, part)
+    verify_parallel_text(evidence(r, 'archive'), evidence(r, 'source'), title,
+                         suffix=f"-{title}-{r['booklet']}.hwpx")
+    # Reopen the pinned notice ZIP and key, including the actual PDF heading.
+    sheet, = [row for row in regional_rows(year) if row[0] == title]
+    if (r['booklet'], r['answerPage'], r['answers']) != (sheet[1], sheet[2], [a for a, in sheet[3]]):
+        raise ValueError('지역인재 정답표 대조 실패')
+
+
+def validate(r):
+    spec = paper_spec(r['examType'], r['subjectId'])
+    if r['examType'] == 'regional9' and r['year'] == 2025:
+        validate_regional_sources(r, spec)
+    else:
+        validate_2026_sources(r)
     pending = {q['number'] for q in r['pending']}
     included = [n for n in range(1, spec['count']+1) if n not in pending]
     if (len(pending)+len(included) != spec['count'] or len(pending) != len(r['pending'])
@@ -157,7 +195,7 @@ def build(r):
     rows = []
     for s in r['solutions']:
         n = s['number']
-        alt = f"2026년 {spec['name']} {r['subjectName']} {n}번 지문과 선지 원본"
+        alt = f"{r['year']}년 {spec['name']} {r['subjectName']} {n}번 지문과 선지 원본"
         media = [dict(path=images[n], alt=alt, target='prompt', optionIndex=None, afterParagraph=0)]
         blocks = [[dict(type='image', path=images[n], alt=alt)]]
         options = s['options']
@@ -172,7 +210,9 @@ def build(r):
         row['original']['includesChoices'] = True
         row['verification'].update(sourceFormat='pdf', publishedQuestionCount=len(r['solutions']),
                                    originalQuestionCount=len(r['answers']), equations='preserved-in-original-pdf-crop',
-                                   answerBasis='official-final-pdf', answerAttachment=r['answerAttachment'])
+                                   answerBasis='official-final-pdf')
+        if 'answerAttachment' in r:
+            row['verification']['answerAttachment'] = r['answerAttachment']
         rows.append(row)
     return rows, assets
 

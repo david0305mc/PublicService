@@ -22,6 +22,10 @@ def require(valid, label):
 
 def build(r, *, check=True):
     exam, year, subject = r['examType'], r['year'], r['subjectId']
+    if exam == 'regional9':
+        require(year == 2025 and not r['pending'], '지역인재 검토 범위')
+        first = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-first.py'))
+        return first['build'](r)
     require(exam in ('national', 'local') and 2022 <= year <= 2025, '시행처·연도')
     require(r['examId'] == f'{exam}-9-{year}', '시험 ID')
     base, = [p for p in read('mobile/assets/bank/index.json')['papers']

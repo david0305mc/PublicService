@@ -89,8 +89,13 @@ void main() {
       await controller.configureExam('regional9', ['regional9']);
       final papers = controller.myPapers;
       expect(
-        papers.map((p) => p.subject),
-        unorderedEquals(['korean', 'english', 'history']),
+        papers.map((p) => (p.year, p.subject)),
+        unorderedEquals([
+          (2026, 'korean'),
+          (2026, 'english'),
+          (2026, 'history'),
+          (2025, 'history'),
+        ]),
       );
       for (final p in papers) {
         expect(p.source, 'regional9');
@@ -101,7 +106,15 @@ void main() {
           expect(q.data['choiceNotes'], hasLength(4));
         }
       }
-      final paper = papers.singleWhere((p) => p.subject == 'korean');
+      final paper = papers.singleWhere(
+        (p) => p.subject == 'korean' && p.year == 2026,
+      );
+      final prior = papers.singleWhere(
+        (p) => p.subject == 'history' && p.year == 2025,
+      );
+      await controller.openPaper(prior);
+      final previous = prior.questions.first;
+      await controller.answer(previous, previous.key.single, 'sure');
       await controller.openPaper(paper);
       final q = paper.questions.first;
       await controller.answer(q, q.key.single, 'sure');
@@ -109,6 +122,7 @@ void main() {
       final copy = await StudyController.load(MemoryStorage(), bank);
       await copy.restore(controller.export());
       expect(copy.examTrack!['id'], 'regional9');
+      expect(copy.paperCorrect(prior), 1);
       expect(copy.paperCorrect(paper), 1);
       expect(copy.state['bookmarks'], contains(q.id));
     },

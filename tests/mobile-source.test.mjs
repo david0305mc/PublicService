@@ -16,7 +16,7 @@ test('mobile authoring is independent from generated web chunks and retains ever
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
  const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.filter(q=>q.programId!=='driving').length,10300+nine.length+historical.length);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
- assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,7886+nine.length+historical.length);
+ assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,7886+nine.length+historical.filter(q=>q.examType!=='regional9').length);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
 });
 
@@ -245,10 +245,15 @@ test('2025 final session completes two hundred scanned originals and retains tax
 test('first-stage civil papers retain reviewed choice notes and source images',async()=>{
  const source=await mobileContentSource({check:true});
  const papers={'psat7-verbal':25,'regional9-history':20,'regional9-english':20,'regional9-korean':20,'psat5-constitution':25,'psat5-judgment':40,'psat5-datainterpretation':40,'psat5-verbal':40,'psat7-datainterpretation':25,'psat7-judgment':25};
- for(const [key,count] of Object.entries(papers)){
-  const [exam,subject]=key.split('-');
-  const review=await read('mobile/content/reviews/'+exam+'-2026-'+subject+'.json');
-  const rows=source.records.filter(q=>q.examType===exam&&q.subjectId===subject);
+ const checks=Object.entries(papers).map(([key,count])=>[key.replace('-','-2026-'),count]);
+ for(const file of await readdir(new URL('../mobile/content/reviews/',import.meta.url))){
+  if(/^nine-regional9-\d{4}-[a-z]+\.json$/.test(file)) checks.push([file.slice(5,-5),20]);
+ }
+ for(const [key,count] of checks){
+  const [exam,year,subject]=key.split('-');
+  const review=await read('mobile/content/reviews/'+(year==='2026'?'':'nine-')+key+'.json');
+  const rows=source.records.filter(q=>q.examType===exam&&q.subjectId===subject&&q.year===Number(year));
+  if(exam==='regional9') assert.ok(rows.every(q=>q.programId==='civil-service'&&q.profileId==='regional9-choice'));
   assert.equal(rows.length,count);
   for(const q of rows){
    assert.equal(q.answer+1,review.answers[q.number-1]);
