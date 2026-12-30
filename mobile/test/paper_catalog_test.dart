@@ -97,9 +97,12 @@ void main() {
   testWidgets('police notes use subject and number without history weights', (
     tester,
   ) async {
-    final papers = sheets.where((g) => g['examDate'] == '2025-08-30');
-    expect(papers.length, 3);
-    final sheet = papers.singleWhere((g) => g['subject'] == '헌법');
+    const dates = {'2025-08-30', '2025-03-15'};
+    final papers = sheets.where((g) => dates.contains(g['examDate']));
+    expect(papers.length, dates.length * 3);
+    final sheet = papers.singleWhere(
+      (g) => g['examDate'] == '2025-08-30' && g['subject'] == '헌법',
+    );
     const counts = {'헌법': 20, '형사법': 40, '경찰학': 40};
     for (final paper in papers) {
       expect(paper['solutionCount'], counts[paper['subject']]);
