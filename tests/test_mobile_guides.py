@@ -527,3 +527,24 @@ class GuideTests(unittest.TestCase):
                     self.assertIn(common['answerTrack'], text)
                     subject = common.get('subject', guide['subject'])
                     self.assertEqual(text.split('□' + subject)[1].split('□')[0], row)
+
+    def test_hann_page_and_score(self):
+        # Last question on each original PDF page, independently of the answer sheet.
+        ends = {
+            'hann79': [4, 9, 13, 17, 21, 25, 29, 34, 38, 42, 46, 50],
+        }
+        for key, last in ends.items():
+            with self.subTest(key=key):
+                level = 'basic' if 'basic' in key else 'advanced'
+                meta = read(CONTENT / 'reviews' / f'hann-{level}-{key[-2:]}-source.json')
+                doc = self.records[key]['originals'][0]
+                with fitz.open(original(doc['paper'])) as paper:
+                    self.assertEqual(len(last), len(paper))
+                self.assertEqual(len(self.guides[key]['items']), last[-1])
+                self.assertEqual(len(meta['rows']), last[-1])
+                for item, (number, answer, score) in zip(self.guides[key]['items'], meta['rows']):
+                    self.assertEqual((item['number'], item['answer']), (number, answer))
+                    page = next(p for p, end in enumerate(last, 1) if number <= end)
+                    heading, _, explanation = item['summary'].partition('\n')
+                    self.assertEqual(heading, f'문제지 {page}쪽 · {score}점')
+                    self.assertGreater(len(explanation), 12)
