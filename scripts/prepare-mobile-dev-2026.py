@@ -659,6 +659,9 @@ def table(xml, accounting=False, algorithms=False):
         assert len(rows) == 17 and all(len(row) == 5 for row in rows)
         assert [''.join(row[:4]) for row in rows[1:]] == [format(i, '04b') for i in range(16)]
         return dict(type='table', caption='진리표', rows=[scripts, *rows[1:]])
+    if rows == [['[NH4+]'], ['[NH3]']]:
+        # The only visible border between these HWP cells is the fraction bar.
+        return dict(type='text', text='[NH₄⁺] / [NH₃]')
     if len(rows) == 2 and rows[1] == ['폐수 시료의 부피']:
         assert len(rows[0]) == 1 and ''.join(rows[0][0].split()) == '희석수의부피＋폐수시료의부피'
         return dict(type='text', text=f'({rows[0][0]}) / ({rows[1][0]})')

@@ -28,6 +28,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('『대동사강』', rows[19]['content']['prompt'][1][1]['text'])
         self.assertEqual([q['answer'] + 1 for q in rows[-2:]], [1, 2])
 
+    def test_ammonium_ratio(self):
+        question = read('mobile/content/nine-history/national-2025-engineering.json')['questions'][8]
+        tokens = question['content']['prompt'][0]
+        self.assertIn('[NH₄⁺] / [NH₃]', [t.get('text') for t in tokens])
+        self.assertTrue(any(t.get('sup') and t['text'] == '-10' for t in tokens))
+        self.assertEqual(question['answer'], 0)
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

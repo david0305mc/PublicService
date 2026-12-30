@@ -216,3 +216,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-counseling.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 6번 [한국상담학회 윤리강령](https://renewal.counselors.or.kr/portal/service/kca_ethic_rule)에 따라 보호자 요청과 안전 관련 예외를 구분했다. 10번 [생애진로사정의 면접 구조](https://www.ncert.nic.in/depfe/pdf/Modules/Module_9_DCGC.pdf#page=53), 14번 [갓프레드슨의 발달 단계](https://www1.udel.edu/educ/gottfredson/reprints/2002CCtheory.pdf) 확인.
 - 앱 mobile-5b8e6720196f74144367, 기존 11,328문항 원장 유지, 총 11,348문항. 9급 누적 6,449개. Python 24개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,111개 번호에 무효 문항 포함. 다음은 2025 국가직 환경공학개론 나책형 1번. 9번 이온 농도비를 원본 가로선과 대조한 뒤 지방직으로 이어간다.
+
+### 2025년 국가직 환경공학개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-engineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 9번 HWPX 2행 표 테두리 14·15의 가로선을 확인해 [NH₄⁺] / [NH₃]로 복원하고 지수와 함께 검사했다. 9·10·11·14·18번을 독립 계산했다. 8번 [COD 적용범위](https://www.incheon.go.kr/ecopia/EC050401/1953153), 16번 [파리협정 제2조](https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf), 20번 환경영향평가법 시행령 별표 1 대조.
+- 앱 mobile-10fa90cea22ae8139bfa, 기존 11,348문항 원장 유지, 총 11,368문항. 9급 누적 6,469개. Python 25개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,091개 번호에 무효 문항 포함. 다음은 2025 지방직 환경공학개론 B책형 1번.
