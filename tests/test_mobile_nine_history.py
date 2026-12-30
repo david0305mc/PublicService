@@ -38,6 +38,20 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('γ선', rows[18]['options'][2])
         self.assertIn(rows[18]['options'][2], rows[18]['text'])
 
+    def test_forestry_formulae(self):
+        rows = read('mobile/content/nine-history/national-2025-management.json')['questions']
+        self.assertEqual(rows[12]['options'][1], '(S)/(S′)×(L)/(L′)')
+        self.assertIn('G′', rows[12]['prompt'])
+        self.assertEqual(rows[19]['options'], [
+            '(R(1+p)^(n-m))/((1+p)^(n)-1)',
+            '(R((1+p)^(mn)-1))/((1+p)^(m)-1)',
+            '(R((1+p)^(m-n)-1))/((1+p)^(mn)((1+p)^(m)-1))',
+            '(R((1+p)^(n-m)-1))/((1+p)^(n)((1+p)^(m)-1))',
+        ])
+        for option in rows[19]['content']['options']:
+            token, = [t for line in option for t in line if t['type'] == 'equation']
+            self.assertIn('over', token['sourceScript'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

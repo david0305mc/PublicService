@@ -3063,3 +3063,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 재배학개론](mobile/content/reviews/nine-national-2025-crop.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,649개 수록.
 
 [지방직 재배학개론](mobile/content/reviews/nine-local-2025-crop.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,669개 수록.
+
+[국가직 임업경영](mobile/content/reviews/nine-national-2025-management.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,689개 수록.

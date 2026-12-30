@@ -220,6 +220,25 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('2025 national forest formulae at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['13', '20']) {
+      final q = bank.byId['official-2025-national-management-$number']!;
+      expect(q.body, isNot(contains('LEFT')));
+      expect(q.body, isNot(contains('prime')));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('2025 local bearing fraction at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;

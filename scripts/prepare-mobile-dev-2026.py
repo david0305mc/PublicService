@@ -582,6 +582,18 @@ def table(xml, accounting=False, algorithms=False):
     root = ET.fromstring(xml)
     # Nested blanks in security #17 are part of their parent paragraph.
     scripts = [e.text for e in root.iterfind('.//{*}script')]
+    if [''.join(v.replace(chr(96), '').split()) for v in scripts] == [
+            'S', 'Sprime', 'L', 'Lprime', 'G', 'Gprime']:
+        # Keep the six indices in the order used in the forest appraisal table.
+        paragraphs = root.findall('./{*}tr/{*}tc/{*}subList/{*}p')
+        assert len(paragraphs) == 6
+        lines = []
+        for paragraph, symbol in zip(paragraphs, ('S', 'S′', 'L', 'L′', 'G', 'G′')):
+            parts = [inline_text(t) for t in paragraph.iterfind('.//{*}t')]
+            label = ''.join(parts)
+            assert label.count(':') == 1
+            lines.append(label.replace(':', symbol+' :', 1))
+        return dict(type='text', text='\n'.join(lines))
     if scripts == ['R', 'Q  _{1}', 'I  _{rm B it}', 'V  _{CC}']:
         return dict(type='text', text='ㄱ. 저항 R\nㄴ. Q₁의 이미터 면적\nㄷ. 바이어스 전류 I_B\nㄹ. 바이어스 전압 V_CC')
     if scripts and scripts != list('ABCDF'):
@@ -902,7 +914,7 @@ def statistics_box(xml):
     return parts[:-1]
 
 
-def blocks(source, prefix, image, styles, *, statistics=False, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False, algorithms=False):
+def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, native_math=False, chemical=False, chemistry=False, accounting=False, economics=False, database=False, algorithms=False):
     result = []
     for paragraph in source:
         line = []
@@ -911,6 +923,9 @@ def blocks(source, prefix, image, styles, *, statistics=False, native_math=False
                 line.append(dict(type='text', text=t['text'].replace('\t', '  '), **styles[t['charStyle']]))
             elif t['type'] == 'equation' and native_math:
                 script = t['sourceScript']
+                if forestry:
+                    # LEFT/RIGHT braces are visible grouping delimiters, unlike HWP argument braces.
+                    script = script.replace('LEFT {', '(').replace('RIGHT }', ')').replace('^{mn}', '^{m n}')
                 if statistics:
                     line.append(statistics_equation(script))
                     continue
@@ -1076,10 +1091,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    flags = dict(statistics=r['subjectId'] == 'statisticsintro',
+    forestry = r['year'] == 2025 and r['subjectId'] == 'management'
+    flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     pending = {p['number'] for p in r.get('pending', [])}
     included = [q for q in draft['questions'] if q['number'] not in pending]

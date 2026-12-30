@@ -174,3 +174,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-crop.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 11번 원본 표 여덟 줄의 교배 순서와 앱 본문 줄바꿈을 확인했다. 15번 [꽃등에 자료](https://entomology.ces.ncsu.edu/biological-control-information-center/beneficial-predators/hover-fly/)와 17번 [UPOV 품종 심사 기준](https://www.upov.int/en/find-and-explore/information-and-guidance/examination-guidance) 참조.
 - 앱 mobile-3f2c6191ec4345ede608, 기존 11,188문항 원장 유지, 총 11,208문항. 9급 누적 6,309개. Python 20개, Node 44개, Flutter 9급 41개와 이미지·웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,251개 번호에 무효 문항 포함. 다음은 2025 국가직 임업경영 나책형 1번. 13번 표 안 지수 기호 및 20번 지수와 괄호 대조 필요.
+
+### 2025년 국가직 임업경영 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-management.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 13번 지수 기호와 20번 네 분수의 괄호·지수를 확인했다. [산림청예규 제706호](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000220714)와 별표를 참조했다. 시험일 기준 산림기본법 제11조, 국유림법 제6·8조 및 시행규칙 제10조, 탄소흡수원법 제5조, 임업 및 산촌 진흥촉진에 관한 법률 제19조를 대조했다.
+- 앱 mobile-f07146c17384675d236c, 기존 11,208문항 원장 유지, 총 11,228문항. 9급 누적 6,329개. Python 21개, Node 44개, Flutter 42개(360픽셀 수식 표시 포함), 앱 이미지·웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,231개 번호에 무효 문항 포함. 다음은 2025 지방직 임업경영 B책형 1번. 2번 중첩 표 분수와 20번 오차행렬 확인 필요.
