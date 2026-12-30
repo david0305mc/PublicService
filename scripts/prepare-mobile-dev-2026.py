@@ -1582,7 +1582,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             marks['underline'] = True
         styles[style.get('id')] = marks
     figures = []
+    pending = {p['number'] for p in r.get('pending', [])}
     for a in draft['imageCandidates']:
+        if a['placements'] and all(t['number'] in pending for t in a['placements']):
+            continue
         if binary:
             raw = (extract_root/a['originalFile']).read_bytes()
         else:
@@ -1664,7 +1667,6 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
                  native_math=beam or folder == 'images/national/2024/structure/' or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
-    pending = {p['number'] for p in r.get('pending', [])}
     included = [q for q in draft['questions'] if q['number'] not in pending]
     assert len(included) == len(r['solutions'])
     for q, s in zip(included, r['solutions']):

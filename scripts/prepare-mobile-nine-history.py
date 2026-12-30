@@ -53,13 +53,19 @@ def build(r, *, check=True):
             if (name, book, page) == (r['subjectName'], r['booklet'], r['answerPage'])]
     require(key == [(v,) for v in r['answers']], '최종정답')
     require(not r['expertReviewed'] and not r['currentStandardReviewed'], '검토 구분')
-    require([s['number'] for s in r['solutions']] == list(range(1, 21)), '번호')
+    pending = [6, 9, 13, 20] if (exam, year, subject) == ('national', 2024, 'network') else []
+    require([p['number'] for p in r.get('pending', [])] == pending, '보류 번호')
+    for item in r.get('pending', []):
+        require(item['reason'].strip() and item['officialAnswer'] == r['answers'][item['number']-1], '보류 근거')
+    require([s['number'] for s in r['solutions']] == [n for n in range(1, 21) if n not in pending], '번호')
     for s in r['solutions']:
         require(s['unit'].strip() and s['summary'].strip() and len(s['choiceNotes']) == 4
                 and all(v.strip() for v in s['choiceNotes']), '해설')
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2024, 'network'): [
+            ('BinData/BIN0001.tif', '161995443214a5d6e1e9fc401ec3bdc4e72f99bd562d6b2463c67369b9d00efe', 20, 'prompt')],
         ('national', 2024, 'machine'): [
             ('BinData/BIN0001.tif', '6c153bedef1c255db582f74a825c981f9b1c1ac5bd1159af0bc329af06d7f75b', 7, 'prompt')],
         ('national', 2024, 'design'): [
@@ -282,6 +288,7 @@ def build(r, *, check=True):
             ('BinData/image17.tif', '1a84c3299d2147948b33626ab0f9f194cf1c9a745375b989aa42eec11847f0e5', 14, 'prompt'),
             ('BinData/image18.tif', '46289eecbbc300f7a26024307d391f95ecef74dbf43552de9d41ae8222cb2444', 17, 'prompt')])
         expected.sort(key=lambda item: int(item[0][13:-4]))
+    expected = [entry for entry in expected if entry[2] not in pending]
     # Re-extract under an isolated root, never rewrite the shared staging area.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         path = Path(tmp)/source['path']
@@ -290,7 +297,7 @@ def build(r, *, check=True):
         rows, images = dev['hwpx_paper'](
             dict(r, solutions=[dict(s, formula='') for s in r['solutions']]),
             '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp), check_images=check)
-    require(len(images) == len(expected) and len(rows) == 20, '내용 확인 필요')
+    require(len(images) == len(expected) and len(rows) == 20 - len(pending), '내용 확인 필요')
     require([(a['sourceMember'], a['sha256']) for a in images] ==
             [item[:2] for item in expected], '원본 그림 순서')
     require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==

@@ -1,0 +1,3856 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-national-network-01",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "주소 결정",
+      "prompt": "공격자가 ARP 스푸핑 공격으로 위조하려는 것은?",
+      "options": [
+        "Port 번호",
+        "ICMP 에코 요청 패킷",
+        "MAC 주소",
+        "DNS 응답 메시지"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "공격자가 "
+            },
+            {
+              "type": "text",
+              "text": "ARP "
+            },
+            {
+              "type": "text",
+              "text": "스푸핑 공격으로 위조하려는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Port "
+              },
+              {
+                "type": "text",
+                "text": "번호"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ICMP "
+              },
+              {
+                "type": "text",
+                "text": "에코 요청 패킷"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "MAC "
+              },
+              {
+                "type": "text",
+                "text": "주소"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNS "
+              },
+              {
+                "type": "text",
+                "text": "응답 메시지"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "공격자가 ARP 스푸핑 공격으로 위조하려는 것은?\n①Port 번호\n②ICMP 에코 요청 패킷\n③MAC 주소\n④DNS 응답 메시지",
+      "answer": 2,
+      "explanation": "ARP는 같은 링크에서 IPv4 주소에 대응하는 MAC 주소를 알아내는 프로토콜이다. 대응표에서 물리 주소에 해당하는 것이 ③이다.",
+      "choiceNotes": [
+        "포트 번호는 전송 계층의 통신 종단을 구별한다.",
+        "에코 요청은 ICMP의 도달성 확인 메시지다.",
+        "ARP 대응표의 링크 계층 주소가 MAC 주소다.",
+        "DNS 응답은 도메인 이름 등에 대한 질의 결과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-02",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "라우팅 테이블",
+      "prompt": "route 명령으로 얻은 라우팅 테이블 정보와 같은 결과물을 출력할 수 있는 것은?",
+      "options": [
+        "traceroute",
+        "tcpdump",
+        "netstat",
+        "ping"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "route "
+            },
+            {
+              "type": "text",
+              "text": "명령으로 얻은 라우팅 테이블 정보와 같은 결과물을 출력할 수 "
+            },
+            {
+              "type": "text",
+              "text": "있는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "traceroute"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "tcpdump"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "netstat "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ping"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "route 명령으로 얻은 라우팅 테이블 정보와 같은 결과물을 출력할 수 있는 것은?\n①traceroute\n②tcpdump\n③netstat\n④ping",
+      "answer": 2,
+      "explanation": "netstat은 소켓 상태 외에도 라우팅 테이블을 표시하는 기능을 갖는다. 목적지별 경로 정보를 묻고 있다.",
+      "choiceNotes": [
+        "traceroute는 특정 목적지까지 거치는 홉을 추적한다.",
+        "tcpdump는 인터페이스에서 관측한 패킷을 표시한다.",
+        "netstat의 라우팅 정보에는 목적지와 게이트웨이 등이 나온다.",
+        "ping은 응답 여부와 왕복 시간 등을 확인한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-03",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "네트워크 구획",
+      "prompt": "다음에서 설명하는 것은?\n○  외부 방화벽과 내부 방화벽 사이에 존재한다. ○  외부에서 접속할 수 있어야 하며 보호되어야 하는 시스템(예: 회사의 웹사이트, 이메일 서버 등)을 여기에 배치한다.",
+      "options": [
+        "NAT(Network Address Translation)",
+        "DMZ(Demilitarized Zone)",
+        "VPN(Virtual Private Network)",
+        "PAN(Personal Area Network)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "외부 방화벽과 내부 방화벽 사이에 존재한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "외부에서 접속할 수 있어야 하며 보호되어야 하는 시스템(예: "
+            },
+            {
+              "type": "text",
+              "text": "회사의 웹사이트, 이메일 서버 등)을 여기에 배치한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NAT(Network Address Translation)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DMZ(Demilitarized Zone)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "VPN(Virtual Private Network)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PAN(Personal Area Network)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 것은?\n○  외부 방화벽과 내부 방화벽 사이에 존재한다. ○  외부에서 접속할 수 있어야 하며 보호되어야 하는 시스템(예: 회사의 웹사이트, 이메일 서버 등)을 여기에 배치한다.\n①NAT(Network Address Translation)\n②DMZ(Demilitarized Zone)\n③VPN(Virtual Private Network)\n④PAN(Personal Area Network)",
+      "answer": 1,
+      "explanation": "외부에 서비스를 제공하는 서버와 내부 업무망을 분리하는 중간 영역이 DMZ다. 그림 없이도 두 방화벽 사이의 위치가 단서다.",
+      "choiceNotes": [
+        "NAT는 패킷의 주소를 변환하는 기능이다.",
+        "DMZ에는 외부에서 접근할 필요가 있는 서버를 둘 수 있다.",
+        "VPN은 공용망 등을 통해 사설 연결을 제공한다.",
+        "PAN은 개인 주변 기기를 연결하는 근거리 통신망이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-04",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "접근 통제",
+      "prompt": "접근 제어 방식에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\n(가) 는 사용자 ID가 아닌 시스템에서 정의한 사용자의 역할을 바탕으로 접근 권한을 정의한다. 각 사용자는 (나) 정적 또는 동적으로 할당될 수 있다.\n(가)    (나)",
+      "options": [
+        "DAC  하나의 역할에만",
+        "DAC  여러 개의 역할에",
+        "RBAC  하나의 역할에만",
+        "RBAC  여러 개의 역할에"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "접근 제어 방식에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 "
+            },
+            {
+              "type": "text",
+              "text": "바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "는 사용자 "
+            },
+            {
+              "type": "text",
+              "text": "ID"
+            },
+            {
+              "type": "text",
+              "text": "가 아닌 시스템에서 정의한 사용자의 역할을 "
+            },
+            {
+              "type": "text",
+              "text": "바탕으로 접근 권한을 정의한다. 각 사용자는 "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "정적 또는 동적으로 할당될 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DAC"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하나의 역할에만"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DAC"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "여러 개의 역할에"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RBAC"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하나의 역할에만"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RBAC"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "여러 개의 역할에"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "접근 제어 방식에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\n(가) 는 사용자 ID가 아닌 시스템에서 정의한 사용자의 역할을 바탕으로 접근 권한을 정의한다. 각 사용자는 (나) 정적 또는 동적으로 할당될 수 있다.\n(가)    (나)\n①DAC  하나의 역할에만\n②DAC  여러 개의 역할에\n③RBAC  하나의 역할에만\n④RBAC  여러 개의 역할에",
+      "answer": 3,
+      "explanation": "역할 기반 접근 제어에서는 권한을 역할에 부여하고 사용자에게 필요한 역할들을 할당한다. 한 사람이 여러 직무를 겸할 수도 있다.",
+      "choiceNotes": [
+        "DAC는 자원 소유자 등의 재량에 따라 권한을 부여한다.",
+        "복수 역할은 가능하지만 역할을 기준으로 삼는 방식은 RBAC다.",
+        "역할 기반이라는 점은 맞으나 한 역할로 한정할 근거가 없다.",
+        "RBAC에서는 여러 역할을 한 사용자에게 연결할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-05",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "HTTP 메소드",
+      "prompt": "HTTP 버전 1.1에서 정의된 메소드의 설명으로 옳지 않은 것은?",
+      "options": [
+        "POST는 서버가 클라이언트에게 문서를 전달하는 데 사용한다.",
+        "GET은 클라이언트가 서버에게 문서를 요청할 때 사용한다.",
+        "HEAD는 클라이언트가 문서 자체가 아니라 문서에 대한 정보를 원할 때 사용한다.",
+        "TRACE는 클라이언트가 검사 목적으로 서버에게 정보 반환을 요청하는 데 사용한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "HTTP "
+            },
+            {
+              "type": "text",
+              "text": "버전 1.1에서 정의된 메소드의 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "POST"
+              },
+              {
+                "type": "text",
+                "text": "는 서버가 클라이언트에게 문서를 전달하는 데 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "GET"
+              },
+              {
+                "type": "text",
+                "text": "은 클라이언트가 서버에게 문서를 요청할 때 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "HEAD"
+              },
+              {
+                "type": "text",
+                "text": "는 클라이언트가 문서 자체가 아니라 문서에 대한 정보를 "
+              },
+              {
+                "type": "text",
+                "text": "원할 때 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TRACE"
+              },
+              {
+                "type": "text",
+                "text": "는 클라이언트가 검사 목적으로 서버에게 정보 반환을 "
+              },
+              {
+                "type": "text",
+                "text": "요청하는 데 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "HTTP 버전 1.1에서 정의된 메소드의 설명으로 옳지 않은 것은?\n①POST는 서버가 클라이언트에게 문서를 전달하는 데 사용한다.\n②GET은 클라이언트가 서버에게 문서를 요청할 때 사용한다.\n③HEAD는 클라이언트가 문서 자체가 아니라 문서에 대한 정보를 원할 때 사용한다.\n④TRACE는 클라이언트가 검사 목적으로 서버에게 정보 반환을 요청하는 데 사용한다.",
+      "answer": 0,
+      "explanation": "POST는 클라이언트가 보낸 내용을 대상 자원의 규칙에 따라 처리하도록 요청하는 메소드다. 서버가 문서를 보내는 동작으로 정의한 ①이 틀렸다.",
+      "choiceNotes": [
+        "서버의 응답에 문서가 포함될 수 있어도 POST 자체는 처리 요청이다.",
+        "GET은 자원의 현재 표현을 요청한다.",
+        "HEAD 응답에는 본문이 없어 헤더 정보를 확인할 때 적합하다.",
+        "TRACE는 받은 요청을 되돌려 경로를 진단하는 용도다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-07",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "일회용 비밀번호",
+      "prompt": "서버가 클라이언트로부터 받은 비밀키에 대하여 여러 번 해시 함수를 적용하여 얻은 해시 체인으로 일회용 비밀번호(OTP)를 생성하는 것은?",
+      "options": [
+        "S/KEY 방식",
+        "시간 동기화 방식",
+        "이벤트 동기화 방식",
+        "챌린지－응답 방식"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "서버가 클라이언트로부터 받은 비밀키에 대하여 여러 번 해시 함수를 "
+            },
+            {
+              "type": "text",
+              "text": "적용하여 얻은 해시 체인으로 일회용 비밀번호("
+            },
+            {
+              "type": "text",
+              "text": "OTP)"
+            },
+            {
+              "type": "text",
+              "text": "를 생성하는 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "S/KEY "
+              },
+              {
+                "type": "text",
+                "text": "방식"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "시간 동기화 방식"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이벤트 동기화 방식"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "챌린지"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "응답 방식"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "서버가 클라이언트로부터 받은 비밀키에 대하여 여러 번 해시 함수를 적용하여 얻은 해시 체인으로 일회용 비밀번호(OTP)를 생성하는 것은?\n①S/KEY 방식\n②시간 동기화 방식\n③이벤트 동기화 방식\n④챌린지－응답 방식",
+      "answer": 0,
+      "explanation": "S/KEY의 특징은 일방향 해시를 반복해 만든 값들의 연쇄다. 시각이나 사건 횟수를 동기화하는 방식과 구분한다.",
+      "choiceNotes": [
+        "해시 연쇄의 값을 일회용 인증에 쓰는 방식이다.",
+        "시간 동기화는 일정 시간 구간을 공통 기준으로 삼는다.",
+        "이벤트 동기화는 발생 횟수 등을 맞춰 값을 생성한다.",
+        "챌린지 방식에서는 제시받은 질의에 대한 응답을 계산한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-08",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "무선 랜 보안",
+      "prompt": "WPA(Wi-Fi Protected Access)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "WPA는 WEP의 보안 취약점을 보완하기 위해 제안되었다.",
+        "WPA의 TKIP는 암호 알고리즘으로 AES를 사용한다.",
+        "WPA-EAP는 인증을 위해서 RADIUS 서버를 이용할 수 있다.",
+        "WPA-PSK는 사전에 공유된 비밀키를 사용한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "WPA(Wi-Fi Protected Access)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "WPA"
+              },
+              {
+                "type": "text",
+                "text": "는 "
+              },
+              {
+                "type": "text",
+                "text": "WEP"
+              },
+              {
+                "type": "text",
+                "text": "의 보안 취약점을 보완하기 위해 제안되었다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "WPA"
+              },
+              {
+                "type": "text",
+                "text": "의 "
+              },
+              {
+                "type": "text",
+                "text": "TKIP"
+              },
+              {
+                "type": "text",
+                "text": "는 암호 알고리즘으로 "
+              },
+              {
+                "type": "text",
+                "text": "AES"
+              },
+              {
+                "type": "text",
+                "text": "를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "WPA-EAP"
+              },
+              {
+                "type": "text",
+                "text": "는 인증을 위해서 "
+              },
+              {
+                "type": "text",
+                "text": "RADIUS "
+              },
+              {
+                "type": "text",
+                "text": "서버를 이용할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "WPA-PSK"
+              },
+              {
+                "type": "text",
+                "text": "는 사전에 공유된 비밀키를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "WPA(Wi-Fi Protected Access)에 대한 설명으로 옳지 않은 것은?\n①WPA는 WEP의 보안 취약점을 보완하기 위해 제안되었다.\n②WPA의 TKIP는 암호 알고리즘으로 AES를 사용한다.\n③WPA-EAP는 인증을 위해서 RADIUS 서버를 이용할 수 있다.\n④WPA-PSK는 사전에 공유된 비밀키를 사용한다.",
+      "answer": 1,
+      "explanation": "초기 WPA의 TKIP는 RC4를 사용한다. AES를 쓰는 CCMP와 혼동한 ②가 틀렸다.",
+      "choiceNotes": [
+        "WPA는 기존 WEP의 문제점을 보완하려고 도입됐다.",
+        "TKIP에 AES를 대응시키면 암호 방식이 맞지 않는다.",
+        "기업용 인증 환경에서 RADIUS를 인증 서버로 사용할 수 있다.",
+        "PSK는 접속 전에 공유한 키를 뜻한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-10",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "IPsec",
+      "prompt": "(가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\n○  (가) 은/는 네트워크 레벨에서 패킷에 대한 보안을 제공하기 위해 설계된 프로토콜의 모음이다. ○  (가) 이/가 지원하는 (나) 에서는 새로운 IP 헤더가 추가된다.\n(가)    (나)",
+      "options": [
+        "IPSec  전송모드",
+        "IPSec  터널모드",
+        "TLS  전송모드",
+        "TLS  터널모드"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "(가)와 (나)에 들어갈 내용을 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "은/는 네트워크 레벨에서 패킷에 대한 보안을 제공하기 "
+            },
+            {
+              "type": "text",
+              "text": "위해 설계된 프로토콜의 모음이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "이/가 지원하는 "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "에서는 새로운 "
+            },
+            {
+              "type": "text",
+              "text": "IP "
+            },
+            {
+              "type": "text",
+              "text": "헤더가 "
+            },
+            {
+              "type": "text",
+              "text": "추가된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IPSec"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송모드"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IPSec"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "터널모드"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TLS"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송모드"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TLS"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "터널모드"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\n○  (가) 은/는 네트워크 레벨에서 패킷에 대한 보안을 제공하기 위해 설계된 프로토콜의 모음이다. ○  (가) 이/가 지원하는 (나) 에서는 새로운 IP 헤더가 추가된다.\n(가)    (나)\n①IPSec  전송모드\n②IPSec  터널모드\n③TLS  전송모드\n④TLS  터널모드",
+      "answer": 1,
+      "explanation": "IP 계층의 보안 프로토콜 모음은 IPsec이다. 원래 IP 패킷 전체를 안에 넣고 외부 IP 헤더를 붙이는 방식은 터널 모드다.",
+      "choiceNotes": [
+        "전송 모드는 원래 IP 헤더를 이용한다.",
+        "터널 모드에서는 바깥쪽 IP 헤더가 추가된다.",
+        "TLS는 일반적으로 TCP 위에서 통신을 보호한다.",
+        "문제의 두 가지 IP 패킷 보호 모드는 IPsec의 구분이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-11",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "무선 매체 접근",
+      "prompt": "무선 랜의 MAC 프레임에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\n802.11 무선 랜 표준의 매체 접속 프로토콜은 (가) 이고, 무선 MAC 계층 프레임 포맷에는 (나) 개의 주소 필드가 있다.\n(가)    (나)",
+      "options": [
+        "CSMA/CD  2",
+        "CSMA/CD  4",
+        "CSMA/CA  2",
+        "CSMA/CA  4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "무선 랜의 "
+            },
+            {
+              "type": "text",
+              "text": "MAC "
+            },
+            {
+              "type": "text",
+              "text": "프레임에 대한 다음 설명의 (가)와 (나)에 들어갈 "
+            },
+            {
+              "type": "text",
+              "text": "내용을"
+            },
+            {
+              "type": "text",
+              "text": " 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "802.11 무선 랜 표준의 매체 접속 프로토콜은 "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "이고, "
+            },
+            {
+              "type": "text",
+              "text": "무선 "
+            },
+            {
+              "type": "text",
+              "text": "MAC "
+            },
+            {
+              "type": "text",
+              "text": "계층 프레임 포맷에는 "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "개의 주소 필드가 "
+            },
+            {
+              "type": "text",
+              "text": "있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "CSMA/CD"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "CSMA/CD"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "CSMA/CA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "CSMA/CA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "무선 랜의 MAC 프레임에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\n802.11 무선 랜 표준의 매체 접속 프로토콜은 (가) 이고, 무선 MAC 계층 프레임 포맷에는 (나) 개의 주소 필드가 있다.\n(가)    (나)\n①CSMA/CD  2\n②CSMA/CD  4\n③CSMA/CA  2\n④CSMA/CA  4",
+      "answer": 3,
+      "explanation": "IEEE 802.11의 경쟁 기반 접근은 충돌 회피 방식이다. 일반 MAC 데이터 프레임 형식에는 조건에 따라 최대 네 개의 주소 필드가 있다.",
+      "choiceNotes": [
+        "CD는 충돌 검출을 뜻하며 주소 수도 둘로 한정되지 않는다.",
+        "최대 필드 수는 맞지만 무선에서는 충돌 회피를 쓴다.",
+        "송수신기와 최종 출발지·목적지가 다르면 두 필드만으로 부족하다.",
+        "CSMA/CA와 주소 필드 네 개가 모두 맞는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-12",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "TLS 핸드셰이크",
+      "prompt": "SSL/TLS 핸드셰이크 프로토콜에서 클라이언트가 보내는 client_hello 메시지에 포함되지 않는 것은?",
+      "options": [
+        "난수",
+        "클라이언트가 지원하는 암호 그룹(Cipher Suite) 목록",
+        "클라이언트가 지원하는 압축 방식 목록",
+        "인증서"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SSL/TLS "
+            },
+            {
+              "type": "text",
+              "text": "핸드셰이크 프로토콜에서 클라이언트가 보내는 "
+            },
+            {
+              "type": "text",
+              "text": "client_hello "
+            },
+            {
+              "type": "text",
+              "text": "메시지에 포함되지 않는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "난수"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "클라이언트가 지원하는 암호 그룹("
+              },
+              {
+                "type": "text",
+                "text": "Cipher Suite) "
+              },
+              {
+                "type": "text",
+                "text": "목록"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "클라이언트가 지원하는 압축 방식 목록"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증서"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SSL/TLS 핸드셰이크 프로토콜에서 클라이언트가 보내는 client_hello 메시지에 포함되지 않는 것은?\n①난수\n②클라이언트가 지원하는 암호 그룹(Cipher Suite) 목록\n③클라이언트가 지원하는 압축 방식 목록\n④인증서",
+      "answer": 3,
+      "explanation": "TLS 1.2의 ClientHello는 협상에 필요한 난수와 지원 목록을 담는다. 인증서가 필요하면 별도 Certificate 메시지로 전달한다.",
+      "choiceNotes": [
+        "클라이언트가 생성한 난수가 들어간다.",
+        "서버가 선택할 수 있도록 암호 스위트 목록을 제시한다.",
+        "기존 TLS 형식에는 압축 방식 목록 필드가 있다.",
+        "인증서는 초기 협상 목록과 구분되는 메시지로 보낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-14",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "TCP 연결 설정",
+      "prompt": "다음은 TCP 3-Way Handshaking 과정의 예를 나타낸 것이다. (가) ～ (라)에 들어갈 숫자를 바르게 연결한 것은? (단, C: Client, S: Server, [ ]: 세그먼트 플래그, seq: 순서 번호, ack: 확인응답 번호)\nC → S, [SYN] seq ＝ 102 S → C, [SYN－ACK] seq ＝ (가) , ack ＝ (나)  C → S, [ACK] seq ＝ (다) , ack ＝ (라)\n(가)    (나)    (다)    (라)",
+      "options": [
+        "213  102  103  214",
+        "102  103  103  214",
+        "103  102  213  214",
+        "330  103  103  331"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 "
+            },
+            {
+              "type": "text",
+              "text": "TCP 3-Way Handshaking "
+            },
+            {
+              "type": "text",
+              "text": "과정의 예를 나타낸 것이다. "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "～"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(라)에 들어갈 숫자를 바르게 연결한 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "C: Client, "
+            },
+            {
+              "type": "text",
+              "text": "S: Server, [ ]: "
+            },
+            {
+              "type": "text",
+              "text": "세그먼트 플래그, "
+            },
+            {
+              "type": "text",
+              "text": "seq: "
+            },
+            {
+              "type": "text",
+              "text": "순서 번호, "
+            },
+            {
+              "type": "text",
+              "text": "ack: "
+            },
+            {
+              "type": "text",
+              "text": "확인응답 번호)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "→"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "S, [SYN] seq"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "102"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "S"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "→"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "C, [SYN"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "ACK] seq"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": ", ack"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "→"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "S, [ACK] seq"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": ", ack"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(라)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(다)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(라)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "213"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "102"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "103"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "214"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "102"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "103"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "103"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "214"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "103"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "102"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "213"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "214"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "330"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "103"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "103"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "331"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 TCP 3-Way Handshaking 과정의 예를 나타낸 것이다. (가) ～ (라)에 들어갈 숫자를 바르게 연결한 것은? (단, C: Client, S: Server, [ ]: 세그먼트 플래그, seq: 순서 번호, ack: 확인응답 번호)\nC → S, [SYN] seq ＝ 102 S → C, [SYN－ACK] seq ＝ (가) , ack ＝ (나)  C → S, [ACK] seq ＝ (다) , ack ＝ (라)\n(가)    (나)    (다)    (라)\n①213  102  103  214\n②102  103  103  214\n③103  102  213  214\n④330  103  103  331",
+      "answer": 3,
+      "explanation": "SYN은 순서 번호 하나를 소비한다. 클라이언트의 다음 번호는 103이고 서버의 최초 번호가 330이면 이를 확인하는 번호는 331이다.",
+      "choiceNotes": [
+        "서버가 확인할 번호는 102에서 하나 증가한 103이다.",
+        "서버 최초 번호를 102로 두면 마지막 확인 번호는 103이어야 한다.",
+        "클라이언트의 다음 순서 번호가 213으로 바뀔 이유가 없다.",
+        "두 방향 모두 상대편 SYN의 번호에 1을 더해 확인했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-15",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "블록 암호 규격",
+      "prompt": "암호 알고리즘에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "SEED는 128비트의 블록 암호 알고리즘이며, SEED 128과 SEED 256의 키 길이는 각각 128비트와 256비트이다.",
+        "HIGHT는 경량 환경 및 하드웨어의 효율성 향상을 위해 개발된 128비트의 블록 암호 알고리즘이다.",
+        "DES는 64비트의 블록 암호 알고리즘으로 16라운드로 구성되어 있다.",
+        "LEA는 국내에서 개발된 128비트의 블록 암호 알고리즘으로 128비트, 192비트, 256비트의 비밀키를 사용할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "암호 알고리즘에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SEED"
+              },
+              {
+                "type": "text",
+                "text": "는 128비트의 블록 암호 알고리즘이며, "
+              },
+              {
+                "type": "text",
+                "text": "SEED 128"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "text",
+                "text": "SEED 256"
+              },
+              {
+                "type": "text",
+                "text": "의 키 길이는 각각 128비트와 256비트이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "HIGHT"
+              },
+              {
+                "type": "text",
+                "text": "는 경량 환경 및 하드웨어의 효율성 향상을 위해 개발된 "
+              },
+              {
+                "type": "text",
+                "text": "128비트의 블록 암호 알고리즘이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DES"
+              },
+              {
+                "type": "text",
+                "text": "는 64비트의 블록 암호 알고리즘으로 16라운드로 구성되어 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "LEA"
+              },
+              {
+                "type": "text",
+                "text": "는 국내에서 개발된 128비트의 블록 암호 알고리즘으로 "
+              },
+              {
+                "type": "text",
+                "text": "128비트, 192비트, 256비트의 비밀키를 사용할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "암호 알고리즘에 대한 설명으로 옳지 않은 것은?\n①SEED는 128비트의 블록 암호 알고리즘이며, SEED 128과 SEED 256의 키 길이는 각각 128비트와 256비트이다.\n②HIGHT는 경량 환경 및 하드웨어의 효율성 향상을 위해 개발된 128비트의 블록 암호 알고리즘이다.\n③DES는 64비트의 블록 암호 알고리즘으로 16라운드로 구성되어 있다.\n④LEA는 국내에서 개발된 128비트의 블록 암호 알고리즘으로 128비트, 192비트, 256비트의 비밀키를 사용할 수 있다.",
+      "answer": 1,
+      "explanation": "HIGHT는 128비트 키로 64비트 블록을 처리한다. 키의 크기와 한 번에 처리하는 블록의 크기를 구별해야 한다.",
+      "choiceNotes": [
+        "SEED의 블록 길이와 각 변형의 키 길이를 바르게 적었다.",
+        "HIGHT의 블록 길이를 128비트로 제시한 부분이 틀렸다.",
+        "DES는 64비트 블록에 16라운드를 적용한다.",
+        "LEA는 128비트 블록과 세 가지 키 길이를 지원한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-16",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "메시지 인증",
+      "prompt": "HMAC에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "IP 보안에서 메시지 인증 목적으로 사용된다.",
+        "MD5, SHA-1, RIPEMD-160과 같은 해시 함수를 내장하고 있다.",
+        "비밀키를 적용한 블록 암호화와 해시 함수를 사용해서 결과를 산출한다.",
+        "IEEE 802.11i의 의사 난수 생성 과정에 사용된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "HMAC"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "보안에서 메시지 인증 목적으로 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "MD5, SHA-1, RIPEMD-160"
+              },
+              {
+                "type": "text",
+                "text": "과 같은 해시 함수를 내장하고 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비밀키를 적용한 블록 암호화와 해시 함수를 사용해서 결과를 "
+              },
+              {
+                "type": "text",
+                "text": "산출한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IEEE 802.11i"
+              },
+              {
+                "type": "text",
+                "text": "의 의사 난수 생성 과정에 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "HMAC에 대한 설명으로 옳지 않은 것은?\n①IP 보안에서 메시지 인증 목적으로 사용된다.\n②MD5, SHA-1, RIPEMD-160과 같은 해시 함수를 내장하고 있다.\n③비밀키를 적용한 블록 암호화와 해시 함수를 사용해서 결과를 산출한다.\n④IEEE 802.11i의 의사 난수 생성 과정에 사용된다.",
+      "answer": 2,
+      "explanation": "HMAC은 비밀키와 해시 함수를 결합해 메시지 인증값을 만든다. 블록 암호로 암호화하는 단계는 구성 요건에 없다.",
+      "choiceNotes": [
+        "IPsec의 인증에 HMAC이 사용된다.",
+        "열거한 해시들은 기초 해시로 쓰인 예이며 현재의 선택 권고와는 구별한다.",
+        "키를 사용한다는 사실만으로 블록 암호가 필요해지는 것은 아니다.",
+        "802.11i의 키 유도용 의사 난수 함수에 HMAC이 쓰인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-17",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "DNSSEC",
+      "prompt": "DNSSEC(DNS Security Extensions)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "DNS 응답 메시지에 대한 기밀성을 제공한다.",
+        "DNS 데이터에 공개키 기반 전자서명을 추가하여 데이터의 무결성을 제공한다.",
+        "DNS 응답 수신자(resolver)는 수신한 데이터에 대한 서명을 검증한다.",
+        "DNSSEC는 DNS 캐시 포이즈닝 공격을 방어하도록 설계되었다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "DNSSEC(DNS Security Extensions)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNS "
+              },
+              {
+                "type": "text",
+                "text": "응답 메시지에 대한 기밀성을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNS "
+              },
+              {
+                "type": "text",
+                "text": "데이터에 공개키 기반 전자서명을 추가하여 데이터의 무결성을 "
+              },
+              {
+                "type": "text",
+                "text": "제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNS "
+              },
+              {
+                "type": "text",
+                "text": "응답 수신자("
+              },
+              {
+                "type": "text",
+                "text": "resolver)"
+              },
+              {
+                "type": "text",
+                "text": "는 수신한 데이터에 대한 서명을 "
+              },
+              {
+                "type": "text",
+                "text": "검증한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNSSEC"
+              },
+              {
+                "type": "text",
+                "text": "는 "
+              },
+              {
+                "type": "text",
+                "text": "DNS "
+              },
+              {
+                "type": "text",
+                "text": "캐시 포이즈닝 공격을 방어하도록 설계되었다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "DNSSEC(DNS Security Extensions)에 대한 설명으로 옳지 않은 것은?\n①DNS 응답 메시지에 대한 기밀성을 제공한다.\n②DNS 데이터에 공개키 기반 전자서명을 추가하여 데이터의 무결성을 제공한다.\n③DNS 응답 수신자(resolver)는 수신한 데이터에 대한 서명을 검증한다.\n④DNSSEC는 DNS 캐시 포이즈닝 공격을 방어하도록 설계되었다.",
+      "answer": 0,
+      "explanation": "DNSSEC 서명으로 확인하는 것은 데이터의 출처와 무결성이다. 응답을 암호화해 내용을 숨기는 기능은 제공하지 않는다.",
+      "choiceNotes": [
+        "서명된 응답도 그 내용을 읽을 수 있다.",
+        "자원 레코드 집합에 대한 전자서명으로 변경 여부를 확인한다.",
+        "검증 리졸버는 신뢰 관계를 따라 서명을 검증한다.",
+        "검증된 데이터만 받아들이면 위조 데이터가 캐시에 들어가는 것을 막는 데 도움이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-18",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "입력값 검증",
+      "prompt": "하트블리드(Heartbleed)에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\nTLS를 구현하기 위한 오픈 소스인 OpenSSL에 내재된 버그로, (가)  프로토콜의 요청을 받은 컴퓨터에서 적절한 (나) 이 이루어지지 않아서 피해자가 의도하지 않은 내용이 응답 패킷의 페이로드에 복사되어 공격자에게 전송될 수 있다.\n(가)    (나)",
+      "options": [
+        "Handshake  페이로드 길이 확인",
+        "Handshake  사용자 인증",
+        "Heartbeat  페이로드 길이 확인",
+        "Heartbeat  사용자 인증"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "하트블리드("
+            },
+            {
+              "type": "text",
+              "text": "Heartbleed)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 다음 설명의 (가)와 (나)에 들어갈 "
+            },
+            {
+              "type": "text",
+              "text": "내용을 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TLS"
+            },
+            {
+              "type": "text",
+              "text": "를 구현하기 위한 오픈 소스인 "
+            },
+            {
+              "type": "text",
+              "text": "OpenSSL"
+            },
+            {
+              "type": "text",
+              "text": "에 내재된 버그로, "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " 프로토콜의 요청을 받은 컴퓨터에서 적절한 "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "이 "
+            },
+            {
+              "type": "text",
+              "text": "이루어지지 않아서 피해자가 의도하지 않은 내용이 응답 패킷의 "
+            },
+            {
+              "type": "text",
+              "text": "페이로드에 복사되어 공격자에게 전송될 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Handshake"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페이로드 길이 확인"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Handshake"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 인증"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Heartbeat"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페이로드 길이 확인"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Heartbeat"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 인증"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "하트블리드(Heartbleed)에 대한 다음 설명의 (가)와 (나)에 들어갈 내용을 바르게 연결한 것은?\nTLS를 구현하기 위한 오픈 소스인 OpenSSL에 내재된 버그로, (가)  프로토콜의 요청을 받은 컴퓨터에서 적절한 (나) 이 이루어지지 않아서 피해자가 의도하지 않은 내용이 응답 패킷의 페이로드에 복사되어 공격자에게 전송될 수 있다.\n(가)    (나)\n①Handshake  페이로드 길이 확인\n②Handshake  사용자 인증\n③Heartbeat  페이로드 길이 확인\n④Heartbeat  사용자 인증",
+      "answer": 2,
+      "explanation": "하트블리드는 OpenSSL의 Heartbeat 처리에서 길이 검사가 부족해 생긴 메모리 정보 노출 문제다.",
+      "choiceNotes": [
+        "길이 검사 문제지만 초기 협상 메시지에서 발생한 것은 아니다.",
+        "초기 협상과 사용자 인증 모두 해당 결함의 원인과 다르다.",
+        "Heartbeat 처리에서 실제 데이터 범위를 확인해야 한다.",
+        "기능 이름은 맞지만 결함의 원인은 사용자 인증이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-network-19",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "SSH 프로토콜",
+      "prompt": "SSH(Secure Shell)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "SSH는 안전한 원격 로그온 기능을 제공하기 위해 설계되었다.",
+        "사용자 인증 프로토콜을 통해 사용자가 서버에게 인증받는다.",
+        "포트 전달을 통해 임의의 안전하지 않은 TCP 연결을 안전한 SSH 연결로 변환시킬 수 있다.",
+        "전송 계층 프로토콜은 하나의 SSH 연결을 여러 개의 논리적 통신 채널로 다중화한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SSH(Secure Shell)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SSH"
+              },
+              {
+                "type": "text",
+                "text": "는 안전한 원격 로그온 기능을 제공하기 위해 설계되었다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 인증 프로토콜을 통해 사용자가 서버에게 인증받는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "포트 전달을 통해 임의의 안전하지 않은 "
+              },
+              {
+                "type": "text",
+                "text": "TCP "
+              },
+              {
+                "type": "text",
+                "text": "연결을 안전한 "
+              },
+              {
+                "type": "text",
+                "text": "SSH "
+              },
+              {
+                "type": "text",
+                "text": "연결로 변환시킬 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송 계층 프로토콜은 하나의 "
+              },
+              {
+                "type": "text",
+                "text": "SSH "
+              },
+              {
+                "type": "text",
+                "text": "연결을 여러 개의 논리적 "
+              },
+              {
+                "type": "text",
+                "text": "통신 채널로 다중화한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SSH(Secure Shell)에 대한 설명으로 옳지 않은 것은?\n①SSH는 안전한 원격 로그온 기능을 제공하기 위해 설계되었다.\n②사용자 인증 프로토콜을 통해 사용자가 서버에게 인증받는다.\n③포트 전달을 통해 임의의 안전하지 않은 TCP 연결을 안전한 SSH 연결로 변환시킬 수 있다.\n④전송 계층 프로토콜은 하나의 SSH 연결을 여러 개의 논리적 통신 채널로 다중화한다.",
+      "answer": 3,
+      "explanation": "SSH는 전송 계층에서 보호된 통신을 마련하고 연결 프로토콜에서 이를 여러 논리 채널로 나눈다. 두 계층의 역할을 혼동한 ④가 틀렸다.",
+      "choiceNotes": [
+        "안전한 원격 로그인은 SSH의 기본 용도다.",
+        "사용자 인증 프로토콜이 클라이언트 측 사용자를 서버에 인증한다.",
+        "포트 전달은 TCP 트래픽을 보호된 SSH 구간으로 운반할 수 있다.",
+        "논리 채널 다중화는 SSH 연결 프로토콜의 역할이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3.hwp",
+        "sha256": "82dbf1d31afee9c15b1404ac76cb3dd0db21af4628c983adde18fc69238dfac3",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "partial-review-pending",
+        "publishedQuestionCount": 16,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [
+          6,
+          9,
+          13,
+          20
+        ],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}

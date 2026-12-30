@@ -554,6 +554,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('Lsin[tan^(-1)((D-d)/(2l))]', rows[6]['options'][0])
         self.assertIn('2lsin[tan^(-1)((D-d)/(L))]', rows[6]['options'][3])
 
+    def test_network_partial_paper(self):
+        review = read('mobile/content/reviews/nine-national-2024-network.json')
+        rows = read('mobile/content/nine-history/national-2024-network.json')['questions']
+        self.assertEqual([q['number'] for q in rows], [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 19])
+        for q in rows:
+            self.assertEqual(q['answer'] + 1, review['answers'][q['number']-1])
+            self.assertFalse(q['media'])
+        review['pending'].pop()
+        with self.assertRaisesRegex(ValueError, '보류 번호'):
+            builder['build'](review)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
