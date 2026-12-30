@@ -534,6 +534,7 @@ class GuideTests(unittest.TestCase):
             'hann79': [4, 9, 13, 17, 21, 25, 29, 34, 38, 42, 46, 50],
             'hann78': [4, 8, 12, 16, 20, 25, 29, 34, 38, 42, 46, 50],
             'hann77': [4, 9, 13, 17, 21, 25, 30, 34, 38, 42, 46, 50],
+            'hannbasic77': [4, 9, 13, 17, 21, 26, 30, 34, 38, 42, 46, 50],
         }
         for key, last in ends.items():
             with self.subTest(key=key):
