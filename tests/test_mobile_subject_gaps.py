@@ -27,11 +27,12 @@ class SubjectGapTests(unittest.TestCase):
         for short, long in [('형법', '형법총론'), ('경제학', '경제학개론'), ('회계학', '회계학(감사)')]:
             self.assertNotEqual(gaps.normalize(short), gaps.normalize(long))
 
-    def test_new_subject_year_limits(self):
+    def test_current_year_report_links_to_historical_audit(self):
         self.assertEqual(list(gaps.YEARS), [2026])
         report = gaps.report()
         self.assertIn('2026년 시행 시험', report)
-        self.assertNotRegex(report, r'(?<![0-9a-z])20(?!26)\d{2}(?![0-9a-z])')
+        self.assertIn('[5개년 대조표](nine-2022-2026.md)', report)
+        self.assertNotRegex(report.replace('nine-2022-2026.md', ''), r'(?<![0-9a-z])20(?!26)\d{2}(?![0-9a-z])')
 
     def test_regular_year_keys_and_paper_gaps(self):
         bank, _, _, _ = gaps.inventory()

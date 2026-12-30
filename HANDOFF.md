@@ -130,3 +130,10 @@
 - [소방청 채용](https://gongmuwon.gosi.kr/spcsv/indexMain3.do)에서 소방 선택 후 [문제·정답](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdLst.do) 확인. SPC3_PRBLM_CRANS 5·4번은 2026년 최종·가답안, 3·2번은 간부후보생이다. 119gosi.kr 구 공고는 재요청도 DNS 실패. 아래 자료는 시행·일정 또는 이의제기 절차에 관한 자료이며 최종정답 근거로 대체하지 않는다.
 - [2025 울산](https://fire.ulsan.go.kr/cop/bbs/selectBoardArticle.do?bbsId=recruit&nttId=29703), [2024 강원](https://fire.gwd.go.kr/egf/bp/board/article/download?fileSeq=1222240#page=13), [2023 강원](https://wj119.gwd.go.kr/fire/partici/parti_recruitment?articleSeq=11102135), [2022 강원](https://fire.gwd.go.kr/egf/bp/board/article/download?fileSeq=1201785#page=6) 확인. 과거 4개년은 공식 문제와 최종정답의 대응 및 이용 조건을 확인할 때까지 보류. 새 공고가 없으면 이 경로를 반복하지 않는다.
 - 검증은 공식 원본 두 개 및 해당 지면·공식 정답 4개 수동 대조. 앱 채점 변경 없음. 다음은 9급 국가직·지방직·지역인재 2026~2022년 기존 수록 대조, 2025년 누락 과목 순이다.
+
+### 2026-12-31 9급 대조 시작
+
+- [5개년 표](mobile/content/reviews/nine-2022-2026.md) 최초 대조 결과는 446개 과목별 시험지 8,920개 번호, 앱 수록 3,549개, 차이 5,371개다. 2022년 전기이론 정답 없음 1개 포함. 2023년 국가직 한국사 8번·컴퓨터일반 17번 등 기존 복수정답도 모두 일치했다. 2022년 교육학은 교육청 별도 표, 2023년 지방직 회계학 두 표제는 페이지별 텍스트와 최종정답 동일 확인. 2022년 지방직 조경학은 앱 과정이 국가직으로 제한돼 있어 연결 검토 필요.
+- [지역인재 게시판](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdLst.do?testSeCd=EXAM07)에서 2025~2022년 문제·최종정답 원본 확보. [원장](mobile/content/reviews/regional9-2022-2025.json)의 problemPost/finalPost 순으로 5965/5972, 4583/4590, 4357/4361, 4189/4191. data/originals/notices/ 아래 SHA-256 이름의 ZIP·PDF, archives/ 아래 과목 PDF 보관. [포털](https://www.data.go.kr/data/15127682/fileData.do) 2023~2025년 원본은 downloads/에 보관. 2022년 이용 조건과 나머지 연도 PDF·포털 원문의 동일성은 수록 전 대조 필요. 2024년 실제 시행일은 8월 31일. 2025년 우수인재 표 제외.
+- 2026년 1,819개 정답 일치. 지방세법 17번은 국세 신고 간주 범위의 추가 근거를 확인하지 못해 기존 보류를 유지한다. 2025년 전산개발 국가·지방 모두 완료 상태. 다음은 2025년 국가직부터 미수록분을 채운다. 2024년 국가직 재배학개론 9·14, 조림 9·11·12와 2023년 지방직 자료조직개론 2·4·6·11·12 부분 수록 주의. 2022년 전산개발 미수록 80개 중 지방직 정보보호론 19번은 ①·②.
+- .venv/bin/python scripts/mobile_nine_audit.py --check 및 mobile_subject_gaps.py --check 검증. 신규 대조 2개와 현행 과목 대조 10개 테스트 통과. 추가 수록 후 두 대조표와 mobile_exam_coverage.py 갱신 필요.
