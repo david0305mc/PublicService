@@ -532,6 +532,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('휴업일', rows[16]['choiceNotes'][0])
         self.assertIn('1개월 이내', rows[17]['choiceNotes'][1])
 
+    def test_2024_international_treaties(self):
+        rows = read('mobile/content/nine-history/national-2024-international.json')['questions']
+        self.assertIn('상소나 재심', rows[1]['options'][2])
+        self.assertIn('제61조', rows[1]['explanation'])
+        self.assertIn('uti possidetis', rows[7]['options'][3])
+        self.assertIn('precautionary principle', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
