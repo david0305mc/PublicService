@@ -233,6 +233,76 @@ def review_queue(bank, missing, matches, order):
     return lines
 
 
+def regular_coverage(bank):
+    """Compare this year's regular grade 9 papers, even for previously covered subjects."""
+    aliases = {'건축구조': 'structure', '행정학개론(지방행정포함)': 'admin'}
+    sources = read('data/expansion/sources.json')['entries']
+    hashes = read('data/exam-hashes.json')
+    indexed = defaultdict(dict)
+    for q in bank['questions']:
+        if q['kind'] != 'official' or q.get('examId') not in ('local-9-2026', 'national-9-2026'):
+            continue
+        group = indexed[q['examType'], q['subjectId']]
+        if q['number'] in group:
+            raise ValueError('9급 원본 번호 중복 ' + q['id'])
+        group[q['number']] = q
+
+    coverage = {}
+    for exam, book in [('national', '가'), ('local', 'D')]:
+        filename = f'{exam}-2026-answers.pdf'
+        pdf = verified('public/exams/'+filename, hashes[filename])
+        answers = {}
+        for label, _, key in candidate_keys(pdf, book):
+            if label in answers or key is None:
+                raise ValueError(f'{exam} {label} 최종정답 별도 확인 필요')
+            answers[label] = key
+        for row in sources:
+            if row['year'] != 2026 or row['examType'] != exam:
+                continue
+            match = original(row)
+            if not match or match[1] != book:
+                continue
+            label = match[0]
+            if label == '회계학' and label not in answers:
+                label = '회계학(범위표기)'
+            if label not in answers:
+                raise ValueError(f'{exam} {label} 최종정답 누락 또는 원본 중복')
+            key = answers.pop(label)
+            subject = row.get('subjectId') or aliases.get(label)
+            if subject in ('nursing', 'communitynursing'):
+                continue  # 지방직 8급
+            if not subject or (exam, subject) in coverage:
+                raise ValueError(f'{exam} {label} 과목 대응 확인 필요')
+            published = indexed.pop((exam, subject), {})
+            for n, q in published.items():
+                if (not 1 <= n <= 20 or q['booklet'] != book or q['answer'] + 1 != int(key[n-1])
+                        or ('sourceSha256' in q and q['sourceSha256'] != row['sha256'])
+                        or ('answerSha256' in q and q['answerSha256'] != hashes[filename])):
+                    raise ValueError('9급 책형·정답·원본 불일치 ' + q['id'])
+            coverage[exam, subject] = (label, sorted(set(range(1, 21)) - published.keys()))
+        if answers:
+            raise ValueError(f'{exam} 문제지 미대응 {sorted(answers)}')
+    if indexed:
+        raise ValueError(f'9급 수록 과목 원본 미대응 {sorted(indexed)}')
+    return coverage
+
+
+def regular_report(bank):
+    coverage = regular_coverage(bank)
+    lines = ['## 2026년 9급 정기시험 회차별 대조', '',
+             '과거 수록 여부와 관계없이 원본 과목·시행처·책형별로 20개 최종정답과 앱의 문항 번호를 대조한다. '
+             '지방직 8급과 지역인재는 이 표에서 제외한다.', '',
+             '|시행처|원본 과목 수|수록 문항 / 전체|미수록 번호|', '|---|---:|---:|---|']
+    for exam, title in EXAMS.items():
+        rows = [v for (e, _), v in coverage.items() if e == exam]
+        total = len(rows) * 20
+        missing = sum(len(numbers) for _, numbers in rows)
+        pending = [f"{name} " + ('전체' if len(numbers) == 20 else ', '.join(map(str, numbers)) + '번')
+                   for name, numbers in rows if numbers]
+        lines.append(f"|{title}직|{len(rows)}|{total - missing:,} / {total:,}|{', '.join(pending) or '없음'}|")
+    return lines
+
+
 def report():
     bank, missing, matches, issues = inventory()
     old = {s['subjectId'] for s in read('data/expansion/coverage.json')['subjects'] if not s['official']}
@@ -252,6 +322,8 @@ def report():
         f"앱 `{bank['contentVersion']}` 기준. 공식 문항이 없는 {len(missing)}과목은 {comparison}. "
         f"이 중 {len(order)}과목은 국가직·지방직 9급 정기시험 문제지와 정답표가 대응한다. "
         f"나머지 {len(other)}과목은 2026년 자료를 별도로 확인해야 한다.",
+        '',
+        *regular_report(bank),
         '',
         '## 2026년 전산개발 80문항 '+('수록 완료' if dev_done else '착수 자료'),
         '',

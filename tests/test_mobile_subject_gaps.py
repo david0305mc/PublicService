@@ -33,6 +33,24 @@ class SubjectGapTests(unittest.TestCase):
         self.assertIn('2026년 시행 시험', report)
         self.assertNotRegex(report, r'(?<![0-9a-z])20(?!26)\d{2}(?![0-9a-z])')
 
+    def test_regular_year_keys_and_paper_gaps(self):
+        bank, _, _, _ = gaps.inventory()
+        coverage = gaps.regular_coverage(bank)
+        self.assertEqual(len(coverage), 88)
+        self.assertEqual({pair: numbers for pair, (_, numbers) in coverage.items() if numbers},
+                         {('local', 'localtax'): [17]})
+        # Earlier exam years or the other authority must never hide an absent paper.
+        bank['questions'] = [q for q in bank['questions']
+                             if not q['id'].startswith('official-2026-local-forest-')]
+        coverage = gaps.regular_coverage(bank)
+        self.assertEqual(coverage['local', 'forest'][1], list(range(1, 21)))
+        self.assertEqual(coverage['national', 'forest'][1], [])
+        self.assertIn('조림 전체', '\n'.join(gaps.regular_report(bank)))
+        q = next(q for q in bank['questions'] if q['id'] == 'official-2026-national-forest-01')
+        q['answer'] = (q['answer'] + 1) % 4
+        with self.assertRaisesRegex(ValueError, '정답'):
+            gaps.regular_coverage(bank)
+
     def test_review_queue_matches_outstanding_papers(self):
         bank, missing, matches, _ = gaps.inventory()
         subjects = sorted(missing.keys() & matches.keys())
