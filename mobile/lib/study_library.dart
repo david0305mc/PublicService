@@ -14,6 +14,7 @@ const _programCategories = {
   'civil-service': ExamCategory.civil,
   'hann': ExamCategory.certificate,
   'realtor': ExamCategory.certificate,
+  'driving': ExamCategory.certificate,
 };
 
 /// Content without a program is civil-service content.

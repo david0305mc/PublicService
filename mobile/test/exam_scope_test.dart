@@ -61,7 +61,29 @@ void main() {
         .where((p) => c.inExamScope(p.first, ExamScope.category))
         .map((p) => p.program)
         .toSet();
-    expect(programs, {'hann', 'realtor'});
+    expect(programs, {'hann', 'realtor', 'driving'});
+  });
+
+  test('driving practice loads one-answer items in the certificate scope', () async {
+    final c = await open();
+    await c.configureExam('driving-ko', ['driving']);
+    expect(c.examCategory, ExamCategory.certificate);
+    final paper = c.myPapers.single;
+    expect(paper.program, 'driving');
+    expect(paper.partiallyReviewed, isTrue);
+    final items = paper.questions;
+    await bank.ensureLoaded(items);
+    expect(items.first.id, 'driving-ko-20261130-0001');
+    expect(items.first.key, [1]);
+    expect(items.first.body, contains('모바일운전면허증'));
+    for (final q in items) {
+      expect(q.options.length, 4);
+      expect(q.choiceNotes.length, 4);
+      expect(q.key.length, 1);
+      expect(q.revision, 1);
+      expect(q.data['number'], isNot(anyOf(8, 15, 18, 29, 738)));
+    }
+    expect(buildTimedExams(bank).any((e) => e.profile == 'driving-ko'), isFalse);
   });
 
   test('recent exams are newest first, unique and limited', () async {
