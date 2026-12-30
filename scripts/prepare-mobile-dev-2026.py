@@ -115,6 +115,7 @@ NUMBERS = list(range(1, 21))
 BACKFILL = {
     'libraryorganization': ['mobile/content/reviews/libraryorganization-2026-local-libraryorganization.json'],
     'forest': [f'mobile/content/reviews/forest-2026-{exam}-forest.json' for exam in ('national', 'local')],
+    'crop': [f'mobile/content/reviews/crop-2026-{exam}-crop.json' for exam in ('national', 'local')],
 }
 TRACKS.update(BACKFILL)
 

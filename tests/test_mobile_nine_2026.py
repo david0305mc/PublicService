@@ -15,10 +15,28 @@ PAPERS = {
     'local-libraryorganization': ('42433221131221412312', 20),
     'national-forest': ('24311343431341221243', 0),
     'local-forest': ('31431344221233424423', 20),
+    'national-crop': ('41332322121422443332', 2),
+    'local-crop': ('12442211234334323321', 20),
 }
 
 
 class NinePapers(unittest.TestCase):
+    def test_crop_figures_and_key(self):
+        bank = {q['id']: q for q in dev.read('mobile/content/nine-2026.json')['questions']}
+        crop = [bank[f'official-2026-national-crop-{n:02}'] for n in range(1, 21)]
+        self.assertEqual([q['number'] for q in crop if q['media']], [9, 12])
+        self.assertIn('접목', crop[8]['media'][0]['alt'])
+        self.assertIn('토양수분', crop[11]['media'][0]['alt'])
+        self.assertEqual([opt.split() for opt in crop[8]['options']], [
+            ['합접', '삽접', '호접'], ['합접', '핀접', '삽접'],
+            ['핀접', '삽접', '호접'], ['호접', '핀접', '합접']])
+        item = crop[16]
+        self.assertEqual(item['answer'], 2)
+        self.assertNotIn('acceptedAnswers', item)
+        self.assertIn('접촉성', item['choiceNotes'][0])
+        self.assertIn('요소계', item['choiceNotes'][2])
+        self.assertTrue(any('mafra.go.kr/' in r['url'] for r in item['references']))
+
     def test_papers(self):
         stored = dev.read('mobile/content/nine-2026.json')['questions']
         existing = {q['id'] for q in dev.read('mobile/content/questions.json')['questions']}
