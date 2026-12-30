@@ -5,6 +5,7 @@ import path from 'node:path';
 import{mobileContentSource}from'./mobile-content-source.mjs';
 import{verifyWebFreeze}from'./verify-web-freeze.mjs';
 import {splitFiles} from './mobile-bank-split.mjs';
+import {appImages} from './mobile-app-images.mjs';
 import {transcript, hasTranscript} from '../src/transcript.js';
 import {renderQuestionText} from '../src/media.js';
 import {detailedSolution} from '../src/detailed-solution.js';
@@ -18,7 +19,8 @@ const destination = new URL('mobile/assets/bank/', root);
 const unsplit = new URL('mobile/.generated/questions.json', root);
 const check = process.argv.includes('--check');
 await verifyWebFreeze();
-const {version,records:questions,curriculum,examRules,images}=await mobileContentSource({check});
+const {version,records:questions,curriculum,examRules,images:originals}=await mobileContentSource({check});
+const images=await appImages(originals);
 // Web buttons only implement image zoom. Flutter supplies its own zoom gesture;
 // the static HTML renderer intentionally drops interactive button subtrees.
 const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

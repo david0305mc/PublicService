@@ -11,7 +11,7 @@ if(process.platform==='darwin'){
  const child=spawnSync(process.execPath,['scripts/python.mjs','scripts/android-release.py','--require-existing-key','--format','apk'],{cwd:root,env,stdio:'inherit'});if(child.status!==0)process.exit(child.status??1);
 }else{
  if(!process.env.SMART_GICHUL_UPLOAD_STORE||!process.env.SMART_GICHUL_UPLOAD_PASSWORD)throw Error('기존 업로드 서명 환경 변수를 준비하세요. 키를 새로 만들거나 디버그 키로 대체하지 않습니다.');
- const status=runFlutter(['build','apk','--release']);if(status)process.exit(status);
+ const status=runFlutter(['build','apk','--release','--target-platform','android-arm,android-arm64']);if(status)process.exit(status);
 }
 const verify=spawnSync(process.execPath,['scripts/python.mjs','scripts/verify-mobile-apk.py'],{cwd:root,stdio:'inherit'});if(verify.status!==0)process.exit(verify.status??1);
 await verifyWebFreeze();console.log('APK 빌드 완료 · 외부 APK 교체/스토어 업로드/웹 배포 없음');

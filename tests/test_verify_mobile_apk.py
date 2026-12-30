@@ -13,6 +13,7 @@ spec.loader.exec_module(apk)
 
 IMAGE = 'images/national/2026/korean/one.webp'
 PACK = 'packs/national/korean.json'
+LIBRARIES = [f'lib/{abi}/{name}' for abi in ('arm64-v8a', 'armeabi-v7a') for name in ('libapp.so', 'libflutter.so')]
 
 
 def fixture():
@@ -39,7 +40,7 @@ def manifest(files):
 
 
 class VerifyMobileApkTests(unittest.TestCase):
-    def check(self, files, bundled=None, extra=None):
+    def check(self, files, bundled=None, extra=None, libraries=LIBRARIES):
         """`files` are generated locally; `bundled` overrides what the APK holds."""
         local = encode(files)
         archive = {**local, 'manifest.json': manifest(local), **(bundled or {})}
@@ -50,6 +51,8 @@ class VerifyMobileApkTests(unittest.TestCase):
                 for path, value in archive.items():
                     if value is not None:
                         z.writestr(apk.PREFIX + path, value)
+                for path in libraries:
+                    z.writestr(path, b'so')
                 for path, value in (extra or {}).items():
                     z.writestr(path, value)
             return apk.verify(target, Path(folder))
@@ -73,6 +76,11 @@ class VerifyMobileApkTests(unittest.TestCase):
         for name in ['assets/upload.p12', 'assets/flutter_assets/.generated/questions.json', 'assets/originals/a.pdf']:
             with self.subTest(name), self.assertRaisesRegex(ValueError, 'Private/source'):
                 self.check(fixture(), extra={name: b'x'})
+
+    def test_only_complete_arm_libraries_are_accepted(self):
+        for libraries in [LIBRARIES[1:], LIBRARIES[:2], LIBRARIES + ['lib/x86_64/libdartjni.so']]:
+            with self.subTest(libraries), self.assertRaisesRegex(ValueError, 'native libraries'):
+                self.check(fixture(), libraries=libraries)
 
     def test_generated_files_must_agree_with_each_other(self):
         def damaged(change):
