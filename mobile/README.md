@@ -1,5 +1,11 @@
 # 스마트 기출 Flutter 앱
 
+## 2026년 국가직 5급 1차 헌법 공식 문항 (2026-12-30)
+
+3월 7일 나책형의 4지선다 25문항을 3월 16일 최종정답 1쪽과 대조했다. 시험일 시행 헌법·법률 및 선고된 판례를 확인했다. 3번은 2021헌마1464, 23번은 2013헌가6에서 위임 한계와 비례성 심사를 구분했다. 25문항과 무손실 WebP 25개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5980) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5982) · [공공데이터포털](https://www.data.go.kr/data/15060909/fileData.do).
+
+앱 10,240문항(공식 10,204개, 예제 36개), 이미지 3,504개, `mobile-52038ab6e0b448c42970`. 전문 감수와 실기기 확인은 남았다.
+
 ## 2026년 국가직 5급 1차 상황판단 공식 문항 (2026-12-30)
 
 3월 7일 나책형과 3월 16일 최종정답 4쪽을 대조했다. 법률형 문항은 제시문을 기준으로 풀고 시험일 법령을 별도 대조했다. 3번 마을기업법 및 24번 미술진흥법 제24조의 시행 전 상태를 표시했다. 40문항과 무손실 WebP 40개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5980) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5982) · [공공데이터포털](https://www.data.go.kr/data/15060909/fileData.do).

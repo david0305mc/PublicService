@@ -43,6 +43,24 @@ void main() {
       expect(restored.examTrack!['id'], 'psat7');
       await restored.configureExam('psat5', ['psat5']);
       final fifth = restored.myPapers.singleWhere((p) => p.subject == 'verbal');
+      expect(
+        restored.myPapers.map((p) => p.subject),
+        unorderedEquals([
+          'constitution',
+          'verbal',
+          'datainterpretation',
+          'judgment',
+        ]),
+      );
+      final constitution = restored.myPapers.singleWhere(
+        (p) => p.subject == 'constitution',
+      );
+      expect(constitution.questions, hasLength(25));
+      for (final item in constitution.questions) {
+        expect(item.options, hasLength(4));
+        expect(item.data['choiceNotes'], hasLength(4));
+        expect(item.data['references'], isNotEmpty);
+      }
       expect(fifth.booklet, '나');
       expect(fifth.questions, hasLength(40));
       expect(fifth.questions.first.id, isNot(paper.questions.first.id));

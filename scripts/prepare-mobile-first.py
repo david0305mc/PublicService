@@ -32,6 +32,13 @@ PAPERS = {
 }
 
 
+def paper_spec(exam, subject):
+    spec = PAPERS[exam]
+    if exam == 'psat5' and subject == 'constitution':
+        return dict(spec, count=25, choices=4, profile='psat5-constitution')
+    return dict(spec, choices=5, profile=exam+'-choice')
+
+
 def evidence(r, part):
     return verified(r[part+'File'], r[part+'Sha256'])
 
@@ -74,7 +81,7 @@ def final_answers(path, spec, subject):
 
 def validate(r):
     exam, subject = r['examType'], r['subjectId']
-    spec = PAPERS[exam]
+    spec = paper_spec(exam, subject)
     title = spec['subjects'][subject]
     for key, val in dict(year=2026, examDate=spec['date'], subjectName=title,
                          examId=exam+'-2026', booklet=spec['booklet'], answerPublished=spec['final'],
@@ -116,7 +123,8 @@ def validate(r):
             if e['asOf'] != r['examDate'] or e['date'] > r['examDate'] or not e['label'] or not e['url'].startswith('https://www.law.go.kr/'):
                 raise ValueError('시험일 법령·판례 근거 불일치')
         opts, notes = q['options'], q['choiceNotes']
-        if (len(opts) != 5 or len(notes) != 5 or len(set(notes)) != 5 or not 1 <= r['answers'][q['number']-1] <= 5
+        if (len(opts) != spec['choices'] or len(notes) != len(opts) or len(set(notes)) != len(opts)
+                or not 1 <= r['answers'][q['number']-1] <= len(opts)
                 or not all(v.strip() for v in [q['unit'], q['summary'], q['prompt'], *notes, *opts])):
             raise ValueError('선지별 풀이 검토 필요')
     return pending
@@ -125,7 +133,7 @@ def validate(r):
 def build(r):
     pending = validate(r)
     images, assets = civil.render_regions(r, r['regions'], 'sourceFile', 'sourceSha256')
-    spec = PAPERS[r['examType']]
+    spec = paper_spec(r['examType'], r['subjectId'])
     rows = []
     for s in r['solutions']:
         n = s['number']
@@ -137,7 +145,7 @@ def build(r):
                                 [[[dict(type='text', text=o)]] for o in options], media, pending)
         row.pop('solution')
         row.update(examName=spec['name'], examId=r['examId'], answerPage=r['answerPage'],
-                   profileId=r['examType']+'-choice', programId='civil-service',
+                   profileId=spec['profile'], programId='civil-service',
                    text=s['prompt']+'\n'+'\n'.join(a+b for a, b in zip('①②③④⑤', options)),
                    references=[dict(label='공공데이터포털 '+r['termsNote'], url=r['catalogUrl'])] +
                    [dict(label=e['label'], url=e['url']) for e in s.get('evidence', [])])
@@ -158,16 +166,16 @@ def append(items, key, item):
 
 
 def main(exam, subject, check):
-    spec = PAPERS[exam]
+    spec = paper_spec(exam, subject)
     r = read(f'mobile/content/reviews/{exam}-2026-{subject}.json')
     if (exam, subject) != (r['examType'], r['subjectId']):
         raise ValueError('과목 파일 불일치')
     rows, assets = build(r)
     catalog = read('mobile/content/catalog.json')
     c = catalog['curriculum']
-    profile = dict(programId='civil-service', optionCount=5, questionsPerSubject=spec['count'],
+    profile = dict(programId='civil-service', optionCount=spec['choices'], questionsPerSubject=spec['count'],
                    subjectCounts=[len(spec['subjects'])], scoreMode='normalized', maxPoints=100)
-    if catalog['examRules']['profiles'].setdefault(exam+'-choice', profile) != profile:
+    if catalog['examRules']['profiles'].setdefault(spec['profile'], profile) != profile:
         raise ValueError('채점 규칙 변경 감지')
     for key, label in spec['subjects'].items():
         if key == 'constitution':
