@@ -235,3 +235,40 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(cells[index-1:index+2+size],
                                  [str(src['serial']), guide['subject'], booklet, *record['answers']])
                 self.assertEqual(len(record['answers']), size)
+
+    def test_coast_guard_revised_keys_and_papers(self):
+        self.assertIn('kcg2criminal', self.guides)
+        for key, guide in self.guides.items():
+            if guide['agency'] != '해양경찰청':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            third = '3차' in guide['exam']
+            date, pub, notice, schedule = (('10-24', '10-29', '73231', '72575') if third
+                                           else ('06-13', '06-18', '69946', '69442'))
+            with self.subTest(key=key):
+                self.assertEqual(guide['examDate'], '2026-' + date)
+                self.assertEqual(guide['answerPublished'], '2026-' + pub)
+                self.assertEqual(guide['booklet'], '')
+                self.assertIn('변경사항', original(src['notice']).read_text())
+                self.assertIn(guide['answerPublished'].replace('-', '.'), original(src['notice']).read_text())
+                day = ''.join(original(src['schedule']).read_text().split())
+                self.assertIn('26.' + date.replace('-', '.').lstrip('0') + '.(토)', day)
+                self.assertEqual([v['url'].split('nttSn=')[-1] for v in guide['links']], [notice, schedule])
+                paper = original(src['paper'])
+                with zipfile.ZipFile(original(src['archive'])) as archive:
+                    self.assertEqual(sum(archive.read(n) == paper.read_bytes() for n in archive.namelist()
+                                         if n.endswith('.pdf')), 1)
+                start, end = src['pages']
+                with fitz.open(paper) as pdf:
+                    for i in range(start, end + 1):
+                        header = ''.join(pdf[i-1].get_text().split())[:100]
+                        self.assertIn(guide['subject'].replace(' ', ''), header)
+                        self.assertIn(f'{i-start+1}/{end-start+1}', header)
+                with fitz.open(original(src['final'])) as pdf:
+                    data = pdf[src['answerPage']-1].get_text()
+                compact = ''.join(data.split())
+                self.assertIn(''.join(guide['exam'].split('차 ')[-1].split()), compact)
+                row = compact.split('□' + guide['subject'].replace(' ', ''))[1].split('□')[0]
+                self.assertEqual(row, ''.join(str(i) + '①②③④'[int(v)-1]
+                                              for i, v in enumerate(record['answers'], 1)))
