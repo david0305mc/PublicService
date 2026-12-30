@@ -462,3 +462,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-industrialchemistry.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [고도화성비료](https://www.scienceall.com/brd/board/390/L/menu/317?bbsSn=152599&brdType=R)와 [황산암모늄 생산](https://www.epa.gov/sites/default/files/2020-09/documents/8.4_ammonium_sulfate.pdf), 결정장 전자 배치와 옥탄가를 대조했다. 수화·설폰화·아스피린 구조식과 고분자 그림 등 15장, 15번의 고체·수용액 표기와 이온 전하를 확인했다.
 - 앱 mobile-de6ff4c11ef85f5f73b8, 기존 12,148문항 원장 유지, 총 12,168문항. 9급 누적 7,269개. Python 52개, Node 44개, Flutter 109개, 이미지 3,731개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,291개 번호에 무효 문항 포함. 다음은 2025 국가직 네트워크보안 1번 가용성.
+
+### 2025년 국가직 네트워크보안 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-network.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [SSH 전송계층](https://www.rfc-editor.org/rfc/rfc4253), [SNMP](https://www.rfc-editor.org/rfc/rfc3416), [ESP](https://www.rfc-editor.org/rfc/rfc4303)를 대조했다. LAN·IPv4·Go-Back-N 그림 3장, 17번 중첩 표와 20번 패킷 여섯 칸의 순서를 확인했다. 20번 한 줄 표는 앱에서 세로 구분선으로 원문 경계를 보존했다.
+- 앱 mobile-493e26082111f1277fd7, 기존 12,168문항 원장 유지, 총 12,188문항. 9급 누적 7,289개. Python 53개, Node 44개, Flutter 113개, 이미지 3,734개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,271개 번호에 무효 문항 포함. 다음은 2025 국가직 정보시스템보안 1번 제로데이.

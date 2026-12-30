@@ -766,6 +766,8 @@ def table(xml, accounting=False, algorithms=False):
     if len(rows) > 1:
         assert all(len(row) == len(rows[0]) for row in rows)
         return dict(type='table', caption={4:'릴레이션', 2:'빈 공간'}.get(len(rows[0]), '프로토콜' if len(rows)==3 else '프로세스'), rows=rows)
+    if rows == [['(가)', '(나)', '(다)', 'TCP', '데이터', '…']]:
+        return dict(type='text', text=' │ '.join(rows[0]))
     assert len(rows[0]) in (1, 2, 9)
     return dict(type='text', text='  '.join(rows[0]))
 
@@ -1504,7 +1506,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             first = q['promptBlocks'][0]
             assert (ord(first[3]['text']), ord(first[5]['text'])) == (0xf0854, 0xf0855)
             first[3]['text'], first[5]['text'] = '『', '』'
-        if r['subjectId'] in ('network', 'systemsecurity'):
+        if r['year'] == 2026 and r['subjectId'] in ('network', 'systemsecurity'):
             first = q['promptBlocks'][0]
             if r['subjectId'] == 'network' and n == 17:
                 # HWP private-use double corner brackets.
@@ -1524,6 +1526,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {8: '등분포하중을 받는 내민보', 11: '절점 B와 C에 힘이 작용하는 트러스',
                             15: '보 단면과 변형률 분포', 17: '두 하중 조건의 캔틸레버보 처짐',
                             20: '단순보와 전단력도 및 휨모멘트도'}.get(n)
+        if folder == 'images/national/2025/network/':
+            paths['alt'] = {8: '세 시스템의 LAN 주소', 9: 'IPv4 헤더의 필드 위치',
+                            11: 'Go-Back-N 송수신 순서'}.get(n)
         if paths['industrial_2025']:
             paths['alt'] = {10: '알켄의 수화 반응', 14: '고분자의 반복 단위',
                             18: '고분자 세 종류의 응력과 변형 곡선'}.get(n)

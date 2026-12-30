@@ -353,6 +353,13 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertIn('(s)', choice)
         self.assertTrue(all('구조식' in t['alt'] for t in rows[12]['media']))
 
+    def test_network_packet_layout(self):
+        rows = read('mobile/content/nine-history/national-2025-network.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']], [8, 9, 11])
+        self.assertIn('(가)', rows[16]['text'])
+        self.assertIn('(나)', rows[16]['text'])
+        self.assertIn('(가) │ (나) │ (다) │ TCP │ 데이터 │ …', rows[-1]['text'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -280,6 +280,21 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 ESP tunnel packet at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final q = bank.byId['official-2025-national-network-20']!;
+    expect(q.body, contains('(가) │ (나) │ (다) │ TCP │ 데이터 │ …'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('2025 database relations and schedules at phone width', (
     tester,
   ) async {
@@ -345,6 +360,9 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-network-08', 1),
+    ('national-network-09', 1),
+    ('national-network-11', 1),
     ('national-industrialchemistry-10', 5),
     ('national-industrialchemistry-12', 4),
     ('national-industrialchemistry-13', 4),
