@@ -10,20 +10,8 @@ Map<String, dynamic> copyRecords(Map<String, dynamic> state) =>
 Map<String, dynamic> withoutRecovery(Map<String, dynamic> state) =>
     copyRecords(state)
       ..remove('mobileBeforeRestore')
-      ..remove('mobileBeforeMerge');
-
-Map<String, dynamic> accountRecords(Map<String, dynamic> state) {
-  final result = withoutRecovery(state);
-  result['session'] = null;
-  result['mobileSession'] = null;
-  result['mobilePaperSessions'] = <String, dynamic>{};
-  result['mobileMock'] = null;
-  result['mobileMockArchive'] = <dynamic>[];
-  if (result['mock'] is! Map || result['mock']['finished'] == null) {
-    result['mock'] = null;
-  }
-  return result;
-}
+      ..remove('mobileBeforeMerge')
+      ..remove('mobileMergedGuest');
 
 int _stamp(dynamic value) => value is int && value >= 0 ? value : 0;
 String _signature(Map<String, dynamic> a) => jsonEncode([
@@ -59,7 +47,7 @@ Map<String, dynamic> _review(
 }
 
 /// Input and output use the existing version-1 backup format. Neither input is
-/// mutated. Local active screens stay on the device, never in accountRecords.
+/// mutated. Active screens of [localRaw] are kept.
 Map<String, dynamic> mergeStudyRecords(
   Map<String, dynamic> localRaw,
   Map<String, dynamic> remoteRaw,
@@ -263,6 +251,10 @@ Map<String, dynamic> mergeStudyRecords(
         ])
           entry['id']: entry,
       }.values.toList(),
+      'mobileMockSummaries': {
+        ...remote['mobileMockSummaries'] as Map,
+        ...local['mobileMockSummaries'] as Map,
+      },
       'mobileLibrary': library,
       'mobilePaperSessions': {
         ...remote['mobilePaperSessions'] as Map,
@@ -273,44 +265,4 @@ Map<String, dynamic> mergeStudyRecords(
       'handoffAt': handoff['handoffAt'],
     }),
   );
-}
-
-/// A preview for a future authenticated login flow. Creating it never uploads,
-/// clears guest data or marks an account as linked. Login SDK integration must
-/// obtain account/revision from the authenticated API, ask for consent, persist
-/// the exact request for retries, and handle server 409 before switching profiles.
-class AccountMergePlan {
-  AccountMergePlan({
-    required this.account,
-    required this.revision,
-    required this.guestId,
-    required this.mutationId,
-    required this.sourceJson,
-    required this.mergedJson,
-  });
-  final String account;
-  final int revision;
-  final String guestId;
-  final String mutationId;
-  final String sourceJson;
-  final String mergedJson;
-
-  Map<String, dynamic> request({
-    required String currentAccount,
-    required String currentGuestId,
-    required String currentStateJson,
-  }) {
-    if (currentAccount != account ||
-        currentGuestId != guestId ||
-        currentStateJson != sourceJson) {
-      throw StateError('계정이나 학습 기록이 바뀌었습니다. 다시 확인해 주세요.');
-    }
-    return {
-      'account': account,
-      'baseRevision': revision,
-      'deviceId': guestId,
-      'mutationId': mutationId,
-      'state': jsonDecode(mergedJson),
-    };
-  }
 }

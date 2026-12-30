@@ -8,8 +8,11 @@ import 'package:sqflite/sqflite.dart';
 
 import 'study_state.dart';
 import 'study_merge.dart';
+import 'sync_items.dart';
 export 'study_state.dart';
 export 'study_merge.dart';
+export 'sync_items.dart';
+part 'study_account.dart';
 part 'study_library.dart';
 part 'study_mock.dart';
 
@@ -328,9 +331,49 @@ class QuestionBank {
   }
 }
 
+/// Where an account's records stand compared with the server.
+class SyncPosition {
+  const SyncPosition({this.cursor = 0, this.generation, this.syncedAt});
+  final int cursor;
+  final String? generation;
+  final int? syncedAt;
+}
+
+/// One all-or-nothing write. A null [account] means the guest records.
+class StudyCommit {
+  const StudyCommit({
+    this.account,
+    this.payload,
+    this.marks = const {},
+    this.position,
+    this.activate = false,
+    this.removeGuest = false,
+    this.guestCopy,
+    this.removeGuestCopy = false,
+    this.removeAccount,
+  });
+  final String? account;
+  final String? payload;
+  final Map<String, SyncMark> marks;
+  final SyncPosition? position;
+
+  /// Opens [account] on the next start.
+  final bool activate;
+  final bool removeGuest;
+
+  /// Guest records kept aside so that joining them can be undone.
+  final String? guestCopy;
+  final bool removeGuestCopy;
+  final String? removeAccount;
+}
+
 abstract class StudyStorage {
-  Future<String?> read();
-  Future<void> write(String value);
+  Future<String?> read({String? account});
+  Future<void> commit(StudyCommit commit);
+  Future<Map<String, SyncMark>> readMarks({String? account});
+  Future<SyncPosition> readPosition(String account);
+  Future<String?> readActiveAccount();
+  Future<String?> readGuestCopy();
   Future<String?> readGuestId();
   Future<void> writeGuestId(String value);
   Future<int?> readLastBackupAt();
@@ -355,7 +398,7 @@ class SqliteStudyStorage implements StudyStorage {
     final db = await selectedFactory.openDatabase(
       selectedPath,
       options: OpenDatabaseOptions(
-        version: 2,
+        version: 3,
         onCreate: (db, _) async {
           await db.execute(
             'CREATE TABLE state (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)',
@@ -363,6 +406,7 @@ class SqliteStudyStorage implements StudyStorage {
           await db.execute(
             'CREATE TABLE local_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
           );
+          await _createAccountTables(db);
         },
         onUpgrade: (db, oldVersion, newVersion) async {
           if (oldVersion < 2) {
@@ -370,24 +414,164 @@ class SqliteStudyStorage implements StudyStorage {
               'CREATE TABLE local_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
             );
           }
+          if (oldVersion < 3) await _createAccountTables(db);
         },
       ),
     );
     return SqliteStudyStorage(db);
   }
 
-  @override
-  Future<String?> read() async {
-    final rows = await database.query('state', where: 'id = ?', whereArgs: [1]);
+  // Row 1 of `state` stays the guest's, where every earlier version kept it.
+  // Row 2 is the guest copy from before records were joined to an account.
+  static const _guestRow = 1;
+  static const _guestCopyRow = 2;
+
+  static Future<void> _createAccountTables(DatabaseExecutor db) async {
+    await db.execute(
+      'CREATE TABLE account_state (account TEXT PRIMARY KEY, payload TEXT NOT NULL, '
+      'cursor INTEGER NOT NULL DEFAULT 0, generation TEXT, synced_at INTEGER)',
+    );
+    await db.execute(
+      'CREATE TABLE sync_marks (account TEXT NOT NULL, item TEXT NOT NULL, '
+      'changed_at INTEGER NOT NULL, dirty INTEGER NOT NULL, '
+      'PRIMARY KEY (account, item)) WITHOUT ROWID',
+    );
+  }
+
+  Future<String?> _guestPayload(int row) async {
+    final rows = await database.query(
+      'state',
+      where: 'id = ?',
+      whereArgs: [row],
+    );
     return rows.isEmpty ? null : rows.first['payload'] as String;
   }
 
+  Future<Map<String, Object?>?> _accountRow(
+    String account,
+    List<String> columns,
+  ) async => (await database.query(
+    'account_state',
+    columns: columns,
+    where: 'account = ?',
+    whereArgs: [account],
+  )).firstOrNull;
+
   @override
-  Future<void> write(String value) => database.transaction((txn) async {
-    await txn.insert('state', {
-      'id': 1,
-      'payload': value,
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  Future<String?> read({String? account}) async => account == null
+      ? _guestPayload(_guestRow)
+      : (await _accountRow(account, ['payload']))?['payload'] as String?;
+
+  @override
+  Future<String?> readGuestCopy() => _guestPayload(_guestCopyRow);
+
+  @override
+  Future<Map<String, SyncMark>> readMarks({String? account}) async => {
+    for (final row in await database.query(
+      'sync_marks',
+      where: 'account = ?',
+      whereArgs: [account ?? ''],
+    ))
+      row['item'] as String: SyncMark(
+        row['changed_at'] as int,
+        dirty: row['dirty'] == 1,
+      ),
+  };
+
+  @override
+  Future<SyncPosition> readPosition(String account) async {
+    final row = await _accountRow(account, [
+      'cursor',
+      'generation',
+      'synced_at',
+    ]);
+    return SyncPosition(
+      cursor: row?['cursor'] as int? ?? 0,
+      generation: row?['generation'] as String?,
+      syncedAt: row?['synced_at'] as int?,
+    );
+  }
+
+  @override
+  Future<String?> readActiveAccount() async =>
+      (await database.query(
+            'local_metadata',
+            where: 'key = ?',
+            whereArgs: ['active_account'],
+          )).firstOrNull?['value']
+          as String?;
+
+  @override
+  Future<void> commit(StudyCommit c) => database.transaction((txn) async {
+    final batch = txn.batch();
+    void remove(String account) {
+      batch.delete('sync_marks', where: 'account = ?', whereArgs: [account]);
+      account.isEmpty
+          ? batch.delete('state', where: 'id = ?', whereArgs: [_guestRow])
+          : batch.delete(
+              'account_state',
+              where: 'account = ?',
+              whereArgs: [account],
+            );
+    }
+
+    if (c.removeGuest) remove('');
+    if (c.removeAccount != null) remove(c.removeAccount!);
+    if (c.removeGuestCopy) {
+      batch.delete('state', where: 'id = ?', whereArgs: [_guestCopyRow]);
+    }
+    if (c.guestCopy != null) {
+      batch.insert('state', {
+        'id': _guestCopyRow,
+        'payload': c.guestCopy,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    final account = c.account;
+    if (c.payload != null) {
+      account == null
+          ? batch.insert('state', {
+              'id': _guestRow,
+              'payload': c.payload,
+            }, conflictAlgorithm: ConflictAlgorithm.replace)
+          : batch.rawInsert(
+              'INSERT INTO account_state(account, payload) VALUES (?, ?) '
+              'ON CONFLICT(account) DO UPDATE SET payload = excluded.payload',
+              [account, c.payload],
+            );
+    }
+    if (account != null && c.position != null) {
+      batch.update(
+        'account_state',
+        {
+          'cursor': c.position!.cursor,
+          'generation': c.position!.generation,
+          'synced_at': c.position!.syncedAt,
+        },
+        where: 'account = ?',
+        whereArgs: [account],
+      );
+    }
+    for (final e in c.marks.entries) {
+      batch.insert('sync_marks', {
+        'account': account ?? '',
+        'item': e.key,
+        'changed_at': e.value.changedAt,
+        'dirty': e.value.dirty ? 1 : 0,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    if (c.activate) {
+      account == null
+          ? batch.delete(
+              'local_metadata',
+              where: 'key = ?',
+              whereArgs: ['active_account'],
+            )
+          : batch.insert('local_metadata', {
+              'key': 'active_account',
+              'value': account,
+            }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    await batch.commit(noResult: true);
   });
 
   @override
@@ -477,6 +661,13 @@ class StudyController extends ChangeNotifier {
   // another backup must never import its guest or future account credentials.
   final String guestId;
   bool busy = false;
+  // Whose records are open; null for the guest. See study_account.dart.
+  String? account;
+  Map<String, SyncMark> marks = {};
+  SyncPosition position = const SyncPosition();
+  // Guest records that are waiting beside an open account.
+  bool guestHasRecords = false;
+  Future<void> _tail = Future.value();
   int? lastBackupAt;
   bool guestEntryAccepted = false;
   bool googleEntryPreferred = false;
@@ -501,7 +692,12 @@ class StudyController extends ChangeNotifier {
     StudyStorage storage,
     QuestionBank bank,
   ) async {
-    final saved = await storage.read();
+    var account = await storage.readActiveAccount();
+    var saved = await storage.read(account: account);
+    if (account != null && saved == null) {
+      account = null;
+      saved = await storage.read();
+    }
     final parsed = saved == null ? initialState() : parseState(saved);
     var guestId = await storage.readGuestId();
     if (guestId == null) {
@@ -510,6 +706,7 @@ class StudyController extends ChangeNotifier {
       await storage.writeGuestId(guestId);
     }
     final controller = StudyController(storage, bank, parsed, guestId);
+    await controller._readAccountDetails(account);
     controller.lastBackupAt = await storage.readLastBackupAt();
     controller.guestEntryAccepted = await storage.readGuestEntryAccepted();
     controller.googleEntryPreferred = await storage.readGoogleEntryPreferred();
@@ -553,15 +750,38 @@ class StudyController extends ChangeNotifier {
     notifyListeners();
     try {
       await bank.ensureLoaded(needs);
-      final next = jsonDecode(jsonEncode(state)) as Map<String, dynamic>;
-      update(next);
-      // Publish the UI state only after SQLite has committed successfully.
-      await storage.write(jsonEncode(next));
-      state = next;
+      await _exclusive(() async {
+        final next = copyRecords(state);
+        update(next);
+        final changed = changedMarks(
+          state,
+          next,
+          marks,
+          DateTime.now().millisecondsSinceEpoch,
+        );
+        // Publish the UI state only after SQLite has committed successfully.
+        await storage.commit(
+          StudyCommit(
+            account: account,
+            payload: jsonEncode(next),
+            marks: changed,
+          ),
+        );
+        state = next;
+        marks = {...marks, ...changed};
+      });
     } finally {
       busy = false;
       notifyListeners();
     }
+  }
+
+  // One writer at a time. A sync result waits for an answer being saved, and an
+  // answer waits for a sync result, instead of either one failing.
+  Future<T> _exclusive<T>(Future<T> Function() action) {
+    final result = _tail.then((_) => action());
+    _tail = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
   }
 
   Future<void> start(
@@ -672,36 +892,6 @@ class StudyController extends ChangeNotifier {
       s.addAll(merged);
       s['mobileBeforeMerge'] = previous;
     });
-  }
-
-  AccountMergePlan prepareAccountMerge({
-    required String account,
-    required int revision,
-    required Map<String, dynamic>? remoteState,
-  }) {
-    if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(account) ||
-        revision < 0 ||
-        (revision == 0) != (remoteState == null)) {
-      throw const FormatException('계정의 학습 기록을 다시 확인해 주세요.');
-    }
-    final merged = remoteState == null
-        ? parseState(jsonEncode(state))
-        : mergeStudyRecords(state, remoteState);
-    final payload = jsonEncode(accountRecords(merged));
-    if (utf8.encode(payload).length > 1048576) {
-      throw const FormatException(
-        '계정에 합칠 수 있는 기록 용량을 초과했습니다. 기기의 원본과 백업을 유지해 주세요.',
-      );
-    }
-    return AccountMergePlan(
-      account: account,
-      revision: revision,
-      guestId: guestId,
-      mutationId:
-          'merge-${List.generate(16, (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0')).join()}',
-      sourceJson: jsonEncode(state),
-      mergedJson: payload,
-    );
   }
 
   String export() =>

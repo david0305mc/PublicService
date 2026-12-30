@@ -143,7 +143,7 @@ void main() {
       expect(merged['progress']['q1']['due'], '2026-12-29');
     },
   );
-  test('local checkpoint is retained for backup merge but excluded from account payload', () async {
+  test('local checkpoint is retained for backup merge', () async {
     final c = await StudyController.load(MemoryStorage(), bank);
     await c.start([bank.questions.first]);
     final session = copyRecords(c.state)['mobileSession'];
@@ -151,22 +151,6 @@ void main() {
     await c.mergeBackup(jsonEncode(source));
     expect(c.state['mobileSession'], session);
     expect(c.state['mobileBeforeMerge']['attempts'], isEmpty);
-    final plan = c.prepareAccountMerge(
-      account: 'a' * 64,
-      revision: 0,
-      remoteState: null,
-    );
-    final request = plan.request(
-      currentAccount: 'a' * 64,
-      currentGuestId: c.guestId,
-      currentStateJson: jsonEncode(c.state),
-    );
-    expect(request['state']['mobileSession'], null);
-    expect(request['state']['session'], null);
-    expect(request['state'].containsKey('mobileBeforeMerge'), false);
-    expect(request['mutationId'], plan.mutationId);
-    expect(request['deviceId'], c.guestId);
-    expect(c.state['mobileSession'], session);
   });
   test(
     'failed merge leaves disk, guest identity and current records unchanged',
@@ -188,36 +172,6 @@ void main() {
       expect(c.busy, false);
     },
   );
-  test('account merge is only a preview and refuses changed account or changed learning data', () async {
-    final c = await StudyController.load(MemoryStorage(), bank);
-    await c.change((s) => s['attempts'] = [attempt('guest', '2026-12-25')]);
-    final before = jsonEncode(c.state);
-    final plan = c.prepareAccountMerge(
-      account: 'a' * 64,
-      revision: 4,
-      remoteState: records([attempt('remote', '2026-12-26')]),
-    );
-    expect(jsonEncode(c.state), before);
-    Map<String, dynamic> request([String? account]) => plan.request(
-      currentAccount: account ?? 'a' * 64,
-      currentGuestId: c.guestId,
-      currentStateJson: jsonEncode(c.state),
-    );
-    expect(request()['baseRevision'], 4);
-    expect(request()['state']['attempts'], hasLength(2));
-    expect(request(), request());
-    expect(() => request('b' * 64), throwsStateError);
-    await c.star(bank.questions.first.id);
-    expect(() => request(), throwsStateError);
-    expect(
-      () => c.prepareAccountMerge(
-        account: 'a' * 64,
-        revision: 1,
-        remoteState: null,
-      ),
-      throwsFormatException,
-    );
-  });
   test('backup merge can be undone without importing guest identity or nested recovery copies', () async {
     final c = await StudyController.load(MemoryStorage(), bank);
     await c.star(bank.questions.first.id);

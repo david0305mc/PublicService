@@ -935,9 +935,9 @@ void main() {
       await a.mergeBackup(b.export());
       expect(a.activeMock!['id'], before);
       expect(a.mockHistory, hasLength(2));
-      final portable = accountRecords(a.state);
-      expect(portable['mobileMock'], isNull);
-      expect(portable['mobileMockHistory'], hasLength(2));
+      final shared = syncItems(a.state).keys.where((k) => k.startsWith('mock:'));
+      expect(shared, hasLength(2));
+      expect(shared, isNot(contains('mock:$before')));
       final restored = await StudyController.load(MemoryStorage(), bank);
       await restored.restore(a.export());
       expect(restored.activeMock!['id'], before);

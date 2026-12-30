@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'sync_items.dart' show validSyncValue;
+
 Map<String, dynamic> initialState() => {
   'version': 1,
   'settings': {
@@ -27,6 +29,7 @@ Map<String, dynamic> initialState() => {
   'mobileMock': null,
   'mobileMockHistory': <dynamic>[],
   'mobileMockArchive': <dynamic>[],
+  'mobileMockSummaries': <String, dynamic>{},
 };
 
 // Preserve unknown web fields on round trips. Mobile checkpoints have a separate
@@ -128,6 +131,15 @@ Map<String, dynamic> parseState(String value) {
     if (!mockIds.add(result['id'] as String)) {
       throw const FormatException('중복된 모의고사 이력입니다.');
     }
+  }
+  // Scores from another phone, without the chosen answers.
+  final summaries = raw['mobileMockSummaries'] ??= <String, dynamic>{};
+  if (summaries is! Map ||
+      summaries.length > 5000 ||
+      !summaries.entries.every(
+        (e) => e.value != null && validSyncValue('mock:${e.key}', e.value),
+      )) {
+    throw const FormatException('손상된 모의고사 점수 기록입니다.');
   }
   for (final key in ['mobileLibrary', 'mobilePaperSessions']) {
     if (raw[key] != null &&

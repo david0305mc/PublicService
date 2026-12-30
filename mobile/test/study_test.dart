@@ -29,12 +29,49 @@ class MemoryStorage implements StudyStorage {
     googleEntryPreferred = googlePreferred;
   }
 
+  final accounts = <String, String>{};
+  final savedMarks = <String, Map<String, SyncMark>>{};
+  final positions = <String, SyncPosition>{};
+  String? active;
+  String? guestCopy;
   @override
-  Future<String?> read() async => value;
+  Future<String?> read({String? account}) async =>
+      account == null ? value : accounts[account];
   @override
-  Future<void> write(String value) async {
+  Future<String?> readActiveAccount() async => active;
+  @override
+  Future<String?> readGuestCopy() async => guestCopy;
+  @override
+  Future<Map<String, SyncMark>> readMarks({String? account}) async => {
+    ...?savedMarks[account ?? ''],
+  };
+  @override
+  Future<SyncPosition> readPosition(String account) async =>
+      positions[account] ?? const SyncPosition();
+  @override
+  Future<void> commit(StudyCommit c) async {
     if (fail) throw StateError('Disk full');
-    this.value = value;
+    if (c.removeGuest) {
+      value = null;
+      savedMarks.remove('');
+    }
+    if (c.removeAccount != null) {
+      accounts.remove(c.removeAccount);
+      savedMarks.remove(c.removeAccount);
+      positions.remove(c.removeAccount);
+    }
+    if (c.removeGuestCopy) guestCopy = null;
+    guestCopy = c.guestCopy ?? guestCopy;
+    if (c.payload != null) {
+      c.account == null
+          ? value = c.payload
+          : accounts[c.account!] = c.payload!;
+    }
+    if (c.account != null && c.position != null) {
+      positions[c.account!] = c.position!;
+    }
+    (savedMarks[c.account ?? ''] ??= {}).addAll(c.marks);
+    if (c.activate) active = c.account;
   }
 
   @override

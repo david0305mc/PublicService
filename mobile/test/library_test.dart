@@ -174,7 +174,7 @@ void main() {
     final merged = mergeStudyRecords(local.state, remote.state);
     expect(merged['mobileLibrary'][paper.id]['saved'], isFalse);
     expect(merged['mobilePaperSessions'][paper.id]['index'], 1);
-    expect(accountRecords(merged)['mobilePaperSessions'], isEmpty);
+    expect(syncItems(merged), isNot(contains('paper:${paper.id}')));
   });
 
   test(
