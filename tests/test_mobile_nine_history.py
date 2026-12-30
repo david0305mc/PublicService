@@ -276,6 +276,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[12]['options'][3], '(1)/(B)log_(2)(1+(1)/(SNR))')
         self.assertTrue(any(t.get('sup') for line in rows[18]['content']['prompt'] for t in line))
 
+    def test_machine_speed_and_phasor_formulas(self):
+        rows = read('mobile/content/nine-history/national-2025-machines.json')['questions']
+        self.assertTrue(any(t.get('sup') and t['text'].strip() == '-5'
+                            for line in rows[10]['content']['prompt'] for t in line))
+        self.assertIn('동기속도 N_(s)', rows[14]['prompt'])
+        self.assertIn('회전자속도 N', rows[14]['prompt'])
+        self.assertIn('eqalign', str(rows[14]['content']['prompt']))
+        self.assertIn('sinθ', rows[18]['options'][3])
+        self.assertIn('sin {theta', str(rows[18]['content']['options'][3]))
+        self.assertIn('Ṽ', rows[18]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

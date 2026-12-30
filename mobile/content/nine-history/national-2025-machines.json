@@ -1,0 +1,3927 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2025-national-machines-01",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기리액턴스와 전압 변동",
+      "prompt": "동기발전기의 동기리액턴스가 증가할 때, 이에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "단락전류가 감소한다.",
+        "최대출력이 감소한다.",
+        "철손이 감소하고 효율이 높아진다.",
+        "부하변화에 따른 단자전압 변동이 감소한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "동기발전기의 동기리액턴스가 증가할 때, 이에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  단락전류가 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  최대출력이 감소한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철손이 감소하고 효율이 높아진다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부하변화에 따른 단자전압 변동이 감소한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동기발전기의 동기리액턴스가 증가할 때, 이에 대한 설명으로 옳지 않은 것은?\n①단락전류가 감소한다.\n②최대출력이 감소한다.\n③철손이 감소하고 효율이 높아진다.\n④부하변화에 따른 단자전압 변동이 감소한다.",
+      "answer": 3,
+      "explanation": "같은 계자 조건에서 동기리액턴스가 크면 부하전류 변화에 따른 리액턴스 전압강하의 변화가 커진다. 단락비가 작은 발전기의 특성이다.",
+      "choiceNotes": [
+        "내부 기전력이 일정하면 단락전류는 동기리액턴스에 반비례한다.",
+        "원통형 동기기의 출력 한계는 동기리액턴스에 반비례한다.",
+        "통상 작은 단락비로 설계하면 철심 사용량과 철손을 줄여 효율에 유리하다.",
+        "부하 변화에 따른 단자전압 변동은 오히려 커지는 경향이 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-02",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류전동기의 토크",
+      "prompt": "전기자저항이 0.5 [Ω]인 분권직류전동기가 단자전압 220 [V], 전기자전류 20 [A], 토크 T_(o) [Nㆍm]로 운전 중이다. 동일한 단자전압에서 전기자전류가 40 [A]로 증가했을 때, 토크[Nㆍm]는? (단, 자속은 일정하다)",
+      "options": [
+        "(T_(o))/(2)",
+        "T_(o)",
+        "2T_(o)",
+        "4T_(o)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전기자저항이 0.5 [Ω]인 분권직류전동기가 단자전압 220 [V], 전기자"
+            },
+            {
+              "type": "text",
+              "text": "전류 20 [A], 토크 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "T _{o}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "T"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "o"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "T_(o)"
+            },
+            {
+              "type": "text",
+              "text": " [Nㆍm]로 운전 중이다. 동일한 단자전압에서 "
+            },
+            {
+              "type": "text",
+              "text": "전기자전류가 40 [A]로 증가했을 때, 토크[Nㆍm]는? (단, 자속은 일정하다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{T _{o}} over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "o"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(T_(o))/(2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "T _{o}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "T"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "o"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "T_(o)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2T _{o}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "T"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "o"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "2T_(o)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "4T _{o}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "4"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "T"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "o"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "4T_(o)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전기자저항이 0.5 [Ω]인 분권직류전동기가 단자전압 220 [V], 전기자전류 20 [A], 토크 T_(o) [Nㆍm]로 운전 중이다. 동일한 단자전압에서 전기자전류가 40 [A]로 증가했을 때, 토크[Nㆍm]는? (단, 자속은 일정하다)\n①(T_(o))/(2)\n②T_(o)\n③2T_(o)\n④4T_(o)",
+      "answer": 2,
+      "explanation": "전기자 토크는 자속과 전기자전류의 곱에 비례한다. 자속이 일정하므로 저항에 의한 전압강하를 따로 계산할 필요가 없다.",
+      "choiceNotes": [
+        "전류가 절반이 될 때의 토크다.",
+        "전류가 변했으므로 같은 토크를 유지하지 않는다.",
+        "전기자전류 비가 40/20＝2이므로 토크는 2Tₒ다.",
+        "자속까지 두 배가 되어야 네 배의 토크가 나온다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-03",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기기의 역률 조정",
+      "prompt": "동기기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "동기발전기는 주로 회전계자형이 사용된다.",
+        "동기발전기의 단락비를 크게 하면 안정도가 높아진다.",
+        "동기전동기가 무부하로 운전되면 역률을 조정할 수 없다.",
+        "동기전동기의 역률은 계자전류가 일정한 상태에서 부하에 따라 변한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "동기기에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  동기발전기는 주로 회전계자형이 사용된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  동기발전기의 단락비를 크게 하면 안정도가 높아진다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  동기전동기가 무부하로 운전되면 역률을 조정할 수 없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  동기전동기의 역률은 계자전류가 일정한 상태에서 부하에 따라 변한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동기기에 대한 설명으로 옳지 않은 것은?\n①동기발전기는 주로 회전계자형이 사용된다.\n②동기발전기의 단락비를 크게 하면 안정도가 높아진다.\n③동기전동기가 무부하로 운전되면 역률을 조정할 수 없다.\n④동기전동기의 역률은 계자전류가 일정한 상태에서 부하에 따라 변한다.",
+      "answer": 2,
+      "explanation": "무부하 동기전동기에서도 계자전류를 조절하면 무효전류의 크기와 방향이 달라진다. 이 성질을 활용하는 기기가 동기조상기다.",
+      "choiceNotes": [
+        "고전압 전기자를 고정자에 배치하면 절연과 출력 인출에 유리하다.",
+        "단락비가 크면 동기리액턴스가 작아져 안정도 한계가 높아진다.",
+        "무부하에서도 계자 조절로 진상 또는 지상 운전이 가능하다.",
+        "여자가 일정해도 부하에 따라 부하각과 전류 위상이 달라진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-04",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "Y－△ 변압기 선간전압",
+      "prompt": "권선비가 a ＝ (N_(1))/(N_(2))인 단상변압기 3대를 Y－△결선할 때, 선간전압의 비((V_(1))/(V_(2)))는?",
+      "options": [
+        "√(3)a",
+        "(a)/(√(3))",
+        "(√(3))/(a)",
+        "(1)/(√(3)a)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "권선비가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "a",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "a"
+                ]
+              ],
+              "label": "a"
+            },
+            {
+              "type": "text",
+              "text": " ＝ "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{N _{1}} over {N _{2}}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "N"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "1"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "N"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(N_(1))/(N_(2))"
+            },
+            {
+              "type": "text",
+              "text": "인 단상변압기 3대를 Y－△결선할 때, 선간전압의 "
+            },
+            {
+              "type": "text",
+              "text": "비"
+            },
+            {
+              "type": "equation",
+              "sourceScript": "( {V _{1}} over {V _{2}} )",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "V"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "1"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "V"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "((V_(1))/(V_(2)))"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {3} a",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "a"
+                  ]
+                ],
+                "label": "√(3)a"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{a} over {sqrt {3}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "a"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msqrt",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "3"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(a)/(√(3))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{sqrt {3}} over {a}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msqrt",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "3"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "a"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(√(3))/(a)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {sqrt {3} a}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msqrt",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "3"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mi",
+                        "a"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(√(3)a)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "권선비가 a ＝ (N_(1))/(N_(2))인 단상변압기 3대를 Y－△결선할 때, 선간전압의 비((V_(1))/(V_(2)))는?\n①√(3)a\n②(a)/(√(3))\n③(√(3))/(a)\n④(1)/(√(3)a)",
+      "answer": 0,
+      "explanation": "권선비 a는 1차 상전압을 2차 상전압으로 나눈 값이다. Y측 선간전압은 상전압의 √3배이고 △측은 상전압과 같다.",
+      "choiceNotes": [
+        "1차 선간전압에만 √3이 붙어 비는 √3a다.",
+        "결선을 △－Y로 뒤집었을 때의 비다.",
+        "권선비를 역수로 적용했다.",
+        "구한 선간전압비의 역수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-05",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기전동기의 기동",
+      "prompt": "동기전동기의 기동법 중 유도전동기의 원리에 의해 기동토크를 발생시켜 동기속도 부근까지 가속하는 기동법은?",
+      "options": [
+        "저항 기동법",
+        "원동기 기동법",
+        "제동권선 기동법",
+        "주파수제어 기동법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동기전동기의 기동법 중 유도전동기의 원리에 의해 기동토크를 "
+            },
+            {
+              "type": "text",
+              "text": "발생시켜 동기속도 부근까지 가속하는 기동법은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  저항 기동법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  원동기 기동법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  제동권선 기동법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  주파수제어 기동법"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동기전동기의 기동법 중 유도전동기의 원리에 의해 기동토크를 발생시켜 동기속도 부근까지 가속하는 기동법은?\n①저항 기동법\n②원동기 기동법\n③제동권선 기동법\n④주파수제어 기동법",
+      "answer": 2,
+      "explanation": "회전자 자극에 설치한 제동권선은 기동 시 유도전동기의 농형 회전자처럼 전류가 유도되어 토크를 만든다.",
+      "choiceNotes": [
+        "저항을 넣어 전류를 제한하는 방법은 문제의 유도토크 발생 장치를 설명하지 못한다.",
+        "원동기 기동은 별도의 구동기로 회전자를 돌린다.",
+        "제동권선으로 동기속도 부근까지 가속한 후 동기 운전에 들어간다.",
+        "주파수제어는 공급 주파수를 낮게 시작해 동기속도를 높여 간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-06",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "환류 다이오드가 있는 반파정류",
+      "prompt": "그림과 같은 반파정류회로에서 전원전압 v_(s)가 √(2)(100π)sin(120πt) [V]이고, 부하저항 R이 10 [Ω]일 때, 부하전류 i_(o)의 평균값[A]은? (단, 다이오드는 이상적으로 동작하며, 부하인덕턴스 L은 매우 크다)\n다이오드 두 개와 직렬 RL 부하",
+      "options": [
+        "(10)/(π)",
+        "(10)/(√(2))",
+        "10√(2)",
+        "10π"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 반파정류회로에서 전원전압 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "v_s",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "v"
+                  ],
+                  [
+                    "mi",
+                    "s"
+                  ]
+                ]
+              ],
+              "label": "v_(s)"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "sqrt {2} (100 pi )sin(120 pi t)",
+              "math": [
+                "mrow",
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "100"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mi",
+                  "sin"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "120"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "√(2)(100π)sin(120πt)"
+            },
+            {
+              "type": "text",
+              "text": " [V]"
+            },
+            {
+              "type": "text",
+              "text": "이고, 부하저항 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "R",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "R"
+                ]
+              ],
+              "label": "R"
+            },
+            {
+              "type": "text",
+              "text": "이 10 [Ω]일 때, 부하전류 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "i_o",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "i"
+                  ],
+                  [
+                    "mi",
+                    "o"
+                  ]
+                ]
+              ],
+              "label": "i_(o)"
+            },
+            {
+              "type": "text",
+              "text": "의 평균값[A]은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 다이오드는 이상적으로 동작하며, 부하인덕턴스 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "L",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "L"
+                ]
+              ],
+              "label": "L"
+            },
+            {
+              "type": "text",
+              "text": "은 매우 크다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2025/machines/8b3f65283c36e4d55ec8a4e422637cf4d58d55609e63b00a903bebc70601e1fa.webp",
+              "alt": "다이오드 두 개와 직렬 RL 부하"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{10} over {pi }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "10"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(10)/(π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{10} over {sqrt {2}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "10"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msqrt",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(10)/(√(2))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10 sqrt {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "10√(2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10 pi ",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ]
+                ],
+                "label": "10π"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2025/machines/8b3f65283c36e4d55ec8a4e422637cf4d58d55609e63b00a903bebc70601e1fa.webp",
+          "alt": "다이오드 두 개와 직렬 RL 부하",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 반파정류회로에서 전원전압 v_(s)가 √(2)(100π)sin(120πt) [V]이고, 부하저항 R이 10 [Ω]일 때, 부하전류 i_(o)의 평균값[A]은? (단, 다이오드는 이상적으로 동작하며, 부하인덕턴스 L은 매우 크다)\n다이오드 두 개와 직렬 RL 부하\n①(10)/(π)\n②(10)/(√(2))\n③10√(2)\n④10π",
+      "answer": 2,
+      "explanation": "양의 반주기에는 D₁이 도통하고 음의 반주기에는 D₂가 환류 경로를 제공한다. 평균 출력전압은 최댓값 100π√2를 π로 나눈 100√2 V다.",
+      "choiceNotes": [
+        "전원 최댓값의 π와 √2를 빠뜨렸다.",
+        "평균 전압을 실제의 절반으로 잡은 결과다.",
+        "정상상태 인덕터 평균전압은 0이므로 전류는 100√2/10＝10√2 A다.",
+        "전원 실효값을 저항으로 나눈 값으로 반파정류를 반영하지 않았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-07",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "기저속도 전후의 제어",
+      "prompt": "그림의 (가)와 (나) 영역에 적합한 타여자 직류전동기의 속도제어법은?\n속도별 토크와 출력\n(가)    (나)",
+      "options": [
+        "계자 제어법  전기자전압 제어법",
+        "전기자저항 제어법  전기자전압 제어법",
+        "전기자전압 제어법  전기자저항 제어법",
+        "전기자전압 제어법  계자 제어법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "그림의 (가)와 (나) 영역에 적합한 타여자 직류전동기의 속도제어법은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2025/machines/4609a31e5e1ae86120575d8cf03d8d442b7528d611c6a309eac8b0db7f5de067.webp",
+              "alt": "속도별 토크와 출력"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " (가) ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " (나) ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  계자 제어법  전기자전압 제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자저항 제어법  전기자전압 제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자전압 제어법  전기자저항 제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자전압 제어법  계자 제어법"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2025/machines/4609a31e5e1ae86120575d8cf03d8d442b7528d611c6a309eac8b0db7f5de067.webp",
+          "alt": "속도별 토크와 출력",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 (가)와 (나) 영역에 적합한 타여자 직류전동기의 속도제어법은?\n속도별 토크와 출력\n(가)    (나)\n①계자 제어법  전기자전압 제어법\n②전기자저항 제어법  전기자전압 제어법\n③전기자전압 제어법  전기자저항 제어법\n④전기자전압 제어법  계자 제어법",
+      "answer": 3,
+      "explanation": "기저속도 아래에서는 자속을 유지하고 전기자전압을 바꿔 일정 토크를 낸다. 그 위에서는 전압 한계 때문에 자속을 줄여 일정 출력으로 운전한다.",
+      "choiceNotes": [
+        "계자 약화는 기저속도 위의 영역에 쓴다.",
+        "전압 제어를 일정 출력 영역에 배치한 점이 맞지 않는다.",
+        "전기자저항을 늘리면 전압강하가 커져 고속 운전에 불리하다.",
+        "(가)는 전기자전압 제어, (나)는 계자 제어다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-08",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "브러시리스 직류전동기",
+      "prompt": "그림과 같은 구동회로와 상 역기전력, 상전류를 갖는 전동기에 대한 설명으로 옳지 않은 것은?\n삼상 구동회로와 역기전력 및 전류 파형",
+      "options": [
+        "회전계자형 구조를 갖는다.",
+        "회전자 위치 정보가 필요하다.",
+        "공극 자속이 정현파 분포를 갖는다.",
+        "한 상은 개방되고 나머지 두 상은 직렬로 전원에 연결된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "그림과 같은 구동회로와 상 역기전력, 상전류를 갖는 전동기에 대한 설명으로 옳지 않은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2025/machines/21c84570f637c66a3dbdd60a95ce46fe7e90a38ecdd46f30408bb2d4330afc52.webp",
+              "alt": "삼상 구동회로와 역기전력 및 전류 파형"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  회전계자형 구조를 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  회전자 위치 정보가 필요하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  공극 자속이 정현파 분포를 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  한 상은 개방되고 나머지 두 상은 직렬로 전원에 연결된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2025/machines/21c84570f637c66a3dbdd60a95ce46fe7e90a38ecdd46f30408bb2d4330afc52.webp",
+          "alt": "삼상 구동회로와 역기전력 및 전류 파형",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 구동회로와 상 역기전력, 상전류를 갖는 전동기에 대한 설명으로 옳지 않은 것은?\n삼상 구동회로와 역기전력 및 전류 파형\n①회전계자형 구조를 갖는다.\n②회전자 위치 정보가 필요하다.\n③공극 자속이 정현파 분포를 갖는다.\n④한 상은 개방되고 나머지 두 상은 직렬로 전원에 연결된다.",
+      "answer": 2,
+      "explanation": "사다리꼴 역기전력과 구형파 상전류가 나타나는 120° 통전형 BLDC 구동이다. 회전자 위치에 따라 도통하는 두 상을 전환한다.",
+      "choiceNotes": [
+        "영구자석 계자가 회전하고 고정자 권선에 전류를 흘린다.",
+        "전자적으로 정류할 시점을 정하려면 위치를 검출하거나 추정해야 한다.",
+        "그림은 정현파 공극 자속을 전제로 하는 정현파 구동과 다르다.",
+        "한 구간에서 두 상에 반대 방향 전류가 흐르고 나머지 상은 열린다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-09",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "권선형 유도전동기의 비례추이",
+      "prompt": "8극, 60 [Hz], 3상 Y결선의 권선형 유도전동기가 855 [rpm]으로 정격운전 중이다. 회전자 각 상저항 r_(2)의 6배가 되는 저항을 2차측에 추가로 접속하여 동일한 정격토크로 운전할 때, 회전수[rpm]는?",
+      "options": [
+        "585",
+        "630",
+        "675",
+        "720"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "8극, 60 [Hz], 3상 Y결선의 권선형 유도전동기가 855 [rpm]으로 "
+            },
+            {
+              "type": "text",
+              "text": "정격운전 중이다. 회전자 각 상저항 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "r  _{2}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "r"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "r_(2)"
+            },
+            {
+              "type": "text",
+              "text": "의 6배가 되는 저항을 2차측에 "
+            },
+            {
+              "type": "text",
+              "text": "추가로 접속하여 동일한 정격토크로 운전할 때, 회전수[rpm]는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  585"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  630"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  675"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  720"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "8극, 60 [Hz], 3상 Y결선의 권선형 유도전동기가 855 [rpm]으로 정격운전 중이다. 회전자 각 상저항 r_(2)의 6배가 되는 저항을 2차측에 추가로 접속하여 동일한 정격토크로 운전할 때, 회전수[rpm]는?\n①585\n②630\n③675\n④720",
+      "answer": 0,
+      "explanation": "동기속도는 120×60/8＝900 rpm이고 원래 슬립은 45/900＝0.05다. 동일 토크의 대응점에서는 슬립이 회전자 총저항에 비례한다.",
+      "choiceNotes": [
+        "총저항이 7배여서 새 속도는 900(1−0.35)＝585 rpm이다.",
+        "추가저항 6배만 세고 기존 저항을 빠뜨린 값이다.",
+        "675 rpm은 슬립이 0.25일 때의 값이다.",
+        "720 rpm이면 슬립은 원래의 네 배에 그친다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-10",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "반전형 벅부스트 컨버터",
+      "prompt": "그림과 같은 컨버터가 정상상태로 동작하고 있을 때, 전압전달비((V_(o))/(V_(i)))를 듀티비 D로 나타내면? (단, 모든 소자는 이상적으로 동작하고 인덕터의 전류는 연속이다)\n스위치와 인덕터가 있는 변환 회로",
+      "options": [
+        "D",
+        "(1)/(1-D)",
+        "(2)/(1-D)",
+        "(D)/(1-D)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "그림과 같은 컨버터가 정상상태로 동작하고 있을 때, 전압전달비"
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{V _{o}} over {V _{i}}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "V"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "o"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "V"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "i"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(V_(o))/(V_(i))"
+            },
+            {
+              "type": "text",
+              "text": ")를 듀티비 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "D",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "D"
+                ]
+              ],
+              "label": "D"
+            },
+            {
+              "type": "text",
+              "text": "로 나타내면? (단, 모든 소자는 이상적으로 동작하고 "
+            },
+            {
+              "type": "text",
+              "text": "인덕터의 전류는 연속이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2025/machines/1aef00d3e0b408da94b8a4d9861395b2432319d235e497ccd638a413556842e0.webp",
+              "alt": "스위치와 인덕터가 있는 변환 회로"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "D",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "D"
+                  ]
+                ],
+                "label": "D"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {1-D}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "D"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(1-D)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{2} over {1-D}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "D"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(2)/(1-D)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{D} over {1-D}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "D"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "D"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(D)/(1-D)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2025/machines/1aef00d3e0b408da94b8a4d9861395b2432319d235e497ccd638a413556842e0.webp",
+          "alt": "스위치와 인덕터가 있는 변환 회로",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 컨버터가 정상상태로 동작하고 있을 때, 전압전달비((V_(o))/(V_(i)))를 듀티비 D로 나타내면? (단, 모든 소자는 이상적으로 동작하고 인덕터의 전류는 연속이다)\n스위치와 인덕터가 있는 변환 회로\n①D\n②(1)/(1-D)\n③(2)/(1-D)\n④(D)/(1-D)",
+      "answer": 3,
+      "explanation": "그림은 출력의 아래쪽이 양극이다. 스위치가 켜진 동안 인덕터에 Vᵢ, 꺼진 동안 −Vₒ가 걸려 정상상태에서 DVᵢ−(1−D)Vₒ＝0이다.",
+      "choiceNotes": [
+        "강압형 벅 회로의 전압비다.",
+        "승압형 부스트 회로의 전압비다.",
+        "인덕터 충전 시간을 반영하는 분자는 D다.",
+        "그림의 극성으로 출력 대 입력의 비는 D/(1−D)다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-11",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "무부하 여자전류와 철손",
+      "prompt": "5 [kVA], 50 [Hz] 단상변압기에 1차전압 3,000 [V]를 인가하여 무부하 운전 중이다. 여자어드미턴스와 여자컨덕턴스가 각각 5 × 10-5 [mho]와 5 × 10-6 [mho]일 때, 여자전류[A]와 철손[W]은? (단, 권선저항과 누설리액턴스는 무시한다)\n여자전류[A]    철손[W]",
+      "options": [
+        "0.15  15",
+        "0.15  45",
+        "0.6  15",
+        "0.6  45"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "5 [kVA], 50 [Hz] 단상변압기에 1차전압 3,000 [V]를 인가하여 "
+            },
+            {
+              "type": "text",
+              "text": "무부하 운전 중이다. 여자어드미턴스와 여자컨덕턴스가 각각 5 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "times",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "×"
+                ]
+              ],
+              "label": "×"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": "-5 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "mho",
+              "sourceScript": "mho "
+            },
+            {
+              "type": "text",
+              "text": "]와 5 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "times",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "×"
+                ]
+              ],
+              "label": "×"
+            },
+            {
+              "type": "text",
+              "text": " 10"
+            },
+            {
+              "type": "text",
+              "text": "-6 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "mho",
+              "sourceScript": "mho "
+            },
+            {
+              "type": "text",
+              "text": "]일 때, 여자전류[A]와 철손[W]은? (단, 권선저항과 누설리액턴스는 무시한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " 여자전류[A] ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " 철손[W] ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0.15  15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0.15  45"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0.6  15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0.6  45"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "5 [kVA], 50 [Hz] 단상변압기에 1차전압 3,000 [V]를 인가하여 무부하 운전 중이다. 여자어드미턴스와 여자컨덕턴스가 각각 5 × 10-5 [mho]와 5 × 10-6 [mho]일 때, 여자전류[A]와 철손[W]은? (단, 권선저항과 누설리액턴스는 무시한다)\n여자전류[A]    철손[W]\n①0.15  15\n②0.15  45\n③0.6  15\n④0.6  45",
+      "answer": 1,
+      "explanation": "전체 여자전류는 전압에 여자어드미턴스의 크기를 곱한다. 유효전력인 철손에는 여자컨덕턴스만 사용한다.",
+      "choiceNotes": [
+        "여자전류는 맞지만 철손은 전압의 제곱에 비례한다.",
+        "3,000×5×10⁻⁵＝0.15 A, 3,000²×5×10⁻⁶＝45 W다.",
+        "두 값 모두 인가전압과 주어진 병렬회로 상수에 맞지 않는다.",
+        "철손은 맞지만 0.6 A는 계산한 전류의 네 배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-12",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류기 전기자반작용",
+      "prompt": "직류기의 전기자반작용에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "자속의 분포가 왜곡된다.",
+        "발전기에서 유기기전력을 증가시킨다.",
+        "정류자편 사이의 절연이 파괴되어 불꽃이 발생할 수 있다.",
+        "전동기에서 회전방향의 반대방향으로 자기적 중성축이 이동한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "직류기의 전기자반작용에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  자속의 분포가 왜곡된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  발전기에서 유기기전력을 증가시킨다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정류자편 사이의 절연이 파괴되어 불꽃이 발생할 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전동기에서 회전방향의 반대방향으로 자기적 중성축이 이동한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직류기의 전기자반작용에 대한 설명으로 옳지 않은 것은?\n①자속의 분포가 왜곡된다.\n②발전기에서 유기기전력을 증가시킨다.\n③정류자편 사이의 절연이 파괴되어 불꽃이 발생할 수 있다.\n④전동기에서 회전방향의 반대방향으로 자기적 중성축이 이동한다.",
+      "answer": 1,
+      "explanation": "전기자전류가 만드는 자계는 주자속 분포를 비틀고 포화 등으로 유효 자속을 약화시킬 수 있다. 같은 속도에서 발전기의 유기기전력은 감소하는 경향이 있다.",
+      "choiceNotes": [
+        "주자계와 전기자 자계가 합성되어 자극 양쪽의 자속밀도가 달라진다.",
+        "유효 자속을 약화시키는 작용을 기전력 증가로 설명했다.",
+        "국부 자속 집중과 정류 불량으로 정류자편 사이에 섬락이 생길 수 있다.",
+        "전동기의 중성축 이동은 발전기와 달리 회전 반대 방향이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-13",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "스테핑 전동기",
+      "prompt": "스테핑 전동기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "피드백 장치 없이 회전시킬 수 있다.",
+        "분당 회전수와 분당 펄스수는 반비례한다.",
+        "가변릴럭턴스형, 영구자석형, 복합형으로 분류된다.",
+        "공급되는 전기적 펄스열에 따라 정해진 각도만큼 회전한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "스테핑 전동기에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  피드백 장치 없이 회전시킬 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  분당 회전수와 분당 펄스수는 반비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  가변릴럭턴스형, 영구자석형, 복합형으로 분류된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  공급되는 전기적 펄스열에 따라 정해진 각도만큼 회전한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "스테핑 전동기에 대한 설명으로 옳지 않은 것은?\n①피드백 장치 없이 회전시킬 수 있다.\n②분당 회전수와 분당 펄스수는 반비례한다.\n③가변릴럭턴스형, 영구자석형, 복합형으로 분류된다.\n④공급되는 전기적 펄스열에 따라 정해진 각도만큼 회전한다.",
+      "answer": 1,
+      "explanation": "탈조가 없을 때 펄스 하나에 일정한 스텝각만큼 회전한다. 분당 회전수는 분당 펄스수에 스텝각을 곱하고 360°로 나눈 값이다.",
+      "choiceNotes": [
+        "개방루프 방식으로 회전 위치를 명령할 수 있다.",
+        "스텝각이 일정하면 펄스수가 증가할수록 회전수도 비례해 증가한다.",
+        "회전자 구조에 따라 가변릴럭턴스형, 영구자석형, 복합형으로 나눈다.",
+        "누적 펄스수로 이동 각도를 정한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-14",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 철심과 절연",
+      "prompt": "변압기에 대한 설명으로 옳은 것은?",
+      "options": [
+        "철심이 포화되면 여자전류가 급격히 증가한다.",
+        "전압변동률은 부하의 역률에 따라 변하지 않는다.",
+        "철심의 저항률을 낮추어 와전류 손실을 저감시킬 수 있다.",
+        "변압기의 온도가 최대 155 °C까지 상승한다면 E종 절연재를 사용하여야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "변압기에 대한 설명으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철심이 포화되면 여자전류가 급격히 증가한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전압변동률은 부하의 역률에 따라 변하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철심의 저항률을 낮추어 와전류 손실을 저감시킬 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "변압기의 온도가 최대 155 °C까지 상승한다면 E종 절연재를 "
+              },
+              {
+                "type": "text",
+                "text": "사용하여야 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "변압기에 대한 설명으로 옳은 것은?\n①철심이 포화되면 여자전류가 급격히 증가한다.\n②전압변동률은 부하의 역률에 따라 변하지 않는다.\n③철심의 저항률을 낮추어 와전류 손실을 저감시킬 수 있다.\n④변압기의 온도가 최대 155 °C까지 상승한다면 E종 절연재를 사용하여야 한다.",
+      "answer": 0,
+      "explanation": "철심이 포화되면 자계를 더 강하게 해도 자속이 조금밖에 늘지 않는다. 자속을 더 만들기 위한 여자전류가 크게 증가한다.",
+      "choiceNotes": [
+        "포화 영역에서 증분 투자율이 작아져 여자전류가 급증한다.",
+        "저항과 리액턴스 전압강하의 기여가 부하 역률에 따라 달라진다.",
+        "와전류를 억제하려면 저항률을 높이거나 얇은 절연 강판을 적층한다.",
+        "E종의 내열 등급은 120 °C이며 155 °C는 F종에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-15",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기의 전력 분배",
+      "prompt": "극수 P인 3상 유도전동기에서 동기속도 N_(s) [rpm], 회전자속도 N [rpm], 슬립 s, 2차입력 P_(2) [W], 2차동손 P_(c2) [W], 기계적 동력으로 변환되는 출력 P_(o) [W], 토크 T [N·m]라고 할 때, 관계식이 옳은 것은?",
+      "options": [
+        "s ＝ (2π)/(P)(N_(s)-N)",
+        "N ＝ (1-s)/(s)N_(s)",
+        "T ＝ (30)/(π)(P_(2))/(N)s",
+        "(P_(c2))/(P_(o)) ＝ (N_(s)-N)/(N)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "극수 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "P`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "P"
+                ]
+              ],
+              "label": "P"
+            },
+            {
+              "type": "text",
+              "text": "인 3상 유도전동기에서 동기속도 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "N _{eqalign{s#\n}}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "N"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "s"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "N_(s)"
+            },
+            {
+              "type": "text",
+              "text": " [rpm], 회전자속도 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "N _{eqalign{#\n}}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "N"
+                ]
+              ],
+              "label": "N"
+            },
+            {
+              "type": "text",
+              "text": " [rpm], 슬립 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "s",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "s"
+                ]
+              ],
+              "label": "s"
+            },
+            {
+              "type": "text",
+              "text": ", 2차입력 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "P _{2}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "P_(2)"
+            },
+            {
+              "type": "text",
+              "text": " [W], 2차동손 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "P _{c2}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ],
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "P_(c2)"
+            },
+            {
+              "type": "text",
+              "text": " [W], 기계적 동력으로 "
+            },
+            {
+              "type": "text",
+              "text": "변환되는 출력 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "P _{o}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "o"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "P_(o)"
+            },
+            {
+              "type": "text",
+              "text": " [W], 토크 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "T",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "T"
+                ]
+              ],
+              "label": "T"
+            },
+            {
+              "type": "text",
+              "text": " [N·m]라고 할 때, 관계식이 옳"
+            },
+            {
+              "type": "text",
+              "text": "은"
+            },
+            {
+              "type": "text",
+              "text": " 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "s",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "s"
+                  ]
+                ],
+                "label": "s"
+              },
+              {
+                "type": "text",
+                "text": " ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{2 pi } over {P} (N _{s} _{} -N)",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "P"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "s"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mi",
+                    "N"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "(2π)/(P)(N_(s)-N)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "N",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "N"
+                  ]
+                ],
+                "label": "N"
+              },
+              {
+                "type": "text",
+                "text": " ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1-s} over {s} N _{eqalign{s#\n}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "s"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "s"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1-s)/(s)N_(s)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "T",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "T"
+                  ]
+                ],
+                "label": "T"
+              },
+              {
+                "type": "text",
+                "text": " ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{30} over {pi } {P _{2}} over {N} s",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "30"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "P"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "N"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "s"
+                  ]
+                ],
+                "label": "(30)/(π)(P_(2))/(N)s"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{P _{c2}} over {P _{o}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "P"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "c"
+                          ],
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "P"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "o"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(P_(c2))/(P_(o))"
+              },
+              {
+                "type": "text",
+                "text": " ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{N _{s} -N} over {N}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "s"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "N"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "N"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(N_(s)-N)/(N)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "극수 P인 3상 유도전동기에서 동기속도 N_(s) [rpm], 회전자속도 N [rpm], 슬립 s, 2차입력 P_(2) [W], 2차동손 P_(c2) [W], 기계적 동력으로 변환되는 출력 P_(o) [W], 토크 T [N·m]라고 할 때, 관계식이 옳은 것은?\n①s ＝ (2π)/(P)(N_(s)-N)\n②N ＝ (1-s)/(s)N_(s)\n③T ＝ (30)/(π)(P_(2))/(N)s\n④(P_(c2))/(P_(o)) ＝ (N_(s)-N)/(N)",
+      "answer": 3,
+      "explanation": "2차입력 P₂ 중 sP₂가 회전자 동손이고 (1−s)P₂가 기계적 동력이다. 손실과 출력의 비는 s/(1−s)다.",
+      "choiceNotes": [
+        "슬립은 속도차를 동기속도로 나눈 무차원 값이다.",
+        "회전자속도는 (1−s)Nₛ이며 s로 다시 나누지 않는다.",
+        "축의 각속도로 나눌 동력은 sP₂가 아니라 (1−s)P₂다.",
+        "s＝(Nₛ−N)/Nₛ를 넣으면 s/(1−s)＝(Nₛ−N)/N이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-16",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "전압변동률과 부하전압",
+      "prompt": "2차측 무부하전압이 220 [V]인 단상변압기에 10 [Ω]의 저항부하를 연결할 때, 전압변동률이 10 [%]이다. 이때, 2차측 전류[A]는?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "2차측 무부하전압이 220 [V]인 단상변압기에 10 [Ω]의 저항부하를 연결할 때, 전압변동률이 10 [%]이다. 이때, 2차측 전류[A]는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  40"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "2차측 무부하전압이 220 [V]인 단상변압기에 10 [Ω]의 저항부하를 연결할 때, 전압변동률이 10 [%]이다. 이때, 2차측 전류[A]는?\n①10\n②20\n③30\n④40",
+      "answer": 1,
+      "explanation": "변압기의 전압변동률은 무부하전압과 부하전압의 차를 부하전압으로 나눈다. 따라서 220＝1.1V로부터 부하전압은 200 V다.",
+      "choiceNotes": [
+        "10 A라면 부하전압이 100 V로 너무 작다.",
+        "200 V를 10 Ω으로 나누면 20 A다.",
+        "30 A에 필요한 부하전압은 300 V로 무부하전압보다 높다.",
+        "40 A이면 400 V가 필요해 양의 변동률과 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-17",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기와트",
+      "prompt": "정격출력 3.5 [kW], 전원주파수 60 [Hz]인 4극 3상 농형유도전동기가 전부하 시 1,750 [rpm]으로 운전될 때, 동기와트[kW]는? (단, 기계적 손실은 무시한다)",
+      "options": [
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "정격출력 3.5 [kW], 전원주파수 60 [Hz]인 4극 3상 농형유도전동기가 "
+            },
+            {
+              "type": "text",
+              "text": "전부하 시 1,750 [rpm]으로 운전될 때, 동기와트[kW]는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "기계적 손실은 무시한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.7"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정격출력 3.5 [kW], 전원주파수 60 [Hz]인 4극 3상 농형유도전동기가 전부하 시 1,750 [rpm]으로 운전될 때, 동기와트[kW]는? (단, 기계적 손실은 무시한다)\n①3.4\n②3.5\n③3.6\n④3.7",
+      "answer": 2,
+      "explanation": "동기속도는 120×60/4＝1,800 rpm이다. 기계손실을 무시하면 출력은 2차입력에 회전속도와 동기속도의 비를 곱한 값이다.",
+      "choiceNotes": [
+        "동기와트는 회전자 동손까지 포함해 기계출력보다 크다.",
+        "3.5 kW는 기계출력 자체다.",
+        "3.5×1,800/1,750＝3.6 kW다.",
+        "실제 속도비로 환산한 값보다 0.1 kW 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-18",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기의 구속시험",
+      "prompt": "변압기의 단락조건과 동일한 현상이 발생하는 3상 유도전동기의 운전상태는?",
+      "options": [
+        "구속운전",
+        "정격운전",
+        "무부하운전",
+        "플러깅운전"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "변압기의 단락조건과 동일한 현상이 발생하는 3상 유도전동기의 "
+            },
+            {
+              "type": "text",
+              "text": "운전상태는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  구속운전"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정격운전"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  무부하운전"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  플러깅운전"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "변압기의 단락조건과 동일한 현상이 발생하는 3상 유도전동기의 운전상태는?\n①구속운전\n②정격운전\n③무부하운전\n④플러깅운전",
+      "answer": 0,
+      "explanation": "회전자를 고정하면 회전속도가 0이고 슬립은 1이다. 회전자 주파수가 전원 주파수와 같아져 2차측이 단락된 변압기의 상태와 대응한다.",
+      "choiceNotes": [
+        "구속 상태에서 낮은 전압을 인가해 단락 특성을 조사한다.",
+        "정격운전은 슬립이 작고 기계출력을 낸다.",
+        "무부하에서는 동기속도 가까이 회전해 슬립이 거의 0이다.",
+        "플러깅은 회전자계 방향을 바꿔 역토크를 얻는 제동 상태다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-19",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기발전기 페이서도",
+      "prompt": "그림과 같은 동기발전기의 페이서도에 대한 설명으로 옳지 않은 것은?\n동기발전기의 전압 및 전류 페이서도",
+      "options": [
+        "E_(a)cosδ ＝ V_(s)이면 무효전력은 0이 된다.",
+        "최대출력전력은 부하각 δ ＝ 90 °에서 발생한다.",
+        "Ĩa가 Ṽs보다 위상이 뒤지면 양의 무효전력 값을 갖는다.",
+        "X_(s)I_(a)sinθ와 X_(s)I_(a)cosθ는 각각 유효전력과 무효전력에 비례한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "그림과 같은 동기발전기의 페이서도에 대한 설명으로 옳지 않은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2025/machines/505a72228408127be5882e821bc25a70837427c965c9cb43e3185a6703b08129.webp",
+              "alt": "동기발전기의 전압 및 전류 페이서도"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "E _{a} cos delta ",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "E"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "a"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mi",
+                    "δ"
+                  ]
+                ],
+                "label": "E_(a)cosδ"
+              },
+              {
+                "type": "text",
+                "text": " ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "V_s",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "V"
+                    ],
+                    [
+                      "mi",
+                      "s"
+                    ]
+                  ]
+                ],
+                "label": "V_(s)"
+              },
+              {
+                "type": "text",
+                "text": "이면 무효전력은 0이 된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  최대출력전력은 부하각 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "delta",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "δ"
+                  ]
+                ],
+                "label": "δ"
+              },
+              {
+                "type": "text",
+                "text": " ＝ 90 °에서 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Ĩ",
+                "sourceScript": " tilde {I_a }"
+              },
+              {
+                "type": "text",
+                "text": "a",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "가 "
+              },
+              {
+                "type": "text",
+                "text": "Ṽ",
+                "sourceScript": " tilde {V_s }"
+              },
+              {
+                "type": "text",
+                "text": "s",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "보다 위상이 뒤지면 양의 무효전력 값을 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "X _{s} I _{a} sin {theta",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "X"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "s"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "I"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "a"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "sin"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "θ"
+                    ]
+                  ]
+                ],
+                "label": "X_(s)I_(a)sinθ"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "X _{s} I _{a} cos theta ",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "X"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "s"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "I"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "a"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mi",
+                    "θ"
+                  ]
+                ],
+                "label": "X_(s)I_(a)cosθ"
+              },
+              {
+                "type": "text",
+                "text": "는 각각 유효전력과 무효전력에 비례한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2025/machines/505a72228408127be5882e821bc25a70837427c965c9cb43e3185a6703b08129.webp",
+          "alt": "동기발전기의 전압 및 전류 페이서도",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 동기발전기의 페이서도에 대한 설명으로 옳지 않은 것은?\n동기발전기의 전압 및 전류 페이서도\n①E_(a)cosδ ＝ V_(s)이면 무효전력은 0이 된다.\n②최대출력전력은 부하각 δ ＝ 90 °에서 발생한다.\n③Ĩa가 Ṽs보다 위상이 뒤지면 양의 무효전력 값을 갖는다.\n④X_(s)I_(a)sinθ와 X_(s)I_(a)cosθ는 각각 유효전력과 무효전력에 비례한다.",
+      "answer": 3,
+      "explanation": "단자전압을 기준으로 유효전력은 전류의 동상 성분 Iₐcosθ, 무효전력은 직교 성분 Iₐsinθ에 비례한다. jXₛ를 곱하면 전압강하 벡터는 90° 회전한다.",
+      "choiceNotes": [
+        "Eₐcosδ와 Vₛ가 같으면 그림의 수평 전압차 XₛIₐsinθ가 0이다.",
+        "출력이 sinδ에 비례하는 모델에서 최대는 90°다.",
+        "지상 전류를 공급하는 발전기의 무효전력은 양수다.",
+        "sinθ 성분과 cosθ 성분에 대응하는 전력의 종류를 서로 바꿨다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2025-national-machines-20",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "타여자 직류발전기 단자전압",
+      "prompt": "무부하에서 유기기전력이 200 [V]인 타여자 직류발전기의 자속을 2배로 하고, 회전속도를 (1)/(2)배로 하여 부하전류가 50 [A] 흐를 때, 단자전압[V]은? (단, 전기자저항은 0.1 [Ω], 브러시에 의한 전압강하는 2 [V]이고 전기자반작용은 무시한다)",
+      "options": [
+        "192",
+        "193",
+        "194",
+        "195"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  무부하에서 유기기전력이 200 [V]인 타여자 직류발전기의 자속을 2배로 하고, 회전속도를 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{1} over {2}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(1)/(2)"
+            },
+            {
+              "type": "text",
+              "text": "배로 하여 부하전류가 50 [A] 흐를 때, "
+            },
+            {
+              "type": "text",
+              "text": "단자전압[V]은? (단, 전기자저항은 0.1 [Ω], 브러시에 의한 전압"
+            },
+            {
+              "type": "text",
+              "text": "강하는 2 [V]이고 전기자반작용은 무시한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  192"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  193"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  194"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  195"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "무부하에서 유기기전력이 200 [V]인 타여자 직류발전기의 자속을 2배로 하고, 회전속도를 (1)/(2)배로 하여 부하전류가 50 [A] 흐를 때, 단자전압[V]은? (단, 전기자저항은 0.1 [Ω], 브러시에 의한 전압강하는 2 [V]이고 전기자반작용은 무시한다)\n①192\n②193\n③194\n④195",
+      "answer": 1,
+      "explanation": "기전력은 자속과 회전속도의 곱에 비례한다. 두 변화가 상쇄되어 200 V가 유지되고 부하 시 전기자와 브러시의 전압강하를 뺀다.",
+      "choiceNotes": [
+        "총 전압강하는 8 V가 아니라 7 V다.",
+        "200−50×0.1−2＝193 V다.",
+        "브러시 강하를 1 V만 반영한 값이다.",
+        "전기자저항 강하 5 V만 빼고 브러시 강하를 누락했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2025-04-05",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2025",
+      "answerPublished": "2025-04-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704",
+      "sourceSha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+      "answerSha256": "dc7a6015e695dd756c1013b2cde23a9fcbaa9d25819f9f20904ccf8eca90a272",
+      "original": {
+        "file": "data/originals/archives/baf9fe97b076582007f8e83feed6f41f56b28b7f5b71f0b28e3e08821440a362/1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05.hwpx",
+        "sha256": "1eb082c35fec997c102a4368285c16b16ab389d8d236792e9ce3b1417ce9fc05",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}

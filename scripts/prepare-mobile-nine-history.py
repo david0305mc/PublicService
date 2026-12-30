@@ -56,6 +56,12 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'machines'): [
+            ('BinData/image2.tif', '8b3f65283c36e4d55ec8a4e422637cf4d58d55609e63b00a903bebc70601e1fa', 6, 'prompt'),
+            ('BinData/image3.tif', '4609a31e5e1ae86120575d8cf03d8d442b7528d611c6a309eac8b0db7f5de067', 7, 'prompt'),
+            ('BinData/image4.tif', '21c84570f637c66a3dbdd60a95ce46fe7e90a38ecdd46f30408bb2d4330afc52', 8, 'prompt'),
+            ('BinData/image5.tif', '1aef00d3e0b408da94b8a4d9861395b2432319d235e497ccd638a413556842e0', 10, 'prompt'),
+            ('BinData/image6.tif', '505a72228408127be5882e821bc25a70837427c965c9cb43e3185a6703b08129', 19, 'prompt')],
         ('national', 2025, 'wireless'): [
             ('BinData/image2.tif', 'de71b9cafeec891a0740ef17c103510bfef340ec19406f0320cfafd9078d76e6', 4, 'prompt')],
         ('national', 2025, 'chemicalengineering'): [

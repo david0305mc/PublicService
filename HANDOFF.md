@@ -420,3 +420,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-wireless.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [ESA 주파수 대역](https://www.esa.int/nb/articles/satellite-frequency-bands), [GPS 우주부문](https://www.gps.gov/space-segment), ITU-R P.525-5를 참고했다. 파형 2장 중 8번 중첩 표의 image3.tif를 별도 검증했다. 채널 용량 로그의 밑, 정재파비 3, 자유공간 손실 94 dB와 레이더 거리 45 km를 대조했다.
 - 앱 mobile-24874f4ccf7d7b94b9d8, 기존 12,008문항 원장 유지, 총 12,028문항. 9급 누적 7,129개. Python 52개, Node 44개, Flutter 56개, 이미지 3,649개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,431개 번호에 무효 문항 포함. 다음은 2025 국가직 전기기기 1번 동기리액턴스.
+
+### 2025년 국가직 전기기기 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-machines.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [유타대 유도전동기 자료](https://my.ece.utah.edu/~ece3600/Notes_Induction_Motors_S23.pdf)와 [TI BLDC 구동 자료](https://www.ti.com/lit/an/slvaes1a/slvaes1a.pdf)를 참고했다. 그림 5장과 15번 속도 아래첨자, 19번 페이서 기호와 마지막 각도 괄호를 원본과 대조했다. 585 rpm, 철손 45 W, 동기와트 3.6 kW, 단자전압 193 V를 재계산했다.
+- 앱 mobile-70a3d7cd6016332f2d9b, 기존 12,028문항 원장 유지, 총 12,048문항. 9급 누적 7,149개. Python 46개, Node 44개, Flutter 61개, 이미지 3,654개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,411개 번호에 무효 문항 포함. 다음은 2025 국가직 전자공학개론 1번 BJT 컬렉터전류.

@@ -1141,6 +1141,21 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     continue
                 # Separate the rate constant and time in the first-order decay exponent.
                 display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                if image.get('machines_2025'):
+                    # Keep sourceScript intact. Interpret the aligned subscripts in 15,
+                    # and close the final angle group in the phasor diagram in 19.
+                    if script.strip() in ('mho', 'tilde {I_a }', 'tilde {V_s }'):
+                        if script.strip() == 'mho':
+                            line.append(dict(type='text', text='mho', sourceScript=script))
+                        else:
+                            symbol, index = ('Ĩ', 'a') if 'I_a' in script else ('Ṽ', 's')
+                            line.extend([dict(type='text', text=symbol, sourceScript=script),
+                                         dict(type='text', text=index, sub=True)])
+                        continue
+                    display = display.replace('_{eqalign{s#\n}}', '_{s}').replace('_{eqalign{#\n}}', '')
+                    display = display.replace('N _{s} _{}', 'N _{s}').replace('times', 'TIMES')
+                    if display == 'X _{s} I _{a} sin {theta':
+                        display += '}'
                 display = display.replace('{tl ^{2}}', '{t l ^{2}}')
                 tree = convert(display.replace('_{out}', '_{o u t}').replace('_{in}', '_{i n}'))
                 line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
@@ -1313,6 +1328,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         figures.extend(native_graphs(r, folder, ['BinData/image3.tif'], check_images=check_images))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
+    paths['machines_2025'] = folder == 'images/national/2025/machines/'
     paths['database_2025'] = folder == 'images/national/2025/database/'
     paths['alt'] = {
         'images/national/2025/chemicalengineering/': '전달함수 G₁~G₅로 구성된 음의 피드백 블록선도',
@@ -1380,6 +1396,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if paths['machines_2025']:
+            paths['alt'] = {6: '다이오드 두 개와 직렬 RL 부하', 7: '속도별 토크와 출력',
+                            8: '삼상 구동회로와 역기전력 및 전류 파형', 10: '스위치와 인덕터가 있는 변환 회로',
+                            19: '동기발전기의 전압 및 전류 페이서도'}.get(n)
         if folder == 'images/national/2025/design/':
             paths['alt'] = {11: '맞대기 용접부의 치수와 굽힘 모멘트', 16: '원판 A와 마찰차 B의 접촉 위치'}.get(n)
         if folder == 'images/national/2025/algorithms/':
