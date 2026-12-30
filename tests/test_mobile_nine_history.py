@@ -525,6 +525,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('31명 이내', rows[17]['options'][2])
         self.assertIn('22명 이내', rows[17]['choiceNotes'][2])
 
+    def test_2024_corrections_time_limits(self):
+        rows = read('mobile/content/nine-history/national-2024-corrections.json')['questions']
+        self.assertIn('24시간', rows[4]['options'][1])
+        self.assertIn('소멸한 날의 전날', rows[10]['choiceNotes'][2])
+        self.assertIn('휴업일', rows[16]['choiceNotes'][0])
+        self.assertIn('1개월 이내', rows[17]['choiceNotes'][1])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
