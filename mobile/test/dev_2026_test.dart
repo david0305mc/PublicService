@@ -411,6 +411,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('local-cadastralsurvey-18', 1),
+    ('local-cadastralsurvey-20', 1),
     ('local-electronics-06', 1),
     ('local-electronics-10', 1),
     ('local-electronics-13', 1),

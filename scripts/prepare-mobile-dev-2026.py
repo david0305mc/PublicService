@@ -1328,6 +1328,15 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 display = display.replace('{tl ^{2}}', '{t l ^{2}}')
                 tree = convert(display.replace('_{out}', '_{o u t}').replace('_{in}', '_{i n}'))
                 line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
+            elif t['type'] == 'equation' and image.get('survey_2025'):
+                script = t['sourceScript']
+                if script.startswith('1 over '):
+                    assert script[7:] in ('1,000', '5,000', '10,000', '15,000')
+                    tree = ['mfrac', ['mn', '1'], ['mn', script[7:]]]
+                    line.append(dict(type='equation', sourceScript=script, math=tree, label=math_label(tree)))
+                else:
+                    value = {'M`': 'M', 'N`': 'N', 'rm{bar{AQ}}': 'A̅Q̅'}[script]
+                    line.append(dict(type='text', text=value, sourceScript=script))
             elif t['type'] == 'equation':
                 line.append(dict(type='text', text=equation(t['sourceScript'])))
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
@@ -1524,6 +1533,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['chemistry_2025'] = folder == 'images/national/2025/chemistry/'
+    paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
@@ -1612,6 +1622,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                             13: '트랜지스터와 저항의 배치', 15: '위상동기루프 구성도',
                             16: '연산증폭기의 두 입력단과 저항', 18: '전류원과 부하가 연결된 연산증폭기',
                             19: '교류 전원과 부하 임피던스', 20: '논리 게이트의 연결'}.get(n)
+        if paths['survey_2025']:
+            paths['alt'] = {18: '선분 PQ로 나눈 삼각형의 넓이와 변의 길이', 20: '필지 경계점 A, B, C, D의 좌표'}.get(n)
         if paths['local_electrical']:
             paths['alt'] = {2: '전압원과 전류원이 있는 저항 회로', 3: '커패시터의 두 연결 방식',
                             5: '교류 전원과 부하', 6: '단자 a와 b 사이의 회로', 7: 'Y 결선된 3상 부하',

@@ -414,6 +414,13 @@ class ReviewedNineHistory(unittest.TestCase):
                           for t in line if t.get('sup')], ['5'])
         self.assertEqual(rows[-1]['options'][3], '¬(AB)')
 
+    def test_local_cadastral_scale_and_segment(self):
+        rows = read('mobile/content/nine-history/local-2025-cadastralsurvey.json')['questions']
+        self.assertTrue(all('over' not in a for a in rows[5]['options']))
+        self.assertIn('10,000', rows[5]['options'][2])
+        self.assertIn('A̅Q̅', rows[17]['prompt'])
+        self.assertEqual([q['number'] for q in rows if q['media']], [18, 20])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
