@@ -343,6 +343,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[-1]['options'], list('①②③④'))
         self.assertIn('8P', rows[16]['options'][2])
 
+    def test_industrial_chemistry_phases_and_structures(self):
+        rows = read('mobile/content/nine-history/national-2025-industrialchemistry.json')['questions']
+        self.assertEqual([len(rows[i-1]['media']) for i in (10, 12, 13, 14, 18)], [5, 4, 4, 1, 1])
+        self.assertIn('n-heptane', rows[3]['text'])
+        self.assertIn('p-xylene', rows[4]['text'])
+        for choice in rows[14]['options']:
+            self.assertIn('(aq)', choice)
+            self.assertIn('(s)', choice)
+        self.assertTrue(all('구조식' in t['alt'] for t in rows[12]['media']))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

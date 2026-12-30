@@ -456,3 +456,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-structure.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 시험지 공통 KDS 14·41 조건과 [국토부 고시](https://www.molit.go.kr/USR/I0204/m_45/dtl.jsp?idx=18423&lcmspage=1&psize=10&srch_usr_titl=Y), [인장지배 한계](https://kcsc.sjxtech.kr/doc/KDS/142020), [합성부재 전단강도](https://kcsc.sjxtech.kr/doc/KDS/143180)를 대조했다. 그림 9장과 수식 23개를 확인했다. 20번은 하중도와 번호가 인쇄된 선택지 그림 4장을 본문에 두고 ②만 채점되는지 검증했다.
 - 앱 mobile-68d85a9527c5383db136, 기존 12,128문항 원장 유지, 총 12,148문항. 9급 누적 7,249개. Python 51개, Node 44개, Flutter 104개, 이미지 3,716개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,311개 번호에 무효 문항 포함. 다음은 2025 국가직 공업화학 1번 큐멘법.
+
+### 2025년 국가직 공업화학 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-industrialchemistry.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [고도화성비료](https://www.scienceall.com/brd/board/390/L/menu/317?bbsSn=152599&brdType=R)와 [황산암모늄 생산](https://www.epa.gov/sites/default/files/2020-09/documents/8.4_ammonium_sulfate.pdf), 결정장 전자 배치와 옥탄가를 대조했다. 수화·설폰화·아스피린 구조식과 고분자 그림 등 15장, 15번의 고체·수용액 표기와 이온 전하를 확인했다.
+- 앱 mobile-de6ff4c11ef85f5f73b8, 기존 12,148문항 원장 유지, 총 12,168문항. 9급 누적 7,269개. Python 52개, Node 44개, Flutter 109개, 이미지 3,731개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,291개 번호에 무효 문항 포함. 다음은 2025 국가직 네트워크보안 1번 가용성.
