@@ -315,6 +315,24 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 chemistry charges at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['09', '16', '18']) {
+      final q = bank.byId['official-2025-local-chemistry-$number']!;
+      if (number == '09') expect(q.body, contains('<sup>－1'));
+      if (number == '18') expect(q.body, contains('<sup>＋'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 bearing coefficients and chain speed at phone width', (
     tester,
   ) async {
@@ -429,6 +447,7 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('local-chemistry-07', 1),
     ('local-communications-18', 2),
     ('local-communications-19', 1),
     ('local-cadastralsurvey-18', 1),

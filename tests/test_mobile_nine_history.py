@@ -431,6 +431,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertTrue(any(t.get('sup') and t.get('text', '').strip() == '8'
                             for line in rows[7]['content']['prompt'] for t in line))
 
+    def test_local_chemistry_charges_and_reactions(self):
+        rows = read('mobile/content/nine-history/local-2025-chemistry.json')['questions']
+        self.assertIn('ΔG', rows[8]['prompt'])
+        self.assertIn('hν', rows[15]['prompt'])
+        ions = [t for line in rows[17]['content']['prompt'] for t in line]
+        self.assertEqual([t['text'] for t in ions if t.get('sup')], ['＋', '＋'])
+        self.assertEqual([t['text'] for t in ions if t.get('sub')], ['2', '2'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

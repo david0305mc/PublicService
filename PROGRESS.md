@@ -3179,3 +3179,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 지적측량](mobile/content/reviews/nine-local-2025-cadastralsurvey.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,809개 수록.
 
 [지방직 통신이론](mobile/content/reviews/nine-local-2025-communications.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,829개 수록.
+
+[지방직 화학](mobile/content/reviews/nine-local-2025-chemistry.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,849개 수록.

@@ -881,6 +881,11 @@ def chemistry_text(script):
 def chemistry_2025(script):
     key = ''.join(script.replace('`', '').split())
     formulas = {
+        'rmDELTAitG': 'ΔG', 'rmDELTAitH': 'ΔH', 'rmDELTAitS': 'ΔS',
+        'sp^3': 'sp³', '3d_xy': '3dₓᵧ',
+        **{'{1}over{' + str(d) + '}': '1/' + str(d) for d in (10, 20, 30, 40)},
+        'rmNO_{2}(itg)RELrarrow{ithnu}{}rmNO(itg)+rmO(itg)': 'NO₂(g) ─(hν)→ NO(g) ＋ O(g)',
+        'rmO(itg)rm+O_{2}(itg)rarrowrmO_{3}(itg)': 'O(g) ＋ O₂(g) → O₃(g)',
         'rmSO_4{}^2-': 'SO₄²⁻', 'rmNO_{3}^-': 'NO₃⁻', 'rmClO_{4}^-': 'ClO₄⁻',
         'rmPO_{4}^3-': 'PO₄³⁻', 'rmCO_2': 'CO₂', 'rmO_3': 'O₃', 'rmXeF_2': 'XeF₂',
         'rmNO_2': 'NO₂', 'm_{s}': 'mₛ', 'rmNi^2+': 'Ni²⁺', 'TRIANGLEH': 'ΔH',
@@ -897,7 +902,7 @@ def chemistry_2025(script):
     return chemistry_text(script.removeprefix('rm'))
 
 
-def chemistry_2025_box(xml, image):
+def chemistry_2025_box(xml, image, styles):
     root = ET.fromstring(xml)
     if root.get('rowCnt') == '5':
         rows = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
@@ -918,10 +923,11 @@ def chemistry_2025_box(xml, image):
     assert root.get('rowCnt') == '1'
     parts = []
     for p in root.findall('./{*}tr/{*}tc/{*}subList/{*}p'):
-        for node in p.findall('./{*}run/*'):
+        for run, node in ((run, node) for run in p.findall('./{*}run') for node in run):
+            marks = styles[run.get('charPrIDRef')] if image.get('local_chemistry') else {}
             tag = node.tag.split('}')[-1]
             if tag == 't':
-                parts.append(dict(type='text', text=inline_text(node).replace('\t', '  ')))
+                parts.append(dict(type='text', text=inline_text(node).replace('\t', '  '), **marks))
             elif tag == 'equation':
                 script = node.find('./{*}script').text
                 parts.append(dict(type='text', text=chemistry_2025(script), sourceScript=script))
@@ -1374,7 +1380,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     assert not ids
                     line.extend(economics_box(xml))
                 elif image.get('chemistry_2025'):
-                    line.extend(chemistry_2025_box(xml, image))
+                    line.extend(chemistry_2025_box(xml, image, styles))
                 elif chemistry:
                     assert not ids
                     line.append(chemistry_box(xml))
@@ -1558,7 +1564,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_industrial'] = local_industrial
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
-    paths['chemistry_2025'] = folder == 'images/national/2025/chemistry/'
+    paths['local_chemistry'] = folder == 'images/local/2025/chemistry/'
+    paths['chemistry_2025'] = paths['local_chemistry'] or folder == 'images/national/2025/chemistry/'
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
     paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
@@ -1676,7 +1683,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['industrial_2025']:
             paths['alt'] = {10: '알켄의 수화 반응', 14: '고분자의 반복 단위',
                             18: '고분자 세 종류의 응력과 변형 곡선'}.get(n)
-        if paths['chemistry_2025']:
+        if paths['local_chemistry']:
+            paths['alt'] = '결정 단위세포의 A, B, X 배치'
+        elif paths['chemistry_2025']:
             paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
         if paths['electrical_2025']:
             paths['alt'] = {3: '전원과 두 병렬 저항', 4: '세 임피던스의 Y결선', 6: '직렬 저항과 코일',
