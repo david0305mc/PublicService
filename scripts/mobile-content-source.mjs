@@ -27,6 +27,7 @@ export async function mobileContentSource({check=false}={}){
  const appRealtor=await read('mobile/content/realtor-bank.json');
  const baseline=applyContentPatches(sharedQuestions.map(q=>({...structuredClone(q),choiceNotes:structuredClone(notes[q.id]||[]),review:structuredClone(verifiedReviews[q.id]||q.review||null)})),(await read('data/content/patches.json')).patches);
  const additions=approvedMobileAdditions(await read('mobile/content/questions.json'));
+ additions.push(...approvedMobileAdditions(await read('mobile/content/nine-2026.json')));
  additions.push(...approvedMobileAdditions({schemaVersion:1,questions:await addDrivingBank(curriculum,examRules)}));
  let records=applyContentPatches([...baseline.filter(q=>q.programId!=='realtor'),...appRealtor.map(q=>({...structuredClone(q),review:q.review||null})),...structuredClone(additions)],(await read('mobile/content/patches.json')).patches);
  const units=new Map(curriculum.units.flatMap(u=>[u.label,...u.sourceLabels].map(label=>[u.subjectId+'\0'+label,u])));
