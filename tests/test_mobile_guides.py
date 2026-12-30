@@ -266,10 +266,11 @@ class GuideTests(unittest.TestCase):
                     self.assertEqual(sum(archive.read(n) == paper.read_bytes() for n in archive.namelist()
                                          if n.endswith('.pdf')), 1)
                 track = ''.join(guide['exam'].split('차 ')[-1].split())
-                paper_track = {
-                    'kcg2dept': '해경학과(경장)',
-                    'kcg3physics': '오염방제기관',
-                }.get(key, track)
+                paper_track = track
+                if track.startswith('해경학과'):
+                    paper_track = '해경학과(경장)'
+                elif third and track == '오염방제기관(9급)':
+                    paper_track = '오염방제기관'
                 paper_round = '3차' if third else '2차'
                 start, end = src['pages']
                 with fitz.open(paper) as pdf:
@@ -282,7 +283,7 @@ class GuideTests(unittest.TestCase):
                 with fitz.open(original(src['final'])) as pdf:
                     data = pdf[src['answerPage']-1].get_text()
                 compact = ''.join(data.split())
-                if key == 'kcg2dept':
+                if track == '해경학과항해·기관(경장)':
                     shared = original(src['sharedPaper'])
                     with zipfile.ZipFile(original(src['archive'])) as archive:
                         self.assertTrue(any(archive.read(n) == shared.read_bytes() for n in archive.namelist()))
@@ -290,8 +291,8 @@ class GuideTests(unittest.TestCase):
                         for i in range(start - 1, end):
                             self.assertEqual(''.join(pdf[i].get_text().split()), ''.join(other[i].get_text().split()))
                     with fitz.open(original(src['final'])) as pdf:
-                        other_row = ''.join(pdf[0].get_text().split()).split('□형사법')[1].split('□')[0]
-                    self.assertEqual(other_row, compact.split('□형사법')[1].split('□')[0])
+                        other_row = ''.join(pdf[0].get_text().split()).split('□' + guide['subject'])[1].split('□')[0]
+                    self.assertEqual(other_row, compact.split('□' + guide['subject'])[1].split('□')[0])
                     track = '해경학과기관(경장)'
                 self.assertIn(track, compact)
                 row = compact.split('□' + guide['subject'].replace(' ', ''))[1].split('□')[0]
