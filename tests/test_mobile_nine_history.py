@@ -335,6 +335,14 @@ class ReviewedNineHistory(unittest.TestCase):
         for q in rows:
             self.assertNotRegex(q['text'], r'rm[A-Z]|REL|TRIANGLE')
 
+    def test_structure_diagrams_include_choices(self):
+        rows = read('mobile/content/nine-history/national-2025-structure.json')['questions']
+        self.assertTrue(all('KDS 41 00 00' in q['paperInstructions'] for q in rows))
+        self.assertTrue(rows[-1]['original']['includesChoices'])
+        self.assertEqual(len(rows[-1]['media']), 5)
+        self.assertEqual(rows[-1]['options'], list('①②③④'))
+        self.assertIn('8P', rows[16]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

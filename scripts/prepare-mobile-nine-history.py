@@ -56,6 +56,16 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'structure'): [
+            ('BinData/image2.tif', 'a26edc405315c3c6c5f9faa16cd65a639d5af1e1effe7fc0cfe4e081edbb98ed', 8, 'prompt'),
+            ('BinData/image3.tif', '8ad8c27b9574d7c1c839aa85c0c4e3ae0bae3ef3daab7ed494a3f9887a0cbd37', 11, 'prompt'),
+            ('BinData/image4.tif', '59e78835b2244f251b9d7e2c1de151e70ef9da20516be76f69cbb6455737c8aa', 15, 'prompt'),
+            ('BinData/image5.tif', '44216b73e02f94e6b8dc28cfb8724321ca6f1e150cff98416da85fc24959bd24', 17, 'prompt'),
+            ('BinData/image6.tif', 'e577b95232a2bfac96319aa8fe394d26932b3b9d900f7e7a87284ede183f4caa', 20, 'prompt'),
+            ('BinData/image7.tif', '11b89ac7bbac35502d9535374bc3192723c23e2aa61517373a738094e8c5fa0a', 20, 'prompt'),
+            ('BinData/image8.tif', 'b3cbf47ecc6a76f9f862713424cdf987e3cc625ae66247773a4ae284b18abff7', 20, 'prompt'),
+            ('BinData/image9.tif', 'a7d34ff9a8424581c98f1002c3ee4e33e18b0cce8c3b733b2df30170a7df7d4c', 20, 'prompt'),
+            ('BinData/image10.tif', '529446ec3725e2bd12160b2374a33a5ba18c31a5eaeb70cdd01210b8ef57ecf6', 20, 'prompt')],
         ('national', 2025, 'chemistry'): [
             ('BinData/image3.tif', '98311f94e44aaa7c44e1eddb1f77130eeb917b3f00c9791d3ae3ed2615e3bc53', 10, 'prompt'),
             ('BinData/image6.tif', '9612cdc51c16de5037b3e48270dbce27a3d74c666d725bd64d96383c39aff4de', 10, 'option'),
@@ -188,6 +198,9 @@ def build(r, *, check=True):
         if subject == 'tax':
             instructions = ('○본 과목 풀이 시 세부담 최소화를 가정하며, 주어진 자료 이외의 다른 사항은 고려하지 않음'
                             '○' + instructions)
+    elif (exam, year, subject) == ('national', 2025, 'structure'):
+        instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
+                        '건축구조기준: KDS 41 00 00)에 부합하도록 출제함')
     if instructions:
         with zipfile.ZipFile(raw) as z:
             section = ET.fromstring(z.read('Contents/section0.xml'))

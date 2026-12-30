@@ -329,12 +329,27 @@ void main() {
       }
     },
   );
+  test('2025 beam diagram accepts only the second choice', () async {
+    final q = bank.byId['official-2025-national-structure-20']!;
+    expect(q.key, [1]);
+    for (var i = 0; i < 4; i++) {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.start([q]);
+      await c.answer(q, i, 'sure');
+      expect(c.attempts.single['correct'], i == 1);
+    }
+  });
   for (final (id, count) in [
     ('local-food-08', 1),
     ('local-libraryreference-02', 4),
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-structure-08', 1),
+    ('national-structure-11', 1),
+    ('national-structure-15', 1),
+    ('national-structure-17', 1),
+    ('national-structure-20', 5),
     ('national-chemistry-06', 1),
     ('national-chemistry-10', 7),
     ('national-chemistry-11', 3),

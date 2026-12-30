@@ -1388,6 +1388,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     queue = folder == 'images/local/2024/computer/'
     expected = ['option-boundary-review-required:9'] if queue else []
     journals = folder == 'images/local/2025/accounting/'
+    beam = folder == 'images/national/2025/structure/'
+    if beam:
+        expected = ['option-boundary-review-required:20']
     if journals:
         expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
@@ -1465,7 +1468,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     pending = {p['number'] for p in r.get('pending', [])}
     included = [q for q in draft['questions'] if q['number'] not in pending]
@@ -1513,6 +1516,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if beam:
+            paths['alt'] = {8: '등분포하중을 받는 내민보', 11: '절점 B와 C에 힘이 작용하는 트러스',
+                            15: '보 단면과 변형률 분포', 17: '두 하중 조건의 캔틸레버보 처짐',
+                            20: '단순보와 전단력도 및 휨모멘트도'}.get(n)
         if paths['chemistry_2025']:
             paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
         if paths['electrical_2025']:
@@ -1540,16 +1547,19 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {5: '정렬 과정', 15: '최소 신장 트리 문제의 그래프', 19: '깊이 우선 탐색 그래프'}.get(n)
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
                         styles, **flags)
-        printed = queue and n == 9
+        printed = (queue and n == 9) or (beam and n == 20)
         if journals and n in (1, 10):
             options = entries
         elif printed:
             # All four circled labels are already printed inside the TIFFs.
             images = [t for line in prompt for t in line if t['type']=='image']
             assert not q['options'] and len(images) == 5
-            assert [t['path'] for t in images] == [paths[f'BinData/image{i}.tif'] for i in range(2,7)]
+            start = 6 if beam else 2
+            assert [t['path'] for t in images] == [paths[f'BinData/image{i}.tif'] for i in range(start, start+5)]
             for label, token in zip(['초기', *'①②③④'], images):
                 token['alt'] = label+' 선형 큐'
+                if beam:
+                    token['alt'] = '단순보 하중 조건' if label == '초기' else label+' 전단력도와 휨모멘트도'
             options = [[[dict(type='text', text=m)]] for m in '①②③④']
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
