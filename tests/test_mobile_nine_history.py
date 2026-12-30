@@ -302,6 +302,16 @@ class ReviewedNineHistory(unittest.TestCase):
                 c, d = map(int, cd)
                 self.assertEqual(int(value), (not a and not b and c) or (b and not c) or not d)
 
+    def test_electrical_stacked_fractions_and_products(self):
+        rows = read('mobile/content/nine-history/national-2025-electrical.json')['questions']
+        self.assertIn('1/2배', rows[1]['options'][3])
+        self.assertIn('1/3배', rows[7]['options'][1])
+        self.assertIn('5√(3)', rows[5]['options'][0])
+        self.assertIn('5{sqrt3', str(rows[5]['content']['options'][0]))
+        self.assertIn('Z_(Δ)', rows[17]['prompt'])
+        self.assertIn('2πft+θ', rows[18]['prompt'])
+        self.assertEqual(sum(len(q['media']) for q in rows), 14)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

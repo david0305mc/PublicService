@@ -1160,6 +1160,10 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     continue
                 # Separate the rate constant and time in the first-order decay exponent.
                 display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                if image.get('electrical_2025'):
+                    # The HWP choices for 6 omit a closing group in 5√3.
+                    display = display.replace('5{sqrt3', '5 sqrt {3}').replace('ft', 'f t')
+                    display = display.replace('TRIANGLE', 'DELTA')
                 if image.get('electronics_2025') and display in ('under{``tau  _{1}``', 'under{``tau  _{2}``'):
                     display += '}'
                 if image.get('machines_2025'):
@@ -1201,6 +1205,13 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='image', path=image['BinData/'+ids[0]+'.TIF'], alt=alt))
                 elif algorithms and ids == ['image4']:
                     line.append(dict(type='image', path=image['BinData/image4.tif'], alt='삽입 전 최대 힙'))
+                elif image.get('electrical_2025'):
+                    # Two stacked single cells share the printed fraction bar.
+                    cells = ET.fromstring(xml).findall('./{*}tr/{*}tc')
+                    assert [c.get('borderFillIDRef') for c in cells] == ['13', '14']
+                    num, den = [''.join(c.itertext()) for c in cells]
+                    assert num == '1' and den in ('2', '3', '4')
+                    line.append(dict(type='text', text=num + '/' + den))
                 elif ids == ['image3'] and image.get('wireless_2025'):
                     line.append(dict(type='image', path=image['BinData/image3.tif'], alt='메시지 m(t)와 비교할 파형 (가), (나), (다)'))
                 elif chemical and ids:
@@ -1349,6 +1360,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         figures.extend(native_graphs(r, folder, ['BinData/image3.tif'], check_images=check_images))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
+    paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
     paths['machines_2025'] = folder == 'images/national/2025/machines/'
     paths['database_2025'] = folder == 'images/national/2025/database/'
@@ -1418,6 +1430,14 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if paths['electrical_2025']:
+            paths['alt'] = {3: '전원과 두 병렬 저항', 4: '세 임피던스의 Y결선', 6: '직렬 저항과 코일',
+                            7: '전류원과 중앙 전압원이 있는 회로', 8: '점 표시가 다른 코일의 두 직렬접속',
+                            9: '교류전원과 60 Ω 저항 및 인덕터', 10: '스위치와 병렬 RL 회로',
+                            13: '독립전원과 전류 제어 전류원', 14: '세 축전기의 직병렬 연결',
+                            15: '전압원과 전류원 및 단자 a, b', 17: '직렬 RLC 방전 회로',
+                            18: '삼상 전원과 선로 및 델타 부하', 19: '직렬 저항과 병렬 RLC 부하',
+                            20: '권수비 1 대 10 변압기와 부하저항'}.get(n)
         if paths['electronics_2025']:
             paths['alt'] = {1: '베이스와 컬렉터의 전원이 분리된 회로', 2: 'A와 B를 입력으로 하는 논리회로',
                             4: '두 임피던스의 분압 회로', 6: '컬렉터에서 베이스로 이어지는 저항 회로',

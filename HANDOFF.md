@@ -432,3 +432,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-electronics.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [TI 살렌키 분석](https://www.ti.com/lit/an/sloa024b/sloa024b.pdf)과 [MIT 시프트 레지스터 자료](https://web.mit.edu/6.111/www/s2004/LECTURES/l4.pdf)를 대조했다. 회로·선지 그림 17장, 2번 곱 전체의 부정, 7번 ±4 V, 18번 1011, 19번 카르노 맵 16칸을 확인했다. 9번 최종정답 ①은 극 주파수 250/π Hz로, 동일 소자 단위이득 회로의 엄밀한 −3 dB 주파수와 구별했다.
 - 앱 mobile-b4b75f7784e8ba861f74, 기존 12,048문항 원장 유지, 총 12,068문항. 9급 누적 7,169개. Python 47개, Node 44개, Flutter 74개, 이미지 3,671개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,391개 번호에 무효 문항 포함. 다음은 2025 국가직 전기이론 1번 역률.
+
+### 2025년 국가직 전기이론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-electrical.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [테브난 정리](https://www.hyperphysics.phy-astr.gsu.edu/hbase/electric/thevenin.html)와 유도 결합·평형 삼상·병렬 공진식을 대조했다. 그림 14장, 2·8번 분수 6개와 6번 5√3 그룹의 표시를 확인했다. 7번 12 A·9 V, 15번 30 V·8 Ω, 18번 300 W·600 VAR, 20번 부하 2.5 kW를 재계산했다.
+- 앱 mobile-e2315944edbbd453d1f9, 기존 12,068문항 원장 유지, 총 12,088문항. 9급 누적 7,189개. Python 48개, Node 44개, Flutter 88개, 이미지 3,685개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,371개 번호에 무효 문항 포함. 다음은 2025 국가직 통계학개론 1번 기술통계.
