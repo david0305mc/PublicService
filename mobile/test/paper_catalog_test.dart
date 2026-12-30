@@ -100,16 +100,16 @@ void main() {
     final papers = sheets.where((g) => g['examDate'] == '2025-08-30');
     expect(papers.length, 3);
     final sheet = papers.singleWhere((g) => g['subject'] == '헌법');
-    expect(sheet['solutionCount'], 20);
+    const counts = {'헌법': 20, '형사법': 40, '경찰학': 40};
     for (final paper in papers) {
+      expect(paper['solutionCount'], counts[paper['subject']]);
+      expect(paper['items'], hasLength(counts[paper['subject']]!));
       for (final item in paper['items']) {
         expect(item['points'], isNull);
-        if (item['summary'] != null) {
-          expect(item['summary'], contains('시험 당시 기준'));
-          expect(item['sources'], isNotEmpty);
-          for (final id in item['sources']) {
-            expect(paper['sources'][id]['url'], startsWith('https://'));
-          }
+        expect(item['summary'], contains('시험 당시 기준'));
+        expect(item['sources'], isNotEmpty);
+        for (final id in item['sources']) {
+          expect(paper['sources'][id]['url'], startsWith('https://'));
         }
       }
     }
