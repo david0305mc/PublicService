@@ -258,3 +258,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-construction.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 16번 번호에 붙은 법령명 여는 괄호를 원문에 복원해 검사했다. 소방시설법 시행령 별표 1, 건축법 시행령 제3조의2 및 주택법 제2조의 시험 문구와 대조했다.
 - 앱 mobile-ba8702f7f0e852b770ba, 기존 11,468문항 원장 유지, 총 11,488문항. 9급 누적 6,589개. Python 30개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,971개 번호에 무효 문항 포함. 다음은 2025 지방직 보건행정 B책형 1번 만족모형.
+
+### 2025년 지방직 보건행정 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-health.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 의료법 시행규칙 제36조의 노인성 치매 예외, 국민건강보험법 제63조, 의료법 제58조의3과 지역보건법 제12조를 대조했다. 18번의 혈압 감소는 자연단위 효과로 구분했다.
+- 앱 mobile-8a0e770c8de4e8e395bf, 기존 11,488문항 원장 유지, 총 11,508문항. 9급 누적 6,609개. Python 30개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,951개 번호에 무효 문항 포함. 다음은 2025 지방직 지적전산학개론 B책형 1번 디지털트윈.

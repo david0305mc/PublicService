@@ -3091,3 +3091,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 자료조직개론](mobile/content/reviews/nine-local-2025-libraryorganization.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,929개 수록.
 
 [지방직 건축계획](mobile/content/reviews/nine-local-2025-construction.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,949개 수록.
+
+[지방직 보건행정](mobile/content/reviews/nine-local-2025-health.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,969개 수록.
