@@ -150,6 +150,8 @@
 |행정법총론|25|—|없음|
 |응급처치학개론|—|36|5·16·20·30|
 
+[응급처치학개론 보류 4문항의 문제지 쪽수와 검토 근거](fire-2026-emergency-holds.md)
+
 ## 운전면허 한국어
 
 [11월 30일 시행판](https://www.safedriving.or.kr/subExamBoard/selectSubExamBoardKor.do?bbscttSn=1955&menuCode=MN-PO-1151)의 1·2종 보통, 대형·특수 문제은행을 기준으로 한다. 문자형 단일정답 688개는 앱에서 채점한다.

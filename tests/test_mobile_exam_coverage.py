@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -30,3 +31,15 @@ class CoverageTests(unittest.TestCase):
         matching = coverage.common_papers()
         self.assertEqual([name for name, _ in matching], ['국어', '영어', '한국사'])
         self.assertEqual(len({value for _, value in matching}), 3)
+
+    def test_emergency_pending_page_index(self):
+        book = coverage.guide('emergency')
+        review = coverage.read('mobile/content/reviews/guide-emergency.json')
+        file = coverage.REPORT.with_name('fire-2026-emergency-holds.md')
+        rows = re.findall(r'^\|(\d+)\|(\d+)\|(\d+)\|([①②③④])\|', file.read_text(encoding='utf8'), re.M)
+        self.assertEqual([int(r[0]) for r in rows], [i['number'] for i in book['pending']])
+        source = review['originals'][0]
+        for number, pdf_page, printed, key in rows:
+            self.assertTrue(source['startPage'] <= int(pdf_page) <= source['endPage'])
+            self.assertEqual(int(pdf_page), int(printed) + 4)
+            self.assertEqual(key, '①②③④'[int(review['answers'][int(number) - 1]) - 1])
