@@ -360,3 +360,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-criminalgeneral.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 검찰·마약수사 형법과 1~13번의 원문 및 정답이 같아 해설을 공유하고 과목별 문항 ID와 출처를 분리했다. 형법 제1·6·7·32·33조와 [법령의 유효기간 경과](https://www.law.go.kr/LSW/precInfoP.do?evtNo=2020%EB%8F%8416420), [병역법상 정당한 사유](https://law.go.kr/LSW/precInfoP.do?precSeq=204281), 모해위증교사 및 포괄일죄의 누범 법리를 대조했다.
 - 앱 mobile-cf31d4795e2e0160fd06, 기존 11,808문항 원장 유지, 총 11,828문항. 9급 누적 6,929개. Python 37개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,631개 번호에 무효 문항 포함. 다음은 2025 국가직 형사소송법 나책형 1번 재판.
+
+### 2025년 국가직 형사소송법 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-procedure.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 시험일 형사소송법 제217·255·266조의7·282·294·325·344·366·368조와 [유류물 압수](https://www.law.go.kr/LSW/precInfoP.do?precSeq=241201), [성년후견인의 처벌불원 결정](https://lawclerk.scourt.go.kr/supreme/news/NewsViewAction2.work?gubun=4&seqnum=9340), [영장 집행 종료 후 재사용 금지](https://www.law.go.kr/LSW/precInfoP.do?evtNo=99%EB%AA%A8161) 판례를 확인했다.
+- 앱 mobile-6727038d8963a194a270, 기존 11,828문항 원장 유지, 총 11,848문항. 9급 누적 6,949개. Python 37개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,611개 번호에 무효 문항 포함. 다음은 2025 국가직 형사소송법개론 나책형 1번 재판.
