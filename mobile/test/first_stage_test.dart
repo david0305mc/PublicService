@@ -89,7 +89,7 @@ void main() {
       final papers = controller.myPapers;
       expect(
         papers.map((p) => p.subject),
-        unorderedEquals(['korean', 'english']),
+        unorderedEquals(['korean', 'english', 'history']),
       );
       for (final p in papers) {
         expect(p.source, 'regional9');

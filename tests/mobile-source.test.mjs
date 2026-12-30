@@ -3,10 +3,10 @@ import{mobileContentSource,approvedMobileAdditions}from'../scripts/mobile-conten
 const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
 test('mobile authoring is independent from generated web chunks and retains every old grading revision',async()=>{
  const f=await verifyWebFreeze(),source=await mobileContentSource({check:true}),old=await read('data/content/ledger.json'),current=await read('mobile/content/ledger.json');
- assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,3544);
+ assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);assert.equal(source.images.length,3564);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));
- const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,10280);
+ const rows=source.records.filter(q=>q.programId==='realtor'&&q.profileId==='realtor-stage1'&&q.year===2026);const papers=await read('mobile/content/realtor-papers.json');assert.equal(rows.length,80);assert.equal(rows.length,papers.papers[0].publishedOriginalNumbers.length);assert.equal(source.records.length,10300);
  for(const q of rows){assert.equal(q.answer+1,papers.papers[0].answers[q.number-1]);assert.equal(q.options.length,5);assert.equal(q.number,q.subjectId==='realtor-civil'?q.subjectNumber+40:q.subjectNumber);assert.equal(q.verification.expertReviewed,false);}
  assert.equal(source.records.filter(q=>!q.programId&&q.kind==='official').length,7886);
  const publicBank=await readFile(new URL('../src/realtor-bank.js',import.meta.url),'utf8');assert.equal((publicBank.match(/"id":"realtor-37-stage1-/g)||[]).length,56);
@@ -236,7 +236,7 @@ test('2025 final session completes two hundred scanned originals and retains tax
 
 test('first-stage civil papers retain reviewed choice notes and source images',async()=>{
  const source=await mobileContentSource({check:true});
- const papers={'psat7-verbal':25,'regional9-english':20,'regional9-korean':20,'psat5-constitution':25,'psat5-judgment':40,'psat5-datainterpretation':40,'psat5-verbal':40,'psat7-datainterpretation':25,'psat7-judgment':25};
+ const papers={'psat7-verbal':25,'regional9-history':20,'regional9-english':20,'regional9-korean':20,'psat5-constitution':25,'psat5-judgment':40,'psat5-datainterpretation':40,'psat5-verbal':40,'psat7-datainterpretation':25,'psat7-judgment':25};
  for(const [key,count] of Object.entries(papers)){
   const [exam,subject]=key.split('-');
   const review=await read('mobile/content/reviews/'+exam+'-2026-'+subject+'.json');
