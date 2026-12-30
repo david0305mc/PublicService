@@ -336,3 +336,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-laborintro.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 근로기준법 제26·27·33·81조 및 최저임금법 제8조, 2024년 12월 전원합의체의 통상임금 기준, [노조설립무효 확인](https://www.law.go.kr/LSW/precInfoP.do?precSeq=217649)과 [유니언숍 해고](https://www.law.go.kr/LSW/precInfoP.do?precSeq=225781) 판례를 대조했다.
 - 앱 mobile-ca23c387c82ac1b092cc, 기존 11,728문항 원장 유지, 총 11,748문항. 9급 누적 6,849개. Python 36개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,711개 번호에 무효 문항 포함. 다음은 2025 국가직 국제법개론 나책형 1번 UN헌장 제2조.
+
+### 2025년 국가직 국제법개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-international.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 국제연합헌장 제2·102조, 조약법협약 제24·62조, 해양법협약 제30·56·61조, 국적법 제14조의4와 [대법원 2005도5822](https://law.go.kr/LSW/precInfoP.do?evtNo=2005%EB%8F%845822)의 인도국 사후 동의 법리를 확인했다.
+- 앱 mobile-d82873fca6ec496d4f7b, 기존 11,748문항 원장 유지, 총 11,768문항. 9급 누적 6,869개. Python 36개, Node 53개, Flutter 전체 465개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과. 지방직 공중보건부터 이번 8개 과목의 고유 ID 160개와 정답 및 선지 해설 640개를 앱 생성본과 대조했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,691개 번호에 무효 문항 포함. 다음은 2025 국가직 세법개론 나책형 1번 국세기본법상 심사·심판. 12번 부양가족 표와 17번 분납은 2024년 귀속 기준에 유의한다. 형법·형법총론, 형사소송법·형사소송법개론은 각각 1~13번 원문이 일치한다. 2025년 미수록은 국가직 420개, 지방직 220개, 지역인재 60개 번호.
