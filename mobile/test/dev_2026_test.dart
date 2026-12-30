@@ -605,6 +605,34 @@ void main() {
     });
   }
 
+  for (final number in ['07', '14', '18']) {
+    testWidgets('2024 construction $number at phone width', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.byId['official-2024-national-construction-$number']!;
+      await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+      for (final media in q.authored['media']) {
+        final path = media['path'];
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage('assets/bank/$path'),
+            tester.element(find.byType(Scaffold)),
+          ),
+        );
+      }
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(number == '18' ? 0 : 1));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('2025 forest formulae and matrix at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;

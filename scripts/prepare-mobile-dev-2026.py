@@ -1509,7 +1509,12 @@ def journal_options(xml, number):
 
 def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     folder = "images/{examType}/{year}/{subjectId}/".format(**r)
-    draft = extract_hwpx(extract_root/r['sourceFile'], extract_root)
+    binary = r['format'] == 'hwp'
+    if binary:
+        from hwp import extract_hwp
+        draft = extract_hwp(extract_root/r['sourceFile'], extract_root)
+    else:
+        draft = extract_hwpx(extract_root/r['sourceFile'], extract_root)
     verified(r['stagingFile'], r['stagingSha256'])
     queue = folder == 'images/local/2024/computer/'
     expected = ['option-boundary-review-required:9'] if queue else []
@@ -1534,8 +1539,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         styles[style.get('id')] = marks
     figures = []
     for a in draft['imageCandidates']:
-        with zipfile.ZipFile(ROOT/r['sourceFile']) as z:
-            raw = z.read(a['sourceMember'])
+        if binary:
+            raw = (extract_root/a['originalFile']).read_bytes()
+        else:
+            with zipfile.ZipFile(ROOT/r['sourceFile']) as z:
+                raw = z.read(a['sourceMember'])
         assert hashlib.sha256(raw).hexdigest() == a['sourceMemberSha256']
         data = verified(a['optimizedFile'], a['sha256']).read_bytes()
         with Image.open(io.BytesIO(raw)) as original, Image.open(io.BytesIO(data)) as optimized:
@@ -1728,8 +1736,19 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {11: '맞대기 용접부의 치수와 굽힘 모멘트', 16: '원판 A와 마찰차 B의 접촉 위치'}.get(n)
         if folder == 'images/national/2025/algorithms/':
             paths['alt'] = {5: '정렬 과정', 15: '최소 신장 트리 문제의 그래프', 19: '깊이 우선 탐색 그래프'}.get(n)
+        if folder == 'images/national/2024/construction/':
+            paths['alt'] = {7: 'A사무소와 B사무소의 엘리베이터 대면거리 (가)와 (나)',
+                            14: '처마의 네 부재를 가리키는 (가)~(라)'}.get(n)
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
                         styles, **flags)
+        if folder == 'images/national/2024/construction/' and n == 18:
+            # Binary HWP stores these cells as consecutive styled text runs.
+            cells = [['구분', '양 옆에 거실이 있는 복도', '기타의 복도'],
+                     ['유치원ㆍ초등학교 중학교ㆍ고등학교', '(가) 미터 이상', '1.8미터 이상'],
+                     ['공동주택ㆍ오피스텔', '1.8미터 이상', '(나) 미터 이상']]
+            assert ''.join(plain([prompt[1]]).split()) == ''.join(
+                ''.join(''.join(row).split()) for row in cells)
+            prompt[1] = [dict(type='table', caption='복도의 유효너비', rows=cells)]
         printed = (queue and n == 9) or (beam and n == 20)
         if journals and n in (1, 10):
             options = entries

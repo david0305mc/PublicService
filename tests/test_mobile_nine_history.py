@@ -480,6 +480,16 @@ class ReviewedNineHistory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '정답표'):
             builder['build'](r)
 
+    def test_2024_national_construction_hwp(self):
+        questions = read('mobile/content/nine-history/national-2024-construction.json')['questions']
+        self.assertEqual([q['number'] for q in questions if q['media']], [7, 14])
+        self.assertTrue(all(q['verification']['sourceFormat'] == 'hwp' for q in questions))
+        table, = questions[17]['content']['prompt'][1]
+        self.assertEqual(table['rows'][1][1], '(가) 미터 이상')
+        self.assertEqual(table['rows'][2][2], '(나) 미터 이상')
+        self.assertTrue(any(t.get('sup') and t['text'] == '2'
+                            for line in questions[4]['content']['options'][3] for t in line))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

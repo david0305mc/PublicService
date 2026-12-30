@@ -38,7 +38,7 @@ def build(r, *, check=True):
     source, = [s for s in read('data/expansion/sources.json')['entries']
                if (s['examType'], s['year'], s['path']) == (exam, year, r['sourceFile'])]
     require(original(source) == (r['subjectName'], r['booklet']), '원본 책형')
-    require(r['format'] == 'hwpx' and source['path'].endswith('.hwpx'), '원본 형식')
+    require(r['format'] in ('hwpx', 'hwp') and source['path'].endswith('.'+r['format']), '원본 형식')
     require(source['sha256'] == r['sourceSha256'] and source['candidateFile'] == r['stagingFile'], '원장')
     require(source['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
             and source['sourceUrl'] == r['catalogUrl'], '이용 조건')
@@ -60,6 +60,9 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2024, 'construction'): [
+            ('BinData/BIN0003.tif', '9777031e28ee071488b239e43600bd675f526043b26a5296ab59254f37590593', 7, 'prompt'),
+            ('BinData/BIN0001.tif', '788320875a0eb299962ebd5fe146587cd98ced24090938322dc3c9a50b231a1a', 14, 'prompt')],
         ('local', 2025, 'chemicalengineering'): [
             ('BinData/image2.tif', '62219614e3f99bdb562f5d6ccec001c6f9e528504e547541fc92d2da720c3693', 5, 'prompt'),
             ('BinData/image3.tif', '14784738e023511d7a2c315f4fb06f9756f96e359dd9fdc56c29081f36070d30', 14, 'prompt')],
