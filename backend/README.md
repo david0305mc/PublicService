@@ -1,6 +1,6 @@
 # 공:부 앱 API
 
-Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리자 대시보드 DB와 분리한다. Flutter는 계속 SQLite로 오프라인 학습하며, 서버 주소를 넣어 빌드한 앱만 접속한다. 아래 내용은 소스 기준이며, 새 동기화 API와 `0002_item_sync.sql`은 2026-12-30에 **개발 환경에만** 배포했다. 운영은 이전 버전이다.
+Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리자 대시보드 DB와 분리한다. Flutter는 계속 SQLite로 오프라인 학습하며, 서버 주소를 넣어 빌드한 앱만 접속한다. 새 동기화 API와 `0002_item_sync.sql`은 2026-12-30에 개발과 운영에 모두 배포했다(0.2.0). 공개된 앱은 아직 이 서버에 접속하지 않는다.
 
 ## 환경
 
@@ -31,13 +31,13 @@ npm run deploy:prod
 
 현재 저장소에서 사용하는 Wrangler를 유지한다. 필요하면 `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true`, `CLOUDFLARE_AUTH_USE_KEYRING=true`를 명령 환경에 설정한다. 적용한 SQL은 수정하지 않고 다음 번호 마이그레이션을 추가한다. 배포는 DB를 초기화하지 않는다. `wrangler deploy`는 코드와 설정을 반영하므로 콘솔에서 변경한 공개 환경값도 `wrangler.jsonc`와 일치시킨다.
 
-운영 DB는 2026-12-30에 `gongbu-prod-us`로 바꿨다. 저장 지역 제한(`--jurisdiction us`)은 DB를 만들 때만 정할 수 있다. 표를 만들고 마이그레이션까지 적용했지만 **배포된 운영 Worker는 아직 이전 `gongbu-prod`(APAC)를 쓴다.** 다음 운영 배포 때 전환된다. 그때 별도 저장소인 관리자 대시보드에 등록된 운영 DB ID도 새 ID로 바꿔야 한다. 이전 DB는 이용자 0명이며 지우지 않고 남겨 두었다.
+운영 DB는 2026-12-30에 `gongbu-prod-us`로 바꿨다. 저장 지역 제한(`--jurisdiction us`)은 DB를 만들 때만 정할 수 있다. 2026-12-30 운영 배포(`c36f1773`)로 전환했고, 별도 저장소인 관리자 대시보드의 운영 DB ID도 바꿨다. 이전 `gongbu-prod`(APAC)는 이용자 0명이며 지우지 않고 남겨 두었다.
 
-매일 03:17(한국 시각) 예약 실행이 730일 동안 로그인·동기화가 없는 계정을 한 번에 50개까지 지운다. `sync_accounts.updated_at`이 마지막 이용 시각이다. 개발은 2026-12-30에 배포했고 운영은 다음 배포부터 작동한다. 개발 DB에 넣은 가짜 계정 `cron-test-old`(3년 전)와 `cron-test-new`로 첫 예약 실행을 확인한 뒤 남은 `cron-test-new`를 지운다. 로그에는 삭제한 개수만 남긴다.
+매일 03:17(한국 시각) 예약 실행이 730일 동안 로그인·동기화가 없는 계정을 한 번에 50개까지 지운다. `sync_accounts.updated_at`이 마지막 이용 시각이다. 개발과 운영 모두 2026-12-30에 배포했다. 개발 DB에 넣은 가짜 계정 `cron-test-old`(3년 전)와 `cron-test-new`로 첫 예약 실행을 확인한 뒤 남은 `cron-test-new`를 지운다. 로그에는 삭제한 개수만 남긴다.
 
 ## Google·Apple 인증 설정 대기
 
-개발 환경에는 Google Web·Android Client ID를 등록했다. Apple과 운영 환경은 비어 있으며 `GET /v1/config`가 `enabled:false`로 표시하고 개인 API는 잠겨 있다. 개발용 가짜 계정이나 인증 우회는 운영에 포함하지 않는다.
+개발과 운영 환경에 같은 Google Web·Android Client ID를 등록했다. Apple은 비어 있으며 `GET /v1/config`가 `enabled:false`로 표시한다. 개발용 가짜 계정이나 인증 우회는 운영에 포함하지 않는다.
 
 1. **Google:** Google Cloud 프로젝트에서 동의 화면과 OAuth 클라이언트를 생성한다. Flutter Android의 패키지명·서명 인증서 SHA와 iOS Bundle ID를 등록하고, 앱에서 요청하는 서버용 Client ID를 확정한다. 승인할 ID만 환경별 `GOOGLE_CLIENT_IDS`에 쉼표로 구분해 기록한다.
 2. **Apple:** Apple Developer에서 최종 Bundle ID에 Sign in with Apple 기능을 활성화한다. 웹/Android 로그인도 제공하면 Services ID·도메인·리턴 URL을 별도 등록한다. 승인할 Bundle ID/Services ID를 `APPLE_CLIENT_IDS`에 기록한다. 현재 임시 앱 ID를 최종 ID로 간주하지 않는다.
@@ -49,7 +49,7 @@ JWT는 `jose`로 고정된 Google·Apple 공개키, RS256 서명, issuer, 허용
 
 ## API
 
-모든 응답은 `no-store`. 요청 ID만 진단에 사용하며 토큰·요청 본문·사용자 식별자를 로그에 남기지 않는다. 네이티브 앱은 Origin 헤더 없이 호출할 수 있다. 웹 연동이 필요하면 `ALLOWED_ORIGINS`에 정확한 HTTPS 출처를 등록하며 와일드카드는 사용하지 않는다. 지금은 [삭제 페이지](../mobile/privacy-site/README.md)의 `https://david0305mc.github.io`만 등록했다(개발 배포 완료, 운영 배포 전).
+모든 응답은 `no-store`. 요청 ID만 진단에 사용하며 토큰·요청 본문·사용자 식별자를 로그에 남기지 않는다. 네이티브 앱은 Origin 헤더 없이 호출할 수 있다. 웹 연동이 필요하면 `ALLOWED_ORIGINS`에 정확한 HTTPS 출처를 등록하며 와일드카드는 사용하지 않는다. 지금은 [삭제 페이지](../mobile/privacy-site/README.md)의 `https://david0305mc.github.io`만 등록했다(개발·운영 배포 완료).
 
 | 경로 | 인증 | 응답 |
 |---|---|---|

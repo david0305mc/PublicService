@@ -236,10 +236,9 @@ test('environment config has separate DBs and no credentials',async()=>{
   assert.notEqual(config.env.development.d1_databases[0].database_id,config.env.production.d1_databases[0].database_id);
   // Production stays locked until release. Android tokens name both the web
   // client (aud) and the Android client (azp), so development lists both.
-  assert.equal(config.env.production.vars.GOOGLE_CLIENT_IDS,'');
   const app=await readFile(new URL('../../mobile/lib/google_account.dart',import.meta.url),'utf8');
   const ids=['googleWebClientId','googleAndroidClientId'].map(name=>app.match(new RegExp(`${name} =\\s*'([^']+)'`))[1]);
-  assert.deepEqual(config.env.development.vars.GOOGLE_CLIENT_IDS.split(','),ids);
+  for(const stage of ['development','production'])assert.deepEqual(config.env[stage].vars.GOOGLE_CLIENT_IDS.split(','),ids);
   for(const stage of ['development','production'])assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'');
   assert(!JSON.stringify(config).includes('CF_API_TOKEN'));assert.equal(config.preview_urls,false);
 });
