@@ -783,7 +783,16 @@ def table(xml, accounting=False, algorithms=False):
     return dict(type='text', text='  '.join(rows[0]))
 
 
-def chemical_box(xml):
+def industrial_formula(script):
+    # Local 2025 uses attached font commands even within phase symbols.
+    code = ''.join(script.replace('`', '').split())
+    code = code.replace('rarrow', '→').replace('rm', '').replace('RM', '').replace('(it', '(')
+    assert re.fullmatch(r'[A-Za-z0-9_{}()+→]+', code)
+    result = chemistry_text(code)
+    return result.replace('→', ' → ').replace('+', ' ＋ ')
+
+
+def chemical_box(xml, local_industrial=False):
     # One-cell source boxes also contain styled formula fragments and inline equations.
     root = ET.fromstring(xml)
     if '총 내부에너지 변화' in xml:
@@ -806,7 +815,9 @@ def chemical_box(xml):
             if tag == 't':
                 parts.append(inline_text(node))
             elif tag == 'script':
-                if node.text == 'REL EXARROW':
+                if local_industrial:
+                    parts.append(industrial_formula(node.text))
+                elif node.text == 'REL EXARROW':
                     parts.append(' ⇌ ')
                 elif node.text.startswith('DELTA H'):
                     parts.append('  ΔH°₂₉₈')
@@ -1226,6 +1237,13 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='text', text='M̄', sourceScript=script))
                     line.append(dict(type='text', text=script[-4], sub=True))
                     continue
+                if image.get('local_industrial') and script == 'rm S _{N} 1':
+                    line.extend([dict(type='text', text='S', sourceScript=script),
+                                 dict(type='text', text='N', sub=True), dict(type='text', text='1')])
+                    continue
+                if image.get('local_industrial'):
+                    line.append(dict(type='text', text=industrial_formula(script), sourceScript=script))
+                    continue
                 if image.get('industrial_2025') and script in ('s', 'aq'):
                     line.append(dict(type='text', text=script, sourceScript=script))
                     continue
@@ -1308,11 +1326,14 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='text', text=num + '/' + den))
                 elif ids == ['image3'] and image.get('wireless_2025'):
                     line.append(dict(type='image', path=image['BinData/image3.tif'], alt='메시지 m(t)와 비교할 파형 (가), (나), (다)'))
+                elif image.get('local_industrial') and ids:
+                    assert ids in (['image2'], ['image7'], ['image8'])
+                    line.append(dict(type='image', path=image['BinData/'+ids[0]+'.tif'], alt=image['alt']))
                 elif chemical and ids:
                     assert ids == ['image2']
                     line.append(dict(type='image', path=image['BinData/image2.TIF'], alt=image['alt']))
                 elif chemical:
-                    line.append(chemical_box(xml))
+                    line.append(chemical_box(xml, image.get('local_industrial')))
                 elif ids:
                     assert ids == ['image3','image4','image5','image6']
                     for mark, member in zip('ㄱㄴㄷㄹ', ids):
@@ -1459,7 +1480,13 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         members = [f'BinData/image{i}.tif' for i in (2, 4, 5, 10, 11, 12, 13, 14, 16, 17, 18)]
         figures.extend(native_graphs(r, folder, members, check_images=check_images))
         figures.sort(key=lambda a: int(re.search(r'image(\d+)', a['sourceMember'])[1]))
+    local_industrial = folder == 'images/local/2025/industrialchemistry/'
+    if local_industrial:
+        members = [f'BinData/image{i}.tif' for i in (2, 7, 8)]
+        figures.extend(native_graphs(r, folder, members, check_images=check_images))
+        figures.sort(key=lambda a: int(re.search(r'image(\d+)', a['sourceMember'])[1]))
     paths = {a['sourceMember']: a['path'] for a in figures}
+    paths['local_industrial'] = local_industrial
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['chemistry_2025'] = folder == 'images/national/2025/chemistry/'
@@ -1542,6 +1569,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {8: '등분포하중을 받는 내민보', 11: '절점 B와 C에 힘이 작용하는 트러스',
                             15: '보 단면과 변형률 분포', 17: '두 하중 조건의 캔틸레버보 처짐',
                             20: '단순보와 전단력도 및 휨모멘트도'}.get(n)
+        if local_industrial:
+            paths['alt'] = {11: '폴리프로필렌의 두 입체 구조', 19: '바이오에탄올 공정의 네 단계',
+                            20: 'E2 반응의 반응물과 시약'}.get(n)
         if folder == 'images/local/2025/structure/':
             paths['alt'] = {3: '강절점으로 연결된 골조', 5: '절점 C에 집중하중을 받는 트러스',
                             11: '철근 두 단의 위치와 단면 치수', 12: '등변분포하중을 받는 캔틸레버보',
@@ -1598,7 +1628,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
             if folder == 'images/national/2025/statisticsintro/':
                 label = ' 산점도'
-            if paths['industrial_2025']:
+            if local_industrial or paths['industrial_2025']:
                 label = ' 구조식'
             if paths['chemistry_2025']:
                 label = ' 속도상수 식' if n == 10 else ' 전체반응'

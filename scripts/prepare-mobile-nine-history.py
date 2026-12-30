@@ -56,6 +56,15 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2025, 'industrialchemistry'): [
+            ('BinData/image3.tif', 'a5227e6cf7ae201e8bdb456b86aea3c5ec1a87cd6cf1ada52365dd9d02944d4e', 17, 'option'),
+            ('BinData/image4.tif', '47fdcdce0dac103d0af658bb54ab000a4cffbbefcc7df578f5bd89c6d325b8bf', 17, 'option'),
+            ('BinData/image5.tif', '8a0fd892a888f2838255dcb5acb0abcc273bd02e43d855c6e4c8a9a76b631d1f', 17, 'option'),
+            ('BinData/image6.tif', '45796cbc663fb3b39e48a022d717c84ae030684d6e6361d939ee0024a4a5f8c4', 17, 'option'),
+            ('BinData/image9.tif', '5c04ebaa4b7a594d449978a1bba90a1bea0a84a960e3c374a833ea9330b007a3', 20, 'option'),
+            ('BinData/image10.tif', '48a0bcce29211d70d279379747f1ba6e154f9e88f0de3a5d6f3d52b99e197de1', 20, 'option'),
+            ('BinData/image11.tif', '07427245bd219e68c350a26c53d8f36845fa807a4d6850d9920ce7f956d63f90', 20, 'option'),
+            ('BinData/image12.tif', '176a99c9901b25804b9d102720c9a4d4d1475c77132c62e7cd700484523971c3', 20, 'option')],
         ('local', 2025, 'structure'): [
             ('BinData/image2.tif', 'e8020dc42aa01a9ac8ba4a0b1bf6cb04e776e4212f08cd699cd04d1fab942247', 3, 'prompt'),
             ('BinData/image3.tif', 'b158142b5b69ba102da7fbdf647e9a7c856787cce793f045f5f83ff7acd31e01', 5, 'prompt'),
@@ -182,6 +191,12 @@ def build(r, *, check=True):
     if (exam, year, subject) == ('national', 2025, 'wireless'):
         # Question 8 embeds the waveforms in a one-cell HWP table.
         expected.append(('BinData/image3.tif', 'b1321cd6abcc25ff4dea6313a02e06985119c7b2edd7291577071df954d3e1cb', 8, 'prompt'))
+    if (exam, year, subject) == ('local', 2025, 'industrialchemistry'):
+        expected.extend([
+            ('BinData/image2.tif', 'eb168b379de032b784d5afb326073c54327739db0ac48a2a93de6c37ab82a60b', 11, 'prompt'),
+            ('BinData/image7.tif', '2e9c3705e5da279b23dce25f808a2a0a4cf04fc6988e82930e02c0f436cf351a', 19, 'prompt'),
+            ('BinData/image8.tif', 'dd2f119b785f15e52abe95dd69230e7d54f6c5ad68c74b0510cddc50bf9fba6e', 20, 'prompt')])
+        expected.sort(key=lambda item: int(item[0][13:-4]))
     if (exam, year, subject) == ('national', 2025, 'chemistry'):
         # HWP tables also contain reaction steps and underlined chemical symbols.
         expected.extend([

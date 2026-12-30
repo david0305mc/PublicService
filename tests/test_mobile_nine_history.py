@@ -374,6 +374,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([t['text'].strip() for line in rows[18]['content']['prompt']
                           for t in line if t.get('sub')], ['A', 'B'])
 
+    def test_local_industrial_equations_and_figures(self):
+        rows = read('mobile/content/nine-history/local-2025-industrialchemistry.json')['questions']
+        self.assertIn('2Na(s) ＋ Cl₂(g) → 2NaCl(s)', rows[4]['options'][0])
+        self.assertEqual(rows[6]['prompt'].count('→'), 2)
+        self.assertIn('SN1', rows[16]['prompt'])
+        self.assertEqual([len(rows[i-1]['media']) for i in (11, 17, 19, 20)], [1, 4, 1, 5])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
