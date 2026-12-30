@@ -44,6 +44,9 @@ Set<String> examSubjectsOf(Map<String, dynamic> track) => {
   if (track['grade'] == '9급') 'history',
 };
 
+/// Tabs for papers of many exams, in this order. A test finds missing kinds.
+const examKinds = ['9급', '8급', '7급', '5급', '한능검', '공인중개사', '운전면허'];
+
 /// Reads saved recent exams, dropping only the entries that are malformed.
 List<ExamSelection> _savedRecentExams(Object? raw) => [
   if (raw is List)
@@ -74,6 +77,21 @@ class StudyPaper {
   String get source => first.data['examType'] as String? ?? '';
   String get program => first.data['programId'] as String? ?? 'civil-service';
   String get examName => first.data['examName'] as String? ?? '공식 기출';
+  String get examKind =>
+      const {
+        'hann': '한능검',
+        'realtor': '공인중개사',
+        'driving': '운전면허',
+      }[program] ??
+      RegExp(r'\d급').stringMatch(examName) ??
+      examName;
+
+  /// Every word has to match, in any order.
+  bool matchesSearch(String query) {
+    final text = '$title $booklet $examKind'.toLowerCase();
+    return query.toLowerCase().split(RegExp(r'\s+')).every(text.contains);
+  }
+
   String get booklet => first.data['booklet'] as String? ?? '미표기';
   bool get partiallyReviewed => questions.any((q) => q.reviewPending);
   String get coverageLabel => partiallyReviewed
@@ -145,6 +163,15 @@ extension LibraryStudy on StudyController {
       : examTitleOf(examTrack!);
   Set<String> get examSubjects =>
       examTrack == null ? const {} : examSubjectsOf(examTrack!);
+
+  /// The order of the real exam: 국어, 영어, 한국사, then the major subjects.
+  List<String> get examSubjectOrder {
+    const first = ['korean', 'english', 'history'];
+    return [
+      ...first.where(examSubjects.contains),
+      ...examSubjects.where((s) => !first.contains(s)),
+    ];
+  }
 
   /// First launch, or an earlier version's user who never chose an exam.
   bool get needsExamIntro =>

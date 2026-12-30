@@ -26,6 +26,7 @@ import 'privacy_links.dart';
 import 'app_update.dart';
 part 'exam_picker.dart';
 part 'home_views.dart';
+part 'library_view.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
 part 'question_text.dart';
@@ -311,6 +312,11 @@ class _HomeState extends State<Home> {
   String query = '';
   String questionQuery = '';
   final librarySearch = TextEditingController();
+  final libraryScroll = ScrollController();
+  bool searchingLibrary = false;
+  // A subject id, or a kind of exam when the scope is wider than my exam.
+  String? libraryTab;
+  String? librarySource;
   late final textSearch = _TextSearch(c.bank);
   bool includeSamples = false;
   bool starsOnly = false;
@@ -346,9 +352,13 @@ class _HomeState extends State<Home> {
     clearFilters();
     query = '';
     librarySearch.clear();
+    searchingLibrary = false;
+    if (libraryScroll.hasClients) libraryScroll.jumpTo(0);
   }
 
   void clearFilters() {
+    libraryTab = null;
+    librarySource = null;
     subject = null;
     year = null;
     exam = null;
@@ -358,6 +368,7 @@ class _HomeState extends State<Home> {
   void dispose() {
     c.removeListener(followExam);
     librarySearch.dispose();
+    libraryScroll.dispose();
     textSearch.dispose();
     super.dispose();
   }
@@ -464,104 +475,114 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: c,
-    builder: (context, _) => Scaffold(
-      appBar: AppBar(
-        title: Text(
-          ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 4),
-            child:
-                MediaQuery.sizeOf(context).width < 480 ||
-                    MediaQuery.textScalerOf(context).scale(1) > 1.2
-                ? SizedBox(
-                    width: 86,
-                    child: Text(
-                      storageLabel(context, c),
-                      style: const TextStyle(fontSize: 11, color: pine),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+    builder: (context, _) => PopScope(
+      // Back closes an open search before it leaves the app.
+      canPop: tab != 1 || !searchingLibrary,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) closeLibrarySearch();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child:
+                  MediaQuery.sizeOf(context).width < 480 ||
+                      MediaQuery.textScalerOf(context).scale(1) > 1.2
+                  ? SizedBox(
+                      width: 86,
+                      child: Text(
+                        storageLabel(context, c),
+                        style: const TextStyle(fontSize: 11, color: pine),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    )
+                  : Chip(
+                      avatar: const Icon(
+                        Icons.offline_bolt_outlined,
+                        size: 17,
+                        color: pine,
+                      ),
+                      label: Text(
+                        storageLabel(context, c),
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ),
-                  )
-                : Chip(
-                    avatar: const Icon(
-                      Icons.offline_bolt_outlined,
-                      size: 17,
-                      color: pine,
-                    ),
-                    label: Text(
-                      storageLabel(context, c),
-                      style: const TextStyle(fontSize: 12),
-                    ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        SupportPage(purchase: SupportScope.of(context)),
                   ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: TextButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      SupportPage(purchase: SupportScope.of(context)),
                 ),
+                icon: const Icon(
+                  Icons.favorite_outline,
+                  color: Color(0xFFB74C45),
+                  size: 18,
+                ),
+                label: const Text('후원'),
               ),
-              icon: const Icon(
-                Icons.favorite_outline,
-                color: Color(0xFFB74C45),
-                size: 18,
-              ),
-              label: const Text('후원'),
             ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 800),
-            child: IndexedStack(
-              index: tab,
-              children: [
-                dashboardV2(),
-                libraryV2(),
-                shelfV2(),
-                review(),
-                settings(),
-              ],
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 800),
+              child: IndexedStack(
+                index: tab,
+                children: [
+                  dashboardV2(),
+                  libraryV2(),
+                  shelfV2(),
+                  review(),
+                  settings(),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: tab,
-        onDestinationSelected: (value) => setState(() => tab = value),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: '홈',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.manage_search_outlined),
-            selectedIcon: Icon(Icons.manage_search_rounded),
-            label: '기출문제',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.collections_bookmark_outlined),
-            selectedIcon: Icon(Icons.collections_bookmark),
-            label: '내 책장',
-          ),
-          NavigationDestination(icon: Icon(Icons.history_rounded), label: '복습'),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: '마이페이지',
-          ),
-        ],
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: tab,
+          onDestinationSelected: (value) => setState(() => tab = value),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home_rounded),
+              label: '홈',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.manage_search_outlined),
+              selectedIcon: Icon(Icons.manage_search_rounded),
+              label: '기출문제',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.collections_bookmark_outlined),
+              selectedIcon: Icon(Icons.collections_bookmark),
+              label: '내 책장',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.history_rounded),
+              label: '복습',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: '마이페이지',
+            ),
+          ],
+        ),
       ),
     ),
   );

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
@@ -46,6 +48,13 @@ void main() {
       .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label))
       .selected;
 
+  List<String?> tabLabels(WidgetTester tester) =>
+      tester.widgetList<Tab>(find.byType(Tab)).map((t) => t.text).toList();
+  Future<void> chooseScope(WidgetTester tester, String label) async {
+    await tap(tester, find.byIcon(Icons.arrow_drop_down));
+    await tap(tester, find.widgetWithText(MenuItemButton, label));
+  }
+
   /// Studied for two exams: one civil and one realtor paper.
   Future<StudyController> twoExams() async {
     final c = await StudyController.load(MemoryStorage(), bank);
@@ -68,37 +77,102 @@ void main() {
     await c.configureExam('civil-9', ['local']);
     await open(tester, c);
     await tab(tester, 1);
-    expect(chosen(tester, '내 시험 · 9급 일반토목'), isTrue);
+    expect(find.text('내 시험 · 9급 일반토목'), findsOneWidget);
     expect(find.text(total(c.myPapers)), findsOneWidget);
-    await tap(tester, find.widgetWithText(ChoiceChip, '공무원 전체'));
+    expect(tabLabels(tester), ['전체', '국어', '영어', '한국사', '응용역학개론', '토목설계']);
+    // One source leaves nothing to choose.
+    expect(find.text('전체 시행처'), findsNothing);
+    await chooseScope(tester, '공무원 전체');
     final civil = bank.papers.where((p) => p.program == 'civil-service');
     expect(find.text(total(civil)), findsOneWidget);
-    await tap(tester, find.widgetWithText(ChoiceChip, '모든 시험'));
+    expect(tabLabels(tester), ['전체', '9급', '8급', '7급', '5급']);
+    await chooseScope(tester, '모든 시험');
     expect(find.text(total(bank.papers)), findsOneWidget);
+    expect(tabLabels(tester), ['전체', ...examKinds]);
+    await tap(tester, find.widgetWithText(Tab, '8급'));
+    expect(
+      find.text(total(bank.papers.where((p) => p.examKind == '8급'))),
+      findsOneWidget,
+    );
 
-    await tester.enterText(find.byType(TextField), '응용역학');
+    // A search ignores the open tab and the order of the words.
+    await tap(tester, find.byTooltip('시험지 검색'));
+    await tester.enterText(find.byType(TextField), '응용역학개론 2026');
     await tester.pumpAndSettle();
-    await tap(tester, find.text('필터'));
-    await tap(tester, find.text('전체 연도'));
-    await tap(tester, find.text('2026년').last);
-    await tap(tester, find.text('필터 적용'));
-    expect(find.text('필터 적용 중'), findsOneWidget);
+    expect(
+      find.text(
+        total(
+          bank.papers.where((p) => p.subject == 'mechanics' && p.year == 2026),
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(Tab), findsNothing);
 
     // Another exam, here from a restored backup, starts from its own papers.
     final other = await StudyController.load(MemoryStorage(), bank);
     await other.configureExam('realtor-stage2', ['realtor-stage2']);
     await c.restore(other.export());
     await tester.pumpAndSettle();
-    // Applying the filter left the list scrolled past the exam choices.
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, 2000));
-    await tester.pumpAndSettle();
-    expect(chosen(tester, '내 시험 · 공인중개사 2차'), isTrue);
-    expect(find.widgetWithText(ChoiceChip, '자격증 전체'), findsOneWidget);
-    expect(find.text('필터 적용 중'), findsNothing);
-    expect(find.text('응용역학'), findsNothing);
+    expect(find.text('내 시험 · 공인중개사 2차'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
     expect(find.text(total(c.myPapers)), findsOneWidget);
-    expect(find.text('공식 문제지와 함께 보는 기출 해설집'), findsNothing);
+    expect(find.text('기출 해설집'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('subject tabs, sources and swipes narrow the library', (
+    tester,
+  ) async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.configureExam('computer-9', ['national', 'local']);
+    await open(tester, c);
+    await tab(tester, 1);
+    Iterable<StudyPaper> mine(String subject, [String? source]) =>
+        c.myPapers.where(
+          (p) => p.subject == subject && (source == null || p.source == source),
+        );
+    expect(
+      find.text('${c.myPapers.map((p) => p.year).reduce(max)}년'),
+      findsOneWidget,
+    );
+    await tap(tester, find.widgetWithText(Tab, '영어'));
+    expect(find.text(total(mine('english'))), findsOneWidget);
+    await tap(tester, find.widgetWithText(ChoiceChip, '지방직'));
+    expect(find.text(total(mine('english', 'local'))), findsOneWidget);
+
+    // The source stays while moving between subjects.
+    await tester.fling(
+      find.byType(CustomScrollView),
+      const Offset(-250, 0),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(total(mine('history', 'local'))), findsOneWidget);
+    await tester.fling(
+      find.byType(CustomScrollView),
+      const Offset(250, 0),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(total(mine('english', 'local'))), findsOneWidget);
+
+    // Back closes the search and returns to the same tab.
+    await tap(tester, find.byTooltip('시험지 검색'));
+    await tester.enterText(find.byType(TextField), '없는 시험지');
+    await tester.pumpAndSettle();
+    expect(find.text('‘없는 시험지’에 맞는 시험지가 없어요.'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text(total(mine('english', 'local'))), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('every paper has a known kind of exam', () {
+    for (final p in bank.papers) {
+      expect(examKinds, contains(p.examKind), reason: p.id);
+    }
   });
 
   testWidgets('without an exam the library shows all and offers the picker', (
@@ -134,8 +208,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('조건에 맞는 문제가 없습니다.'), findsOneWidget);
     await tap(tester, find.byType(BackButton));
-    expect(chosen(tester, '자격증 전체'), isTrue);
-    await tap(tester, find.widgetWithText(ChoiceChip, '모든 시험'));
+    expect(find.text('자격증 전체'), findsOneWidget);
+    await chooseScope(tester, '모든 시험');
     await tester.scrollUntilVisible(
       finder,
       2000,
