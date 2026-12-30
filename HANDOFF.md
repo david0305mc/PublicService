@@ -210,3 +210,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-landscapeplan.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 3번 도시공원법 시행규칙 별표 4, 7·19번 [KDS 34 40 10](https://viewer.kds-hub.com/doc/KDS%2034%2040%2010), 경관법 제6조, 수목원정원법 제4조·[시행령 별표 2의3](https://www.law.go.kr/flDownload.do?flSeq=153259993), 편의증진법 시행령 별표 2, 도시공원법 제5·6조, 조경기준, 조경진흥법 제5조를 확인했다. 2026년 19번 전용 처리를 분리하고 2025년 19번 제곱 표기 세 곳과 20번 표 안 『대동사강』 괄호를 회귀 검사했다.
 - 앱 mobile-8054456f375f148edaf9, 기존 11,308문항 원장 유지, 총 11,328문항. 9급 누적 6,429개. Python 24개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,131개 번호에 무효 문항 포함. 다음은 2025 국가직 직업상담심리학개론 나책형 1번.
+
+### 2025년 국가직 직업상담심리학개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-counseling.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 6번 [한국상담학회 윤리강령](https://renewal.counselors.or.kr/portal/service/kca_ethic_rule)에 따라 보호자 요청과 안전 관련 예외를 구분했다. 10번 [생애진로사정의 면접 구조](https://www.ncert.nic.in/depfe/pdf/Modules/Module_9_DCGC.pdf#page=53), 14번 [갓프레드슨의 발달 단계](https://www1.udel.edu/educ/gottfredson/reprints/2002CCtheory.pdf) 확인.
+- 앱 mobile-5b8e6720196f74144367, 기존 11,328문항 원장 유지, 총 11,348문항. 9급 누적 6,449개. Python 24개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,111개 번호에 무효 문항 포함. 다음은 2025 국가직 환경공학개론 나책형 1번. 9번 이온 농도비를 원본 가로선과 대조한 뒤 지방직으로 이어간다.
