@@ -4,7 +4,7 @@ const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'
 test('mobile authoring is independent from generated web chunks and retains every old grading revision',async()=>{
  const f=await verifyWebFreeze(),source=await mobileContentSource({check:true}),old=await read('data/content/ledger.json'),current=await read('mobile/content/ledger.json');
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);const nine=(await read('mobile/content/nine-2026.json')).questions;
- assert.equal(nine.length,20);
+ assert.equal(nine.length,60);
  assert.equal(source.images.length,3564+new Set(nine.flatMap(q=>q.media.map(m=>m.path))).size);
  for(const [id,row]of Object.entries(old.questions)){assert.ok(current.questions[id],id);assert.equal(current.questions[id].gradingRevision,row.gradingRevision,id);}
  const code=await readFile(new URL('../scripts/mobile-content-source.mjs',import.meta.url),'utf8');assert.ok(!/from.+content-index|from.+data-browser|public\/content/.test(code));

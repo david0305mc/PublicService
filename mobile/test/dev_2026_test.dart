@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gongbu_mobile/main.dart';
@@ -60,7 +61,7 @@ void main() {
       'election-9' => ['election'],
       'statistics-9' => ['economicsintro', 'statisticsintro'],
       'communications-9' => ['communications', 'electronics'],
-      'forest-9' => ['management'],
+      'forest-9' => ['management', 'forest'],
       'cadastral-9' => ['cadastralcomputing', 'cadastralsurvey'],
       'nursing-8' => ['nursing', 'communitynursing'],
       'health-9' => ['publichealth', 'health'],
@@ -306,6 +307,8 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    // Discard pending asset-manifest futures from the previous widget test's fake clock.
+    rootBundle.clear();
     for (final id in [
       'national-machine-02',
       'national-design-05',
@@ -314,6 +317,7 @@ void main() {
       'local-food-15',
       'local-libraryreference-20',
       'local-libraryorganization-15',
+      'local-forest-20',
       'national-industrialchemistry-18',
       'national-chemicalengineering-18',
       'local-industrialchemistry-17',

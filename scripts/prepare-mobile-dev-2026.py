@@ -114,6 +114,7 @@ NUMBERS = list(range(1, 21))
 # Subjects available in earlier years with previously missing 2026 papers.
 BACKFILL = {
     'libraryorganization': ['mobile/content/reviews/libraryorganization-2026-local-libraryorganization.json'],
+    'forest': [f'mobile/content/reviews/forest-2026-{exam}-forest.json' for exam in ('national', 'local')],
 }
 TRACKS.update(BACKFILL)
 

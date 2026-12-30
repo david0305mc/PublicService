@@ -13,6 +13,8 @@ spec.loader.exec_module(dev)
 # The published 1-based answer rows are independent of the app's 0-based keys.
 PAPERS = {
     'local-libraryorganization': ('42433221131221412312', 20),
+    'national-forest': ('24311343431341221243', 0),
+    'local-forest': ('31431344221233424423', 20),
 }
 
 
