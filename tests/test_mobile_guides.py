@@ -2,6 +2,7 @@ import json
 import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -192,3 +193,45 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(len(record['answers']), 20)
                 self.assertIn(f"\n{src['serial']}\n{guide['subject']}\nⒶ\n" +
                               '\n'.join(record['answers']) + '\n', text)
+
+    def test_weather_papers_and_hwpx_final_keys(self):
+        self.assertIn('kma9intro', self.guides)
+        seen = set()
+        for key, guide in self.guides.items():
+            if guide['agency'] != '기상청':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            seven = '7급' in guide['exam']
+            date, published, booklet, notice, final, size = (
+                ('09-19', '09-29', '나', '3623', '6022', 25) if seven else
+                ('04-04', '04-13', '가', '3482', '5990', 20))
+            with self.subTest(key=key):
+                self.assertEqual(guide['examDate'], '2026-' + date)
+                self.assertEqual(guide['answerPublished'], '2026-' + published)
+                self.assertEqual(guide['booklet'], booklet)
+                self.assertTrue(guide['links'][0]['url'].endswith('num=' + notice))
+                self.assertTrue(guide['links'][1]['url'].endswith('pstId=' + final))
+                self.assertNotIn((date, src['serial']), seen)
+                seen.add((date, src['serial']))
+                paper = original(src['paper'])
+                with zipfile.ZipFile(original(src['archive'])) as archive:
+                    member, = [n for n in archive.namelist() if n.endswith('.pdf')
+                               and archive.read(n) == paper.read_bytes()]
+                    self.assertTrue(member)
+                with fitz.open(paper) as pdf:
+                    self.assertEqual(len(pdf), 13 if seven else 8)
+                    self.assertIn('㉯' if seven else '㉮', pdf[0].get_text())
+                    start, end = src['pages']
+                    self.assertTrue(2 <= start <= end <= len(pdf))
+                    self.assertIn(guide['subject'].replace(' ', ''), ''.join(pdf[start-1].get_text().split()))
+                with zipfile.ZipFile(original(src['final'])) as doc:
+                    root = ET.fromstring(doc.read('Contents/section0.xml'))
+                cells = [''.join(c.itertext()) for c in root.iter() if c.tag.endswith('}t')]
+                self.assertIn('최종정답표', ''.join(cells[:4]))
+                self.assertIn(''.join(str(int(v))+u for v, u in zip(date.split('-'), '월일')),
+                              ''.join(cells[:4]).replace(' ', ''))
+                index = cells.index(guide['subject'])
+                self.assertEqual(cells[index-1:index+2+size],
+                                 [str(src['serial']), guide['subject'], booklet, *record['answers']])
+                self.assertEqual(len(record['answers']), size)

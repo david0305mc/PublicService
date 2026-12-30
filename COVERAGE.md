@@ -1,5 +1,13 @@
 # 수록 및 검수 현황
 
+## 2026년 기상직 9급 기상학개론 자체 해설집 (2026-12-30)
+
+4월 4일 가책형 [기상청 문제 공고](https://www.kma.go.kr/kma/news/recruit.jsp?bid=recruit&mode=view&num=3482)와 [4월 13일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5990)의 전공별 정답 행을 대조했다. 난류 생성 조건, 산란효율과 복사량을 계산하고 구름 발달 그래프까지 20문항에 선지별 풀이 80개를 작성했다.
+
+자료실의 독립 해설집은 누적 20과목 20권 440개 풀이, 보류 5개다. 공식 시험지는 링크에서 별도로 열며 문제 원문과 그림은 앱에 복제하지 않는다. 채점·기록은 기존 10,300문항과 이미지 3,564개, `mobile-fb16ccab9cf70ce645a5`를 유지한다. 전문 감수와 실기기 확인은 남았다.
+
+채점용 공식 문항이 없는 14과목은 별도 추적한다. 다음은 기상직 9급 일기분석 및 예보법 검토다.
+
 ## 2026년 지역인재 9급 한국사 공식 문항 (2026-12-30)
 
 8월 29일 가책형 공식 PDF와 공공데이터포털 공개 묶음을 확인하고 9월 6일 최종정답 중 지역인재 표만 대조했다. 시대별 인물·사건과 사료를 대조하고 지역인재 세 과목 60문항을 완성했다. 20문항과 무손실 WebP 20개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6017) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6018) · [공공데이터포털](https://www.data.go.kr/data/15127682/fileData.do).
