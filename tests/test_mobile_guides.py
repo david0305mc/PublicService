@@ -269,8 +269,8 @@ class GuideTests(unittest.TestCase):
                 paper_track = track
                 if track.startswith('해경학과'):
                     paper_track = '해경학과(경장)'
-                elif third and track == '오염방제기관(9급)':
-                    paper_track = '오염방제기관'
+                elif third:
+                    paper_track = track.split('(')[0]
                 paper_round = '3차' if third else '2차'
                 start, end = src['pages']
                 with fitz.open(paper) as pdf:
@@ -309,8 +309,16 @@ class GuideTests(unittest.TestCase):
                             offset = common.get('startPage', start) - start
                             left = ''.join(ref[i].get_text().split())
                             right = ''.join(alt[i + offset].get_text().split())
-                            self.assertEqual(left.replace(paper_track, common['track'], 1), right)
+                            expected_page = left.replace(paper_track, common['track'], 1)
+                            if 'subject' in common:
+                                # The same engineering paper has a different title and subject code.
+                                self.assertIn('CODE：33', left)
+                                expected_page = expected_page.replace('CODE：33', 'CODE：' + common['code'], 1)
+                                expected_page = expected_page.replace(guide['subject'], common['subject'],
+                                                                      2 if i == start - 1 else 1)
+                            self.assertEqual(expected_page, right)
                     with fitz.open(original(src['final'])) as pdf:
                         text = ''.join(pdf[common['answerPage']-1].get_text().split())
                     self.assertIn(common['answerTrack'], text)
-                    self.assertEqual(text.split('□' + guide['subject'])[1].split('□')[0], row)
+                    subject = common.get('subject', guide['subject'])
+                    self.assertEqual(text.split('□' + subject)[1].split('□')[0], row)
