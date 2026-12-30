@@ -305,7 +305,9 @@ class GuideTests(unittest.TestCase):
                         self.assertTrue(any(archive.read(n) == other.read_bytes() for n in archive.namelist()))
                     with fitz.open(paper) as ref, fitz.open(other) as alt:
                         for i in range(start - 1, end):
-                            left, right = [''.join(doc[i].get_text().split()) for doc in (ref, alt)]
+                            offset = common.get('startPage', start) - start
+                            left = ''.join(ref[i].get_text().split())
+                            right = ''.join(alt[i + offset].get_text().split())
                             self.assertEqual(left.replace(paper_track, common['track'], 1), right)
                     with fitz.open(original(src['final'])) as pdf:
                         text = ''.join(pdf[common['answerPage']-1].get_text().split())
