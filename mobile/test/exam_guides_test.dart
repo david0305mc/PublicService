@@ -40,6 +40,35 @@ void main() {
     }
   });
 
+  test('Driving photos keep both answers and skip ambiguous 738', () async {
+    final guide = (await loadExamGuides()).singleWhere(
+      (g) => g['subject'] == '운전면허 학과시험 · 사진 문제',
+    );
+    final items = guide['items'] as List;
+    expect(items.length, 99);
+    expect(guide['instructions'], contains('738'));
+    for (final (i, q) in items.indexed) {
+      expect(q['number'], i + (i < 57 ? 681 : 682));
+      expect(q['notes'].length, 5);
+      expect(guideAnswerLabel(q['answer']),
+          matches(RegExp(r'^공식 정답 [1-5]·[1-5]번$')));
+    }
+  });
+
+  test('Driving illustrations require two of five choices', () async {
+    final guide = (await loadExamGuides()).singleWhere(
+      (g) => g['subject'] == '운전면허 학과시험 · 그림 문제',
+    );
+    final items = guide['items'] as List;
+    expect(items.length, 85);
+    for (final (i, q) in items.indexed) {
+      expect(q['number'], 781 + i);
+      expect(q['notes'].length, 5);
+      expect(guideAnswerLabel(q['answer']),
+          matches(RegExp(r'^공식 정답 [1-5]·[1-5]번$')));
+    }
+  });
+
   test('Police regular recruitment uses the confirmed key', () async {
     final guides = await loadExamGuides();
     final police = guides.where((g) => g['agency'] == '경찰청').toList();
