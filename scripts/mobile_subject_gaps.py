@@ -89,7 +89,11 @@ def key_rows(file, book):
 
 
 def inventory():
-    bank = read('mobile/assets/bank/questions.json')
+    index = read('mobile/assets/bank/index.json')
+    # The index stores details shared by one paper once.
+    bank = {'contentVersion': index['contentVersion'], 'questions': [
+        {**{k: v for k, v in paper.items() if k != 'questions'}, **q}
+        for paper in index['papers'] for q in paper['questions']]}
     ledger = read('mobile/content/ledger.json')
     if bank['contentVersion'] != ledger['version'] or {q['id'] for q in bank['questions']} != set(ledger['questions']):
         raise ValueError('앱 자료 재생성 필요')

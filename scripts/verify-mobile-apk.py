@@ -4,9 +4,74 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
+PREFIX = 'assets/flutter_assets/assets/bank/'
+IMAGE = re.compile(r'images/[a-z0-9_/-]+\.webp')
+
+
+def verify(apk, local):
+    """Compare the bank bundled in `apk` with the generated files in `local`."""
+    manifest_bytes = (local / 'manifest.json').read_bytes()
+    expected = json.loads(manifest_bytes)
+    version = expected['contentVersion']
+    with zipfile.ZipFile(apk) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)) or archive.testzip():
+            raise ValueError('APK ZIP integrity failure')
+        for name in names:
+            if any(p in name for p in ['/originals/', '/staging/', '/backups/', '/.generated/']) or name.endswith(('.p12', '.jks', '.sqlite', '.db', '/.env')):
+                raise ValueError('Private/source file in APK: ' + name)
+
+        def bundled(path):
+            try:
+                return archive.read(PREFIX + path)
+            except KeyError:
+                raise ValueError('Missing APK content: ' + path) from None
+
+        if bundled('manifest.json') != manifest_bytes:
+            raise ValueError('APK content manifest mismatch')
+        entries = expected['files'] + expected['imageFiles']
+        contents = {}
+        for entry in entries:
+            raw = bundled(entry['path'])
+            if len(raw) != entry['bytes'] or hashlib.sha256(raw).hexdigest() != entry['sha256']:
+                raise ValueError('APK content SHA-256 mismatch: ' + entry['path'])
+            if entry['path'].endswith('.json'):
+                contents[entry['path']] = raw.decode()
+        present = {n[len(PREFIX):] for n in names if n.startswith(PREFIX) and not n.endswith('/')}
+        if present != {'manifest.json', *(e['path'] for e in entries)}:
+            raise ValueError('Unexpected APK content file')
+
+    index = json.loads(contents.pop('index.json'))
+    questions = [{**{k: v for k, v in paper.items() if k != 'questions'}, **q}
+                 for paper in index['papers'] for q in paper['questions']]
+    ids = [q['id'] for q in questions]
+    if index['contentVersion'] != version or len(ids) != expected['questions'] or len(set(ids)) != len(ids):
+        raise ValueError('APK question count/version mismatch')
+    wanted = {}
+    for q in questions:
+        path = f"packs/{q.get('examType', 'sample')}/{q['subjectId']}.json"
+        wanted.setdefault(path, set()).add(q['id'])
+    if wanted.keys() != contents.keys():
+        raise ValueError('APK question packs do not match the index')
+    referenced = set()
+    for path, text in contents.items():
+        pack = json.loads(text)
+        if pack['contentVersion'] != version or pack['schemaVersion'] != index['schemaVersion'] or pack['questions'].keys() != wanted[path]:
+            raise ValueError('APK question pack mismatch: ' + path)
+        referenced.update(IMAGE.findall(text))
+    images = {e['path'] for e in expected['imageFiles']}
+    if referenced != images or len(images) != expected['images']:
+        raise ValueError('Missing or unreferenced APK image')
+    return dict(bytes=apk.stat().st_size, sha256=hashlib.sha256(apk.read_bytes()).hexdigest(),
+                contentVersion=version, questions=len(questions),
+                official=sum(q['kind'] == 'official' for q in questions),
+                realtor=sum(q.get('programId') == 'realtor' for q in questions),
+                packs=len(contents), images=len(images),
+                imageBytes=sum(e['bytes'] for e in expected['imageFiles']))
 
 
 def main():
@@ -14,39 +79,8 @@ def main():
     parser.add_argument('apk', nargs='?', default='mobile/build/app/outputs/flutter-apk/app-release.apk')
     args = parser.parse_args()
     apk = ROOT / args.apk
-    local = ROOT / 'mobile/assets/bank'
-    prefix = 'assets/flutter_assets/assets/bank/'
-    expected = json.loads((local / 'manifest.json').read_text())
-    with zipfile.ZipFile(apk) as archive:
-        names = archive.namelist()
-        if len(names) != len(set(names)) or archive.testzip():
-            raise ValueError('APK ZIP integrity failure')
-        raw = archive.read(prefix + 'questions.json')
-        if archive.read(prefix + 'manifest.json') != (local / 'manifest.json').read_bytes():
-            raise ValueError('APK content manifest mismatch')
-        if hashlib.sha256(raw).hexdigest() != expected['sha256']:
-            raise ValueError('APK question bank SHA-256 mismatch')
-        bank = json.loads(raw)
-        questions = bank['questions']
-        if len(questions) != expected['questions'] or bank['contentVersion'] != expected['contentVersion']:
-            raise ValueError('APK question count/version mismatch')
-        images = {m['path'] for q in questions for m in q.get('media', [])}
-        bundled = {n[len(prefix):] for n in names if n.startswith(prefix + 'images/') and not n.endswith('/')}
-        if images != bundled or len(images) != expected['images']:
-            raise ValueError('Missing or unexpected APK image')
-        image_bytes = 0
-        for image in images:
-            raw = archive.read(prefix + image)
-            if raw != (local / image).read_bytes():
-                raise ValueError('APK image mismatch: ' + image)
-            image_bytes += len(raw)
-        for name in names:
-            if any(p in name for p in ['/originals/', '/staging/', '/backups/']) or name.endswith(('.p12', '.jks', '.sqlite', '.db', '/.env')):
-                raise ValueError('Private/source file in APK: ' + name)
-    print(json.dumps(dict(apk=str(apk.relative_to(ROOT)), bytes=apk.stat().st_size,
-        sha256=hashlib.sha256(apk.read_bytes()).hexdigest(), contentVersion=bank['contentVersion'],
-        questions=len(questions), official=sum(q['kind']=='official' for q in questions),
-        realtor=sum(q.get('programId')=='realtor' for q in questions), images=len(images), imageBytes=image_bytes), indent=2))
+    report = verify(apk, ROOT / 'mobile/assets/bank')
+    print(json.dumps(dict(apk=str(apk.relative_to(ROOT)), **report), indent=2))
 
 
 if __name__ == '__main__':

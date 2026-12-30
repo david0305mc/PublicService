@@ -6,7 +6,7 @@ import 'package:gongbu_mobile/study.dart';
 /// The generated bank before it is split. It keeps authoring fields that the
 /// app does not load, such as references, media and original options.
 final Map<String, dynamic> unsplitBank = jsonDecode(
-  File('assets/bank/questions.json').readAsStringSync(),
+  File('.generated/questions.json').readAsStringSync(),
 ) as Map<String, dynamic>;
 
 final Map<String, Map<String, dynamic>> _byId = {

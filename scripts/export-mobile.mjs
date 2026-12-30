@@ -14,6 +14,8 @@ import {renderMath} from '../src/math.js';
 // original exam files, administrative APIs or deployment credentials.
 const root = new URL('../', import.meta.url);
 const destination = new URL('mobile/assets/bank/', root);
+// Full authoring records for comparison tests. Never bundled into the app.
+const unsplit = new URL('mobile/.generated/questions.json', root);
 const check = process.argv.includes('--check');
 await verifyWebFreeze();
 const {version,records:questions,curriculum,examRules,images}=await mobileContentSource({check});
@@ -86,11 +88,10 @@ const bank = {
   })),
 };
 const serialized = `${JSON.stringify(bank)}\n`;
-// The app reads the split files. questions.json stays for the comparison tests
-// and APK checks until step 4 of mobile/BANK_SPLIT_DESIGN.md.
 const split = splitFiles(bank);
-const manifest = `${JSON.stringify({schemaVersion: 1, contentVersion: bank.contentVersion, questions: questions.length, official: questions.filter(q => q.kind === 'official').length, samples: questions.filter(q => q.kind === 'sample').length, images: images.length, sha256: createHash('sha256').update(serialized).digest('hex'), files: split.map(f => f.entry), imageFiles: images.map(({path, bytes, sha256}) => ({path, bytes, sha256}))}, null, 2)}\n`;
-const outputs = [['questions.json', serialized], ['manifest.json', manifest], ...split.map(f => [f.path, f.text])];
+const manifest = `${JSON.stringify({schemaVersion: 1, contentVersion: bank.contentVersion, questions: questions.length, official: questions.filter(q => q.kind === 'official').length, samples: questions.filter(q => q.kind === 'sample').length, images: images.length, files: split.map(f => f.entry), imageFiles: images.map(({path, bytes, sha256}) => ({path, bytes, sha256}))}, null, 2)}\n`;
+const outputs = [[unsplit, serialized], ...[['manifest.json', manifest], ...split.map(f => [f.path, f.text])]
+  .map(([file, value]) => [new URL(file, destination), value])];
 const pubspecPath = new URL('mobile/pubspec.yaml', root);
 const pubspec = await readFile(pubspecPath, 'utf8');
 const directories = ['assets/bank/', ...new Set([...images, ...split.slice(1)].map(file => `assets/bank/${path.posix.dirname(file.path)}/`))].sort();
@@ -98,13 +99,15 @@ const updatedPubspec = pubspec.replace(/    # BEGIN GENERATED BANK ASSETS[\s\S]*
 if (check) {
   if (updatedPubspec !== pubspec) throw Error('Flutter 이미지 등록이 오래되었습니다: npm run mobile:content');
   for (const [file, expected] of outputs) {
-    if (await readFile(new URL(file, destination), 'utf8') !== expected) throw Error(`모바일 자료가 오래되었습니다: npm run mobile:content (${file})`);
+    if (await readFile(file, 'utf8').catch(() => null) !== expected) throw Error(`모바일 자료가 오래되었습니다: npm run mobile:content (${path.relative(fileURLToPath(root), fileURLToPath(file))})`);
   }
-  const packs = (await readdir(new URL('packs/', destination), {recursive: true, withFileTypes: true}))
-    .filter(entry => !entry.isDirectory())
+  // Everything in this folder is bundled, so a leftover file would reach the APK.
+  const present = (await readdir(destination, {recursive: true, withFileTypes: true}))
+    .filter(entry => !entry.isDirectory() && entry.name !== '.DS_Store')
     .map(entry => path.relative(fileURLToPath(destination), path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
-  const extra = packs.filter(file => !split.some(f => f.path === file));
-  if (extra.length) throw Error('사용하지 않는 본문 파일: ' + extra.join(', '));
+  const wanted = new Set(['manifest.json', ...split.map(f => f.path), ...images.map(image => image.path)]);
+  const extra = present.filter(file => !wanted.has(file));
+  if (extra.length) throw Error('사용하지 않는 앱 자료 파일: ' + extra.join(', '));
   for (const image of images) {
     const bytes = await readFile(new URL(image.path, destination));
     if (createHash('sha256').update(bytes).digest('hex') !== image.sha256) throw Error(`모바일 이미지 불일치: ${image.path}`);
@@ -114,8 +117,9 @@ if (check) {
   await mkdir(destination, {recursive: true});
   await rm(new URL('images/', destination), {recursive: true, force: true});
   await rm(new URL('packs/', destination), {recursive: true, force: true});
-  for (const [file, value] of outputs) {
-    const target = new URL(file, destination);
+  // Bundled by app versions before the split.
+  await rm(new URL('questions.json', destination), {force: true});
+  for (const [target, value] of outputs) {
     await mkdir(path.dirname(fileURLToPath(target)), {recursive: true});
     await writeFile(target, value);
   }
