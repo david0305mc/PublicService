@@ -63,6 +63,16 @@ def build(r):
             '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp))
     require(not images and len(rows) == 20, '내용 확인 필요')
     for q in rows:
+        # The HWPX uses a horizontal cell border as the fraction bar.
+        if (exam, year, subject, q['number']) == ('local', 2025, 'machine', 15):
+            option = q['content']['options'][2]
+            fraction, = [t for line in option for t in line if t['type'] == 'table']
+            require(fraction['rows'] == [['1'], ['10,000']], '15번 분수')
+            fraction.clear()
+            fraction.update(type='text', text='1/10,000')
+            q['options'][2] = dev['plain'](option)
+            q['text'] = q['prompt'] + '\n' + '\n'.join(
+                m + o for m, o in zip('①②③④', q['options']))
         q.pop('solution')
         q['verification'].pop('fullPageVisualSelfChecked')
         q['verification']['sourceFormat'] = r['format']

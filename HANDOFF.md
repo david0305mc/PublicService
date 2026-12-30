@@ -143,3 +143,10 @@
 - [4월 5일 시험](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689) · [4월 14일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽 연번 12. [검토 원장](mobile/content/reviews/nine-national-2025-machine.json)에 원본·정답 SHA-256과 해설 20개, 선지별 설명 80개 기록. 원본 ZIP 대조 및 독립 추출 일치. 11번 mm² 위첨자와 50 GPa 계산 확인. 보류 없음.
 - 앱 mobile-f4f3e715f1658f3b61a5, 11,108문항. 기존 11,088개 채점·콘텐츠 원장 불변. 앱 이미지 대조와 웹 4,291개 일치. Python 18개 통과. Node 과거 해시 검사에서 신규 파일을 분리해 기존 기준값 유지 후 53개 통과. Flutter 전체 459개 통과, 의존성으로 생략됐던 동기화 2개는 잠금 파일의 jose를 오프라인 설치한 후 로컬 메모리 서버에서 별도 통과.
 - 다음은 지방직 2025 기계일반 B책형 1번. 15번 ③ 원본의 1/10,000이 표로 추출되므로 원문·수식 및 화면 표시 확인 필요. 생성은 .venv/bin/python scripts/prepare-mobile-nine-history.py, npm run mobile:content 후 3개 대조표 갱신. 전문감수·현행 전수검토 미완료.
+
+### 2025년 지방직 9급 B책형 기계일반
+
+- [6월 21일 시험](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738) · [6월 30일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽과 [검토 원장](mobile/content/reviews/nine-local-2025-machine.json) 대조. 공식 ZIP과 HWPX 바이트 일치. 전 문항 자체 해설과 선지 설명 80개 추가. 보류 없음. 15번 ③의 두 행 사이 테두리는 분수선으로 확인해 1/10,000으로 표시했다. 3번 π와 12번 γ·α 대조.
+- 앱 mobile-d4a9409be0031148dc04, 11,128문항. 이전 11,108개 원장 일치. 9급 누적 6,229개. Python 19개 통과, 웹 4,291개 일치.
+- 이미지 검사와 Node 53개, Flutter 전체 462개 통과. 360 논리 픽셀 화면에서 15번 분수 표시 검증 포함. 전문감수·현행 전수검토는 미완료.
+- 다음은 2025년 국가직 식용작물 나책형 1번부터. 지방직 식용작물은 이미지 후보 1건이 있어 추가 확인 필요. 국가직·지방직 재배학개론, 임업경영, 조림에는 이미지 후보가 없다. 5개년 미수록 5,331개 번호에는 무효 문항도 포함한다.
