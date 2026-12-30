@@ -97,6 +97,7 @@ void main() {
       await myPage(tester, '지금 동기화');
       expect(find.textContaining('마지막 동기화: 오늘'), findsOneWidget);
       expect(find.text('로그인 전 기록 합치기'), findsNothing);
+      expect(find.text('로그인 방법 보기', skipOffstage: false), findsNothing);
       await c.star(bank.questions[1].id);
       await tester.pumpAndSettle();
       expect(find.text('아직 올리지 않은 변경 1개'), findsOneWidget);
