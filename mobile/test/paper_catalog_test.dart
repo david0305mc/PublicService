@@ -33,13 +33,13 @@ void main() {
       }
     }
   });
-  test('all 2024 and 2025 history sheets include paginated explanations', () {
+  test('all 2023 to 2025 history sheets include paginated explanations', () {
     final year = sheets.where(
       (g) =>
-          ['2024', '2025'].contains(g['examDate'].substring(0, 4)) &&
+          ['2023', '2024', '2025'].contains(g['examDate'].substring(0, 4)) &&
           g['agency'] == '국사편찬위원회',
     );
-    expect(year.length, 12);
+    expect(year.length, 22);
     for (final sheet in year) {
       expect(sheet['hasSolutions'], isTrue);
       for (final q in sheet['items']) {
@@ -83,6 +83,7 @@ void main() {
       (g) => g['exam'].contains('제63회') && g['subject'] == '심화',
     );
     await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
+    expect(find.text('응답 0/49'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('answer-1-1')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('채점하기'));
@@ -91,6 +92,9 @@ void main() {
     await tester.tap(find.text('제출'));
     await tester.pumpAndSettle();
     expect(find.text('정답 1/50 · 2점'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('42번 · 전원 정답'), 440);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('선택 여부와 관계없이 모두 2점'), findsOneWidget);
   });
   testWidgets('catalog switches years and opens police sheet', (tester) async {
     await tester.pumpWidget(

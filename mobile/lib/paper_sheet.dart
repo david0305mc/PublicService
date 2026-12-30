@@ -115,6 +115,9 @@ class _PaperSheetState extends State<PaperSheet> {
         ? numbers.where((n) => !correct(n)).toList()
         : numbers;
     final right = numbers.where(correct);
+    final requiredAnswers = numbers
+        .where((n) => byNumber[n]!['answer'] != '*')
+        .length;
     final score = history
         ? ' · ${right.map(weight).fold<int>(0, (a, b) => a + b)}점'
         : '';
@@ -131,7 +134,7 @@ class _PaperSheetState extends State<PaperSheet> {
               child: Text(
                 submitted
                     ? '정답 ${right.length}/${numbers.length}$score'
-                    : '응답 ${answers.length}/${numbers.length}',
+                    : '응답 ${answers.length}/$requiredAnswers',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -174,7 +177,12 @@ class _PaperSheetState extends State<PaperSheet> {
                       "${widget.public ? numbers.indexOf(n) + 1 : n}번";
                   final notes = q['notes'] as List?;
                   if (q['answer'] == '*') {
-                    return ListTile(title: Text('$label · 전원 정답'));
+                    return ListTile(
+                      title: Text('$label · 전원 정답'),
+                      subtitle: submitted && q['summary'] != null
+                          ? Text(q['summary'])
+                          : null,
+                    );
                   }
                   if (submitted && q['summary'] == null) {
                     return ListTile(
