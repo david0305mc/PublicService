@@ -1061,6 +1061,14 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     if isinstance(box, list):
                         line.extend(box)
                         continue
+                    if box.get('text', '').startswith('｢관세법｣ 제30조(과세가격 결정의 원칙)'):
+                        marked, = [''.join(run.itertext()) for run in ET.fromstring(xml).iterfind('.//{*}run')
+                                   if styles[run.get('charPrIDRef')].get('underline')]
+                        assert marked == '다음 각 호의 금액'
+                        before, after = box['text'].split(marked)
+                        line.extend([dict(type='text', text=before), dict(type='text', text=marked, underline=True),
+                                     dict(type='text', text=after)])
+                        continue
                     if box.get('text', '').startswith('HMAC('):
                         box['text'] = box['text'].replace('K+', 'K⁺')
                     line.append(box)

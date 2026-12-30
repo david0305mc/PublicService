@@ -312,3 +312,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-election.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 판례 기준 공통문을 원본에서 대조했다. 2025-04-05 기준 공직선거법 제108조·제218조의12·제220조·제222조와 치료감호법 제47조, 경선운동·기탁금 헌재 결정과 대법원 [등록 전 사망 사건](https://law.go.kr/LSW/precInfoP.do?mode=0&precSeq=68942)을 확인했다.
 - 앱 mobile-5cc7e4e358560c552add, 기존 11,648문항 원장 유지, 총 11,668문항. 9급 누적 6,769개. Python 35개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,791개 번호에 무효 문항 포함. 다음은 2025 국가직 관세법개론 나책형 1번 위원회 설치처.
+
+### 2025년 국가직 관세법개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-customs.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 원본 8번 제30조의 밑줄 ‘다음 각 호의 금액’을 복원하고 범위를 검사했다. 2025-04-05 기준 관세법 제42조 부정 과소신고 60%, 제106조의2 자가사용물품 6개월, 제158조 보수작업, 시행령 제45조와 제256조제3항 단서를 대조했다.
+- 앱 mobile-030bc7a0258f3d126da4, 기존 11,668문항 원장 유지, 총 11,688문항. 9급 누적 6,789개. Python 36개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,771개 번호에 무효 문항 포함. 다음은 2025 국가직 교정학개론 나책형 1번 손베리 상호작용이론.
