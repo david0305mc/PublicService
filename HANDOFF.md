@@ -558,3 +558,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-construction.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 HWP를 격리 폴더에서 재추출하고 공고 PDF 두 쪽과 대조했다. 5번 제곱 단위, 7·14번 그림, 18번 복도 표 확인. 시행일 기준 건축법 제2조·시행령 제51조 및 별표 1, 설비규칙 제14조, 주택건설기준 제14조의2, 주차장법 시행규칙 제6조와 피난방화규칙 제15조의2를 대조했다.
 - 앱 mobile-a25814af628da2f41a82, 기존 12,468문항 원장 유지, 총 12,488문항. 9급 누적 7,589개. Python 68개, Node 44개, Flutter 226개, 이미지 3,848개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,971개 번호에 무효 문항 포함. 다음은 2024 국가직 건축구조 1번 유효좌굴길이.
+
+### 2024년 국가직 건축구조 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-structure.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF와 HWP의 KDS 14·41·42 공통 조건, 그림 3개와 수식 28개를 대조했다. 4번 0.036 MPa, 6번 인장력 20/3 kN, 17번 7.5를 평형식으로 확인했다. 2024 국가직 수록 HWP 2과목 원본 재생성 검사 포함.
+- 앱 mobile-158f8a119a0a3e3d76a8, 기존 12,488문항 원장 유지, 총 12,508문항. 9급 누적 7,609개. Python 69개, Node 44개, Flutter 231개, 이미지 3,851개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,951개 번호에 무효 문항 포함. 다음은 2024 국가직 경제학개론 1번 시장실패.

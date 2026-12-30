@@ -1,0 +1,4266 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-national-structure-01",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "기둥의 유효좌굴길이",
+      "prompt": "강구조 압축부재의 하단부가 회전고정 및 이동고정 되어 있고 상단부가 회전자유 및 이동고정 되어 있을 경우 유효좌굴길이계수의 이론값은?",
+      "options": [
+        "0.5",
+        "0.7",
+        "1.0",
+        "1.2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강구조 압축부재의 하단부가 회전고정 및 이동고정 되어 있고 "
+            },
+            {
+              "type": "text",
+              "text": "상단부가 회전자유 및 이동고정 되어 있을 경우 유효좌굴길이계수의 "
+            },
+            {
+              "type": "text",
+              "text": "이론값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.7"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강구조 압축부재의 하단부가 회전고정 및 이동고정 되어 있고 상단부가 회전자유 및 이동고정 되어 있을 경우 유효좌굴길이계수의 이론값은?\n①0.5\n②0.7\n③1.0\n④1.2",
+      "answer": 1,
+      "explanation": "하단에서 변위와 회전을 모두 막고 상단에서는 회전을 허용하지만 수평이동을 막았다. 좌굴 경계조건은 한쪽 고정, 다른 쪽 힌지다.",
+      "choiceNotes": [
+        "0.5는 양단에서 회전과 이동을 모두 구속한 조건이다.",
+        "고정단과 힌지단을 가진 비이동 기둥의 이론값은 약 0.699이므로 0.7이다.",
+        "1.0은 대표적으로 양단 힌지일 때의 값이다.",
+        "1.2는 주어진 조건의 이론값보다 크다. 상부의 횡이동이 구속되어 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-02",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "사용한계상태",
+      "prompt": "강구조 건축물 설계 시 고려하는 사용한계상태로 옳은 것은?",
+      "options": [
+        "구조물의 진동",
+        "소성힌지의 형성",
+        "인장파괴",
+        "골조의 안정성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강구조 건축물 설계 시 고려하는 사용한계상태로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "구조물의 진동"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "소성힌지의 형성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인장파괴"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "골조의 안정성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강구조 건축물 설계 시 고려하는 사용한계상태로 옳은 것은?\n①구조물의 진동\n②소성힌지의 형성\n③인장파괴\n④골조의 안정성",
+      "answer": 0,
+      "explanation": "사용 중 불편이나 기능 저하를 일으키는 조건과 구조물의 하중 저항 능력을 잃는 조건을 구별한다.",
+      "choiceNotes": [
+        "과도한 진동은 사람이 불쾌감을 느끼거나 설비 사용에 지장을 받는 사용성 문제다.",
+        "소성힌지 형성은 부재의 소성모멘트 도달과 관계된다.",
+        "인장파괴는 인장력을 더 이상 견디지 못하는 강도 문제다.",
+        "골조의 안정성은 좌굴과 같은 불안정에 대한 안전을 검토하는 항목이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-03",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "인장지배단면",
+      "prompt": "다음은 철근콘크리트 구조의 인장지배단면에 관한 내용이다. (가) ～ (다)에 들어갈 내용을 바르게 연결한 것은?\n압축연단 콘크리트가 가정된 극한변형률에 도달할 때 최외단 인장철근의 순인장변형률 εₜ가 (가) 의 인장지배변형률 한계 (나) 인 단면을 인장지배단면이라고 한다. 다만, 철근의 항복강도가 400 MPa을 초과하는 경우에는 인장지배변형률 한계를 철근 항복변형률의 (다) 배로 한다.\n(가)    (나)    (다)",
+      "options": [
+        "0.004  이상  2.0",
+        "0.004  이하  2.0",
+        "0.005  이상  2.5",
+        "0.005  이하  2.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 철근콘크리트 구조의 인장지배단면에 관한 내용이다. "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "～"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(다)에 들어갈 내용을 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "압축연단 콘크리트가 가정된 극한변형률에 도달할 때 최외단 "
+            },
+            {
+              "type": "text",
+              "text": "인장철근의 순인장변형률 "
+            },
+            {
+              "type": "text",
+              "text": "εₜ",
+              "sourceScript": "varepsilon_t"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "의 인장지배변형률 "
+            },
+            {
+              "type": "text",
+              "text": "한계 "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "인 단면을 인장지배단면이라고 한다. 다만, 철근의 "
+            },
+            {
+              "type": "text",
+              "text": "항복강도가 400"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "MPa"
+            },
+            {
+              "type": "text",
+              "text": "을 초과하는 경우에는 인장지배변형률 "
+            },
+            {
+              "type": "text",
+              "text": "한계를 철근 항복변형률의 "
+            },
+            {
+              "type": "text",
+              "text": "(다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "배로 한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(다)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.004"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이상"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.004"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이하"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.005"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이상"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.005"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이하"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 철근콘크리트 구조의 인장지배단면에 관한 내용이다. (가) ～ (다)에 들어갈 내용을 바르게 연결한 것은?\n압축연단 콘크리트가 가정된 극한변형률에 도달할 때 최외단 인장철근의 순인장변형률 εₜ가 (가) 의 인장지배변형률 한계 (나) 인 단면을 인장지배단면이라고 한다. 다만, 철근의 항복강도가 400 MPa을 초과하는 경우에는 인장지배변형률 한계를 철근 항복변형률의 (다) 배로 한다.\n(가)    (나)    (다)\n①0.004  이상  2.0\n②0.004  이하  2.0\n③0.005  이상  2.5\n④0.005  이하  2.5",
+      "answer": 2,
+      "explanation": "압축연단이 극한변형률에 도달한 시점에서 최외단 인장철근의 순인장변형률을 한계값과 비교한다. 한계 이상의 인장변형이 확보되는지를 본다.",
+      "choiceNotes": [
+        "기본 한계가 0.005이고 고강도 철근에 쓰는 배수도 2.5이다.",
+        "0.004와 2.0이 맞지 않고 한계 이하라는 방향도 반대다.",
+        "0.005 이상이 원칙이며 항복강도가 400 MPa를 넘으면 항복변형률의 2.5배를 한계로 쓴다.",
+        "수치는 맞지만 한계보다 작을 때까지 인장지배로 보는 이하는 잘못이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-04",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "직사각형 단면의 전단응력",
+      "prompt": "그림과 같은 단순보 중앙에 집중하중 24 kN이 작용할 때, 단순보 단면에 발생할 수 있는 최대 전단응력[MPa]은? (단, 보의 자중은 무시한다)\n중앙에 집중하중을 받는 단순보와 직사각형 단면",
+      "options": [
+        "0.018",
+        "0.036",
+        "0.048",
+        "0.072"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 단순보 중앙에 집중하중 24"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "kN"
+            },
+            {
+              "type": "text",
+              "text": "이 작용할 때, 단순보 "
+            },
+            {
+              "type": "text",
+              "text": "단면에 발생할 수 있는 최대 전단응력"
+            },
+            {
+              "type": "text",
+              "text": "[MPa]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 보의 자중은 "
+            },
+            {
+              "type": "text",
+              "text": "무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/structure/6a200af6163eda4bebf2bdbb50edd983f16a1a46f1039008e0064a566b4716a6.webp",
+              "alt": "중앙에 집중하중을 받는 단순보와 직사각형 단면"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.018"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.036"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.048"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.072"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/structure/6a200af6163eda4bebf2bdbb50edd983f16a1a46f1039008e0064a566b4716a6.webp",
+          "alt": "중앙에 집중하중을 받는 단순보와 직사각형 단면",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 단순보 중앙에 집중하중 24 kN이 작용할 때, 단순보 단면에 발생할 수 있는 최대 전단응력[MPa]은? (단, 보의 자중은 무시한다)\n중앙에 집중하중을 받는 단순보와 직사각형 단면\n①0.018\n②0.036\n③0.048\n④0.072",
+      "answer": 1,
+      "explanation": "중앙 집중하중 24 kN을 두 지점이 절반씩 받으므로 최대 전단력은 12 kN이다. 단면적 0.5 m²로 나눈 평균 전단응력에 직사각형의 계수 1.5를 곱한다.",
+      "choiceNotes": [
+        "평균 전단응력 0.024 MPa보다 작아 최댓값이 될 수 없다.",
+        "1.5×12/0.5＝36 kN/m²이고 MPa로 바꾸면 0.036이다.",
+        "24 kN을 면적으로 나눈 값으로 실제 전단력과 응력 분포를 반영하지 못했다.",
+        "전단력을 지점 반력의 두 배인 24 kN으로 잡아 계산한 결과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-05",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "얕은기초의 지지 조건",
+      "prompt": "얕은기초 설계에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "기초의 폭은 300 mm 이상이어야 한다.",
+        "계단식 기초의 상부면은 평평하여야 하며, 기초의 하부면은 1/10을 초과하지 않는 경사는 허용된다.",
+        "동결조건이 영구적이지 않으면 동결지반에 지지해서는 안 된다.",
+        "교란된 지반, 다짐하지 않은 채움재 또는 제어되지 않은 저강도재료 위에 시공하여야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "얕은기초 설계에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기초의 폭은 300"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "mm "
+              },
+              {
+                "type": "text",
+                "text": "이상이어야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "계단식 기초의 상부면은 평평하여야 하며, 기초의 하부면은 1/10을 "
+              },
+              {
+                "type": "text",
+                "text": "초과하지 않는 경사는 허용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동결조건이 영구적이지 않으면 동결지반에 지지해서는 안 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "교란된 지반, 다짐하지 않은 채움재 또는 제어되지 않은 저강도"
+              },
+              {
+                "type": "text",
+                "text": "재료 위에 시공하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "얕은기초 설계에 대한 설명으로 옳지 않은 것은?\n①기초의 폭은 300 mm 이상이어야 한다.\n②계단식 기초의 상부면은 평평하여야 하며, 기초의 하부면은 1/10을 초과하지 않는 경사는 허용된다.\n③동결조건이 영구적이지 않으면 동결지반에 지지해서는 안 된다.\n④교란된 지반, 다짐하지 않은 채움재 또는 제어되지 않은 저강도재료 위에 시공하여야 한다.",
+      "answer": 3,
+      "explanation": "하중을 전달할 지반은 침하와 지지력이 관리되어야 한다. 교란되지 않은 지반이나 적절히 다진 채움재, 제어된 저강도재료와 같은 조건을 확인한다.",
+      "choiceNotes": [
+        "기초 폭의 하한 300 mm를 적용한 설명이다.",
+        "계단식 기초의 상부는 수평이고 하부면에는 한정된 경사를 허용한다.",
+        "일시적으로 동결된 땅은 녹을 때 지지 조건이 변하므로 그 위에 지지하지 않는다.",
+        "지반은 교란되고 채움재는 다지지 않았으며 저강도재료도 제어되지 않아 요구 조건과 모두 반대다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-06",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "평면 트러스의 절점법",
+      "prompt": "그림과 같은 트러스 구조물에서 부재 DF의 부재력[kN]은? (단, 부재의 인장력은 (＋), 압축력은 (－)로 하며, 자중은 무시한다)\n수평력과 수직력이 작용하는 트러스의 절점과 길이",
+      "options": [
+        "+(16)/(3)",
+        "-(16)/(3)",
+        "+(20)/(3)",
+        "-(20)/(3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 트러스 구조물에서 부재 "
+            },
+            {
+              "type": "text",
+              "text": "DF"
+            },
+            {
+              "type": "text",
+              "text": "의 부재력"
+            },
+            {
+              "type": "text",
+              "text": "[kN]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "부재의 인장력은 ("
+            },
+            {
+              "type": "text",
+              "text": "＋), "
+            },
+            {
+              "type": "text",
+              "text": "압축력은 ("
+            },
+            {
+              "type": "text",
+              "text": "－)"
+            },
+            {
+              "type": "text",
+              "text": "로 하며, 자중은 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/structure/577ecdc0ab48c0dd1865f956352e2b40eebb8da59c911f4c476b3438211f7f6c.webp",
+              "alt": "수평력과 수직력이 작용하는 트러스의 절점과 길이"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "+ {16} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "16"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "+(16)/(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "- {16} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "16"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "-(16)/(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "+ {20} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "20"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "+(20)/(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "- {20} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "20"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "-(20)/(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/structure/577ecdc0ab48c0dd1865f956352e2b40eebb8da59c911f4c476b3438211f7f6c.webp",
+          "alt": "수평력과 수직력이 작용하는 트러스의 절점과 길이",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 트러스 구조물에서 부재 DF의 부재력[kN]은? (단, 부재의 인장력은 (＋), 압축력은 (－)로 하며, 자중은 무시한다)\n수평력과 수직력이 작용하는 트러스의 절점과 길이\n①+(16)/(3)\n②-(16)/(3)\n③+(20)/(3)\n④-(20)/(3)",
+      "answer": 2,
+      "explanation": "A에 대한 모멘트 평형은 16Bᵧ＝7×8＋4×6이다. 따라서 Bᵧ＝5, Aᵧ＝2이고 A의 수평반력은 왼쪽 4 kN이다. AC는 가로 4, 세로 3의 경사로 A에서 왼쪽으로 2×4/3 kN의 압축력 수평성분을 준다.",
+      "choiceNotes": [
+        "인장 방향은 맞지만 반력 4와 경사재 수평성분 8/3의 합이 16/3은 아니다.",
+        "D에서 AD와 DF는 일직선이다. A에서 오른쪽으로 당겨야 하므로 음수가 될 수 없다.",
+        "AD는 4＋8/3＝20/3 kN의 인장이다. D에 외력이 없어 DF도 같은 크기의 인장이다.",
+        "크기는 맞지만 압축으로 두면 A의 수평력 평형을 만족하지 못한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-07",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "평지붕 적설하중",
+      "prompt": "평지붕설하중에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "기본지붕설하중계수 Cb는 일반적으로 0.7로 한다.",
+        "건축물의 중요도가 1등급일 때 중요도 계수는 1.1이다.",
+        "모든 면의 주변이 바람막이가 없이 노출된 지붕이고, 거센바람이 부는 지역의 노출계수는 0.8이다.",
+        "난방 이외 동일한 조건일 경우 비난방구조물은 난방구조물에 비해 평지붕설하중이 감소된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "평지붕설하중에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기본지붕설하중계수 "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "b",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "는 일반적으로 0.7로 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "건축물의 중요도가 1등급일 때 중요도 계수는 1.1이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "모든 면의 주변이 바람막이가 없이 노출된 지붕이고, 거센바람이 "
+              },
+              {
+                "type": "text",
+                "text": "부는 지역의 노출계수는 0.8이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "난방 이외 동일한 조건일 경우 비난방구조물은 난방구조물에 "
+              },
+              {
+                "type": "text",
+                "text": "비해 평지붕설하중이 감소된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "평지붕설하중에 대한 설명으로 옳지 않은 것은?\n①기본지붕설하중계수 Cb는 일반적으로 0.7로 한다.\n②건축물의 중요도가 1등급일 때 중요도 계수는 1.1이다.\n③모든 면의 주변이 바람막이가 없이 노출된 지붕이고, 거센바람이 부는 지역의 노출계수는 0.8이다.\n④난방 이외 동일한 조건일 경우 비난방구조물은 난방구조물에 비해 평지붕설하중이 감소된다.",
+      "answer": 3,
+      "explanation": "평지붕 적설하중은 기본지붕계수와 노출계수, 온도계수, 중요도계수 등을 지상적설하중에 곱해 구한다. 난방이 눈의 융해에 미치는 영향을 살핀다.",
+      "choiceNotes": [
+        "일반적인 기본지붕계수는 0.7이다.",
+        "중요도 1등급의 중요도계수는 1.1이다.",
+        "모든 면이 바람에 노출되고 거센 바람이 부는 조건에서는 노출계수 0.8을 쓴다.",
+        "비난방 구조물은 난방 구조물보다 눈이 덜 녹아 온도계수가 더 크다. 다른 조건이 같다면 하중이 감소하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-08",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "2방향 슬래브의 최소 두께",
+      "prompt": "긴 변의 순경간(ℓₙ)이 5 m이며, 테두리보를 제외하고 슬래브 주변에 보가 없는 2방향 슬래브의 최소 두께에 대한 설명으로 옳지 않은 것은? (단, 제시된 조건 외에 비교되는 슬래브의 조건은 동일하며, 슬래브의 두께는 120 mm를 초과한다)",
+      "options": [
+        "철근의 설계기준항복강도가 증가할수록 슬래브 최소 두께는 감소한다.",
+        "외부 슬래브의 경우 테두리보가 없는 슬래브보다 테두리보가 있는 슬래브의 최소 두께가 작다.",
+        "지판이 있는 경우 테두리보가 없는 외부 슬래브보다 내부 슬래브의 최소 두께가 작다.",
+        "내부 슬래브의 경우 지판이 없는 슬래브보다 지판이 있는 슬래브의 최소 두께가 작다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "긴 변의 순경간("
+            },
+            {
+              "type": "text",
+              "text": "ℓₙ",
+              "sourceScript": "LITER  _{n}"
+            },
+            {
+              "type": "text",
+              "text": ")이 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "이며, 테두리보를 제외하고 슬래브 주변에 "
+            },
+            {
+              "type": "text",
+              "text": "보가 없는 2방향 슬래브의 최소 두께에 대한 설명으로 옳지 않은 "
+            },
+            {
+              "type": "text",
+              "text": "것은? (단, 제시된 조건 외에 비교되는 슬래브의 조건은 동일하며, "
+            },
+            {
+              "type": "text",
+              "text": "슬래브의 두께는 120"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "mm"
+            },
+            {
+              "type": "text",
+              "text": "를 초과한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "철근의 설계기준항복강도가 증가할수록 슬래브 최소 두께는 "
+              },
+              {
+                "type": "text",
+                "text": "감소한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "외부 슬래브의 경우 테두리보가 없는 슬래브보다 테두리보가 "
+              },
+              {
+                "type": "text",
+                "text": "있는 슬래브의 최소 두께가 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지판이 있는 경우 테두리보가 없는 외부 슬래브보다 내부 슬래브의 "
+              },
+              {
+                "type": "text",
+                "text": "최소 두께가 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "내부 슬래브의 경우 "
+              },
+              {
+                "type": "text",
+                "text": "지판이 없는 슬래브보다 지판이 있는 슬래브의 "
+              },
+              {
+                "type": "text",
+                "text": "최소 두께가 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "긴 변의 순경간(ℓₙ)이 5 m이며, 테두리보를 제외하고 슬래브 주변에 보가 없는 2방향 슬래브의 최소 두께에 대한 설명으로 옳지 않은 것은? (단, 제시된 조건 외에 비교되는 슬래브의 조건은 동일하며, 슬래브의 두께는 120 mm를 초과한다)\n①철근의 설계기준항복강도가 증가할수록 슬래브 최소 두께는 감소한다.\n②외부 슬래브의 경우 테두리보가 없는 슬래브보다 테두리보가 있는 슬래브의 최소 두께가 작다.\n③지판이 있는 경우 테두리보가 없는 외부 슬래브보다 내부 슬래브의 최소 두께가 작다.\n④내부 슬래브의 경우 지판이 없는 슬래브보다 지판이 있는 슬래브의 최소 두께가 작다.",
+      "answer": 0,
+      "explanation": "장변 순경간이 같고 절대 최소 두께가 지배하지 않는 조건이다. 항복강도와 단부 구속, 지판 유무에 따른 두께 기준을 비교한다.",
+      "choiceNotes": [
+        "철근 항복강도가 커지면 최소 두께가 커지는 방향이다. 감소한다고 한 부분이 틀렸다.",
+        "외부 패널의 테두리보는 단부 구속을 높여 필요한 두께를 줄일 수 있다.",
+        "지판을 둔 경우에도 내부 패널은 테두리보가 없는 외부 패널보다 구속이 크므로 더 얇게 할 수 있다.",
+        "내부 패널에 지판을 두면 기둥 부근이 보강돼 지판이 없을 때보다 작은 두께가 허용된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-09",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "유리의 구성",
+      "prompt": "비강화유리, 배강도유리, 강화유리를 이용하여 2장 이상 유리 사이에 PVB 포일이나 아크릴 등의 레진을 삽입하여 유리에 부착한 유리는?",
+      "options": [
+        "로이유리",
+        "복층유리",
+        "망입유리",
+        "접합유리"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비강화유리, 배강도유리, 강화유리를 이용하여 2장 이상 유리 사이에 "
+            },
+            {
+              "type": "text",
+              "text": "PVB "
+            },
+            {
+              "type": "text",
+              "text": "포일이나 아크릴 등의 레진을 삽입하여 유리에 부착한 유리는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "로이유리"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "복층유리"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "망입유리"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "접합유리"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비강화유리, 배강도유리, 강화유리를 이용하여 2장 이상 유리 사이에 PVB 포일이나 아크릴 등의 레진을 삽입하여 유리에 부착한 유리는?\n①로이유리\n②복층유리\n③망입유리\n④접합유리",
+      "answer": 3,
+      "explanation": "겹쳐 놓은 유리 사이에 접착성 중간막이 있는지, 밀봉된 공간이 있는지 구별한다. PVB는 파손된 유리 조각을 붙잡는 중간막으로 쓰인다.",
+      "choiceNotes": [
+        "로이유리는 표면에 저방사 코팅을 하여 복사열 전달을 줄인다.",
+        "복층유리는 유리 사이에 공기나 가스가 들어 있는 밀봉층을 둔다.",
+        "망입유리는 내부에 금속망을 삽입한다.",
+        "접합유리는 두 장 이상의 유리를 PVB 필름이나 수지 등으로 붙인 것이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-10",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "기초의 지지력과 재료",
+      "prompt": "기초구조 용어 정의에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "극한지지력:  흙에서 전단파괴가 발생되는 기초의 단위면적당 하중",
+        "마이크로 파일:  지반에 구멍을 뚫고 강봉을 삽입하여 그라우트 한 깊은 기초이며 소구경 말뚝이라고 함",
+        "저강도재료:  재령 28일의 압축강도가 9.3 MPa 이하가 되도록 제어된 시멘트계 슬러리 재료",
+        "허용지지력:  침하 또는 부등침하와 같은 허용한도 내에서 지반의 극한지지력을 적정의 안전율로 나눈 값"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "기초구조 용어 정의에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "극한지지력:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "흙에서 전단파괴가 발생되는 기초의 단위면적당 하중"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "마이크로 파일:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "지반에 구멍을 뚫고 강봉을 삽입하여 그라우트 한 "
+              },
+              {
+                "type": "text",
+                "text": "깊은 기초이며 소구경 말뚝이라고 함"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "저강도재료:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "재령 28일의 압축강도가 9.3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "MPa "
+              },
+              {
+                "type": "text",
+                "text": "이하가 되도록 "
+              },
+              {
+                "type": "text",
+                "text": "제어된 시멘트계 슬러리 재료"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "허용지지력:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "침하 또는 부등침하와 같은 허용한도 내에서 지반의 "
+              },
+              {
+                "type": "text",
+                "text": "극한지지력을 적정의 안전율로 나눈 값"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "기초구조 용어 정의에 대한 설명으로 옳지 않은 것은?\n①극한지지력:  흙에서 전단파괴가 발생되는 기초의 단위면적당 하중\n②마이크로 파일:  지반에 구멍을 뚫고 강봉을 삽입하여 그라우트 한 깊은 기초이며 소구경 말뚝이라고 함\n③저강도재료:  재령 28일의 압축강도가 9.3 MPa 이하가 되도록 제어된 시멘트계 슬러리 재료\n④허용지지력:  침하 또는 부등침하와 같은 허용한도 내에서 지반의 극한지지력을 적정의 안전율로 나눈 값",
+      "answer": 2,
+      "explanation": "저강도재료의 정의에서는 재령과 압축강도 상한을 함께 확인한다. 기초 지반의 허용지지력과 극한지지력도 구분한다.",
+      "choiceNotes": [
+        "기초 아래 흙에 전단파괴가 일어나는 단위면적당 하중이 극한지지력이다.",
+        "마이크로파일은 작은 지름으로 천공해 보강재를 넣고 그라우트로 일체화한 말뚝이다.",
+        "제어된 저강도재료의 재령 28일 압축강도 상한은 8.3 MPa다. 9.3 MPa는 상한을 초과한다.",
+        "허용지지력은 극한지지력에 안전율을 적용하고 침하와 부등침하 허용 조건도 고려한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-11",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "목구조 바닥 골조",
+      "prompt": "목구조에서 바닥에 작용하는 하중을 지지하며 평평한 바닥면을 이루기 위하여 설치하는 바닥 덮개를 지지하는 골조 부재는?",
+      "options": [
+        "마룻대",
+        "바닥장선",
+        "바닥도리",
+        "토대"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "목구조에서 바닥에 작용하는 하중을 지지하며 평평한 바닥면을 "
+            },
+            {
+              "type": "text",
+              "text": "이루기 위하여 설치하는 바닥 덮개를 지지하는 골조 부재는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "마룻대"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "바닥장선"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "바닥도리"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "토대"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "목구조에서 바닥에 작용하는 하중을 지지하며 평평한 바닥면을 이루기 위하여 설치하는 바닥 덮개를 지지하는 골조 부재는?\n①마룻대\n②바닥장선\n③바닥도리\n④토대",
+      "answer": 1,
+      "explanation": "바닥 덮개 바로 아래에 여러 개를 일정한 간격으로 배치하여 바닥 하중을 받아 전달하는 수평 부재를 찾는다.",
+      "choiceNotes": [
+        "마룻대는 지붕의 가장 높은 부분을 따라 놓는 부재다.",
+        "바닥장선은 바닥 덮개를 지지하고 하중을 보나 벽체에 전달한다.",
+        "바닥도리는 바닥 골조의 가장자리 등을 구성하는 부재로 덮개 아래에 반복 배치되는 장선과 구별한다.",
+        "토대는 기초 위에 놓여 벽체 등에서 전달된 힘을 기초로 넘긴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-12",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "장기 추가처짐",
+      "prompt": "철근콘크리트 보에 10년 동안 지속하중이 작용할 때, 이 보의 장기 추가처짐에 대한 계수(λΔ)는? (단, 압축철근비(ρ′)는 0.00096이며, 인장철근비(ρ)는 0.0066이다)",
+      "options": [
+        "λ_(Δ)=(1)/(1+50(0.0066))",
+        "λ_(Δ)=(2)/(1+50(0.0066))",
+        "λ_(Δ)=(1)/(1+50(0.00096))",
+        "λ_(Δ)=(2)/(1+50(0.00096))"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철근콘크리트 보에 10년 동안 지속하중이 작용할 때, 이 보의 장기 "
+            },
+            {
+              "type": "text",
+              "text": "추가처짐에 대한 계수("
+            },
+            {
+              "type": "text",
+              "text": "λ",
+              "sourceScript": "lambda_Delta "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")는? (단, 압축철근비("
+            },
+            {
+              "type": "text",
+              "text": "ρ′",
+              "sourceScript": "rho prime"
+            },
+            {
+              "type": "text",
+              "text": ")는 0.00096이며, "
+            },
+            {
+              "type": "text",
+              "text": "인장철근비("
+            },
+            {
+              "type": "text",
+              "text": "ρ",
+              "sourceScript": "rho "
+            },
+            {
+              "type": "text",
+              "text": ")는 0.0066이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "lambda  _{DELTA } = {1} over {1+50(0.0066)} ",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "λ"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "Δ"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "50"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mn",
+                        "0.0066"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "λ_(Δ)=(1)/(1+50(0.0066))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "lambda_Delta = { 2} over {1+50 (0.0066)  } ",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "λ"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "Δ"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "50"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mn",
+                        "0.0066"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "λ_(Δ)=(2)/(1+50(0.0066))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "lambda_Delta = {1} over {1+50 (0.00096)  }",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "λ"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "Δ"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "50"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mn",
+                        "0.00096"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "λ_(Δ)=(1)/(1+50(0.00096))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "lambda_Delta = { 2} over {1+50 (0.00096)  } ",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "λ"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "Δ"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "50"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mn",
+                        "0.00096"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "λ_(Δ)=(2)/(1+50(0.00096))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철근콘크리트 보에 10년 동안 지속하중이 작용할 때, 이 보의 장기 추가처짐에 대한 계수(λΔ)는? (단, 압축철근비(ρ′)는 0.00096이며, 인장철근비(ρ)는 0.0066이다)\n①λ_(Δ)=(1)/(1+50(0.0066))\n②λ_(Δ)=(2)/(1+50(0.0066))\n③λ_(Δ)=(1)/(1+50(0.00096))\n④λ_(Δ)=(2)/(1+50(0.00096))",
+      "answer": 3,
+      "explanation": "장기 추가처짐 계수는 지속 기간에 따른 계수를 1＋50ρ′로 나눈다. ρ′는 압축철근비이고 하중 지속 기간이 5년 이상이면 분자는 2이다.",
+      "choiceNotes": [
+        "분자 1은 10년 조건과 다르고 분모에 인장철근비를 썼다.",
+        "지속 기간 계수는 맞지만 0.0066은 인장철근비다.",
+        "압축철근비 0.00096을 넣은 것은 맞지만 분자가 1로 작다.",
+        "2/(1＋50×0.00096)＝2/1.048로 약 1.91이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-13",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "강구조의 보강판",
+      "prompt": "강구조에서 집중하중에 대하여 내력을 향상시키기 위해, 보나 기둥에 웨브와 평행하도록 부착하는 판재는?",
+      "options": [
+        "띠판",
+        "겹침판",
+        "뒷댐재",
+        "끼움재"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강구조에서 집중하중에 대하여 내력을 향상시키기 위해, 보나 기둥에 "
+            },
+            {
+              "type": "text",
+              "text": "웨브와 평행하도록 부착하는 판재는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "띠판"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "겹침판"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "뒷댐재"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "끼움재"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강구조에서 집중하중에 대하여 내력을 향상시키기 위해, 보나 기둥에 웨브와 평행하도록 부착하는 판재는?\n①띠판\n②겹침판\n③뒷댐재\n④끼움재",
+      "answer": 1,
+      "explanation": "집중하중이 작용하는 자리에서 보나 기둥의 웨브와 나란히 판을 덧대어 내력을 높이는 부재를 찾는다.",
+      "choiceNotes": [
+        "띠판은 조립부재를 이루는 개별 요소를 서로 연결하는 판이다.",
+        "겹침판은 웨브와 평행하게 붙여 집중하중 등에 대한 내력을 높인다.",
+        "뒷댐재는 용접부 뒷면에 대어 용융 금속을 받치는 재료다.",
+        "끼움재는 접합부에서 두께 차이나 틈을 메우는 데 사용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-14",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "휨부재의 강도설계 가정",
+      "prompt": "철근콘크리트 휨부재 설계에 대한 설명으로 옳지 않은 것은? (단, fy는 철근의 설계기준항복강도이다)",
+      "options": [
+        "휨모멘트를 받는 부재의 콘크리트 압축연단의 극한변형률은 콘크리트의 설계기준압축강도가 40 MPa 이하인 경우에는 0.003으로 가정한다.",
+        "철근과 콘크리트의 변형률은 중립축부터 거리에 비례하는 것으로 가정할 수 있다. 그러나 설계 기준에 규정된 깊은 보는 비선형 변형률 분포를 고려하여야 한다.",
+        "철근의 변형률이 fy에 대응하는 변형률보다 큰 경우 철근의 응력은 변형률에 관계없이 fy로 하여야 한다.",
+        "콘크리트 압축응력의 분포와 콘크리트변형률 사이의 관계는 직사각형, 사다리꼴, 포물선형 등으로 가정할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철근콘크리트 휨부재 설계에 대한 설명으로 옳지 않은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": " f_{y}"
+            },
+            {
+              "type": "text",
+              "text": "y",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "는 철근의 설계기준항복강도이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "휨모멘트를 받는 부재의 콘크리트 압축연단의 극한변형률은 "
+              },
+              {
+                "type": "text",
+                "text": "콘크리트의 설계기준압축강도가 40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "MPa "
+              },
+              {
+                "type": "text",
+                "text": "이하인 경우에는 0.003"
+              },
+              {
+                "type": "text",
+                "text": "으로 가정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "철근과 콘크리트의 변형률은 중립축부터 거리에 비례하는 것으로 "
+              },
+              {
+                "type": "text",
+                "text": "가정할 수 있다. 그러나 설계 기준에 규정된 깊은 보는 비선형 "
+              },
+              {
+                "type": "text",
+                "text": "변형률 분포를 고려하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "철근의 변형률이 "
+              },
+              {
+                "type": "text",
+                "text": "f",
+                "sourceScript": "f _{y}"
+              },
+              {
+                "type": "text",
+                "text": "y",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "에 대응하는 변형률보다 큰 경우 철근의 "
+              },
+              {
+                "type": "text",
+                "text": "응력은 변형률에 관계없이 "
+              },
+              {
+                "type": "text",
+                "text": "f",
+                "sourceScript": "f _{y}"
+              },
+              {
+                "type": "text",
+                "text": "y",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "로 하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "콘크리트 압축응력의 분포와 콘크리트변형률 사이의 관계는 "
+              },
+              {
+                "type": "text",
+                "text": "직사각형, 사다리꼴, 포물선형 등으로 가정할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철근콘크리트 휨부재 설계에 대한 설명으로 옳지 않은 것은? (단, fy는 철근의 설계기준항복강도이다)\n①휨모멘트를 받는 부재의 콘크리트 압축연단의 극한변형률은 콘크리트의 설계기준압축강도가 40 MPa 이하인 경우에는 0.003으로 가정한다.\n②철근과 콘크리트의 변형률은 중립축부터 거리에 비례하는 것으로 가정할 수 있다. 그러나 설계 기준에 규정된 깊은 보는 비선형 변형률 분포를 고려하여야 한다.\n③철근의 변형률이 fy에 대응하는 변형률보다 큰 경우 철근의 응력은 변형률에 관계없이 fy로 하여야 한다.\n④콘크리트 압축응력의 분포와 콘크리트변형률 사이의 관계는 직사각형, 사다리꼴, 포물선형 등으로 가정할 수 있다.",
+      "answer": 0,
+      "explanation": "시험에 적용하는 콘크리트구조 휨 및 압축 설계기준에서 압축연단의 극한변형률은 설계기준압축강도에 따라 정한다.",
+      "choiceNotes": [
+        "40 MPa 이하일 때는 0.0033으로 가정한다. 0.003이라고 한 수치가 다르다.",
+        "일반 휨부재에는 평면 유지 가정을 쓰지만 깊은 보는 비선형 변형률 분포를 고려한다.",
+        "항복 이후 응력을 설계기준항복강도로 유지하는 이상화에 해당한다.",
+        "강도설계에서 콘크리트 압축응력 분포는 기준을 충족하는 여러 형태로 가정할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-15",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "조적식구조의 재료",
+      "prompt": "조적식구조에서 사용하는 모르타르와 그라우트에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "모르타르에서 사용하는 물의 양은 현장에서 적절한 시공연도를 얻도록 조절할 수 있다.",
+        "그라우트의 압축강도는 조적개체 강도의 1.3배 이상으로 한다.",
+        "실험에 의해서 규준의 요구조건에 합당한 결과가 나타나지 않으면 모르타르나 그라우트에 공기연행제를 사용한다.",
+        "동결방지용액이나 염화물 등의 성분은 모르타르나 그라우트에 사용할 수 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "조적식구조에서 사용하는 모르타르와 그라우트에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "모르타르에서 사용하는 물의 양은 현장에서 적절한 시공연도를 "
+              },
+              {
+                "type": "text",
+                "text": "얻도록 조절할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "그라우트의 압축강도는 조적개체 강도의 1.3배 이상으로 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "실험에 의해서 규준의 요구조건에 합당한 결과가 나타나지 않으면 "
+              },
+              {
+                "type": "text",
+                "text": "모르타르나 그라우트에 공기연행제를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동결방지용액이나 염화물 등의 성분은 모르타르나 그라우트에 "
+              },
+              {
+                "type": "text",
+                "text": "사용할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "조적식구조에서 사용하는 모르타르와 그라우트에 대한 설명으로 옳지 않은 것은?\n①모르타르에서 사용하는 물의 양은 현장에서 적절한 시공연도를 얻도록 조절할 수 있다.\n②그라우트의 압축강도는 조적개체 강도의 1.3배 이상으로 한다.\n③실험에 의해서 규준의 요구조건에 합당한 결과가 나타나지 않으면 모르타르나 그라우트에 공기연행제를 사용한다.\n④동결방지용액이나 염화물 등의 성분은 모르타르나 그라우트에 사용할 수 없다.",
+      "answer": 2,
+      "explanation": "공기연행제의 사용 가능 여부는 시험으로 성능을 확인하는 것과 관련된다. 기준에 맞는 시험 결과를 얻지 못했을 때의 조치를 살핀다.",
+      "choiceNotes": [
+        "현장에서는 적절한 시공연도를 얻기 위해 물의 양을 조절할 수 있다.",
+        "그라우트 압축강도는 조적개체 강도의 1.3배 이상이라는 기준에 맞는다.",
+        "요구조건을 만족하는 결과가 없을 때는 공기연행제를 사용할 수 없다. 사용한다는 서술이 틀렸다.",
+        "동결방지용액이나 염화물 성분은 사용이 제한된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-16",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "콘크리트 할선탄성계수",
+      "prompt": "보통중량 콘크리트의 설계기준압축강도(fck)가 30 MPa일 때 콘크리트의 할선탄성계수(Ec, MPa)는? (단, 콘크리트의 평균 압축강도(fcm)에 대한 충분한 시험자료는 없는 상태이다)",
+      "options": [
+        "8,500 ∛30",
+        "8,500 ∛33",
+        "8,500 ∛34",
+        "8,500 ∛35"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "보통중량 콘크리트의 설계기준압축강도("
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f_ck"
+            },
+            {
+              "type": "text",
+              "text": "ck",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")가 30"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "MPa"
+            },
+            {
+              "type": "text",
+              "text": "일 때 콘크리트의 "
+            },
+            {
+              "type": "text",
+              "text": "할선탄성계수("
+            },
+            {
+              "type": "text",
+              "text": "E",
+              "sourceScript": "E _{c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", MPa)"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, 콘크리트의 평균 압축강도("
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f_cm"
+            },
+            {
+              "type": "text",
+              "text": "cm",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 충분한 시험자료는 없는 상태이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8,500 ∛30",
+                "sourceScript": "8,500 root {3} of {30}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8,500 ∛33",
+                "sourceScript": "8,500 root {3} of {33}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8,500 ∛34",
+                "sourceScript": "8,500 root {3} of {34}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8,500 ∛35",
+                "sourceScript": "8,500 root {3} of {35}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "보통중량 콘크리트의 설계기준압축강도(fck)가 30 MPa일 때 콘크리트의 할선탄성계수(Ec, MPa)는? (단, 콘크리트의 평균 압축강도(fcm)에 대한 충분한 시험자료는 없는 상태이다)\n①8,500 ∛30\n②8,500 ∛33\n③8,500 ∛34\n④8,500 ∛35",
+      "answer": 2,
+      "explanation": "보통중량 콘크리트의 근사식은 8,500에 평균 압축강도의 세제곱근을 곱한다. 충분한 시험자료가 없고 설계기준압축강도가 40 MPa 이하이므로 4 MPa를 더한다.",
+      "choiceNotes": [
+        "30은 설계기준압축강도 그대로여서 평균 압축강도로 환산하지 않았다.",
+        "33은 3 MPa만 더한 값이다.",
+        "30＋4＝34 MPa이므로 8,500×∛34가 된다.",
+        "35는 5 MPa를 더한 값이라 이 강도 구간에 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-17",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "겔버보의 휨모멘트",
+      "prompt": "그림과 같은 겔버보의 C점에 발생하는 휨모멘트[kNㆍm]의 절댓값은? (단, 보의 자중은 무시한다)\n집중하중과 등분포하중을 받는 겔버보와 힌지 D",
+      "options": [
+        "5.0",
+        "7.5",
+        "10.0",
+        "12.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 겔버보의 "
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": "점에 발생하는 휨모멘트"
+            },
+            {
+              "type": "text",
+              "text": "[kN"
+            },
+            {
+              "type": "text",
+              "text": "ㆍ"
+            },
+            {
+              "type": "text",
+              "text": "m]"
+            },
+            {
+              "type": "text",
+              "text": "의 절댓값은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 보의 자중은 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/structure/b4774706d4fe2a031b52fbd2b9fadba18137b62f02e78f16adedfd858100d2f1.webp",
+              "alt": "집중하중과 등분포하중을 받는 겔버보와 힌지 D"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "12.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/structure/b4774706d4fe2a031b52fbd2b9fadba18137b62f02e78f16adedfd858100d2f1.webp",
+          "alt": "집중하중과 등분포하중을 받는 겔버보와 힌지 D",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 겔버보의 C점에 발생하는 휨모멘트[kNㆍm]의 절댓값은? (단, 보의 자중은 무시한다)\n집중하중과 등분포하중을 받는 겔버보와 힌지 D\n①5.0\n②7.5\n③10.0\n④12.5",
+      "answer": 1,
+      "explanation": "내부 힌지 D에서 모멘트는 0이다. DE 구간의 등분포하중은 3×4＝12 kN이고 D와 E가 각각 6 kN을 받는다. 따라서 왼쪽 부분의 D에는 6 kN이 아래로 작용한다.",
+      "choiceNotes": [
+        "5 kN 집중하중은 C 왼쪽에 있어 C 오른쪽 부분의 모멘트 계산에 직접 들어가지 않는다.",
+        "C에서 D까지의 1 m에 대해 6×1＋3×1×0.5＝7.5 kN·m가 모멘트의 절댓값이다.",
+        "5×2만 쓰면 왼쪽 지점 A의 반력에 의한 모멘트가 빠진다.",
+        "오른쪽 부분에서 D의 전달력과 CD 구간 등분포하중을 합친 모멘트는 12.5보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-18",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "연속 휨부재의 모멘트 재분배",
+      "prompt": "철근콘크리트 연속 휨부재의 모멘트 재분배에 대한 설명으로 옳지 않은 것은? (단, εₜ는 공칭축강도에서 최외단 인장철근의 순인장변형률이다)",
+      "options": [
+        "경간 내의 단면에 대한 휨모멘트의 계산은 수정된 부모멘트를 사용하여야 한다.",
+        "근사해법에 의해 휨모멘트를 계산한 경우를 제외하고, 탄성이론에 의하여 산정한 연속 휨부재 받침부의 부모멘트는 20 % 이내에서 1,000εₜ %만큼 증가 또는 감소시킬 수 있다.",
+        "휨모멘트 재분배 이후에도 정적 평형은 유지되어야 한다.",
+        "휨모멘트의 재분배는 휨모멘트를 감소시킬 단면에서 εₜ가 0.0075 미만인 경우에만 가능하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철근콘크리트 연속 휨부재의 모멘트 재분배에 대한 설명으로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "εₜ",
+              "sourceScript": " varepsilon  _{t}"
+            },
+            {
+              "type": "text",
+              "text": "는 공칭축강도에서 최외단 인장철근의 순인장"
+            },
+            {
+              "type": "text",
+              "text": "변형률이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "경간 내의 단면에 대한 휨모멘트의 계산은 수정된 부모멘트를 "
+              },
+              {
+                "type": "text",
+                "text": "사용하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "근사해법에 의해 휨모멘트를 계산한 경우를 제외하고, 탄성이론에 "
+              },
+              {
+                "type": "text",
+                "text": "의하여 산정한 연속 휨부재 받침부의 부모멘트는 20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "% 이내에서 "
+              },
+              {
+                "type": "text",
+                "text": "1,000"
+              },
+              {
+                "type": "text",
+                "text": "εₜ",
+                "sourceScript": " varepsilon  _{t}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "%만큼 증가 또는 감소시킬 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "휨모멘트 재분배 이후에도 정적 평형은 유지되어야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "휨모멘트의 재분배는 휨모멘트를 감소시킬 단면에서 "
+              },
+              {
+                "type": "text",
+                "text": "εₜ",
+                "sourceScript": " varepsilon  _{t}"
+              },
+              {
+                "type": "text",
+                "text": "가 0.0075 "
+              },
+              {
+                "type": "text",
+                "text": "미만인 경우에만 가능하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철근콘크리트 연속 휨부재의 모멘트 재분배에 대한 설명으로 옳지 않은 것은? (단, εₜ는 공칭축강도에서 최외단 인장철근의 순인장변형률이다)\n①경간 내의 단면에 대한 휨모멘트의 계산은 수정된 부모멘트를 사용하여야 한다.\n②근사해법에 의해 휨모멘트를 계산한 경우를 제외하고, 탄성이론에 의하여 산정한 연속 휨부재 받침부의 부모멘트는 20 % 이내에서 1,000εₜ %만큼 증가 또는 감소시킬 수 있다.\n③휨모멘트 재분배 이후에도 정적 평형은 유지되어야 한다.\n④휨모멘트의 재분배는 휨모멘트를 감소시킬 단면에서 εₜ가 0.0075 미만인 경우에만 가능하다.",
+      "answer": 3,
+      "explanation": "재분배에는 충분한 회전 능력이 필요하다. 따라서 모멘트를 감소시키는 단면에서 최외단 인장철근의 순인장변형률이 정해진 하한에 도달해야 한다.",
+      "choiceNotes": [
+        "받침부 부모멘트를 바꾸었다면 경간 내부 휨모멘트도 수정된 값에 따라 다시 구한다.",
+        "근사해법을 제외한 조건에서 1,000εₜ %를 쓰되 20%가 상한이다.",
+        "분포를 바꾼 이후에도 하중과 내력의 정적 평형을 만족해야 한다.",
+        "0.0075 이상이어야 하므로 미만일 때만 가능하다는 설명은 부등호 방향이 반대다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-19",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "강합성단면의 공칭강도",
+      "prompt": "강합성구조 합성단면의 공칭강도에 대한 설명으로 옳지 않은 것은? (단, fck는 콘크리트의 설계기준압축강도이다)",
+      "options": [
+        "소성응력분포법에서는 강재가 인장 또는 압축으로 항복응력에 도달할 때 콘크리트는 축력 또는 휨으로 인한 압축으로 0.8fck의 응력에 도달한 것으로 가정하여 공칭강도를 계산한다.",
+        "합성단면의 공칭강도를 결정할 때 콘크리트의 인장강도는 무시한다.",
+        "변형률적합법에서는 단면에 걸쳐 변형률이 선형적으로 분포한다고 가정한다.",
+        "매입형 합성부재는 국부좌굴을 고려할 필요가 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강합성구조 합성단면의 공칭강도에 대한 설명으로 옳지 않은 것은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f_ck"
+            },
+            {
+              "type": "text",
+              "text": "ck",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "는 콘크리트의 설계기준압축강도이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "소성응력분포법에서는 강재가 인장 또는 압축으로 항복응력에 "
+              },
+              {
+                "type": "text",
+                "text": "도달할 때 콘크리트는 축력 또는 휨으로 인한 압축으로 0.8"
+              },
+              {
+                "type": "text",
+                "text": "f",
+                "sourceScript": "f_ck"
+              },
+              {
+                "type": "text",
+                "text": "ck",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "의 "
+              },
+              {
+                "type": "text",
+                "text": "응력에 도달한 것으로 가정하여 공칭강도를 계산한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "합성단면의 공칭강도를 결정할 때 콘크리트의 인장강도는 무시한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "변형률적합법에서는 단면에 걸쳐 변형률이 선형적으로 분포한다고 "
+              },
+              {
+                "type": "text",
+                "text": "가정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "매입형 합성부재는 국부좌굴을 고려할 필요가 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강합성구조 합성단면의 공칭강도에 대한 설명으로 옳지 않은 것은? (단, fck는 콘크리트의 설계기준압축강도이다)\n①소성응력분포법에서는 강재가 인장 또는 압축으로 항복응력에 도달할 때 콘크리트는 축력 또는 휨으로 인한 압축으로 0.8fck의 응력에 도달한 것으로 가정하여 공칭강도를 계산한다.\n②합성단면의 공칭강도를 결정할 때 콘크리트의 인장강도는 무시한다.\n③변형률적합법에서는 단면에 걸쳐 변형률이 선형적으로 분포한다고 가정한다.\n④매입형 합성부재는 국부좌굴을 고려할 필요가 없다.",
+      "answer": 0,
+      "explanation": "합성단면의 소성응력분포법에서는 강재와 콘크리트에 각각 다른 응력 가정을 사용한다. 강재의 항복응력과 콘크리트 압축응력의 계수를 확인한다.",
+      "choiceNotes": [
+        "콘크리트 압축응력을 설계기준압축강도의 0.85배로 가정하므로 0.8배가 틀렸다.",
+        "콘크리트의 인장강도는 공칭강도 산정에서 무시한다.",
+        "변형률적합법은 단면에서 변형률이 선형적으로 변한다고 가정한다.",
+        "매입형 합성부재는 주변 콘크리트의 구속을 받으므로 강재의 국부좌굴을 별도로 고려할 필요가 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-structure-20",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "풍하중과 진동",
+      "prompt": "설계하중의 용어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "와류진동:  시시각각 변하는 바람의 난류 성분이 물체에 닿아 물체를 풍방향으로 불규칙하게 진동시키는 현상",
+        "외압계수:  건축물 외피의 임의 수압면에 가해지는 평균풍압과 기준 높이에서 속도압의 비",
+        "강체건축구조물:  바람과 구조물의 동적 상호작용에 의해 발생하는 부가적인 하중효과를 무시할 수 있는 안정된 건축구조물",
+        "골바람효과:  산과 산 사이의 골짜기를 따라 평행하게 바람이 불어가면서 유선이 수평 방향으로 수렴하여 풍속이 급격하게 증가하는 현상"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "설계하중의 용어에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "와류진동:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "시시각각 변하는 바람의 난류 성분이 물체에 닿아 "
+              },
+              {
+                "type": "text",
+                "text": "물체를 풍방향으로 불규칙하게 진동시키는 현상"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "외압계수:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "건축물 외피의 임의 수압면에 가해지는 평균풍압과 "
+              },
+              {
+                "type": "text",
+                "text": "기준 높이에서 속도압의 비"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "강체건축구조물:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "바람과 구조물의 동적 상호작용에 의해 발생하는 "
+              },
+              {
+                "type": "text",
+                "text": "부가적인 하중효과를 무시할 수 있는 안정된 건축구조물"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "골바람효과:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "산과 산 사이의 골짜기를 따라 평행하게 바람이 "
+              },
+              {
+                "type": "text",
+                "text": "불어가면서 유선이 수평 방향으로 수렴하여 풍속이 급격하게 "
+              },
+              {
+                "type": "text",
+                "text": "증가하는 현상"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "설계하중의 용어에 대한 설명으로 옳지 않은 것은?\n①와류진동:  시시각각 변하는 바람의 난류 성분이 물체에 닿아 물체를 풍방향으로 불규칙하게 진동시키는 현상\n②외압계수:  건축물 외피의 임의 수압면에 가해지는 평균풍압과 기준 높이에서 속도압의 비\n③강체건축구조물:  바람과 구조물의 동적 상호작용에 의해 발생하는 부가적인 하중효과를 무시할 수 있는 안정된 건축구조물\n④골바람효과:  산과 산 사이의 골짜기를 따라 평행하게 바람이 불어가면서 유선이 수평 방향으로 수렴하여 풍속이 급격하게 증가하는 현상",
+      "answer": 0,
+      "explanation": "풍방향의 불규칙한 난류에 따른 진동과 구조물 양쪽에서 교대로 떨어져 나가는 와류에 의한 진동을 구분한다.",
+      "choiceNotes": [
+        "난류로 인한 불규칙한 풍방향 진동은 버페팅에 해당한다. 와류진동은 주기적인 와류 방출로 주로 풍직각방향에서 나타난다.",
+        "외압계수는 해당 외피의 평균풍압을 기준 높이의 속도압으로 나누어 얻는 비다.",
+        "강체건축구조물에서는 동적 상호작용이 만드는 부가 하중효과를 무시할 수 있다.",
+        "골짜기에서 유선이 수평으로 모일 때 바람이 빨라지는 현상이 골바람효과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405.hwp",
+        "sha256": "df0b92477967cd1282a93fe815496a675c293f3c2c6d82f91645783e1a4b3405",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}

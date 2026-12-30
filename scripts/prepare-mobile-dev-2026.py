@@ -1300,6 +1300,23 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if script == 'rmmm':
                     line.append(dict(type='text', text='mm', sourceScript=script))
                     continue
+                if image.get('structure_2024'):
+                    key = ''.join(script.split())
+                    value = {'varepsilon_t': 'εₜ', 'varepsilon_{t}': 'εₜ', 'LITER_{n}': 'ℓₙ',
+                             'rho': 'ρ', 'rhoprime': 'ρ′', 'lambda_Delta': 'λ_Δ',
+                             'f_ck': 'f_ck', 'f_cm': 'f_cm', 'E_{c}': 'E_c', 'f_{y}': 'f_y'}.get(key)
+                    if key.startswith('lambda_') and '=' in key:
+                        assert key.split('=')[0] in ('lambda_{DELTA}', 'lambda_Delta')
+                        display = 'lambda _{DELTA} = ' + script.split('=')[1]
+                    if key.startswith('8,500root'):
+                        assert key in {'8,500root{3}of{' + str(x) + '}' for x in (30, 33, 34, 35)}
+                        value = '8,500 ∛' + key[-3:-1]
+                    if value:
+                        parts = value.split('_')
+                        line.append(dict(type='text', text=parts[0], sourceScript=script))
+                        if len(parts) == 2:
+                            line.append(dict(type='text', text=parts[1], sub=True))
+                        continue
                 if image.get('local_communications'):
                     if script == 'int _{- INF } ^{INF } {x(t)e ^{-j omega t} dt}':
                         line.extend([dict(type='text', text='∫', sourceScript=script),
@@ -1589,6 +1606,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_chemistry'] = folder == 'images/local/2025/chemistry/'
     paths['chemistry_2025'] = paths['local_chemistry'] or folder == 'images/national/2025/chemistry/'
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
+    paths['structure_2024'] = folder == 'images/national/2024/structure/'
     paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
@@ -1614,7 +1632,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=beam or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or folder == 'images/national/2024/structure/' or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     pending = {p['number'] for p in r.get('pending', [])}
     included = [q for q in draft['questions'] if q['number'] not in pending]
@@ -1736,6 +1754,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {11: '맞대기 용접부의 치수와 굽힘 모멘트', 16: '원판 A와 마찰차 B의 접촉 위치'}.get(n)
         if folder == 'images/national/2025/algorithms/':
             paths['alt'] = {5: '정렬 과정', 15: '최소 신장 트리 문제의 그래프', 19: '깊이 우선 탐색 그래프'}.get(n)
+        if paths['structure_2024']:
+            paths['alt'] = {4: '중앙에 집중하중을 받는 단순보와 직사각형 단면',
+                            6: '수평력과 수직력이 작용하는 트러스의 절점과 길이',
+                            17: '집중하중과 등분포하중을 받는 겔버보와 힌지 D'}.get(n)
         if folder == 'images/national/2024/construction/':
             paths['alt'] = {7: 'A사무소와 B사무소의 엘리베이터 대면거리 (가)와 (나)',
                             14: '처마의 네 부재를 가리키는 (가)~(라)'}.get(n)

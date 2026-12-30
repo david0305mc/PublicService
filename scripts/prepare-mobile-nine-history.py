@@ -60,6 +60,10 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2024, 'structure'): [
+            ('BinData/BIN0003.tif', '6a200af6163eda4bebf2bdbb50edd983f16a1a46f1039008e0064a566b4716a6', 4, 'prompt'),
+            ('BinData/BIN0001.tif', '577ecdc0ab48c0dd1865f956352e2b40eebb8da59c911f4c476b3438211f7f6c', 6, 'prompt'),
+            ('BinData/BIN0002.tif', 'b4774706d4fe2a031b52fbd2b9fadba18137b62f02e78f16adedfd858100d2f1', 17, 'prompt')],
         ('national', 2024, 'construction'): [
             ('BinData/BIN0003.tif', '9777031e28ee071488b239e43600bd675f526043b26a5296ab59254f37590593', 7, 'prompt'),
             ('BinData/BIN0001.tif', '788320875a0eb299962ebd5fe146587cd98ced24090938322dc3c9a50b231a1a', 14, 'prompt')],
@@ -297,6 +301,11 @@ def build(r, *, check=True):
         with zipfile.ZipFile(raw) as z:
             section = ET.fromstring(z.read('Contents/section0.xml'))
         require(instructions in ''.join(section.itertext()), '과목 공통 조건')
+    if (exam, year, subject) == ('national', 2024, 'structure'):
+        instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
+                        '건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함')
+        preamble = read(r['stagingFile'])['preamble']
+        require(instructions in ''.join(t.get('text', '') for line in preamble for t in line), '구조설계 기준')
     for q in rows:
         if instructions:
             q['paperInstructions'] = instructions

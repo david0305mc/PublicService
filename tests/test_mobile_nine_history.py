@@ -490,6 +490,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertTrue(any(t.get('sup') and t['text'] == '2'
                             for line in questions[4]['content']['options'][3] for t in line))
 
+    def test_2024_structure_design_codes(self):
+        rows = read('mobile/content/nine-history/national-2024-structure.json')['questions']
+        self.assertTrue(all('KDS 42 00 00' in q['paperInstructions'] for q in rows))
+        self.assertEqual([q['number'] for q in rows if q['media']], [4, 6, 17])
+        self.assertIn('ℓₙ', rows[7]['prompt'])
+        self.assertIn('0.00096', rows[11]['options'][3])
+        self.assertIn('∛34', rows[15]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
