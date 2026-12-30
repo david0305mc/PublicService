@@ -4,16 +4,22 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('Hann 79 loads all five choices including answer five', () async {
+  test('Hann guides keep five choices and distinct paper links', () async {
     final guides = await loadExamGuides();
-    final guide = guides.singleWhere(
-      (g) => g['agency'] == '국사편찬위원회' && g['exam'].contains('제79회'),
-    );
-    final items = guide['items'] as List;
-    expect(items.length, 50);
-    expect(items.every((q) => q['notes'].length == 5), isTrue);
-    expect(guideAnswerLabel(items[8]['answer']), '공식 정답 5번');
-    expect(guide['links'].first['url'], endsWith('/5280'));
+    for (final entry in {78: '5277', 79: '5280'}.entries) {
+      final guide = guides.singleWhere(
+        (g) =>
+            g['agency'] == '국사편찬위원회' &&
+            g['exam'].contains('제${entry.key}회') &&
+            g['subject'] == '한국사 심화',
+      );
+      final items = guide['items'] as List;
+      expect(items.length, 50);
+      expect(items.every((q) => q['notes'].length == 5), isTrue);
+      final index = entry.key == 78 ? 0 : 8;
+      expect(guideAnswerLabel(items[index]['answer']), '공식 정답 5번');
+      expect(guide['links'].first['url'], endsWith('/${entry.value}'));
+    }
   });
 
   test(
