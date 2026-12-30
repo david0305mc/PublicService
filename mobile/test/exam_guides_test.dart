@@ -6,7 +6,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('Driving pairs require both options and preserve PDF numbers', () async {
     final guide = (await loadExamGuides()).singleWhere(
-      (g) => g['agency'] == '한국도로교통공단',
+      (g) => g['subject'] == '운전면허 학과시험 · 두 답 모두 고르기',
     );
     final items = guide['items'] as List;
     expect(items.length, 116);
@@ -21,6 +21,23 @@ void main() {
     }
     final item = items.singleWhere((q) => q['number'] == 389);
     expect(guideAnswerLabel(item['answer']), '공식 정답 1·3번');
+  });
+
+  test('Driving signs include one required pair at 931', () async {
+    final guide = (await loadExamGuides()).singleWhere(
+      (g) => g['subject'] == '운전면허 학과시험 · 표지·노면표시와 계기판',
+    );
+    final items = guide['items'] as List;
+    expect(items.length, 100);
+    for (final (index, q) in items.indexed) {
+      expect(q['number'], index + 866);
+      expect(q['notes'].length, 4);
+      if (q['number'] == 931) {
+        expect(guideAnswerLabel(q['answer']), '공식 정답 3·4번');
+      } else {
+        expect(q['answer'], isA<int>());
+      }
+    }
   });
 
   test('Police regular recruitment uses the confirmed key', () async {
@@ -257,7 +274,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('소방학개론'), 200);
+    await tester.scrollUntilVisible(find.text('소방학개론').hitTestable(), 180);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('소방학개론'));
     await tester.pumpAndSettle();
     expect(find.text('공식 정답 4번'), findsNothing);

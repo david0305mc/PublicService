@@ -34,8 +34,9 @@ class GuideTests(unittest.TestCase):
             record = self.records[key]
             self.assertEqual(record['id'], key)
             self.assertTrue(guide['examDate'].startswith('2026-'))
-            if key == 'drivingboth':
-                self.assertEqual(guide['agency'], '한국도로교통공단')
+            driving = guide['agency'] == '한국도로교통공단'
+            if driving:
+                self.assertIn(key, {'drivingboth', 'drivingsigns'})
                 self.assertLessEqual(guide['answerPublished'], guide['examDate'])
             elif not guide['answerPublished'].startswith('일자 미확인'):
                 self.assertLessEqual(guide['examDate'], guide['answerPublished'])
@@ -59,7 +60,7 @@ class GuideTests(unittest.TestCase):
                     if other is not None:
                         self.assertEqual(str(by_number[other]['answer']), answers[number - 1])
                         numbers.append(number)
-            if key == 'drivingboth':
+            if driving:
                 self.assertEqual(numbers, list(map(int, answers)))
                 self.assertFalse(guide['pending'])
             else:
@@ -72,7 +73,7 @@ class GuideTests(unittest.TestCase):
             for item in guide['items']:
                 self.assertEqual(set(item), {'number', 'topic', 'answer', 'summary', 'notes', 'sources'})
                 choices = item['answer']
-                if key == 'drivingboth':
+                if driving and isinstance(choices, str):
                     self.assertRegex(choices, r'^[1-4]·[1-4]$')
                     choices = list(map(int, choices.split('·')))
                 if isinstance(choices, list):
@@ -81,7 +82,7 @@ class GuideTests(unittest.TestCase):
                 else:
                     choices = [choices]
                 self.assertTrue(all(c in range(1, option_count + 1) for c in choices))
-                index = str(item['number']) if key == 'drivingboth' else item['number'] - 1
+                index = str(item['number']) if driving else item['number'] - 1
                 self.assertEqual(''.join(map(str, choices)), answers[index])
                 self.assertEqual(len(item['notes']), option_count)
                 self.assertEqual(len(set(item['notes'])), option_count)
@@ -107,6 +108,30 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(record['pages'], {n: page for n, page, _ in pairs})
         self.assertEqual([item['answer'] for item in guide['items']],
                          ['·'.join(key) for _, _, key in pairs])
+
+    def test_driving_media_keys(self):
+        from mobile_driving_audit import build, PDF
+        source = build()
+        for name, start, end, mode in [('drivingsigns', 866, 965, 'mixed')]:
+            guide, record = self.guides[name], self.records[name]
+            self.assertEqual(guide['examDate'], source['effectiveDate'])
+            self.assertEqual(guide['answerPublished'], source['published'])
+            self.assertEqual([link['url'] for link in guide['links']],
+                             [source['sourceUrl'], source['downloadUrl']])
+            self.assertEqual(record['originals'], [{k: source[k] for k in ('path', 'sha256')}])
+            self.assertFalse(record['graded'])
+            self.assertEqual(record['mode'], mode)
+            rows = [r for r in source['rows'] if start <= r[0] <= end and r[-1] != 'hold']
+            self.assertEqual(record['answers'], {str(n): k for n, _, _, k, _ in rows})
+            self.assertEqual(record['pages'], {str(n): p for n, p, *_ in rows})
+            self.assertEqual(len(guide['items']), len(rows))
+            with fitz.open(ROOT / PDF) as doc:
+                for page in set(record['pages'].values()):
+                    self.assertTrue(doc[page - 1].get_image_info(), page)
+            for item, (n, page, count, digits, kind) in zip(guide['items'], rows):
+                self.assertEqual(item['number'], n)
+                self.assertEqual(len(item['notes']), count)
+                self.assertEqual(item['answer'], int(digits) if kind == 'one' else '·'.join(digits))
 
     def test_hann_guide_keys(self):
         for key, guide in self.guides.items():
