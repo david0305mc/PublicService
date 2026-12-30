@@ -222,3 +222,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-engineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 9번 HWPX 2행 표 테두리 14·15의 가로선을 확인해 [NH₄⁺] / [NH₃]로 복원하고 지수와 함께 검사했다. 9·10·11·14·18번을 독립 계산했다. 8번 [COD 적용범위](https://www.incheon.go.kr/ecopia/EC050401/1953153), 16번 [파리협정 제2조](https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf), 20번 환경영향평가법 시행령 별표 1 대조.
 - 앱 mobile-10fa90cea22ae8139bfa, 기존 11,348문항 원장 유지, 총 11,368문항. 9급 누적 6,469개. Python 25개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,091개 번호에 무효 문항 포함. 다음은 2025 지방직 환경공학개론 B책형 1번.
+
+### 2025년 지방직 환경공학개론 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2025-engineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 11·13·15·17번 산소량·레이놀즈수·탈수·압축 결과 재계산. [환경정책기본법 시행령 별표 1](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=129373215&gubun=)의 PM-2.5 연평균과 [폐기물관리법 시행령 별표 1](https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=149607507)의 고로슬래그 제외 대조.
+- 앱 mobile-6ddb62af2b09f6a522ba, 기존 11,368문항 원장 유지, 총 11,388문항. 9급 누적 6,489개. Python 25개, Node 53개, Flutter 전체 464개, 이미지와 웹 고정 4,291개 검사 통과. 조경학·조경계획및설계·직업상담심리학개론·국가직 및 지방직 환경공학개론 100개 ID와 정답, 선지 해설 400개, 본문 사용자 정의 문자 잔존 여부 대조.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,071개 번호에 무효 문항 포함. 다음은 2025 국가직 회계원리 나책형 1번. 문항번호와 마침표의 스타일이 다른 11곳 및 5·14번 표 검증.
