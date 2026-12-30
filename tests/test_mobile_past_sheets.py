@@ -30,7 +30,7 @@ class PastSheets(unittest.TestCase):
                 self.assertEqual(sum(map(int, sheet['points'])), 100)
 
     def test_notes(self):
-        paths = list((CONTENT / 'paper-notes').glob('*.json'))
+        paths = list((CONTENT / 'paper-notes').glob('[0-9]*.json'))
         self.assertEqual({p.stem for p in paths}, {
             s['paperUrl'].rsplit('/', 1)[1] for s in self.sheets if 'points' in s
         })
@@ -50,3 +50,36 @@ class PastSheets(unittest.TestCase):
             for row in rows:
                 self.assertTrue(row['topic'])
                 self.assertGreater(len(row['summary']), 35)
+
+    def test_police_notes(self):
+        paths = list((CONTENT / 'paper-notes').glob('police-*.json'))
+        docs = [json.loads(path.read_text()) for path in paths]
+        self.assertEqual(len(docs), len({(d['paperUrl'], d['subject']) for d in docs}))
+        self.assertTrue(docs)
+        for path, doc in zip(paths, docs):
+            sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
+            self.assertEqual(sheet['agency'], '경찰청')
+            self.assertIn('QANdx=' + path.stem.split('-')[1] + '&', sheet['paperUrl'])
+            self.assertFalse(doc['expertReviewed'])
+            self.assertFalse(doc['currentStandardReviewed'])
+            self.assertRegex(doc['readingCopySha256'], '^[a-f0-9]{64}$')
+            self.assertTrue(doc['readingCopyUrl'].startswith('https://'))
+            key = sheet['subjects'][doc['subject']]
+            rows = doc['items']
+            self.assertTrue(rows)
+            nums = [row['number'] for row in rows]
+            self.assertEqual(nums, sorted(set(nums)))
+            pages = [row['page'] for row in rows]
+            self.assertEqual(pages, sorted(pages))
+            self.assertGreater(min(pages), 0)
+            self.assertEqual(set(doc['sources']), {k for row in rows for k in row['sources']})
+            for row in rows:
+                self.assertGreater(row['number'], 0)
+                self.assertIn(key[row['number'] - 1], '1234')
+                self.assertTrue(row['topic'])
+                self.assertGreater(len(row['summary']), 35)
+                self.assertTrue(row['sources'])
+                for reference in row['sources']:
+                    source = doc['sources'][reference]
+                    self.assertTrue(source['label'])
+                    self.assertTrue(source['url'].startswith('https://'))

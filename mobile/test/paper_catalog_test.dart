@@ -94,6 +94,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('선택 여부와 관계없이 모두 2점'), findsOneWidget);
   });
+  testWidgets('police notes use subject and number without history weights', (
+    tester,
+  ) async {
+    final papers = sheets.where((g) => g['examDate'] == '2025-08-30');
+    expect(papers.length, 3);
+    final sheet = papers.singleWhere((g) => g['subject'] == '헌법');
+    expect(sheet['solutionCount'], 20);
+    for (final paper in papers) {
+      for (final item in paper['items']) {
+        expect(item['points'], isNull);
+        if (item['summary'] != null) {
+          expect(item['summary'], contains('시험 당시 기준'));
+          expect(item['sources'], isNotEmpty);
+          for (final id in item['sources']) {
+            expect(paper['sources'][id]['url'], startsWith('https://'));
+          }
+        }
+      }
+    }
+    await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
+    expect(find.text('농지 소작 금지의 연혁'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('answer-1-3')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('채점하기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('제출'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1번 · 정답'));
+    await tester.pumpAndSettle();
+    expect(find.text('농지 소작 금지의 연혁'), findsOneWidget);
+    expect(find.text('1980년 헌법 제122조'), findsOneWidget);
+  });
+
   testWidgets('catalog switches years and opens police sheet', (tester) async {
     await tester.pumpWidget(
       MaterialApp(home: PaperCatalog(papers: Future.value(sheets))),

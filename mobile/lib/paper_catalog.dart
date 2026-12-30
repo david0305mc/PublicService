@@ -10,27 +10,28 @@ Future<List<ExamGuideData>> loadPaperCatalog([
     await rootBundle.loadString('content/past-sheets.json'),
   ) as List;
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-  final paths = manifest
-      .listAssets()
-      .where((p) => p.startsWith('content/paper-notes/') && p.endsWith('.json'))
-      .toSet();
+  final notes = <(String, String), ExamGuideData>{};
+  for (final path in manifest.listAssets()) {
+    if (!path.startsWith('content/paper-notes/') || !path.endsWith('.json')) {
+      continue;
+    }
+    final doc = jsonDecode(await rootBundle.loadString(path)) as ExamGuideData;
+    notes[(doc['paperUrl'] as String, doc['subject'] as String)] = doc;
+  }
   for (final sheet in past) {
-    final path =
-        'content/paper-notes/${Uri.parse(sheet['paperUrl']).pathSegments.last}.json';
-    final commentary = paths.contains(path)
-        ? jsonDecode(await rootBundle.loadString(path)) as ExamGuideData
-        : null;
     for (final entry in (sheet['subjects'] as ExamGuideData).entries) {
       final answers = entry.value as String;
       final points = sheet['points'] as String?;
-      final solutions =
-          commentary != null &&
-              commentary['subject'] == entry.key &&
-              commentary['paperUrl'] == sheet['paperUrl']
-          ? (commentary['items'] as List)
-          : null;
+      final commentary = notes[(sheet['paperUrl'] as String, entry.key)];
+      final solutions = <int, ExamGuideData>{
+        for (final q in (commentary?['items'] as List? ?? const []))
+          q['number'] as int: q as ExamGuideData,
+      };
+      final count = solutions.length;
       guides.add({
-        'hasSolutions': solutions != null,
+        'hasSolutions': solutions.isNotEmpty,
+        'solutionCount': count,
+        'sources': commentary?['sources'] ?? const {},
         ...sheet as ExamGuideData,
         'subject': entry.key,
         'autoCredit': answers.contains('*'),
@@ -44,11 +45,12 @@ Future<List<ExamGuideData>> loadPaperCatalog([
               <String, dynamic>{
                 'number': i + 1,
                 'answer': a == '*' ? '*' : int.parse(a),
-                if (solutions != null) ...{
-                  'topic': solutions[i]['topic'],
-                  'summary':
-                      "문제지 ${solutions[i]['page']}쪽 · ${points![i]}점\n${solutions[i]['summary']}",
-                  'sources': const <String>[],
+                if (solutions[i + 1] case final note?) ...{
+                  'topic': note['topic'],
+                  'summary': points == null
+                      ? "문제지 ${note['page']}쪽 · 시험 당시 기준\n${note['summary']}"
+                      : "문제지 ${note['page']}쪽 · ${points[i]}점\n${note['summary']}",
+                  'sources': note['sources'] ?? const <String>[],
                 },
                 if (points != null) 'points': int.parse(points[i]),
               },
@@ -67,6 +69,14 @@ class PaperCatalog extends StatefulWidget {
 }
 
 class _PaperCatalogState extends State<PaperCatalog> {
+  String _coverage(ExamGuideData guide) {
+    if (guide['guideId'] != null) return '채점 및 해설';
+    final count = guide['solutionCount'] as int;
+    if (count == 0) return '채점 전용';
+    if (count == (guide['items'] as List).length) return '채점 및 해설';
+    return '채점 및 해설 $count문항';
+  }
+
   String agency = '경찰청';
   String year = '2026';
 
@@ -141,9 +151,7 @@ class _PaperCatalogState extends State<PaperCatalog> {
                           "${guide['subject']} · ${guide['items'].length}문항",
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        Text(
-                          "${guide['examDate']} 시행 · ${guide['guideId'] == null && guide['hasSolutions'] != true ? '채점 전용' : '채점 및 해설'}",
-                        ),
+                        Text("${guide['examDate']} 시행 · ${_coverage(guide)}"),
                         if (guide['guideId'] != null)
                           _SourceLink('공식 문제지', guide['links'][0]['url'])
                         else
