@@ -99,8 +99,11 @@ class PublishApkTests(unittest.TestCase):
         calls = []
         self.publication_calls = calls
         download = []
-        def gh(*args):
+        def gh(*args, **options):
             calls.append(args)
+            if args[:4] == ('api', '--method', 'POST', f'repos/{module.REPOSITORY}/releases'):
+                self.created_payload = json.loads(options['input'])
+                return json.dumps(dict(id=987, tag_name=self.created_payload['tag_name'], draft=True, assets=[]))
             if args[:2] == ('run', 'download'):
                 folder = Path(args[-1])
                 download.append(folder)
@@ -110,10 +113,10 @@ class PublishApkTests(unittest.TestCase):
             return ''
         def find_release(_tag):
             if current == 'published-identical':
-                return dict(draft=False, assets=[dict(name=p.name,
+                return dict(id=987, draft=False, assets=[dict(name=p.name,
                     digest='sha256:' + hashlib.sha256(p.read_bytes()).hexdigest())
                     for p in (download[0] / 'public').iterdir()])
-            return current if sum(c[:2] == ('release', 'create') for c in calls) == 0 else dict(draft=True, assets=[])
+            return current
         summary = self.folder / 'summary.md'
         with patch.dict(os.environ, {'BUILD_RUN_ID': '123', 'GITHUB_STEP_SUMMARY': str(summary)}), \
              patch.object(module, 'api', return_value=self.run), \
@@ -127,39 +130,49 @@ class PublishApkTests(unittest.TestCase):
 
     def test_success_publishes_existing_artifact_and_permanent_filename(self):
         calls, summary = self.exercise_publication()
-        uploads = [c for c in calls if c[:2] == ('release', 'upload')]
-        self.assertEqual({Path(c[3]).name for c in uploads},
+        uploads = [c for c in calls if c[0] == 'api' and '/assets?name=' in c[3]]
+        self.assertEqual({Path(c[-1]).name for c in uploads},
                          {'smart-gichul.apk', 'release.json', 'verification.json', 'SHA256SUMS.txt'})
-        edits = [c for c in calls if c[:2] == ('release', 'edit')]
+        edits = [c for c in calls if c[:3] == ('api', '--method', 'PATCH')]
         self.assertEqual(len(edits), 1)
-        self.assertIn('--draft=false', edits[0])
-        self.assertIn('--latest', edits[0])
+        self.assertTrue(edits[0][3].endswith('/releases/987'))
+        self.assertEqual(self.created_payload['draft'], True)
         self.assertIn('smart-gichul.apk', summary)
 
     def test_old_build_keeps_existing_public_release(self):
         calls, summary = self.exercise_publication(newer='android-v0.3.1-4-build34')
-        self.assertFalse(any(c[0] == 'release' for c in calls))
+        self.assertFalse(any(c[0] == 'api' for c in calls))
         self.assertIn('skipped', summary)
 
     def test_repeat_of_identical_published_build_does_not_create_or_upload_again(self):
         calls, _ = self.exercise_publication(current='published-identical')
-        self.assertFalse(any(c[:2] in [('release', 'create'), ('release', 'upload')] for c in calls))
-        self.assertEqual(sum(c[:2] == ('release', 'edit') for c in calls), 1)
+        self.assertFalse(any(c[:3] == ('api', '--method', 'POST') for c in calls))
+        self.assertEqual(sum(c[:3] == ('api', '--method', 'PATCH') for c in calls), 1)
 
     def test_interrupted_draft_keeps_identical_existing_apk_and_uploads_missing_metadata(self):
-        calls, _ = self.exercise_publication(current=dict(draft=True,
+        calls, _ = self.exercise_publication(current=dict(id=987, draft=True,
             assets=[dict(name='smart-gichul.apk', digest='sha256:' + self.report['sha256'])]))
-        uploads = [Path(c[3]).name for c in calls if c[:2] == ('release', 'upload')]
+        uploads = [Path(c[-1]).name for c in calls if c[0] == 'api' and '/assets?name=' in c[3]]
         self.assertEqual(set(uploads), {'release.json', 'verification.json', 'SHA256SUMS.txt'})
 
     def test_bad_apk_or_android_signature_never_reaches_publication(self):
         for flags in [dict(modified=True), dict(android_error=True)]:
             with self.subTest(flags=flags), self.assertRaises(ValueError):
                 self.exercise_publication(**flags)
-            self.assertFalse(any(c[0] == 'release' for c in self.publication_calls))
+            self.assertFalse(any(c[0] == 'api' for c in self.publication_calls))
 
     def test_incomplete_or_changed_existing_release_is_not_promoted(self):
-        for current in [dict(draft=False, assets=[]),
-                        dict(draft=True, assets=[dict(name='smart-gichul.apk', digest='sha256:wrong')])]:
+        for current in [dict(id=987, draft=False, assets=[]),
+                        dict(id=987, draft=True, assets=[dict(name='smart-gichul.apk', digest='sha256:wrong')])]:
             with self.subTest(current=current), self.assertRaises(ValueError):
                 self.exercise_publication(current=current)
+
+    def test_creation_response_is_used_without_a_second_release_lookup(self):
+        response = dict(id=987, tag_name='android-v0.3.1-4-build33', draft=True, assets=[])
+        with patch.object(module, 'gh', return_value=json.dumps(response)) as gh, patch.object(module, 'api') as api:
+            self.assertEqual(module.create_draft(response['tag_name'], 'abcdef12', 'title', 'notes'), response)
+            api.assert_not_called()
+            self.assertEqual(json.loads(gh.call_args.kwargs['input'])['target_commitish'], 'abcdef12')
+        for change in [dict(id=None), dict(tag_name='wrong'), dict(draft=False)]:
+            with patch.object(module, 'gh', return_value=json.dumps({**response, **change})), self.assertRaises(ValueError):
+                module.create_draft(response['tag_name'], 'abcdef12', 'title', 'notes')

@@ -22,6 +22,19 @@ def api(path):
     return json.loads(gh('api', f'repos/{REPOSITORY}/{path}'))
 
 
+def create_draft(tag, commit, title, notes):
+    # Use the POST response instead of immediately listing releases: the list
+    # can still be stale just after GitHub has successfully created a draft.
+    payload = dict(tag_name=tag, target_commitish=commit, name=title, body=notes, draft=True)
+    release = json.loads(gh('api', '--method', 'POST', f'repos/{REPOSITORY}/releases',
+                            '--input', '-', input=json.dumps(payload)))
+    if (type(release.get('id')) is not int or release['id'] < 1
+            or release.get('tag_name') != tag or release.get('draft') is not True
+            or not isinstance(release.get('assets'), list)):
+        raise ValueError('GitHub did not return the expected draft release.')
+    return release
+
+
 def releases():
     # A draft may not have a Git tag yet; the by-tag endpoint can return 404.
     # The authenticated list includes both drafts and published releases.
@@ -144,14 +157,11 @@ def main():
                      f"- 원본 빌드: {run['html_url']}\n- 소스: `{run['head_sha']}`\n"
                      f"- APK SHA-256: `{report['sha256']}`\n\n"
                      'Android용 직접 설치 APK입니다. 업데이트 전 학습 기록을 백업해 주세요.\n')
-            notes_path = folder / 'notes.md'
-            notes_path.write_text(notes)
-            gh('release', 'create', tag, '--repo', REPOSITORY, '--target', run['head_sha'],
-               '--draft', '--title', f"스마트 기출 {report['version']} · APK build {run['run_number']}",
-               '--notes-file', str(notes_path))
-            current = find_release(tag)
-            if current is None:
-                raise RuntimeError('Created draft release was not found.')
+            current = create_draft(tag, run['head_sha'],
+                f"스마트 기출 {report['version']} · APK build {run['run_number']}", notes)
+        release_id = current.get('id')
+        if type(release_id) is not int or release_id < 1:
+            raise ValueError('Invalid GitHub release ID.')
         wanted = {p.name: p for p in public.iterdir()}
         assets = {a['name']: a for a in current['assets']}
         for name, path in wanted.items():
@@ -162,11 +172,15 @@ def main():
             elif not current['draft']:
                 raise ValueError('Published release is incomplete; refusing mutation.')
             else:
-                gh('release', 'upload', tag, str(path), '--repo', REPOSITORY)
-        if current['draft']:
-            gh('release', 'edit', tag, '--repo', REPOSITORY, '--draft=false', '--latest')
-        else:
-            gh('release', 'edit', tag, '--repo', REPOSITORY, '--latest')
+                content_type = ('application/vnd.android.package-archive' if name.endswith('.apk')
+                                else 'application/json' if name.endswith('.json') else 'text/plain')
+                gh('api', '--method', 'POST',
+                   f'https://uploads.github.com/repos/{REPOSITORY}/releases/{release_id}/assets?name={name}',
+                   '--header', f'Content-Type: {content_type}', '--input', str(path))
+        # Address the release by its returned ID for uploads and publication as
+        # well; no CLI tag lookup or stale release-list response is needed.
+        gh('api', '--method', 'PATCH', f'repos/{REPOSITORY}/releases/{release_id}',
+           '--input', '-', input=json.dumps(dict(draft=False, make_latest='true')))
         summary = os.environ.get('GITHUB_STEP_SUMMARY')
         if summary:
             with open(summary, 'a') as stream:
