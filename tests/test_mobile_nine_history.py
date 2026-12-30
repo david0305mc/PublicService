@@ -547,6 +547,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('(pr)/(4t)', rows[15]['options'][3])
         self.assertIn('(πd^(4)G)/(32L)', rows[16]['options'][2])
 
+    def test_2024_machine_taper_equations(self):
+        rows = read('mobile/content/nine-history/national-2024-machine.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']], [7])
+        self.assertIn('(πTN)/(30)', rows[5]['options'][0])
+        self.assertIn('Lsin[tan^(-1)((D-d)/(2l))]', rows[6]['options'][0])
+        self.assertIn('2lsin[tan^(-1)((D-d)/(L))]', rows[6]['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

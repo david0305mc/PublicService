@@ -1390,6 +1390,10 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     if display == '{(x _{1} + x_2 )} overx _{2}':
                         display = '{(x _{1} + x_2 )} over {x _{2}}'
                     display = display.replace('{pr}', '{p r}')
+                if image.get('machine_2024') and 'sin LEFT' in display:
+                    # In item 7 the four grouping braces before sine lack their final close.
+                    assert display.count('{') == display.count('}') + 1 and display.endswith('RIGHT ]')
+                    display += '}'
                 if image.get('machines_2025'):
                     # Keep sourceScript intact. Interpret the aligned subscripts in 15,
                     # and close the final angle group in the phasor diagram in 19.
@@ -1626,6 +1630,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_industrial'] = local_industrial
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['design_2024'] = folder == 'images/national/2024/design/'
+    paths['machine_2024'] = folder == 'images/national/2024/machine/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['local_chemistry'] = folder == 'images/local/2025/chemistry/'
@@ -1752,6 +1757,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['design_2024']:
             paths['alt'] = {6: '사각나사와 너트에 작용하는 회전력과 하중', 7: '앵글 양쪽의 용접 길이와 도심 거리',
                             11: '피벗 베어링의 안지름과 바깥지름', 17: '토션 바의 길이와 하중 작용점'}.get(n)
+        if paths['machine_2024'] and n == 7:
+            paths['alt'] = '테이퍼 공작물의 두 지름과 길이, 심압대 편위량'
         if industrial_2024:
             paths['alt'] = {11: '고분자 (가)부터 (라)까지의 반복 단위', 13: '불포화 에스터와 말론산 에스터의 반응',
                             14: '벤젠과 염화 아세틸의 반응', 20: '2족과 13~15족 원소의 주기율표'}.get(n)
