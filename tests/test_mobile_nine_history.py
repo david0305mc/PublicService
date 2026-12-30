@@ -601,6 +601,13 @@ class ReviewedNineHistory(unittest.TestCase):
         rates = rows[19]['content']['prompt'][1][0]['rows']
         self.assertEqual(rates[2], ['수출대금 수령 및 원화 환가일(2023.1.12.)', 'USD 1 ＝ 1,150원'])
 
+    def test_2024_food_symbols(self):
+        rows = read('mobile/content/nine-history/national-2024-food.json')['questions']
+        self.assertTrue(any(t.get('sup') and t.get('text') == '2'
+                            for line in rows[3]['content']['prompt'] for t in line))
+        self.assertIn('β-glucan', rows[4]['options'][0])
+        self.assertEqual(rows[19]['answer'], 0)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

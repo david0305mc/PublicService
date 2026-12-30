@@ -1954,6 +1954,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                     assert cells[end-3:end-1] == ['USD 1', '＝']
                     tax_rows.append([''.join(cells[start:end-3]), ' '.join(cells[end-3:end])])
                 prompt[1] = [dict(type='table', caption='수출 거래', rows=tax_rows)]
+        if folder == 'images/national/2024/food/' and n == 5:
+            beta, = [t for line in options[0] for t in line if t.get('text') == 'beta']
+            beta.update(text='β', sourceScript='beta')
         if folder == 'images/national/2024/economicsintro/':
             if n == 16:
                 # The HWP places both denominators on separate baselines.

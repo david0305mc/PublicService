@@ -3219,3 +3219,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 무선공학개론](mobile/content/reviews/nine-national-2024-wireless.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,205개 수록.
 
 [국가직 세법개론](mobile/content/reviews/nine-national-2024-tax.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,225개 수록.
+
+[국가직 식용작물](mobile/content/reviews/nine-national-2024-food.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,245개 수록.
