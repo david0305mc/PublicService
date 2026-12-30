@@ -4,6 +4,18 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('Police regular recruitment uses the confirmed key', () async {
+    final guides = await loadExamGuides();
+    final police = guides.where((g) => g['agency'] == '경찰청').toList();
+    expect(police.any((g) => g['subject'] == '헌법'), isTrue);
+    for (final guide in police) {
+      expect(guide['answerPublished'], '2026-08-24');
+      expect(guide['links'].last['url'], contains('QANdx=141042'));
+      final count = guide['subject'] == '헌법' ? 20 : 40;
+      expect(guide['items'].length + guide['pending'].length, count);
+    }
+  });
+
   test('Hann guides keep five choices and distinct paper links', () async {
     final guides = await loadExamGuides();
     for (final entry in {77: '5275', 78: '5277', 79: '5280'}.entries) {

@@ -111,6 +111,29 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(rows, meta['rows'])
             self.assertEqual(''.join(str(r[1]) for r in rows), record['answers'])
 
+    def test_police_regular_keys(self):
+        from mobile_police_audit import build
+
+        meta = build(2)
+        self.assertTrue(meta['finalAnswerConfirmed'])
+        self.assertIn('police2const', self.guides)
+        for key, guide in self.guides.items():
+            if guide['agency'] != '경찰청':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            subject = guide['subject']
+            self.assertEqual(record['answers'], meta['answers'][subject])
+            for field in ('examDate', 'answerPublished'):
+                self.assertEqual(guide[field], meta[field])
+            self.assertEqual([link['url'] for link in guide['links']], [meta['paperUrl'], meta['keyUrl']])
+            self.assertEqual(src['paper'], meta['originals']['questions'])
+            self.assertEqual(src['final'], meta['originals']['final'])
+            with fitz.open(original(record['readingCopy'])) as doc:
+                self.assertIn(subject, ''.join(doc[0].get_text().split()))
+                for n in range(src['startPage'], src['endPage'] + 1):
+                    self.assertTrue(doc[n].get_text().startswith(f'- {n} -'))
+
     def test_evidence(self):
         for key, guide in self.guides.items():
             record = self.records[key]
