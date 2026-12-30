@@ -637,3 +637,11 @@ class GuideTests(unittest.TestCase):
         }
         for name, (first, last) in ends.items():
             self.assertPrintedPages(name, first, last)
+
+    def test_locations_weather(self):
+        ends = {
+            'kma9intro': (1, [6, 15, 20]),
+            'kma9forecast': (4, [7, 13, 18, 20]),
+        }
+        for name, (first, last) in ends.items():
+            self.assertPrintedPages(name, first, last)
