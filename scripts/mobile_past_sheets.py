@@ -1,0 +1,173 @@
+"""Rebuild historical answer sheets from the locally archived official records."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import fitz
+import olefile
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET = ROOT / 'mobile/content/past-sheets.json'
+DIGITS = str.maketrans('①②③④⑤', '12345')
+POLICE = {
+    2025: [(140811, 140815), (140531, 140603)],
+    2024: [(140237, 140265), (140028, 140030)],
+    2023: [(139902, 139904), (139716, 139783)],
+    2022: [(134406, 135359), (131517, 131527)],
+}
+HOST = 'https://www.historyexam.go.kr'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def preview(path):
+    with olefile.OleFileIO(str(path)) as doc:
+        return doc.openstream('PrvText').read().decode('utf-16le').translate(DIGITS)
+
+
+def police(source, year, session, paper, final):
+    links = []
+    days = []
+    for post in (paper, final):
+        for page in sorted(source.glob('ps5-pol*.html')):
+            text = page.read_text(encoding='cp949', errors='replace')
+            match = re.search(r"href='(/PoliceV2/Notice/View.aspx\?CurrentPage=\d+&QANdx="
+                              + str(post) + r"&CategoryID=9)'[^>]*>([^<]+).*?class=\"date\">([0-9.]+)", text, re.S)
+            if match:
+                break
+        if not match or str(year) not in match[2] or f'{session}차' not in match[2]:
+            raise ValueError(post)
+        links.append('https://public.jinhakapply.com' + match[1])
+        days.append(match[3].replace('.', '-'))
+    question = source / f'ps5-{paper}'
+    key = source / f'ps5-{final}'
+    if f'{session}차' not in preview(question)[:80]:
+        raise ValueError(paper)
+    if final == 140815:
+        with fitz.open(key) as pdf:
+            lines = pdf[0].get_text().translate(DIGITS).splitlines()
+        if lines[3:7] != ['헌법', '형사법', '경찰학', '범죄학']:
+            raise ValueError(lines[:7])
+        cells = iter(lines[7:])
+        rows = [[next(cells) for _ in range(5 if i <= 20 else 3)] for i in range(1, 41)]
+        if list(cells):
+            raise ValueError(final)
+    else:
+        lines = [line for line in preview(key).splitlines() if line.strip()]
+        if '정답' not in lines[0] or not re.search('헌법.*형사법.*경찰학', lines[1]):
+            raise ValueError(final)
+        rows = [[x for x in re.findall('<([^<>]+)>', line)] for line in lines[2:]]
+    # The 2023 first-session public preview ends halfway through row 24.
+    if len(rows) != (24 if final == 139783 else 40):
+        raise ValueError(final)
+    answers = ['', '', '']
+    for number, row in enumerate(rows, 1):
+        if row[0] != str(number):
+            raise ValueError(row)
+        if final == 139783 and number > 20:
+            continue
+        values = row[1:4] if number <= 20 else row[1:]
+        if len(values) != (3 if number <= 20 else 2):
+            raise ValueError(row)
+        for j, value in enumerate(values, int(number > 20)):
+            if (final, number, j, value) == (135359, 31, 2, '정답 없음'):
+                value = '-'
+            elif not re.fullmatch('[1-4]', value):
+                raise ValueError(row)
+            answers[j] += value
+    if final == 139783:
+        # Rows 21–40 transcribed from the public PNG preview, cross-checked
+        # against the digit shapes from rows 1–20 in each subject column.
+        with olefile.OleFileIO(str(key)) as doc:
+            image = doc.openstream('PrvImage').read()
+        if hashlib.sha256(image).hexdigest() != 'fd7d2826be9dff8d86add1da7537704f3657b79ff9c457b7cef3cbb8ea09ad72':
+            raise ValueError('2023 preview changed')
+        tails = ['42133422344311113124', '43212334112312112324']
+        for offset, row in enumerate(rows[20:]):
+            if row[1:] != [tail[offset] for tail in tails[:len(row)-1]]:
+                raise ValueError(row)
+        answers[1] += tails[0]
+        answers[2] += tails[1]
+    if list(map(len, answers)) != [20, 40, 40]:
+        raise ValueError(final)
+    return dict(exam=f'{year}년 제{session}차 순경 공채', agency='경찰청', examDate=days[0],
+                answerPublished=days[1], booklet=None, paperUrl=links[0], keyUrl=links[1],
+                paperSha256=digest(question), answerSha256=digest(key),
+                subjects=dict(zip(['헌법', '형사법', '경찰학'], answers)), choices=4)
+
+
+def history(source, file):
+    data = json.loads(file.read_text())
+    post = data['pstUnqNo']
+    round_no = int(re.search(r'제(\d+)회', data['title'])[1])
+    level = '심화' if '심화' in data['title'] else '기본'
+    code = 1 if level == '심화' else 3
+    paper, key = [source / f'ps5-{post}-{i}.pdf' for i in range(2)]
+    for path, meta in zip((paper, key), data['files']):
+        if path.stat().st_size != meta['fileSize']:
+            raise ValueError(path)
+    with fitz.open(key) as pdf:
+        text = pdf[0].get_text().translate(DIGITS)
+    cells = ['1'] + text.split('배점\n1\n', 1)[1].splitlines()
+    rows = sorted((int(cells[i]), cells[i+1], cells[i+2]) for i in range(0, 150, 3))
+    lookup = source / f'ps5-a{round_no}-{code}'
+    official = json.loads(lookup.read_text())
+    if (official['odrNo'], official['examKndNm'], len(official['items'])) != (str(round_no), level, 50):
+        raise ValueError(post)
+    answers = points = ''
+    for i, ((num, answer, score), item) in enumerate(zip(rows, official['items']), 1):
+        if num != i or item['qitemNo'] != i or item['score'] != score or score not in ('1', '2', '3'):
+            raise ValueError((post, i, item))
+        if (round_no, code, i, answer) == (63, 1, 42, '없음'):
+            notice = json.loads((source / 'ps5-n4716').read_text())
+            if '전원정답처리' not in re.sub(r'<[^>]+>|\s', '', notice['contentHtml']):
+                raise ValueError(4716)
+            answer = '*'
+        elif item['answer'] != answer or answer not in list('12345' if code == 1 else '1234'):
+            raise ValueError((post, i, answer, item))
+        answers += answer
+        points += score
+    if sum(map(int, points)) != 100:
+        raise ValueError(post)
+    extra = {}
+    for path in sorted(source.glob('ps5-n4???')):
+        notice = json.loads(path.read_text())
+        if notice['title'].startswith(f'제{round_no}회 '):
+            extra.update(answerPublished=notice['writtenDate'],
+                         reviewUrl=f"{HOST}/web/notice/list/{notice['pstUnqNo']}")
+    return dict(exam=f'{data["writtenDate"][:4]}년 제{round_no}회 한국사능력검정시험',
+                agency='국사편찬위원회', examDate=data['writtenDate'], booklet=None,
+                paperUrl=f'{HOST}/web/qbank/res/{post}', keyUrl=f'{HOST}/web/qbank/answer',
+                paperSha256=digest(paper), answerSha256=digest(key),
+                lookupUrl=f'{HOST}/api/site/exam/answers?odrId={round_no}&examKndCd={code}',
+                subjects={level: answers}, points=points, choices=5 if code == 1 else 4, **extra)
+
+
+def build(source):
+    sheets = []
+    for year, pairs in POLICE.items():
+        for i, pair in enumerate(pairs):
+            sheets.append(police(source, year, 2-i, *pair))
+        for file in sorted(source.glob('ps5-d52??'), reverse=True):
+            if json.loads(file.read_text())['writtenDate'].startswith(str(year)):
+                sheets.append(history(source, file))
+    if len(sheets) != 40:
+        raise ValueError('missing papers')
+    return sheets
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, default=ROOT/'data/originals/exam-sheets')
+    parser.add_argument('--write', action='store_true')
+    args = parser.parse_args()
+    result = json.dumps(build(args.source), ensure_ascii=False, indent=2) + '\n'
+    if args.write:
+        TARGET.write_text(result)
+    elif TARGET.read_text() != result:
+        raise SystemExit('answer sheet mismatch')
+    print('40 official papers verified')

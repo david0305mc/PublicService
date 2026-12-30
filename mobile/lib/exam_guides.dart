@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 part 'driving_practice.dart';
+part 'paper_sheet.dart';
+part 'paper_catalog.dart';
 
 typedef ExamGuideData = Map<String, dynamic>;
 
@@ -35,6 +37,9 @@ Future<List<ExamGuideData>> loadExamGuides() async {
     for (var i = 0; i < paths.length; i++)
       paths[i].split('/').last.replaceFirst('.json', ''): guides[i],
   };
+  for (final entry in byId.entries) {
+    entry.value['guideId'] = entry.key;
+  }
   for (final guide in guides) {
     final shared = guide['shared'] as ExamGuideData?;
     if (shared == null) continue;
@@ -88,10 +93,21 @@ class _ExamGuidesState extends State<ExamGuides> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
               const Text(
-                '공식 문제지를 펼치고 번호를 선택하면 정답과 선지별 풀이를 확인할 수 있어요. 해설집은 채점이나 학습 기록에 포함되지 않습니다.',
+                '공식 문제지를 펼치고 번호를 선택하면 정답과 선지별 풀이를 확인할 수 있어요. 답안지가 있는 과목은 직접 채점할 수 있어요. 결과는 학습 기록에 저장되지 않습니다.',
                 style: TextStyle(height: 1.6),
               ),
               const SizedBox(height: 16),
+              FilledButton.icon(
+                icon: const Icon(Icons.edit_note),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        PaperCatalog(papers: loadPaperCatalog(snapshot.data!)),
+                  ),
+                ),
+                label: const Text('경찰·소방·한능검 답안지'),
+              ),
               for (final guide in snapshot.data!)
                 Card(
                   child: ListTile(
@@ -190,6 +206,8 @@ class _GuidePage extends StatelessWidget {
                           _SourceLink(link['label'], link['url']),
                       ],
                     ),
+                    if (paperIds.contains(guide['guideId']))
+                      PaperButtons(guide: guide),
                     const Text('공:부 자체 해설 · 시험일 기준 · 전문 감수 전'),
                     for (final hold in guide['pending'])
                       ExpansionTile(

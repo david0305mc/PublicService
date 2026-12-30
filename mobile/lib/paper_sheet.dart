@@ -1,0 +1,275 @@
+part of 'exam_guides.dart';
+
+// Only enable sheets whose final keys have been checked against the originals.
+const paperIds = {
+  'police2const',
+  'police2criminal',
+  'police2science',
+  'firetheory',
+  'firelaw',
+  'fireadmin',
+  'emergency',
+  'hann79',
+  'hannbasic79',
+  'hann78',
+  'hann77',
+  'hannbasic77',
+};
+
+class PaperButtons extends StatelessWidget {
+  const PaperButtons({super.key, required this.guide});
+  final ExamGuideData guide;
+
+  @override
+  Widget build(BuildContext context) {
+    final dual = guide['publicNumbers'] != null;
+    return Wrap(
+      spacing: 8,
+      children: [
+        for (final public in [if (dual) true, false])
+          FilledButton.icon(
+            icon: const Icon(Icons.edit_note),
+            label: Text(dual ? (public ? '공채 답안지' : '경채 답안지') : '답안지 작성'),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => PaperSheet(guide: guide, public: public),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class PaperSheet extends StatefulWidget {
+  const PaperSheet({super.key, required this.guide, this.public = false});
+  final ExamGuideData guide;
+  final bool public;
+  @override
+  State<PaperSheet> createState() => _PaperSheetState();
+}
+
+class _PaperSheetState extends State<PaperSheet> {
+  ExamGuideData get guide => widget.guide;
+  late final items = (guide['items'] as List).cast<ExamGuideData>();
+  late final byNumber = {for (final q in items) q['number'] as int: q};
+  late final numbers = widget.public
+      ? (guide['publicNumbers'] as List).cast<int>()
+      : byNumber.keys.toList();
+  final answers = <int, int>{};
+  final scroll = ScrollController();
+  bool submitted = false;
+  bool mistakes = false;
+  bool get history => guide['agency'] == '국사편찬위원회';
+  int weight(int n) => history
+      ? byNumber[n]!['points'] as int? ??
+            int.parse(
+              RegExp(r'([123])점$').firstMatch(
+                (byNumber[n]!['summary'] as String).split('\n').first,
+              )![1]!,
+            )
+      : 1;
+  bool correct(int n) =>
+      byNumber[n]!['answer'] == '*' || answers[n] == byNumber[n]!['answer'];
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> submit() async {
+    final skipped = numbers
+        .where((n) => !answers.containsKey(n) && byNumber[n]!['answer'] != '*')
+        .length;
+    if (skipped > 0 &&
+        await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text('미응답 $skipped문항'),
+                content: const Text('빈칸은 오답으로 처리합니다. 채점할까요?'),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('계속 풀기'),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('제출'),
+                  ),
+                ],
+              ),
+            ) !=
+            true) {
+      return;
+    }
+    if (!mounted) return;
+    scroll.jumpTo(0);
+    setState(() => submitted = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = mistakes
+        ? numbers.where((n) => !correct(n)).toList()
+        : numbers;
+    final right = numbers.where(correct);
+    final score = history
+        ? ' · ${right.map(weight).fold<int>(0, (a, b) => a + b)}점'
+        : '';
+    final track = guide['publicNumbers'] == null
+        ? ''
+        : (widget.public ? '공채 ' : '경채 ');
+    return Scaffold(
+      appBar: AppBar(title: Text("$track${guide['subject']} 답안지")),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                submitted
+                    ? '정답 ${right.length}/${numbers.length}$score'
+                    : '응답 ${answers.length}/${numbers.length}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                controller: scroll,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                itemCount: visible.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(guide['exam']),
+                        if (guide['paperUrl'] != null)
+                          Wrap(
+                            children: [
+                              _SourceLink('공식 문제지', guide['paperUrl']),
+                              _SourceLink('정답 공고', guide['keyUrl']),
+                              if (guide['reviewUrl'] != null)
+                                _SourceLink('이의 심사 결과', guide['reviewUrl']),
+                            ],
+                          ),
+                        if (guide['autoCredit'] == true)
+                          const Text('42번은 문항 오류로 전원 정답 처리합니다.'),
+                        const Text(
+                          '공식 문제지의 번호에 맞춰 답을 선택하세요. 화면을 닫으면 답안이 사라집니다.',
+                        ),
+                        if ((guide['pending'] as List).isNotEmpty)
+                          Text(
+                            "검토 중인 ${(guide['pending'] as List).map((q) => q['number']).join('·')}번은 채점에서 제외합니다.",
+                          ),
+                        if (visible.isEmpty) const Text('모두 맞혔습니다.'),
+                      ],
+                    );
+                  }
+                  final n = visible[index - 1];
+                  final q = byNumber[n]!;
+                  final label =
+                      "${widget.public ? numbers.indexOf(n) + 1 : n}번";
+                  final notes = q['notes'] as List?;
+                  if (q['answer'] == '*') {
+                    return ListTile(title: Text('$label · 전원 정답'));
+                  }
+                  if (submitted && notes == null) {
+                    return ListTile(
+                      title: Text("$label · ${correct(n) ? '정답' : '오답'}"),
+                      subtitle: Text(
+                        "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}",
+                      ),
+                    );
+                  }
+                  if (submitted && notes != null) {
+                    return ExpansionTile(
+                      key: ValueKey(n),
+                      title: Text("$label · ${correct(n) ? '정답' : '오답'}"),
+                      subtitle: Text(
+                        "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}",
+                      ),
+                      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(q['topic']),
+                        Text(q['summary']),
+                        for (final (i, note) in notes.indexed)
+                          Text('${i + 1}. $note'),
+                        for (final id in q['sources'])
+                          _SourceLink(
+                            guide['sources'][id]['label'],
+                            guide['sources'][id]['url'],
+                          ),
+                      ],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      SizedBox(width: 48, child: Text(label)),
+                      Expanded(
+                        child: Wrap(
+                          spacing: 4,
+                          children: [
+                            for (
+                              var i = 1;
+                              i <= (notes?.length ?? guide['choices'] as int);
+                              i++
+                            )
+                              ChoiceChip(
+                                key: ValueKey('answer-$n-$i'),
+                                label: Text('$i'),
+                                showCheckmark: false,
+                                selected: answers[n] == i,
+                                onSelected: (selected) => setState(() {
+                                  if (selected) {
+                                    answers[n] = i;
+                                  } else {
+                                    answers.remove(n);
+                                  }
+                                }),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+            if (!submitted)
+              FilledButton(
+                onPressed: answers.isEmpty ? null : submit,
+                child: const Text('채점하기'),
+              )
+            else
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      scroll.jumpTo(0);
+                      setState(() => mistakes = !mistakes);
+                    },
+                    child: Text(mistakes ? '전체 보기' : '오답만 보기'),
+                  ),
+                  FilledButton(
+                    onPressed: () {
+                      scroll.jumpTo(0);
+                      setState(() {
+                        submitted = false;
+                        mistakes = false;
+                        answers.clear();
+                      });
+                    },
+                    child: const Text('다시 풀기'),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

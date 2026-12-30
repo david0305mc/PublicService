@@ -1,0 +1,139 @@
+part of 'exam_guides.dart';
+
+Future<List<ExamGuideData>> loadPaperCatalog([
+  List<ExamGuideData>? loaded,
+]) async {
+  final guides = (loaded ?? await loadExamGuides())
+      .where((g) => paperIds.contains(g['guideId']))
+      .toList();
+  final past = jsonDecode(
+    await rootBundle.loadString('content/past-sheets.json'),
+  ) as List;
+  for (final sheet in past) {
+    for (final entry in (sheet['subjects'] as ExamGuideData).entries) {
+      final answers = entry.value as String;
+      final points = sheet['points'] as String?;
+      guides.add({
+        ...sheet as ExamGuideData,
+        'subject': entry.key,
+        'autoCredit': answers.contains('*'),
+        'pending': [
+          for (final (i, a) in answers.split('').indexed)
+            if (a == '-') {'number': i + 1},
+        ],
+        'items': [
+          for (final (i, a) in answers.split('').indexed)
+            if (a != '-')
+              <String, dynamic>{
+                'number': i + 1,
+                'answer': a == '*' ? '*' : int.parse(a),
+                if (points != null) 'points': int.parse(points[i]),
+              },
+        ],
+      });
+    }
+  }
+  return guides;
+}
+
+class PaperCatalog extends StatefulWidget {
+  const PaperCatalog({super.key, required this.papers});
+  final Future<List<ExamGuideData>> papers;
+  @override
+  State<PaperCatalog> createState() => _PaperCatalogState();
+}
+
+class _PaperCatalogState extends State<PaperCatalog> {
+  String agency = '경찰청';
+  String year = '2026';
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('공식 문제지 답안지')),
+    body: SafeArea(
+      child: FutureBuilder<List<ExamGuideData>>(
+        future: widget.papers,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('답안지를 불러올 수 없습니다.'));
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final all = snapshot.data!.where((g) => g['agency'] == agency);
+          final years = all
+              .map((g) => (g['examDate'] as String).substring(0, 4))
+              .toSet();
+          final shown = all.where((g) => g['examDate'].startsWith(year));
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Text(
+                '공식 사이트에서 문제지를 열어 두고 답을 입력하세요. 채점 결과는 학습 기록에 저장되지 않습니다.',
+              ),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final a in const {
+                    '경찰청': '경찰',
+                    '소방청': '소방',
+                    '국사편찬위원회': '한능검',
+                  }.entries)
+                    ChoiceChip(
+                      label: Text(a.value),
+                      selected: agency == a.key,
+                      onSelected: (_) => setState(() {
+                        agency = a.key;
+                        if (agency == '소방청') year = '2026';
+                      }),
+                    ),
+                ],
+              ),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final y in years)
+                    ChoiceChip(
+                      label: Text(y),
+                      selected: y == year,
+                      onSelected: (_) => setState(() => year = y),
+                    ),
+                ],
+              ),
+              if (agency == '경찰청' && year == '2026')
+                const Text('1차는 최종정답 확인 중입니다.'),
+              if (agency == '경찰청' && year == '2022')
+                const Text('2차 경찰학 31번은 공식 답안에 정답 없음으로 표시돼 채점에서 제외합니다.'),
+              if (agency == '국사편찬위원회' && year == '2026')
+                const Text('80·81회 심화는 기출문제에서 풀 수 있습니다.'),
+              for (final guide in shown)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(guide['exam']),
+                        Text(
+                          "${guide['subject']} · ${guide['items'].length}문항",
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          "${guide['examDate']} 시행 · ${guide['guideId'] == null ? '채점 전용' : '채점 및 해설'}",
+                        ),
+                        if (guide['guideId'] != null)
+                          _SourceLink('공식 문제지', guide['links'][0]['url'])
+                        else
+                          _SourceLink('공식 문제지', guide['paperUrl']),
+                        PaperButtons(guide: guide),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    ),
+  );
+}
