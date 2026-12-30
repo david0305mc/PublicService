@@ -33,14 +33,12 @@ void main() {
       }
     }
   });
-  test('all 2023 to 2025 history sheets include paginated explanations', () {
-    final year = sheets.where(
-      (g) =>
-          ['2023', '2024', '2025'].contains(g['examDate'].substring(0, 4)) &&
-          g['agency'] == '국사편찬위원회',
+  test('all 2022 to 2025 history sheets include paginated explanations', () {
+    final history = sheets.where(
+      (g) => g['paperUrl'] != null && g['agency'] == '국사편찬위원회',
     );
-    expect(year.length, 22);
-    for (final sheet in year) {
+    expect(history.length, 32);
+    for (final sheet in history) {
       expect(sheet['hasSolutions'], isTrue);
       for (final q in sheet['items']) {
         expect(q['summary'], startsWith('문제지 '));

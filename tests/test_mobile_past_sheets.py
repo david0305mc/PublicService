@@ -31,7 +31,9 @@ class PastSheets(unittest.TestCase):
 
     def test_notes(self):
         paths = list((CONTENT / 'paper-notes').glob('*.json'))
-        self.assertTrue(paths)
+        self.assertEqual({p.stem for p in paths}, {
+            s['paperUrl'].rsplit('/', 1)[1] for s in self.sheets if 'points' in s
+        })
         for path in paths:
             doc = json.loads(path.read_text())
             sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
@@ -43,6 +45,8 @@ class PastSheets(unittest.TestCase):
             self.assertEqual(len(set(r['summary'] for r in rows)), len(rows))
             self.assertEqual([r['number'] for r in rows], list(range(1, len(rows)+1)))
             self.assertEqual(sorted(set(r['page'] for r in rows)), list(range(1, 13)))
+            pages = [r['page'] for r in rows]
+            self.assertEqual(pages, sorted(pages), path.name)
             for row in rows:
                 self.assertTrue(row['topic'])
                 self.assertGreater(len(row['summary']), 35)
