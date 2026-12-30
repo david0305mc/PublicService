@@ -22,25 +22,47 @@ def api(path):
     return json.loads(gh('api', f'repos/{REPOSITORY}/{path}'))
 
 
-def find_release(tag):
+def releases():
     # A draft may not have a Git tag yet; the by-tag endpoint can return 404.
     # The authenticated list includes both drafts and published releases.
     for page in range(1, 101):
         rows = api(f'releases?per_page=100&page={page}')
-        match = next((row for row in rows if row['tag_name'] == tag), None)
-        if match:
-            return match
+        yield from rows
         if len(rows) < 100:
-            return None
+            return
     raise RuntimeError('Release list is too large to safely resolve the target.')
 
 
-def validate_report(report, run, folder):
-    if (run.get('conclusion') != 'success' or run.get('event') != 'workflow_dispatch'
+def find_release(tag):
+    return next((row for row in releases() if row['tag_name'] == tag), None)
+
+
+def validate_run(run):
+    if (run.get('status') != 'completed' or run.get('conclusion') != 'success'
+            or run.get('event') != 'workflow_dispatch'
             or run.get('head_branch') != 'main' or run.get('path') != '.github/workflows/mobile.yml'
             or run.get('repository', {}).get('full_name') != REPOSITORY
             or run.get('head_repository', {}).get('full_name') != REPOSITORY):
         raise ValueError('Choose a successful manual APK build from this repository main branch.')
+    if type(run.get('run_number')) is not int or run['run_number'] < 1:
+        raise ValueError('Invalid source APK build number.')
+
+
+def newer_public_release(report, run):
+    # Completion events and reruns can arrive out of order. Never downgrade the
+    # permanent /releases/latest APK link, including when versions are equal.
+    for release in releases():
+        if release.get('draft') or release.get('prerelease'):
+            continue
+        tag = re.fullmatch(r'android-v[0-9]+\.[0-9]+\.[0-9]+-([0-9]+)-build([0-9]+)',
+                           release.get('tag_name', ''))
+        if tag and (int(tag[1]) > report['versionCode'] or int(tag[2]) > run['run_number']):
+            return release['tag_name']
+    return None
+
+
+def validate_report(report, run, folder):
+    validate_run(run)
     if (report.get('commit') != run['head_sha']
             or str(report.get('workflowRunId')) != str(run['id'])
             or report.get('certificateSha256') != CERTIFICATE):
@@ -80,8 +102,7 @@ def main():
         raise ValueError('Build run ID must contain digits only.')
     run = api(f'actions/runs/{run_id}')
     # Validate origin before downloading any artifact.
-    if run.get('conclusion') != 'success' or run.get('path') != '.github/workflows/mobile.yml':
-        raise ValueError('APK build is not a successful Android APK workflow.')
+    validate_run(run)
     with tempfile.TemporaryDirectory(prefix='publish-apk-') as temporary:
         folder = Path(temporary)
         artifact = f"smart-gichul-android-{run['run_number']}"
@@ -91,6 +112,15 @@ def main():
         if set(p.name for p in folder.iterdir()) != {apk.name, 'verification.json', 'SHA256SUMS.txt'}:
             raise ValueError('Unexpected files in APK artifact.')
         verify_android(apk, report)
+        newer = newer_public_release(report, run)
+        if newer:
+            message = f'Skipped older APK build; newer public release exists: {newer}'
+            print(message)
+            summary = os.environ.get('GITHUB_STEP_SUMMARY')
+            if summary:
+                with open(summary, 'a') as stream:
+                    stream.write(f'## APK publication skipped\n\n{message}\n')
+            return
         tag = f"android-v{report['version']}-{report['versionCode']}-build{run['run_number']}"
         base = f'https://github.com/{REPOSITORY}/releases/download/{tag}'
         release = dict(schemaVersion=1, name='스마트 기출', version=report['version'],
@@ -135,6 +165,8 @@ def main():
                 gh('release', 'upload', tag, str(path), '--repo', REPOSITORY)
         if current['draft']:
             gh('release', 'edit', tag, '--repo', REPOSITORY, '--draft=false', '--latest')
+        else:
+            gh('release', 'edit', tag, '--repo', REPOSITORY, '--latest')
         summary = os.environ.get('GITHUB_STEP_SUMMARY')
         if summary:
             with open(summary, 'a') as stream:
