@@ -620,7 +620,7 @@ def table(xml, accounting=False, algorithms=False):
     if algorithms and len(scripts) == 1:
         assert scripts[0].startswith('f(n)=7n')
         return dict(type='text', text=equation(scripts[0]))
-    if scripts and scripts != list('ABCDF'):
+    if scripts and scripts != list('ABCDF') and '단열 베어링' not in xml:
         labels = [inline_text(t) for t in root.iterfind('.//{*}t') if inline_text(t).strip()]
         assert len(scripts) == 7 and len(labels) == 5
         lines = [equation(v) + label for v, label in zip(scripts, labels)]
@@ -641,6 +641,13 @@ def table(xml, accounting=False, algorithms=False):
         assert any(''.join(run.itertext()) == '0' and run.get('charPrIDRef') == '22'
                    for run in root.iterfind('.//{*}run'))
         return dict(type='text', text=rows[0][0].replace('b0', 'b₀'))
+    if rows[0] == ['베어링 형식', '단열 베어링']:
+        assert ''.join(rows[1][0].split()) == '앵귤러볼베어링'
+        assert [''.join(t.split()) for t in scripts] == ['{F_{a}}over{F_{r}}LEQe', '{F_{a}}over{F_{r}}>e', 'e']
+        assert rows[2] == ['접촉각', 'X', 'Y', 'X', 'Y'] and len(rows) == 5
+        assert all(len(r) == 6 for r in rows[3:])
+        return dict(type='table', caption='베어링 형식 · 단열 베어링 · 앵귤러볼 베어링',
+                    rows=[['접촉각', 'X (Fa/Fr ≤ e)', 'Y (Fa/Fr ≤ e)', 'X (Fa/Fr > e)', 'Y (Fa/Fr > e)', 'e'], *rows[3:]])
     if rows[0] == ['INPUT', '', 'OUTPUT']:
         assert rows[1] == ['A', '', 'B', '→', 'AND', '', 'OR', '', 'XOR']
         assert [r[:2] for r in rows[2:]] == [['0', '0'], ['0', '1'], ['1', '0'], ['1', '1']]
@@ -1270,6 +1277,9 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     continue
                 # Separate the rate constant and time in the first-order decay exponent.
                 display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                if script == 'rmmm':
+                    line.append(dict(type='text', text='mm', sourceScript=script))
+                    continue
                 if image.get('electrical_2025'):
                     # The HWP choices for 6 omit a closing group in 5√3.
                     display = display.replace('5{sqrt3', '5 sqrt {3}').replace('ft', 'f t')
@@ -1572,6 +1582,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if local_industrial:
             paths['alt'] = {11: '폴리프로필렌의 두 입체 구조', 19: '바이오에탄올 공정의 네 단계',
                             20: 'E2 반응의 반응물과 시약'}.get(n)
+        if folder == 'images/local/2025/design/':
+            paths['alt'] = {9: '편심하중을 받는 네 리벳의 배치', 12: '입력축과 출력축 사이의 기어 배열'}.get(n)
         if folder == 'images/local/2025/structure/':
             paths['alt'] = {3: '강절점으로 연결된 골조', 5: '절점 C에 집중하중을 받는 트러스',
                             11: '철근 두 단의 위치와 단면 치수', 12: '등변분포하중을 받는 캔틸레버보',

@@ -37,7 +37,7 @@ def convert(script):
             continue
         if word.lower() in ('over','sqrt','under','nroot','bold'):
             tokens.append(word.lower())
-        elif word in SYMBOLS or word in ('max', 'min', 'ck', 'cu', 'xy', 'cr', 'ch', 'nv', 'st', 'pu', 'py', 'yt', 'hb', 'px', 'pj', 'db', 'cm', 'sin', 'cos', 'tan', 'log'):
+        elif word in SYMBOLS or word in ('max', 'min', 'ck', 'cu', 'xy', 'cr', 'ch', 'nv', 'st', 'pu', 'py', 'yt', 'hb', 'px', 'pj', 'db', 'cm', 'sin', 'cos', 'tan', 'cot', 'log'):
             tokens.append(word)
         elif re.fullmatch('[A-Za-z]+', word):
             if len(word) > 1 and any(c.islower() for c in word):

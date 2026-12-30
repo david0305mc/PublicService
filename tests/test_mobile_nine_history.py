@@ -381,6 +381,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('SN1', rows[16]['prompt'])
         self.assertEqual([len(rows[i-1]['media']) for i in (11, 17, 19, 20)], [1, 4, 1, 5])
 
+    def test_local_design_coefficients(self):
+        rows = read('mobile/content/nine-history/local-2025-design.json')['questions']
+        table, = [t for line in rows[14]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual(table['rows'][-1][1:], ['1', '0', '0.41', '0.87', '0.68'])
+        self.assertIn('≤', table['rows'][0][2])
+        self.assertIn('>', table['rows'][0][3])
+        self.assertIn('cot', rows[18]['options'][3])
+        self.assertIn('mm', rows[12]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

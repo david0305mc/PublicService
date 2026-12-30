@@ -280,6 +280,25 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 bearing coefficients and chain speed at phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['15', '19']) {
+      final q = bank.byId['official-2025-local-design-$number']!;
+      expect(q.body, contains(number == '15' ? '0.68' : 'cot'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 process memory blank at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -375,6 +394,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('local-design-09', 1),
+    ('local-design-12', 1),
     ('local-industrialchemistry-17', 4),
     ('local-industrialchemistry-11', 1),
     ('local-industrialchemistry-19', 1),
