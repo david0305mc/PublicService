@@ -686,6 +686,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('『일본서기』', rows[13]['options'][1])
         self.assertIn('『궁궐지』', rows[17]['prompt'])
 
+    def test_2024_landscape_pruning(self):
+        rows = read('mobile/content/nine-history/national-2024-landscape.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']], [11])
+        self.assertIn('가지의 아래에 A', rows[10]['media'][0]['alt'])
+        self.assertIn('㉡', rows[10]['options'][3])
+        self.assertIn('소은병', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

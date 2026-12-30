@@ -1915,6 +1915,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                             15: '왼쪽 외부 조인 기호'}.get(n)
         if folder == 'images/national/2024/systemsecurity/' and n == 5:
             paths['alt'] = '사용자 패스워드와 (가)를 합쳐 (나)에 입력한 뒤 암호화된 패스워드를 (다)에 저장하는 흐름'
+        if folder == 'images/national/2024/landscape/' and n == 11:
+            paths['alt'] = '오른쪽 위로 뻗은 가지의 아래에 A, 그보다 바깥쪽 위에 B가 있다. 줄기와 가지가 만나는 위쪽 선이 ㉠, 아래쪽의 부푼 부분이 ㉡이다.'
         if folder == 'images/national/2024/machines/':
             paths['alt'] = {12: '회전자 바깥에 자석 네 개를 붙인 Type 1과 철심 안에 자석 네 개를 넣은 Type 2. 두 그림 모두 위쪽 d축과 왼쪽 위 q축 표시',
                             13: '입력과 직렬인 L 뒤에 아래로 스위치 S, 오른쪽으로 다이오드 D가 연결되고 출력에는 C와 R이 병렬인 회로'}.get(n)
