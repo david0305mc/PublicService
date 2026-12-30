@@ -182,6 +182,25 @@ void main() {
     expect(restored.myPapers.map((p) => p.subject), contains('accountingprinciples'));
     expect(restored.myPapers.every((p) => p.source == 'national'), isTrue);
   });
+  testWidgets('2025 statistical tables and equations at phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final n in ['03', '07', '08', '11', '12', '16', '19', '20']) {
+      final q = bank.byId['official-2025-national-statisticsintro-$n']!;
+      expect(q.body, isNot(contains('LDOTS')));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 chemical cycle at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -296,6 +315,7 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-statisticsintro-02', 4),
     ('national-electrical-03', 1),
     ('national-electrical-04', 1),
     ('national-electrical-06', 1),

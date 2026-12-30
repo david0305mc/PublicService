@@ -1018,6 +1018,13 @@ def database_box(xml, image, styles):
 
 def statistics_equation(script):
     # Keep HWP scripts intact. The shared converter handles fractions, indices and powers.
+    if script.startswith('P`(X`` LEQ `x)= {cases'):
+        assert script == ('P`(X`` LEQ `x)= {cases{0,~~~~~&x<0#{1} over {6} x,&0 LEQ x<2#'
+                          '{1} over {2} ,&2 LEQ x<4#{1} over {6} x,&4 LEQ x<6#1,&x GEQ 6}}')
+        return dict(type='text', sourceScript=script, text='P(X ≤ x) =\n  0,  x < 0\n  x/6,  0 ≤ x < 2'
+                    '\n  1/2,  2 ≤ x < 4\n  x/6,  4 ≤ x < 6\n  1,  x ≥ 6')
+    if script in ('{hat  beta  _{1}}', '{hat{beta  _{1}}} =2'):
+        return dict(type='text', sourceScript=script, text='β̂₁' + (' = 2' if '=' in script else ''))
     if script.startswith('P(N=k)= {cases'):
         assert script == 'P(N=k)= {cases{{c} over {k!(10-k)!} LEFT ( {1} over {2} RIGHT )  ^{10} ,~~k=0,1, CDOTS ,10##`0,~~그``외}}'
         return dict(type='text', sourceScript=script,
@@ -1036,7 +1043,10 @@ def statistics_equation(script):
                'chi': ('mi', 'χ'), 'Var': ('mi', 'Var'), 'Cov': ('mi', 'Cov'),
                '!=': ('mo', '≠'), '{bar{y}}': ('mi', 'ȳ'), '{hat{y}}': ('mi', 'ŷ')}
     atoms = {}
-    display = script
+    symbols.update({'{bar{x}}': ('mi', 'x̄'), '{bar{X`}}': ('mi', 'X̄'), 'ldots': ('mo', '…'), 'LDOTS': ('mo', '…')})
+    display = script.replace('sum_i=1^20', 'sum_{i=1}^{20}')
+    display = re.sub(r'bar *([xy])', lambda m: '{bar{' + m[1] + '}}', display)
+    display = display.replace('leq', 'LEQ').replace('geq', 'GEQ').replace('times', 'TIMES')
     for command, symbol in symbols.items():
         if command in display:
             alias = next(ch for ch in 'JQLRTUVWD' if ch not in display)
@@ -1070,6 +1080,11 @@ def statistics_box(xml):
                         pieces.append(inline_text(node))
                 row.append(''.join(pieces).strip())
             rows.append(row)
+        if normalize(rows[0][0]) == '신상품성별':
+            rows[0][0] = '성별 / 신상품'
+        if normalize(rows[0][0]) == 'XY':
+            assert rows[0][1:] == ['-1', '1'] and [r[0] for r in rows[1:]] == ['-1', '0', '1']
+            rows[0][0] = 'Y / X'
         if normalize(rows[0][0]) == '등급교수법':
             rows[0][0] = '교수법 / 등급'
         if normalize(rows[0][0]) == 'YX':
@@ -1469,6 +1484,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
+            if folder == 'images/national/2025/statisticsintro/':
+                label = ' 산점도'
             if paths['electronics_2025']:
                 label = ' 입출력 전달특성'
             if r['subjectId'] == 'database':

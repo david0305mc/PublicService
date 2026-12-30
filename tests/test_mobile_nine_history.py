@@ -312,6 +312,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('2πft+θ', rows[18]['prompt'])
         self.assertEqual(sum(len(q['media']) for q in rows), 14)
 
+    def test_statistics_distribution_and_regression(self):
+        rows = read('mobile/content/nine-history/national-2025-statisticsintro.json')['questions']
+        self.assertNotIn('LDOTS', ''.join(row['text'] for row in rows))
+        self.assertIn('Y / X', rows[6]['prompt'])
+        self.assertIn('1/2,  2 ≤ x < 4', rows[7]['prompt'])
+        self.assertIn('1,  x ≥ 6', rows[7]['prompt'])
+        self.assertIn('β̂₁ = 2', rows[10]['prompt'])
+        self.assertIn('∑_(i=1)^(20)', rows[11]['options'][3])
+        self.assertIn('X̄≥4.4', rows[18]['prompt'])
+        self.assertEqual(len(rows[1]['media']), 4)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
