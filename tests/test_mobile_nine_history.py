@@ -740,6 +740,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('검찰청법', rows[13]['prompt'])
         self.assertIn('면소판결', rows[19]['prompt'])
 
+    def test_2024_common_procedure_questions(self):
+        general = read('mobile/content/nine-history/national-2024-procedureintro.json')['questions']
+        procedure = read('mobile/content/nine-history/national-2024-procedure.json')['questions']
+        for a, b in zip(general[:13], procedure[:13]):
+            self.assertNotEqual(a['id'], b['id'])
+            self.assertNotEqual(a['sourceSha256'], b['sourceSha256'])
+            for k in ('content', 'answer', 'choiceNotes', 'explanation'):
+                self.assertEqual(a[k], b[k])
+        self.assertNotEqual(general[13]['prompt'], procedure[13]['prompt'])
+        self.assertIn('공소기각', general[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
