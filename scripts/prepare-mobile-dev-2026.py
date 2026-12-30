@@ -636,6 +636,11 @@ def table(xml, accounting=False, algorithms=False):
         value, count = re.subn(r'그중\s*은 프로세스', '그중 □은 프로세스', rows[0][0])
         assert count == 1
         return dict(type='text', text=value)
+    if rows[0][0].startswith('위험단면의 둘레길이 b0'):
+        assert len(rows) == len(rows[0]) == 1
+        assert any(''.join(run.itertext()) == '0' and run.get('charPrIDRef') == '22'
+                   for run in root.iterfind('.//{*}run'))
+        return dict(type='text', text=rows[0][0].replace('b0', 'b₀'))
     if rows[0] == ['INPUT', '', 'OUTPUT']:
         assert rows[1] == ['A', '', 'B', '→', 'AND', '', 'OR', '', 'XOR']
         assert [r[:2] for r in rows[2:]] == [['0', '0'], ['0', '1'], ['1', '0'], ['1', '1']]
@@ -1480,7 +1485,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=beam or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     pending = {p['number'] for p in r.get('pending', [])}
     included = [q for q in draft['questions'] if q['number'] not in pending]
@@ -1537,6 +1542,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {8: '등분포하중을 받는 내민보', 11: '절점 B와 C에 힘이 작용하는 트러스',
                             15: '보 단면과 변형률 분포', 17: '두 하중 조건의 캔틸레버보 처짐',
                             20: '단순보와 전단력도 및 휨모멘트도'}.get(n)
+        if folder == 'images/local/2025/structure/':
+            paths['alt'] = {3: '강절점으로 연결된 골조', 5: '절점 C에 집중하중을 받는 트러스',
+                            11: '철근 두 단의 위치와 단면 치수', 12: '등변분포하중을 받는 캔틸레버보',
+                            16: '철근 인장시험의 응력과 변형률', 19: '등분포하중을 받는 두 보'}.get(n)
         if folder == 'images/national/2025/network/':
             paths['alt'] = {8: '세 시스템의 LAN 주소', 9: 'IPv4 헤더의 필드 위치',
                             11: 'Go-Back-N 송수신 순서'}.get(n)

@@ -474,3 +474,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-systemsecurity.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [KISA ARIA](https://seed.kisa.or.kr/kisa/algorithm/EgovAriaInfo.do), [HTTP 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html), [TLS 하트비트](https://www.rfc-editor.org/rfc/rfc6520), [IMAP](https://www.rfc-editor.org/rfc/rfc9051)을 대조했다. 2·13번의 분리된 문항 번호, 19번 중첩 표의 빈칸을 확인했다. 2025년 국가직 51과목 1,020개 번호 전부 수록 및 최종정답 대조 완료.
 - 앱 mobile-da3ee0920c7c6999b326, 기존 12,188문항 원장 유지, 총 12,208문항. 9급 누적 7,309개. Python 54개, Node 44개, Flutter 114개, 이미지 3,734개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,251개 번호에 무효 문항 포함. 다음은 2025 지방직 B책형 건축구조 1번 가구식 구조. 2025년 미수록은 지방직 200개와 지역인재 60개.
+
+### 2025년 지방직 건축구조 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-structure.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 시험 공통 KDS 14·41 조건과 [강구조 부재 설계기준](https://viewer.kds-hub.com/doc/KDS%2014%2031%2010), [강종별 조성](https://kcsc.sjxtech.kr/doc/EXCS/143100), [정착 및 이음 기준](https://kcsc.sjxtech.kr/doc/KDS/142052)을 대조했다. 그림 6장, 부정정 차수 7과 고정단 모멘트 360 kN·m, 13번 둘레길이와 19번 처짐비의 아래첨자를 확인했다.
+- 앱 mobile-3f4314210a30c1dd6553, 기존 12,208문항 원장 유지, 총 12,228문항. 9급 누적 7,329개. Python 55개, Node 44개, Flutter 120개, 이미지 3,740개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,231개 번호에 무효 문항 포함. 다음은 2025 지방직 공업화학 1번 염기성 비료.

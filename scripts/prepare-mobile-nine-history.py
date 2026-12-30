@@ -56,6 +56,13 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2025, 'structure'): [
+            ('BinData/image2.tif', 'e8020dc42aa01a9ac8ba4a0b1bf6cb04e776e4212f08cd699cd04d1fab942247', 3, 'prompt'),
+            ('BinData/image3.tif', 'b158142b5b69ba102da7fbdf647e9a7c856787cce793f045f5f83ff7acd31e01', 5, 'prompt'),
+            ('BinData/image4.tif', 'ea829c8872c54699fd0c0597b3123d9ce79e24540dd4a034a9274f47ea9e46dc', 11, 'prompt'),
+            ('BinData/image5.tif', 'fbcc85c83318a5f2d5892dd455ceac92129426889cd3dfee2b6c38f94c4d37ec', 12, 'prompt'),
+            ('BinData/image6.tif', '4f1a4eb9dadc872c5b6ad86c1a9506c34405ea37fbd3b525afdec8a55910ee58', 16, 'prompt'),
+            ('BinData/image7.tif', 'ba663c6c4ce11f6422d49abfb27c053d270ca636ddbc05f97024fbb5aaddb99a', 19, 'prompt')],
         ('national', 2025, 'network'): [
             ('BinData/image2.tif', 'd7927f37d12b5401cb92e25e26e0658b35b627e561704f37d37e763f6470c068', 8, 'prompt'),
             ('BinData/image3.tif', '754f6a352d39093e3166d254d4bd21a3394427a648468140cf3d0366b790c350', 9, 'prompt'),
@@ -218,7 +225,7 @@ def build(r, *, check=True):
         if subject == 'tax':
             instructions = ('○본 과목 풀이 시 세부담 최소화를 가정하며, 주어진 자료 이외의 다른 사항은 고려하지 않음'
                             '○' + instructions)
-    elif (exam, year, subject) == ('national', 2025, 'structure'):
+    elif year == 2025 and subject == 'structure':
         instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
                         '건축구조기준: KDS 41 00 00)에 부합하도록 출제함')
     if instructions:

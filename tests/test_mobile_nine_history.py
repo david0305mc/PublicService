@@ -366,6 +366,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertTrue(rows[12]['text'].startswith('TLS'))
         self.assertIn('그중 □은 프로세스', rows[18]['text'])
 
+    def test_local_structure_subscripts(self):
+        rows = read('mobile/content/nine-history/local-2025-structure.json')['questions']
+        self.assertTrue(all('KDS 14 00 00' in q['paperInstructions'] for q in rows))
+        self.assertEqual([q['number'] for q in rows if q['media']], [3, 5, 11, 12, 16, 19])
+        self.assertIn('b₀', rows[12]['prompt'])
+        self.assertEqual([t['text'].strip() for line in rows[18]['content']['prompt']
+                          for t in line if t.get('sub')], ['A', 'B'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
