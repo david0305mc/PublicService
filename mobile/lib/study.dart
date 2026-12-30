@@ -11,6 +11,7 @@ import 'study_merge.dart';
 export 'study_state.dart';
 export 'study_merge.dart';
 part 'study_library.dart';
+part 'study_points.dart';
 part 'study_mock.dart';
 
 String dayKey(DateTime date) =>
