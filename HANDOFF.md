@@ -444,3 +444,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-statisticsintro.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [Penn State 단순회귀](https://online.stat.psu.edu/stat501/Lesson01)와 [분할표 검정](https://online.stat.psu.edu/stat200/Lesson11)을 대조했다. 산점도 4장과 결합확률표의 행 Y·열 X, 8번 구간별 누적분포 및 12번 합의 범위, 회귀 잔차제곱합 240, 시청 52가구·유의확률 0.0228 및 20번 유의확률 최대 지점 200명을 확인했다.
 - 앱 mobile-21f9df58072d27aaff02, 기존 12,088문항 원장 유지, 총 12,108문항. 9급 누적 7,209개. Python 49개, Node 44개, Flutter 90개, 이미지 3,689개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,351개 번호에 무효 문항 포함. 다음은 2025 국가직 화학 1번 다원자 음이온.
+
+### 2025년 국가직 화학 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-chemistry.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [화학 명명법](https://chem.libretexts.org/Bookshelves/General_Chemistry/General_Chemistry_Supplement_%28Eames%29/Chemistry_Basics/Nomenclature)과 양자수·결합 구조·반응 속도법칙을 대조했다. 중첩 표에서 찾은 11장 포함 그림 18장, 니켈 환원 19,300초와 20번 최종정답의 p＝mv 근사를 확인했다. 알고리즘부터 이 과목까지 9과목 180문항과 선지 해설 720개, 그림 71장을 앱과 대조했고 시작 시점의 11,948개 기존 원장도 그대로다.
+- 앱 mobile-936182d66292dc2fbf60, 기존 12,108문항 원장 유지, 총 12,128문항. 9급 누적 7,229개. Python 50개, Node 44개, Flutter 98개, 이미지 3,707개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,331개 번호에 무효 문항 포함. 다음은 2025 국가직 건축구조 1번 건축구조 용어. 20번 그림 안에 선택지 번호가 인쇄돼 있어 본문 그림 5개와 번호 선택지로 처리 필요. 2025년 미수록은 국가직 80개·지방직 200개·지역인재 60개.

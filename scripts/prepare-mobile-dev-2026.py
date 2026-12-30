@@ -839,6 +839,67 @@ def chemistry_text(script):
     return formula
 
 
+def chemistry_2025(script):
+    key = ''.join(script.replace('`', '').split())
+    formulas = {
+        'rmSO_4{}^2-': 'SO₄²⁻', 'rmNO_{3}^-': 'NO₃⁻', 'rmClO_{4}^-': 'ClO₄⁻',
+        'rmPO_{4}^3-': 'PO₄³⁻', 'rmCO_2': 'CO₂', 'rmO_3': 'O₃', 'rmXeF_2': 'XeF₂',
+        'rmNO_2': 'NO₂', 'm_{s}': 'mₛ', 'rmNi^2+': 'Ni²⁺', 'TRIANGLEH': 'ΔH',
+        'K_{c}': 'Kc', 'rmHNO_{2}(itaq)': 'HNO₂(aq)', 'rmH_{2}O(itl)': 'H₂O(l)',
+        'rmH_{3}O^{+}(itaq)': 'H₃O⁺(aq)', 'rmNO_{2}^{-}(itaq)': 'NO₂⁻(aq)',
+        'k[rmNO]^{2}[H_{2}]': 'k[NO]²[H₂]', 'k[rmNO_{2}]^{2}': 'k[NO₂]²',
+        'rmN_{2}O_{2}(itg)+rmH_{2}(itg)REL->{k_{2}}{}rmN_{2}O(itg)+rmH_{2}O(itg)':
+            'N₂O₂(g) ＋ H₂(g) ─(k₂)→ N₂O(g) ＋ H₂O(g)',
+        'rmN_{2}O_{}(itg)+rmH_{2}(itg)REL->{k_{3}}{}rmN_{2}(itg)+rmH_{2}O(itg)':
+            'N₂O(g) ＋ H₂(g) ─(k₃)→ N₂(g) ＋ H₂O(g)',
+    }
+    if key in formulas:
+        return formulas[key]
+    return chemistry_text(script.removeprefix('rm'))
+
+
+def chemistry_2025_box(xml, image):
+    root = ET.fromstring(xml)
+    if root.get('rowCnt') == '5':
+        rows = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
+                for tr in root.findall('./{*}tr')]
+        assert all(len(row) == 6 and not row[-1] for row in rows)
+        assert all('under' in v for v in rows[0][1:5])
+        assert [row[4] for row in rows[1:]] == ['0', '＋12', '－12', '＋12']
+        nested = root.findall('.//{*}tbl')
+        assert len(nested) == 3 and all([''.join(c.itertext()) for c in t.findall('./{*}tr/{*}tc')]
+                                         == ['1', '2'] for t in nested)
+        return [dict(type='table', caption='양자수', rows=[['구분', 'n', 'l', 'mₗ', 'mₛ'],
+                *[row[:4] + [row[4].replace('12', '1/2')] for row in rows[1:]]])]
+    if root.get('rowCnt') == '4':
+        rows = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
+                for tr in root.findall('./{*}tr')]
+        assert rows[0][0] == '실험' and all(len(row) == 4 for row in rows)
+        return [dict(type='table', caption='초기 농도와 반응속도', rows=rows)]
+    assert root.get('rowCnt') == '1'
+    parts = []
+    for p in root.findall('./{*}tr/{*}tc/{*}subList/{*}p'):
+        for node in p.findall('./{*}run/*'):
+            tag = node.tag.split('}')[-1]
+            if tag == 't':
+                parts.append(dict(type='text', text=inline_text(node).replace('\t', '  ')))
+            elif tag == 'equation':
+                script = node.find('./{*}script').text
+                parts.append(dict(type='text', text=chemistry_2025(script), sourceScript=script))
+            elif tag == 'ctrl' and node.find('./{*}colPr') is not None:
+                continue
+            elif tag == 'pic':
+                ref, = [t.get('binaryItemIDRef') for t in node.iter() if t.get('binaryItemIDRef')]
+                label = {2: '화학 반응식', 4: '전체반응', 5: '1단계 반응', 10: 'H₂O의 O에 밑줄',
+                         11: 'Fe₂O₃의 O에 밑줄', 12: 'SO₂의 O에 밑줄', 13: '1단계 반응', 14: '2단계 반응',
+                         16: '평형 반응과 평형상수', 17: 'ㄷ의 반응식', 18: '산 염기 반응식'}[int(ref[5:])]
+                parts.append(dict(type='image', path=image['BinData/'+ref+'.tif'], alt=label))
+            else:
+                raise ValueError(tag)
+        parts.append(dict(type='text', text='\n'))
+    return parts[:-1]
+
+
 def chemistry_box(xml):
     root = ET.fromstring(xml)
 
@@ -1136,7 +1197,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='text', text='Q̅₁̅Q̅₂̅', sourceScript=script))
                     continue
                 if chemistry and ' over ' not in script:
-                    line.append(dict(type='text', text=chemistry_text(script), sourceScript=script))
+                    line.append(dict(type='text', text=chemistry_2025(script) if image.get('chemistry_2025') else chemistry_text(script), sourceScript=script))
                     continue
                 if chemical and script in ('dP/dx', 'du/dx', '{UNDER{``dP/dx``}', '{UNDER{``du/dx``}'):
                     value = 'dP/dx' if 'dP/dx' in script else 'du/dx'
@@ -1212,6 +1273,8 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 elif economics:
                     assert not ids
                     line.extend(economics_box(xml))
+                elif image.get('chemistry_2025'):
+                    line.extend(chemistry_2025_box(xml, image))
                 elif chemistry:
                     assert not ids
                     line.append(chemistry_box(xml))
@@ -1373,8 +1436,13 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         figures[2:2] = list(native_graphs(r, folder, ['BinData/image4.tif'], check_images=check_images))
     if folder == 'images/national/2025/wireless/':
         figures.extend(native_graphs(r, folder, ['BinData/image3.tif'], check_images=check_images))
+    if folder == 'images/national/2025/chemistry/':
+        members = [f'BinData/image{i}.tif' for i in (2, 4, 5, 10, 11, 12, 13, 14, 16, 17, 18)]
+        figures.extend(native_graphs(r, folder, members, check_images=check_images))
+        figures.sort(key=lambda a: int(re.search(r'image(\d+)', a['sourceMember'])[1]))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
+    paths['chemistry_2025'] = folder == 'images/national/2025/chemistry/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
     paths['machines_2025'] = folder == 'images/national/2025/machines/'
@@ -1445,6 +1513,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if paths['chemistry_2025']:
+            paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
         if paths['electrical_2025']:
             paths['alt'] = {3: '전원과 두 병렬 저항', 4: '세 임피던스의 Y결선', 6: '직렬 저항과 코일',
                             7: '전류원과 중앙 전압원이 있는 회로', 8: '점 표시가 다른 코일의 두 직렬접속',
@@ -1486,6 +1556,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
             if folder == 'images/national/2025/statisticsintro/':
                 label = ' 산점도'
+            if paths['chemistry_2025']:
+                label = ' 속도상수 식' if n == 10 else ' 전체반응'
             if paths['electronics_2025']:
                 label = ' 입출력 전달특성'
             if r['subjectId'] == 'database':

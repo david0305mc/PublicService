@@ -56,6 +56,14 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'chemistry'): [
+            ('BinData/image3.tif', '98311f94e44aaa7c44e1eddb1f77130eeb917b3f00c9791d3ae3ed2615e3bc53', 10, 'prompt'),
+            ('BinData/image6.tif', '9612cdc51c16de5037b3e48270dbce27a3d74c666d725bd64d96383c39aff4de', 10, 'option'),
+            ('BinData/image7.tif', '7e52538295f007ec61215cdfd57bdbe3b1ee4b0060f267c99b84b7ee6ccf2b33', 10, 'option'),
+            ('BinData/image8.tif', '4ecb21df490540f82db0ba04939c0110de90e4586739b06c533f0a925c6aa2a1', 10, 'option'),
+            ('BinData/image9.tif', '808c39461e691363be8e420002553842ce6b8e345d180a12d8597334f6978df4', 10, 'option'),
+            ('BinData/image15.tif', '165c28de89b8416555795b969c601c3ae78e2216bd942918c68efe535697a8f7', 13, 'option'),
+            ('BinData/image19.tif', '8ce4b381d2f0d0896672f8425718a0dcc5503ba63525afb23a27202e07546f17', 18, 'prompt')],
         ('national', 2025, 'statisticsintro'): [
             ('BinData/image2.tif', '50c118f472fd52f7fd7a9a2d3c14e3b6a94229f78ff723d7ce9f47873d4be7f1', 2, 'option'),
             ('BinData/image3.tif', '64c055f84f487c9ca428c97c68cd9db9eeb16f9b8fa47283060c4e38d8cb0b01', 2, 'option'),
@@ -137,6 +145,21 @@ def build(r, *, check=True):
     if (exam, year, subject) == ('national', 2025, 'wireless'):
         # Question 8 embeds the waveforms in a one-cell HWP table.
         expected.append(('BinData/image3.tif', 'b1321cd6abcc25ff4dea6313a02e06985119c7b2edd7291577071df954d3e1cb', 8, 'prompt'))
+    if (exam, year, subject) == ('national', 2025, 'chemistry'):
+        # HWP tables also contain reaction steps and underlined chemical symbols.
+        expected.extend([
+            ('BinData/image2.tif', '4b346aa5c912aebf5be3eb09cfb1e79343f32109ebc4dd26baa9283405a5542c', 6, 'prompt'),
+            ('BinData/image4.tif', 'c3caeb3eac1175f0c49af7edb7f7b179d1a536fa484570034d2182d6054b3b10', 10, 'prompt'),
+            ('BinData/image5.tif', '523a65786f266e77d56d3f64e375f03d7a2230600ce69349dfe71db84b86d8ff', 10, 'prompt'),
+            ('BinData/image10.tif', 'fb539bf287944b1ec4b38f1be77e02c50dccfaa12d281864b8b5d8f34ec53cec', 11, 'prompt'),
+            ('BinData/image11.tif', 'fd7781a08d2342973046729ede8106c2d2419bc2e1289f202584d91560ab3b7b', 11, 'prompt'),
+            ('BinData/image12.tif', '221a0391c2370adcb0989ec431e9324cf6559f6ecb5139baa852510cd56f3dc6', 11, 'prompt'),
+            ('BinData/image13.tif', '93b1406d724cce99968f8629221dc007529b54657932b00b20008b9e62aec3d8', 13, 'prompt'),
+            ('BinData/image14.tif', '75936bbf82534120d386ccb137648cdfc13a3ed7ebab51de3771bf30b049b143', 13, 'prompt'),
+            ('BinData/image16.tif', 'a270eefcd7a95c89b9e2a8092e4a7cf87d2ce5c9af3b814066248bbd3affad8f', 14, 'prompt'),
+            ('BinData/image17.tif', '1a84c3299d2147948b33626ab0f9f194cf1c9a745375b989aa42eec11847f0e5', 14, 'prompt'),
+            ('BinData/image18.tif', '46289eecbbc300f7a26024307d391f95ecef74dbf43552de9d41ae8222cb2444', 17, 'prompt')])
+        expected.sort(key=lambda item: int(item[0][13:-4]))
     # Re-extract under an isolated root, never rewrite the shared staging area.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         path = Path(tmp)/source['path']

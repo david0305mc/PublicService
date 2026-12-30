@@ -201,6 +201,26 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 quantum numbers and charges at phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final n in ['01', '04', '08', '20']) {
+      final q = bank.byId['official-2025-national-chemistry-$n']!;
+      if (n == '01') expect(q.body, contains('ClO₄⁻'));
+      if (n == '04') expect(q.body, contains('＋1/2'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 chemical cycle at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -315,6 +335,13 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-chemistry-06', 1),
+    ('national-chemistry-10', 7),
+    ('national-chemistry-11', 3),
+    ('national-chemistry-13', 3),
+    ('national-chemistry-14', 2),
+    ('national-chemistry-17', 1),
+    ('national-chemistry-18', 1),
     ('national-statisticsintro-02', 4),
     ('national-electrical-03', 1),
     ('national-electrical-04', 1),

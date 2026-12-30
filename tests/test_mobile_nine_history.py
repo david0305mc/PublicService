@@ -323,6 +323,18 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('X̄≥4.4', rows[18]['prompt'])
         self.assertEqual(len(rows[1]['media']), 4)
 
+    def test_chemistry_reactions_and_charges(self):
+        rows = read('mobile/content/nine-history/national-2025-chemistry.json')['questions']
+        self.assertIn('ClO₄⁻', rows[0]['options'][2])
+        self.assertIn('＋1/2', rows[3]['prompt'])
+        self.assertIn('N₂O₂(g)', rows[9]['prompt'])
+        self.assertEqual([m['target'] for m in rows[9]['media']], ['prompt']*3 + ['option']*4)
+        self.assertEqual([m['target'] for m in rows[12]['media']], ['prompt']*2 + ['option'])
+        self.assertIn('NO₂⁻', rows[16]['options'][3])
+        self.assertEqual(sum(len(q['media']) for q in rows), 18)
+        for q in rows:
+            self.assertNotRegex(q['text'], r'rm[A-Z]|REL|TRIANGLE')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
