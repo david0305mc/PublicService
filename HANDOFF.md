@@ -276,3 +276,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-safety.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 소방기본법 제16조의2·3 구분, 식품안전기본법 제8조의 위원 수, 산업안전보건법 시행규칙 별표 4, 중대재해처벌법 제2조와 시설물안전법의 기준을 대조했다. 17번 표 제목과 교육시간 빈칸 위치를 검사했다.
 - 앱 mobile-9fb528a55ae06a8cd445, 기존 11,528문항 원장 유지, 총 11,548문항. 9급 누적 6,649개. Python 32개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,911개 번호에 무효 문항 포함. 다음은 2025 국가직 안전관리론 나책형 1번 특성요인도.
+
+### 2025년 국가직 안전관리론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-safety.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 교통안전법 시행령의 도로 길이, 테러방지법 시행령 제16조의 당시 담당기관, 산업안전보건기준에 관한 규칙 제8조 조도, 산업안전보건법 제21조와 식품안전기본법 제8조를 대조했다.
+- 앱 mobile-34bc17b8f60a43e2a0af, 기존 11,548문항 원장 유지, 총 11,568문항. 9급 누적 6,669개. Python 32개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,891개 번호에 무효 문항 포함. 다음은 2025 지방직 재난관리론 B책형 1번 돌발홍수.

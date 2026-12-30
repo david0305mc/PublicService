@@ -3097,3 +3097,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 지적전산학개론](mobile/content/reviews/nine-local-2025-cadastralcomputing.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,989개 수록.
 
 [지방직 안전관리론](mobile/content/reviews/nine-local-2025-safety.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,009개 수록.
+
+[국가직 안전관리론](mobile/content/reviews/nine-national-2025-safety.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,029개 수록.
