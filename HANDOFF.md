@@ -576,3 +576,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-industrialchemistry.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽과 원본을 대조해 8번 조건 끝에 붙은 ① 페놀 수지를 분리했다. 11·13·14·20번 그림 8개의 순서, 14번 선지별 구조식과 18번 두 반쪽 전지의 수식 10개 및 기전력 1.4 V를 확인했다. 2024 국가직 수록 HWP 4과목 재추출 포함.
 - 앱 mobile-836ce6dd35878a539c4d, 기존 12,528문항 원장 유지, 총 12,548문항. 9급 누적 7,649개. Python 71개, Node 44개, Flutter 238개, 이미지 3,859개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,911개 번호에 무효 문항 포함. 다음은 2024 국가직 공직선거법 1번 선거구획정위원회.
+
+### 2024년 국가직 공직선거법 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-election.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 2024.3.8. 시행 공직선거법 제24조의3·제65조·제151조·제190조·제213조·제263조·제265조·제270조 등과 헌재 2008헌마491, 2016헌마524, 2017헌마813, 2015헌마1056 등 대조. 공고 PDF 4쪽 지문·선지를 공백과 법령 괄호 등 정규화 후 확인하고 판례 공통 지시문을 보존했다. 2024 국가직 HWP 5과목 재추출 포함.
+- 앱 mobile-2ddbe6e5a93eba7a9e5f, 기존 12,548문항 원장 유지, 총 12,568문항. 9급 누적 7,669개. Python 72개, Node 44개, Flutter 239개, 이미지 3,859개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,891개 번호에 무효 문항 포함. 다음은 2024 국가직 관세법개론 1번 신고 포상금.

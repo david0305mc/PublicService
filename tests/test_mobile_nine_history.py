@@ -512,6 +512,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('−1.6 V vs. SHE', rows[17]['prompt'])
         self.assertIn('B⁺(aq)', rows[17]['prompt'])
 
+    def test_2024_election_instructions(self):
+        rows = read('mobile/content/nine-history/national-2024-election.json')['questions']
+        self.assertTrue(all(q['paperInstructions'].endswith('판례에 의함') for q in rows))
+        self.assertIn('제122조의2', rows[8]['options'][2])
+        self.assertIn('재외투표관리관', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
