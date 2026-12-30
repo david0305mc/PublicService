@@ -34,7 +34,10 @@ class GuideTests(unittest.TestCase):
             record = self.records[key]
             self.assertEqual(record['id'], key)
             self.assertTrue(guide['examDate'].startswith('2026-'))
-            self.assertLessEqual(guide['examDate'], guide['answerPublished'])
+            if not guide['answerPublished'].startswith('일자 미확인'):
+                self.assertLessEqual(guide['examDate'], guide['answerPublished'])
+            else:
+                self.assertEqual(guide['agency'], '국사편찬위원회')
             for field in ('examDate', 'answerPublished'):
                 self.assertEqual(record[field], guide[field])
             self.assertFalse(record['expertReviewed'])
@@ -84,8 +87,16 @@ class GuideTests(unittest.TestCase):
             meta = read(CONTENT / 'reviews' / f'hann-advanced-{paper_id}-source.json')
             self.assertTrue(meta['finalAnswerConfirmed'])
             self.assertEqual(guide['links'][0]['url'], meta['sourceUrl'])
-            self.assertEqual(guide['links'][1]['url'], meta['finalAnswerNotice'])
-            self.assertEqual(guide['answerPublished'], meta['answerPublished'])
+            if meta.get('answerLookup'):
+                self.assertIsNone(meta['finalAnswerNotice'])
+                self.assertIsNone(meta['answerPublished'])
+                self.assertEqual(guide['links'][1]['url'], meta['answerLookup'])
+                self.assertLessEqual(meta['examDate'], meta['lookupDate'])
+                self.assertEqual(guide['answerPublished'], f"일자 미확인 ({meta['lookupDate']} 공식 정답 대조)")
+                self.assertEqual(meta['lookupPairs'], [f'{a}{p}' for _, a, p in meta['rows']])
+            else:
+                self.assertEqual(guide['links'][1]['url'], meta['finalAnswerNotice'])
+                self.assertEqual(guide['answerPublished'], meta['answerPublished'])
             self.assertEqual(guide['examDate'], meta['examDate'])
             self.assertEqual(src['paper']['sha256'], meta['questionSha256'])
             self.assertEqual(src['final']['sha256'], meta['answerSha256'])
