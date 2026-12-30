@@ -378,3 +378,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-database.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 7번 학생·수강 키 밑줄과 관계대수 첨자, 12번 2단계 잠금 순서, 14번 관계도(WebP 1개), 18번 중첩 표를 원본과 대조했다. HWPX에서 뽑은 행으로 SQLite에서 7번 자연조인 3행, 9번 IN 5행, 18번 T＝3을 재현했다. 17번은 공식 정답 ㄱ·ㄷ을 유지하고 BCNF의 엄밀한 슈퍼키 조건을 명시했다.
 - 앱 mobile-5c7fca6f90076d6835e8, 기존 11,868문항 원장 유지, 총 11,888문항. 9급 누적 6,989개. Python 38개, Node 53개, Flutter 전체 466개와 이미지 3,628개·웹 고정 4,291개 검사 통과. 깨끗한 체크아웃의 생성 및 인덱스 일치 확인. 세법개론부터 6개 과목 120개 ID와 정답, 선지 해설 480개 대조.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,571개 번호에 무효 문항 포함. 다음은 2025 국가직 건축계획 나책형 1번 척도조정.
+
+### 2025년 국가직 건축계획 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-construction.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 4번 급기·배기 팬 유무를 원본 4개로 대조하고 11번 0.36÷0.0006＝600 m³/h, 19번 평행주차 표를 확인했다. 시험일 건축법 제14조·시행령 제11조, 편의증진법 시행규칙 별표 1, 주차장법 시행규칙 제3조, 건축물 피난·방화구조 규칙 제9조에 따라 신고 범위와 출입구·주차장·피난계단 기준을 구별했다.
+- 앱 mobile-84d3f5a3cf1ec5078586, 기존 11,888문항 원장 유지, 총 11,908문항. 9급 누적 7,009개. Python 39개, Node 44개, Flutter 46개, 이미지 3,632개·웹 고정 4,291개 검사 통과. 깨끗한 체크아웃과 인덱스 일치. 360 폭에서 환기 그림 네 개와 데이터베이스 관계도를 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,551개 번호에 무효 문항 포함. 다음은 2025 지방직 정보봉사개론 B책형 1번 불용어.

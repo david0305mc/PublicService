@@ -56,6 +56,11 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'construction'): [
+            ('BinData/image2.tif', 'a5bda59302066930587af00ebf0c11240cd18b7ca48899bd9e19b5bbd0697c25', 4, 'option'),
+            ('BinData/image3.tif', 'e5c85cb3922b2be9229c22d0221fa2d059d892696a044ff324594367984cce8e', 4, 'option'),
+            ('BinData/image4.tif', '8c9e155c1e67933f78368982ca4ec2cab54e2c28c6cbad8ae5dc8a39e2085079', 4, 'option'),
+            ('BinData/image5.tif', '78cf6440f253b6870904195dda6e365af6efef37c3c71025017379009d596199', 4, 'option')],
         ('national', 2025, 'database'): [
             ('BinData/image2.tif', '63fb56ab34486eda6f242a9cfe76831c4fee095b76b8ee2f6bc45fe44e11d29d', 14, 'prompt')],
         ('local', 2025, 'food'): [
@@ -106,6 +111,9 @@ def build(r, *, check=True):
         if (exam, year, subject, q['number']) == ('local', 2025, 'food', 19):
             gamma, = [t for line in option for t in line if t.get('text') == 'gamma']
             gamma['text'] = 'γ'
+        if (exam, year, subject, q['number']) == ('national', 2025, 'construction', 15):
+            word, = [t for line in option for t in line if '0.3미  터' in t.get('text', '')]
+            word['text'] = word['text'].replace('0.3미  터', '0.3미터')
         if q['options'][2] != dev['plain'](option):
             q['options'][2] = dev['plain'](option)
             q['text'] = q['prompt'] + '\n' + '\n'.join(

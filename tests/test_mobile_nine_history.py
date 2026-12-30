@@ -163,6 +163,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(len(tokens(18, 'table')[0]['rows']), 11)
         self.assertIn('HAVING SUM(B) > 10', rows[17]['text'])
 
+    def test_national_construction_2025(self):
+        rows = read('mobile/content/nine-history/national-2025-construction.json')['questions']
+        self.assertEqual([m['optionIndex'] for m in rows[3]['media']], [0, 1, 2, 3])
+        self.assertEqual([m['alt'] for m in rows[3]['media']], [n+' 환기방식' for n in '①②③④'])
+        self.assertIn('m³/h', rows[10]['prompt'])
+        self.assertIn('0.3미터', rows[14]['options'][2])
+        table, = [t for line in rows[18]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertIn('평행주차', table['caption'])
+        self.assertEqual(table['rows'][2], ['일반형', '(나)미터 이상', '6.0미터 이상'])
+
     def test_food(self):
         for exam, key in [('national', '41332432411422243342'), ('local', '12441322333134131144')]:
             rows = read(f'mobile/content/nine-history/{exam}-2025-food.json')['questions']

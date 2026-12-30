@@ -615,6 +615,13 @@ def table(xml, accounting=False, algorithms=False):
         assert any(run.get('charPrIDRef') == '24' and ''.join(run.itertext()) == '2'
                    for run in root.iterfind('.//{*}run'))
         return dict(type='text', text=rows[0][0].replace('CO2', 'CO₂'))
+    if len(rows) == len(rows[0]) == 1 and '1인당 이산화탄소 배출량' in rows[0][0]:
+        assert any(run.get('charPrIDRef') == '25' and ''.join(run.itertext()) == '3'
+                   for run in root.iterfind('.//{*}run'))
+        return dict(type='text', text=rows[0][0].replace('m3/h', 'm³/h'))
+    if rows[0] == ['구분', '너비', '길이']:
+        assert [row[0] for row in rows[1:]] == ['경형', '일반형']
+        return dict(type='table', caption='평행주차형식의 주차단위구획', rows=rows)
     if rows[0] == ['구분', '나이', '비고']:
         assert [row[0] for row in rows[1:]] == ['배우자', '부친', '모친', '장모', '아들', '딸']
         assert all(len(row) == 3 for row in rows)
@@ -1309,6 +1316,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 선행 그래프'
             if r['subjectId'] == 'algorithms':
                 label = ' 신장 트리'
+            if folder == 'images/national/2025/construction/' and n == 4:
+                label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
