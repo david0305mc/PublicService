@@ -632,6 +632,22 @@ def table(xml, accounting=False, algorithms=False):
         assert all(len(row) == len(rows[0]) for row in rows)
         return dict(type='table', caption=caption, rows=rows)
     if accounting:
+        if rows[0] == ['일자', '구분', '수량', '단가']:
+            assert len(rows) == 6
+            return dict(type='table', caption='상품 거래', rows=rows)
+        if len(rows) == 1 and len(rows[0]) == 2 and '기초총자산' in rows[0][0]:
+            assert all(len(v.splitlines()) == 4 for v in rows[0])
+            pairs = list(zip(*(v.splitlines() for v in rows[0])))
+            return dict(type='table', caption='총자산과 수익성', rows=[['항목', '수치'], *map(list, pairs)])
+        if rows[0] == ['구분', '보조부문', '제조부문']:
+            assert rows[1] == ['S1', 'S2', 'P1', 'P2'] and len(rows) == 5
+            assert ''.join(rows[3][0].split()) == '서비스제공비율' and rows[3][1] == 'S1' and rows[4][0] == 'S2'
+            return dict(type='table', caption='부문원가와 서비스 제공 비율',
+                        rows=[['구분', '보조부문 S1', '보조부문 S2', '제조부문 P1', '제조부문 P2'],
+                              rows[2], ['S1 서비스 제공 비율', *rows[3][2:]],
+                              ['S2 서비스 제공 비율', *rows[4][1:]]])
+        if rows[0] == ['구분', '기초', '기말'] and [v[0] for v in rows[1:]] == ['재공품', '제품']:
+            return dict(type='table', caption='재고 잔액', rows=rows)
         if '매출채권' in xml and '소모품비' in xml:
             ledgers = []
             for tbl in root.iterfind('.//{*}tbl'):
@@ -1062,12 +1078,32 @@ def native_graphs(r, folder, members):
                        lossless=True, resized=False)
 
 
+def journal_options(xml, number):
+    groups = []
+    for row in ET.fromstring(xml).findall('./{*}tr'):
+        mark, debit, amount, gap, credit, other = [
+            ''.join(inline_text(t) for t in c.iterfind('.//{*}t')).strip()
+            for c in row.findall('./{*}tc')]
+        assert not gap and amount == other and debit and credit
+        if mark:
+            assert mark == '①②③④'[len(groups)]
+            groups.append([])
+        else:
+            assert number == 1 and len(groups) == 4
+        groups[-1].append([dict(type='text', text=f'{debit} {amount}    {credit} {other}')])
+    assert list(map(len, groups)) == [1, 1, 1, 2 if number == 1 else 1]
+    return groups
+
+
 def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     folder = "images/{examType}/{year}/{subjectId}/".format(**r)
     draft = extract_hwpx(extract_root/r['sourceFile'], extract_root)
     verified(r['stagingFile'], r['stagingSha256'])
     queue = folder == 'images/local/2024/computer/'
     expected = ['option-boundary-review-required:9'] if queue else []
+    journals = folder == 'images/local/2025/accounting/'
+    if journals:
+        expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
     assert [q['number'] for q in draft['questions']] == NUMBERS
     styles = {}
@@ -1159,10 +1195,18 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 assert first[0]['text'] == str(n) and first[1]['text'].startswith('.')
                 first[0]['text'] += '.'
                 first[1]['text'] = first[1]['text'][1:]
+        if journals and n in (1, 10):
+            # The last table stores the choices, including a continuation row for entry ④.
+            assert not q['options']
+            indent, obj = q['promptBlocks'].pop()
+            assert not indent['text'].strip() and obj['objectType'] == 'tbl'
+            entries = journal_options(obj['sourceXml'], n)
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
                         styles, **flags)
         printed = queue and n == 9
-        if printed:
+        if journals and n in (1, 10):
+            options = entries
+        elif printed:
             # All four circled labels are already printed inside the TIFFs.
             images = [t for line in prompt for t in line if t['type']=='image']
             assert not q['options'] and len(images) == 5

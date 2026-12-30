@@ -58,6 +58,18 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(tables(19)[0]['rows'][1][-1], '120시간')
         self.assertTrue(tables(20)[0]['rows'][-1][1].endswith('500,000'))
 
+    def test_local_accounting_journal_options(self):
+        rows = read('mobile/content/nine-history/local-2025-accounting.json')['questions']
+        self.assertEqual([len(v) for v in rows[0]['content']['options']], [1, 1, 1, 2])
+        self.assertIn('재고자산', rows[0]['options'][3])
+        self.assertNotIn('재고자산', rows[0]['options'][2])
+        self.assertIn('(차) 보험료', rows[9]['options'][0])
+        self.assertIn('(대) 선급보험료', rows[9]['options'][0])
+        for number, count in [(8, 6), (9, 5), (17, 4), (20, 3)]:
+            table, = [t for line in rows[number-1]['content']['prompt'] for t in line if t['type'] == 'table']
+            self.assertEqual(len(table['rows']), count)
+            self.assertTrue(all(len(row) == len(table['rows'][0]) for row in table['rows']))
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

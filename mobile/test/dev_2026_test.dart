@@ -152,10 +152,14 @@ void main() {
     });
   }
   test('2025 accounting papers show the original assumptions once', () {
-    for (final subject in ['accountingprinciples', 'accounting']) {
+    for (final paper in [
+      'national-accountingprinciples',
+      'national-accounting',
+      'local-accounting',
+    ]) {
       for (var n = 1; n <= 20; n++) {
         final number = n.toString().padLeft(2, '0');
-        final q = bank.byId['official-2025-national-$subject-$number']!;
+        final q = bank.byId['official-2025-$paper-$number']!;
         expect('본 과목 풀이 시'.allMatches(q.body), hasLength(1));
         expect(q.body, contains('매년 1월 1일부터 12월 31일까지'));
         expect(q.body, contains('한국채택국제회계기준'));

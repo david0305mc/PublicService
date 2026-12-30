@@ -1,0 +1,2565 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2025-local-accounting-01",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "외상판매 분개",
+      "prompt": "(주)한국이 원가 ￦ 60,000의 재고자산을 ￦ 100,000에 외상판매하였을 경우, 옳은 분개는? (단, 재고자산은 계속기록법을 적용하고 있다)",
+      "options": [
+        "(차) 현금 ￦ 100,000    (대) 매출 ￦ 100,000",
+        "(차) 매출원가 ￦ 60,000    (대) 매출 ￦ 60,000",
+        "(차) 매출채권 ￦ 100,000    (대) 매출 ￦ 100,000",
+        "(차) 매출채권 ￦ 100,000    (대) 매출 ￦ 100,000\n매출원가 ￦ 60,000    재고자산 ￦ 60,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국이 원가 ￦ 60,000의 재고자산을 ￦ 100,000에 외상판매"
+            },
+            {
+              "type": "text",
+              "text": "하였을 경우, 옳은 분개는? (단, 재고자산은 계속기록법을 적용하고 있다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 현금 ￦ 100,000    (대) 매출 ￦ 100,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 매출원가 ￦ 60,000    (대) 매출 ￦ 60,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 매출채권 ￦ 100,000    (대) 매출 ￦ 100,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 매출채권 ￦ 100,000    (대) 매출 ￦ 100,000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "매출원가 ￦ 60,000    재고자산 ￦ 60,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국이 원가 ￦ 60,000의 재고자산을 ￦ 100,000에 외상판매하였을 경우, 옳은 분개는? (단, 재고자산은 계속기록법을 적용하고 있다)\n①(차) 현금 ￦ 100,000    (대) 매출 ￦ 100,000\n②(차) 매출원가 ￦ 60,000    (대) 매출 ￦ 60,000\n③(차) 매출채권 ￦ 100,000    (대) 매출 ￦ 100,000\n④(차) 매출채권 ￦ 100,000    (대) 매출 ￦ 100,000\n매출원가 ￦ 60,000    재고자산 ￦ 60,000",
+      "answer": 3,
+      "explanation": "계속기록법에서는 매출과 동시에 판매된 재고의 원가도 기록한다. 외상으로 받을 금액 10만 원은 매출채권이 되고 상품 원가 6만 원은 매출원가가 된다.",
+      "choiceNotes": [
+        "외상판매이므로 현금이 들어오지 않았다.",
+        "원가를 차변에 기록할 때 대변은 재고자산이다.",
+        "매출 분개는 맞지만 재고 감소와 매출원가가 빠졌다.",
+        "매출채권과 매출 10만 원, 매출원가와 재고자산 6만 원을 각각 기록한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 1,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-02",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "기타포괄손익 측정",
+      "prompt": "(주)한국은 20×1년 초에 타 회사 주식을 취득하고 기타포괄손익－공정가치 측정 금융자산 ￦ 20,000,000으로 인식하였다. 20×1년 말 이 금융자산의 공정가치가 ￦ 25,000,000일 경우, 20×1년 말 금융자산에 대한 회계처리가 (주)한국의 재무제표에 미치는 영향으로 옳은 것은?",
+      "options": [
+        "당기이익 ￦ 5,000,000이 반영된다.",
+        "기타포괄이익 ￦ 5,000,000이 반영된다.",
+        "금융자산의 기말 장부가액은 변하지 않는다.",
+        "금융자산은 ￦ 20,000,000으로 유지되지만, 금융부채가 증가한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국은 20×1년 초에 타 회사 주식을 취득하고 기타포괄손익－"
+            },
+            {
+              "type": "text",
+              "text": "공정가치 측정 금융자산 ￦ 20,000,000으로 인식하였다. 20×1년 말 "
+            },
+            {
+              "type": "text",
+              "text": "이 금융자산의 공정가치가 ￦ 25,000,000일 경우, 20×1년 말 "
+            },
+            {
+              "type": "text",
+              "text": "금융자산에 대한 회계처리가 (주)한국의 재무제표에 미치는 영향으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  당기이익 ￦ 5,000,000이 반영된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  기타포괄이익 ￦ 5,000,000이 반영된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  금융자산의 기말 장부가액은 변하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "금융자산은 ￦ 20,000,000으로 유지되지만, 금융부채가 증가한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국은 20×1년 초에 타 회사 주식을 취득하고 기타포괄손익－공정가치 측정 금융자산 ￦ 20,000,000으로 인식하였다. 20×1년 말 이 금융자산의 공정가치가 ￦ 25,000,000일 경우, 20×1년 말 금융자산에 대한 회계처리가 (주)한국의 재무제표에 미치는 영향으로 옳은 것은?\n①당기이익 ￦ 5,000,000이 반영된다.\n②기타포괄이익 ￦ 5,000,000이 반영된다.\n③금융자산의 기말 장부가액은 변하지 않는다.\n④금융자산은 ￦ 20,000,000으로 유지되지만, 금융부채가 증가한다.",
+      "answer": 1,
+      "explanation": "주식의 공정가치가 2,000만 원에서 2,500만 원으로 올랐다. 취득 당시 지정한 측정 범주에 따라 차이 500만 원을 기타포괄손익으로 인식한다.",
+      "choiceNotes": [
+        "이 주식의 평가차익은 당기손익에 넣지 않는다.",
+        "공정가치 상승액 500만 원이 기타포괄이익에 반영된다.",
+        "기말 장부금액도 2,500만 원으로 바뀐다.",
+        "자산이 늘고 금융부채는 생기지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 2,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-03",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "회계상 거래",
+      "prompt": "회계상 거래에 해당하지 않는 것은?",
+      "options": [
+        "현금 ￦ 100,000을 분실하였다.",
+        "은행으로부터 현금 ￦ 1,000,000을 차입하였다.",
+        "화재가 발생하여 ￦ 300,000의 건물이 전부 소멸하였다.",
+        "거래처와 2년간 ￦ 2,000,000의 제품을 공급하기로 계약을 체결하였다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "회계상 거래에 해당하지 않는 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  현금 ￦ 100,000을 분실하였다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  은행으로부터 현금 ￦ 1,000,000을 차입하였다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  화재가 발생하여 ￦ 300,000의 건물이 전부 소멸하였다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  거래처와 2년간 ￦ 2,000,000의 제품을 공급하기로 계약을 체결하였다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "회계상 거래에 해당하지 않는 것은?\n①현금 ￦ 100,000을 분실하였다.\n②은행으로부터 현금 ￦ 1,000,000을 차입하였다.\n③화재가 발생하여 ￦ 300,000의 건물이 전부 소멸하였다.\n④거래처와 2년간 ￦ 2,000,000의 제품을 공급하기로 계약을 체결하였다.",
+      "answer": 3,
+      "explanation": "재산의 증감이나 손익을 인식할 사건인지 판단한다. 아직 제품을 공급하지 않았고 대가도 받지 않은 통상적인 계약 체결만으로는 매출을 계상하지 않는다.",
+      "choiceNotes": [
+        "현금 분실로 자산이 줄어든다.",
+        "차입으로 현금과 부채가 함께 늘어난다.",
+        "화재로 없어진 건물은 자산에서 제거한다.",
+        "장래 공급에 합의했을 뿐 이행이나 대금 수수는 제시되지 않았다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 3,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-04",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "정액법 감가상각",
+      "prompt": "(주)한국은 20×1년 1월 1일 기계장치(원가모형 적용, 내용연수 10년, 정액법 감가상각, 잔존가치 ￦ 10,000,000)를 ￦ 100,000,000에 취득하고 즉시 사용하고 있다. 20×3년 말 (주)한국이 인식할 기계장치의 장부가액은?",
+      "options": [
+        "￦ 70,000,000",
+        "￦ 73,000,000",
+        "￦ 82,000,000",
+        "￦ 100,000,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국은 20×1년 1월 1일 기계장치(원가모형 적용, 내용연수 10년, "
+            },
+            {
+              "type": "text",
+              "text": "정액법 감가상각, 잔존가치 ￦ 10,000,000)를 ￦ 100,000,000에 "
+            },
+            {
+              "type": "text",
+              "text": "취득하고 즉시 사용하고 있다. 20×3년 말 (주)한국이 인식할 기계장치의 장부가액은? "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 70,000,000  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 73,000,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 82,000,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 100,000,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국은 20×1년 1월 1일 기계장치(원가모형 적용, 내용연수 10년, 정액법 감가상각, 잔존가치 ￦ 10,000,000)를 ￦ 100,000,000에 취득하고 즉시 사용하고 있다. 20×3년 말 (주)한국이 인식할 기계장치의 장부가액은?\n①￦ 70,000,000\n②￦ 73,000,000\n③￦ 82,000,000\n④￦ 100,000,000",
+      "answer": 1,
+      "explanation": "취득원가 1억 원에서 잔존가치 1천만 원을 뺀 9천만 원을 10년간 나눈다. 매년 900만 원씩 3년간 2,700만 원을 상각한다.",
+      "choiceNotes": [
+        "잔존가치를 무시하고 연 1천만 원씩 상각한 결과다.",
+        "1억 원에서 누계액 2,700만 원을 빼면 7,300만 원이다.",
+        "8,200만 원은 2년만 상각한 금액이다.",
+        "취득원가에서 사용 기간의 감가상각을 빼야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 4,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-05",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "수익인식 단계",
+      "prompt": "고객과의 계약에서 생기는 수익에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "고객과의 계약에서 식별되는 수행의무는 계약에 분명히 기재한 재화나 용역에만 한정되지 않을 수 있다.",
+        "계약을 이행하기 위해 해야 하지만 고객에게 재화나 용역을 이전하는 활동이 아니라면 그 활동은 수행의무에 포함되지 않는다.",
+        "수익인식 5단계 순서는 ‘수행의무 식별 → 고객과의 계약 식별 → 거래가격 산정 → 거래가격을 계약 내 수행의무에 배분 → 수행의무를 이행할 때 수익 인식’이다.",
+        "거래가격은 고객에게 약속한 재화나 용역을 이전하고 그 대가로 기업이 받을 권리를 갖게 될 것으로 예상하는 금액이며, 제삼자를 대신해서 회수한 금액은 제외한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "고객과의 계약에서 생기는 수익에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  고객과의 계약에서 식별되는 수행의무는 계약에 분명히 기재한 재화나 용역에만 한정되지 않을 수 있다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "계약을 이행하기 위해 해야 하지만 고객에게 재화나 용역을 이전"
+              },
+              {
+                "type": "text",
+                "text": "하는 활동이 아니라면 그 활동은 수행의무에 포함되지 않는다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  수익인식 5단계 순서는 ‘수행의무 식별 → 고객과의 계약 식별 → "
+              },
+              {
+                "type": "text",
+                "text": "거래가격 산정 → 거래가격을 계약 내 수행의무에 배분 → 수행"
+              },
+              {
+                "type": "text",
+                "text": "의무를 이행할 때 수익 인식’이다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  거래가격은 고객에게 약속한 재화나 용역을 이전하고 그 대가로 "
+              },
+              {
+                "type": "text",
+                "text": "기업이 받을 권리를 갖게 될 것으로 예상하는 금액이며, 제삼자를 "
+              },
+              {
+                "type": "text",
+                "text": "대신해서 회수한 금액은 제외한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "고객과의 계약에서 생기는 수익에 대한 설명으로 옳지 않은 것은?\n①고객과의 계약에서 식별되는 수행의무는 계약에 분명히 기재한 재화나 용역에만 한정되지 않을 수 있다.\n②계약을 이행하기 위해 해야 하지만 고객에게 재화나 용역을 이전하는 활동이 아니라면 그 활동은 수행의무에 포함되지 않는다.\n③수익인식 5단계 순서는 ‘수행의무 식별 → 고객과의 계약 식별 → 거래가격 산정 → 거래가격을 계약 내 수행의무에 배분 → 수행의무를 이행할 때 수익 인식’이다.\n④거래가격은 고객에게 약속한 재화나 용역을 이전하고 그 대가로 기업이 받을 권리를 갖게 될 것으로 예상하는 금액이며, 제삼자를 대신해서 회수한 금액은 제외한다.",
+      "answer": 2,
+      "explanation": "먼저 고객과의 계약을 식별하고 그 안에서 수행의무를 찾는다. 이어 거래가격을 산정하고 배분한 뒤 각 의무를 이행할 때 수익을 인식한다.",
+      "choiceNotes": [
+        "관행 등에서 고객이 합리적으로 기대하는 약속도 살핀다.",
+        "재화나 용역을 고객에게 넘기지 않는 내부 준비 활동만으로는 수행의무가 되지 않는다.",
+        "계약 식별과 수행의무 식별의 순서를 뒤바꿨다.",
+        "다른 사람을 대신해 받는 금액은 기업이 받을 대가에서 제외한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 5,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-06",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "재무제표 요소",
+      "prompt": "재무보고를 위한 개념체계에서 수익과 비용에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "수익과 비용은 기업의 재무상태와 관련된 재무제표 요소이다.",
+        "자본청구권 보유자로부터의 출자는 수익이 아니며 자본청구권 보유자에 대한 분배는 비용이 아니다.",
+        "수익은 자산의 증가 또는 부채의 감소로서 자본의 증가를 가져오며, 자본청구권 보유자의 출자와 관련된 것을 제외한다.",
+        "수익과 비용의 서로 다른 특성별로 정보를 별도로 제공하면 재무제표이용자들이 기업의 재무성과를 이해하는 데 도움이 될 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "재무보고를 위한 개념체계에서 수익과 비용에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  수익과 비용은 기업의 재무상태와 관련된 재무제표 요소이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  자본청구권 보유자로부터의 출자는 수익이 아니며 자본청구권 보유자에 대한 분배는 비용이 아니다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  수익은 자산의 증가 또는 부채의 감소로서 자본의 증가를 가져오며, 자본청구권 보유자의 출자와 관련된 것을 제외한다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수익과 비용의 서로 다른 특성별로 정보를 별도로 제공하면 "
+              },
+              {
+                "type": "text",
+                "text": "재무제표이용자들이 기업의 재무성과를 이해하는 데 도움이 될 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "재무보고를 위한 개념체계에서 수익과 비용에 대한 설명으로 옳지 않은 것은?\n①수익과 비용은 기업의 재무상태와 관련된 재무제표 요소이다.\n②자본청구권 보유자로부터의 출자는 수익이 아니며 자본청구권 보유자에 대한 분배는 비용이 아니다.\n③수익은 자산의 증가 또는 부채의 감소로서 자본의 증가를 가져오며, 자본청구권 보유자의 출자와 관련된 것을 제외한다.\n④수익과 비용의 서로 다른 특성별로 정보를 별도로 제공하면 재무제표이용자들이 기업의 재무성과를 이해하는 데 도움이 될 수 있다.",
+      "answer": 0,
+      "explanation": "수익과 비용은 한 기간의 재무성과를 설명한다. 특정 시점의 재무상태를 나타내는 요소는 자산, 부채, 자본이다.",
+      "choiceNotes": [
+        "재무성과 요소를 재무상태 요소로 잘못 분류했다.",
+        "소유주로서의 출자와 분배는 손익에서 제외한다.",
+        "출자를 제외하고 자산 증가나 부채 감소로 자본이 증가하면 수익에 해당한다.",
+        "성격이 다른 수익과 비용을 나눠 보면 성과의 원인을 이해하기 쉽다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 6,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-07",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "충실한 표현",
+      "prompt": "재무보고를 위한 개념체계에서 유용한 재무정보의 질적 특성에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "중립적 서술은 재무정보의 선택이나 표시에 편의가 없는 것이다.",
+        "재무정보가 유용하기 위해서는 목적적합해야 하고 나타내고자 하는 바를 충실하게 표현해야 한다.",
+        "완전한 서술은 필요한 기술과 설명을 포함하여 이용자가 서술되는 현상을 이해하는 데 필요한 모든 정보를 포함하는 것이다.",
+        "오류가 없는 서술이란 현상의 기술에 오류나 누락이 없고, 재무보고 정보를 생산하는 데 사용되는 절차의 선택과 적용시 절차상 오류가 없으며, 서술의 모든 면이 완벽하게 정확하다는 것을 의미한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "재무보고를 위한 개념체계에서 유용한 재무정보의 질적 특성에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  중립적 서술은 재무정보의 선택이나 표시에 편의가 없는 것이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  재무정보가 유용하기 위해서는 목적적합해야 하고 나타내고자 하는 바를 충실하게 표현해야 한다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "완전한 서술은 필요한 기술과 설명을 포함하여 이용자가 서술되는 "
+              },
+              {
+                "type": "text",
+                "text": "현상을 이해하는 데 필요한 모든 정보를 포함하는 것이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  오류가 없는 서술이란 현상의 기술에 오류나 누락이 없고, 재무"
+              },
+              {
+                "type": "text",
+                "text": "보고 정보를 생산하는 데 사용되는 절차의 선택과 적용시 절차상 "
+              },
+              {
+                "type": "text",
+                "text": "오류가 없으며, 서술의 모든 면이 완벽하게 정확하다는 것을 "
+              },
+              {
+                "type": "text",
+                "text": "의미한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "재무보고를 위한 개념체계에서 유용한 재무정보의 질적 특성에 대한 설명으로 옳지 않은 것은?\n①중립적 서술은 재무정보의 선택이나 표시에 편의가 없는 것이다.\n②재무정보가 유용하기 위해서는 목적적합해야 하고 나타내고자 하는 바를 충실하게 표현해야 한다.\n③완전한 서술은 필요한 기술과 설명을 포함하여 이용자가 서술되는 현상을 이해하는 데 필요한 모든 정보를 포함하는 것이다.\n④오류가 없는 서술이란 현상의 기술에 오류나 누락이 없고, 재무보고 정보를 생산하는 데 사용되는 절차의 선택과 적용시 절차상 오류가 없으며, 서술의 모든 면이 완벽하게 정확하다는 것을 의미한다.",
+      "answer": 3,
+      "explanation": "오류가 없다는 것은 현상에 대한 설명과 추정 절차의 선택·적용에 잘못이 없다는 뜻이다. 추정치에 불확실성이 남아 있어도 충실하게 표현할 수 있다.",
+      "choiceNotes": [
+        "중립성은 특정 결과로 유도하려는 편향을 배제한다.",
+        "목적적합성과 충실한 표현은 근본적인 질적 특성이다.",
+        "완전성은 현상 이해에 필요한 설명까지 포함하는 성질이다.",
+        "추정 결과의 모든 면이 완벽하게 정확해야 한다는 요구는 지나치다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 7,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-08",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "선입선출법",
+      "prompt": "다음은 (주)한국의 재고자산 관련 자료이다. 선입선출법을 적용할 경우, (주)한국이 재무상태표에 인식할 기말 재고액은? (단, 재고자산 감모 및 평가손실은 발생하지 않았으며, 재고자산은 계속기록법에 의한다)\n일자 구분 수량 단가\n1월 1일 전기이월 100개 ￦ 1,000\n4월 4일 매입 500개 ￦ 1,100\n7월 2일 매출 200개 ￦ 1,700\n8월 9일 매입 300개 ￦ 1,400\n9월 7일 매출 450개 ￦ 2,100",
+      "options": [
+        "￦ 265,000",
+        "￦ 275,000",
+        "￦ 350,000",
+        "￦ 360,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음은 (주)한국의 재고자산 관련 자료이다. 선입선출법을 적용할 "
+            },
+            {
+              "type": "text",
+              "text": "경우, (주)한국이 재무상태표에 인식할 기말 재고액은? (단, 재고자산 "
+            },
+            {
+              "type": "text",
+              "text": "감모 및 평가손실은 발생하지 않았으며, 재고자산은 계속기록법에 의한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "상품 거래",
+              "rows": [
+                [
+                  "일자",
+                  "구분",
+                  "수량",
+                  "단가"
+                ],
+                [
+                  "1월 1일",
+                  "전기이월",
+                  "100개",
+                  "￦ 1,000"
+                ],
+                [
+                  "4월 4일",
+                  "매입",
+                  "500개",
+                  "￦ 1,100"
+                ],
+                [
+                  "7월 2일",
+                  "매출",
+                  "200개",
+                  "￦ 1,700"
+                ],
+                [
+                  "8월 9일",
+                  "매입",
+                  "300개",
+                  "￦ 1,400"
+                ],
+                [
+                  "9월 7일",
+                  "매출",
+                  "450개",
+                  "￦ 2,100"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 265,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 275,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 350,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 360,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 (주)한국의 재고자산 관련 자료이다. 선입선출법을 적용할 경우, (주)한국이 재무상태표에 인식할 기말 재고액은? (단, 재고자산 감모 및 평가손실은 발생하지 않았으며, 재고자산은 계속기록법에 의한다)\n일자 구분 수량 단가\n1월 1일 전기이월 100개 ￦ 1,000\n4월 4일 매입 500개 ￦ 1,100\n7월 2일 매출 200개 ￦ 1,700\n8월 9일 매입 300개 ￦ 1,400\n9월 7일 매출 450개 ￦ 2,100\n①￦ 265,000\n②￦ 275,000\n③￦ 350,000\n④￦ 360,000",
+      "answer": 2,
+      "explanation": "7월 판매 후에는 4월에 산 상품 400개가 남는다. 8월에 300개를 더 사고 9월에 450개를 팔면 4월분 400개와 8월분 50개가 나간다.",
+      "choiceNotes": [
+        "남은 수량은 모두 8월 매입분이므로 싼 단가와 섞지 않는다.",
+        "250개에 4월 단가 1,100원을 적용한 금액이다.",
+        "8월 매입분 250개에 1,400원을 곱한 35만 원이다.",
+        "36만 원은 남은 250개에 적용할 단가 1,400원과 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 8,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-09",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "총자산회전율",
+      "prompt": "다음 자료를 이용한 (주)한국의 당기순이익은?\n항목 수치\n○  기초총자산 ￦ 400,000\n○  기말총자산 ￦ 200,000\n○  매출액순이익률 20 %\n○  총자산회전율(평균총자산 기준) 5회",
+      "options": [
+        "￦ 150,000",
+        "￦ 200,000",
+        "￦ 300,000",
+        "￦ 350,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음 자료를 이용한 (주)한국의 당기순이익은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "총자산과 수익성",
+              "rows": [
+                [
+                  "항목",
+                  "수치"
+                ],
+                [
+                  "○  기초총자산",
+                  "￦ 400,000"
+                ],
+                [
+                  "○  기말총자산",
+                  "￦ 200,000"
+                ],
+                [
+                  "○  매출액순이익률",
+                  "20 %"
+                ],
+                [
+                  "○  총자산회전율(평균총자산 기준)",
+                  "5회"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 150,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 200,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 300,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 350,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 자료를 이용한 (주)한국의 당기순이익은?\n항목 수치\n○  기초총자산 ￦ 400,000\n○  기말총자산 ￦ 200,000\n○  매출액순이익률 20 %\n○  총자산회전율(평균총자산 기준) 5회\n①￦ 150,000\n②￦ 200,000\n③￦ 300,000\n④￦ 350,000",
+      "answer": 2,
+      "explanation": "평균총자산은 (40만＋20만)÷2＝30만 원이다. 여기에 회전율 5회를 곱해 매출액 150만 원을 구하고 순이익률 20%를 적용한다.",
+      "choiceNotes": [
+        "15만 원은 매출액에 10%를 적용한 결과다.",
+        "기말 자산만을 회전율 계산에 쓰면 20만 원이 나온다.",
+        "150만 원의 20%는 30만 원이다.",
+        "35만 원이 되려면 매출액이 175만 원이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 9,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-10",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "선급보험료 수정",
+      "prompt": "(주)한국은 20×1년 10월 1일에 1년 치 보험료 ￦ 360,000을 미리 현금 지급하고 선급보험료로 인식하였을 경우, 20×1년 기말 수정분개로 옳은 것은? (단, 기간은 월할 계산한다)",
+      "options": [
+        "(차) 보험료 ￦ 90,000    (대) 선급보험료 ￦ 90,000",
+        "(차) 선급보험료 ￦ 90,000    (대) 보험료 ￦ 90,000",
+        "(차) 보험료 ￦ 270,000    (대) 선급보험료 ￦ 270,000",
+        "(차) 선급보험료 ￦ 360,000    (대) 보험료 ￦ 360,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국은 20×1년 10월 1일에 1년 치 보험료 ￦ 360,000을 미리 현금 지급하고 선급보험료로 인식하였을 경우, 20×1년 기말 수정분개로 옳은 것은? (단, 기간은 월할 계산한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 보험료 ￦ 90,000    (대) 선급보험료 ￦ 90,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 선급보험료 ￦ 90,000    (대) 보험료 ￦ 90,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 보험료 ￦ 270,000    (대) 선급보험료 ￦ 270,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "(차) 선급보험료 ￦ 360,000    (대) 보험료 ￦ 360,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국은 20×1년 10월 1일에 1년 치 보험료 ￦ 360,000을 미리 현금 지급하고 선급보험료로 인식하였을 경우, 20×1년 기말 수정분개로 옳은 것은? (단, 기간은 월할 계산한다)\n①(차) 보험료 ￦ 90,000    (대) 선급보험료 ￦ 90,000\n②(차) 선급보험료 ￦ 90,000    (대) 보험료 ￦ 90,000\n③(차) 보험료 ￦ 270,000    (대) 선급보험료 ￦ 270,000\n④(차) 선급보험료 ￦ 360,000    (대) 보험료 ￦ 360,000",
+      "answer": 0,
+      "explanation": "10월부터 12월까지 3개월이 경과했다. 미리 자산으로 기록한 36만 원 중 36만×3/12＝9만 원을 당기 비용으로 옮긴다.",
+      "choiceNotes": [
+        "보험료를 차변, 선급보험료를 대변에 각각 9만 원 기록한다.",
+        "차변과 대변을 바꾸면 선급액이 오히려 늘어난다.",
+        "27만 원은 다음 연도에 해당하는 미경과분이다.",
+        "지급할 때 이미 전액을 선급보험료로 기록했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 10,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-11",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "사채 발행비",
+      "prompt": "다음 자료를 이용한 (주)한국이 사채발행 시 인식할 사채할인발행차금은?\n○  20×1년 초 (주)한국은 사채를 ￦ 9,700에 발행하였다. \n○  이 사채의 액면금액은 ￦ 10,000이며 액면이자율은 연 7 %로 매년 말 이자를 지급하며 만기는 3년이다.\n○  사채발행에 따른 납입금은 입금되었고, 사채발행비 ￦ 200은 현금으로 지급하였다.",
+      "options": [
+        "￦ 100",
+        "￦ 300",
+        "￦ 500",
+        "￦ 700"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음 자료를 이용한 (주)한국이 사채발행 시 인식할 사채할인발행"
+            },
+            {
+              "type": "text",
+              "text": "차금은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "○  20×1년 초 (주)한국은 사채를 ￦ 9,700에 발행하였다. \n○  이 사채의 액면금액은 ￦ 10,000이며 액면이자율은 연 7 %로 매년 말 이자를 지급하며 만기는 3년이다.\n○  사채발행에 따른 납입금은 입금되었고, 사채발행비 ￦ 200은 현금으로 지급하였다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 300"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 500"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 700"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 자료를 이용한 (주)한국이 사채발행 시 인식할 사채할인발행차금은?\n○  20×1년 초 (주)한국은 사채를 ￦ 9,700에 발행하였다. \n○  이 사채의 액면금액은 ￦ 10,000이며 액면이자율은 연 7 %로 매년 말 이자를 지급하며 만기는 3년이다.\n○  사채발행에 따른 납입금은 입금되었고, 사채발행비 ￦ 200은 현금으로 지급하였다.\n①￦ 100\n②￦ 300\n③￦ 500\n④￦ 700",
+      "answer": 2,
+      "explanation": "발행가액 9,700원에서 발행비 200원을 빼면 최초 장부금액은 9,500원이다. 액면금액과 이 금액의 차이를 구한다.",
+      "choiceNotes": [
+        "할인액 300원에서 발행비를 빼는 방향이 반대다.",
+        "액면금액과 발행가액만 비교하여 발행비가 빠졌다.",
+        "10,000－9,500＝500원이다.",
+        "발행비 200원을 두 번 반영하면 700원이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 11,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-12",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "자본 거래",
+      "prompt": "자본 거래가 발행주식수와 자본금에 미치는 영향에 대한 연결로 옳지 않은 것은?\n자본 거래    발행주식수      자본금",
+      "options": [
+        "주식배당  증가    불변",
+        "무상감자  감소    감소",
+        "무상증자  증가    증가",
+        "주식분할  증가    불변"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "자본 거래가 발행주식수와 자본금에 미치는 영향에 대한 연결로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " 자본 거래 ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " 발행주식수 ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": " 자본금 ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "    주식배당  증가    불변"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "    무상감자  감소    감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "    무상증자  증가    증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "    주식분할  증가    불변"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자본 거래가 발행주식수와 자본금에 미치는 영향에 대한 연결로 옳지 않은 것은?\n자본 거래    발행주식수      자본금\n①주식배당  증가    불변\n②무상감자  감소    감소\n③무상증자  증가    증가\n④주식분할  증가    불변",
+      "answer": 0,
+      "explanation": "주식배당은 이익잉여금의 일부를 자본금으로 옮겨 주식을 발행한다. 자본총계가 그대로여도 자본금은 증가한다.",
+      "choiceNotes": [
+        "발행주식 수와 자본금이 모두 증가한다.",
+        "주식 소각을 통한 무상감자는 주식 수와 자본금을 줄인다.",
+        "무상증자는 잉여금을 자본금으로 전입하고 주식을 발행한다.",
+        "주식분할은 주식 수를 늘리면서 자본금 총액을 유지한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 12,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-13",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "소모품 결산",
+      "prompt": "수정전시산표의 소모품 계정에 ￦ 150,000이 차변 잔액으로 기입되어 있고 기말의 소모품 실제 재고액은 ￦ 120,000으로 확인된 경우, 소모품에 대한 결산수정분개의 영향으로 옳은 것은?",
+      "options": [
+        "비용은 ￦ 30,000 발생한다.",
+        "자산은 ￦ 120,000 증가한다.",
+        "소모품은 ￦ 150,000으로 계상한다.",
+        "당기순이익에는 영향을 주지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "수정전시산표의 소모품 계정에 ￦ 150,000이 차변 잔액으로 기입되어 "
+            },
+            {
+              "type": "text",
+              "text": "있고 기말의 소모품 실제 재고액은 ￦ 120,000으로 확인된 경우, 소모품에 대한 결산수정분개의 영향으로 옳은 것은? "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  비용은 ￦ 30,000 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  자산은 ￦ 120,000 증가한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  소모품은 ￦ 150,000으로 계상한다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  당기순이익에는 영향을 주지 않는다. "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "수정전시산표의 소모품 계정에 ￦ 150,000이 차변 잔액으로 기입되어 있고 기말의 소모품 실제 재고액은 ￦ 120,000으로 확인된 경우, 소모품에 대한 결산수정분개의 영향으로 옳은 것은?\n①비용은 ￦ 30,000 발생한다.\n②자산은 ￦ 120,000 증가한다.\n③소모품은 ￦ 150,000으로 계상한다.\n④당기순이익에는 영향을 주지 않는다.",
+      "answer": 0,
+      "explanation": "장부에 남아 있는 15만 원과 실제 남은 12만 원의 차이 3만 원은 사용한 소모품이다. 비용을 차변에 기록하고 자산을 줄인다.",
+      "choiceNotes": [
+        "소모품비 3만 원을 인식한다.",
+        "12만 원은 수정 후 자산 잔액이다.",
+        "사용액을 차감해 장부금액을 실사액과 맞춘다.",
+        "비용이 늘어 당기순이익이 3만 원 감소한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 13,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-14",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "차량 처분손익",
+      "prompt": "(주)한국은 20×1년 7월 1일 영업용 차량운반구(원가모형 적용, 내용연수 5년, 연수합계법 감가상각, 잔존가치 ￦ 100,000)를 ￦ 1,000,000에 취득하여 즉시 사용하고 있다. (주)한국이 동 차량운반구를 20×2년 10월 1일 현금 ￦ 700,000을 받고 처분했을 경우, 20×2년도 당기순이익에 미치는 영향은? (단, 기간은 월할 계산한다)",
+      "options": [
+        "￦ 60,000 증가",
+        "￦ 120,000 증가",
+        "￦ 150,000 감소",
+        "￦ 200,000 감소"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국은 20×1년 7월 1일 영업용 차량운반구(원가모형 적용, "
+            },
+            {
+              "type": "text",
+              "text": "내용연수 5년, 연수합계법 감가상각, 잔존가치 ￦ 100,000)를 "
+            },
+            {
+              "type": "text",
+              "text": "￦ 1,000,000에 취득하여 즉시 사용하고 있다. (주)한국이 동 차량"
+            },
+            {
+              "type": "text",
+              "text": "운반구를 20×2년 10월 1일 현금 ￦ 700,000을 받고 처분했을 경우, "
+            },
+            {
+              "type": "text",
+              "text": "20×2년도 당기순이익에 미치는 영향은? (단, 기간은 월할 계산한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 60,000 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 120,000 증가"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 150,000 감소"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 200,000 감소"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국은 20×1년 7월 1일 영업용 차량운반구(원가모형 적용, 내용연수 5년, 연수합계법 감가상각, 잔존가치 ￦ 100,000)를 ￦ 1,000,000에 취득하여 즉시 사용하고 있다. (주)한국이 동 차량운반구를 20×2년 10월 1일 현금 ￦ 700,000을 받고 처분했을 경우, 20×2년도 당기순이익에 미치는 영향은? (단, 기간은 월할 계산한다)\n①￦ 60,000 증가\n②￦ 120,000 증가\n③￦ 150,000 감소\n④￦ 200,000 감소",
+      "answer": 2,
+      "explanation": "상각대상액 90만 원에 첫해 상각률 5/15와 반년을 적용하면 전기 상각비는 15만 원이다. 당기 초 장부금액 85만 원과 처분대금 70만 원의 차이가 당기 전체 손익에 미치는 영향이다.",
+      "choiceNotes": [
+        "당기 상각비 21만 원을 반영한 뒤의 처분이익만 보면 6만 원이다.",
+        "처분대금이 기초 장부금액보다 작아 전체 이익은 늘지 않는다.",
+        "당기 감가상각비 21만 원과 처분이익 6만 원을 합치면 15만 원 감소한다.",
+        "기초 장부금액과 받은 현금의 차이는 20만 원보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 14,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-15",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "지방자치단체 부채",
+      "prompt": "｢지방자치단체 회계기준에 관한 규칙｣상 부채에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "재정상태표상 부채는 유동부채, 장기차입부채, 장기충당부채 및 기타비유동부채로 분류한다.",
+        "비화폐성 외화부채는 해당 부채를 부담한 당시의 적절한 환율로 평가한 가액을 재정상태표 가액으로 함을 원칙으로 한다.",
+        "부채의 가액은 회계실체가 지급의무를 지는 채무액을 말하며, 채무액은 ｢지방자치단체 회계기준에 관한 규칙｣에서 정하는 것을 제외하고는 만기상환가액으로 함을 원칙으로 한다.",
+        "장기연불조건의 매매거래, 장기금전대차거래 또는 이와 유사한 거래에서 발생하는 채무로서 명목가액과 현재가치의 차이가 중요한 경우에는 이를 현재가치로 평가한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢지방자치단체 회계기준에 관한 규칙｣상 부채에 대한 설명으로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  재정상태표상 부채는 유동부채, 장기차입부채, 장기충당부채 및 기타비유동부채로 분류한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  비화폐성 외화부채는 해당 부채를 부담한 당시의 적절한 환율로 평가한 가액을 재정상태표 가액으로 함을 원칙으로 한다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부채의 가액은 회계실체가 지급의무를 지는 채무액을 말하며, "
+              },
+              {
+                "type": "text",
+                "text": "채무액은 ｢지방자치단체 회계기준에 관한 규칙｣에서 정하는 것을 "
+              },
+              {
+                "type": "text",
+                "text": "제외하고는 만기상환가액으로 함을 원칙으로 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  장기연불조건의 매매거래, 장기금전대차거래 또는 이와 유사한 "
+              },
+              {
+                "type": "text",
+                "text": "거래에서 발생하는 채무로서 명목가액과 현재가치의 차이가 "
+              },
+              {
+                "type": "text",
+                "text": "중요한 경우에는 이를 현재가치로 평가한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지방자치단체 회계기준에 관한 규칙｣상 부채에 대한 설명으로 옳지 않은 것은?\n①재정상태표상 부채는 유동부채, 장기차입부채, 장기충당부채 및 기타비유동부채로 분류한다.\n②비화폐성 외화부채는 해당 부채를 부담한 당시의 적절한 환율로 평가한 가액을 재정상태표 가액으로 함을 원칙으로 한다.\n③부채의 가액은 회계실체가 지급의무를 지는 채무액을 말하며, 채무액은 ｢지방자치단체 회계기준에 관한 규칙｣에서 정하는 것을 제외하고는 만기상환가액으로 함을 원칙으로 한다.\n④장기연불조건의 매매거래, 장기금전대차거래 또는 이와 유사한 거래에서 발생하는 채무로서 명목가액과 현재가치의 차이가 중요한 경우에는 이를 현재가치로 평가한다.",
+      "answer": 0,
+      "explanation": "시험일 지방자치단체 회계기준에 관한 규칙 제21조는 부채를 유동부채, 장기차입부채, 기타비유동부채로 나눈다.",
+      "choiceNotes": [
+        "장기충당부채를 독립된 네 번째 분류로 추가했다.",
+        "비화폐성 외화부채는 원칙적으로 부담 당시의 적절한 환율을 적용한다.",
+        "별도 규정이 없으면 만기상환가액을 기준으로 한다.",
+        "장기거래에서 현재가치와 명목가액 차이가 중요하면 현재가치를 쓴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 15,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-16",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "정부회계 자산평가",
+      "prompt": "｢국가회계기준에 관한 규칙｣ 및 ｢지방자치단체 회계기준에 관한 규칙｣상 자산ㆍ부채의 평가에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "｢국가회계기준에 관한 규칙｣상 투자증권은 매입가액에 부대비용을 더하고 종목별로 총평균법 등을 적용하여 산정한 가액을 취득원가로 한다.",
+        "｢지방자치단체 회계기준에 관한 규칙｣상 주민편의시설은 당해 자산의 건설원가나 매입가액에 부대비용을 더한 취득원가로 평가함을 원칙으로 한다.",
+        "｢지방자치단체 회계기준에 관한 규칙｣상 재정상태표에 기록하는 자산의 가액은 해당 자산의 취득원가를 기초로 하여 계상함을 원칙으로 한다.",
+        "｢국가회계기준에 관한 규칙｣상 무형자산은 정액법 또는 생산량비례법에 따라 해당 자산을 사용할 수 있는 시점부터 합리적인 기간 동안 상각한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢국가회계기준에 관한 규칙｣ 및 ｢지방자치단체 회계기준에 관한 "
+            },
+            {
+              "type": "text",
+              "text": "규칙｣상 자산ㆍ부채의 평가에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "｢국가회계기준에 관한 규칙｣상 투자증권은 매입가액에 부대비용을 "
+              },
+              {
+                "type": "text",
+                "text": "더하고 종목별로 총평균법 등을 적용하여 산정한 가액을 취득"
+              },
+              {
+                "type": "text",
+                "text": "원가로 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ｢지방자치단체 회계기준에 관한 규칙｣상 주민편의시설은 당해 "
+              },
+              {
+                "type": "text",
+                "text": "자산의 건설원가나 매입가액에 부대비용을 더한 취득원가로 "
+              },
+              {
+                "type": "text",
+                "text": "평가함을 원칙으로 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ｢지방자치단체 회계기준에 관한 규칙｣상 재정상태표에 기록하는 자산의 가액은 해당 자산의 취득원가를 기초로 하여 계상함을 원칙으로 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ｢국가회계기준에 관한 규칙｣상 무형자산은 정액법 또는 생산량비례법에 따라 해당 자산을 사용할 수 있는 시점부터 합리적인 기간 동안 상각한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢국가회계기준에 관한 규칙｣ 및 ｢지방자치단체 회계기준에 관한 규칙｣상 자산ㆍ부채의 평가에 대한 설명으로 옳지 않은 것은?\n①｢국가회계기준에 관한 규칙｣상 투자증권은 매입가액에 부대비용을 더하고 종목별로 총평균법 등을 적용하여 산정한 가액을 취득원가로 한다.\n②｢지방자치단체 회계기준에 관한 규칙｣상 주민편의시설은 당해 자산의 건설원가나 매입가액에 부대비용을 더한 취득원가로 평가함을 원칙으로 한다.\n③｢지방자치단체 회계기준에 관한 규칙｣상 재정상태표에 기록하는 자산의 가액은 해당 자산의 취득원가를 기초로 하여 계상함을 원칙으로 한다.\n④｢국가회계기준에 관한 규칙｣상 무형자산은 정액법 또는 생산량비례법에 따라 해당 자산을 사용할 수 있는 시점부터 합리적인 기간 동안 상각한다.",
+      "answer": 3,
+      "explanation": "국가회계기준에 관한 규칙 제39조 제2항은 무형자산을 사용할 수 있는 시점부터 합리적인 기간에 걸쳐 정액법으로 상각하도록 한다.",
+      "choiceNotes": [
+        "국가 투자증권 취득원가에는 매입부대비용이 포함된다.",
+        "지방의 주민편의시설은 건설원가나 매입가액에 부대비용을 더한다.",
+        "지방의 재정상태표 자산 평가는 취득원가가 원칙이다.",
+        "생산량비례법도 선택할 수 있다고 덧붙인 부분이 잘못이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 16,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-17",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "단계배부법",
+      "prompt": "(주)한국은 보조부문(S1, S2)과 제조부문(P1, P2)을 가지고 있고, 보조부문 원가들을 제조부문으로 배부한다. 다음 자료에 의하여 보조부문원가를 단계배부법으로 배부할 경우, 배부 후 제조부문 P1의 원가합계는? (단, S1을 먼저 배부한다)\n구분 보조부문 S1 보조부문 S2 제조부문 P1 제조부문 P2\n부문원가 ￦ 100,000 ￦ 200,000 ￦ 300,000 ￦ 400,000\nS1 서비스 제공 비율 － 30 % 40 % 30 %\nS2 서비스 제공 비율 40 % － 30 % 30 %",
+      "options": [
+        "￦ 309,000",
+        "￦ 400,000",
+        "￦ 409,000",
+        "￦ 455,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국은 보조부문(S1, S2)과 제조부문(P1, P2)을 가지고 있고, "
+            },
+            {
+              "type": "text",
+              "text": "보조부문 원가들을 제조부문으로 배부한다. 다음 자료에 의하여 "
+            },
+            {
+              "type": "text",
+              "text": "보조부문원가를 단계배부법으로 배부할 경우, 배부 후 제조부문 P1의 "
+            },
+            {
+              "type": "text",
+              "text": "원가합계는? (단, S1을 먼저 배부한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "부문원가와 서비스 제공 비율",
+              "rows": [
+                [
+                  "구분",
+                  "보조부문 S1",
+                  "보조부문 S2",
+                  "제조부문 P1",
+                  "제조부문 P2"
+                ],
+                [
+                  "부문원가",
+                  "￦ 100,000",
+                  "￦ 200,000",
+                  "￦ 300,000",
+                  "￦ 400,000"
+                ],
+                [
+                  "S1 서비스 제공 비율",
+                  "－",
+                  "30 %",
+                  "40 %",
+                  "30 %"
+                ],
+                [
+                  "S2 서비스 제공 비율",
+                  "40 %",
+                  "－",
+                  "30 %",
+                  "30 %"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 309,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 400,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 409,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 455,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국은 보조부문(S1, S2)과 제조부문(P1, P2)을 가지고 있고, 보조부문 원가들을 제조부문으로 배부한다. 다음 자료에 의하여 보조부문원가를 단계배부법으로 배부할 경우, 배부 후 제조부문 P1의 원가합계는? (단, S1을 먼저 배부한다)\n구분 보조부문 S1 보조부문 S2 제조부문 P1 제조부문 P2\n부문원가 ￦ 100,000 ￦ 200,000 ￦ 300,000 ￦ 400,000\nS1 서비스 제공 비율 － 30 % 40 % 30 %\nS2 서비스 제공 비율 40 % － 30 % 30 %\n①￦ 309,000\n②￦ 400,000\n③￦ 409,000\n④￦ 455,000",
+      "answer": 3,
+      "explanation": "S1에서 P1으로 10만 원의 40%인 4만 원, S2로 3만 원을 보낸다. S2의 23만 원은 이미 배부한 S1을 빼고 P1과 P2에 30 대 30으로 나눈다.",
+      "choiceNotes": [
+        "P1 자체 원가 30만 원에 S1 배부액만 더해도 34만 원이다.",
+        "P1이 받는 두 배부액의 합은 10만 원보다 많다.",
+        "40만 9천 원은 S2 원가의 30%만 더한 값으로 배부 비율을 다시 계산해야 한다.",
+        "30만＋4만＋11만 5천＝45만 5천 원이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 17,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-18",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "의사결정 관련원가",
+      "prompt": "원가의 분류에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "기초원가와 전환(가공)원가에 공통으로 포함되는 원가는 직접노무원가이다.",
+        "매몰원가는 경영자가 통제할 수 있는 원가로서 의사결정과 관련이 있는 원가이다.",
+        "변동원가와 고정원가의 구분은 원가행태에 대한 가정이 유지되는 관련범위 내에서 유효하다.",
+        "발생한 원가를 원가대상별로 추적할 수 있는가에 따라서 직접원가와 간접원가로 분류된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "원가의 분류에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기초원가와 전환(가공)원가에 공통으로 포함되는 원가는 직접"
+              },
+              {
+                "type": "text",
+                "text": "노무원가이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "매몰원가는 경영자가 통제할 수 있는 원가로서 의사결정과 관련이 "
+              },
+              {
+                "type": "text",
+                "text": "있는 원가이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "변동원가와 고정원가의 구분은 원가행태에 대한 가정이 유지되는 "
+              },
+              {
+                "type": "text",
+                "text": "관련범위 내에서 유효하다. "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "발생한 원가를 원가대상별로 추적할 수 있는가에 따라서 직접원가와 "
+              },
+              {
+                "type": "text",
+                "text": "간접원가로 분류된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "원가의 분류에 대한 설명으로 옳지 않은 것은?\n①기초원가와 전환(가공)원가에 공통으로 포함되는 원가는 직접노무원가이다.\n②매몰원가는 경영자가 통제할 수 있는 원가로서 의사결정과 관련이 있는 원가이다.\n③변동원가와 고정원가의 구분은 원가행태에 대한 가정이 유지되는 관련범위 내에서 유효하다.\n④발생한 원가를 원가대상별로 추적할 수 있는가에 따라서 직접원가와 간접원가로 분류된다.",
+      "answer": 1,
+      "explanation": "매몰원가는 과거에 이미 발생하여 현재 어느 대안을 선택해도 되돌릴 수 없는 원가다. 대안 간 차이가 없어 의사결정에서 제외한다.",
+      "choiceNotes": [
+        "직접노무원가는 기초원가와 가공원가 양쪽에 들어간다.",
+        "현재 경영자가 통제하고 바꿀 수 있다는 설명이 잘못이다.",
+        "관련범위를 벗어나면 고정비 총액이나 단위당 변동비가 달라질 수 있다.",
+        "직접 추적 여부는 직접원가와 간접원가의 구분 기준이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 18,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-19",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "정상공손수량",
+      "prompt": "(주)한국은 단일제품을 대량으로 생산하고 있으며, 종합원가계산을 적용하고 있다. 원재료는 공정 초기에 투입되고 전환(가공)원가는 공정 전반에 걸쳐 균등하게 발생하며, 20×1년 3월의 생산자료는 다음과 같다.\n○  3월 초 재공품 재고는 2,000개이고 완성도는 60 %이다.\n○  3월 중 생산에 착수한 물량은 18,000개이고 3월 말까지 15,000개를 완성했다.\n○  3월 말 재공품 재고는 3,000개이고 완성도는 70 %이다.\n(주)한국은 선입선출법을 적용하고 있으며, 공정의 50 % 시점에서 품질검사를 하고 있다. 정상공손은 품질검사에 합격한 수량의 10 %로 하고 있을 때, 정상공손수량은?",
+      "options": [
+        "1,500개",
+        "1,600개",
+        "1,700개",
+        "1,800개"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "(주)한국은 단일제품을 대량으로 생산하고 있으며, 종합원가계산을 적용하고 있다. 원재료는 공정 초기에 투입되고 전환(가공)원가는 공정 전반에 걸쳐 균등하게 발생하며, 20×1년 3월의 생산자료는 다음과 같다."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "○  3월 초 재공품 재고는 2,000개이고 완성도는 60 %이다.\n○  3월 중 생산에 착수한 물량은 18,000개이고 3월 말까지 15,000개를 완성했다.\n○  3월 말 재공품 재고는 3,000개이고 완성도는 70 %이다."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    (주)한국은 선입선출법을 적용하고 있으며, 공정의 50 % 시점에서 "
+            },
+            {
+              "type": "text",
+              "text": "품질검사를 하고 있다. 정상공손은 품질검사에 합격한 수량의 10 %로 "
+            },
+            {
+              "type": "text",
+              "text": "하고 있을 때, 정상공손수량은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1,500개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1,600개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1,700개"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1,800개"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(주)한국은 단일제품을 대량으로 생산하고 있으며, 종합원가계산을 적용하고 있다. 원재료는 공정 초기에 투입되고 전환(가공)원가는 공정 전반에 걸쳐 균등하게 발생하며, 20×1년 3월의 생산자료는 다음과 같다.\n○  3월 초 재공품 재고는 2,000개이고 완성도는 60 %이다.\n○  3월 중 생산에 착수한 물량은 18,000개이고 3월 말까지 15,000개를 완성했다.\n○  3월 말 재공품 재고는 3,000개이고 완성도는 70 %이다.\n(주)한국은 선입선출법을 적용하고 있으며, 공정의 50 % 시점에서 품질검사를 하고 있다. 정상공손은 품질검사에 합격한 수량의 10 %로 하고 있을 때, 정상공손수량은?\n①1,500개\n②1,600개\n③1,700개\n④1,800개",
+      "answer": 1,
+      "explanation": "기초재공품은 완성도 60%로 검사점을 이미 지났다. 당기 완성 15,000개에서 기초 2,000개를 빼고 검사점을 지난 기말재공품 3,000개를 더하면 당기 합격량은 16,000개다.",
+      "choiceNotes": [
+        "완성품만 집계하면 기초와 기말의 검사 시점 차이를 놓친다.",
+        "16,000개의 10%는 1,600개다.",
+        "기초재공품 2,000개 전부를 당기 검사량에서 제외해야 한다.",
+        "18,000개에는 전기에 검사받은 기초재공품이 포함된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 19,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-accounting-20",
+      "subjectId": "accounting",
+      "kind": "official",
+      "unit": "매출원가 계산",
+      "prompt": "다음은 (주)한국의 20×1년 원가자료이다. 20×1년 중 기초원가는 ￦ 30,000이고, 전환(가공)원가가 직접재료원가의 50 %이며, 제조간접원가는 ￦ 6,000이다. (주)한국의 20×1년 매출원가는?\n구분 기초 기말\n재공품 ￦ 3,500 ￦ 2,500\n제품 ￦ 4,000 ￦ 6,000",
+      "options": [
+        "￦ 30,000",
+        "￦ 32,000",
+        "￦ 35,000",
+        "￦ 37,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음은 (주)한국의 20×1년 원가자료이다. 20×1년 중 기초원가는 "
+            },
+            {
+              "type": "text",
+              "text": "￦ 30,000이고, 전환(가공)원가가 직접재료원가의 50 %이며, 제조"
+            },
+            {
+              "type": "text",
+              "text": "간접원가는 ￦ 6,000이다. (주)한국의 20×1년 매출원가는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "재고 잔액",
+              "rows": [
+                [
+                  "구분",
+                  "기초",
+                  "기말"
+                ],
+                [
+                  "재공품",
+                  "￦ 3,500",
+                  "￦ 2,500"
+                ],
+                [
+                  "제품",
+                  "￦ 4,000",
+                  "￦ 6,000"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 30,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 32,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 35,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ￦ 37,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 (주)한국의 20×1년 원가자료이다. 20×1년 중 기초원가는 ￦ 30,000이고, 전환(가공)원가가 직접재료원가의 50 %이며, 제조간접원가는 ￦ 6,000이다. (주)한국의 20×1년 매출원가는?\n구분 기초 기말\n재공품 ￦ 3,500 ￦ 2,500\n제품 ￦ 4,000 ￦ 6,000\n①￦ 30,000\n②￦ 32,000\n③￦ 35,000\n④￦ 37,000",
+      "answer": 2,
+      "explanation": "기초원가에 제조간접원가를 더한 당기총제조원가는 36,000원이다. 재공품이 1,000원 줄어 완성품 원가가 37,000원이 되고 제품은 2,000원 늘었다.",
+      "choiceNotes": [
+        "30,000원은 기초원가다.",
+        "재공품 감소는 당기제품제조원가를 늘리는 방향으로 반영한다.",
+        "37,000＋4,000－6,000＝35,000원이다.",
+        "37,000원은 제품 재고 증감을 반영하기 전의 완성품 원가다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 20,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a.hwpx",
+        "sha256": "a0a4a96cefc34ed874b3cfe9f497b229bb7026b1338b8c98033fdc2a87e2e12a",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, 자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음",
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}
