@@ -129,6 +129,17 @@ class ReviewedNineHistory(unittest.TestCase):
         marked = [t['text'] for line in rows[7]['content']['prompt'] for t in line if t.get('underline')]
         self.assertEqual(marked, ['다음 각 호의 금액'])
 
+    def test_national_tax_deductions(self):
+        rows = read('mobile/content/nine-history/national-2025-tax.json')['questions']
+        for row in rows:
+            self.assertIn('세부담 최소화', row['paperInstructions'])
+            self.assertTrue(row['paperInstructions'].endswith('판례에 의함'))
+        table, = [t for line in rows[11]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual(table['caption'], '부양가족 자료')
+        self.assertEqual([r[1] for r in table['rows']], ['나이', '47세', '80세', '68세', '68세', '23세', '18세'])
+        self.assertIn('500만 원', table['rows'][1][2])
+        self.assertIn('300만 원', table['rows'][5][2])
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

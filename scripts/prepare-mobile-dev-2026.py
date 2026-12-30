@@ -615,6 +615,10 @@ def table(xml, accounting=False, algorithms=False):
         assert any(run.get('charPrIDRef') == '24' and ''.join(run.itertext()) == '2'
                    for run in root.iterfind('.//{*}run'))
         return dict(type='text', text=rows[0][0].replace('CO2', 'CO₂'))
+    if rows[0] == ['구분', '나이', '비고']:
+        assert [row[0] for row in rows[1:]] == ['배우자', '부친', '모친', '장모', '아들', '딸']
+        assert all(len(row) == 3 for row in rows)
+        return dict(type='table', caption='부양가족 자료', rows=rows)
     if rows[0] == ['교육대상', '교육시간']:
         assert len(rows) == 3 and all(len(row) == 2 for row in rows)
         return dict(type='table', caption='작업내용 변경 시 교육', rows=rows)
