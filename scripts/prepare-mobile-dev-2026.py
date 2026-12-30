@@ -1938,6 +1938,22 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
         if folder == 'images/national/2024/database/':
             database_2024(n, prompt, options)
+        if folder == 'images/national/2024/tax/' and n in (7, 20):
+            cells = [t['text'] for t in prompt[1] if t['text'].strip()]
+            if n == 7:
+                assert cells[2:5] == ['구  분', '제  품', '반제품'] and cells[20] == cells[23] == '○'
+                tax_rows = [cells[i:i+3] for i in range(2, 20, 3)]
+                prompt[1:] = [[dict(type='text', text=' '.join(cells[:2]))],
+                              [dict(type='table', caption=cells[1], rows=tax_rows)],
+                              [dict(type='text', text=' '.join(cells[20:23]))],
+                              [dict(type='text', text=' '.join(cells[23:]))]]
+            else:
+                assert cells[:2] == ['구  분', '기준환율'] and len(cells) == 21
+                tax_rows = [cells[:2]]
+                for start, end in ((2, 7), (7, 11), (11, 16), (16, 21)):
+                    assert cells[end-3:end-1] == ['USD 1', '＝']
+                    tax_rows.append([''.join(cells[start:end-3]), ' '.join(cells[end-3:end])])
+                prompt[1] = [dict(type='table', caption='수출 거래', rows=tax_rows)]
         if folder == 'images/national/2024/economicsintro/':
             if n == 16:
                 # The HWP places both denominators on separate baselines.

@@ -593,6 +593,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('30√(3)', rows[9]['options'])
         self.assertIn('−6 dB', rows[17]['media'][0]['alt'])
 
+    def test_2024_tax_tables(self):
+        rows = read('mobile/content/nine-history/national-2024-tax.json')['questions']
+        self.assertNotIn('paperInstructions', rows[0])
+        self.assertEqual(rows[6]['content']['prompt'][2][0]['rows'][2], ['선입선출법', '1,800,000원', '600,000원'])
+        self.assertIn('2023.10.4.', rows[6]['prompt'])
+        rates = rows[19]['content']['prompt'][1][0]['rows']
+        self.assertEqual(rates[2], ['수출대금 수령 및 원화 환가일(2023.1.12.)', 'USD 1 ＝ 1,150원'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
