@@ -843,6 +843,15 @@ class _HomeState extends State<Home> {
               Text(
                 '학습한 문제 ${c.progress.length}개 · 정답률 ${attempts.isEmpty ? '—' : '${(100 * correct / attempts.length).round()}%'}',
               ),
+              const SizedBox(height: 12),
+              Text(
+                '학습 포인트 ${c.points}P',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const Text('정답을 맞히면 1P, 같은 문제는 하루에 한 번만 쌓여요.'),
             ],
           ),
         ),
@@ -1656,6 +1665,18 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                                 color: pine,
                               ),
                             ),
+                            if (graded && saved['correct'] == true) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                c.earnedPoint(saved as Map)
+                                    ? '학습 포인트 +1P'
+                                    : '이 문제의 오늘 포인트는 이미 받았어요',
+                                style: const TextStyle(
+                                  color: pine,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                             Text(
                               '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
