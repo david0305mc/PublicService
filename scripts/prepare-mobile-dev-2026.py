@@ -612,6 +612,9 @@ def table(xml, accounting=False, algorithms=False):
         fields = [cell(row.find('./{*}tc')) for row in fraction.findall('./{*}tr')]
         assert fields == ['임업소득', '임업조수익'] and len(rows) == len(rows[0]) == 1
         return dict(type='text', text=rows[0][0].replace(''.join(fields), ' / '.join(fields)))
+    if rows[0] == ['임분 '+letter for letter in 'ABCDE']:
+        assert len(rows) == 2 and len(rows[1]) == 5
+        return dict(type='table', caption='순환택벌 모식도', rows=rows)
     if rows[0][1:] == ['침엽수림', '활엽수림', '혼효림', '합계']:
         assert len(rows) == 5 and all(len(row) == 5 for row in rows)
         return dict(type='table', caption='임상 분류 오차행렬', rows=rows)

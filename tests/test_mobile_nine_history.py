@@ -62,6 +62,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(sum(int(cells[i][i]) for i in range(1, 4)), 255)
         self.assertEqual(cells[-1][-1], '300')
 
+    def test_selection_cutting_table(self):
+        rows = read('mobile/content/nine-history/national-2025-forest.json')['questions']
+        table, = [t for line in rows[18]['content']['prompt'] for t in line if t['type']=='table']
+        self.assertEqual(table['caption'], '순환택벌 모식도')
+        for start, ages in enumerate(table['rows'][1], 1):
+            self.assertEqual(list(map(int, ages.split(','))), list(range(start, 31, 5)))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

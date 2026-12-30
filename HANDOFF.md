@@ -186,3 +186,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-management.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 2번 HWPX 셀의 위아래 테두리 15·16을 확인해 분수를 복원했다. 20번 대각선 합계 255/300 검산. 시험일 기준 임업 및 산촌 진흥촉진에 관한 법률 시행령 제3조, 임업직불제법 제7·14조, 산림기본법 제11조, 국유림법 시행규칙 제12조, 산림자원법 시행규칙 제44조와 [산림경영지도원 기본서](https://nfcf.scout.co.kr/img/attachfile_1001_4.pdf) 참조.
 - 앱 mobile-092fcee238fb45982ab9, 기존 11,228문항 원장 유지, 총 11,248문항. 9급 누적 6,349개. Python 22개, Node 44개, Flutter 42개 및 이미지·웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,211개 번호에 무효 문항 포함. 다음은 2025 국가직 조림 나책형 1번. 19번 순환택벌 표 확인.
+
+### 2025년 국가직 조림 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-forest.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 19번 순환택벌 모식도 다섯 열의 1~30년 수령과 5년 간격을 대조했다. [미시간대 열대우림](https://sites.lsa.umich.edu/globalchange/lectures/the-tropical-rainforest/)과 [오리건주립대 토양수분 설명](https://extension.oregonstate.edu/catalog/em-9544-soil-plant-water-relationships) 참조.
+- 앱 mobile-768c33cc6bb233c21b4e, 기존 11,248문항 원장 유지, 총 11,268문항. 9급 누적 6,369개. Python 23개, Node 44개, Flutter 42개(360픽셀 표 표시 포함), 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,191개 번호에 무효 문항 포함. 다음은 2025 지방직 조림 B책형 1번.
