@@ -664,6 +664,18 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([m['optionIndex'] for m in images], [None, 0, 1, 2, 3])
         self.assertEqual(images[1]['alt'], 'BC + ABD + ¬A·¬D')
 
+    def test_system_security_partial_paper(self):
+        review = read('mobile/content/reviews/nine-national-2024-systemsecurity.json')
+        rows = read('mobile/content/nine-history/national-2024-systemsecurity.json')['questions']
+        self.assertEqual([q['number'] for q in rows],
+                         [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19])
+        self.assertIn('(다)에 저장', rows[3]['media'][0]['alt'])
+        for q in rows:
+            self.assertEqual(q['answer'] + 1, review['answers'][q['number']-1])
+        review['pending'][0]['officialAnswer'] = 0
+        with self.assertRaisesRegex(ValueError, '보류 근거'):
+            builder['build'](review)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

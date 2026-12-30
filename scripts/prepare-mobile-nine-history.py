@@ -53,7 +53,10 @@ def build(r, *, check=True):
             if (name, book, page) == (r['subjectName'], r['booklet'], r['answerPage'])]
     require(key == [(v,) for v in r['answers']], '최종정답')
     require(not r['expertReviewed'] and not r['currentStandardReviewed'], '검토 구분')
-    pending = [6, 9, 13, 20] if (exam, year, subject) == ('national', 2024, 'network') else []
+    pending = {
+        ('national', 2024, 'network'): [6, 9, 13, 20],
+        ('national', 2024, 'systemsecurity'): [4, 16, 18, 20],
+    }.get((exam, year, subject), [])
     require([p['number'] for p in r.get('pending', [])] == pending, '보류 번호')
     for item in r.get('pending', []):
         require(item['reason'].strip() and item['officialAnswer'] == r['answers'][item['number']-1], '보류 근거')
@@ -64,6 +67,8 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2024, 'systemsecurity'): [
+            ('BinData/BIN0001.tif', 'eef335afb390c0a2c7057fc4f0f31ff123fe9e8931ef9a9aa7a19755c45a1fc7', 5, 'prompt')],
         ('national', 2024, 'electronics'): [
             ('BinData/BIN0003.tif', 'afda82bc4ed3f8ee53f5d8d2dcb9d452cfeaeb990ec5d189e1b2304ef8189a6f', 8, 'prompt'),
             ('BinData/BIN0004.tif', '312f98cd28b40fff4e00b10a10b68d49bcb7c7b910a47d906caf23c41c6a44cf', 10, 'prompt'),
