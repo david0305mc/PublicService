@@ -323,7 +323,7 @@ def build(r, *, check=True):
     elif (exam, year, subject) == ('national', 2024, 'structure'):
         instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
                         '건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함')
-    elif (exam, year, subject) == ('national', 2024, 'election'):
+    elif exam == 'national' and year == 2024 and subject in ('election', 'laborintro'):
         instructions = '지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함'
     if instructions and r['format'] == 'hwp':
         preamble = read(r['stagingFile'])['preamble']

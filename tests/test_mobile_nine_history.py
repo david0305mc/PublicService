@@ -565,6 +565,13 @@ class ReviewedNineHistory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '보류 번호'):
             builder['build'](review)
 
+    def test_2024_labor_instructions_and_emphasis(self):
+        rows = read('mobile/content/nine-history/national-2024-laborintro.json')['questions']
+        self.assertTrue(all(q['paperInstructions'].endswith('판례에 의함') for q in rows))
+        self.assertTrue(any(t.get('underline') and '대통령령으로 정하는 업무' in t.get('text', '')
+                            for line in rows[0]['content']['prompt'] for t in line))
+        self.assertIn('최저임금액', rows[8]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

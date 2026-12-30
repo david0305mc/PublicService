@@ -618,3 +618,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-network.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 16문항과 선지 해설 64개 수록. 공고 PDF 2쪽과 수록 대상 HWP 문구를 대조했다. RFC 4251·4301·5246·4033과 KISA HIGHT 규격을 참고했다. 보류 번호와 최종정답을 검증하고 20번 전용 그림은 앱에서 제외했다.
 - 앱 mobile-ea56797557cc2c4ef96a, 기존 12,668문항 원장 유지, 총 12,684문항. 9급 누적 7,785개. Python 78개, Node 44개, Flutter 252개, 이미지 3,864개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 6·9·13번 공격 절차 및 20번 공격자 키 계산 관련 수록 보류. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,775개 번호에 무효 문항 포함. 다음은 2024 국가직 노동법개론 가책형 1번부터, 이어 데이터베이스론과 무선공학개론.
+
+### 2024년 국가직 노동법개론 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-laborintro.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 근로기준법·노동조합법·최저임금법과 하위 법령의 시험일 기준 조문을 확인했다. 판례 공통 지시문·1번 밑줄을 보존하고 3번 2012다89399, 10번 2007두18406, 12번 94다53716 및 2022두57695, 15번 93누23275, 20번 2003두1097 등 시험 전 판결과 공고 PDF 3쪽을 대조했다.
+- 앱 mobile-78e8e747d9156083b2de, 기존 12,684문항 원장 유지, 총 12,704문항. 9급 누적 7,805개. Python 79개, Node 44개, Flutter 253개, 이미지 3,864개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,755개 번호에 무효 문항 포함. 다음은 2024 국가직 데이터베이스론 가책형 1번부터, 이어 무선공학개론·세법개론.
