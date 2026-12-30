@@ -305,7 +305,14 @@ class GuideTests(unittest.TestCase):
                         other_row = ''.join(pdf[0].get_text().split()).split('□' + guide['subject'])[1].split('□')[0]
                     self.assertEqual(other_row, compact.split('□' + guide['subject'])[1].split('□')[0])
                     track = '해경학과기관(경장)'
-                self.assertIn(track, compact)
+                if third and track == '경위공채(경위)' and src['answerPage'] in (2, 3):
+                    # The officer key spans three pages with a single heading on page one.
+                    with fitz.open(original(src['final'])) as pdf:
+                        self.assertIn(track, ''.join(pdf[0].get_text().split()))
+                        self.assertIn('순경공채(순경)', ''.join(pdf[3].get_text().split()))
+                    self.assertTrue(compact.startswith('□'))
+                else:
+                    self.assertIn(track, compact)
                 row = compact.split('□' + guide['subject'].replace(' ', ''))[1].split('□')[0]
                 # The PDF can wrap a multiple-answer cell without a comma.
                 expected = ''.join(str(i) + ''.join('①②③④'[int(c)-1] for c in v)
