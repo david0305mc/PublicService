@@ -99,6 +99,14 @@ class ReviewedNineHistory(unittest.TestCase):
             ['1', '1', '', '', '(다)'],
         ])
 
+    def test_local_safety_education_table(self):
+        rows = read('mobile/content/nine-history/local-2025-safety.json')['questions']
+        table, = [t for line in rows[16]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual(table['caption'], '작업내용 변경 시 교육')
+        self.assertEqual(table['rows'][0], ['교육대상', '교육시간'])
+        for row, mark in zip(table['rows'][1:], ['(가)', '(나)']):
+            self.assertTrue(row[1].strip().startswith(mark))
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

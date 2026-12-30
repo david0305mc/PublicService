@@ -270,3 +270,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-cadastralcomputing.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 16번 병합 표에서 INPUT과 OUTPUT 구획, 논리연산 세 열과 (가)~(다)의 위치를 대조했다. 지적원도 데이터베이스 구축 작업기준, 무인비행장치 측량 작업규정과 지적공부 세계측지계 변환규정의 2차원 헬머트 변환을 확인했다.
 - 앱 mobile-6fa46edfc73559b2315f, 기존 11,508문항 원장 유지, 총 11,528문항. 9급 누적 6,629개. Python 31개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,931개 번호에 무효 문항 포함. 다음은 2025 지방직 안전관리론 B책형 1번 산업재해.
+
+### 2025년 지방직 안전관리론 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-safety.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 소방기본법 제16조의2·3 구분, 식품안전기본법 제8조의 위원 수, 산업안전보건법 시행규칙 별표 4, 중대재해처벌법 제2조와 시설물안전법의 기준을 대조했다. 17번 표 제목과 교육시간 빈칸 위치를 검사했다.
+- 앱 mobile-9fb528a55ae06a8cd445, 기존 11,528문항 원장 유지, 총 11,548문항. 9급 누적 6,649개. Python 32개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,911개 번호에 무효 문항 포함. 다음은 2025 국가직 안전관리론 나책형 1번 특성요인도.

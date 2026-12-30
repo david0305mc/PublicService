@@ -611,6 +611,9 @@ def table(xml, accounting=False, algorithms=False):
         assert [r[:2] for r in rows[2:]] == [['0', '0'], ['0', '1'], ['1', '0'], ['1', '1']]
         return dict(type='table', caption='INPUT → OUTPUT',
                     rows=[['A', 'B', 'AND', 'OR', 'XOR'], *rows[2:]])
+    if rows[0] == ['교육대상', '교육시간']:
+        assert len(rows) == 3 and all(len(row) == 2 for row in rows)
+        return dict(type='table', caption='작업내용 변경 시 교육', rows=rows)
     if rows[0][0] == '245' and len(rows) == 3:
         assert [row[0] for row in rows] == ['245', '(가)', '(나)']
         return dict(type='table', caption='통합서지용 레코드', rows=rows)
