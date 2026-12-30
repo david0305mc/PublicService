@@ -9,11 +9,11 @@ Google 로그인 코드는 사용자가 **계정 삭제 시작하기**를 눌러
 
 ## 게시 순서
 
-1. Google Cloud의 **Web** OAuth 클라이언트(`903313117552-9sfj…`)에 승인된 JavaScript 원본으로 `https://david0305mc.github.io`를 추가한다. 로컬에서 실제 로그인을 시험하려면 `http://localhost`와 사용할 포트의 주소도 추가한다.
+1. 완료(2026-12-30): Google Cloud `smart-gichul` 프로젝트의 **Web** OAuth 클라이언트(`903313117552-9sfj…`)에 승인된 JavaScript 원본으로 `https://david0305mc.github.io`, 로컬 시험용 `http://localhost:5190`과 `http://localhost`를 추가했다.
 2. 운영 `GOOGLE_CLIENT_IDS`에 위 Web ID를 넣고 운영 DB 마이그레이션과 서버 배포를 한다. `ALLOWED_ORIGINS`는 `wrangler.jsonc`에 넣어 두었다.
 3. 동기화용 개인정보처리방침과 함께 두 파일을 공개 저장소에 올린다.
 4. 공개 주소에서 시험 계정으로 실제 삭제를 확인한다.
 
 ## 확인한 범위 (2026-12-30)
 
-실제 서버 코드와 메모리 DB, 가짜 Google 로그인으로 취소, 로그인 만료, 연결 끊김 뒤 재시도, 삭제, 계정 없음, 다른 계정 보존을 390px 화면에서 확인했다. 실제 Google 버튼은 표시까지만 확인했다. 실제 Google 로그인으로 하는 삭제는 1번 설정 뒤에 확인해야 한다.
+실제 서버 코드와 메모리 DB, 가짜 Google 로그인으로 취소, 로그인 만료, 연결 끊김 뒤 재시도, 삭제, 계정 없음, 다른 계정 보존을 390px 화면에서 확인했다. 실제 Google 버튼은 표시까지만 확인했다. 실제 Google 로그인으로 하는 삭제는 아직 확인하지 않았다.
