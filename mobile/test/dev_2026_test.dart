@@ -296,6 +296,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-wireless-04', 1),
+    ('national-wireless-08', 1),
     ('national-chemicalengineering-14', 1),
     ('national-design-11', 1),
     ('national-design-16', 1),

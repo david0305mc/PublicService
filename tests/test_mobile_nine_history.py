@@ -266,6 +266,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('∆Uᵗ', cells[5][1])
         self.assertTrue(any(t.get('sup') for line in rows[18]['content']['options'][1] for t in line))
 
+    def test_wireless_waveforms_and_logarithm(self):
+        rows = read('mobile/content/nine-history/national-2025-wireless.json')['questions']
+        for i, prefix in [(3, 'de71b9ca'), (7, 'b1321cd6')]:
+            media, = rows[i]['media']
+            self.assertIn(prefix, media['path'])
+            self.assertEqual(media['target'], 'prompt')
+        self.assertEqual(rows[12]['options'][0], 'Blog_(2)(1+SNR)')
+        self.assertEqual(rows[12]['options'][3], '(1)/(B)log_(2)(1+(1)/(SNR))')
+        self.assertTrue(any(t.get('sup') for line in rows[18]['content']['prompt'] for t in line))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -414,3 +414,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-chemicalengineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [미시간대 반응기 자료](https://public.websites.umich.edu/~elements/6e/powerpoints/2013lectures/Lec5_PDF.pdf)와 [MIT 피드백 강의](https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/lecture11.pdf)를 참고했다. CSTR 180 L, 14번 음의 귀환 경로, 15번 평형식, 16번 표의 −2,500·−2,000·−1,500 J와 19번 지수 −10을 대조했다.
 - 앱 mobile-53ed2997187ba8ebdfdb, 기존 11,988문항 원장 유지, 총 12,008문항. 9급 누적 7,109개. Python 44개, Node 44개, Flutter 54개, 이미지 3,647개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,451개 번호에 무효 문항 포함. 다음은 2025 국가직 무선공학개론 1번 안테나 이득.
+
+### 2025년 국가직 무선공학개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-wireless.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [ESA 주파수 대역](https://www.esa.int/nb/articles/satellite-frequency-bands), [GPS 우주부문](https://www.gps.gov/space-segment), ITU-R P.525-5를 참고했다. 파형 2장 중 8번 중첩 표의 image3.tif를 별도 검증했다. 채널 용량 로그의 밑, 정재파비 3, 자유공간 손실 94 dB와 레이더 거리 45 km를 대조했다.
+- 앱 mobile-24874f4ccf7d7b94b9d8, 기존 12,008문항 원장 유지, 총 12,028문항. 9급 누적 7,129개. Python 52개, Node 44개, Flutter 56개, 이미지 3,649개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,431개 번호에 무효 문항 포함. 다음은 2025 국가직 전기기기 1번 동기리액턴스.

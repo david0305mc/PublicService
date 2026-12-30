@@ -56,6 +56,8 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'wireless'): [
+            ('BinData/image2.tif', 'de71b9cafeec891a0740ef17c103510bfef340ec19406f0320cfafd9078d76e6', 4, 'prompt')],
         ('national', 2025, 'chemicalengineering'): [
             ('BinData/image2.tif', '83d33c91e7c375e0607894cb4cb98bbf89b5a40a68eed5b175227605611c1ba5', 14, 'prompt')],
         ('national', 2025, 'design'): [
@@ -88,6 +90,9 @@ def build(r, *, check=True):
     if (exam, year, subject) == ('national', 2025, 'algorithms'):
         # The initial heap is inside a nested table, absent from imageCandidates.
         expected.insert(2, ('BinData/image4.tif', '1b9283c14ca6a94319bc710b35463e485fb73a1d84e654fc2db0adcc929840ff', 16, 'prompt'))
+    if (exam, year, subject) == ('national', 2025, 'wireless'):
+        # Question 8 embeds the waveforms in a one-cell HWP table.
+        expected.append(('BinData/image3.tif', 'b1321cd6abcc25ff4dea6313a02e06985119c7b2edd7291577071df954d3e1cb', 8, 'prompt'))
     # Re-extract under an isolated root, never rewrite the shared staging area.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         path = Path(tmp)/source['path']

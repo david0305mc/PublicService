@@ -1165,6 +1165,8 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='image', path=image['BinData/'+ids[0]+'.TIF'], alt=alt))
                 elif algorithms and ids == ['image4']:
                     line.append(dict(type='image', path=image['BinData/image4.tif'], alt='삽입 전 최대 힙'))
+                elif ids == ['image3'] and image.get('wireless_2025'):
+                    line.append(dict(type='image', path=image['BinData/image3.tif'], alt='메시지 m(t)와 비교할 파형 (가), (나), (다)'))
                 elif chemical and ids:
                     assert ids == ['image2']
                     line.append(dict(type='image', path=image['BinData/image2.TIF'], alt=image['alt']))
@@ -1307,10 +1309,14 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF'], check_images=check_images))
     if folder == 'images/national/2025/algorithms/':
         figures[2:2] = list(native_graphs(r, folder, ['BinData/image4.tif'], check_images=check_images))
+    if folder == 'images/national/2025/wireless/':
+        figures.extend(native_graphs(r, folder, ['BinData/image3.tif'], check_images=check_images))
     paths = {a['sourceMember']: a['path'] for a in figures}
+    paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['database_2025'] = folder == 'images/national/2025/database/'
     paths['alt'] = {
         'images/national/2025/chemicalengineering/': '전달함수 G₁~G₅로 구성된 음의 피드백 블록선도',
+        'images/national/2025/wireless/': '(가) 입력 정현파와 (나) 변조된 펄스열',
         'images/national/2025/database/': '직원과 과제의 할당 관계',
         'images/national/2026/database/': '3단계 스키마와 사상 관계',
         'images/national/2026/network/': 'ESP 터널 모드의 헤더와 보호 범위 (가)~(다)',
