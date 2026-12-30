@@ -3247,3 +3247,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 통계학개론](mobile/content/reviews/nine-national-2024-statisticsintro.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,481개 수록.
 
 [국가직 형법](mobile/content/reviews/nine-national-2024-criminal.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,501개 수록.
+
+[국가직 형법총론](mobile/content/reviews/nine-national-2024-criminalgeneral.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,521개 수록.

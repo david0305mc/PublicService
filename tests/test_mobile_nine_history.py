@@ -723,6 +723,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('굴삭기', rows[19]['prompt'])
         self.assertEqual(rows[19]['options'][3].split(), ['ㄴ,', 'ㄷ,', 'ㄹ'])
 
+    def test_2024_common_criminal_questions(self):
+        general = read('mobile/content/nine-history/national-2024-criminalgeneral.json')['questions']
+        criminal = read('mobile/content/nine-history/national-2024-criminal.json')['questions']
+        for a, b in zip(general[:13], criminal[:13]):
+            self.assertNotEqual(a['id'], b['id'])
+            self.assertNotEqual(a['sourceSha256'], b['sourceSha256'])
+            for k in ('content', 'answer', 'choiceNotes', 'explanation'):
+                self.assertEqual(a[k], b[k])
+        self.assertNotEqual(general[13]['prompt'], criminal[13]['prompt'])
+        self.assertIn('전동킥보드', general[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
