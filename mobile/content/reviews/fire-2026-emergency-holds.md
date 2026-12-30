@@ -28,3 +28,14 @@
 [질병관리청 저혈당 자료](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6900)로 의식 상태에 따른 대처 개념을 확인했다. [2023년 119구급대원 현장응급처치 표준지침 재게시본 16쪽](https://sosnote.com/files/pro/nfa-119-ems-field-protocol-2023.pdf#page=16)의 의료지도 대화 예시는 ③과 투여 부피가 다르다. 그 예시는 당시 대화 사례에 한정된다. [미국 허가사항](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4ed365da-4e62-4329-c1b9-c197ab4fb6e1)도 국내 시험의 기준을 확정하는 자료로 쓰지 않았다. 문제의 농도와 1회 투여량을 함께 설명하는 시험일 국내 기준이 필요하다.
 
 문항별 출제 근거와 전문 검토가 확보되기 전까지 정답은 원장에만 보존한다.
+
+## 2026-12-31 재검토
+
+원장에 있는 문제지와 최종정답의 SHA-256을 다시 계산했다. 두 파일 모두 일치했다. 문제지 PDF 24·27·28·30쪽과 정답표 3쪽을 렌더링해 5·16·20·30번의 선택지, 단위 및 공식 답을 대조했다. [소방공무원 채용시험 처리지침의 과목 범위](https://www.law.go.kr/LSW/flDownload.do?flSeq=160777077#page=1)만으로는 개별 지문의 적용 조건을 확정할 수 없다.
+
+- 5번은 [재난현장 표준작전절차 3.1.4~3.1.9](https://opengov.seoul.go.kr/og/com/download.php?dname=%EC%9E%AC%EB%82%9C%ED%98%84%EC%9E%A5+%ED%91%9C%EC%A4%80%EC%9E%91%EC%A0%84%EC%A0%88%EC%B0%A8%28sop%29.pdf&dtype=basic&nid=19815670&rid=F0000076627530&uri=%2Ffiles%2Fdcdata%2F100001%2F20200214%2FF0000076627530.pdf#page=24)에서 비상헬기장과 도로 착륙 시의 차량 통제를 구분한다. 문제에는 도로라는 조건이 없고 야간 응급의료 헬기의 기종별 허용 경사도도 해당 부분에서 확인되지 않는다.
+- 16번은 원본에 인쇄된 ③의 단위에 체중이 없다. 이 사실만으로 나머지 지문의 수치와 투여 조건을 승인하지 않는다.
+- 20번은 [대한신장학회 재난 현장 개입 요약](https://ksn.or.kr/bbs/skin/publication/download.php?code=g_guideline&number=2245#page=19)에서도 성인과 소아, 초기와 이후를 나눈다. 성인에게 체중 기준으로 계속 주입하는 지문을 그대로 뒷받침하지 못한다.
+- 30번은 [대한당뇨병학회 안내](https://www.diabetes.or.kr/bbs/?code=news&mode=view&number=2275)에서 중증 저혈당 처치의 일반적인 방향을 확인했다. 해당 지문에 적힌 특정 농도와 용량의 조합은 검증하지 못했다.
+
+따라서 기존 36개 해설과 4개 보류 구분을 유지한다. 다음 검토에는 출제 근거가 명시된 소방청 자료 또는 해당 조건을 다룬 국내 전문 지침과 전문 검토가 필요하다.
