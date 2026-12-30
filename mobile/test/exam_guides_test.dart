@@ -91,6 +91,25 @@ void main() {
     expect(law['items'][7]['number'], 9);
   });
 
+  test('coast guard security guides use their own answer rows', () async {
+    final guides = await loadExamGuides();
+    const keys = {
+      '네트워크보안': '12423433224421433412',
+      '정보시스템보안': '43414333442234233431',
+    };
+    for (final entry in keys.entries) {
+      final guide = guides.singleWhere(
+        (g) =>
+            g['exam'] == '2026 해양경찰 2차 관제정보보호(9급)' && g['subject'] == entry.key,
+      );
+      final items = guide['items'] as List;
+      expect(items.map((q) => q['number']), List.generate(20, (i) => i + 1));
+      expect(items.map((q) => q['answer']).join(), entry.value);
+      expect(guide['pending'], isEmpty);
+      expect(guide['links'].first['url'], endsWith('nttSn=69946'));
+    }
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
