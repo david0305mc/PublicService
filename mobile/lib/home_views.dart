@@ -674,6 +674,21 @@ extension _HomeLibraryViews on _HomeState {
                         label: const Text('내 시험을 골라 맞는 자료만 보기'),
                       ),
                     if (scope == ExamScope.all ||
+                        c.examTrack?['id'] == 'driving-ko')
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.directions_car_outlined),
+                          label: const Text('운전면허 유형별 추가 연습'),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => const DrivingPractice(),
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (scope == ExamScope.all ||
                         c.examCategory != ExamCategory.certificate)
                       Align(
                         alignment: Alignment.centerLeft,

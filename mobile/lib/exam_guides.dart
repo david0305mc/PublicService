@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+part 'driving_practice.dart';
+
 typedef ExamGuideData = Map<String, dynamic>;
 
 String guideAnswerLabel(Object answer) {
