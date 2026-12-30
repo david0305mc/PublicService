@@ -9,6 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = 'assets/flutter_assets/assets/bank/'
+ABIS = {'arm64-v8a', 'armeabi-v7a'}
 IMAGE = re.compile(r'images/[a-z0-9_/-]+\.webp')
 
 
@@ -24,6 +25,11 @@ def verify(apk, local):
         for name in names:
             if any(p in name for p in ['/originals/', '/staging/', '/backups/', '/.generated/']) or name.endswith(('.p12', '.jks', '.sqlite', '.db', '/.env')):
                 raise ValueError('Private/source file in APK: ' + name)
+
+        libraries = {n for n in names if n.startswith('lib/')}
+        if {n.split('/')[1] for n in libraries} != ABIS or not {
+                f'lib/{abi}/{name}' for abi in ABIS for name in ('libapp.so', 'libflutter.so')} <= libraries:
+            raise ValueError('Unexpected APK native libraries')
 
         def bundled(path):
             try:

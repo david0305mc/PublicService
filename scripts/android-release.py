@@ -130,7 +130,9 @@ def main():
         ], env=environment, check=True)
         if args.initialize_key:
             return
-        subprocess.run([flutter, "build", args.format, "--release"], cwd=ROOT / "mobile", env=environment, check=True)
+        # Phones use ARM. The Play bundle keeps every ABI because Play splits it.
+        platforms = ["--target-platform", "android-arm,android-arm64"] if args.format == "apk" else []
+        subprocess.run([flutter, "build", args.format, "--release", *platforms], cwd=ROOT / "mobile", env=environment, check=True)
         if args.format == "appbundle":
             artifact = ROOT / "mobile/build/app/outputs/bundle/release/app-release.aab"
             verification = subprocess.run([jarsigner, "-verify", str(artifact)], capture_output=True, text=True, check=True)
