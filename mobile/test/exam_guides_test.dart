@@ -70,6 +70,27 @@ void main() {
     },
   );
 
+  test('coast guard rounds keep distinct keys and held questions', () async {
+    final guides = await loadExamGuides();
+    final coast = guides.where((g) => g['agency'] == '해양경찰청');
+    final physics = coast.where((g) => g['subject'] == '물리');
+    final june = physics.singleWhere((g) => g['exam'].contains('관제전송'));
+    final october = physics.singleWhere((g) => g['exam'].contains('오염방제기관'));
+    expect(june['items'].first['answer'], 3);
+    expect(october['items'].first['answer'], 2);
+    expect(june['links'].first['url'], endsWith('nttSn=69946'));
+    expect(october['links'].first['url'], endsWith('nttSn=73231'));
+    final chemistry = coast.singleWhere(
+      (g) => g['subject'] == '화학' && g['exam'].contains('2차'),
+    );
+    expect(chemistry['items'].last['answer'], 4);
+    final law = coast.singleWhere(
+      (g) => g['subject'] == '형사법' && g['exam'].contains('해경학과'),
+    );
+    expect(law['pending'].single['number'], 8);
+    expect(law['items'][7]['number'], 9);
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
