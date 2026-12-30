@@ -2147,3 +2147,14 @@ npm run mobile:validate
 2017ㆍ2018년 A형은 `.venv/bin/python scripts/prepare-mobile-realtor-history.py` → `npm run mobile:content`로 재현한다. 검증 모드는 두 명령에 각각 `--check`, `:check`를 사용한다. `reviews/2017-stage1-a-review.json`과 `reviews/2017-stage1-a-key.json`의 문항·키·책형·미검토번호·출제 당시 근거SHA를 대조하며 앱 질문 파일만 갱신한다. 보존 PDF·법령 캐시가 필요하며 일반 앱 생성에는 보존된 검토완료 JSON을 사용한다.
 
 2018년1차 A형은 `reviews/2018-stage1-a-{key,review}.json`에80개 최종키와 학개론40개ㆍ민법40개 자체검토 수록을 보존한다. 같은 historical 가공기로 앱 문항을 생성한다.1차80/80 자체검토와 전문감수ㆍ현행 기준 전체 검토 미완료를 구분한다.
+
+## 운전면허 한국어 추가 연습
+
+2026-11-30 공단 한국어 PDF와 동일 판 정답만 사용한다. 원본 경로·해시·출처·공공데이터포털 이용 조건은 reviews/driving-ko-20261130.json을 따른다. [공공데이터포털 15054986](https://www.data.go.kr/data/15054986/fileData.do)의 PDF 이용허락범위는 제한 없음으로 표시되어 있다. 문제·선지·정답·해설 텍스트에 적용하고 상업적 이용 및 재배포 시에도 출처와 판본을 유지한다. 별도 영상과 사진 등 제3자 권리까지 허용된 것으로 간주하지 않는다. PDF와 영상 원본은 앱과 Git에 넣지 않는다.
+
+1. 저장소 루트에서 python scripts/mobile_driving_audit.py 및 python scripts/mobile_driving_text.py 실행. 기존 단일정답 연습 688개와 학습 ID를 유지한다.
+2. reviews/driving-video.json에 공단 게시물과 첨부 원본 SHA-256, 관찰한 순서대로 작성한 상황 설명, 보류 사유를 기록한다. 게시물 번호·장면·최신 PDF를 대조하고 정답 암시와 누락을 검토한다. 미확인 또는 풀이 근거 부족 시 hold에 사유를 남긴다. 원본 게시물만 외부로 열고 내부 플레이어·동영상·GIF·영상 캡처를 금지한다.
+3. python scripts/mobile_driving_supplement.py --write 로 원본 옆에 검토용 ko.json과 앱용 mobile/content/driving-extra.json을 생성한다. 일반 검증은 --write 없이 실행하고 node --test tests/mobile-driving*.test.mjs 도 실행한다. 원문 공백은 추출 시 줄바꿈을 정리한다. 이미지형은 공식 PDF 쪽수와 함께 본다. 964번 해설란은 비어 있다.
+4. answers는 1부터 시작하며 모두 맞아야 한다. points는 공식 문항별 근거를 확보할 때까지 null이다. 기존 SQLite 통계와 모의고사 점수에는 합산하지 않는다. 외부 게시물 자체에 정답이 있을 수 있다.
+
+[운전면허 검증 결과와 재개 지점](reviews/driving-progress.md)

@@ -150,6 +150,11 @@ def report():
     require(len(missing) == 48 and {738, *range(966, 1001)} <= missing and len(covered) == 1088,
             '운전면허 보류 범위')
 
+    extra = numbered(read(ROOT / 'mobile/content/driving-extra.json'), '운전면허 추가 연습')
+    videos = {v['number'] for v in read(REPORT.parent / 'driving-video.json') if not v['hold']}
+    require(extra == (covered - numbered(driver, '운전면허')) | videos, '추가 연습 대조')
+    missing -= videos
+
     def counts(approach):
         return sum(len(guides[name]['items']) for name in approach)
 
@@ -163,12 +168,12 @@ def report():
         ('공인중개사', *total('realtor-'), '—', '제37회 2차 2교시 24번'),
         ('경찰 순경 공채', 0, 0, counts(POLICE), '1차 최종정답 공고 미확인'),
         ('소방 공채·경채', 0, 0, counts(FIRE), '경채 응급처치학개론 4개'),
-        ('운전면허 한국어', *total('driving-'), counts(DRIVING), '문자 12개·사진 1개·동영상 35개'),
+        ('운전면허 한국어', *total('driving-'), counts(DRIVING), f'문자 12개·사진 1개·동영상 {35-len(videos)}개'),
     ]
     lines = [
         '# 2026년 우선 시험별 앱 수록 현황', '',
         f"앱 자료 `{bank['contentVersion']}` 기준. 예제는 제외했다. 자료실 수치는 이 표에서 다룬 회차의 "
-        '해설 전용 문항 수다. 공식 시험지를 따로 보면서 이용하며 앱 채점 수에 더하지 않는다.', '',
+        '자료실 문항 수다. 운전면허 자료실은 별도 연습과 중복이다. 공식 시험지를 따로 보면서 이용하며 앱 채점 수에 더하지 않는다.', '',
         '|시험|채점 누계|2026년 채점|2026년 자료실|확인할 부분|', '|---|---:|---:|---:|---|',
     ]
     for name, all_years, year, how_many, reason in rows:
@@ -262,8 +267,8 @@ def report():
         '', '[응급처치학개론 보류 4문항의 문제지 쪽수와 검토 근거](fire-2026-emergency-holds.md)',
         '', '## 운전면허 한국어', '',
         f"[11월 30일 시행판]({driver[0]['sourceUrl']})의 1·2종 보통, 대형·특수 문제은행을 기준으로 한다. "
-        f"문자형 단일정답 {len(driver)}개는 앱에서 채점한다.", '',
-        '|해설 전용 유형|문항 수|', '|---|---:|',
+        f"문자형 단일정답 {len(driver)}개는 앱에서 채점한다. 별도 연습 {len(extra)}개는 자료실과 겹치는 400개와 영상 대체 {len(videos)}개다.", '',
+        '|자료실 유형|문항 수|', '|---|---:|',
     ])
     for name in DRIVING:
         data = guides[name]
