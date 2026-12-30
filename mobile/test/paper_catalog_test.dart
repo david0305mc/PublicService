@@ -94,10 +94,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('선택 여부와 관계없이 모두 2점'), findsOneWidget);
   });
+  test('reformatted police papers identify the reading copy', () {
+    final paper = sheets.singleWhere(
+      (g) => g['paperUrl'].toString().contains('QANdx=140237&') &&
+          g['subject'] == '헌법',
+    );
+    expect(paper['solutionCount'], 20);
+    expect(paper['readingCopyUrl'], 'https://www.notebase.kr/past-exams/15302');
+    expect(paper['items'].first['summary'], startsWith('열람본 1쪽 · 시험 당시 기준'));
+  });
+
   testWidgets('police notes use subject and number without history weights', (
     tester,
   ) async {
-    const dates = {'2025-08-30', '2025-03-15'};
+    const dates = {'2025-08-30', '2025-03-15', '2024-08-17'};
     final papers = sheets.where((g) => dates.contains(g['examDate']));
     expect(papers.length, dates.length * 3);
     final sheet = papers.singleWhere(

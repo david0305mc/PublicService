@@ -23,12 +23,15 @@ Future<List<ExamGuideData>> loadPaperCatalog([
       final answers = entry.value as String;
       final points = sheet['points'] as String?;
       final commentary = notes[(sheet['paperUrl'] as String, entry.key)];
+      final readingPages = commentary?['pageSource'] == 'readingCopy';
+      final pageLabel = readingPages ? '열람본' : '문제지';
       final solutions = <int, ExamGuideData>{
         for (final q in (commentary?['items'] as List? ?? const []))
           q['number'] as int: q as ExamGuideData,
       };
       final count = solutions.length;
       guides.add({
+        if (readingPages) 'readingCopyUrl': commentary!['readingCopyUrl'],
         'hasSolutions': solutions.isNotEmpty,
         'solutionCount': count,
         'sources': commentary?['sources'] ?? const {},
@@ -48,8 +51,8 @@ Future<List<ExamGuideData>> loadPaperCatalog([
                 if (solutions[i + 1] case final note?) ...{
                   'topic': note['topic'],
                   'summary': points == null
-                      ? "문제지 ${note['page']}쪽 · 시험 당시 기준\n${note['summary']}"
-                      : "문제지 ${note['page']}쪽 · ${points[i]}점\n${note['summary']}",
+                      ? "$pageLabel ${note['page']}쪽 · 시험 당시 기준\n${note['summary']}"
+                      : "$pageLabel ${note['page']}쪽 · ${points[i]}점\n${note['summary']}",
                   'sources': note['sources'] ?? const <String>[],
                 },
                 if (points != null) 'points': int.parse(points[i]),
