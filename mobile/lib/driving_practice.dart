@@ -51,7 +51,7 @@ class _DrivingPracticeState extends State<DrivingPractice> {
                         '안전표지형',
                       ])
                         ChoiceChip(
-                          label: Text(type == '문장형' ? '문장형 두 답' : type),
+                          label: Text(type),
                           selected: kind == type,
                           onSelected: (_) => setState(() => kind = type),
                         ),
@@ -106,6 +106,7 @@ class _DrivingQuestionState extends State<DrivingQuestion> {
     final options = (q['options'] as List).cast<String>();
     final correct =
         selected.length == answers.length && selected.containsAll(answers);
+    final compareKey = q['reviewUrl'] != null;
     final points = q['points'] as int?;
     final title = Theme.of(context).textTheme.titleMedium;
     return Scaffold(
@@ -130,6 +131,7 @@ class _DrivingQuestionState extends State<DrivingQuestion> {
             ),
           ],
           for (final line in q['context']) Text('• $line'),
+          if (compareKey) const Text('공단 답과 대조하는 연습입니다. 제출 후 검토 의견도 확인하세요.'),
           const Divider(),
           Text(q['prompt'], style: title),
           Text("${answers.length}개 선택${points == null ? '' : ' · $points점'}"),
@@ -160,14 +162,17 @@ class _DrivingQuestionState extends State<DrivingQuestion> {
             )
           else ...[
             Text(
-              "${correct ? '정답입니다' : '오답입니다'} · 정답 ${answers.join(', ')}",
+              compareKey
+                  ? "공단 답과 ${correct ? '일치' : '불일치'} · 공단 답 ${answers.join(', ')}"
+                  : "${correct ? '정답입니다' : '오답입니다'} · 정답 ${answers.join(', ')}",
               style: title,
             ),
             if (points != null) Text('${correct ? points : 0} / $points점'),
             const SizedBox(height: 12),
             if (q['sourceNote'] != null) ...[
-              Text('원문 확인 안내', style: title),
+              Text(compareKey ? '학습용 검토 의견' : '원문 확인 안내', style: title),
               Text(q['sourceNote']),
+              if (compareKey) _SourceLink('검토 근거 보기', q['reviewUrl']),
               const SizedBox(height: 12),
             ],
             Text('공식 해설', style: title),

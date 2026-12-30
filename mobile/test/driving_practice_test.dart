@@ -55,6 +55,31 @@ void main() {
     await t.pump();
     expect(find.text('0 / 3점'), findsOneWidget);
   });
+  testWidgets(
+    '738 compares both PDF keys and reveals the review only after submission',
+    (t) async {
+      final data = await t.runAsync(
+        () => rootBundle.loadString('content/driving-extra.json'),
+      );
+      final q = (jsonDecode(data!) as List).cast<ExamGuideData>().singleWhere(
+        (q) => q['number'] == 738,
+      );
+      await t.pumpWidget(
+        MaterialApp(home: DrivingQuestion(items: [q], start: 0)),
+      );
+      expect(find.text('2개 선택'), findsOneWidget);
+      expect(find.text('학습용 검토 의견'), findsNothing);
+      for (final label in ['4. ', '2. ', '정답 제출']) {
+        final target = find.textContaining(label);
+        await t.ensureVisible(target);
+        await t.tap(target);
+        await t.pump();
+      }
+      expect(find.text('공단 답과 일치 · 공단 답 2, 4'), findsOneWidget);
+      await t.scrollUntilVisible(find.text('검토 근거 보기'), 150);
+      expect(find.text('학습용 검토 의견'), findsOneWidget);
+    },
+  );
   testWidgets('Official scenes show the text and external link first', (
     t,
   ) async {

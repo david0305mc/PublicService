@@ -152,8 +152,10 @@ def report():
 
     extra = numbered(read(ROOT / 'mobile/content/driving-extra.json'), '운전면허 추가 연습')
     videos = {v['number'] for v in read(REPORT.parent / 'driving-video.json') if not v['hold']}
-    require(extra == (covered - numbered(driver, '운전면허')) | videos, '추가 연습 대조')
-    missing -= videos
+    reviewed = numbered(read(REPORT.parent / 'driving-key-review.json'), '운전면허 원문 대조')
+    require(reviewed == missing - set(range(966, 1001)), '원문 대조 문항 범위')
+    require(extra == (covered - numbered(driver, '운전면허')) | videos | reviewed, '추가 연습 대조')
+    missing -= extra
 
     def counts(approach):
         return sum(len(guides[name]['items']) for name in approach)
@@ -168,7 +170,7 @@ def report():
         ('공인중개사', *total('realtor-'), '—', '제37회 2차 2교시 24번'),
         ('경찰 순경 공채', 0, 0, counts(POLICE), '1차 최종정답 공고 미확인'),
         ('소방 공채·경채', 0, 0, counts(FIRE), '경채 응급처치학개론 4개'),
-        ('운전면허 한국어', *total('driving-'), counts(DRIVING), f'문자 12개·사진 1개·동영상 {35-len(videos)}개'),
+        ('운전면허 한국어', *total('driving-'), counts(DRIVING), f'검토 의견 {len(reviewed)}개 포함, 보류 {len(missing)}개'),
     ]
     lines = [
         '# 2026년 우선 시험별 앱 수록 현황', '',
@@ -267,14 +269,14 @@ def report():
         '', '[응급처치학개론 보류 4문항의 문제지 쪽수와 검토 근거](fire-2026-emergency-holds.md)',
         '', '## 운전면허 한국어', '',
         f"[11월 30일 시행판]({driver[0]['sourceUrl']})의 1·2종 보통, 대형·특수 문제은행을 기준으로 한다. "
-        f"문자형 단일정답 {len(driver)}개는 앱에서 채점한다. 별도 연습 {len(extra)}개는 자료실과 겹치는 400개와 영상 대체 {len(videos)}개다.", '',
+        f"문자형 단일정답 {len(driver)}개는 앱에서 채점한다. 별도 연습 {len(extra)}개는 자료실과 겹치는 400개, 영상 대체 {len(videos)}개, 원문 대조 {len(reviewed)}개다.", '',
         '|자료실 유형|문항 수|', '|---|---:|',
     ])
     for name in DRIVING:
         data = guides[name]
         lines.append(f"|{data['subject'].split(' · ')[-1]}|{len(data['items'])}|")
     lines.extend([
-        '', f'전체 1,136개 중 보류 {len(missing)}개는 [문항별 대조표](driving-ko-coverage.md)에 정리했다.',
+        '', f'전체 1,136개 중 미수록 {len(missing)}개. [문항별 대조표](driving-ko-coverage.md)',
         '', '---', '', '앱 자료 생성 후 `python scripts/mobile_exam_coverage.py --check`로 집계를 확인한다.',
     ])
     return '\n'.join(lines) + '\n'

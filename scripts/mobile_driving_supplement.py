@@ -53,6 +53,10 @@ def practice(rows):
     if (len(videos) != 35 or len(set(links)) != 35 or
             len({v['sha256'] for v in videos}) != 35 or len({v['scene'] for v in videos}) != 35):
         raise ValueError('missing or duplicated video review')
+    reviews = json.loads((REVIEWS / 'driving-key-review.json').read_text())
+    by_number = {r['number']: r for r in reviews}
+    if len(by_number) != len(reviews):
+        raise ValueError('duplicate source review')
     result = []
     seen = set()
     for q in rows:
@@ -62,7 +66,15 @@ def practice(rows):
                 or (not q['explanation'] and n != 964)
                 or re.search(r'[\ue000-\uf8ff\ufffd]', str(q))):
             raise ValueError(f'{n}: incomplete source')
-        if q['mode'] == 'hold' or (q['kind'] == '문장형' and q['mode'] != 'both'):
+        if n in by_number:
+            review = by_number.pop(n)
+            if (review['page'] != q['page'] or review['key'] != ''.join(map(str, q['answers']))
+                    or not review['note'].strip() or not review['source'].startswith('https://')):
+                raise ValueError(f'{n}: review differs from PDF')
+            # Retain the raw audit mode. The PDF for 738 omits the choice count.
+            q = dict(q, sourceNote=review['note'], reviewUrl=review['source'],
+                     mode='both' if n == 738 else q['mode'])
+        elif q['mode'] == 'hold' or (q['kind'] == '문장형' and q['mode'] != 'both'):
             continue
         if q['kind'] == '동영상형':
             v = videos[n - 966]
@@ -82,6 +94,8 @@ def practice(rows):
             raise ValueError(f'{n}: duplicate question')
         seen.add(signature)
         result.append(q)
+    if by_number:
+        raise ValueError('unknown reviewed question number')
     return result
 
 
