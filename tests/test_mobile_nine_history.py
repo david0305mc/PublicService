@@ -630,6 +630,13 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertEqual([t['text'] for line in rows[n-1]['content']['prompt']
                               for t in line if t.get('sup') and t['text'].strip()], powers)
 
+    def test_2024_disaster_terms(self):
+        rows = read('mobile/content/nine-history/national-2024-disaster.json')['questions']
+        self.assertIn('통합관리방식', rows[6]['prompt'])
+        self.assertIn('국가지진위험지도', rows[11]['prompt'])
+        self.assertIn('재난대비훈련', rows[16]['options'])
+        self.assertEqual(rows[19]['answer'], 2)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
