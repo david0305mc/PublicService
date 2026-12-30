@@ -5,7 +5,7 @@ import {generateKeyPair, SignJWT} from 'jose';
 import {database} from './d1.mjs';
 import {createAuthenticator, authConfig} from '../src/auth.js';
 import {createWorker} from '../src/worker.js';
-import {createSession, deleteAccount, endSession, readSession, SESSION_DAYS} from '../src/session.js';
+import {createSession, deleteAccount, deleteInactiveAccounts, endSession, INACTIVE_DAYS, readSession, SESSION_DAYS} from '../src/session.js';
 import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_DAY_POINTS, MAX_ITEMS, PAGE_SIZE, sync} from '../src/sync.js';
 
 const NOW = Date.parse('2026-12-30T03:00:00Z');
@@ -204,8 +204,35 @@ test('the web page deletes an account with a login token and never creates one',
   const preflight=await worker.fetch(request('/v1/account/delete-by-login',{method:'OPTIONS',headers:{origin:page}}),env);
   assert.equal(preflight.status,204);assert.match(preflight.headers.get('access-control-allow-headers'),/Authorization/);db.close();
 });
+test('accounts unused for two years are deleted; any use, even without changes, keeps them',async()=>{
+  const {db,binding}=await database();const DAY=86400000,end=NOW+INACTIVE_DAYS*DAY;const users=()=>db.prepare('SELECT id FROM users ORDER BY id').all().map(r=>r.id);
+  const carol={id:'c'.repeat(64),provider:'google',subject:'carol'},dave={id:'d'.repeat(64),provider:'google',subject:'dave'};
+  for(const u of [alice,bob,carol,dave]){await member(binding,u);await sync(binding,u,call([row('star:q1',true)]),NOW);}
+  // Bob only logs in again, Carol only opens the app, Dave only syncs.
+  await member(binding,bob,NOW+DAY);
+  const c=await member(binding,carol,NOW);await readSession(binding,as(c.token),NOW+2*DAY);
+  await sync(binding,dave,call([row('star:q2',true,NOW+DAY)]),NOW+DAY);
+  assert.equal(await deleteInactiveAccounts(binding,end-1),0);assert.equal(users().length,4);
+  assert.equal(await deleteInactiveAccounts(binding,end),1);assert.deepEqual(users(),[bob.id,carol.id,dave.id]);
+  for(const table of ['sync_items','sync_accounts','sessions'])assert.equal(db.prepare(`SELECT count(*) n FROM ${table} WHERE user_id = ?`).get(alice.id).n,0,table);
+  assert.equal(db.prepare('SELECT count(*) n FROM sync_items').get().n,4);
+  assert.equal(await deleteInactiveAccounts(binding,end),0);
+  // Someone returning between the lookup and the deletion keeps everything.
+  const racing={...binding,async batch(list){await member(binding,bob,end+DAY);return binding.batch(list);}};
+  assert.equal(await deleteInactiveAccounts(racing,end+DAY),1);
+  assert.deepEqual(users(),[bob.id,carol.id]);assert.equal(db.prepare('SELECT count(*) n FROM sync_items WHERE user_id = ?').get(bob.id).n,1);db.close();
+});
+test('a large backlog is deleted over several daily runs and the schedule reports failures',async()=>{
+  const {db,binding}=await database();
+  for(let i=0;i<60;i++)await member(binding,{id:String(i).padStart(64,'0'),provider:'google',subject:`u${i}`},0);
+  const worker=createWorker();
+  await worker.scheduled({},{DB:binding});assert.equal(db.prepare('SELECT count(*) n FROM users').get().n,10);
+  await worker.scheduled({},{DB:binding});assert.equal(db.prepare('SELECT count(*) n FROM users').get().n,0);
+  await assert.rejects(worker.scheduled({},{DB:{withSession(){throw Error('secret detail');}}}),{message:'CLEANUP_FAILED'});db.close();
+});
 test('environment config has separate DBs and no credentials',async()=>{
-  const config=JSON.parse(await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8'));
+  const config=JSON.parse((await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8')).replace(/^\s*\/\/.*$/gm,''));
+  assert.deepEqual(config.triggers.crons,['17 18 * * *']);
   assert.notEqual(config.env.development.d1_databases[0].database_id,config.env.production.d1_databases[0].database_id);
   // Production stays locked until release. Android tokens name both the web
   // client (aud) and the Android client (azp), so development lists both.

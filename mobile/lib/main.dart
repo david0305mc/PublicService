@@ -1251,7 +1251,7 @@ class _HomeState extends State<Home> {
             ),
             const SizedBox(height: 8),
             const Text(
-              '개인정보 처리와 학습 기록 보관·삭제 방법을 확인할 수 있어요. 현재 방침은 출시 전 초안이며, 온라인에서 열립니다.',
+              '개인정보 처리와 학습 기록 보관·삭제 방법을 확인할 수 있어요. 온라인에서 열립니다.',
               style: TextStyle(height: 1.7),
             ),
             const SizedBox(height: 12),

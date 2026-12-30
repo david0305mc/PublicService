@@ -7,7 +7,7 @@ Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리
 | 환경 | Worker | D1 | API 주소 |
 |---|---|---|---|
 | 개발 | `gongbu-api-dev` | `gongbu-dev` | `https://gongbu-api-dev.cloudflare-control-room.workers.dev` |
-| 운영 | `gongbu-api` | `gongbu-prod` | `https://gongbu-api.cloudflare-control-room.workers.dev` |
+| 운영 | `gongbu-api` | `gongbu-prod-us` (저장 지역 미국 고정) | `https://gongbu-api.cloudflare-control-room.workers.dev` |
 
 소스: `backend/src/`, DB 변경: `backend/migrations/`, 환경·바인딩: `backend/wrangler.jsonc`. `DB` 바인딩으로 D1을 호출하며 Cloudflare 관리 API 토큰을 사용하지 않는다. 개발 DB에만 실험 데이터를 넣는다.
 
@@ -30,6 +30,10 @@ npm run deploy:prod
 ```
 
 현재 저장소에서 사용하는 Wrangler를 유지한다. 필요하면 `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true`, `CLOUDFLARE_AUTH_USE_KEYRING=true`를 명령 환경에 설정한다. 적용한 SQL은 수정하지 않고 다음 번호 마이그레이션을 추가한다. 배포는 DB를 초기화하지 않는다. `wrangler deploy`는 코드와 설정을 반영하므로 콘솔에서 변경한 공개 환경값도 `wrangler.jsonc`와 일치시킨다.
+
+운영 DB는 2026-12-30에 `gongbu-prod-us`로 바꿨다. 저장 지역 제한(`--jurisdiction us`)은 DB를 만들 때만 정할 수 있다. 표를 만들고 마이그레이션까지 적용했지만 **배포된 운영 Worker는 아직 이전 `gongbu-prod`(APAC)를 쓴다.** 다음 운영 배포 때 전환된다. 그때 별도 저장소인 관리자 대시보드에 등록된 운영 DB ID도 새 ID로 바꿔야 한다. 이전 DB는 이용자 0명이며 지우지 않고 남겨 두었다.
+
+매일 03:17(한국 시각) 예약 실행이 730일 동안 로그인·동기화가 없는 계정을 한 번에 50개까지 지운다. `sync_accounts.updated_at`이 마지막 이용 시각이다. 운영과 개발 모두 다음 배포부터 작동한다. 로그에는 삭제한 개수만 남긴다.
 
 ## Google·Apple 인증 설정 대기
 

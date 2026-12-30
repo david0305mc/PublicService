@@ -7,6 +7,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": {"enabled": true},
+  // Daily at 03:17 in Korea: removes accounts unused for two years.
+  "triggers": {"crons": ["17 18 * * *"]},
   "env": {
     "development": {
       "name": "gongbu-api-dev",
@@ -27,8 +29,8 @@
         "GOOGLE_CLIENT_IDS": "", "APPLE_CLIENT_IDS": "", "ALLOWED_ORIGINS": "https://david0305mc.github.io"
       },
       "d1_databases": [{
-        "binding": "DB", "database_name": "gongbu-prod",
-        "database_id": "8d1d8088-a287-465e-bbe2-9249622b18b6",
+        "binding": "DB", "database_name": "gongbu-prod-us",
+        "database_id": "40c4f285-ee5e-4a57-ac4c-6af9990a76c1",
         "migrations_dir": "migrations"
       }]
     }

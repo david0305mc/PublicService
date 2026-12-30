@@ -1,5 +1,5 @@
 import {ApiError, authenticate, authConfig, values} from './auth.js';
-import {createSession, deleteAccount, deleteAccountByLogin, endSession, readSession, SESSION_DAYS} from './session.js';
+import {createSession, deleteAccount, deleteAccountByLogin, deleteInactiveAccounts, endSession, readSession, SESSION_DAYS} from './session.js';
 import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_ITEMS, readBody, sync} from './sync.js';
 
 const security = {
@@ -59,6 +59,14 @@ export function createWorker(verify = authenticate) {
       // Never log credentials, request bodies, user identities or raw errors.
       if (!known) console.error(JSON.stringify({event:'gongbu_api_failed',code,requestId}));
       return json({error:code,requestId},known ? error.status : 500);
+    }
+  }, async scheduled(event, env) {
+    try {
+      const deleted = await deleteInactiveAccounts(env.DB.withSession('first-primary'));
+      console.log(JSON.stringify({event:'gongbu_inactive_accounts_deleted',deleted}));
+    } catch {
+      console.error(JSON.stringify({event:'gongbu_cleanup_failed'}));
+      throw new Error('CLEANUP_FAILED');
     }
   }};
 }
