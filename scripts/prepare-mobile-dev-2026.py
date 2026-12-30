@@ -1505,6 +1505,25 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 else:
                     value = {'M`': 'M', 'N`': 'N', 'rm{bar{AQ}}': 'A̅Q̅'}[script]
                     line.append(dict(type='text', text=value, sourceScript=script))
+            elif t['type'] == 'equation' and image.get('algo_2024'):
+                script = t['sourceScript']
+                key = ''.join(script.replace(chr(96), '').split())
+                labels = {
+                    'n_{0}': 'n₀', 'cBULLETg(n)': 'c ∙ g(n)', 'GEQ': '≥', 'LEQ': '≤',
+                    'n^{3}+10~->~THETA(n^{3})': 'n³ + 10 → Θ(n³)',
+                    'n^{2}+100n~rarrow~O(n^{3})': 'n² + 100n → O(n³)',
+                    '4nlogn+2logn~rarrow~THETA(nlogn)': '4n log n + 2 log n → Θ(n log n)',
+                    '2n^{2}+logn+1000~->~OMEGA(n^{2}logn)': '2n² + log n + 1000 → Ω(n² log n)',
+                    'nTIMESn': 'n × n', '0LEQi': '0 ≤ i', 'jLEQn-1': 'j ≤ n − 1',
+                    'C_{ij}=sum_{k=0}^{n-1}A_{ik}B_{kj}': 'Cᵢⱼ = ∑(k=0,…,n−1) Aᵢₖ Bₖⱼ',
+                    'THETA(n^{2})': 'Θ(n²)', 'O(n^{2})': 'O(n²)', 'O(n^{3})': 'O(n³)',
+                    'THETA(log_{2}n)': 'Θ(log₂ n)', 'THETA(nlog_{2}n)': 'Θ(n log₂ n)',
+                    'T(n)=T({n}over{2})+c': 'T(n) = T(n/2) + c',
+                    'T(n)=2T({n}over{2})+c': 'T(n) = 2T(n/2) + c',
+                    'T(n)=2T({n}over{2})+n': 'T(n) = 2T(n/2) + n',
+                }
+                line.append(dict(type='text', text=labels[key] if key in labels else equation(key),
+                                 sourceScript=script))
             elif t['type'] == 'equation':
                 line.append(dict(type='text', text=equation(t['sourceScript'])))
             elif t['type'] == 'sourceObject' and t['objectType'] == 'tbl':
@@ -1719,6 +1738,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['design_2024'] = folder == 'images/national/2024/design/'
     paths['wireless_2024'] = folder == 'images/national/2024/wireless/'
     paths['safety_2024'] = folder == 'images/national/2024/safety/'
+    paths['algo_2024'] = folder == 'images/national/2024/algorithms/'
     paths['machine_2024'] = folder == 'images/national/2024/machine/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
@@ -1852,6 +1872,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['wireless_2024']:
             paths['alt'] = {10: '600 MHz 송신기 방향과 30 m/s 수신기 이동 방향 사이의 각 θ',
                             18: '지연 1, 2, 4 μs에서 각각 −3, −3, −6 dB인 전력지연 프로파일'}.get(n)
+        if paths['algo_2024']:
+            paths['alt'] = {5: '루트 7, 자식 4와 8, 단말 1, 6, 8, 9인 이진트리', 11: '정점 A, B, C, D의 모든 쌍이 연결된 무방향 그래프'}.get(n)
         if paths['machine_2024'] and n == 7:
             paths['alt'] = '테이퍼 공작물의 두 지름과 길이, 심압대 편위량'
         if industrial_2024:
@@ -1970,6 +1992,27 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             assert len(cells) == 8 and cells[2] == '(가)' and cells[5] == '(나)'
             prompt[1] = [dict(type='table', caption='착각 현상',
                               rows=[cells[:2], [cells[2], ''.join(cells[3:5])], [cells[5], ''.join(cells[6:])]])]
+        if paths['algo_2024'] and n in (3, 9, 10, 14, 20):
+            parts = [t['text'] for t in prompt[1] if t['text'].strip()]
+            if n == 3:
+                assert len(parts) == 15 and parts[4] == '무게' and parts[11] == '이익'
+                weights = [parts[4]] + [parts[i]+' '+parts[i+1] for i in (5, 7, 9)]
+                prompt[1] = [dict(type='table', caption='금속 분말', rows=[parts[:4], weights, parts[11:]])]
+            elif n == 9:
+                assert len(parts) == 14 and parts[7] == '빈도수'
+                prompt[1] = [dict(type='table', caption='문자 빈도', rows=[parts[:7], parts[7:]])]
+            else:
+                if n == 20:
+                    assert parts[2:5] == ['    if (n ', '≤ 1) ', 'return 0;']
+                    parts[2:5] = [''.join(parts[2:5])]
+                assert len(parts) == {10: 3, 14: 6, 20: 5}[n]
+                prompt[1:] = [[dict(type='text', text=line)] for line in parts]
+        if paths['algo_2024'] and n == 12:
+            graphs = ['A→B,D  B→C,E,F  C→G  D→E  F→G', 'A→B,D  B→F  C→G  D→E  E→B  F→C,G',
+                      'A→B,D  B→E,F  C→B,G  E→D  F→C,G', 'A→B  B→C,F  C→G  D→A  E→D  G→F']
+            for mark, edges, option in zip('①②③④', graphs, options):
+                token, = [t for line in option for t in line if t['type'] == 'image']
+                token['alt'] = mark+' 방향 그래프 '+edges
         if folder == 'images/national/2024/economicsintro/':
             if n == 16:
                 # The HWP places both denominators on separate baselines.

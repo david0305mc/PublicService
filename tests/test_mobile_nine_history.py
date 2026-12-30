@@ -614,6 +614,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[3]['options'][3], '도수율 × 연천인율')
         self.assertIn('기준 물체', rows[17]['content']['prompt'][1][0]['rows'][2][1])
 
+    def test_2024_algorithm_notation_and_code(self):
+        rows = read('mobile/content/nine-history/national-2024-algorithms.json')['questions']
+        self.assertIn('n₀', rows[0]['prompt'])
+        self.assertIn('Ω(n² log n)', rows[3]['options'][3])
+        self.assertEqual(rows[2]['content']['prompt'][1][0]['rows'][1], ['무게', '10 kg', '6 kg', '4 kg'])
+        self.assertEqual(rows[8]['content']['prompt'][1][0]['rows'][1][-1], '12')
+        self.assertEqual(len(rows[9]['content']['prompt']), 4)
+        self.assertIn('C→B', rows[11]['media'][2]['alt'])
+        self.assertEqual(rows[19]['options'][1], 'T(n) = T(n/2) + c, Θ(log₂ n)')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

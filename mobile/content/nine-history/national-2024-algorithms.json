@@ -1,0 +1,4646 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-national-algorithms-01",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "점근적 상한",
+      "prompt": "다음은 빅오(O) 표기법에 해당하는 설명이다. (가), (나)에 들어갈 관계연산자를 바르게 연결한 것은?\n어떤 양의 상수 c와 n₀이 존재하여 모든 n(가) n₀에 대하여 f(n)(나) c ∙ g(n)을 만족하면 f(n)은 O(g(n))에 속한다.\n(가)    (나)",
+      "options": [
+        "≥  ≥",
+        "≤  ≤",
+        "≤  ≥",
+        "≥  ≤"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 빅오("
+            },
+            {
+              "type": "text",
+              "text": "O",
+              "sourceScript": "O`"
+            },
+            {
+              "type": "text",
+              "text": ") 표기법에 해당하는 설명이다. (가), (나)에 들어갈 "
+            },
+            {
+              "type": "text",
+              "text": "관계연산자를 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어떤 양의 상수 "
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sourceScript": "c"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "n₀",
+              "sourceScript": "n _{0}"
+            },
+            {
+              "type": "text",
+              "text": "이 존재하여 모든 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "n₀",
+              "sourceScript": "n _{0}"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 "
+            },
+            {
+              "type": "text",
+              "text": "f(n)",
+              "sourceScript": "f(n)"
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "c ∙ g(n)",
+              "sourceScript": "c BULLET g(n)"
+            },
+            {
+              "type": "text",
+              "text": "을 만족하면 "
+            },
+            {
+              "type": "text",
+              "text": "f(n)",
+              "sourceScript": "f(n)"
+            },
+            {
+              "type": "text",
+              "text": "은 "
+            },
+            {
+              "type": "text",
+              "text": "O(g(n))",
+              "sourceScript": "O`(`g(n))"
+            },
+            {
+              "type": "text",
+              "text": "에 속한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sourceScript": "GEQ "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sourceScript": "GEQ "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≤",
+                "sourceScript": "LEQ "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≤",
+                "sourceScript": "LEQ "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≤",
+                "sourceScript": "LEQ "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sourceScript": "GEQ "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sourceScript": "GEQ "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "≤",
+                "sourceScript": "LEQ "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 빅오(O) 표기법에 해당하는 설명이다. (가), (나)에 들어갈 관계연산자를 바르게 연결한 것은?\n어떤 양의 상수 c와 n₀이 존재하여 모든 n(가) n₀에 대하여 f(n)(나) c ∙ g(n)을 만족하면 f(n)은 O(g(n))에 속한다.\n(가)    (나)\n①≥  ≥\n②≤  ≤\n③≤  ≥\n④≥  ≤",
+      "answer": 3,
+      "explanation": "빅오는 충분히 큰 모든 입력에 대해 함수의 증가율을 위에서 제한한다. n ≥ n₀일 때 f(n) ≤ c·g(n)을 만족시키는 양의 상수가 있으면 된다.",
+      "choiceNotes": [
+        "입력 범위는 맞지만 함수값의 부등호가 하한 방향이다.",
+        "작은 입력에 대해서만 성립하는 상한으로는 부족하다.",
+        "입력 범위와 함수값의 부등호가 모두 반대다.",
+        "기준 이상의 입력과 함수값의 상한을 모두 표현했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-02",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "안정 정렬",
+      "prompt": "안정 정렬(stable sort) 알고리즘에 해당하지 않는 것은?",
+      "options": [
+        "퀵 정렬(quick sort)",
+        "버블 정렬(bubble sort)",
+        "삽입 정렬(insertion sort)",
+        "병합 정렬(merge sort)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "안정 정렬("
+            },
+            {
+              "type": "text",
+              "text": "stable sort) "
+            },
+            {
+              "type": "text",
+              "text": "알고리즘에 해당하지 않는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "퀵 정렬("
+              },
+              {
+                "type": "text",
+                "text": "quick sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "버블 정렬("
+              },
+              {
+                "type": "text",
+                "text": "bubble sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "삽입 정렬("
+              },
+              {
+                "type": "text",
+                "text": "insertion sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "병합 정렬("
+              },
+              {
+                "type": "text",
+                "text": "merge sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "안정 정렬(stable sort) 알고리즘에 해당하지 않는 것은?\n①퀵 정렬(quick sort)\n②버블 정렬(bubble sort)\n③삽입 정렬(insertion sort)\n④병합 정렬(merge sort)",
+      "answer": 0,
+      "explanation": "안정 정렬은 키가 같은 원소들의 원래 상대 순서를 보존한다. 통상적인 퀵 정렬에서는 피벗 기준으로 멀리 떨어진 원소를 교환하면서 이 순서가 달라질 수 있다.",
+      "choiceNotes": [
+        "일반적인 제자리 분할은 같은 키의 순서를 보장하지 않는다.",
+        "버블 정렬은 같은 키끼리는 교환하지 않아 순서를 유지한다.",
+        "삽입 정렬은 같은 키를 가진 기존 원소 뒤에 삽입할 수 있다.",
+        "병합할 때 키가 같으면 왼쪽 원소를 먼저 꺼내 순서를 유지한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-03",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "분할 가능 배낭",
+      "prompt": "다음과 같은 총 20 kg의 분할 가능한 금속 분말을 17 kg의 무게까지 허용 가능한 배낭에 넣으려 할 때, 그리디(greedy) 알고리즘으로 얻을 수 있는 최대 이익은?\n금속 분말 이름 A B C\n무게 10 kg 6 kg 4 kg\n이익 200원 300원 400원",
+      "options": [
+        "600원",
+        "750원",
+        "840원",
+        "900원"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음과 같은 총 20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "kg"
+            },
+            {
+              "type": "text",
+              "text": "의 분할 가능한 금속 분말을 17"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "kg"
+            },
+            {
+              "type": "text",
+              "text": "의 무게까지 "
+            },
+            {
+              "type": "text",
+              "text": "허용 가능한 배낭에 넣으려 할 때, 그리디("
+            },
+            {
+              "type": "text",
+              "text": "greedy) "
+            },
+            {
+              "type": "text",
+              "text": "알고리즘으로 "
+            },
+            {
+              "type": "text",
+              "text": "얻을 수 있는 최대 이익은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "금속 분말",
+              "rows": [
+                [
+                  "금속 분말 이름",
+                  "A",
+                  "B",
+                  "C"
+                ],
+                [
+                  "무게",
+                  "10 kg",
+                  "6 kg",
+                  "4 kg"
+                ],
+                [
+                  "이익",
+                  "200원",
+                  "300원",
+                  "400원"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "600원"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "750원"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "840원"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "900원"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음과 같은 총 20 kg의 분할 가능한 금속 분말을 17 kg의 무게까지 허용 가능한 배낭에 넣으려 할 때, 그리디(greedy) 알고리즘으로 얻을 수 있는 최대 이익은?\n금속 분말 이름 A B C\n무게 10 kg 6 kg 4 kg\n이익 200원 300원 400원\n①600원\n②750원\n③840원\n④900원",
+      "answer": 2,
+      "explanation": "kg당 이익은 A가 20원, B가 50원, C가 100원이다. C 4 kg과 B 6 kg을 담은 뒤 남는 7 kg만큼 A를 담는다.",
+      "choiceNotes": [
+        "C와 B만 전부 담아도 700원이므로 더 얻을 수 있다.",
+        "남은 7 kg을 A로 채우면 700원에 140원이 더해진다.",
+        "400＋300＋140＝840원이다.",
+        "900원은 20 kg을 모두 담아야 하므로 한도를 넘는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-04",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "점근적 증가율",
+      "prompt": "입력 크기 n에 대한 수행 횟수를 점근적 표기법으로 표현했을 때 옳지 않은 것은?",
+      "options": [
+        "n³ + 10 → Θ(n³)",
+        "n² + 100n → O(n³)",
+        "4n log n + 2 log n → Θ(n log n)",
+        "2n² + log n + 1000 → Ω(n² log n)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "입력 크기 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 수행 횟수를 점근적 표기법으로 표현했을 때 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n³ + 10 → Θ(n³)",
+                "sourceScript": "n ^{3} +10~ -> ~ THETA (n ^{3} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n² + 100n → O(n³)",
+                "sourceScript": "n ^{2} +100n~ rarrow ~O(n ^{3} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4n log n + 2 log n → Θ(n log n)",
+                "sourceScript": "4n`logn+2logn~ rarrow ~ THETA (n`logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2n² + log n + 1000 → Ω(n² log n)",
+                "sourceScript": "2n ^{2} +logn+1000~ -> ~ OMEGA (n ^{2} logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "입력 크기 n에 대한 수행 횟수를 점근적 표기법으로 표현했을 때 옳지 않은 것은?\n①n³ + 10 → Θ(n³)\n②n² + 100n → O(n³)\n③4n log n + 2 log n → Θ(n log n)\n④2n² + log n + 1000 → Ω(n² log n)",
+      "answer": 3,
+      "explanation": "2n²＋log n＋1000의 지배항은 n²이다. 이를 n² log n으로 나눈 비가 0으로 수렴하므로 n² log n의 양의 상수배를 하한으로 둘 수 없다.",
+      "choiceNotes": [
+        "상수 10을 더해도 세제곱의 증가율은 같다.",
+        "이차식의 상한으로 더 빠르게 자라는 n³을 쓸 수 있다.",
+        "4n log n이 지배항이므로 Θ(n log n)이 성립한다.",
+        "Ω가 요구하는 하한을 만족하지 못한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-05",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "이진탐색트리",
+      "prompt": "다음 이진트리(binary tree)가 이진탐색트리(binary search tree)의 조건을 만족하려면 제거되어야 할 단말 노드(leaf node)의 최소 개수는?\n루트 7, 자식 4와 8, 단말 1, 6, 8, 9인 이진트리",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 이진트리("
+            },
+            {
+              "type": "text",
+              "text": "binary tree)"
+            },
+            {
+              "type": "text",
+              "text": "가 이진탐색트리("
+            },
+            {
+              "type": "text",
+              "text": "binary search tree)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "조건을 만족하려면 제거되어야 할 단말 노드("
+            },
+            {
+              "type": "text",
+              "text": "leaf node)"
+            },
+            {
+              "type": "text",
+              "text": "의 최소 "
+            },
+            {
+              "type": "text",
+              "text": "개수는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/algorithms/ed6042d192b91729edd475bdf7627bb068b0c489087173b00759dbadd409d4df.webp",
+              "alt": "루트 7, 자식 4와 8, 단말 1, 6, 8, 9인 이진트리"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/algorithms/ed6042d192b91729edd475bdf7627bb068b0c489087173b00759dbadd409d4df.webp",
+          "alt": "루트 7, 자식 4와 8, 단말 1, 6, 8, 9인 이진트리",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 이진트리(binary tree)가 이진탐색트리(binary search tree)의 조건을 만족하려면 제거되어야 할 단말 노드(leaf node)의 최소 개수는?\n루트 7, 자식 4와 8, 단말 1, 6, 8, 9인 이진트리\n①1\n②2\n③3\n④4",
+      "answer": 2,
+      "explanation": "각 단말은 부모와의 관계뿐 아니라 모든 조상이 정하는 값의 범위도 지켜야 한다. 2의 오른쪽 6, 4의 오른쪽 8, 오른쪽 부분트리의 9를 제거한다.",
+      "choiceNotes": [
+        "6은 4의 왼쪽에 있고 8은 7의 왼쪽에 있어 둘 다 범위를 벗어난다.",
+        "왼쪽 위반 두 개를 없애도 오른쪽 8의 왼쪽 자식 9가 남는다.",
+        "세 단말을 없애면 남은 모든 노드가 조상별 범위를 지킨다.",
+        "1은 2, 4, 7보다 작고 각 왼쪽 부분트리에 있어 제거할 필요가 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-06",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "행렬 곱셈",
+      "prompt": "n × n 행렬 A와 n × n 행렬 B에 대하여 행렬 곱셈을 하고자 한다. 다음과 같은 행렬 C의 각 원소를 구하는 공식을 이용하여 행렬 곱셈 결과인 행렬 C를 만들 때 시간복잡도(time complexity)는? (단, 0 ≤ i, j ≤ n − 1이다)\nCᵢⱼ = ∑(k=0,…,n−1) Aᵢₖ Bₖⱼ",
+      "options": [
+        "Θ(n²)",
+        "Θ(n³)",
+        "Θ(2ⁿ)",
+        "Θ(n log n)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "n × n",
+              "sourceScript": "n TIMES n"
+            },
+            {
+              "type": "text",
+              "text": " 행렬 "
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sourceScript": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "n × n",
+              "sourceScript": "n TIMES n"
+            },
+            {
+              "type": "text",
+              "text": " 행렬 "
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "sourceScript": "B`"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 행렬 곱셈을 하고자 한다. "
+            },
+            {
+              "type": "text",
+              "text": "다음과 같은 행렬 "
+            },
+            {
+              "type": "text",
+              "text": "C",
+              "sourceScript": "C``"
+            },
+            {
+              "type": "text",
+              "text": "의 각 원소를 구하는 공식을 이용하여 행렬 "
+            },
+            {
+              "type": "text",
+              "text": "곱셈 결과인 행렬 "
+            },
+            {
+              "type": "text",
+              "text": "C",
+              "sourceScript": "C``"
+            },
+            {
+              "type": "text",
+              "text": "를 만들 때 시간복잡도("
+            },
+            {
+              "type": "text",
+              "text": "time complexity)"
+            },
+            {
+              "type": "text",
+              "text": "는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "text",
+              "text": "0 ≤ i",
+              "sourceScript": "0` LEQ `i"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "j ≤ n − 1",
+              "sourceScript": "j` LEQ `n`-`1"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "Cᵢⱼ = ∑(k=0,…,n−1) Aᵢₖ Bₖⱼ",
+              "sourceScript": "C _{ij} = sum _{k=0} ^{n`-`1} A _{ik} `B _{kj}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n²)",
+                "sourceScript": "THETA (n ^{2} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n³)",
+                "sourceScript": "THETA (n ^{3} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(2ⁿ)",
+                "sourceScript": "THETA (2 ^{n} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n log n)",
+                "sourceScript": "THETA (n`logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "n × n 행렬 A와 n × n 행렬 B에 대하여 행렬 곱셈을 하고자 한다. 다음과 같은 행렬 C의 각 원소를 구하는 공식을 이용하여 행렬 곱셈 결과인 행렬 C를 만들 때 시간복잡도(time complexity)는? (단, 0 ≤ i, j ≤ n − 1이다)\nCᵢⱼ = ∑(k=0,…,n−1) Aᵢₖ Bₖⱼ\n①Θ(n²)\n②Θ(n³)\n③Θ(2ⁿ)\n④Θ(n log n)",
+      "answer": 1,
+      "explanation": "결과 행렬에 원소가 n²개 있고 각 원소를 위해 k를 0부터 n−1까지 바꾸며 n개의 곱을 더한다. 전체 연산 수는 n²과 n의 곱에 비례한다.",
+      "choiceNotes": [
+        "결과의 원소 수만 세고 내적 비용을 제외했다.",
+        "행과 열, 합산 인덱스가 각각 n가지라 Θ(n³)이다.",
+        "공식에 지수적으로 늘어나는 경우 분할은 없다.",
+        "한 원소의 합산에만 n개의 곱이 필요하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-07",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "이진 힙",
+      "prompt": "힙(heap)과 힙 정렬에 대한 설명으로 옳은 것만을 모두 고르면? (단, 힙은 이진트리이고, n은 원소의 개수를 나타낸다)\nㄱ.  힙은 완전이진트리(complete binary tree) 구조를 가진다. ㄴ.  힙은 배열로 구현하기에 적합하지 않다. ㄷ.  힙에 하나의 노드를 추가하는 데 걸리는 시간은 O(log n)이다. ㄹ.  힙 정렬의 수행시간은 O(n log n)이다.",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "힙("
+            },
+            {
+              "type": "text",
+              "text": "heap)"
+            },
+            {
+              "type": "text",
+              "text": "과 힙 정렬에 대한 설명으로 옳은 것만을 모두 고르면? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 힙은 이진트리이고, "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "은 원소의 개수를 나타낸다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "힙은 완전이진트리("
+            },
+            {
+              "type": "text",
+              "text": "complete binary tree) "
+            },
+            {
+              "type": "text",
+              "text": "구조를 가진다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "힙은 배열로 구현하기에 적합하지 않다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "힙에 하나의 노드를 추가하는 데 걸리는 시간은 "
+            },
+            {
+              "type": "text",
+              "text": "O(log n)",
+              "sourceScript": "O`(logn)"
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "힙 정렬의 수행시간은 "
+            },
+            {
+              "type": "text",
+              "text": "O(n log n)",
+              "sourceScript": "O`(n`logn)"
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "힙(heap)과 힙 정렬에 대한 설명으로 옳은 것만을 모두 고르면? (단, 힙은 이진트리이고, n은 원소의 개수를 나타낸다)\nㄱ.  힙은 완전이진트리(complete binary tree) 구조를 가진다. ㄴ.  힙은 배열로 구현하기에 적합하지 않다. ㄷ.  힙에 하나의 노드를 추가하는 데 걸리는 시간은 O(log n)이다. ㄹ.  힙 정렬의 수행시간은 O(n log n)이다.\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄱ, ㄷ, ㄹ",
+      "answer": 3,
+      "explanation": "이진 힙은 완전이진트리여서 배열에 빈자리 없이 저장할 수 있다. 높이가 로그 규모이므로 삽입은 O(log n), 힙 정렬은 O(n log n)이다.",
+      "choiceNotes": [
+        "ㄱ은 옳지만 ㄴ은 부모와 자식을 인덱스로 찾는 장점을 부정했다.",
+        "ㄱ과 ㄹ 외에도 새 노드를 위로 이동시키는 ㄷ이 맞다.",
+        "ㄷ은 맞으나 배열 구현이 부적절하다는 ㄴ이 틀렸다.",
+        "완전이진트리 구조, 삽입 상한, 정렬 상한을 빠짐없이 골랐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-08",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "정렬의 시간복잡도",
+      "prompt": "입력 크기가 n인 정렬 알고리즘에 대한 시간복잡도가 바르게 연결되지 않은 것은?\n정렬 알고리즘    최악의 경우    평균적인 경우    최선의 경우",
+      "options": [
+        "삽입 정렬(insertion sort)  O(n²)  O(n²)  O(n)",
+        "선택 정렬(selection sort)  O(n²)  O(n²)  O(n log n)",
+        "퀵 정렬  O(n²)  O(n log n)  O(n log n)",
+        "병합 정렬  O(n log n)  O(n log n)  O(n log n)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "입력 크기가 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "인 정렬 알고리즘에 대한 시간복잡도가 바르게 연결"
+            },
+            {
+              "type": "text",
+              "text": "되지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "정렬 알고리즘",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "최악의 경우",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "평균적인 경우",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "최선의 경우",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "삽입 정렬("
+              },
+              {
+                "type": "text",
+                "text": "insertion sort)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n²)",
+                "sourceScript": "O(n ^{2} )"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n²)",
+                "sourceScript": "O(n ^{2} )"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n)",
+                "sourceScript": "O(n)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선택 정렬("
+              },
+              {
+                "type": "text",
+                "text": "selection sort)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n²)",
+                "sourceScript": "O(n ^{2} )"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n²)",
+                "sourceScript": "O(n ^{2} )"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)",
+                "sourceScript": "O(n`logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "퀵 정렬"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n²)",
+                "sourceScript": "O(n ^{2} )"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)",
+                "sourceScript": "O(n`logn)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)",
+                "sourceScript": "O(n`logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "병합 정렬"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)",
+                "sourceScript": "O(n`logn)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)",
+                "sourceScript": "O(n`logn)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n log n)",
+                "sourceScript": "O(n`logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "입력 크기가 n인 정렬 알고리즘에 대한 시간복잡도가 바르게 연결되지 않은 것은?\n정렬 알고리즘    최악의 경우    평균적인 경우    최선의 경우\n①삽입 정렬(insertion sort)  O(n²)  O(n²)  O(n)\n②선택 정렬(selection sort)  O(n²)  O(n²)  O(n log n)\n③퀵 정렬  O(n²)  O(n log n)  O(n log n)\n④병합 정렬  O(n log n)  O(n log n)  O(n log n)",
+      "answer": 1,
+      "explanation": "선택 정렬은 이미 정렬된 입력에서도 남은 구간의 최솟값을 찾는다. 비교 횟수는 (n−1)＋…＋1이므로 최선도 이차 시간이다.",
+      "choiceNotes": [
+        "삽입 정렬은 정렬된 입력에서 선형이고 평균과 최악은 이차 시간이다.",
+        "선택 정렬의 최선을 O(n log n)으로 적은 부분이 잘못이다.",
+        "퀵 정렬은 불균형 분할이 반복되면 이차, 평균과 최선은 n log n 규모다.",
+        "일반적인 병합 정렬은 각 단계에서 전체를 병합해 세 경우 모두 n log n 규모다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-09",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "허프만 부호",
+      "prompt": "다음은 문자들에 대한 빈도수를 나타낸다. 이 문자들에 대한 허프만 코드(Huffman code)를 생성할 경우에 가장 긴 코드를 가진 문자의 비트수는?\n문자 a b c d e f\n빈도수 1 9 18 48 11 12",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 문자들에 대한 빈도수를 나타낸다. 이 문자들에 대한 허프만 "
+            },
+            {
+              "type": "text",
+              "text": "코드("
+            },
+            {
+              "type": "text",
+              "text": "Huffman code)"
+            },
+            {
+              "type": "text",
+              "text": "를 생성할 경우에 가장 긴 코드를 가진 문자의 "
+            },
+            {
+              "type": "text",
+              "text": "비트수는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "문자 빈도",
+              "rows": [
+                [
+                  "문자",
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "빈도수",
+                  "1",
+                  "9",
+                  "18",
+                  "48",
+                  "11",
+                  "12"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 문자들에 대한 빈도수를 나타낸다. 이 문자들에 대한 허프만 코드(Huffman code)를 생성할 경우에 가장 긴 코드를 가진 문자의 비트수는?\n문자 a b c d e f\n빈도수 1 9 18 48 11 12\n①2\n②3\n③4\n④5",
+      "answer": 2,
+      "explanation": "가장 작은 빈도 두 개를 차례로 합치면 1＋9＝10, 10＋11＝21, 12＋18＝30, 21＋30＝51, 48＋51＝99가 된다. 첫 두 문자의 경로는 네 간선이다.",
+      "choiceNotes": [
+        "깊이 2의 코드만으로 문자 여섯 개를 구별할 수 없다.",
+        "10이 21, 51, 99로 합쳐지는 과정에 맨 처음 결합도 포함해야 한다.",
+        "a와 b는 10, 21, 51, 99의 네 결합을 거친다.",
+        "결합은 총 다섯 번이지만 12와 18의 결합은 별도 가지다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-10",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "선형 재귀",
+      "prompt": "다음 파이썬 코드의 시간복잡도는? (단, n은 1보다 큰 정수이다)\ndef abc(n) :\nif n == 1 : return 1\nelse : return n * abc(n - 1)",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "Θ(2ⁿ)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 파이썬 코드의 시간복잡도는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "은 1보다 큰 정수이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "def abc(n) :"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    if n == 1 : return 1"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    else : return n * abc(n - 1)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(1)",
+                "sourceScript": "O(1)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(log n)",
+                "sourceScript": "O(logn)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "O(n)",
+                "sourceScript": "O(n)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Θ(2ⁿ)",
+                "sourceScript": "THETA (2 ^{n} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 파이썬 코드의 시간복잡도는? (단, n은 1보다 큰 정수이다)\ndef abc(n) :\nif n == 1 : return 1\nelse : return n * abc(n - 1)\n①O(1)\n②O(log n)\n③O(n)\n④Θ(2ⁿ)",
+      "answer": 2,
+      "explanation": "abc(n)은 n이 1이 될 때까지 매번 n−1을 인수로 한 번만 호출한다. 기본 산술 연산을 상수 시간으로 세면 호출 수에 비례해 시간이 걸린다.",
+      "choiceNotes": [
+        "입력이 커질수록 호출 횟수도 늘어난다.",
+        "입력이 절반으로 줄지 않고 1씩 줄어든다.",
+        "n부터 1까지 n번 호출하므로 선형이다.",
+        "함수 안에 재귀 호출이 하나뿐이어서 두 갈래로 증가하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-11",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "신장 트리",
+      "prompt": "다음 그래프에서 생성이 가능한 신장 트리(spanning tree)의 최대 개수는?\n정점 A, B, C, D의 모든 쌍이 연결된 무방향 그래프",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 그래프에서 생성이 가능한 신장 트리("
+            },
+            {
+              "type": "text",
+              "text": "spanning tree)"
+            },
+            {
+              "type": "text",
+              "text": "의 최대 "
+            },
+            {
+              "type": "text",
+              "text": "개수는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/algorithms/f62d3b821f4c3c636b40e2700e381294c72ff5a22ccdd68c721033dc604bbf7d.webp",
+              "alt": "정점 A, B, C, D의 모든 쌍이 연결된 무방향 그래프"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "32"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/algorithms/f62d3b821f4c3c636b40e2700e381294c72ff5a22ccdd68c721033dc604bbf7d.webp",
+          "alt": "정점 A, B, C, D의 모든 쌍이 연결된 무방향 그래프",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 그래프에서 생성이 가능한 신장 트리(spanning tree)의 최대 개수는?\n정점 A, B, C, D의 모든 쌍이 연결된 무방향 그래프\n①4\n②8\n③16\n④32",
+      "answer": 2,
+      "explanation": "네 정점의 모든 쌍이 연결된 완전그래프다. 한 정점에 나머지가 붙는 별 모양은 4개, 네 정점을 잇는 경로는 양방향 중복을 빼면 4!/2＝12개다.",
+      "choiceNotes": [
+        "별 모양 네 개만 센 값이다.",
+        "경로 모양만으로도 12개가 가능하다.",
+        "별 모양과 경로 모양을 합치면 16개다.",
+        "무방향 트리를 반대로 읽어도 같은 간선 집합이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-12",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "위상 정렬",
+      "prompt": "위상 정렬(topological sort)을 적용할 때 모든 정점을 포함하는 결과가 생성될 수 없는 그래프는?",
+      "options": [
+        "① 방향 그래프 A→B,D  B→C,E,F  C→G  D→E  F→G",
+        "② 방향 그래프 A→B,D  B→F  C→G  D→E  E→B  F→C,G",
+        "③ 방향 그래프 A→B,D  B→E,F  C→B,G  E→D  F→C,G",
+        "④ 방향 그래프 A→B  B→C,F  C→G  D→A  E→D  G→F"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "위상 정렬("
+            },
+            {
+              "type": "text",
+              "text": "topological sort)"
+            },
+            {
+              "type": "text",
+              "text": "을 적용할 때 모든 정점을 포함하는 "
+            },
+            {
+              "type": "text",
+              "text": "결과가 생성될 수 없는 그래프는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/algorithms/77775addb90879e0c7d8bc8a6c55de7e9bf3863d8803053fb1e4e26b7872ddb4.webp",
+                "alt": "① 방향 그래프 A→B,D  B→C,E,F  C→G  D→E  F→G"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/algorithms/b7def2ea0787da1bf004c121729a0d18effd97940b7d0f16590d333fc9833047.webp",
+                "alt": "② 방향 그래프 A→B,D  B→F  C→G  D→E  E→B  F→C,G"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/algorithms/27896d7c52e00e3b8449bf4d4e661f0a987682ab499baf7082119c72f82f2555.webp",
+                "alt": "③ 방향 그래프 A→B,D  B→E,F  C→B,G  E→D  F→C,G"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/algorithms/11ea9b2447616bafc014160c1f891c6aeaf426b8801231d2c7a84e0c78e817f9.webp",
+                "alt": "④ 방향 그래프 A→B  B→C,F  C→G  D→A  E→D  G→F"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/algorithms/77775addb90879e0c7d8bc8a6c55de7e9bf3863d8803053fb1e4e26b7872ddb4.webp",
+          "alt": "① 방향 그래프 A→B,D  B→C,E,F  C→G  D→E  F→G",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/algorithms/b7def2ea0787da1bf004c121729a0d18effd97940b7d0f16590d333fc9833047.webp",
+          "alt": "② 방향 그래프 A→B,D  B→F  C→G  D→E  E→B  F→C,G",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/algorithms/27896d7c52e00e3b8449bf4d4e661f0a987682ab499baf7082119c72f82f2555.webp",
+          "alt": "③ 방향 그래프 A→B,D  B→E,F  C→B,G  E→D  F→C,G",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/algorithms/11ea9b2447616bafc014160c1f891c6aeaf426b8801231d2c7a84e0c78e817f9.webp",
+          "alt": "④ 방향 그래프 A→B  B→C,F  C→G  D→A  E→D  G→F",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "위상 정렬(topological sort)을 적용할 때 모든 정점을 포함하는 결과가 생성될 수 없는 그래프는?\n①① 방향 그래프 A→B,D  B→C,E,F  C→G  D→E  F→G\n②② 방향 그래프 A→B,D  B→F  C→G  D→E  E→B  F→C,G\n③③ 방향 그래프 A→B,D  B→E,F  C→B,G  E→D  F→C,G\n④④ 방향 그래프 A→B  B→C,F  C→G  D→A  E→D  G→F",
+      "answer": 2,
+      "explanation": "방향 순환이 있으면 순환의 각 정점에 먼저 처리해야 할 정점이 남는다. ③에서 B→F→C→B가 닫힌 경로를 이룬다.",
+      "choiceNotes": [
+        "A, B, D, E, F, C, G 순으로 놓으면 모든 화살표가 뒤를 향한다.",
+        "A, D, E, B, F, C, G 순서가 가능하다.",
+        "B가 F보다, F가 C보다, C가 B보다 앞서야 하므로 모순이다.",
+        "E, D, A, B, C, G, F로 정렬할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-13",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "모든 쌍 최단 경로",
+      "prompt": "다음 설명에 해당하는 알고리즘은?\n○  모든 쌍 최단 거리(all pairs shortest path)를 구하는 알고리즘이다. ○  음수의 가중치를 가진 간선(edge)이 있어도 수행될 수 있다. ○  동적 계획법(dynamic programming)의 원리를 이용한다. ○  시간복잡도는 O(n³)이다. (단, n은 정점의 수이다)",
+      "options": [
+        "프림(Prim) 알고리즘",
+        "플로이드－워셜(Floyd-Warshall) 알고리즘",
+        "다익스트라(Dijkstra) 알고리즘",
+        "KMP(Knuth-Morris-Pratt) 알고리즘"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 설명에 해당하는 알고리즘은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "모든 쌍 최단 거리("
+            },
+            {
+              "type": "text",
+              "text": "all pairs shortest path)"
+            },
+            {
+              "type": "text",
+              "text": "를 구하는 알고리즘"
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "음수의 가중치를 가진 간선("
+            },
+            {
+              "type": "text",
+              "text": "edge)"
+            },
+            {
+              "type": "text",
+              "text": "이 있어도 수행될 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "동적 계획법("
+            },
+            {
+              "type": "text",
+              "text": "dynamic programming)"
+            },
+            {
+              "type": "text",
+              "text": "의 원리를 이용한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "시간복잡도는 "
+            },
+            {
+              "type": "text",
+              "text": "O(n³)",
+              "sourceScript": "O`(n ^{3} )"
+            },
+            {
+              "type": "text",
+              "text": "이다. (단, "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "은 정점의 수이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "프림("
+              },
+              {
+                "type": "text",
+                "text": "Prim) "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "플로이드"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "워셜("
+              },
+              {
+                "type": "text",
+                "text": "Floyd-Warshall) "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다익스트라("
+              },
+              {
+                "type": "text",
+                "text": "Dijkstra) "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "KMP(Knuth-Morris-Pratt) "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 설명에 해당하는 알고리즘은?\n○  모든 쌍 최단 거리(all pairs shortest path)를 구하는 알고리즘이다. ○  음수의 가중치를 가진 간선(edge)이 있어도 수행될 수 있다. ○  동적 계획법(dynamic programming)의 원리를 이용한다. ○  시간복잡도는 O(n³)이다. (단, n은 정점의 수이다)\n①프림(Prim) 알고리즘\n②플로이드－워셜(Floyd-Warshall) 알고리즘\n③다익스트라(Dijkstra) 알고리즘\n④KMP(Knuth-Morris-Pratt) 알고리즘",
+      "answer": 1,
+      "explanation": "플로이드－워셜은 경유하도록 허용하는 정점을 하나씩 늘려 모든 출발지와 목적지의 거리를 갱신한다. 음수 간선을 허용하며 정점이 n개이면 O(n³)이다.",
+      "choiceNotes": [
+        "프림은 최소 신장 트리를 구한다.",
+        "경유지, 출발지, 목적지를 순회하는 동적 계획법이다. 음수 순환이 있는 경로에서는 유한한 최단거리가 없을 수 있다.",
+        "기본 다익스트라는 음이 아닌 가중치에서 한 출발지의 최단거리를 구한다.",
+        "KMP는 문자열 패턴 검색 알고리즘이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-14",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "재귀와 이진수",
+      "prompt": "다음 C언어로 작성된 함수의 입력값으로 13이 입력될 경우 출력되는 결과는?\nvoid foo(int n) {\nif(n != 0){\nfoo(n/2);\nprintf(\"%d\", n%2);\n}\n}",
+      "options": [
+        "1010",
+        "1011",
+        "1100",
+        "1101"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 "
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": "언어로 작성된 함수의 입력값으로 13이 입력될 경우 출력되는 "
+            },
+            {
+              "type": "text",
+              "text": "결과는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "void foo(int n) {"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    if(n != 0){"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "        foo(n/2);"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "        printf(\"%d\", n%2);"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    }"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "}"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1010"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1011"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1101"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 C언어로 작성된 함수의 입력값으로 13이 입력될 경우 출력되는 결과는?\nvoid foo(int n) {\nif(n != 0){\nfoo(n/2);\nprintf(\"%d\", n%2);\n}\n}\n①1010\n②1011\n③1100\n④1101",
+      "answer": 3,
+      "explanation": "정수 나눗셈으로 13→6→3→1→0까지 호출한 뒤 돌아오면서 나머지를 출력한다. 출력 순서는 1, 3, 6, 13을 각각 2로 나눈 나머지다.",
+      "choiceNotes": [
+        "마지막에 홀수 13의 나머지 1이 나와야 한다.",
+        "두 번째로 처리되는 3의 나머지는 1이다.",
+        "끝자리 0은 13을 2로 나눈 나머지와 다르다.",
+        "차례대로 1, 1, 0, 1이 출력된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-15",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "문자열 단순 비교",
+      "prompt": "텍스트 문자열 01001에 대하여 패턴 문자열 001을 찾기 위해 브루트－포스(brute-force) 문자열 검색 알고리즘을 사용할 경우, 문자를 비교한 총 횟수는? (단, 패턴 문자열이 한번 검색되면 더 이상 검색하지 않는다)",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "텍스트 문자열 01001에 대하여 패턴 문자열 001을 찾기 위해 "
+            },
+            {
+              "type": "text",
+              "text": "브루트"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "포스("
+            },
+            {
+              "type": "text",
+              "text": "brute-force) "
+            },
+            {
+              "type": "text",
+              "text": "문자열 검색 알고리즘을 사용할 경우, "
+            },
+            {
+              "type": "text",
+              "text": "문자를 비교한 총 횟수는? (단, 패턴 문자열이 한번 검색되면 더 "
+            },
+            {
+              "type": "text",
+              "text": "이상 검색하지 않는다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "텍스트 문자열 01001에 대하여 패턴 문자열 001을 찾기 위해 브루트－포스(brute-force) 문자열 검색 알고리즘을 사용할 경우, 문자를 비교한 총 횟수는? (단, 패턴 문자열이 한번 검색되면 더 이상 검색하지 않는다)\n①1\n②3\n③5\n④6",
+      "answer": 3,
+      "explanation": "첫 위치에서는 0이 같고 다음 글자가 달라 두 번 비교한다. 둘째 위치는 첫 글자부터 달라 한 번, 셋째 위치는 001이 일치해 세 번 비교한다.",
+      "choiceNotes": [
+        "두 번째 시작 위치에서의 비교만 센 수다.",
+        "패턴을 맞춰 본 시작 위치는 세 곳이지만 각 위치에서 여러 문자를 볼 수 있다.",
+        "실패한 위치의 3회와 성공한 위치의 3회를 모두 세어야 한다.",
+        "2＋1＋3＝6회에서 첫 일치를 발견한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-16",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "그리디 알고리즘",
+      "prompt": "다음 중 그리디 알고리즘에 해당하는 것만을 모두 고르면?\nㄱ. 라빈－카프(Rabin-Karp) 알고리즘 ㄴ. 병합 정렬 알고리즘 ㄷ. 다익스트라 알고리즘 ㄹ. 플로이드－워셜 알고리즘",
+      "options": [
+        "ㄷ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄱ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 중 그리디 알고리즘에 해당하는 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ. 라빈"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "카프("
+            },
+            {
+              "type": "text",
+              "text": "Rabin-Karp) "
+            },
+            {
+              "type": "text",
+              "text": "알고리즘"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄴ. 병합 정렬 알고리즘"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄷ. 다익스트라 알고리즘"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄹ. 플로이드"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "워셜 알고리즘"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "ㄷ"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 중 그리디 알고리즘에 해당하는 것만을 모두 고르면?\nㄱ. 라빈－카프(Rabin-Karp) 알고리즘 ㄴ. 병합 정렬 알고리즘 ㄷ. 다익스트라 알고리즘 ㄹ. 플로이드－워셜 알고리즘\n①ㄷ\n②ㄱ, ㄴ\n③ㄱ, ㄷ\n④ㄱ, ㄷ, ㄹ",
+      "answer": 0,
+      "explanation": "다익스트라는 미확정 정점 중 잠정 거리가 가장 작은 정점을 골라 확정한다. 현재 단계에서 최선인 선택을 이어 가는 그리디 방식이다.",
+      "choiceNotes": [
+        "해당하는 것은 ㄷ 하나다.",
+        "ㄱ은 해시를 활용한 문자열 검색이고 ㄴ은 분할 정복 정렬이다.",
+        "ㄷ과 함께 묶은 ㄱ은 탐욕 선택을 쓰는 알고리즘이 아니다.",
+        "ㄱ뿐 아니라 동적 계획법인 ㄹ도 제외해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-17",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "퀵 정렬의 분할",
+      "prompt": "퀵 정렬 시 시간복잡도가 최악의 경우가 되는 것으로 가장 적절한 것은?",
+      "options": [
+        "피벗(pivot)을 최대값으로 정한다.",
+        "피벗을 랜덤(random)하게 정한다.",
+        "피벗을 중간값(median)으로 정한다.",
+        "피벗을 파티션(partition)의 중간에 위치한 값으로 정한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "퀵 정렬 시 시간복잡도가 최악의 경우가 되는 것으로 가장 적절한 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "피벗("
+              },
+              {
+                "type": "text",
+                "text": "pivot)"
+              },
+              {
+                "type": "text",
+                "text": "을 최대값으로 정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "피벗을 랜덤("
+              },
+              {
+                "type": "text",
+                "text": "random)"
+              },
+              {
+                "type": "text",
+                "text": "하게 정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "피벗을 중간값("
+              },
+              {
+                "type": "text",
+                "text": "median)"
+              },
+              {
+                "type": "text",
+                "text": "으로 정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "피벗을 파티션("
+              },
+              {
+                "type": "text",
+                "text": "partition)"
+              },
+              {
+                "type": "text",
+                "text": "의 중간에 위치한 값으로 정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "퀵 정렬 시 시간복잡도가 최악의 경우가 되는 것으로 가장 적절한 것은?\n①피벗(pivot)을 최대값으로 정한다.\n②피벗을 랜덤(random)하게 정한다.\n③피벗을 중간값(median)으로 정한다.\n④피벗을 파티션(partition)의 중간에 위치한 값으로 정한다.",
+      "answer": 0,
+      "explanation": "서로 다른 값에서 매번 최댓값을 피벗으로 고르면 나머지가 한쪽에만 몰린다. 크기 n−1의 문제가 반복되어 전체 비교 횟수가 이차 규모가 된다.",
+      "choiceNotes": [
+        "매번 한쪽 부분배열의 크기가 0이 되는 선택이다.",
+        "무작위 선택은 극단적인 분할을 매번 강제하지 않는다.",
+        "중앙값은 두 구간의 크기를 비슷하게 만든다.",
+        "배열의 중간 위치에 있다는 사실만으로 값이 극단적인지 알 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-18",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "토너먼트 분할 정복",
+      "prompt": "분할 정복(divide-conquer) 문제 해결 기법을 이용하여 토너먼트 방식으로 64개의 축구팀 중 1등을 결정하기 위해 치르게 되는 최소의 경기 횟수는? (단, 모든 경기는 팀별 1 : 1 방식으로 진행되며 무승부 및 기권은 없다)",
+      "options": [
+        "61",
+        "62",
+        "63",
+        "64"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "분할 정복("
+            },
+            {
+              "type": "text",
+              "text": "divide-conquer) "
+            },
+            {
+              "type": "text",
+              "text": "문제 해결 기법을 이용하여 토너먼트 "
+            },
+            {
+              "type": "text",
+              "text": "방식으로 64개의 축구팀 중 1등을 결정하기 위해 치르게 되는 최소의 "
+            },
+            {
+              "type": "text",
+              "text": "경기 횟수는? (단, 모든 경기는 팀별 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": ":"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1 방식으로 진행되며 무승부 "
+            },
+            {
+              "type": "text",
+              "text": "및 기권은 없다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "61"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "62"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "63"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "64"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "분할 정복(divide-conquer) 문제 해결 기법을 이용하여 토너먼트 방식으로 64개의 축구팀 중 1등을 결정하기 위해 치르게 되는 최소의 경기 횟수는? (단, 모든 경기는 팀별 1 : 1 방식으로 진행되며 무승부 및 기권은 없다)\n①61\n②62\n③63\n④64",
+      "answer": 2,
+      "explanation": "한 경기마다 우승 후보가 한 팀씩 탈락한다. 64팀에서 한 팀만 남으려면 63팀이 탈락해야 한다.",
+      "choiceNotes": [
+        "61경기 뒤에는 세 팀이 남는다.",
+        "62경기 뒤에는 결승을 치를 두 팀이 남는다.",
+        "32＋16＋8＋4＋2＋1＝63경기다.",
+        "우승팀은 탈락하지 않으므로 팀 수만큼 경기를 치르지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-19",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "계산 복잡도 분류",
+      "prompt": "다음 설명의 (가)에 들어갈 용어로 옳은 것은? (단, P ≠ NP이다)\n어떤 문제 A가 다음을 모두 만족하면 (가) 이다. ○  문제 A는 NP에 속한다. ○  모든 NP 문제들은 다항식 시간에 문제 A로 변환할 수 있다.",
+      "options": [
+        "P 문제",
+        "NP 문제",
+        "NP－하드(NP-hard) 문제",
+        "NP－완전(NP-complete) 문제"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 설명의 (가)에 들어갈 용어로 옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "P"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "≠"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "NP"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어떤 문제 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "가 다음을 모두 만족하면 "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "문제 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "NP"
+            },
+            {
+              "type": "text",
+              "text": "에 속한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "모든 "
+            },
+            {
+              "type": "text",
+              "text": "NP "
+            },
+            {
+              "type": "text",
+              "text": "문제들은 다항식 시간에 문제 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "로 변환할 수 있다. "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "P "
+              },
+              {
+                "type": "text",
+                "text": "문제"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NP "
+              },
+              {
+                "type": "text",
+                "text": "문제"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NP"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "하드("
+              },
+              {
+                "type": "text",
+                "text": "NP-hard) "
+              },
+              {
+                "type": "text",
+                "text": "문제"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NP"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "완전("
+              },
+              {
+                "type": "text",
+                "text": "NP-complete) "
+              },
+              {
+                "type": "text",
+                "text": "문제"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 설명의 (가)에 들어갈 용어로 옳은 것은? (단, P ≠ NP이다)\n어떤 문제 A가 다음을 모두 만족하면 (가) 이다. ○  문제 A는 NP에 속한다. ○  모든 NP 문제들은 다항식 시간에 문제 A로 변환할 수 있다.\n①P 문제\n②NP 문제\n③NP－하드(NP-hard) 문제\n④NP－완전(NP-complete) 문제",
+      "answer": 3,
+      "explanation": "모든 NP 문제가 다항 시간에 A로 환원된다는 것은 A가 NP-하드라는 뜻이다. A 자신도 NP에 속한다는 조건을 더하면 NP-완전이다.",
+      "choiceNotes": [
+        "문제에서 P와 NP가 다르다고 가정했으므로 두 조건을 만족하는 문제가 P에 속할 수 없다.",
+        "NP 소속만으로 모든 NP 문제의 환원 가능성을 설명하지 못한다.",
+        "NP-하드라는 말만으로는 A 자체가 NP인지 정해지지 않는다.",
+        "NP 소속과 NP-하드 조건을 동시에 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-algorithms-20",
+      "subjectId": "algorithms",
+      "kind": "official",
+      "unit": "재귀 점화식",
+      "prompt": "다음 의사코드(pseudo-code)로 표현된 알고리즘의 수행시간을 T(n)으로 나타낼 때, T(n)의 계산식과 T(n)의 점근적 복잡도로 옳은 것은? (단, n은 1보다 큰 정수이고 c는 양의 상수이다)\nalgo(n)\n{\nif (n ≤ 1) return 0;\nreturn 1 + algo(n / 2);\n}",
+      "options": [
+        "T(n) = T(n/2) + c, Θ(n)",
+        "T(n) = T(n/2) + c, Θ(log₂ n)",
+        "T(n) = 2T(n/2) + c, Θ(n)",
+        "T(n) = 2T(n/2) + n, Θ(n log₂ n)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 의사코드("
+            },
+            {
+              "type": "text",
+              "text": "pseudo-code)"
+            },
+            {
+              "type": "text",
+              "text": "로 표현된 알고리즘의 수행시간을 "
+            },
+            {
+              "type": "text",
+              "text": "T(n)",
+              "sourceScript": "T`(n)"
+            },
+            {
+              "type": "text",
+              "text": "으로 나타낼 때, "
+            },
+            {
+              "type": "text",
+              "text": "T(n)",
+              "sourceScript": "T`(n)"
+            },
+            {
+              "type": "text",
+              "text": "의 계산식과 "
+            },
+            {
+              "type": "text",
+              "text": "T(n)",
+              "sourceScript": "T`(n)"
+            },
+            {
+              "type": "text",
+              "text": "의 점근적 복잡도로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "은 1보다 큰 정수이고 "
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sourceScript": "c"
+            },
+            {
+              "type": "text",
+              "text": "는 양의 상수이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "algo(n)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "{"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    if (n ≤ 1) return 0;"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    return 1 + algo(n / 2);"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "}"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T(n) = T(n/2) + c",
+                "sourceScript": "T`(n)=T`( {n} over {2} )+c"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n)",
+                "sourceScript": "THETA (n)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T(n) = T(n/2) + c",
+                "sourceScript": "T`(n)=T`( {n} over {2} )+c"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Θ(log₂ n)",
+                "sourceScript": "THETA (log _{2} n)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T(n) = 2T(n/2) + c",
+                "sourceScript": "T`(n)=2T`( {n} over {2} )+c"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n)",
+                "sourceScript": "THETA (n)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T(n) = 2T(n/2) + n",
+                "sourceScript": "T`(n)=2T`( {n} over {2} )+n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Θ(n log₂ n)",
+                "sourceScript": "THETA (n`log _{2} n)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 의사코드(pseudo-code)로 표현된 알고리즘의 수행시간을 T(n)으로 나타낼 때, T(n)의 계산식과 T(n)의 점근적 복잡도로 옳은 것은? (단, n은 1보다 큰 정수이고 c는 양의 상수이다)\nalgo(n)\n{\nif (n ≤ 1) return 0;\nreturn 1 + algo(n / 2);\n}\n①T(n) = T(n/2) + c, Θ(n)\n②T(n) = T(n/2) + c, Θ(log₂ n)\n③T(n) = 2T(n/2) + c, Θ(n)\n④T(n) = 2T(n/2) + n, Θ(n log₂ n)",
+      "answer": 1,
+      "explanation": "입력 크기를 절반으로 줄인 문제 하나만 호출하고 나머지 작업은 상수 시간이다. T(n)＝T(n/2)＋c를 펼치면 n/2ᵏ가 1에 도달하는 데 약 log₂ n단계가 걸린다.",
+      "choiceNotes": [
+        "점화식은 맞지만 재귀 깊이를 n으로 보았다.",
+        "한 번의 절반 크기 재귀와 로그 시간이라는 결론이 모두 맞다.",
+        "재귀 호출 횟수를 단계마다 두 번으로 잘못 읽었다.",
+        "두 번의 재귀나 크기 n에 비례하는 추가 작업은 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894.hwp",
+        "sha256": "e9ba8c3eee42c0a08e1cb864c61fb55d2fef46a8e9d919fcf798765e71dac894",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}

@@ -654,3 +654,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-safety.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽과 4번 제곱근 범위, 18번 표의 두 설명을 대조했다. 시험일 소방기본법·화학물질관리법·위험물안전관리법·중대재해처벌법·도로교통법의 정의, 소방시설·위험물·산업안전보건교육 별표, 테러방지법 시행령 제14조, 전기생활용품안전법 제7조 및 식품안전기본법 제24조의2 등 확인. 19번 RMR의 원문 표기와 통상 용어를 구분했다.
 - 앱 mobile-2da8d845952d2a43f7ae, 기존 12,784문항 원장 유지, 총 12,804문항. 9급 누적 7,905개. Python 84개, Node 44개, Flutter 274개, 이미지 3,873개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,655개 번호에 무효 문항 포함. 다음은 2024 국가직 알고리즘 가책형 1번부터, 이어 임업경영과 재난관리론.
+
+### 2024년 국가직 알고리즘 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-algorithms.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 HWP 그림 6개 및 수식 71개를 대조했다. 3·9번 표, 10·14·20번 코드 줄바꿈과 들여쓰기, 12번 방향 그래프의 화살표, 20번 점화식과 로그 밑을 복원했다.
+- 앱 mobile-122087cfe3d503569df3, 기존 12,804문항 원장 유지, 총 12,824문항. 9급 누적 7,925개. Python 85개, Node 44개, Flutter 283개, 이미지 3,879개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,635개 번호에 무효 문항 포함. 다음은 2024 국가직 임업경영 가책형 1번부터, 이어 재난관리론과 재배학개론 보류 9·14번.
