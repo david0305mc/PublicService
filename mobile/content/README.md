@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 기상직 7급 기상역학 자체 해설집 (2026-12-30)
+
+9월 19일 나책형 [기상청 문제 공고](https://www.kma.go.kr/kma/news/recruit.jsp?bid=recruit&mode=view&num=3623)와 [9월 29일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6022)의 전공별 정답 행을 대조했다. 위치소용돌이도·경압 불안정과 파동의 분산식을 대조하고 24문항과 선지별 풀이 96개를 반영했다. 13번은 공식 ③을 원장에 남겼다. ①의 임계파수 표기 β/ū가 통상적인 파수 제곱의 차원이라 해설은 보류했다.
+
+자료실의 독립 해설집은 누적 22과목 22권 484개 풀이, 보류 6개다. 공식 시험지는 링크에서 별도로 열며 문제 원문과 그림은 앱에 복제하지 않는다. 채점·기록은 기존 10,300문항과 이미지 3,564개, `mobile-fb16ccab9cf70ce645a5`를 유지한다. 전문 감수와 실기기 확인은 남았다.
+
+원본이 보관된 환경에서 `.venv/bin/python -m unittest discover -s tests -p test_mobile_guides.py`로 출처 해시·정답·해설을 확인한다. 앱은 `mobile/content/guidebooks/`에서 해설집을 읽는다.
+
 ## 2026년 기상직 9급 일기분석 및 예보법 자체 해설집 (2026-12-30)
 
 4월 4일 가책형 [기상청 문제 공고](https://www.kma.go.kr/kma/news/recruit.jsp?bid=recruit&mode=view&num=3482)와 [4월 13일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5990)의 전공별 정답 행을 대조했다. 기상법 시행령 별표 1과 기상청훈령 제1153호 제3조·제21조를 확인했다. 6·16번은 문제에서 지정한 2월 기준으로 풀이했다. 고층관측 전문, 위성영상, 단열선도 등 20문항과 선지별 풀이 80개를 반영했다.
