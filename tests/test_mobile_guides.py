@@ -268,7 +268,19 @@ class GuideTests(unittest.TestCase):
                 with fitz.open(original(src['final'])) as pdf:
                     data = pdf[src['answerPage']-1].get_text()
                 compact = ''.join(data.split())
-                self.assertIn(''.join(guide['exam'].split('차 ')[-1].split()), compact)
+                track = ''.join(guide['exam'].split('차 ')[-1].split())
+                if key == 'kcg2dept':
+                    shared = original(src['sharedPaper'])
+                    with zipfile.ZipFile(original(src['archive'])) as archive:
+                        self.assertTrue(any(archive.read(n) == shared.read_bytes() for n in archive.namelist()))
+                    with fitz.open(paper) as pdf, fitz.open(shared) as other:
+                        for i in range(start - 1, end):
+                            self.assertEqual(''.join(pdf[i].get_text().split()), ''.join(other[i].get_text().split()))
+                    with fitz.open(original(src['final'])) as pdf:
+                        other_row = ''.join(pdf[0].get_text().split()).split('□형사법')[1].split('□')[0]
+                    self.assertEqual(other_row, compact.split('□형사법')[1].split('□')[0])
+                    track = '해경학과기관(경장)'
+                self.assertIn(track, compact)
                 row = compact.split('□' + guide['subject'].replace(' ', ''))[1].split('□')[0]
                 self.assertEqual(row, ''.join(str(i) + '①②③④'[int(v)-1]
                                               for i, v in enumerate(record['answers'], 1)))
