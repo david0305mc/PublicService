@@ -78,6 +78,11 @@ def report():
         for q in questions[exam]:
             by_subject[q['subjectId']].append(q)
         papers[exam] = {s: numbered(items, s) for s, items in by_subject.items()}
+    localtax = read('mobile/content/reviews/localtax-2026-local-localtax.json')
+    held = numbered(localtax['pending'], '지방세법 보류')
+    partition(papers['local-9-2026']['localtax'], held, set(range(1, 21)), '지방세법')
+    for entry in localtax['pending']:
+        require(entry['officialAnswer'] == localtax['answers'][entry['number'] - 1], '지방세법 보류 정답')
     require(set(papers['regional9-2026']) == {'korean', 'english', 'history'}, '지역인재 과목')
     for numbers in papers['regional9-2026'].values():
         require(numbers == set(range(1, 21)), '지역인재 문항 번호')
@@ -187,7 +192,7 @@ def report():
         lines.append(f"|{names[subject]}|{'|'.join(cells)}|{courses}|")
     lines.extend([
         '', '지방세법은 17번을 건너뛰고 원본 번호를 유지했다. '
-        '[회차별 대조](subject-gaps.md) · [보류 근거](recheck-2026-12-30.md)',
+        '[회차별 대조](subject-gaps.md) · [17번 선지별 검토](localtax-2026-q17.md)',
         '', '### 9급 해설 전용 시험지', '',
         '|구분|자료실 과목|해설 수|근거|', '|---|---|---:|---|',
     ])
