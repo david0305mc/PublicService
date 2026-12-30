@@ -606,6 +606,11 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if rows[0] == ['INPUT', '', 'OUTPUT']:
+        assert rows[1] == ['A', '', 'B', '→', 'AND', '', 'OR', '', 'XOR']
+        assert [r[:2] for r in rows[2:]] == [['0', '0'], ['0', '1'], ['1', '0'], ['1', '1']]
+        return dict(type='table', caption='INPUT → OUTPUT',
+                    rows=[['A', 'B', 'AND', 'OR', 'XOR'], *rows[2:]])
     if rows[0][0] == '245' and len(rows) == 3:
         assert [row[0] for row in rows] == ['245', '(가)', '(나)']
         return dict(type='table', caption='통합서지용 레코드', rows=rows)

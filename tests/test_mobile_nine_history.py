@@ -88,6 +88,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertTrue(rows[15]['prompt'].strip().startswith('｢주택법｣상 용어의 정의이다.'))
         self.assertIn('300', rows[15]['text'])
 
+    def test_local_cadastral_logic_table(self):
+        rows = read('mobile/content/nine-history/local-2025-cadastralcomputing.json')['questions']
+        table, = [t for line in rows[15]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual(table['rows'], [
+            ['A', 'B', 'AND', 'OR', 'XOR'],
+            ['0', '0', '', '', ''],
+            ['0', '1', '(가)', '', ''],
+            ['1', '0', '', '(나)', ''],
+            ['1', '1', '', '', '(다)'],
+        ])
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))
