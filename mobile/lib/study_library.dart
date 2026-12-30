@@ -1,5 +1,67 @@
 part of 'study.dart';
 
+/// The first choice in the exam picker. Add a category with its first content.
+enum ExamCategory {
+  civil('공무원'),
+  certificate('자격증');
+
+  const ExamCategory(this.label);
+  final String label;
+}
+
+/// Every program in the bank needs an entry here; a test enforces it.
+const _programCategories = {
+  'civil-service': ExamCategory.civil,
+  'hann': ExamCategory.certificate,
+  'realtor': ExamCategory.certificate,
+};
+
+/// Content without a program is civil-service content.
+ExamCategory? examCategoryOf(Map<String, dynamic> trackOrQuestion) =>
+    _programCategories[trackOrQuestion['programId'] ?? 'civil-service'];
+
+/// How much of the bank a screen shows.
+enum ExamScope { mine, category, all }
+
+typedef ExamSelection = ({String trackId, List<String> sources});
+
+const maxRecentExams = 4;
+
+List<String> examSourcesOf(Map<String, dynamic> track) =>
+    track['source'] is String
+    ? [track['source'] as String]
+    : const ['national', 'local'];
+
+/// Realtor stages read better after the exam name.
+String examTitleOf(Map<String, dynamic> track) =>
+    track['programId'] == 'realtor'
+    ? '${track['name']} ${track['grade']}'
+    : '${track['grade']} ${track['name']}';
+
+Set<String> examSubjectsOf(Map<String, dynamic> track) => {
+  ...(track['subjectIds'] as List).cast<String>(),
+  if (track['grade'] == '9급') 'history',
+};
+
+/// Reads saved recent exams, dropping only the entries that are malformed.
+List<ExamSelection> _savedRecentExams(Object? raw) => [
+  if (raw is List)
+    for (final entry in raw)
+      if (entry is Map &&
+          entry['trackId'] is String &&
+          entry['sources'] is List &&
+          (entry['sources'] as List).every((s) => s is String))
+        (
+          trackId: entry['trackId'] as String,
+          sources: (entry['sources'] as List).cast<String>().toList(),
+        ),
+];
+
+List<ExamSelection> _latestExams(Iterable<ExamSelection> exams) {
+  final seen = <String>{};
+  return exams.where((e) => seen.add(e.trackId)).take(maxRecentExams).toList();
+}
+
 class StudyPaper {
   StudyPaper(this.id, this.questions, this.subjectName);
   final String id;
@@ -73,25 +135,92 @@ extension LibraryStudy on StudyController {
 
   String get examTitle => !examConfigured || examTrack == null
       ? '내 시험 설정'
-      : '${examTrack!['grade']} ${examTrack!['name']}';
-  Set<String> get examSubjects => {
-    ...((examTrack?['subjectIds'] as List?) ?? []).cast<String>(),
-    if (examTrack?['grade'] == '9급') 'history',
-  };
+      : examTitleOf(examTrack!);
+  Set<String> get examSubjects =>
+      examTrack == null ? const {} : examSubjectsOf(examTrack!);
+
+  /// First launch, or an earlier version's user who never chose an exam.
+  bool get needsExamIntro =>
+      !examConfigured &&
+      bank.tracks.isNotEmpty &&
+      state['settings']['mobileExamIntroSeen'] != true;
+  Future<void> skipExamIntro() => change((s) {
+    s['settings']['mobileExamIntroSeen'] = true;
+    s['edits']['setting:mobileExamIntroSeen'] =
+        DateTime.now().millisecondsSinceEpoch;
+  });
+
+  List<StudyPaper> papersFor(Map<String, dynamic> track, List<String> sources) {
+    final subjects = examSubjectsOf(track);
+    return bank.papers
+        .where(
+          (p) => subjects.contains(p.subject) && sources.contains(p.source),
+        )
+        .toList();
+  }
+
+  Set<String> missingSubjects(Map<String, dynamic> track) =>
+      examSubjectsOf(track).difference(
+        papersFor(track, examSourcesOf(track)).map((p) => p.subject).toSet(),
+      );
+
+  /// An exam was chosen and this app has it, so there is something to narrow to.
+  bool get hasExam => examConfigured && examTrack != null;
   bool matchesMyExam(Question q) {
-    if (!examConfigured || examTrack == null) return true;
+    if (!hasExam) return true;
+    // Practice samples have no exam of their own, only a subject.
+    if (!q.official) return examSubjects.contains(q.subject);
     final track = examTrack!;
     final sources = ((state['settings']['mobileExamSources'] as List?) ?? [])
         .cast<String>();
-    final allowed = track['source'] is String
-        ? [track['source']]
-        : ['national', 'local'];
+    final allowed = examSourcesOf(track);
     return examSubjects.contains(q.subject) &&
         allowed.contains(q.data['examType']) &&
         // A restored selection may predate a track's restriction to one source.
         (!sources.any(allowed.contains) ||
             sources.contains(q.data['examType']));
   }
+
+  ExamCategory? get examCategory => hasExam ? examCategoryOf(examTrack!) : null;
+
+  /// Without a usable exam choice every scope shows the whole bank.
+  bool inExamScope(Question q, ExamScope scope) => switch (scope) {
+    ExamScope.all => true,
+    ExamScope.mine => matchesMyExam(q),
+    ExamScope.category =>
+      examCategory == null || examCategoryOf(q.data) == examCategory,
+  };
+
+  /// The current exam first, then earlier ones. Exams this app does not have
+  /// stay in the saved record but are not offered.
+  List<ExamSelection> get recentExams {
+    final byId = {for (final t in bank.tracks) t['id'] as String: t};
+    final result = <ExamSelection>[];
+    for (final exam in _examHistory(state['settings'] as Map)) {
+      final track = byId[exam.trackId];
+      if (track == null) continue;
+      final allowed = examSourcesOf(track);
+      final sources = exam.sources.where(allowed.contains).toList();
+      result.add((
+        trackId: exam.trackId,
+        sources: sources.isEmpty ? allowed : sources,
+      ));
+    }
+    return _latestExams(result);
+  }
+
+  // An older app can change the exam without updating the recent list.
+  List<ExamSelection> _examHistory(Map settings) => [
+    if (settings['mobileExamConfigured'] == true &&
+        settings['trackId'] is String)
+      (
+        trackId: settings['trackId'] as String,
+        sources: ((settings['mobileExamSources'] as List?) ?? [])
+            .cast<String>()
+            .toList(),
+      ),
+    ..._savedRecentExams(settings['mobileExamRecent']),
+  ];
 
   List<StudyPaper> get myPapers =>
       bank.papers.where((paper) => matchesMyExam(paper.first)).toList();
@@ -215,14 +344,19 @@ extension LibraryStudy on StudyController {
 
   Future<void> configureExam(String trackId, List<String> sources) async {
     final track = bank.tracks.firstWhere((t) => t['id'] == trackId);
-    final allowed = track['source'] is String
-        ? [track['source']]
-        : ['national', 'local'];
+    final allowed = examSourcesOf(track);
     if (sources.isEmpty || sources.any((s) => !allowed.contains(s))) {
       throw const FormatException('시행처를 하나 이상 선택해 주세요.');
     }
     await change((s) {
       final settings = s['settings'] as Map;
+      final recent = _latestExams([
+        (trackId: trackId, sources: sources),
+        ..._examHistory(settings),
+      ]);
+      settings['mobileExamRecent'] = [
+        for (final e in recent) {'trackId': e.trackId, 'sources': e.sources},
+      ];
       settings['trackId'] = trackId;
       settings['programId'] = track['programId'] ?? 'civil-service';
       settings['mobileExamSources'] = sources;
@@ -232,6 +366,7 @@ extension LibraryStudy on StudyController {
         'programId',
         'mobileExamSources',
         'mobileExamConfigured',
+        'mobileExamRecent',
       ]) {
         s['edits']['setting:$key'] = DateTime.now().millisecondsSinceEpoch;
       }

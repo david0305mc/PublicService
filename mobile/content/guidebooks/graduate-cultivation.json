@@ -32,6 +32,22 @@
     "bean": {
       "label": "농촌진흥청 · 콩",
       "url": "https://www.rda.go.kr/download_file/act/bookcafe006.PDF#page=47"
+    },
+    "shade": {
+      "label": "농촌진흥청 · 인삼 해가림",
+      "url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&currPage=227&dataNo=100000802529&mode=updateCnt&prgId=day_farmlcltinfoEntry&searchEDate=&searchKey=&searchSDate=&searchVal="
+    },
+    "seed": {
+      "label": "농촌진흥청 · 인삼 개갑",
+      "url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&currPage=186&dataNo=100000804072&mode=updateCnt&prgId=day_farmlcltinfoEntry&searchEDate=&searchKey=&searchSDate=&searchVal="
+    },
+    "soil": {
+      "label": "농촌진흥청 · 인삼 재배지",
+      "url": "https://www.rda.go.kr/board/board.do?dataNo=100000794735&mode=view&prgId=day_farmprmninfoEntry"
+    },
+    "research": {
+      "label": "미국 NCCIH · 인삼 연구의 한계",
+      "url": "https://www.nccih.nih.gov/health/asian-ginseng"
     }
   },
   "items": [
@@ -288,12 +304,25 @@
         "탄소를 고정한 뒤 환원 과정을 거쳐 탄수화물의 재료를 얻는다."
       ],
       "sources": []
-    }
-  ],
-  "pending": [
+    },
     {
       "number": 20,
-      "reason": "공식 정답은 ③이다. 인삼의 개갑 기간은 확인했지만 ㄷ에서 주장하는 두 질환의 예방 효과를 단정할 근거가 부족해 해설을 보류한다."
+      "topic": "인삼의 광 요구도와 재배지",
+      "summary": "③ ㄱ과 ㄹ을 제외하면 ㄴ·ㄷ 조합만 남는다. 인삼의 생육 특성과 밭을 고르는 원칙으로 풀 수 있다.",
+      "answer": 3,
+      "notes": [
+        "ㄱ이 포함돼 틀린다. 인삼은 반음지성이라 강한 직사광선을 막아 주어야 한다.",
+        "ㄱ과 ㄹ 모두 맞지 않는다. 해가림이 필요하고 최근 재배 이력이 있는 밭은 연작장해에 취약하다.",
+        "ㄴ의 개갑은 약 100일간 미숙한 씨눈이 자라 씨껍질이 열리도록 돕는 과정이다. ㄷ은 공식 정답 조합에 포함되지만 이를 임상적으로 두 질환의 예방 효과가 입증됐다는 뜻으로 해석하지 않는다.",
+        "ㄹ이 포함돼 틀린다. 초작지를 우선하고, 일반적인 재작지는 이전 수확 뒤 약 10년이 지났는지 확인한다."
+      ],
+      "sources": [
+        "shade",
+        "seed",
+        "soil",
+        "research"
+      ]
     }
-  ]
+  ],
+  "pending": []
 }

@@ -1,12 +1,15 @@
 name: Publish Android APK
-run-name: Publish APK from Actions run ${{ inputs.build_run_id }}
+run-name: Publish APK from Actions run ${{ github.event.workflow_run.id || inputs.build_run_id }}
 on:
+  workflow_run:
+    workflows: ['Android APK (manual)']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       build_run_id:
         description: 'Successful Android APK (manual) run ID'
         required: true
-        default: '52050890229'
         type: string
 permissions:
   contents: read
@@ -15,7 +18,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.repository == 'david0305mc/PublicService' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'david0305mc/PublicService' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'workflow_dispatch' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.path == '.github/workflows/mobile.yml'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -24,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
@@ -36,5 +48,5 @@ jobs:
       - name: Verify and publish existing APK
         env:
           GH_TOKEN: ${{ github.token }}
-          BUILD_RUN_ID: ${{ inputs.build_run_id }}
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id || inputs.build_run_id }}
         run: python3 scripts/publish-android-apk.py

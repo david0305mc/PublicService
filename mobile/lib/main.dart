@@ -23,6 +23,8 @@ import 'support_page.dart';
 import 'sync_service.dart';
 import 'sync_views.dart';
 import 'privacy_links.dart';
+import 'app_update.dart';
+part 'exam_picker.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
@@ -40,16 +42,19 @@ class GongbuApp extends StatefulWidget {
     this.googleGateway,
     this.supportStore,
     this.sync,
+    this.updateController,
   });
   final StudyController? controller;
   final GoogleAccountGateway? googleGateway;
   final SupportStore? supportStore;
   final SyncService? sync;
+  final AppUpdateController? updateController;
   @override
   State<GongbuApp> createState() => _GongbuAppState();
 }
 
 class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
+  late final updates = widget.updateController ?? AppUpdateController();
   late final supportPurchase = SupportPurchase(
     widget.supportStore ?? GooglePlaySupportStore(),
   );
@@ -61,10 +66,14 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(updates.check());
+    });
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(updates.check());
     if (state == AppLifecycleState.resumed && supportPurchase.store.supported) {
       unawaited(supportPurchase.load());
     }
@@ -78,6 +87,7 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
     googleSession.dispose();
     sync.dispose();
     supportPurchase.dispose();
+    if (widget.updateController == null) updates.dispose();
     super.dispose();
   }
 
@@ -88,73 +98,77 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
       sync: sync,
       child: SupportScope(
         purchase: supportPurchase,
-        child: MaterialApp(
-          title: '스마트 기출',
-          debugShowCheckedModeBanner: false,
-          locale: const Locale('ko'),
-          supportedLocales: const [Locale('ko')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          theme: ThemeData(
-            useMaterial3: true,
-            scaffoldBackgroundColor: paper,
-            colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
-                .copyWith(
-                  primary: pine,
-                  onSurface: ink,
-                  secondaryContainer: const Color(0xFFD7F5E7),
-                  onSecondaryContainer: pine,
-                ),
-            navigationBarTheme: NavigationBarThemeData(
-              backgroundColor: Colors.white,
-              elevation: 0,
-              height: 72,
-              indicatorColor: const Color(0xFFD7F5E7),
-              labelTextStyle: WidgetStateProperty.resolveWith((states) {
-                final active = states.contains(WidgetState.selected);
-                return TextStyle(
-                  fontSize: 12,
-                  color: active ? pine : const Color(0xFF536562),
-                  fontWeight: active ? FontWeight.w800 : FontWeight.w500,
-                );
-              }),
-            ),
-            appBarTheme: const AppBarTheme(
-              centerTitle: false,
-              titleSpacing: 20,
-              backgroundColor: paper,
-              surfaceTintColor: Colors.transparent,
-            ),
-            cardTheme: CardThemeData(
-              color: Colors.white,
-              elevation: 0,
-              margin: const EdgeInsets.only(bottom: 12),
-              shape: RoundedRectangleBorder(
-                side: const BorderSide(color: Color(0xFFE0EAE6)),
-                borderRadius: BorderRadius.circular(20),
+        child: AppUpdateScope(
+          controller: updates,
+          child: MaterialApp(
+            title: '스마트 기출',
+            debugShowCheckedModeBanner: false,
+            builder: (context, child) => AppUpdateNotice(child: child!),
+            locale: const Locale('ko'),
+            supportedLocales: const [Locale('ko')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            theme: ThemeData(
+              useMaterial3: true,
+              scaffoldBackgroundColor: paper,
+              colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
+                  .copyWith(
+                    primary: pine,
+                    onSurface: ink,
+                    secondaryContainer: const Color(0xFFD7F5E7),
+                    onSecondaryContainer: pine,
+                  ),
+              navigationBarTheme: NavigationBarThemeData(
+                backgroundColor: Colors.white,
+                elevation: 0,
+                height: 72,
+                indicatorColor: const Color(0xFFD7F5E7),
+                labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                  final active = states.contains(WidgetState.selected);
+                  return TextStyle(
+                    fontSize: 12,
+                    color: active ? pine : const Color(0xFF536562),
+                    fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                  );
+                }),
               ),
-            ),
-            filledButtonTheme: FilledButtonThemeData(
-              style: FilledButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge
-                    ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
-                minimumSize: const Size(48, 52),
+              appBarTheme: const AppBarTheme(
+                centerTitle: false,
+                titleSpacing: 20,
+                backgroundColor: paper,
+                surfaceTintColor: Colors.transparent,
+              ),
+              cardTheme: CardThemeData(
+                color: Colors.white,
+                elevation: 0,
+                margin: const EdgeInsets.only(bottom: 12),
                 shape: RoundedRectangleBorder(
+                  side: const BorderSide(color: Color(0xFFE0EAE6)),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              filledButtonTheme: FilledButtonThemeData(
+                style: FilledButton.styleFrom(
+                  textStyle: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+                  minimumSize: const Size(48, 52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+              ),
+              inputDecorationTheme: InputDecorationTheme(
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
                 ),
               ),
             ),
-            inputDecorationTheme: InputDecorationTheme(
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide.none,
-              ),
-            ),
+            home: widget.controller == null
+                ? const Bootstrap()
+                : LoginGate(controller: widget.controller!),
           ),
-          home: widget.controller == null
-              ? const Bootstrap()
-              : LoginGate(controller: widget.controller!),
         ),
       ),
     ),
@@ -251,19 +265,28 @@ class _LoginGateState extends State<LoginGate> {
     return ListenableBuilder(
       listenable: Listenable.merge([widget.controller, ?session, ?sync]),
       builder: (context, _) =>
-          widget.controller.guestEntryAccepted ||
-              (session?.signedIn ?? false) ||
-              (sync?.active ?? false)
-          ? Home(
+          !widget.controller.guestEntryAccepted &&
+              !(session?.signedIn ?? false) &&
+              !(sync?.active ?? false)
+          ? (sync?.restoring ?? false)
+                ? const Scaffold(
+                    body: Center(child: CircularProgressIndicator()),
+                  )
+                : LoginScreen(
+                    controller: widget.controller,
+                    onGuest: widget.controller.continueAsGuest,
+                  )
+          : widget.controller.needsExamIntro
+          ? ExamPicker(
+              controller: widget.controller,
+              onPicked: (exam) =>
+                  widget.controller.configureExam(exam.trackId, exam.sources),
+              onSkip: widget.controller.skipExamIntro,
+            )
+          : Home(
               // Filters chosen for one person's exam do not carry over.
               key: ValueKey(widget.controller.account),
               controller: widget.controller,
-            )
-          : (sync?.restoring ?? false)
-          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
-          : LoginScreen(
-              controller: widget.controller,
-              onGuest: widget.controller.continueAsGuest,
             ),
     );
   }
@@ -289,24 +312,49 @@ class _HomeState extends State<Home> {
   bool includeSamples = false;
   bool starsOnly = false;
   String reviewFilter = 'due';
-  String libraryProgram = 'all';
-  bool libraryMine = false;
-  bool reviewMine = false;
+  // The library and the question finder share one scope.
+  ExamScope scope = ExamScope.mine;
+  bool reviewOthers = false;
+  bool shelfOthers = false;
+  late String examKey;
+  late final timedExams = buildTimedExams(c.bank);
   String shelfFilter = 'all';
   int reviewBatch = 10;
   void updateView(VoidCallback action) => setState(action);
   @override
   void initState() {
     super.initState();
-    libraryMine = c.examConfigured;
-    reviewMine = c.examConfigured;
-    libraryProgram = c.examConfigured
-        ? (c.examTrack?['programId'] as String? ?? 'civil-service')
-        : 'all';
+    examKey = currentExamKey;
+    c.addListener(followExam);
+  }
+
+  String get currentExamKey {
+    final settings = c.state['settings'] as Map;
+    return '${c.hasExam}|${settings['trackId']}|${settings['mobileExamSources']}';
+  }
+
+  // A new exam, also one from a restored backup, starts with clean filters.
+  // The ListenableBuilder in build repaints for the same notification.
+  void followExam() {
+    if (examKey == currentExamKey) return;
+    examKey = currentExamKey;
+    scope = ExamScope.mine;
+    reviewOthers = false;
+    shelfOthers = false;
+    clearFilters();
+    query = '';
+    librarySearch.clear();
+  }
+
+  void clearFilters() {
+    subject = null;
+    year = null;
+    exam = null;
   }
 
   @override
   void dispose() {
+    c.removeListener(followExam);
     librarySearch.dispose();
     textSearch.dispose();
     super.dispose();
@@ -374,6 +422,7 @@ class _HomeState extends State<Home> {
 
   Iterable<Question> get candidates => c.bank.questions.where(
     (q) =>
+        c.inExamScope(q, scope) &&
         (subject == null || q.subject == subject) &&
         (year == null || q.year == year) &&
         (exam == null || q.data['examType'] == exam) &&
@@ -383,13 +432,11 @@ class _HomeState extends State<Home> {
   // Reading every exam's text would undo the split, so a full-text search
   // needs a subject, an exam, bookmarks or my exam to narrow it.
   bool get textScopeChosen => subject != null || exam != null || starsOnly;
+  bool get textInMyExam =>
+      !textScopeChosen && c.hasExam && scope == ExamScope.mine;
   void searchText() => textSearch.search(
     questionQuery.toLowerCase(),
-    textScopeChosen
-        ? candidates.toList()
-        : c.examConfigured
-        ? candidates.where(c.matchesMyExam).toList()
-        : const [],
+    textScopeChosen || textInMyExam ? candidates.toList() : const [],
   );
   List<Question> get filtered =>
       candidates
@@ -405,7 +452,6 @@ class _HomeState extends State<Home> {
               ? b.year.compareTo(a.year)
               : a.id.compareTo(b.id),
         );
-  List<Question> get due => c.dueQuestions(myExamOnly: reviewMine);
   List<Question> get wrong => c.bank.questions
       .where((q) => c.progress[q.id]?['correct'] == false)
       .toList();
@@ -553,11 +599,15 @@ class _HomeState extends State<Home> {
     }
 
     final pool = filtered;
+    final inScope = c.bank.questions
+        .where((q) => c.inExamScope(q, scope))
+        .toList();
+    final subjects = inScope.map((q) => q.subject).toSet();
     final years =
-        c.bank.questions.map((q) => q.year).where((y) => y > 0).toSet().toList()
+        inScope.map((q) => q.year).where((y) => y > 0).toSet().toList()
           ..sort((a, b) => b.compareTo(a));
     final exams =
-        c.bank.questions
+        inScope
             .map((q) => q.data['examType'] as String?)
             .whereType<String>()
             .toSet()
@@ -567,23 +617,28 @@ class _HomeState extends State<Home> {
       padding: const EdgeInsets.all(20),
       children: [
         heading('PRACTICE', '한 문제씩, 확실하게', '공식 최종정답을 기준으로 채점합니다.'),
+        if (c.hasExam) ...[scopeChips(refresh), const SizedBox(height: 14)],
         DropdownButtonFormField<String>(
+          key: ValueKey('subject $examKey $scope'),
           initialValue: subject ?? '',
           isExpanded: true,
           decoration: const InputDecoration(labelText: '과목'),
           items: [
             const DropdownMenuItem(value: '', child: Text('전체 과목')),
-            ...c.bank.subjects.map(
-              (s) => DropdownMenuItem(
-                value: s['id'] as String,
-                child: Text(s['name'] as String),
-              ),
-            ),
+            ...c.bank.subjects
+                .where((s) => subjects.contains(s['id']))
+                .map(
+                  (s) => DropdownMenuItem(
+                    value: s['id'] as String,
+                    child: Text(s['name'] as String),
+                  ),
+                ),
           ],
           onChanged: (v) => refresh(() => subject = v == '' ? null : v),
         ),
         const SizedBox(height: 12),
         DropdownButtonFormField<int>(
+          key: ValueKey('year $examKey $scope'),
           initialValue: year ?? 0,
           decoration: const InputDecoration(labelText: '출제 연도'),
           items: [
@@ -594,6 +649,7 @@ class _HomeState extends State<Home> {
         ),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
+          key: ValueKey('exam $examKey $scope'),
           initialValue: exam ?? '',
           isExpanded: true,
           decoration: const InputDecoration(labelText: '시행처'),
@@ -640,8 +696,8 @@ class _HomeState extends State<Home> {
                         ? '지문 전체에서 찾는 중…'
                         : textScopeChosen
                         ? '고른 범위의 지문 전체에서 찾았어요.'
-                        : c.examConfigured
-                        ? '지문 전체는 내 시험(${c.examTitle})에서만 찾았어요. 다른 시험은 과목이나 시행처를 골라 주세요.'
+                        : textInMyExam
+                        ? '내 시험(${c.examTitle})의 지문 전체에서 찾았어요.'
                         : '단원과 지문 앞부분에서 찾았어요. 과목이나 시행처를 고르면 지문 전체에서 찾습니다.',
                     style: const TextStyle(fontSize: 12, color: Colors.black54),
                   ),
@@ -702,39 +758,41 @@ class _HomeState extends State<Home> {
     ),
   );
   Widget review() {
-    final wrongPool = wrong
-        .where((q) => !reviewMine || c.matchesMyExam(q))
-        .toList();
-    final starPool = c.bank.questions
-        .where(
-          (q) =>
-              c.bookmarks.contains(q.id) && (!reviewMine || c.matchesMyExam(q)),
-        )
-        .toList();
-    final pool = reviewFilter == 'due'
-        ? due
-        : reviewFilter == 'star'
-        ? starPool
-        : wrongPool;
+    // Every list is split the same way, so hidden records are always counted.
+    final all = {
+      'wrong': wrong,
+      'due': c.dueQuestions(),
+      'star': c.bank.questions
+          .where((q) => c.bookmarks.contains(q.id))
+          .toList(),
+    };
+    final shown = {
+      for (final e in all.entries)
+        e.key: reviewOthers ? e.value : e.value.where(c.matchesMyExam).toList(),
+    };
+    final pool = shown[reviewFilter]!;
+    final others = all[reviewFilter]!.where((q) => !c.matchesMyExam(q)).length;
     final batch = pool.take(reviewBatch).toList();
     final minutes = c.reviewMinutes(batch.length);
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         heading('REVIEW', '다시 보면, 내 것이 돼요', '오답과 복습할 문제를 모았어요.'),
-        if (c.examConfigured)
-          FilterChip(
-            label: const Text('내 시험만'),
-            selected: reviewMine,
-            onSelected: (v) => setState(() => reviewMine = v),
+        if (c.hasExam)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              reviewOthers ? '모든 시험' : c.examTitle,
+              style: const TextStyle(fontWeight: FontWeight.w700, color: pine),
+            ),
           ),
         Wrap(
           spacing: 8,
           children: [
             for (final entry in {
-              'wrong': '오답 ${wrongPool.length}',
-              'due': '오늘 복습 ${due.length}',
-              'star': '즐겨찾기 ${starPool.length}',
+              'wrong': '오답 ${shown['wrong']!.length}',
+              'due': '오늘 복습 ${shown['due']!.length}',
+              'star': '즐겨찾기 ${shown['star']!.length}',
             }.entries)
               ChoiceChip(
                 label: Text(entry.value),
@@ -755,6 +813,14 @@ class _HomeState extends State<Home> {
               ),
           ],
         ),
+        if (reviewOthers || others > 0)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => setState(() => reviewOthers = !reviewOthers),
+              child: Text(reviewOthers ? '내 시험만 보기' : '다른 시험 $others문제 보기'),
+            ),
+          ),
         Text(
           '이번에 ${batch.length}문제${minutes == null ? '' : ' · 예상 약 $minutes분'}',
           style: const TextStyle(color: pine),
@@ -782,6 +848,7 @@ class _HomeState extends State<Home> {
   Widget stats() {
     final attempts = c.attempts;
     final correct = attempts.where((a) => a['correct'] == true).length;
+    final now = DateTime.now();
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -800,6 +867,20 @@ class _HomeState extends State<Home> {
               const SizedBox(height: 12),
               Text(
                 '학습한 문제 ${c.progress.length}개 · 정답률 ${attempts.isEmpty ? '—' : '${(100 * correct / attempts.length).round()}%'}',
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text('지난주 ${c.pointsLastWeek(now)}P'),
+              const SizedBox(height: 4),
+              const Text(
+                '정답을 맞히면 1P, 같은 문제는 하루에 한 번만 쌓여요. 주간 포인트는 월요일에 새로 시작하고 누적 포인트는 계속 쌓여요.',
               ),
             ],
           ),
@@ -959,9 +1040,14 @@ class _HomeState extends State<Home> {
                 children: [
                   Icon(Icons.person_outline, color: pine),
                   SizedBox(width: 8),
-                  Text(
-                    '게스트로 학습 중',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  Expanded(
+                    child: Text(
+                      '게스트로 학습 중',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -1149,6 +1235,8 @@ class _HomeState extends State<Home> {
           ],
         ),
       ),
+      if (AppUpdateScope.maybeOf(context) != null)
+        panel(const AppUpdateSettings()),
       panel(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1181,10 +1269,7 @@ class _HomeState extends State<Home> {
               style: TextStyle(height: 1.8),
             ),
             const SizedBox(height: 12),
-            Text(
-              '앱 0.2.0 · 자료 ${c.bank.version}',
-              style: const TextStyle(fontSize: 12),
-            ),
+            Text('자료 ${c.bank.version}', style: const TextStyle(fontSize: 12)),
           ],
         ),
       ),
@@ -1616,6 +1701,18 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                                 color: pine,
                               ),
                             ),
+                            if (graded && saved['correct'] == true) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                c.earnedPoint(saved as Map)
+                                    ? '학습 포인트 +1P'
+                                    : '이 문제의 오늘 포인트는 이미 받았어요',
+                                style: const TextStyle(
+                                  color: pine,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                             Text(
                               '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',

@@ -26,6 +26,7 @@ void main() {
         final hidden = platform == TargetPlatform.android ? 'Apple' : 'Google';
         final storage = MemoryStorage()..guestEntryAccepted = false;
         final c = await StudyController.load(storage, bank);
+        await c.skipExamIntro();
         final original = c.export();
         await tester.pumpWidget(
           GongbuApp(
@@ -71,6 +72,7 @@ void main() {
   ) async {
     final storage = MemoryStorage()..guestEntryAccepted = false;
     final c = await StudyController.load(storage, bank);
+    await c.skipExamIntro();
     await c.star(bank.questions.first.id);
     await c.start([bank.questions.first]);
     final before = c.export();
@@ -91,6 +93,7 @@ void main() {
     (tester) async {
       final storage = MemoryStorage()..guestEntryAccepted = false;
       final c = await StudyController.load(storage, bank);
+      await c.skipExamIntro();
       storage.fail = true;
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
@@ -147,6 +150,7 @@ void main() {
     'my page reopens provider selection and guest returns without replacing the home',
     (tester) async {
       final c = await StudyController.load(MemoryStorage(), bank);
+      await c.skipExamIntro();
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       await tester.tap(find.text('마이페이지'));

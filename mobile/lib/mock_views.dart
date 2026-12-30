@@ -18,6 +18,13 @@ class MockLobby extends StatelessWidget {
     builder: (context, _) {
       final c = controller;
       final current = c.activeMock;
+      final inCategory = buildTimedExams(c.bank)
+          .where((m) => c.inExamScope(m.questions.first, ExamScope.category));
+      bool mine(TimedExam m) => c.matchesMyExam(m.questions.first);
+      final papers = [
+        ...inCategory.where(mine),
+        ...inCategory.where((m) => !mine(m)),
+      ];
       return Scaffold(
         appBar: AppBar(title: const Text('실전 모의고사')),
         body: ListView(
@@ -77,7 +84,15 @@ class MockLobby extends StatelessWidget {
                   ),
                 ),
               ),
-            for (final paper in buildTimedExams(c.bank))
+            if (papers.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Text(
+                  '${c.examCategory?.label ?? '이'} 시험의 실전 모의고사는 아직 없어요. 진행 중이거나 지난 답안은 그대로 볼 수 있어요.',
+                  style: const TextStyle(height: 1.6),
+                ),
+              ),
+            for (final paper in papers)
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),

@@ -132,7 +132,9 @@ def main():
         if args.initialize_key:
             return
         defines = [f"--dart-define=SYNC_API_URL={args.sync_api_url}"] if args.sync_api_url else []
-        subprocess.run([flutter, "build", args.format, "--release", *defines], cwd=ROOT / "mobile", env=environment, check=True)
+        # Phones use ARM. The Play bundle keeps every ABI because Play splits it.
+        platforms = ["--target-platform", "android-arm,android-arm64"] if args.format == "apk" else []
+        subprocess.run([flutter, "build", args.format, "--release", *platforms, *defines], cwd=ROOT / "mobile", env=environment, check=True)
         if args.format == "appbundle":
             artifact = ROOT / "mobile/build/app/outputs/bundle/release/app-release.aab"
             verification = subprocess.run([jarsigner, "-verify", str(artifact)], capture_output=True, text=True, check=True)

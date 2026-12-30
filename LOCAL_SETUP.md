@@ -1,5 +1,21 @@
 # PC 로컬 실행
 
+## 앱 업데이트 안내 확인 (2026-12-30)
+
+`0.3.3+6` 소스부터 Android 앱은 실행·복귀 시 공개 Releases latest를 비동기로 확인한다. 자동 확인은 실행 중 6시간 간격이며, 마이페이지 → 앱 업데이트 → 새 버전 확인은 즉시 재확인한다. 안내의 ‘다운로드 사이트’는 기존 [다운로드 페이지](https://gongbu-publicservice-david.wemadeconnec-5602.chatgpt.site/download)를 연다. ‘나중에’는 같은 버전을 앱 종료까지 숨기며 마이페이지 링크는 유지된다. Play 설치본은 Play 스토어에서 업데이트한다. Android 이외에서는 APK 버전 비교를 수행하지 않는다.
+
+검증 명령: `node scripts/flutter.mjs analyze`, `node scripts/flutter.mjs test test/app_update_test.dart test/app_update_flow_test.dart`, `npm run mobile:validate`. 테스트는 실제 앱 설치 버전을 모의 주입하고 GitHub 응답·오프라인·중복 요청·기록 보존·외부 링크 실패를 재현한다. 네트워크 접속이나 APK 설치 없이 실행할 수 있다. 버전 읽기에는 기존 공유 패키지와 호환되는 `package_info_plus ^9.0.1`을 사용한다.
+
+신규 APK는 기존 수동 Actions 빌드 승인 시에만 제작하며, 성공한 빌드의 자동 공개 절차는 유지한다. 현재 공개 `0.3.2+5`에는 안내가 없으므로 새 기능 포함 APK를 한 번 설치해야 이후 버전을 안내받을 수 있다. 기존 키와 같은 패키지의 덮어쓰기로 업데이트하며, 앱 삭제를 업데이트 절차로 안내하지 않는다.
+
+## APK 빌드 성공 후 다운로드 자동 갱신 (2026-12-30)
+
+사용자 승인에 따라 수동 `Android APK (manual)` 빌드·검증이 성공으로 완료되면 `Publish Android APK`가 자동으로 실행된다. 기존 다운로드 페이지의 GitHub Releases latest 연결을 그대로 활용하며 웹 파일·Sites·Worker/D1은 변경하지 않는다. push/PR/예약 빌드와 Play 스토어 출시는 추가하지 않는다.
+
+원본 실행을 다운로드 전에 검사하고 APK 해시·패키지·버전·기존 인증서를 재검증한 뒤 동일 APK를 공개한다. 실패/취소/다른 저장소·브랜치·워크플로는 거부하고, 더 최신 실행 또는 더 높은 앱 빌드번호가 공개되어 있으면 옛 빌드로 되돌리지 않는다. 기존 공개 파일은 덮어쓰지 않으며 초안 재개와 수동 재시도를 유지한다. 워크플로 actionlint 검사, 공개/서명/번들 Python21개, JS구문115파일, Node159개, 앱10,300문항·이미지3,564개 및 웹 고정4,291파일 검사가 통과했다. APK/AAB를 새로 빌드하거나 기존 파일을 공개하지 않았다. 설정 적용 후 다음 수동 빌드 성공부터 작동하며 실제 자동 공개 결과는 후속 Actions에서 확인한다.
+
+실행/재시도 방법: [mobile/GITHUB_ACTIONS.md](mobile/GITHUB_ACTIONS.md).
+
 ## 해양경찰 해설집 25권 추가 및 보류 재검토 (2026-12-30)
 
 해설집과 미수록 대조에 대한 Python 테스트 18개, Node 151개, Flutter 315개와 정적 분석을 통과했다. 별도 체크아웃에서 앱 자료를 생성하고 문항 10,300개, 이미지 3,564개, 채점 버전 `mobile-fb16ccab9cf70ce645a5`와 웹 고정 파일 4,291개를 확인했다.

@@ -162,6 +162,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       final c = await StudyController.load(MemoryStorage(), bank);
+      await c.skipExamIntro();
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       expect(find.text('스마트 기출'), findsOneWidget);
@@ -240,6 +241,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       final c = await StudyController.load(MemoryStorage(), bank);
+      await c.skipExamIntro();
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       expect(find.text('게스트 · 기기 저장'), findsOneWidget);

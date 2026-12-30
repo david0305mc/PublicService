@@ -25,6 +25,7 @@ void main() {
     (tester) async {
       phone(tester);
       final c = await StudyController.load(MemoryStorage(), bank);
+      await c.skipExamIntro();
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('실전 모의고사'));

@@ -9,27 +9,17 @@ extension _HomeLibraryViews on _HomeState {
 
   Future<void> chooseExamV2() async {
     if (c.bank.tracks.isEmpty) return;
-    final choice = await showModalBottomSheet<_ExamChoice>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _ExamSetupSheet(controller: c),
+    final choice = await Navigator.push<ExamSelection>(
+      context,
+      MaterialPageRoute(
+        builder: (page) => ExamPicker(
+          controller: c,
+          onPicked: (exam) async => Navigator.pop(page, exam),
+        ),
+      ),
     );
     if (choice == null || !mounted) return;
-    await perform(() async {
-      await c.configureExam(choice.trackId, choice.sources);
-      if (!mounted) return;
-      updateView(() {
-        libraryMine = true;
-        reviewMine = true;
-        libraryProgram =
-            c.examTrack?['programId'] as String? ?? 'civil-service';
-        subject = null;
-        year = null;
-        exam = null;
-        query = '';
-        librarySearch.clear();
-      });
-    });
+    await perform(() => c.configureExam(choice.trackId, choice.sources));
   }
 
   Widget profileCardV2() => panel(
@@ -123,13 +113,33 @@ extension _HomeLibraryViews on _HomeState {
         .map((a) => a['questionId'])
         .toSet()
         .length;
+    final now = DateTime.now();
+    final todayPoints = c.pointsOn(dayKey(now));
     final goal = c.state['settings']['dailyGoal'] as int;
-    final review = c.dueQuestions(myExamOnly: c.examConfigured);
+    final allDue = c.dueQuestions();
+    final review = allDue.where(c.matchesMyExam).toList();
+    final otherDue = allDue.length - review.length;
     final batch = review.take(goal).toList();
     final minutes = c.reviewMinutes(batch.length);
     final current = c.session;
     final resume = current != null && c.canResume;
+    final currentQuestion = resume ? c.bank.byId[current['ids'].first] : null;
+    final otherExam =
+        currentQuestion != null && !c.matchesMyExam(currentQuestion);
     final large = MediaQuery.textScalerOf(context).scale(16) > 20;
+    // My exam's papers first; the sort must not reorder the rest.
+    final recent = [
+      ...c.recentPapers.where((p) => c.matchesMyExam(p.first)),
+      ...c.recentPapers.where((p) => !c.matchesMyExam(p.first)),
+    ];
+    // Unfinished answers and results stay reachable whatever the exam is.
+    final hasMocks = timedExams.any(
+      (m) => c.inExamScope(m.questions.first, ExamScope.category),
+    );
+    final mockRecords =
+        c.mockHistory.isNotEmpty ||
+        (c.state['mobileMockArchive'] as List).isNotEmpty;
+    final showMocks = hasMocks || mockRecords || c.activeMock != null;
     void library() => updateView(() => tab = 1);
     Widget shortcut(
       IconData icon,
@@ -194,7 +204,11 @@ extension _HomeLibraryViews on _HomeState {
       const Color(0xFFE8E8FE),
       const Color(0xFF4943AC),
       '실전 모의고사',
-      '공인중개사·한능검',
+      c.activeMock != null
+          ? '진행 중인 모의고사가 있어요'
+          : hasMocks
+          ? '공인중개사·한능검'
+          : '지난 모의고사 기록',
       () => Navigator.push(
         context,
         MaterialPageRoute<void>(builder: (_) => MockLobby(controller: c)),
@@ -266,8 +280,26 @@ extension _HomeLibraryViews on _HomeState {
                 backgroundColor: Colors.white24,
                 stopIndicatorRadius: 0,
               ),
+              const SizedBox(height: 12),
+              Text(
+                '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '오늘 +${todayPoints}P · 지난주 ${c.pointsLastWeek(now)}P',
+                style: const TextStyle(color: Color(0xFFDBF5E9)),
+              ),
               const SizedBox(height: 18),
               if (current != null) ...[
+                if (otherExam)
+                  Text(
+                    '다른 시험 · ${currentQuestion.data['examName'] ?? c.bank.subjectName(currentQuestion.subject)}',
+                    style: const TextStyle(color: mint, height: 1.5),
+                  ),
                 Text(
                   current['label'] as String? ?? '지난 문제 풀이',
                   style: const TextStyle(
@@ -306,7 +338,9 @@ extension _HomeLibraryViews on _HomeState {
           ),
         ),
         const SizedBox(height: 14),
-        if (large || MediaQuery.sizeOf(context).width < 350)
+        if (!showMocks)
+          examTile
+        else if (large || MediaQuery.sizeOf(context).width < 350)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12,
@@ -328,6 +362,7 @@ extension _HomeLibraryViews on _HomeState {
           action: '전체 보기',
           onTap: () => updateView(() {
             reviewFilter = 'due';
+            reviewOthers = false;
             tab = 3;
           }),
         ),
@@ -402,19 +437,28 @@ extension _HomeLibraryViews on _HomeState {
               ],
             ),
           ),
+        if (otherDue > 0)
+          TextButton(
+            onPressed: () => updateView(() {
+              reviewFilter = 'due';
+              reviewOthers = true;
+              tab = 3;
+            }),
+            child: Text('다른 시험 복습 $otherDue문제 보기'),
+          ),
         sectionV2(
           '최근 학습자료',
           action: '내 책장',
           onTap: () => updateView(() => tab = 2),
         ),
-        if (c.recentPapers.isEmpty)
+        if (recent.isEmpty)
           panel(
             const Text(
               '아직 학습한 시험지가 없어요. 자료실에서 첫 기출을 골라보세요.',
               style: TextStyle(height: 1.7),
             ),
           ),
-        ...c.recentPapers.take(3).map(paperRowV2),
+        ...recent.take(3).map(paperRowV2),
         const SizedBox(height: 8),
         if (resume)
           FilledButton.icon(
@@ -434,8 +478,7 @@ extension _HomeLibraryViews on _HomeState {
   List<StudyPaper> get libraryPapersV2 => c.bank.papers
       .where(
         (paper) =>
-            (libraryProgram == 'all' || paper.program == libraryProgram) &&
-            (!libraryMine || c.matchesMyExam(paper.first)) &&
+            c.inExamScope(paper.first, scope) &&
             (subject == null || paper.subject == subject) &&
             (year == null || paper.year == year) &&
             (exam == null || paper.source == exam) &&
@@ -451,11 +494,7 @@ extension _HomeLibraryViews on _HomeState {
     var nextYear = year;
     var nextExam = exam;
     final pool = c.bank.papers
-        .where(
-          (p) =>
-              (libraryProgram == 'all' || p.program == libraryProgram) &&
-              (!libraryMine || c.matchesMyExam(p.first)),
-        )
+        .where((p) => c.inExamScope(p.first, scope))
         .toList();
     final subjects = pool.map((p) => p.subject).toSet().toList();
     final years = pool.map((p) => p.year).toSet().toList()
@@ -555,6 +594,51 @@ extension _HomeLibraryViews on _HomeState {
     );
   }
 
+  Future<void> openFinder() async {
+    // The search field opens empty, so the last query must not linger.
+    questionQuery = '';
+    searchText();
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('문항별 검색')),
+          body: StatefulBuilder(
+            builder: (context, update) => ListenableBuilder(
+              listenable: Listenable.merge([c, textSearch]),
+              builder: (context, _) => practice(update: update),
+            ),
+          ),
+        ),
+      ),
+    );
+    // The library shares the scope and filters chosen in the finder.
+    if (mounted) updateView(() {});
+  }
+
+  Widget scopeChips(void Function(VoidCallback) update) => Wrap(
+    spacing: 8,
+    runSpacing: 4,
+    children: [
+      for (final (value, label) in [
+        (ExamScope.mine, '내 시험 · ${c.examTitle}'),
+        (ExamScope.category, '${c.examCategory?.label ?? '같은 분류'} 전체'),
+        (ExamScope.all, '모든 시험'),
+      ])
+        ChoiceChip(
+          label: Text(label),
+          selected: scope == value,
+          onSelected: (on) {
+            if (!on) return;
+            update(() {
+              scope = value;
+              clearFilters();
+            });
+          },
+        ),
+    ],
+  );
+
   Widget libraryV2() {
     final papers = libraryPapersV2;
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
@@ -581,36 +665,16 @@ extension _HomeLibraryViews on _HomeState {
                       style: TextStyle(color: Colors.black54, height: 1.6),
                     ),
                     const SizedBox(height: 14),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final program in {
-                          'all': '전체',
-                          'civil-service': '공무원',
-                          'hann': '한능검',
-                          'realtor': '공인중개사',
-                        }.entries)
-                          ChoiceChip(
-                            label: Text(program.value),
-                            selected: libraryProgram == program.key,
-                            onSelected: (_) => updateView(() {
-                              libraryProgram = program.key;
-                              subject = null;
-                              year = null;
-                              exam = null;
-                              query = '';
-                              librarySearch.clear();
-                              if (program.key !=
-                                  (c.examTrack?['programId'] ??
-                                      'civil-service')) {
-                                libraryMine = false;
-                              }
-                            }),
-                          ),
-                      ],
-                    ),
-                    if (libraryProgram == 'all' ||
-                        libraryProgram == 'civil-service')
+                    if (c.hasExam)
+                      scopeChips(updateView)
+                    else if (c.bank.tracks.isNotEmpty)
+                      OutlinedButton.icon(
+                        onPressed: c.busy ? null : chooseExamV2,
+                        icon: const Icon(Icons.flag_outlined),
+                        label: const Text('내 시험을 골라 맞는 자료만 보기'),
+                      ),
+                    if (scope == ExamScope.all ||
+                        c.examCategory != ExamCategory.certificate)
                       Align(
                         alignment: Alignment.centerLeft,
                         child: TextButton.icon(
@@ -623,17 +687,6 @@ extension _HomeLibraryViews on _HomeState {
                             ),
                           ),
                         ),
-                      ),
-                    if (c.examConfigured)
-                      FilterChip(
-                        label: Text('내 시험 · ${c.examTitle}'),
-                        selected: libraryMine,
-                        onSelected: (v) => updateView(() {
-                          libraryMine = v;
-                          subject = null;
-                          year = null;
-                          exam = null;
-                        }),
                       ),
                     const SizedBox(height: 12),
                     TextField(
@@ -671,7 +724,7 @@ extension _HomeLibraryViews on _HomeState {
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 32),
                         child: Text(
-                          '조건에 맞는 수록 시험지가 없어요. 필터나 내 시험 범위를 바꿔보세요.',
+                          '조건에 맞는 수록 시험지가 없어요. 필터나 시험 범위를 바꿔보세요.',
                           style: TextStyle(height: 1.8),
                         ),
                       ),
@@ -709,21 +762,7 @@ extension _HomeLibraryViews on _HomeState {
                       style: TextStyle(fontSize: 12, color: Colors.black54),
                     ),
                     TextButton(
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => Scaffold(
-                            appBar: AppBar(title: const Text('문항별 검색')),
-                            body: StatefulBuilder(
-                              builder: (context, update) => ListenableBuilder(
-                                listenable: Listenable.merge([c, textSearch]),
-                                builder: (context, _) =>
-                                    practice(update: update),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      onPressed: openFinder,
                       child: const Text('예제·즐겨찾기 문항으로 찾아보기'),
                     ),
                   ],
@@ -921,10 +960,14 @@ extension _HomeLibraryViews on _HomeState {
   );
 
   Widget shelfV2() {
-    final all = c.savedPapers;
-    final papers = all
-        .where((p) => shelfFilter == 'all' || c.paperStatus(p) == shelfFilter)
-        .toList();
+    bool mine(StudyPaper p) => c.matchesMyExam(p.first);
+    final saved = c.savedPapers;
+    final all = saved.where(mine).toList();
+    final filtered = saved.where(
+      (p) => shelfFilter == 'all' || c.paperStatus(p) == shelfFilter,
+    );
+    final papers = filtered.where(mine).toList();
+    final others = filtered.where((p) => !mine(p)).toList();
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -962,7 +1005,11 @@ extension _HomeLibraryViews on _HomeState {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  all.isEmpty ? '첫 시험지를 책장에 담아보세요' : '이 상태의 시험지가 아직 없어요',
+                  saved.isEmpty
+                      ? '첫 시험지를 책장에 담아보세요'
+                      : all.isEmpty
+                      ? '${c.examTitle} 시험지는 아직 담지 않았어요'
+                      : '이 상태의 시험지가 아직 없어요',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 18,
@@ -983,6 +1030,15 @@ extension _HomeLibraryViews on _HomeState {
             ),
           ),
         ...papers.map(paperRowV2),
+        if (others.isNotEmpty) ...[
+          TextButton(
+            onPressed: () => updateView(() => shelfOthers = !shelfOthers),
+            child: Text(
+              shelfOthers ? '다른 시험 접기' : '다른 시험 ${others.length}권 보기',
+            ),
+          ),
+          if (shelfOthers) ...others.map(paperRowV2),
+        ],
       ],
     );
   }
@@ -1163,12 +1219,6 @@ class _PaperTile extends StatelessWidget {
   );
 }
 
-class _ExamChoice {
-  _ExamChoice(this.trackId, this.sources);
-  final String trackId;
-  final List<String> sources;
-}
-
 class _ReportDraft {
   _ReportDraft(this.action, this.category, this.comment);
   final String action, category, comment;
@@ -1242,262 +1292,4 @@ class _QuestionReportState extends State<_QuestionReportDialog> {
       ),
     ],
   );
-}
-
-class _ExamSetupSheet extends StatefulWidget {
-  const _ExamSetupSheet({required this.controller});
-  final StudyController controller;
-  @override
-  State<_ExamSetupSheet> createState() => _ExamSetupState();
-}
-
-class _ExamSetupState extends State<_ExamSetupSheet> {
-  late String trackId;
-  late Set<String> sources;
-  final Map<String, String> draftTracks = {};
-  final Map<String, Set<String>> draftSources = {};
-  List<Map<String, dynamic>> get tracks => widget.controller.bank.tracks;
-  Map<String, dynamic> get track =>
-      tracks.firstWhere((t) => t['id'] == trackId);
-  String groupOf(Map<String, dynamic> item) {
-    if (item['programId'] == 'realtor') return 'realtor';
-    if (const ['국가직 5급', '국가직 7급', '8급', '9급'].contains(item['grade'])) {
-      return 'civil-service';
-    }
-    return item['grade'] as String;
-  }
-
-  String gradeKey(String grade) => 'civil-service:$grade';
-  void selectTrack(String id) {
-    draftSources[trackId] = sources.toSet();
-    trackId = id;
-    draftTracks[groupOf(track)] = id;
-    if (groupOf(track) == 'civil-service') {
-      draftTracks[gradeKey(track['grade'] as String)] = id;
-    }
-    sources = (draftSources[id] ?? allowed.toSet())
-        .where(allowed.contains)
-        .toSet();
-  }
-
-  List<String> get allowed => track['source'] is String
-      ? [track['source'] as String]
-      : ['national', 'local'];
-  @override
-  void initState() {
-    super.initState();
-    trackId =
-        widget.controller.examTrack?['id'] as String? ??
-        tracks.first['id'] as String;
-    sources =
-        ((widget.controller.state['settings']['mobileExamSources'] as List?) ??
-                allowed)
-            .cast<String>()
-            .where(allowed.contains)
-            .toSet();
-    if (sources.isEmpty) sources = allowed.toSet();
-    draftTracks[groupOf(track)] = trackId;
-    if (groupOf(track) == 'civil-service') {
-      draftTracks[gradeKey(track['grade'] as String)] = trackId;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final grade = track['grade'] as String;
-    final group = groupOf(track);
-    final ids = {
-      ...(track['subjectIds'] as List).cast<String>(),
-      if (grade == '9급') 'history',
-    };
-    final included = widget.controller.bank.papers
-        .where((p) => ids.contains(p.subject) && sources.contains(p.source))
-        .toList();
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          24,
-          24,
-          24,
-          24 + MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              '내 시험 설정',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '내가 준비하는 시험의 자료부터 보여드려요.',
-              style: TextStyle(color: Colors.black54),
-            ),
-            const SizedBox(height: 22),
-            const Text('시험 구분', style: TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: tracks
-                  .map(groupOf)
-                  .toSet()
-                  .map(
-                    (g) => ChoiceChip(
-                      label: Text(switch (g) {
-                        'civil-service' => '공무원',
-                        '한능검' => '한국사능력검정시험',
-                        'realtor' => '공인중개사',
-                        _ => g,
-                      }),
-                      selected: g == group,
-                      onSelected: (selected) {
-                        if (!selected) return;
-                        setState(() {
-                          selectTrack(
-                            draftTracks[g] ??
-                                tracks.firstWhere((t) => groupOf(t) == g)['id']
-                                    as String,
-                          );
-                        });
-                      },
-                    ),
-                  )
-                  .toList(),
-            ),
-            const SizedBox(height: 14),
-            if (group == 'civil-service') ...[
-              const Text('급수', style: TextStyle(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: ['국가직 5급', '국가직 7급', '8급', '9급']
-                    .where((g) => tracks.any((t) => t['grade'] == g))
-                    .map(
-                      (g) => ChoiceChip(
-                        label: Text(g.replaceFirst('국가직 ', '')),
-                        selected: g == grade,
-                        onSelected: (selected) {
-                          if (!selected) return;
-                          final choices = tracks.where((t) => t['grade'] == g);
-                          final sameJob = choices.where(
-                            (t) => t['name'] == track['name'],
-                          );
-                          setState(
-                            () => selectTrack(
-                              draftTracks[gradeKey(g)] ??
-                                  (sameJob.isNotEmpty
-                                          ? sameJob.first
-                                          : choices.first)['id']
-                                      as String,
-                            ),
-                          );
-                        },
-                      ),
-                    )
-                    .toList(),
-              ),
-              if (grade == '국가직 7급') ...[
-                const SizedBox(height: 8),
-                const Text(
-                  '7급은 현재 국가직 자료를 제공합니다.',
-                  style: TextStyle(color: Colors.black54),
-                ),
-              ],
-              const SizedBox(height: 14),
-            ],
-            if (group == 'realtor') ...[
-              const Text(
-                '시험 차수',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: tracks
-                    .where((t) => groupOf(t) == group)
-                    .map(
-                      (t) => ChoiceChip(
-                        label: Text(t['grade'] as String),
-                        selected: t['id'] == trackId,
-                        onSelected: (selected) {
-                          if (selected) {
-                            setState(() => selectTrack(t['id'] as String));
-                          }
-                        },
-                      ),
-                    )
-                    .toList(),
-              ),
-            ] else
-              DropdownButtonFormField<String>(
-                key: ValueKey(grade),
-                menuMaxHeight: 300,
-                borderRadius: BorderRadius.circular(14),
-                initialValue: trackId,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: group == 'civil-service' ? '직렬' : '과정',
-                ),
-                items: tracks
-                    .where((t) => t['grade'] == grade)
-                    .map(
-                      (t) => DropdownMenuItem(
-                        value: t['id'] as String,
-                        child: Text(t['name'] as String),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) => setState(() => selectTrack(value!)),
-              ),
-            if (group != 'realtor') ...[
-              const SizedBox(height: 18),
-              const Text('시행처', style: TextStyle(fontWeight: FontWeight.w700)),
-              Wrap(
-                spacing: 8,
-                children: allowed
-                    .map(
-                      (s) => FilterChip(
-                        label: Text(sourceLabelV2(s)),
-                        selected: sources.contains(s),
-                        onSelected: (selected) => setState(() {
-                          selected ? sources.add(s) : sources.remove(s);
-                        }),
-                      ),
-                    )
-                    .toList(),
-              ),
-            ],
-            const SizedBox(height: 14),
-            Text(
-              '현재 수록 ${included.length}권 · ${included.fold<int>(0, (n, p) => n + p.questions.length)}문항',
-              style: const TextStyle(color: pine, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '실제 수록된 자료를 기준으로 표시합니다. 과거 시험의 한국사 기출도 함께 볼 수 있어요. 내 시험을 바꿔도 기존 책장과 학습 기록은 남아 있습니다.',
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.7,
-                color: Colors.black54,
-              ),
-            ),
-            const SizedBox(height: 22),
-            FilledButton(
-              onPressed: sources.isEmpty || included.isEmpty
-                  ? null
-                  : () => Navigator.pop(
-                      context,
-                      _ExamChoice(trackId, sources.toList()),
-                    ),
-              child: const Text('내 시험 저장'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

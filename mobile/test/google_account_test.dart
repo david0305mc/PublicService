@@ -27,6 +27,7 @@ void main() {
     (tester) async {
       final storage = MemoryStorage()..guestEntryAccepted = false;
       final c = await StudyController.load(storage, bank);
+      await c.skipExamIntro();
       await c.star(bank.questions.first.id);
       await c.start([bank.questions.first]);
       final before = c.export();
@@ -81,6 +82,7 @@ void main() {
         MemoryStorage()..guestEntryAccepted = false,
         bank,
       );
+      await c.skipExamIntro();
       final gateway = FakeGoogleGateway()
         ..failure = const GoogleSignInException(
           code: GoogleSignInExceptionCode.canceled,
@@ -147,6 +149,7 @@ void main() {
           ..googleEntryPreferred = true,
         bank,
       );
+      await c.skipExamIntro();
       final gateway = FakeGoogleGateway();
       gateway.previous = gateway.next;
       final before = c.export();

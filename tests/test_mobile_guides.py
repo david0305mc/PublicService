@@ -34,11 +34,15 @@ class GuideTests(unittest.TestCase):
             record = self.records[key]
             self.assertEqual(record['id'], key)
             self.assertTrue(guide['examDate'].startswith('2026-'))
-            self.assertLessEqual(guide['examDate'], guide['answerPublished'])
+            if not guide['answerPublished'].startswith('일자 미확인'):
+                self.assertLessEqual(guide['examDate'], guide['answerPublished'])
+            else:
+                self.assertEqual(guide['agency'], '국사편찬위원회')
             for field in ('examDate', 'answerPublished'):
                 self.assertEqual(record[field], guide[field])
             self.assertFalse(record['expertReviewed'])
             self.assertFalse(record['currentStandardReviewed'])
+            option_count = 5 if guide["agency"] == "국사편찬위원회" else 4
             answers = record['answers']
             numbers = [i['number'] for i in guide['items'] + guide['pending']]
             if 'shared' in guide:
@@ -55,7 +59,7 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
             for item in guide['pending']:
                 answer = answers[item['number'] - 1]
-                label = '①②③④'[int(answer) - 1]
+                label = '①②③④⑤'[int(answer) - 1]
                 self.assertTrue(item['reason'].startswith(f'공식 정답은 {label}이다. '), (key, item))
                 self.assertGreater(len(item['reason'].split('. ', 1)[1]), 10)
             for item in guide['items']:
@@ -66,12 +70,69 @@ class GuideTests(unittest.TestCase):
                     self.assertEqual(choices, sorted(set(choices)))
                 else:
                     choices = [choices]
-                self.assertTrue(all(c in range(1, 5) for c in choices))
+                self.assertTrue(all(c in range(1, option_count + 1) for c in choices))
                 self.assertEqual(''.join(map(str, choices)), answers[item['number'] - 1])
-                self.assertEqual(len(item['notes']), 4)
-                self.assertEqual(len(set(item['notes'])), 4)
+                self.assertEqual(len(item['notes']), option_count)
+                self.assertEqual(len(set(item['notes'])), option_count)
                 self.assertGreater(len(item['summary']), 12)
                 self.assertTrue(all(len(n) > 7 for n in item['notes']))
+
+    def test_hann_guide_keys(self):
+        for key, guide in self.guides.items():
+            if guide['agency'] != '국사편찬위원회':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            paper_id = key.removeprefix('hann')
+            meta = read(CONTENT / 'reviews' / f'hann-advanced-{paper_id}-source.json')
+            self.assertTrue(meta['finalAnswerConfirmed'])
+            self.assertEqual(guide['links'][0]['url'], meta['sourceUrl'])
+            if meta.get('answerLookup'):
+                self.assertIsNone(meta['finalAnswerNotice'])
+                self.assertIsNone(meta['answerPublished'])
+                self.assertEqual(guide['links'][1]['url'], meta['answerLookup'])
+                self.assertLessEqual(meta['examDate'], meta['lookupDate'])
+                self.assertEqual(guide['answerPublished'], f"일자 미확인 ({meta['lookupDate']} 공식 정답 대조)")
+                self.assertEqual(meta['lookupPairs'], [f'{a}{p}' for _, a, p in meta['rows']])
+            else:
+                self.assertEqual(guide['links'][1]['url'], meta['finalAnswerNotice'])
+                self.assertEqual(guide['answerPublished'], meta['answerPublished'])
+            self.assertEqual(guide['examDate'], meta['examDate'])
+            self.assertEqual(src['paper']['sha256'], meta['questionSha256'])
+            self.assertEqual(src['final']['sha256'], meta['answerSha256'])
+            with fitz.open(original(src['paper'])) as doc:
+                self.assertEqual(len(doc), src['endPage'])
+            with fitz.open(original(src['final'])) as doc:
+                text = doc[src['answerPage'] - 1].get_text()
+            rows = sorted([int(i), '①②③④⑤'.index(a) + 1, int(p)] for i, a, p in
+                          re.findall(r'(?m)^(\d{1,2})\n([①②③④⑤])\n([123])$', text))
+            self.assertEqual([r[0] for r in rows], list(range(1, 51)))
+            self.assertEqual(sum(r[2] for r in rows), 100)
+            self.assertEqual(rows, meta['rows'])
+            self.assertEqual(''.join(str(r[1]) for r in rows), record['answers'])
+
+    def test_police_regular_keys(self):
+        from mobile_police_audit import build
+
+        meta = build(2)
+        self.assertTrue(meta['finalAnswerConfirmed'])
+        self.assertIn('police2const', self.guides)
+        for key, guide in self.guides.items():
+            if guide['agency'] != '경찰청':
+                continue
+            record = self.records[key]
+            src, = record['originals']
+            subject = guide['subject']
+            self.assertEqual(record['answers'], meta['answers'][subject])
+            for field in ('examDate', 'answerPublished'):
+                self.assertEqual(guide[field], meta[field])
+            self.assertEqual([link['url'] for link in guide['links']], [meta['paperUrl'], meta['keyUrl']])
+            self.assertEqual(src['paper'], meta['originals']['questions'])
+            self.assertEqual(src['final'], meta['originals']['final'])
+            with fitz.open(original(record['readingCopy'])) as doc:
+                self.assertIn(subject, ''.join(doc[0].get_text().split()))
+                for n in range(src['startPage'], src['endPage'] + 1):
+                    self.assertTrue(doc[n].get_text().startswith(f'- {n} -'))
 
     def test_evidence(self):
         for key, guide in self.guides.items():

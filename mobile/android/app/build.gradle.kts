@@ -17,6 +17,9 @@ gradle.taskGraph.whenReady {
     }
 }
 
+// Set by `flutter build --target-platform`.
+val targetPlatforms = providers.gradleProperty("target-platform").orNull?.split(",")
+
 android {
     namespace = "kr.smartgichul.app"
     compileSdk = flutter.compileSdkVersion
@@ -48,6 +51,16 @@ android {
                 storePassword = uploadPassword
                 keyAlias = uploadAlias
                 keyPassword = uploadPassword
+            }
+        }
+    }
+
+    // Flutter still packages plugin libraries for ABIs it was not asked to build.
+    // An x86_64 device would then install the APK and crash without libflutter.so.
+    if (targetPlatforms != null && "android-x64" !in targetPlatforms) {
+        packaging {
+            jniLibs {
+                excludes += "**/x86_64/**"
             }
         }
     }
