@@ -14,7 +14,7 @@
 
 ## 2025 → 2022년 대조 결과
 
-2025·2024·2023·2022년 각각 경찰 1·2차 → 소방 공고 → 한능검을 확인했다. 공식 원문 대신 외부 시험지 링크와 앱 내 정답 대조 기능을 사용한다. 과거 회차는 해설 미작성이다.
+2025·2024·2023·2022년 각각 경찰 1·2차 → 소방 공고 → 한능검을 확인했다. 공식 원문 대신 외부 시험지 링크와 앱 내 정답 대조 기능을 사용한다. 과거 회차 중 한능검 76회 심화 50문항은 시험지 쪽수와 자체 풀이를 연결했다. 그 외에는 채점 전용이다.
 
 |연도|경찰 채점|소방|한능검 채점|
 |---|---:|---|---|
@@ -28,3 +28,9 @@
 - [소방청 현행 게시판](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdLst.do)은 2026년만 확인. [2025년 옛 공고](https://119gosi.kr/front/board/view.php?code=notice&no=2922)는 DNS 오류. [2025년 재게시본](https://sobang.conects.com/exam_info/bbs/view_m/?document_idx=2996511)은 단독 근거로 채점에 사용하지 않았다.
 - 옛 원본은 기존 저장소 data/originals/exam-sheets/에만 보관한다. 별도 워크트리에서는 `.venv/bin/python scripts/mobile_past_sheets.py --source /Users/david/Dev/AISlob/PublicService/data/originals/exam-sheets`. 40종 원본과 앱 자산이 일치해야 한다. 원본 전체가 없는 환경에서는 Flutter의 paper_catalog_test.dart 및 paper_sheet_test.dart로 확인한다.
 - 다음 작업은 소방청 구 공고의 공식 이관처 및 경찰 2026년 1차 최종 공고 재확인, 과거 연도 해설 작성 순이다. 2026년부터 역순을 유지한다.
+
+## 76회 심화 작업 결과
+
+- 자료실 게시물 5273의 12쪽을 원본과 대조했다. 채점 후 문항을 펼치면 자체 해설이 표시된다. 선지별 상세 해설·전문 감수는 미완료다.
+- 63회 심화 시험일은 정정 게시일과 구별해 2023-02-11로 수정했다. 전원 정답 처리 및 제출 전 해설 숨김 테스트를 포함해 답안지 Flutter 테스트 18개, Python 전용 테스트 2개 통과. 분석 경고 없음.
+- 다음 회차는 75회 심화(5271)·기본(5272). 한능검 원본 경로는 data/originals/exam-sheets/ps5-게시물번호-0.pdf, 정답표는 같은 이름 끝 -1.pdf. 해설은 mobile/content/paper-notes/게시물번호.json에 저장한다.

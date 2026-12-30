@@ -9,11 +9,28 @@ Future<List<ExamGuideData>> loadPaperCatalog([
   final past = jsonDecode(
     await rootBundle.loadString('content/past-sheets.json'),
   ) as List;
+  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  final paths = manifest
+      .listAssets()
+      .where((p) => p.startsWith('content/paper-notes/') && p.endsWith('.json'))
+      .toSet();
   for (final sheet in past) {
+    final path =
+        'content/paper-notes/${Uri.parse(sheet['paperUrl']).pathSegments.last}.json';
+    final commentary = paths.contains(path)
+        ? jsonDecode(await rootBundle.loadString(path)) as ExamGuideData
+        : null;
     for (final entry in (sheet['subjects'] as ExamGuideData).entries) {
       final answers = entry.value as String;
       final points = sheet['points'] as String?;
+      final solutions =
+          commentary != null &&
+              commentary['subject'] == entry.key &&
+              commentary['paperUrl'] == sheet['paperUrl']
+          ? (commentary['items'] as List)
+          : null;
       guides.add({
+        'hasSolutions': solutions != null,
         ...sheet as ExamGuideData,
         'subject': entry.key,
         'autoCredit': answers.contains('*'),
@@ -27,6 +44,12 @@ Future<List<ExamGuideData>> loadPaperCatalog([
               <String, dynamic>{
                 'number': i + 1,
                 'answer': a == '*' ? '*' : int.parse(a),
+                if (solutions != null) ...{
+                  'topic': solutions[i]['topic'],
+                  'summary':
+                      "문제지 ${solutions[i]['page']}쪽 · ${points![i]}점\n${solutions[i]['summary']}",
+                  'sources': const <String>[],
+                },
                 if (points != null) 'points': int.parse(points[i]),
               },
         ],
@@ -119,7 +142,7 @@ class _PaperCatalogState extends State<PaperCatalog> {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         Text(
-                          "${guide['examDate']} 시행 · ${guide['guideId'] == null ? '채점 전용' : '채점 및 해설'}",
+                          "${guide['examDate']} 시행 · ${guide['guideId'] == null && guide['hasSolutions'] != true ? '채점 전용' : '채점 및 해설'}",
                         ),
                         if (guide['guideId'] != null)
                           _SourceLink('공식 문제지', guide['links'][0]['url'])

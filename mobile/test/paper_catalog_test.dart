@@ -33,6 +33,24 @@ void main() {
       }
     }
   });
+  testWidgets('history solution opens only after submission', (tester) async {
+    final sheet = sheets.singleWhere(
+      (g) => g['exam'].contains('제76회') && g['subject'] == '심화',
+    );
+    expect(sheet['hasSolutions'], isTrue);
+    await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
+    expect(find.text('전곡리 주먹도끼'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('answer-1-5')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('채점하기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('제출'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1번 · 정답'));
+    await tester.pumpAndSettle();
+    expect(find.text('전곡리 주먹도끼'), findsOneWidget);
+    expect(find.textContaining('문제지 1쪽 · 1점'), findsOneWidget);
+  });
   testWidgets('history credit applies even when left blank', (tester) async {
     final sheet = sheets.singleWhere(
       (g) => g['exam'].contains('제63회') && g['subject'] == '심화',

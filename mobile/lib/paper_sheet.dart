@@ -176,7 +176,7 @@ class _PaperSheetState extends State<PaperSheet> {
                   if (q['answer'] == '*') {
                     return ListTile(title: Text('$label · 전원 정답'));
                   }
-                  if (submitted && notes == null) {
+                  if (submitted && q['summary'] == null) {
                     return ListTile(
                       title: Text("$label · ${correct(n) ? '정답' : '오답'}"),
                       subtitle: Text(
@@ -184,7 +184,7 @@ class _PaperSheetState extends State<PaperSheet> {
                       ),
                     );
                   }
-                  if (submitted && notes != null) {
+                  if (submitted) {
                     return ExpansionTile(
                       key: ValueKey(n),
                       title: Text("$label · ${correct(n) ? '정답' : '오답'}"),
@@ -194,8 +194,9 @@ class _PaperSheetState extends State<PaperSheet> {
                       expandedCrossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(q['topic']),
+                        const Text('공:부 자체 해설 · 전문 감수 전'),
                         Text(q['summary']),
-                        for (final (i, note) in notes.indexed)
+                        for (final (i, note) in (notes ?? const []).indexed)
                           Text('${i + 1}. $note'),
                         for (final id in q['sources'])
                           _SourceLink(

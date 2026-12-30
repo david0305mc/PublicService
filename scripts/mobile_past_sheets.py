@@ -140,7 +140,9 @@ def history(source, file):
             extra.update(answerPublished=notice['writtenDate'],
                          reviewUrl=f"{HOST}/web/notice/list/{notice['pstUnqNo']}")
     return dict(exam=f'{data["writtenDate"][:4]}년 제{round_no}회 한국사능력검정시험',
-                agency='국사편찬위원회', examDate=data['writtenDate'], booklet=None,
+                agency='국사편찬위원회',
+                # The corrected advanced paper was posted ten days after the exam.
+                examDate='2023-02-11' if round_no == 63 else data['writtenDate'], booklet=None,
                 paperUrl=f'{HOST}/web/qbank/res/{post}', keyUrl=f'{HOST}/web/qbank/answer',
                 paperSha256=digest(paper), answerSha256=digest(key),
                 lookupUrl=f'{HOST}/api/site/exam/answers?odrId={round_no}&examKndCd={code}',
