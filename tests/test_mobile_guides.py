@@ -550,3 +550,22 @@ class GuideTests(unittest.TestCase):
                     heading, _, explanation = item['summary'].partition('\n')
                     self.assertEqual(heading, f'문제지 {page}쪽 · {score}점')
                     self.assertGreater(len(explanation), 12)
+
+    def test_driving_guide_pages(self):
+        from mobile_driving_audit import build
+        rows = build()['rows']
+        checked = [
+            'drivingboth',
+            'drivingphotos',
+            'drivingscenes',
+            'drivingsigns',
+        ]
+        for name in checked:
+            for item in self.guides[name]['items']:
+                number, page, _, _, mode = rows[item['number'] - 1]
+                self.assertEqual(number, item['number'])
+                self.assertIn(mode, ('one', 'both'))
+                hint = '두 답 모두 선택' if mode == 'both' else '한 답 선택'
+                heading, _, text = item['summary'].partition('\n')
+                self.assertEqual(heading, f'원본 PDF {page}쪽 · {hint}')
+                self.assertGreater(len(text), 12)
