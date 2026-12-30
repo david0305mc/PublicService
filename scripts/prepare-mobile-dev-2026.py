@@ -1189,7 +1189,7 @@ def database_box(xml, image, styles):
     return [dict(type='text', text='\n'.join(v for row in rows for v in row if v))]
 
 
-def statistics_equation(script):
+def statistics_equation(script, national_2024=False):
     # Keep HWP scripts intact. The shared converter handles fractions, indices and powers.
     if script.startswith('P`(X`` LEQ `x)= {cases'):
         assert script == ('P`(X`` LEQ `x)= {cases{0,~~~~~&x<0#{1} over {6} x,&0 LEQ x<2#'
@@ -1220,6 +1220,15 @@ def statistics_equation(script):
     display = script.replace('sum_i=1^20', 'sum_{i=1}^{20}')
     display = re.sub(r'bar *([xy])', lambda m: '{bar{' + m[1] + '}}', display)
     display = display.replace('leq', 'LEQ').replace('geq', 'GEQ').replace('times', 'TIMES')
+    if national_2024:
+        symbols.update({'CAP': ('mo', '∩'), 'Corr': ('mi', 'Corr'), 'vert': ('mo', '∣'), 'cdots': ('mo', '⋯'),
+                        'hatmu': ('mi', 'μ̂'), 'hatbeta': ('mi', 'β̂'), 'bar{X``}': ('mi', 'X̄'),
+                        'bar{x}': ('mi', 'x̄'), 'bar{y}': ('mi', 'ȳ')})
+        display = display.replace('hat{beta_1}', 'hatbeta_1').replace('e_i^2', '{e_i}^2')
+        display = re.sub(r'hat\{\s*(mu|beta)\s*(_\{\d\}\s*)?\}', r'hat\1\2', display)
+        display = display.replace('TIMESz', 'TIMES z').replace('overn', 'over n').replace('~', ' ')
+        display = display.replace('x_1i', 'x_{1 i}').replace('x_2i', 'x_{2 i}').replace('ij', 'i j')
+        display = display.replace('xx', 'x x').replace('yy', 'y y')
     for command, symbol in symbols.items():
         if command in display:
             alias = next(ch for ch in 'JQLRTUVWD' if ch not in display)
@@ -1233,6 +1242,42 @@ def statistics_equation(script):
 
     tree = restore(convert(display))
     return dict(type='equation', sourceScript=script, math=tree, label=math_label(tree))
+
+
+def statistics_2024_table(n, prompt):
+    # Binary HWP flattened the rows and omitted the empty cells. Check
+    # the nonempty runs in reading order before restoring the printed grid.
+    line = prompt[1]
+    cells = [t.get('text', t.get('label', '')).strip() for t in line]
+    cells = [v for v in cells if v]
+    if n == 8:
+        caption, rows = '확률분포', [cells[:5], cells[5:]]
+    elif n == 10:
+        assert cells[:2] == ['과목', '성별']
+        caption = '성별과 선호 과목'
+        rows = [['과목 / 성별', *cells[2:5]], [cells[5], cells[6], '', cells[7]],
+                [cells[8], '', '', cells[9]], cells[10:]]
+    elif n == 11:
+        caption, rows = '교통사고 건수와 해당일 수', [cells[:7], cells[7:]]
+    elif n == 14:
+        caption = '연령대별 스마트폰 과의존'
+        rows = [cells[:2] + [' '.join(cells[2:5]), ' '.join(cells[5:8]), cells[8]],
+                [cells[9]] + [' '.join(cells[i:i+2]) for i in range(10, 18, 2)], cells[18:]]
+    elif n == 15:
+        caption = '진열대 높이와 폭의 분산분석표'
+        rows = [[*cells[:4], ''.join(cells[4:7])]]
+        rows.extend([cells[i] + ' ' + cells[i+1], cells[i+2], '', '', ''] for i in (7, 10, 13))
+        rows.extend([[cells[16], cells[17], '', '', ''], [cells[18], '', '', '', '']])
+    else:
+        assert n == 16
+        caption = '다중선형회귀 분산분석표'
+        rows = [[*cells[:4], ''.join(cells[4:7]), ''.join(cells[7:10])],
+                [cells[10], cells[11], '', cells[12], cells[13], ' '.join(cells[14:16])],
+                [cells[16], '', '', cells[17], '', ''], [cells[18], cells[19], '', '', '', '']]
+    assert all(len(row) == len(rows[0]) for row in rows)
+    assert ''.join(''.join(''.join(row).split()) for row in rows).replace('/', '') == ''.join(''.join(cells).split())
+    prompt[1] = [dict(type='table', caption=caption, rows=rows,
+                      sourceScripts=[t['sourceScript'] for t in line if 'sourceScript' in t])]
 
 
 def statistics_box(xml):
@@ -1303,7 +1348,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     # LEFT/RIGHT braces are visible grouping delimiters, unlike HWP argument braces.
                     script = script.replace('LEFT {', '(').replace('RIGHT }', ')').replace('^{mn}', '^{m n}')
                 if statistics:
-                    line.append(statistics_equation(script))
+                    line.append(statistics_equation(script, image.get('statistics_2024')))
                     continue
                 if economics and script == '{bar{Q  _{1} Q  _{2}}}':
                     line.append(dict(type='text', text='Q̅₁̅Q̅₂̅', sourceScript=script))
@@ -1787,6 +1832,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
+    paths['statistics_2024'] = folder == 'images/national/2024/statisticsintro/'
     paths['electrical_2024'] = folder == 'images/national/2024/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2024'] = folder == 'images/national/2024/electronics/'
@@ -2060,6 +2106,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                                                  'B·¬C + ABD + AD', '¬B·C + A·¬B·D + ¬A·¬D')):
                 token, = [t for row in option for t in row if t['type'] == 'image']
                 token['alt'] = formula
+        if paths['statistics_2024'] and n in (8, 10, 11, 14, 15, 16):
+            statistics_2024_table(n, prompt)
         if folder == 'images/national/2024/database/':
             database_2024(n, prompt, options)
         if folder == 'images/national/2024/tax/' and n in (7, 20):

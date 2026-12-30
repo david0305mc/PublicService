@@ -702,6 +702,20 @@ class ReviewedNineHistory(unittest.TestCase):
                          ['진로의사결정이론', '사회인지진로이론', '직업적응진로이론', '사회학습진로이론'])
         self.assertIn('진로검사를 시행한다.', question['options'][3])
 
+    def test_2024_statistics_tables(self):
+        rows = read('mobile/content/nine-history/national-2024-statisticsintro.json')['questions']
+        tokens = [t for q in rows for section in [q['content']['prompt'], *q['content']['options']]
+                  for line in section for t in line]
+        self.assertEqual(sum(('sourceScript' in t) + len(t.get('sourceScripts', [])) for t in tokens), 165)
+        tables = [t['rows'] for t in tokens if t['type'] == 'table']
+        self.assertEqual([len(table[0]) for table in tables], [5, 4, 7, 5, 5, 6])
+        self.assertEqual(tables[1][1], ['남학생', '(가)', '', '100'])
+        self.assertEqual(tables[5][1], ['회귀', '420', '', '(가)', '(다)', '< 0.001'])
+        self.assertEqual(tables[5][2][3], '(나)')
+        self.assertIn('A∩B^(c)∩C', rows[1]['prompt'])
+        self.assertIn('μ̂_(1)', rows[6]['prompt'])
+        self.assertIn('e_(i)^(2)', rows[17]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
