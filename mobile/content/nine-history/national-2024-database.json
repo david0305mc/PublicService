@@ -1,0 +1,5949 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-national-database-01",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "데이터베이스 사용자",
+      "prompt": "데이터베이스 및 데이터베이스 관리시스템(DBMS)의 사용자와 관련된 설명으로 옳지 않은 것은?",
+      "options": [
+        "일반 사용자(end user)는 응용 프로그램을 통해 데이터베이스에 접속하여 원하는 정보를 얻는 사용자를 말한다.",
+        "데이터베이스 관리자(DBA)는 일반 사용자가 편리하게 데이터베이스에 접근할 수 있도록 인터페이스를 개발한다.",
+        "일반 사용자는 데이터의 삽입, 삭제, 갱신 작업을 수행하기도 한다.",
+        "응용 프로그래머(application programmer)는 프로그래밍 언어를 이용하여 데이터베이스 응용 프로그램을 개발하는 사용자이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "데이터베이스 및 데이터베이스 관리시스템("
+            },
+            {
+              "type": "text",
+              "text": "DBMS)"
+            },
+            {
+              "type": "text",
+              "text": "의 사용자와 관련된 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "일반 사용자("
+              },
+              {
+                "type": "text",
+                "text": "end user)"
+              },
+              {
+                "type": "text",
+                "text": "는 응용 프로그램을 통해 데이터베이스에 "
+              },
+              {
+                "type": "text",
+                "text": "접속하여 원하는 정보를 얻는 사용자를 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "데이터베이스 관리자("
+              },
+              {
+                "type": "text",
+                "text": "DBA)"
+              },
+              {
+                "type": "text",
+                "text": "는 일반 사용자가 편리하게 데이터"
+              },
+              {
+                "type": "text",
+                "text": "베이스에 접근할 수 있도록 인터페이스를 개발한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "일반 사용자는 데이터의 삽입, 삭제, 갱신 작업을 수행하기도 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "응용 프로그래머("
+              },
+              {
+                "type": "text",
+                "text": "application programmer)"
+              },
+              {
+                "type": "text",
+                "text": "는 프로그래밍 언어를 "
+              },
+              {
+                "type": "text",
+                "text": "이용하여 데이터베이스 응용 프로그램을 개발하는 사용자이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "데이터베이스 및 데이터베이스 관리시스템(DBMS)의 사용자와 관련된 설명으로 옳지 않은 것은?\n①일반 사용자(end user)는 응용 프로그램을 통해 데이터베이스에 접속하여 원하는 정보를 얻는 사용자를 말한다.\n②데이터베이스 관리자(DBA)는 일반 사용자가 편리하게 데이터베이스에 접근할 수 있도록 인터페이스를 개발한다.\n③일반 사용자는 데이터의 삽입, 삭제, 갱신 작업을 수행하기도 한다.\n④응용 프로그래머(application programmer)는 프로그래밍 언어를 이용하여 데이터베이스 응용 프로그램을 개발하는 사용자이다.",
+      "answer": 1,
+      "explanation": "사용자 화면이나 인터페이스를 구현하는 일은 응용 프로그래머의 역할이다. DBA의 주된 책임은 데이터베이스의 관리와 운영이다.",
+      "choiceNotes": [
+        "일반 사용자는 응용 프로그램으로 필요한 정보를 조회한다.",
+        "스키마·권한·백업 등을 관리하는 DBA에게 응용 화면 개발을 배정했다.",
+        "일반 사용자도 부여받은 권한 안에서 데이터를 변경할 수 있다.",
+        "응용 프로그래머는 DBMS와 연동하는 프로그램을 작성한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-02",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "트랜잭션의 성질",
+      "prompt": "데이터베이스 트랜잭션이 올바르게 수행된다는 것을 보장하기 위해 지원해야 하는 트랜잭션 성질에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "각 트랜잭션의 모든 연산이 정상적으로 수행 완료되거나, 아니면 어떠한 연산도 수행되지 않은 원래 상태가 되어야 한다.",
+        "트랜잭션이 그 실행을 성공적으로 완료하면 언제나 일관성 있는 데이터베이스 상태로 변환한다.",
+        "트랜잭션이 성공적으로 끝난 뒤에는, 시스템에 오류가 발생하더라도 트랜잭션에 의해 변경된 데이터베이스 내용은 계속 유지되어야 한다.",
+        "트랜잭션이 실행되는 동안의 값은 다른 트랜잭션이 접근할 수 있어야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "데이터베이스 트랜잭션이 올바르게 수행된다는 것을 보장하기 위해 "
+            },
+            {
+              "type": "text",
+              "text": "지원해야 하는 트랜잭션 성질에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "각 트랜잭션의 모든 연산이 정상적으로 수행 완료되거나, 아니면 "
+              },
+              {
+                "type": "text",
+                "text": "어떠한 연산도 수행되지 않은 원래 상태가 되어야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "트랜잭션이 그 실행을 성공적으로 완료하면 언제나 일관성 있는 "
+              },
+              {
+                "type": "text",
+                "text": "데이터베이스 상태로 변환한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "트랜잭션이 성공적으로 끝난 뒤에는, 시스템에 오류가 발생하더라도 "
+              },
+              {
+                "type": "text",
+                "text": "트랜잭션에 의해 변경된 데이터베이스 내용은 계속 유지되어야 "
+              },
+              {
+                "type": "text",
+                "text": "한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "트랜잭션이 실행되는 동안의 값은 다른 트랜잭션이 접근할 수 "
+              },
+              {
+                "type": "text",
+                "text": "있어야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "데이터베이스 트랜잭션이 올바르게 수행된다는 것을 보장하기 위해 지원해야 하는 트랜잭션 성질에 대한 설명으로 옳지 않은 것은?\n①각 트랜잭션의 모든 연산이 정상적으로 수행 완료되거나, 아니면 어떠한 연산도 수행되지 않은 원래 상태가 되어야 한다.\n②트랜잭션이 그 실행을 성공적으로 완료하면 언제나 일관성 있는 데이터베이스 상태로 변환한다.\n③트랜잭션이 성공적으로 끝난 뒤에는, 시스템에 오류가 발생하더라도 트랜잭션에 의해 변경된 데이터베이스 내용은 계속 유지되어야 한다.\n④트랜잭션이 실행되는 동안의 값은 다른 트랜잭션이 접근할 수 있어야 한다.",
+      "answer": 3,
+      "explanation": "격리성은 동시 실행 중인 트랜잭션이 서로의 중간 상태에 부당하게 영향을 받지 않도록 하는 성질이다. 중간값에 대한 접근을 요구한 ④가 틀렸다.",
+      "choiceNotes": [
+        "전부 수행되거나 전혀 반영되지 않는 것은 원자성이다.",
+        "성공 후에도 무결성 조건을 만족하는 것은 일관성이다.",
+        "확정된 변경이 장애 후에도 유지되는 것은 지속성이다.",
+        "다른 트랜잭션에 실행 중의 값을 반드시 노출하라는 성질은 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-03",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "릴레이션과 도메인",
+      "prompt": "관계형 데이터베이스의 릴레이션에 대한 특성으로 옳지 않은 것은?",
+      "options": [
+        "하나의 릴레이션에는 동일한 투플(tuple)이 존재할 수 없다.",
+        "릴레이션의 투플에 저장되는 값의 집합을 도메인(domain)이라 한다.",
+        "하나의 릴레이션에서 투플의 순서는 의미가 없다.",
+        "하나의 릴레이션에는 동일한 이름의 속성(attribute)을 가질 수 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "관계형 데이터베이스의 릴레이션에 대한 특성으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하나의 릴레이션에는 동일한 투플("
+              },
+              {
+                "type": "text",
+                "text": "tuple)"
+              },
+              {
+                "type": "text",
+                "text": "이 존재할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "릴레이션의 투플에 저장되는 값의 집합을 도메인("
+              },
+              {
+                "type": "text",
+                "text": "domain)"
+              },
+              {
+                "type": "text",
+                "text": "이라 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하나의 릴레이션에서 투플의 순서는 의미가 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하나의 릴레이션에는 동일한 이름의 속성("
+              },
+              {
+                "type": "text",
+                "text": "attribute)"
+              },
+              {
+                "type": "text",
+                "text": "을 가질 수 "
+              },
+              {
+                "type": "text",
+                "text": "없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "관계형 데이터베이스의 릴레이션에 대한 특성으로 옳지 않은 것은?\n①하나의 릴레이션에는 동일한 투플(tuple)이 존재할 수 없다.\n②릴레이션의 투플에 저장되는 값의 집합을 도메인(domain)이라 한다.\n③하나의 릴레이션에서 투플의 순서는 의미가 없다.\n④하나의 릴레이션에는 동일한 이름의 속성(attribute)을 가질 수 없다.",
+      "answer": 1,
+      "explanation": "도메인은 한 속성에 허용되는 값들의 집합이다. 한 투플에 들어간 여러 속성의 실제 값들을 모아 정의하지 않는다.",
+      "choiceNotes": [
+        "관계 모델의 릴레이션은 집합이므로 동일 투플은 중복되지 않는다.",
+        "가령 성적의 도메인은 허용된 성적들의 집합이며 한 학생의 전체 정보와 다르다.",
+        "집합의 원소인 투플의 순서는 의미가 없다.",
+        "같은 릴레이션 안의 속성명은 서로 구별되어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-04",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "데이터 정의어",
+      "prompt": "데이터베이스 및 DBMS에 대한 설명으로 옳은 것은?",
+      "options": [
+        "개념적 데이터 모델(conceptual data model)은 데이터가 컴퓨터의 저장 장치에 어떻게 저장되는가에 대한 세부 사항을 명시하는 개념을 제공한다.",
+        "데이터 정의어(DDL)를 이용하면 개념 스키마를 정의할 수 있다.",
+        "데이터 조작어(DML)는 무결성 제약 조건을 정의하는 명령어를 포함한다.",
+        "DBMS는 데이터베이스 관리자나 일반 사용자가 아닌 응용 프로그래머를 위한 모듈은 제공하지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "데이터베이스 및 "
+            },
+            {
+              "type": "text",
+              "text": "DBMS"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "개념적 데이터 모델("
+              },
+              {
+                "type": "text",
+                "text": "conceptual data model)"
+              },
+              {
+                "type": "text",
+                "text": "은 데이터가 컴퓨터의 "
+              },
+              {
+                "type": "text",
+                "text": "저장 장치에 어떻게 저장되는가에 대한 세부 사항을 명시하는 "
+              },
+              {
+                "type": "text",
+                "text": "개념을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "데이터 정의어("
+              },
+              {
+                "type": "text",
+                "text": "DDL)"
+              },
+              {
+                "type": "text",
+                "text": "를 이용하면 개념 스키마를 정의할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "데이터 조작어("
+              },
+              {
+                "type": "text",
+                "text": "DML)"
+              },
+              {
+                "type": "text",
+                "text": "는 무결성 제약 조건을 정의하는 명령어를 "
+              },
+              {
+                "type": "text",
+                "text": "포함한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DBMS"
+              },
+              {
+                "type": "text",
+                "text": "는 데이터베이스 관리자나 일반 사용자가 아닌 응용 "
+              },
+              {
+                "type": "text",
+                "text": "프로그래머를 위한 모듈은 제공하지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "데이터베이스 및 DBMS에 대한 설명으로 옳은 것은?\n①개념적 데이터 모델(conceptual data model)은 데이터가 컴퓨터의 저장 장치에 어떻게 저장되는가에 대한 세부 사항을 명시하는 개념을 제공한다.\n②데이터 정의어(DDL)를 이용하면 개념 스키마를 정의할 수 있다.\n③데이터 조작어(DML)는 무결성 제약 조건을 정의하는 명령어를 포함한다.\n④DBMS는 데이터베이스 관리자나 일반 사용자가 아닌 응용 프로그래머를 위한 모듈은 제공하지 않는다.",
+      "answer": 1,
+      "explanation": "개념 스키마는 데이터베이스 전체의 논리 구조를 나타낸다. 테이블과 제약 조건 등 이 구조를 정의하는 언어가 DDL이다.",
+      "choiceNotes": [
+        "저장장치 배치의 구체적 내용은 물리적 모델에서 다룬다.",
+        "DDL은 개념 스키마를 정의하는 데 쓰인다.",
+        "무결성 제약을 선언하는 일은 DDL에 속한다.",
+        "DBMS는 응용 프로그램이 데이터를 다룰 수 있는 인터페이스도 제공한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-05",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "뷰",
+      "prompt": "뷰에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "뷰를 생성하는 질의가 수행되면 결과 데이터가 물리적 저장 장치에 저장된다.",
+        "하나의 테이블로 여러 개의 상이한 뷰를 정의할 수 있다.",
+        "뷰는 데이터의 접근을 제어함으로써 보안을 제공할 수 있다.",
+        "DROP 문을 이용해 뷰를 삭제할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "뷰에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "뷰를 생성하는 질의가 수행되면 결과 데이터가 물리적 저장 "
+              },
+              {
+                "type": "text",
+                "text": "장치에 저장된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하나의 테이블로 여러 개의 상이한 뷰를 정의할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "뷰는 데이터의 접근을 제어함으로써 보안을 제공할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DROP "
+              },
+              {
+                "type": "text",
+                "text": "문을 이용해 뷰를 삭제할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "뷰에 대한 설명으로 옳지 않은 것은?\n①뷰를 생성하는 질의가 수행되면 결과 데이터가 물리적 저장 장치에 저장된다.\n②하나의 테이블로 여러 개의 상이한 뷰를 정의할 수 있다.\n③뷰는 데이터의 접근을 제어함으로써 보안을 제공할 수 있다.\n④DROP 문을 이용해 뷰를 삭제할 수 있다.",
+      "answer": 0,
+      "explanation": "일반 뷰는 질의 정의를 저장한다. 결과 자체를 저장해 두는 구체화 뷰의 특성을 일반 뷰에 적용한 ①이 틀렸다.",
+      "choiceNotes": [
+        "일반 뷰 생성만으로 결과 행들이 별도로 영구 저장되지는 않는다.",
+        "선택하는 열과 행을 달리해 같은 테이블에 여러 뷰를 만들 수 있다.",
+        "필요한 행과 열만 보이게 제한할 수 있다.",
+        "DROP VIEW로 뷰 정의를 제거한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-06",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "연관 규칙",
+      "prompt": "다음은 각 트랜잭션에서 구매된 물건들을 나타내는 장바구니 분석(market basket analysis) 데이터이다. 연관 규칙 기법으로 이 데이터를 분석할 때 옳지 않은 것은?\nTransaction ID Items\n1 a, b, c\n2 a, c\n3 a, b, c, d\n4 c, d\n5 a, b, d",
+      "options": [
+        "연관 규칙 {a, c} ⇒ {b}의 지지도(support)는 40 %이다.",
+        "연관 규칙 {c} ⇒ {d}의 지지도(support)는 50 %이다.",
+        "연관 규칙 {c} ⇒ {a, b}의 신뢰도(confidence)는 50 %이다.",
+        "연관 규칙 {a} ⇒ {b}의 신뢰도(confidence)는 75 %이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 각 트랜잭션에서 구매된 물건들을 나타내는 장바구니 분석"
+            },
+            {
+              "type": "text",
+              "text": "(market basket analysis) "
+            },
+            {
+              "type": "text",
+              "text": "데이터이다. 연관 규칙 기법으로 이 "
+            },
+            {
+              "type": "text",
+              "text": "데이터를 분석할 때 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "장바구니",
+              "rows": [
+                [
+                  "Transaction ID",
+                  "Items"
+                ],
+                [
+                  "1",
+                  "a, b, c"
+                ],
+                [
+                  "2",
+                  "a, c"
+                ],
+                [
+                  "3",
+                  "a, b, c, d"
+                ],
+                [
+                  "4",
+                  "c, d"
+                ],
+                [
+                  "5",
+                  "a, b, d"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연관 규칙 "
+              },
+              {
+                "type": "text",
+                "text": "{a, c}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⇒"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "{b}"
+              },
+              {
+                "type": "text",
+                "text": "의 지지도("
+              },
+              {
+                "type": "text",
+                "text": "support)"
+              },
+              {
+                "type": "text",
+                "text": "는 40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "%이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연관 규칙 "
+              },
+              {
+                "type": "text",
+                "text": "{c}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⇒"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "{d}"
+              },
+              {
+                "type": "text",
+                "text": "의 지지도("
+              },
+              {
+                "type": "text",
+                "text": "support)"
+              },
+              {
+                "type": "text",
+                "text": "는 50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "%이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연관 규칙 "
+              },
+              {
+                "type": "text",
+                "text": "{c}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⇒"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "{a, b}"
+              },
+              {
+                "type": "text",
+                "text": "의 신뢰도("
+              },
+              {
+                "type": "text",
+                "text": "confidence)"
+              },
+              {
+                "type": "text",
+                "text": "는 50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "%이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연관 규칙 "
+              },
+              {
+                "type": "text",
+                "text": "{a}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "⇒"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "{b}"
+              },
+              {
+                "type": "text",
+                "text": "의 신뢰도("
+              },
+              {
+                "type": "text",
+                "text": "confidence)"
+              },
+              {
+                "type": "text",
+                "text": "는 75"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "%이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 각 트랜잭션에서 구매된 물건들을 나타내는 장바구니 분석(market basket analysis) 데이터이다. 연관 규칙 기법으로 이 데이터를 분석할 때 옳지 않은 것은?\nTransaction ID Items\n1 a, b, c\n2 a, c\n3 a, b, c, d\n4 c, d\n5 a, b, d\n①연관 규칙 {a, c} ⇒ {b}의 지지도(support)는 40 %이다.\n②연관 규칙 {c} ⇒ {d}의 지지도(support)는 50 %이다.\n③연관 규칙 {c} ⇒ {a, b}의 신뢰도(confidence)는 50 %이다.\n④연관 규칙 {a} ⇒ {b}의 신뢰도(confidence)는 75 %이다.",
+      "answer": 1,
+      "explanation": "지지도는 두 항목 집합이 모두 나타난 거래 수를 전체 거래 수로 나눈다. c와 d는 3번과 4번 거래에 함께 있으므로 지지도는 2/5이다.",
+      "choiceNotes": [
+        "a, b, c가 함께 있는 거래는 1번과 3번으로 40%다.",
+        "50%는 c를 포함한 네 거래만 분모로 삼은 신뢰도다. 지지도는 40%다.",
+        "c가 있는 네 거래 중 두 거래가 a와 b를 모두 포함한다.",
+        "a가 있는 네 거래 중 1·3·5번에 b도 있어 75%다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-07",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "사상 원소 수",
+      "prompt": "개체－관계 모델(E-R Model)을 통해 학생들의 수강 신청 관리시스템 데이터베이스를 설계하고자 한다. 사상 원소 수(mapping cardinality)를 포함한 개체－관계 다이어그램(E-R Diagram)으로 표현할 때, 다음 <요구사항>에 부합하지 않는 다이어그램은? (단, 참여 제약 조건(participation constraint)은 고려하지 않는다)\n<요구사항> ○  대학에는 여러 개의 학과가 있고 각 학과에는 여러 명의 학생이 소속되어 있다. 또한 각 학생은 필요에 따라 복수전공 등으로 여러 학과에 소속될 수 있다. ○  학생은 한 학기에 여러 개의 교과목을 수강하며, 교과목이 운영되려면 반드시 여러 명의 학생이 수강해야 한다. ○  학과에는 여러 명의 교수가 있으며, 각 교수는 단일 학과에 소속된다. ○  교수는 한 학기에 여러 교과목을 강의할 수 있고, 각 교과목은 한 명의 교수가 강의한다.",
+      "options": [
+        "① 학생 N 소속 M 학과",
+        "② 학생 N 수강 M 교과목",
+        "③ 교수 1 소속 N 학과",
+        "④ 교수 1 강의 N 교과목"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "개체"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "관계 모델("
+            },
+            {
+              "type": "text",
+              "text": "E-R Model)"
+            },
+            {
+              "type": "text",
+              "text": "을 통해 학생들의 수강 신청 관리시스템 "
+            },
+            {
+              "type": "text",
+              "text": "데이터베이스를 설계하고자 한다. 사상 원소 수("
+            },
+            {
+              "type": "text",
+              "text": "mapping cardinality)"
+            },
+            {
+              "type": "text",
+              "text": "를 "
+            },
+            {
+              "type": "text",
+              "text": "포함한 개체"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "관계 다이어그램("
+            },
+            {
+              "type": "text",
+              "text": "E-R Diagram)"
+            },
+            {
+              "type": "text",
+              "text": "으로 표현할 때, 다음 "
+            },
+            {
+              "type": "text",
+              "text": "<요구사항>에 부합하지 않는 다이어그램은? (단, 참여 제약 조건"
+            },
+            {
+              "type": "text",
+              "text": "(participation constraint)"
+            },
+            {
+              "type": "text",
+              "text": "은 고려하지 않는다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "<요구사항>"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "대학에는 여러 개의 학과가 있고 각 학과에는 여러 명의 "
+            },
+            {
+              "type": "text",
+              "text": "학생이 소속되어 있다. 또한 각 학생은 필요에 따라 복수전공 "
+            },
+            {
+              "type": "text",
+              "text": "등으로 여러 학과에 소속될 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "학생은 한 학기에 여러 개의 교과목을 수강하며,"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "교과목이 "
+            },
+            {
+              "type": "text",
+              "text": "운영되려면 반드시 여러 명의 학생이 수강해야 한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "학과에는 여러 명의 교수가 있으며, 각 교수는 단일 학과에 "
+            },
+            {
+              "type": "text",
+              "text": "소속된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "교수는 한 학기에 여러 교과목을 강의할 수 있고, 각 교과목은 "
+            },
+            {
+              "type": "text",
+              "text": "한 명의 교수가 강의한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/database/a64c3d7c7a38399a4f1951a64206582ff15adf811c0f88dedde8ea9f8a0c7867.webp",
+                "alt": "① 학생 N 소속 M 학과"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/database/f531af49067e2d33202f26af119ed7283caa21baaad8b47a31529b9467913d8a.webp",
+                "alt": "② 학생 N 수강 M 교과목"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/database/64c21dbf068d22ae858f51fdb0bd77cfc7e78aef34e987137ecbec2cfca39233.webp",
+                "alt": "③ 교수 1 소속 N 학과"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2024/database/501511aa5c5f6706a310f0b3965d52a1031ab62d288a9b27553417c85b5ef9e2.webp",
+                "alt": "④ 교수 1 강의 N 교과목"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/database/a64c3d7c7a38399a4f1951a64206582ff15adf811c0f88dedde8ea9f8a0c7867.webp",
+          "alt": "① 학생 N 소속 M 학과",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/database/f531af49067e2d33202f26af119ed7283caa21baaad8b47a31529b9467913d8a.webp",
+          "alt": "② 학생 N 수강 M 교과목",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/database/64c21dbf068d22ae858f51fdb0bd77cfc7e78aef34e987137ecbec2cfca39233.webp",
+          "alt": "③ 교수 1 소속 N 학과",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2024/database/501511aa5c5f6706a310f0b3965d52a1031ab62d288a9b27553417c85b5ef9e2.webp",
+          "alt": "④ 교수 1 강의 N 교과목",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "개체－관계 모델(E-R Model)을 통해 학생들의 수강 신청 관리시스템 데이터베이스를 설계하고자 한다. 사상 원소 수(mapping cardinality)를 포함한 개체－관계 다이어그램(E-R Diagram)으로 표현할 때, 다음 <요구사항>에 부합하지 않는 다이어그램은? (단, 참여 제약 조건(participation constraint)은 고려하지 않는다)\n<요구사항> ○  대학에는 여러 개의 학과가 있고 각 학과에는 여러 명의 학생이 소속되어 있다. 또한 각 학생은 필요에 따라 복수전공 등으로 여러 학과에 소속될 수 있다. ○  학생은 한 학기에 여러 개의 교과목을 수강하며, 교과목이 운영되려면 반드시 여러 명의 학생이 수강해야 한다. ○  학과에는 여러 명의 교수가 있으며, 각 교수는 단일 학과에 소속된다. ○  교수는 한 학기에 여러 교과목을 강의할 수 있고, 각 교과목은 한 명의 교수가 강의한다.\n①① 학생 N 소속 M 학과\n②② 학생 N 수강 M 교과목\n③③ 교수 1 소속 N 학과\n④④ 교수 1 강의 N 교과목",
+      "answer": 2,
+      "explanation": "각 교수는 한 학과에만 속하고 한 학과에는 여러 교수가 있다. 교수 쪽이 N, 학과 쪽이 1이어야 하므로 ③에서 양쪽 숫자가 뒤바뀌었다.",
+      "choiceNotes": [
+        "복수전공이 가능하고 학과마다 여러 학생이 있어 다대다다.",
+        "학생은 여러 과목을 듣고 과목별 수강생도 여러 명이다.",
+        "그림은 한 교수가 여러 학과에 속할 수 있는 방향으로 그려졌다.",
+        "교수 한 명이 여러 과목을 맡고 과목마다 담당 교수는 한 명이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-08",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "다대다 관계의 변환",
+      "prompt": "다음 개체－관계 다이어그램(E-R Diagram)을 관계형 데이터베이스의 스키마(schema)로 적절하게 나타낸 것은? (단, 밑줄이 표시된 속성은 키(key) 속성을 뜻한다)\n직원과 프로젝트의 다대다 참여 관계와 근무 시간",
+      "options": [
+        "EMPLOYEE_WORKS_ON_PROJECT(ID, Name, Hours, Number, Location)",
+        "EMPLOYEE(ID, Name, Hours) PROJECT(Number, Location, Hours)",
+        "EMPLOYEE(ID, Name) WORKS_ON(Hours) PROJECT(Number, Location)",
+        "EMPLOYEE(ID, Name) WORKS_ON(ID, Number, Hours) PROJECT(Number, Location)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 개체"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "관계 다이어그램("
+            },
+            {
+              "type": "text",
+              "text": "E-R Diagram)"
+            },
+            {
+              "type": "text",
+              "text": "을 관계형 데이터베이스의 "
+            },
+            {
+              "type": "text",
+              "text": "스키마("
+            },
+            {
+              "type": "text",
+              "text": "schema)"
+            },
+            {
+              "type": "text",
+              "text": "로 적절하게 나타낸 것은? (단, 밑줄이 표시된 속성은 "
+            },
+            {
+              "type": "text",
+              "text": "키("
+            },
+            {
+              "type": "text",
+              "text": "key) "
+            },
+            {
+              "type": "text",
+              "text": "속성을 뜻한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/database/bf64bb90187e24ad57c72d6f291dbb974896b46c4f9353d4b275375000d970b4.webp",
+              "alt": "직원과 프로젝트의 다대다 참여 관계와 근무 시간"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "EMPLOYEE_WORKS_ON_PROJECT("
+              },
+              {
+                "type": "text",
+                "text": "ID",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Name, Hours, "
+              },
+              {
+                "type": "text",
+                "text": "Number",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Location)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "EMPLOYEE("
+              },
+              {
+                "type": "text",
+                "text": "ID",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Name, Hours)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "PROJECT("
+              },
+              {
+                "type": "text",
+                "text": "Number",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Location, Hours)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "EMPLOYEE("
+              },
+              {
+                "type": "text",
+                "text": "ID",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Name)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "WORKS_ON(Hours)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "PROJECT("
+              },
+              {
+                "type": "text",
+                "text": "Number",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Location)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "EMPLOYEE("
+              },
+              {
+                "type": "text",
+                "text": "ID",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Name)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "WORKS_ON("
+              },
+              {
+                "type": "text",
+                "text": "ID",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Number",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Hours)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "PROJECT("
+              },
+              {
+                "type": "text",
+                "text": "Number",
+                "underline": true
+              },
+              {
+                "type": "text",
+                "text": ", Location)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/database/bf64bb90187e24ad57c72d6f291dbb974896b46c4f9353d4b275375000d970b4.webp",
+          "alt": "직원과 프로젝트의 다대다 참여 관계와 근무 시간",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 개체－관계 다이어그램(E-R Diagram)을 관계형 데이터베이스의 스키마(schema)로 적절하게 나타낸 것은? (단, 밑줄이 표시된 속성은 키(key) 속성을 뜻한다)\n직원과 프로젝트의 다대다 참여 관계와 근무 시간\n①EMPLOYEE_WORKS_ON_PROJECT(ID, Name, Hours, Number, Location)\n②EMPLOYEE(ID, Name, Hours) PROJECT(Number, Location, Hours)\n③EMPLOYEE(ID, Name) WORKS_ON(Hours) PROJECT(Number, Location)\n④EMPLOYEE(ID, Name) WORKS_ON(ID, Number, Hours) PROJECT(Number, Location)",
+      "answer": 3,
+      "explanation": "직원과 프로젝트를 각각 릴레이션으로 만들고 참여 관계를 별도 릴레이션으로 만든다. 참여한 시간은 직원 ID와 프로젝트 Number의 조합에 따라 달라진다.",
+      "choiceNotes": [
+        "한 릴레이션에 모두 넣으면 같은 직원과 프로젝트의 정보가 반복된다.",
+        "Hours를 양쪽 개체에 넣어서는 참여 조합별 시간을 구별하기 어렵다.",
+        "WORKS_ON에 양쪽 키가 없어 어느 참여의 시간인지 알 수 없다.",
+        "연결 릴레이션이 두 키와 관계 속성 Hours를 함께 갖는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-09",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "비트맵 인덱스",
+      "prompt": "다음 ‘학생성적’ 릴레이션과 각 투플의 레코드 번호를 참고하여 ‘성적’ 속성에 대한 비트맵 인덱스를 적절히 표현한 것은?\n레코드번호 학생ID 성별 성적\n0 88 남성 A\n1 13 여성 D\n2 87 여성 A\n3 53 남성 C\n4 75 남성 B",
+      "options": [
+        "A 10100\nB 00001\nC 00010\nD 01000",
+        "A 00110\nB 00001\nC 00100\nD 01000",
+        "A 00010\nB 00100\nC 00011\nD 00001",
+        "A 01111\nB 11110\nC 11101\nD 10111"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "학생성적"
+            },
+            {
+              "type": "text",
+              "text": "’ "
+            },
+            {
+              "type": "text",
+              "text": "릴레이션과 각 투플의 레코드 번호를 참고하여 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "성적"
+            },
+            {
+              "type": "text",
+              "text": "’ "
+            },
+            {
+              "type": "text",
+              "text": "속성에 대한 비트맵 인덱스를 적절히 표현한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "학생성적",
+              "rows": [
+                [
+                  "레코드번호",
+                  "학생ID",
+                  "성별",
+                  "성적"
+                ],
+                [
+                  "0",
+                  "88",
+                  "남성",
+                  "A"
+                ],
+                [
+                  "1",
+                  "13",
+                  "여성",
+                  "D"
+                ],
+                [
+                  "2",
+                  "87",
+                  "여성",
+                  "A"
+                ],
+                [
+                  "3",
+                  "53",
+                  "남성",
+                  "C"
+                ],
+                [
+                  "4",
+                  "75",
+                  "남성",
+                  "B"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "table",
+                "caption": "비트맵",
+                "rows": [
+                  [
+                    "A",
+                    "10100"
+                  ],
+                  [
+                    "B",
+                    "00001"
+                  ],
+                  [
+                    "C",
+                    "00010"
+                  ],
+                  [
+                    "D",
+                    "01000"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "비트맵",
+                "rows": [
+                  [
+                    "A",
+                    "00110"
+                  ],
+                  [
+                    "B",
+                    "00001"
+                  ],
+                  [
+                    "C",
+                    "00100"
+                  ],
+                  [
+                    "D",
+                    "01000"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "비트맵",
+                "rows": [
+                  [
+                    "A",
+                    "00010"
+                  ],
+                  [
+                    "B",
+                    "00100"
+                  ],
+                  [
+                    "C",
+                    "00011"
+                  ],
+                  [
+                    "D",
+                    "00001"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "비트맵",
+                "rows": [
+                  [
+                    "A",
+                    "01111"
+                  ],
+                  [
+                    "B",
+                    "11110"
+                  ],
+                  [
+                    "C",
+                    "11101"
+                  ],
+                  [
+                    "D",
+                    "10111"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 ‘학생성적’ 릴레이션과 각 투플의 레코드 번호를 참고하여 ‘성적’ 속성에 대한 비트맵 인덱스를 적절히 표현한 것은?\n레코드번호 학생ID 성별 성적\n0 88 남성 A\n1 13 여성 D\n2 87 여성 A\n3 53 남성 C\n4 75 남성 B\n①A 10100\nB 00001\nC 00010\nD 01000\n②A 00110\nB 00001\nC 00100\nD 01000\n③A 00010\nB 00100\nC 00011\nD 00001\n④A 01111\nB 11110\nC 11101\nD 10111",
+      "answer": 0,
+      "explanation": "레코드 0부터 차례로 읽은 성적은 A, D, A, C, B다. 각 성적과 일치하는 위치에만 1을 쓰면 A는 10100이 된다.",
+      "choiceNotes": [
+        "B는 끝, C는 네 번째, D는 두 번째 비트만 1이므로 모두 맞는다.",
+        "A의 첫 비트가 0이라서 레코드 0을 반영하지 못한다.",
+        "B가 있는 레코드는 4번인데 세 번째 비트가 1이다.",
+        "A의 두 번째 비트는 D가 있는 자리이므로 0이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-10",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "함수 종속",
+      "prompt": "다음 릴레이션에서 속성(A, B, C)들의 함수 종속을 화살표(→)로 표현할 때 옳지 않은 것은? (단, 아래 투플을 기준으로 판단하며, 새로운 투플은 추가되지 않는다고 가정한다)\nA B C\nc d i\nf j g\nh j g\nf c b",
+      "options": [
+        "A → B는 성립하지 않는다.",
+        "B → C는 성립한다.",
+        "(A, B) → C는 성립한다.",
+        "(B, C) → A는 성립한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 릴레이션에서 속성("
+            },
+            {
+              "type": "text",
+              "text": "A, B, C)"
+            },
+            {
+              "type": "text",
+              "text": "들의 함수 종속을 화살표("
+            },
+            {
+              "type": "text",
+              "text": "→)"
+            },
+            {
+              "type": "text",
+              "text": "로 "
+            },
+            {
+              "type": "text",
+              "text": "표현할 때 옳지 않은 것은? (단, 아래 투플을 기준으로 판단하며, "
+            },
+            {
+              "type": "text",
+              "text": "새로운 투플은 추가되지 않는다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "함수 종속",
+              "rows": [
+                [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                [
+                  "c",
+                  "d",
+                  "i"
+                ],
+                [
+                  "f",
+                  "j",
+                  "g"
+                ],
+                [
+                  "h",
+                  "j",
+                  "g"
+                ],
+                [
+                  "f",
+                  "c",
+                  "b"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A "
+              },
+              {
+                "type": "text",
+                "text": "→ "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": "는 성립하지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "B "
+              },
+              {
+                "type": "text",
+                "text": "→ "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "는 성립한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(A, B) "
+              },
+              {
+                "type": "text",
+                "text": "→ "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "는 성립한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(B, C) "
+              },
+              {
+                "type": "text",
+                "text": "→ "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "는 성립한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 릴레이션에서 속성(A, B, C)들의 함수 종속을 화살표(→)로 표현할 때 옳지 않은 것은? (단, 아래 투플을 기준으로 판단하며, 새로운 투플은 추가되지 않는다고 가정한다)\nA B C\nc d i\nf j g\nh j g\nf c b\n①A → B는 성립하지 않는다.\n②B → C는 성립한다.\n③(A, B) → C는 성립한다.\n④(B, C) → A는 성립한다.",
+      "answer": 3,
+      "explanation": "결정자의 값이 같으면 종속 속성의 값도 같아야 한다. B와 C가 각각 j와 g인 두 행의 A가 f와 h로 달라 (B, C) → A가 깨진다.",
+      "choiceNotes": [
+        "A가 f일 때 B가 j와 c로 나뉘므로 불성립이라는 설명이 맞다.",
+        "두 번 나타난 B 값 j에 대응하는 C가 모두 g다.",
+        "네 행의 (A, B) 조합이 모두 달라 C를 결정한다.",
+        "같은 (j, g)가 서로 다른 A 값에 대응한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-11",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "검사점 회복",
+      "prompt": "어떤 시스템에서 다음 그림과 같이 7개의 트랜잭션 T0 ～ T6이 수행 완료되었거나 수행 중이다. 시간 tc 시점에서 검사점(checkpoint)이 실행되었고, 시간 tf 시점에서 시스템 장애(failure)가 발생하여 정지되었다고 가정한다. 이때 재실행(redo)해야 하는 트랜잭션만을 모두 고르면?\n검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간",
+      "options": [
+        "T3, T4",
+        "T5, T6",
+        "T0, T1, T2",
+        "T3, T4, T5, T6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어떤 시스템에서 다음 그림과 같이 7개의 트랜잭션 "
+            },
+            {
+              "type": "text",
+              "text": "T"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "～"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "T"
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "이"
+            },
+            {
+              "type": "text",
+              "text": " 수행 "
+            },
+            {
+              "type": "text",
+              "text": "완료되었거나 수행 중이다. 시간 "
+            },
+            {
+              "type": "text",
+              "text": "t"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " 시점에서 검사점("
+            },
+            {
+              "type": "text",
+              "text": "checkpoint)"
+            },
+            {
+              "type": "text",
+              "text": "이 "
+            },
+            {
+              "type": "text",
+              "text": "실행되었고, 시간 "
+            },
+            {
+              "type": "text",
+              "text": "t"
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " 시점에서 시스템 장애("
+            },
+            {
+              "type": "text",
+              "text": "failure)"
+            },
+            {
+              "type": "text",
+              "text": "가 발생하여 정지"
+            },
+            {
+              "type": "text",
+              "text": "되었다고 가정한다. 이때 재실행("
+            },
+            {
+              "type": "text",
+              "text": "redo)"
+            },
+            {
+              "type": "text",
+              "text": "해야 하는 트랜잭션만을 모두 "
+            },
+            {
+              "type": "text",
+              "text": "고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/database/81a4855cd6f165bf433265af84e4a66c407ba8d9f6d9f6ddbc4c7bbacabf34f3.webp",
+              "alt": "검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "6",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "sub": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "sub": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", T"
+              },
+              {
+                "type": "text",
+                "text": "6",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " ",
+                "sub": true
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/database/81a4855cd6f165bf433265af84e4a66c407ba8d9f6d9f6ddbc4c7bbacabf34f3.webp",
+          "alt": "검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "어떤 시스템에서 다음 그림과 같이 7개의 트랜잭션 T0 ～ T6이 수행 완료되었거나 수행 중이다. 시간 tc 시점에서 검사점(checkpoint)이 실행되었고, 시간 tf 시점에서 시스템 장애(failure)가 발생하여 정지되었다고 가정한다. 이때 재실행(redo)해야 하는 트랜잭션만을 모두 고르면?\n검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간\n①T3, T4\n②T5, T6\n③T0, T1, T2\n④T3, T4, T5, T6",
+      "answer": 0,
+      "explanation": "문제의 검사점 방식에서는 검사점 이후 장애 전에 완료된 트랜잭션을 재실행한다. 시작 시점이 달라도 T3과 T4의 완료 지점이 이 구간 안에 있다.",
+      "choiceNotes": [
+        "T3은 검사점을 지나 완료되었고 T4도 장애 전에 완료되었다.",
+        "T5와 T6은 장애 시점에 아직 완료되지 않았다.",
+        "T0, T1, T2는 검사점 전에 완료된 집합이다.",
+        "완료되지 않은 T5와 T6까지 포함해 범위가 넓다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-12",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "관계대수와 SQL",
+      "prompt": "다음 두 릴레이션 ‘Emp’와 ‘Dep’에서 id(사번)와 d_code(부서코드)는 각 릴레이션의 기본키이다. 두 릴레이션에 대하여 다음 <관계대수>의 연산 결과와 동일한 결과를 나타내는 SQL문으로 옳은 것은? (단, 아래 릴레이션을 기준으로 판단하며, 새로운 투플은 추가되지 않는다고 가정한다)\nid name d_code\n10 홍길동 b\n20 이순신 c\n30 김유신 a\nd_code d_name\na 전산부\nb 인사부\nc 총무부\n<관계대수> Temp1 ← σEmp.d_code=Dep.d_code(Emp × σd_name=‘전산부’(Dep)) Temp2 ← ρE(id, name, code, d_code, d_name)(Temp1) πd_code(Temp2)",
+      "options": [
+        "SELECT d_code FROM Emp, Dep WHERE d_name ＝ ‘전산부’;",
+        "SELECT d.d_code AS d_code FROM Emp AS e, Dep AS d WHERE d_code ＝ d_code HAVING d_name ＝ ‘전산부’;",
+        "SELECT d_code FROM Emp AS e, Dep AS d WHERE e.d_code ＝ d.d_code and e.d_name ＝ ‘전산부’;",
+        "SELECT d.d_code AS d_code FROM Emp AS e INNER JOIN Dep AS d ON e.d_code ＝ d.d_code WHERE d_name ＝ ‘전산부’;"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 두 릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "Emp"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "Dep"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "text",
+              "text": "id("
+            },
+            {
+              "type": "text",
+              "text": "사번)와 "
+            },
+            {
+              "type": "text",
+              "text": "d_code("
+            },
+            {
+              "type": "text",
+              "text": "부서코드)는 "
+            },
+            {
+              "type": "text",
+              "text": "각 릴레이션의 기본키이다. 두 릴레이션에 대하여 다음 <관계대수>의 "
+            },
+            {
+              "type": "text",
+              "text": "연산 결과와 동일한 결과를 나타내는 "
+            },
+            {
+              "type": "text",
+              "text": "SQL"
+            },
+            {
+              "type": "text",
+              "text": "문으로 옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "아래 릴레이션을 기준으로 판단하며, 새로운 투플은 추가되지 않는다고 "
+            },
+            {
+              "type": "text",
+              "text": "가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "Emp",
+              "rows": [
+                [
+                  "id",
+                  "name",
+                  "d_code"
+                ],
+                [
+                  "10",
+                  "홍길동",
+                  "b"
+                ],
+                [
+                  "20",
+                  "이순신",
+                  "c"
+                ],
+                [
+                  "30",
+                  "김유신",
+                  "a"
+                ]
+              ],
+              "underlinedColumns": [
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "Dep",
+              "rows": [
+                [
+                  "d_code",
+                  "d_name"
+                ],
+                [
+                  "a",
+                  "전산부"
+                ],
+                [
+                  "b",
+                  "인사부"
+                ],
+                [
+                  "c",
+                  "총무부"
+                ]
+              ],
+              "underlinedColumns": [
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "<관계대수>"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "Temp1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "←"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "σ"
+            },
+            {
+              "type": "text",
+              "text": "Emp.d_code=Dep.d_code",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(Emp"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "×"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "σ"
+            },
+            {
+              "type": "text",
+              "text": "d_name=",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "‘",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "전산부",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "’",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(Dep))"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "Temp2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "←"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ρ"
+            },
+            {
+              "type": "text",
+              "text": "E(id, name, code, d_code, d_name)",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(Temp1)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "π"
+            },
+            {
+              "type": "text",
+              "text": "d_code",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(Temp2)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SELECT d_code FROM Emp, Dep"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "WHERE d_name"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "전산부"
+              },
+              {
+                "type": "text",
+                "text": "’; "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SELECT d.d_code AS d_code FROM Emp AS e, Dep AS d"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "WHERE d_code"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "d_code HAVING d_name"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "전산부"
+              },
+              {
+                "type": "text",
+                "text": "’;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SELECT d_code FROM Emp AS e, Dep AS d"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "WHERE e.d_code"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "d.d_code and e.d_name"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "전산부"
+              },
+              {
+                "type": "text",
+                "text": "’;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SELECT d.d_code AS d_code"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "FROM Emp AS e INNER JOIN Dep AS d"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "ON e.d_code"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "d.d_code WHERE d_name"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "전산부"
+              },
+              {
+                "type": "text",
+                "text": "’;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 두 릴레이션 ‘Emp’와 ‘Dep’에서 id(사번)와 d_code(부서코드)는 각 릴레이션의 기본키이다. 두 릴레이션에 대하여 다음 <관계대수>의 연산 결과와 동일한 결과를 나타내는 SQL문으로 옳은 것은? (단, 아래 릴레이션을 기준으로 판단하며, 새로운 투플은 추가되지 않는다고 가정한다)\nid name d_code\n10 홍길동 b\n20 이순신 c\n30 김유신 a\nd_code d_name\na 전산부\nb 인사부\nc 총무부\n<관계대수> Temp1 ← σEmp.d_code=Dep.d_code(Emp × σd_name=‘전산부’(Dep)) Temp2 ← ρE(id, name, code, d_code, d_name)(Temp1) πd_code(Temp2)\n①SELECT d_code FROM Emp, Dep WHERE d_name ＝ ‘전산부’;\n②SELECT d.d_code AS d_code FROM Emp AS e, Dep AS d WHERE d_code ＝ d_code HAVING d_name ＝ ‘전산부’;\n③SELECT d_code FROM Emp AS e, Dep AS d WHERE e.d_code ＝ d.d_code and e.d_name ＝ ‘전산부’;\n④SELECT d.d_code AS d_code FROM Emp AS e INNER JOIN Dep AS d ON e.d_code ＝ d.d_code WHERE d_name ＝ ‘전산부’;",
+      "answer": 3,
+      "explanation": "전산부 행을 골라 사원과 부서코드로 연결하고 부서 쪽 코드를 투영한다. Dep의 전산부 코드는 a이고 Emp에서 사번 30과 연결된다.",
+      "choiceNotes": [
+        "조인 조건이 없고 양쪽에 있는 d_code의 출처도 모호하다.",
+        "동일 이름의 열을 한정하지 않아 두 테이블의 코드를 비교할 수 없다.",
+        "부서명 d_name은 e가 가리키는 Emp에 없다.",
+        "두 코드의 일치 조건과 전산부 조건을 적용한 후 d.d_code를 선택한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-13",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "그룹별 집계",
+      "prompt": "다음 릴레이션 ‘프로젝트’에 대하여 아래와 같은 SQL문을 수행한 결과는?\n관리번호 관리자사번 연구비\n1 1 500\n2 1 2200\n3 2 900\n4 3 400\n5 4 1500\n6 1 1700\n7 2 3000\n8 3 1700\n9 2 550\n10 3 2000\nSELECT 관리자사번, SUM(연구비) AS 연구비총액 FROM 프로젝트  WHERE 연구비 > 1000 GROUP BY 관리자사번 HAVING COUNT(*) > 1;",
+      "options": [
+        "관리자사번 연구비총액\n1 3900\n3 3700",
+        "관리자사번 연구비총액\n1 3900\n2 3000\n3 3700",
+        "관리자사번 연구비총액\n1 4400\n2 4450\n3 4100",
+        "관리자사번 연구비총액\n1 3900\n2 3000\n3 3700\n4 1500"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "프로젝트"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 아래와 같은 "
+            },
+            {
+              "type": "text",
+              "text": "SQL"
+            },
+            {
+              "type": "text",
+              "text": "문을 수행한 "
+            },
+            {
+              "type": "text",
+              "text": "결과는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "프로젝트",
+              "rows": [
+                [
+                  "관리번호",
+                  "관리자사번",
+                  "연구비"
+                ],
+                [
+                  "1",
+                  "1",
+                  "500"
+                ],
+                [
+                  "2",
+                  "1",
+                  "2200"
+                ],
+                [
+                  "3",
+                  "2",
+                  "900"
+                ],
+                [
+                  "4",
+                  "3",
+                  "400"
+                ],
+                [
+                  "5",
+                  "4",
+                  "1500"
+                ],
+                [
+                  "6",
+                  "1",
+                  "1700"
+                ],
+                [
+                  "7",
+                  "2",
+                  "3000"
+                ],
+                [
+                  "8",
+                  "3",
+                  "1700"
+                ],
+                [
+                  "9",
+                  "2",
+                  "550"
+                ],
+                [
+                  "10",
+                  "3",
+                  "2000"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SELECT "
+            },
+            {
+              "type": "text",
+              "text": "관리자사번, "
+            },
+            {
+              "type": "text",
+              "text": "SUM("
+            },
+            {
+              "type": "text",
+              "text": "연구비) "
+            },
+            {
+              "type": "text",
+              "text": "AS "
+            },
+            {
+              "type": "text",
+              "text": "연구비총액"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "FROM "
+            },
+            {
+              "type": "text",
+              "text": "프로젝트 "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "WHERE "
+            },
+            {
+              "type": "text",
+              "text": "연구비 > 1000"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "GROUP BY "
+            },
+            {
+              "type": "text",
+              "text": "관리자사번"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "HAVING COUNT(*) > 1;"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "관리자사번",
+                    "연구비총액"
+                  ],
+                  [
+                    "1",
+                    "3900"
+                  ],
+                  [
+                    "3",
+                    "3700"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "관리자사번",
+                    "연구비총액"
+                  ],
+                  [
+                    "1",
+                    "3900"
+                  ],
+                  [
+                    "2",
+                    "3000"
+                  ],
+                  [
+                    "3",
+                    "3700"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "관리자사번",
+                    "연구비총액"
+                  ],
+                  [
+                    "1",
+                    "4400"
+                  ],
+                  [
+                    "2",
+                    "4450"
+                  ],
+                  [
+                    "3",
+                    "4100"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "관리자사번",
+                    "연구비총액"
+                  ],
+                  [
+                    "1",
+                    "3900"
+                  ],
+                  [
+                    "2",
+                    "3000"
+                  ],
+                  [
+                    "3",
+                    "3700"
+                  ],
+                  [
+                    "4",
+                    "1500"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 릴레이션 ‘프로젝트’에 대하여 아래와 같은 SQL문을 수행한 결과는?\n관리번호 관리자사번 연구비\n1 1 500\n2 1 2200\n3 2 900\n4 3 400\n5 4 1500\n6 1 1700\n7 2 3000\n8 3 1700\n9 2 550\n10 3 2000\nSELECT 관리자사번, SUM(연구비) AS 연구비총액 FROM 프로젝트  WHERE 연구비 > 1000 GROUP BY 관리자사번 HAVING COUNT(*) > 1;\n①관리자사번 연구비총액\n1 3900\n3 3700\n②관리자사번 연구비총액\n1 3900\n2 3000\n3 3700\n③관리자사번 연구비총액\n1 4400\n2 4450\n3 4100\n④관리자사번 연구비총액\n1 3900\n2 3000\n3 3700\n4 1500",
+      "answer": 0,
+      "explanation": "WHERE로 연구비가 1000을 넘는 행을 남기고 관리자별로 묶는다. 두 건 이상인 1번은 2200＋1700, 3번은 1700＋2000이다.",
+      "choiceNotes": [
+        "조건을 모두 만족한 1번 3900과 3번 3700만 있다.",
+        "2번은 3000 한 건만 남으므로 HAVING을 통과하지 못한다.",
+        "연구비가 1000 이하인 행까지 합산한 결과다.",
+        "2번과 4번은 각각 한 건이어서 집계 결과에서 빠진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-14",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "부분 질의",
+      "prompt": "다음 두 릴레이션 ‘고객’과 ‘주문’에 대하여 아래 SQL문의 수행 결과 값은?\n고객\nID Name 나이\ngood 김유신 20\nbest 유관순 30\nbetter 강감찬 50\nnice 이순신 20\n주문\nID 고객ID 제품\n1001 good brush\n1002 better book\n1003 best umbrella\n1004 nice cup\nSELECT SUM(나이) FROM 고객 WHERE ID NOT IN (SELECT 고객ID FROM 주문 WHERE 제품 LIKE ‘%u%’);",
+      "options": [
+        "50",
+        "70",
+        "80",
+        "100"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 두 릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "고객"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "주문"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 아래 "
+            },
+            {
+              "type": "text",
+              "text": "SQL"
+            },
+            {
+              "type": "text",
+              "text": "문의 수행 결과 "
+            },
+            {
+              "type": "text",
+              "text": "값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "고객",
+              "rows": [
+                [
+                  "ID",
+                  "Name",
+                  "나이"
+                ],
+                [
+                  "good",
+                  "김유신",
+                  "20"
+                ],
+                [
+                  "best",
+                  "유관순",
+                  "30"
+                ],
+                [
+                  "better",
+                  "강감찬",
+                  "50"
+                ],
+                [
+                  "nice",
+                  "이순신",
+                  "20"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "주문",
+              "rows": [
+                [
+                  "ID",
+                  "고객ID",
+                  "제품"
+                ],
+                [
+                  "1001",
+                  "good",
+                  "brush"
+                ],
+                [
+                  "1002",
+                  "better",
+                  "book"
+                ],
+                [
+                  "1003",
+                  "best",
+                  "umbrella"
+                ],
+                [
+                  "1004",
+                  "nice",
+                  "cup"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SELECT SUM("
+            },
+            {
+              "type": "text",
+              "text": "나이) "
+            },
+            {
+              "type": "text",
+              "text": "FROM "
+            },
+            {
+              "type": "text",
+              "text": "고객"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "WHERE ID NOT IN (SELECT "
+            },
+            {
+              "type": "text",
+              "text": "고객"
+            },
+            {
+              "type": "text",
+              "text": "ID FROM "
+            },
+            {
+              "type": "text",
+              "text": "주문 "
+            },
+            {
+              "type": "text",
+              "text": "WHERE "
+            },
+            {
+              "type": "text",
+              "text": "제품 "
+            },
+            {
+              "type": "text",
+              "text": "LIKE "
+            },
+            {
+              "type": "text",
+              "text": "‘%"
+            },
+            {
+              "type": "text",
+              "text": "u%"
+            },
+            {
+              "type": "text",
+              "text": "’);"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "70"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "80"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 두 릴레이션 ‘고객’과 ‘주문’에 대하여 아래 SQL문의 수행 결과 값은?\n고객\nID Name 나이\ngood 김유신 20\nbest 유관순 30\nbetter 강감찬 50\nnice 이순신 20\n주문\nID 고객ID 제품\n1001 good brush\n1002 better book\n1003 best umbrella\n1004 nice cup\nSELECT SUM(나이) FROM 고객 WHERE ID NOT IN (SELECT 고객ID FROM 주문 WHERE 제품 LIKE ‘%u%’);\n①50\n②70\n③80\n④100",
+      "answer": 0,
+      "explanation": "제품명 중 u를 포함하는 brush, umbrella, cup의 고객은 good, best, nice다. NOT IN으로 이들을 제외하면 book을 주문한 better만 남는다.",
+      "choiceNotes": [
+        "better의 나이가 50이므로 합계도 50이다.",
+        "나이가 20인 두 고객 모두 제외되므로 20을 더할 수 없다.",
+        "나이가 30인 best도 umbrella 때문에 제외된다.",
+        "조건에 맞는 고객은 한 명이므로 여러 고객의 합을 취할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-15",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "왼쪽 외부 조인",
+      "prompt": "다음 두 릴레이션 ‘학생’과 ‘그룹’을 왼쪽 외부 조인(left outer join)한 결과(학생 왼쪽 외부 조인 기호 그룹)로 옳은 것은?\n학생\nSID GID\n100 A\n200 B\n300 A\n400 F\nGID Score\nA 90\nB 80\nC 70\nD 60\nE 50",
+      "options": [
+        "SID GID Score\n100 A 90\n200 B 80\n300 A 90",
+        "SID GID Score\n100 A 90\n200 B 80\n300 A 90\n400 F NULL",
+        "SID GID Score\n100 A 90\n200 B 80\n300 A 90\nNULL C 70\nNULL D 60\nNULL E 50",
+        "SID GID Score\n100 A 90\n200 B 80\n300 A 90\n400 F NULL\nNULL C 70\nNULL D 60\nNULL E 50"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 두 릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "학생"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "그룹"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "을 왼쪽 외부 조인("
+            },
+            {
+              "type": "text",
+              "text": "left outer join)"
+            },
+            {
+              "type": "text",
+              "text": "한 "
+            },
+            {
+              "type": "text",
+              "text": "결과(학생 "
+            },
+            {
+              "type": "image",
+              "path": "images/national/2024/database/358111ba2a2e84ae9ff45117ddb3c451e270352fc4fba9aa699a925b8992c08f.webp",
+              "alt": "왼쪽 외부 조인 기호"
+            },
+            {
+              "type": "text",
+              "text": " 그룹)로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "학생",
+              "rows": [
+                [
+                  "SID",
+                  "GID"
+                ],
+                [
+                  "100",
+                  "A"
+                ],
+                [
+                  "200",
+                  "B"
+                ],
+                [
+                  "300",
+                  "A"
+                ],
+                [
+                  "400",
+                  "F"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "그룹",
+              "rows": [
+                [
+                  "GID",
+                  "Score"
+                ],
+                [
+                  "A",
+                  "90"
+                ],
+                [
+                  "B",
+                  "80"
+                ],
+                [
+                  "C",
+                  "70"
+                ],
+                [
+                  "D",
+                  "60"
+                ],
+                [
+                  "E",
+                  "50"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "SID",
+                    "GID",
+                    "Score"
+                  ],
+                  [
+                    "100",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "200",
+                    "B",
+                    "80"
+                  ],
+                  [
+                    "300",
+                    "A",
+                    "90"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "SID",
+                    "GID",
+                    "Score"
+                  ],
+                  [
+                    "100",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "200",
+                    "B",
+                    "80"
+                  ],
+                  [
+                    "300",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "400",
+                    "F",
+                    "NULL"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "SID",
+                    "GID",
+                    "Score"
+                  ],
+                  [
+                    "100",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "200",
+                    "B",
+                    "80"
+                  ],
+                  [
+                    "300",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "NULL",
+                    "C",
+                    "70"
+                  ],
+                  [
+                    "NULL",
+                    "D",
+                    "60"
+                  ],
+                  [
+                    "NULL",
+                    "E",
+                    "50"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "table",
+                "caption": "질의 결과",
+                "rows": [
+                  [
+                    "SID",
+                    "GID",
+                    "Score"
+                  ],
+                  [
+                    "100",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "200",
+                    "B",
+                    "80"
+                  ],
+                  [
+                    "300",
+                    "A",
+                    "90"
+                  ],
+                  [
+                    "400",
+                    "F",
+                    "NULL"
+                  ],
+                  [
+                    "NULL",
+                    "C",
+                    "70"
+                  ],
+                  [
+                    "NULL",
+                    "D",
+                    "60"
+                  ],
+                  [
+                    "NULL",
+                    "E",
+                    "50"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2024/database/358111ba2a2e84ae9ff45117ddb3c451e270352fc4fba9aa699a925b8992c08f.webp",
+          "alt": "왼쪽 외부 조인 기호",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 두 릴레이션 ‘학생’과 ‘그룹’을 왼쪽 외부 조인(left outer join)한 결과(학생 왼쪽 외부 조인 기호 그룹)로 옳은 것은?\n학생\nSID GID\n100 A\n200 B\n300 A\n400 F\nGID Score\nA 90\nB 80\nC 70\nD 60\nE 50\n①SID GID Score\n100 A 90\n200 B 80\n300 A 90\n②SID GID Score\n100 A 90\n200 B 80\n300 A 90\n400 F NULL\n③SID GID Score\n100 A 90\n200 B 80\n300 A 90\nNULL C 70\nNULL D 60\nNULL E 50\n④SID GID Score\n100 A 90\n200 B 80\n300 A 90\n400 F NULL\nNULL C 70\nNULL D 60\nNULL E 50",
+      "answer": 1,
+      "explanation": "왼쪽의 학생 네 행을 모두 유지한다. 400번의 GID인 F는 그룹에 없으므로 왼쪽의 F는 남기고 오른쪽의 Score에 NULL을 채운다.",
+      "choiceNotes": [
+        "일치하지 않는 400번을 제거한 내부 조인 결과다.",
+        "A는 90, B는 80으로 연결되고 F의 점수만 NULL이다.",
+        "그룹을 전부 유지하면서 학생 400을 빠뜨린 오른쪽 외부 조인이다.",
+        "양쪽의 불일치 행까지 모두 포함한 완전 외부 조인이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-16",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "정규형",
+      "prompt": "다음에서 설명하는 모든 조건을 만족하는 릴레이션 R의 정규형은?\n○  릴레이션 R의 함수 종속 관계에서 기본키가 아닌 모든 속성들이 기본키에 이행적 함수 종속이 아니다. ○  릴레이션 R에 속한 모든 속성의 도메인이 원잣값만으로 되어 있으며, 기본키가 아닌 모든 속성이 기본키에 완전 함수 종속이다. ○  릴레이션 R의 함수 종속 관계에서 결정자(determinant) 중에 후보키가 아닌 것이 포함되어 있을 수 있다.",
+      "options": [
+        "제2정규형",
+        "제3정규형",
+        "제4정규형",
+        "BCNF"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 모든 조건을 만족하는 "
+            },
+            {
+              "type": "text",
+              "text": "릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "R"
+            },
+            {
+              "type": "text",
+              "text": "의"
+            },
+            {
+              "type": "text",
+              "text": " 정규형은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "R"
+            },
+            {
+              "type": "text",
+              "text": "의"
+            },
+            {
+              "type": "text",
+              "text": " 함수 종속 관계에서"
+            },
+            {
+              "type": "text",
+              "text": " 기본키가 아닌 모든 "
+            },
+            {
+              "type": "text",
+              "text": "속성들이 기본키에 이행적 함수 종속이 아니다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "R"
+            },
+            {
+              "type": "text",
+              "text": "에 속한 모든 속성의 도메인이 원잣값만으로 되어 "
+            },
+            {
+              "type": "text",
+              "text": "있으며, 기본"
+            },
+            {
+              "type": "text",
+              "text": "키가 아닌 모든 속성이 기본키에 완전 함수 "
+            },
+            {
+              "type": "text",
+              "text": "종속이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "릴레이션 "
+            },
+            {
+              "type": "text",
+              "text": "R"
+            },
+            {
+              "type": "text",
+              "text": "의 함수 종속 관계에서 결정자("
+            },
+            {
+              "type": "text",
+              "text": "determinant) "
+            },
+            {
+              "type": "text",
+              "text": "중에 "
+            },
+            {
+              "type": "text",
+              "text": "후보키가 아닌 것이 포함되어 있을 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "제2정규형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "제3정규형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "제4정규형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "BCNF"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 모든 조건을 만족하는 릴레이션 R의 정규형은?\n○  릴레이션 R의 함수 종속 관계에서 기본키가 아닌 모든 속성들이 기본키에 이행적 함수 종속이 아니다. ○  릴레이션 R에 속한 모든 속성의 도메인이 원잣값만으로 되어 있으며, 기본키가 아닌 모든 속성이 기본키에 완전 함수 종속이다. ○  릴레이션 R의 함수 종속 관계에서 결정자(determinant) 중에 후보키가 아닌 것이 포함되어 있을 수 있다.\n①제2정규형\n②제3정규형\n③제4정규형\n④BCNF",
+      "answer": 1,
+      "explanation": "원자값과 완전 함수 종속 조건 위에 비키 속성의 이행적 종속까지 배제한다. 후보키가 아닌 결정자의 가능성을 남긴 점에서 제3정규형을 가리킨다.",
+      "choiceNotes": [
+        "제2정규형만으로는 이행적 함수 종속을 제거하지 못한다.",
+        "부분 종속과 이행적 종속의 배제 조건을 모두 반영한다.",
+        "제4정규형은 비자명한 다치 종속에 대한 조건까지 요구한다.",
+        "BCNF는 모든 비자명한 함수 종속에서 결정자가 슈퍼키여야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-17",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "SQL 권한",
+      "prompt": "U1 ～ U5는 데이터베이스 일반 사용자들의 계정명이며, 사용자 U1은 ‘성적’ 테이블을 생성한 이 테이블의 소유자이다. 다음과 같은 순서대로 5번까지 각 사용자들이 SQL문을 수행하였다. 이에 대한 설명으로 옳은 것은?\n순번 수행한 사용자 수행한 SQL문\n1 U1 GRANT SELECT, INSERT ON 성적 TO U2 WITH GRANT OPTION;\n2 U1 GRANT SELECT, INSERT ON 성적 TO U3 WITH GRANT OPTION;\n3 U3 GRANT SELECT ON 성적 TO U4;\n4 U1 REVOKE SELECT ON 성적 FROM U2;\n5 U4 GRANT SELECT ON 성적 TO U5;",
+      "options": [
+        "사용자 U1은 데이터베이스 관리자(DBA)가 아니므로 다른 사용자에게 성적 테이블에 대한 SELECT 및 INSERT 권한을 부여할 수 없다.",
+        "사용자 U2는 성적 테이블에 대한 SELECT 권한이 있다.",
+        "사용자 U4는 성적 테이블에 대한 SELECT 권한이 있다.",
+        "사용자 U5는 성적 테이블에 대한 SELECT 권한이 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "U1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "～"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "U5"
+            },
+            {
+              "type": "text",
+              "text": "는 데이터베이스 일반 사용자들의 계정명이며, 사용자 "
+            },
+            {
+              "type": "text",
+              "text": "U1"
+            },
+            {
+              "type": "text",
+              "text": "은 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "성적"
+            },
+            {
+              "type": "text",
+              "text": "’ "
+            },
+            {
+              "type": "text",
+              "text": "테이블을 생성한 이 테이블의 소유자이다. 다음과 같은 순서대로 "
+            },
+            {
+              "type": "text",
+              "text": "5번까지 각 사용자들이 "
+            },
+            {
+              "type": "text",
+              "text": "SQL"
+            },
+            {
+              "type": "text",
+              "text": "문을 수행하였다. 이에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "권한 부여와 회수",
+              "rows": [
+                [
+                  "순번",
+                  "수행한 사용자",
+                  "수행한 SQL문"
+                ],
+                [
+                  "1",
+                  "U1",
+                  "GRANT SELECT, INSERT ON 성적 TO U2 WITH GRANT OPTION;"
+                ],
+                [
+                  "2",
+                  "U1",
+                  "GRANT SELECT, INSERT ON 성적 TO U3 WITH GRANT OPTION;"
+                ],
+                [
+                  "3",
+                  "U3",
+                  "GRANT SELECT ON 성적 TO U4;"
+                ],
+                [
+                  "4",
+                  "U1",
+                  "REVOKE SELECT ON 성적 FROM U2;"
+                ],
+                [
+                  "5",
+                  "U4",
+                  "GRANT SELECT ON 성적 TO U5;"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 "
+              },
+              {
+                "type": "text",
+                "text": "U1"
+              },
+              {
+                "type": "text",
+                "text": "은 데이터베이스 관리자("
+              },
+              {
+                "type": "text",
+                "text": "DBA)"
+              },
+              {
+                "type": "text",
+                "text": "가 아니므로 다른 "
+              },
+              {
+                "type": "text",
+                "text": "사용자에게 성적 테이블에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "SELECT "
+              },
+              {
+                "type": "text",
+                "text": "및 "
+              },
+              {
+                "type": "text",
+                "text": "INSERT "
+              },
+              {
+                "type": "text",
+                "text": "권한을 "
+              },
+              {
+                "type": "text",
+                "text": "부여할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 "
+              },
+              {
+                "type": "text",
+                "text": "U2"
+              },
+              {
+                "type": "text",
+                "text": "는 성적 테이블에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "SELECT "
+              },
+              {
+                "type": "text",
+                "text": "권한이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 "
+              },
+              {
+                "type": "text",
+                "text": "U4"
+              },
+              {
+                "type": "text",
+                "text": "는 성적 테이블에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "SELECT "
+              },
+              {
+                "type": "text",
+                "text": "권한이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 "
+              },
+              {
+                "type": "text",
+                "text": "U5"
+              },
+              {
+                "type": "text",
+                "text": "는 성적 테이블에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "SELECT "
+              },
+              {
+                "type": "text",
+                "text": "권한이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "U1 ～ U5는 데이터베이스 일반 사용자들의 계정명이며, 사용자 U1은 ‘성적’ 테이블을 생성한 이 테이블의 소유자이다. 다음과 같은 순서대로 5번까지 각 사용자들이 SQL문을 수행하였다. 이에 대한 설명으로 옳은 것은?\n순번 수행한 사용자 수행한 SQL문\n1 U1 GRANT SELECT, INSERT ON 성적 TO U2 WITH GRANT OPTION;\n2 U1 GRANT SELECT, INSERT ON 성적 TO U3 WITH GRANT OPTION;\n3 U3 GRANT SELECT ON 성적 TO U4;\n4 U1 REVOKE SELECT ON 성적 FROM U2;\n5 U4 GRANT SELECT ON 성적 TO U5;\n①사용자 U1은 데이터베이스 관리자(DBA)가 아니므로 다른 사용자에게 성적 테이블에 대한 SELECT 및 INSERT 권한을 부여할 수 없다.\n②사용자 U2는 성적 테이블에 대한 SELECT 권한이 있다.\n③사용자 U4는 성적 테이블에 대한 SELECT 권한이 있다.\n④사용자 U5는 성적 테이블에 대한 SELECT 권한이 있다.",
+      "answer": 2,
+      "explanation": "U3은 재부여 권한을 받아 U4에게 SELECT를 줄 수 있다. U4가 받은 것은 조회 권한뿐이라 U5로 이어지는 마지막 부여는 성립하지 않는다.",
+      "choiceNotes": [
+        "테이블 소유자인 U1은 해당 테이블의 권한을 부여할 수 있다.",
+        "U2의 SELECT는 4단계에서 회수되었다.",
+        "U3에서 U4로 이어진 권한은 U2의 권한 회수에 영향받지 않는다.",
+        "U4는 WITH GRANT OPTION을 받지 못했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-18",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "NoSQL 모델",
+      "prompt": "NoSQL의 특징으로 옳은 것만을 모두 고르면?\nㄱ.  반정형 데이터(semi-structured data)를 처리하기에는 적합하지 않다. ㄴ.  트랜잭션의 ACID 성질을 완벽히 보장하는 것이 중요하다. ㄷ.  문서－기반 모델은 NoSQL에서 사용되는 데이터 모델의 한 종류이다. ㄹ.  스키마를 요구하지 않는 경우가 있다.",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄹ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "NoSQL"
+            },
+            {
+              "type": "text",
+              "text": "의 특징으로 옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "반정형 데이터("
+            },
+            {
+              "type": "text",
+              "text": "semi-structured data)"
+            },
+            {
+              "type": "text",
+              "text": "를 처리하기에는 "
+            },
+            {
+              "type": "text",
+              "text": "적합하지 않다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "트랜잭션의 "
+            },
+            {
+              "type": "text",
+              "text": "ACID "
+            },
+            {
+              "type": "text",
+              "text": "성질을 완벽히 보장하는 것이 중요하다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "문서"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "기반 모델은 "
+            },
+            {
+              "type": "text",
+              "text": "NoSQL"
+            },
+            {
+              "type": "text",
+              "text": "에서 사용되는 데이터 모델의 "
+            },
+            {
+              "type": "text",
+              "text": "한 종류이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "스키마를 요구하지 않는 경우가 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "NoSQL의 특징으로 옳은 것만을 모두 고르면?\nㄱ.  반정형 데이터(semi-structured data)를 처리하기에는 적합하지 않다. ㄴ.  트랜잭션의 ACID 성질을 완벽히 보장하는 것이 중요하다. ㄷ.  문서－기반 모델은 NoSQL에서 사용되는 데이터 모델의 한 종류이다. ㄹ.  스키마를 요구하지 않는 경우가 있다.\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄹ\n④ㄷ, ㄹ",
+      "answer": 3,
+      "explanation": "문서 기반 저장 방식과 유연한 스키마는 NoSQL의 대표적인 특징이다. 모든 구현이 동일한 트랜잭션 보장 수준을 요구하지는 않는다.",
+      "choiceNotes": [
+        "반정형 데이터 처리에 적합한 모델이 있고 완전한 ACID 보장이 공통 요건도 아니다.",
+        "문서 모델은 맞지만 ㄱ은 반정형 데이터를 다루는 장점을 거꾸로 설명했다.",
+        "스키마를 미리 고정하지 않는 사례가 있지만 ㄴ의 요구가 보편적이지 않다.",
+        "문서 기반 모델과 스키마를 강제하지 않는 경우를 옳게 골랐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-19",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "B+ 트리",
+      "prompt": "B+－트리 인덱스에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  루트(root)를 포함한 내부 노드(internal node)는 데이터 파일 레코드를 가리키는 포인터를 갖는다. ㄴ.  트리의 루트(root)에서 단말 노드(leaf node)까지 모든 경로의 길이가 같은 균형 트리(balanced tree) 형태이다. ㄷ.  단말 노드(leaf node)는 검색키 값을 기초로 선형 순서로 되어 있어 데이터 레코드들을 그 키 값의 순서에 따라 능률적으로 순차 접근할 수 있게 해 준다.",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "+",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "트리 인덱스에 대한 설명으로 옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "루트("
+            },
+            {
+              "type": "text",
+              "text": "root)"
+            },
+            {
+              "type": "text",
+              "text": "를 포함한 내부 노드("
+            },
+            {
+              "type": "text",
+              "text": "internal node)"
+            },
+            {
+              "type": "text",
+              "text": "는 데이터 "
+            },
+            {
+              "type": "text",
+              "text": "파일 레코드를 가리키는 포인터를 갖는다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "트리의 루트("
+            },
+            {
+              "type": "text",
+              "text": "root)"
+            },
+            {
+              "type": "text",
+              "text": "에서 단말 노드("
+            },
+            {
+              "type": "text",
+              "text": "leaf node)"
+            },
+            {
+              "type": "text",
+              "text": "까지 모든 "
+            },
+            {
+              "type": "text",
+              "text": "경로의 길이가 같은 균형 트리("
+            },
+            {
+              "type": "text",
+              "text": "balanced tree) "
+            },
+            {
+              "type": "text",
+              "text": "형태이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "단말 노드("
+            },
+            {
+              "type": "text",
+              "text": "leaf node)"
+            },
+            {
+              "type": "text",
+              "text": "는 검색키 값을 기초로 선형 순서로 "
+            },
+            {
+              "type": "text",
+              "text": "되어 있어 데이터 레코드들을 그 키 값의 순서에 따라 "
+            },
+            {
+              "type": "text",
+              "text": "능률적으로 순차 접근할 수 있게 해 준다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "B+－트리 인덱스에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  루트(root)를 포함한 내부 노드(internal node)는 데이터 파일 레코드를 가리키는 포인터를 갖는다. ㄴ.  트리의 루트(root)에서 단말 노드(leaf node)까지 모든 경로의 길이가 같은 균형 트리(balanced tree) 형태이다. ㄷ.  단말 노드(leaf node)는 검색키 값을 기초로 선형 순서로 되어 있어 데이터 레코드들을 그 키 값의 순서에 따라 능률적으로 순차 접근할 수 있게 해 준다.\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 2,
+      "explanation": "B+ 트리에서는 내부 노드가 탐색 경로를 안내하고 단말 노드에 레코드 접근 정보가 모인다. 단말 깊이가 같고 키 순서로 순차 접근하기 좋다.",
+      "choiceNotes": [
+        "ㄴ은 옳지만 내부 노드의 포인터는 자식 노드로 향한다.",
+        "ㄷ은 맞으나 레코드 포인터까지 내부 노드에 둔다는 ㄱ이 틀렸다.",
+        "균형 트리라는 ㄴ과 정렬된 단말의 순차 접근을 설명한 ㄷ이 맞다.",
+        "내부 노드에 대한 ㄱ이 포함되어 정답이 될 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-database-20",
+      "subjectId": "database",
+      "kind": "official",
+      "unit": "후보키",
+      "prompt": "다음은 ‘학원생’ 릴레이션이다. 후보키(candidate key)에 해당하는 것은? (단, 아래 투플을 기준으로 판단하며, 투플은 추가ㆍ변경ㆍ삭제되지 않는다고 가정한다)\n학원생이름 전화번호 나이 학교이름 학년 반\n홍길동 1237－6542 19 A고 3 1\n이순신 3218－8465 18 B고 2 2\n홍길동 4567－8910 20 A고 1 1\n유관순 3247－6512 18 C고 3 1",
+      "options": [
+        "{전화번호}",
+        "{학원생이름}",
+        "{전화번호, 학년}",
+        "{학년, 반}"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "학원생"
+            },
+            {
+              "type": "text",
+              "text": "’ "
+            },
+            {
+              "type": "text",
+              "text": "릴레이션이다. 후보키("
+            },
+            {
+              "type": "text",
+              "text": "candidate key)"
+            },
+            {
+              "type": "text",
+              "text": "에 해당하는 "
+            },
+            {
+              "type": "text",
+              "text": "것은? (단, 아래 투플을 기준으로 판단하며, 투플은 추가ㆍ변경ㆍ"
+            },
+            {
+              "type": "text",
+              "text": "삭제되지 않는다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "학원생",
+              "rows": [
+                [
+                  "학원생이름",
+                  "전화번호",
+                  "나이",
+                  "학교이름",
+                  "학년",
+                  "반"
+                ],
+                [
+                  "홍길동",
+                  "1237－6542",
+                  "19",
+                  "A고",
+                  "3",
+                  "1"
+                ],
+                [
+                  "이순신",
+                  "3218－8465",
+                  "18",
+                  "B고",
+                  "2",
+                  "2"
+                ],
+                [
+                  "홍길동",
+                  "4567－8910",
+                  "20",
+                  "A고",
+                  "1",
+                  "1"
+                ],
+                [
+                  "유관순",
+                  "3247－6512",
+                  "18",
+                  "C고",
+                  "3",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "{"
+              },
+              {
+                "type": "text",
+                "text": "전화번호"
+              },
+              {
+                "type": "text",
+                "text": "}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "{"
+              },
+              {
+                "type": "text",
+                "text": "학원생이름"
+              },
+              {
+                "type": "text",
+                "text": "}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "{"
+              },
+              {
+                "type": "text",
+                "text": "전화번호, 학년"
+              },
+              {
+                "type": "text",
+                "text": "}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "{"
+              },
+              {
+                "type": "text",
+                "text": "학년, 반"
+              },
+              {
+                "type": "text",
+                "text": "}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 ‘학원생’ 릴레이션이다. 후보키(candidate key)에 해당하는 것은? (단, 아래 투플을 기준으로 판단하며, 투플은 추가ㆍ변경ㆍ삭제되지 않는다고 가정한다)\n학원생이름 전화번호 나이 학교이름 학년 반\n홍길동 1237－6542 19 A고 3 1\n이순신 3218－8465 18 B고 2 2\n홍길동 4567－8910 20 A고 1 1\n유관순 3247－6512 18 C고 3 1\n①{전화번호}\n②{학원생이름}\n③{전화번호, 학년}\n④{학년, 반}",
+      "answer": 0,
+      "explanation": "주어진 네 행만 기준으로 전화번호는 모두 다르며 단일 속성으로 각 행을 식별한다. 후보키는 유일성뿐 아니라 최소성도 충족해야 한다.",
+      "choiceNotes": [
+        "전화번호 하나로 유일하게 구별되며 불필요한 속성이 없다.",
+        "홍길동이 두 번 나타나 이름만으로는 구별할 수 없다.",
+        "전화번호만으로 충분하므로 학년을 더하면 최소성이 깨진다.",
+        "3학년 1반 조합이 첫 행과 마지막 행에 반복된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047.hwp",
+        "sha256": "1df00b46f5ef520617c26f21d7c650afce3ef71633a95865a0d3c877f1212047",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}

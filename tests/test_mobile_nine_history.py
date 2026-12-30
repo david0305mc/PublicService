@@ -572,6 +572,18 @@ class ReviewedNineHistory(unittest.TestCase):
                             for line in rows[0]['content']['prompt'] for t in line))
         self.assertIn('최저임금액', rows[8]['prompt'])
 
+    def test_2024_database_tables(self):
+        rows = read('mobile/content/nine-history/national-2024-database.json')['questions']
+        self.assertEqual([len(q['media']) for q in rows if q['media']], [4, 1, 1, 1])
+        self.assertEqual(rows[6]['media'][2]['alt'], '③ 교수 1 소속 N 학과')
+        self.assertEqual(rows[8]['content']['options'][0][0][0]['rows'][0], ['A', '10100'])
+        self.assertEqual([t[0]['underlinedColumns'] for t in rows[11]['content']['prompt'][1:3]], [[0], [0]])
+        self.assertIn('πd_code', rows[11]['prompt'])
+        student, group = rows[14]['content']['prompt'][1:]
+        self.assertEqual(student[0]['rows'][-1], ['400', 'F'])
+        self.assertEqual(group[0]['rows'][-1], ['E', '50'])
+        self.assertEqual(rows[16]['content']['prompt'][1][0]['rows'][-1][:2], ['5', 'U4'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -633,6 +633,56 @@ void main() {
     });
   }
 
+  for (final number in [
+    '06',
+    '07',
+    '08',
+    '09',
+    '10',
+    '11',
+    '12',
+    '13',
+    '14',
+    '15',
+    '17',
+    '20',
+  ]) {
+    testWidgets('2024 database $number at phone width', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.byId['official-2024-national-database-$number']!;
+      await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+      for (final media in q.authored['media']) {
+        final path = media['path'];
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage('assets/bank/$path'),
+            tester.element(find.byType(Scaffold)),
+          ),
+        );
+      }
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(Image),
+        findsNWidgets(
+          number == '07'
+              ? 4
+              : ['08', '11', '15'].contains(number)
+              ? 1
+              : 0,
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final number in ['06', '07', '19']) {
     testWidgets('2024 machine $number at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

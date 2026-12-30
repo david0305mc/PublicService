@@ -1030,6 +1030,73 @@ def economics_box(xml):
     return parts[:-1]
 
 
+def database_2024(n, prompt, options):
+    """Restore table boundaries flattened by the binary HWP reader."""
+    def grid(values, width):
+        assert len(values) % width == 0
+        return [values[i:i+width] for i in range(0, len(values), width)]
+
+    def relation(caption, rows, **kw):
+        return dict(type='table', caption=caption, rows=rows, **kw)
+
+    if n == 7:
+        labels = ('학생 N 소속 M 학과', '학생 N 수강 M 교과목', '교수 1 소속 N 학과', '교수 1 강의 N 교과목')
+        for mark, label, option in zip('①②③④', labels, options):
+            icon, = [t for line in option for t in line if t['type'] == 'image']
+            icon['alt'] = mark+' '+label
+    if n not in (6, 9, 10, 12, 13, 14, 15, 17, 20):
+        return
+    words = plain([prompt[1]]).split()
+    if n == 6:
+        assert words[:3] == ['Transaction', 'ID', 'Items']
+        rows = [['Transaction ID', 'Items']]
+        for word in words[3:]:
+            if word.isdigit():
+                rows.append([word, ''])
+            else:
+                rows[-1][1] = (rows[-1][1]+' '+word).strip()
+        assert len(rows) == 6
+        tables = [relation('장바구니', rows)]
+    elif n == 9:
+        assert words[:2] == ['레코드번호', '학생성적']
+        tables = [relation(words[1], grid(words[:1]+words[2:], 4))]
+    elif n == 10:
+        tables = [relation('함수 종속', grid(words, 3))]
+    elif n in (12, 14):
+        split = 3
+        assert words[:2] == (['Emp', 'Dep'] if n == 12 else ['고객', '주문'])
+        rows = grid(words[2:], 5 if n == 12 else 6)
+        key = dict(underlinedColumns=[0]) if n == 12 else {}
+        tables = [relation(words[0], [r[:split] for r in rows], **key),
+                  relation(words[1], [r[split:] for r in rows], **key)]
+        if n == 12:
+            operators = {'sigma': 'σ', 'rho': 'ρ', 'pi': 'π'}
+            assert [t['text'] for t in prompt[2] if t['text'] in operators] == ['sigma', 'sigma', 'rho', 'pi']
+            for token in prompt[2]:
+                token['text'] = operators.get(token['text'], token['text'])
+    elif n == 15:
+        # Right relation starts one row higher and has one more data row.
+        assert words[:6] == ['그룹', '학생', 'GID', 'Score', 'SID', 'GID']
+        rows = grid(words[4:], 4)
+        tables = [relation(words[1], [r[:2] for r in rows]),
+                  relation(words[0], [words[2:4]]+[r[2:] for r in rows])]
+    elif n == 17:
+        assert words[:5] == ['순번', '수행한', '사용자', '수행한', 'SQL문']
+        rows = [['순번', '수행한 사용자', '수행한 SQL문']]
+        for sql in ' '.join(words[5:]).split(';')[:-1]:
+            idx, user, query = sql.strip().split(' ', 2)
+            rows.append([idx, user, query+';'])
+        assert len(rows) == 6
+        tables = [relation('권한 부여와 회수', rows)]
+    else:
+        tables = [relation(words[0], grid(words[1:], 3 if n == 13 else 6))]
+    prompt[1:2] = [[t] for t in tables]
+    if n in (9, 13, 15):
+        for option in options:
+            rows = grid(plain(option).split(), 3 if n == 15 else 2)
+            option[:] = [[relation('비트맵' if n == 9 else '질의 결과', rows)]]
+
+
 def database_box(xml, image, styles):
     """Read nested relations separately and keep the printed schedule coordinates."""
     root = ET.fromstring(xml)
@@ -1759,6 +1826,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['design_2024']:
             paths['alt'] = {6: '사각나사와 너트에 작용하는 회전력과 하중', 7: '앵글 양쪽의 용접 길이와 도심 거리',
                             11: '피벗 베어링의 안지름과 바깥지름', 17: '토션 바의 길이와 하중 작용점'}.get(n)
+        if folder == 'images/national/2024/database/':
+            paths['alt'] = {8: '직원과 프로젝트의 다대다 참여 관계와 근무 시간',
+                            11: '검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간',
+                            15: '왼쪽 외부 조인 기호'}.get(n)
         if paths['machine_2024'] and n == 7:
             paths['alt'] = '테이퍼 공작물의 두 지름과 길이, 심압대 편위량'
         if industrial_2024:
@@ -1851,6 +1922,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
+        if folder == 'images/national/2024/database/':
+            database_2024(n, prompt, options)
         if folder == 'images/national/2024/economicsintro/':
             if n == 16:
                 # The HWP places both denominators on separate baselines.
