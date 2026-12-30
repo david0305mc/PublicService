@@ -1,5 +1,11 @@
 # 버튼으로 서명 APK 빌드하기
 
+## 자동 연결 실증 (2026-12-30)
+
+[39번 APK 빌드](https://github.com/david0305mc/PublicService/actions/runs/52677520372) 성공 후 [공개 작업](https://github.com/david0305mc/PublicService/actions/runs/52678492787)이 자동 실행되어 `android-v0.3.2-5-build39`를 공개했다. 다운로드 페이지가0.3.2/124.5MB를 표시하고 실제 버튼으로 받은124,455,403B APK의 해시·기존 서명이 일치함을 확인했다. SHA-256: `5af77957e7e876973605793be5baba8c87bee0a31d4c3443c5338798df801d5e`.
+
+초안 생성 직후 목록 재조회 실패를 방지하기 위해 생성 응답의 ID를 업로드/공개에 직접 사용한다. 이번 검증에서 사이트 재배포나 수동 공개는 수행하지 않았다.
+
 ## 빌드 성공 후 자동 공개
 
 [Android APK (manual)](https://github.com/david0305mc/PublicService/actions/workflows/mobile.yml)에서 **Run workflow → main → Run workflow**를 누르면 빌드·검증을 시작한다. push/PR/예약 빌드는 없다.

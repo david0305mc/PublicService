@@ -1,5 +1,15 @@
 # 개발 진행 상황
 
+## APK0.3.2+5 빌드·자동 공개·실제 다운로드 검증 (2026-12-30)
+
+사용자 요청으로 main `af8572f8bcfa5c64fd14c7c2efd601ef3e0332f3`의 [Actions39번 빌드](https://github.com/david0305mc/PublicService/actions/runs/52677520372)를 실행했다. 콘텐츠/이미지·Flutter 정적 분석/테스트·기존 키 서명·APK 검증이 성공했고, [자동 공개 작업](https://github.com/david0305mc/PublicService/actions/runs/52678492787)도 성공했다. [공개 릴리스](https://github.com/david0305mc/PublicService/releases/tag/android-v0.3.2-5-build39)는 `android-v0.3.2-5-build39`다.
+
+이전 자동 공개에서 초안 생성 직후 목록 재조회가 실패한 실제 로그를 확인했다. `787e6ab`에서 생성 응답의 릴리스 ID로 업로드/공개하도록 바꾸고 관련 Python14개를 통과했다. 39번은 수정된 스크립트로 수동 공개 조작 없이 자동 완료됐다. 이전38번의 빈 초안은 삭제하거나 공개하지 않았다.
+
+다운로드 사이트 `/download`를 새로 열어 **0.3.2 / 124.5MB / 새 SHA-256** 표시를 확인하고, 실제 Android 다운로드 버튼의 APK를 내려받아 비교했다. 파일124,455,403B, SHA-256 `5af77957e7e876973605793be5baba8c87bee0a31d4c3443c5338798df801d5e`가 Actions 보고서·공개 자산·사이트와 일치한다. 기존 업로드 인증서, `kr.smartgichul.app`/versionCode5/versionName0.3.2를 재검증했다. ZIP 무결성, 목록/본문183파일 및 이미지3,564개의 해시·바이트를 대조했다. 총10,300문항, 앱 이미지74,994,024B, ARM64/ARMv7 포함·x86_64/중복 questions.json 제외를 확인했다.
+
+웹 파일·Sites·Worker/D1과 Play 스토어는 변경하지 않았다. 기존 서명·사용자 기록 형식을 유지하며 실제 Android 설치·터치·화질 평가는 별도다. 자세한 실행 증거는 Git 제외 `.deployment/releases/apk39-e2e.json`에 남긴다.
+
 ## 앱 이미지와 APK 용량 줄이기 적용 (2026-12-30)
 
 사용자 승인에 따라 [추천안](mobile/IMAGE_SIZE_REVIEW.md)을 적용했다. 원본은 두고 앱용 사본 3,061개를 만들어 앱에 담는 이미지를 103.5MB에서 75.0MB로 줄였다. 문항 ID, 채점 버전, 콘텐츠 버전 `mobile-fb16ccab9cf70ce645a5`는 그대로다. 직접 배포용 APK에서 `x86_64` 라이브러리를 제외하고, APK 검사 도구가 이를 확인하게 했다.
