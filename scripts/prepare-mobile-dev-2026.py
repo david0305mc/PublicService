@@ -620,7 +620,7 @@ def table(xml, accounting=False, algorithms=False):
     if algorithms and len(scripts) == 1:
         assert scripts[0].startswith('f(n)=7n')
         return dict(type='text', text=equation(scripts[0]))
-    if scripts and scripts != list('ABCDF') and '단열 베어링' not in xml:
+    if scripts and scripts not in (list('ABCDF'), list('ABF')) and '단열 베어링' not in xml:
         labels = [inline_text(t) for t in root.iterfind('.//{*}t') if inline_text(t).strip()]
         assert len(scripts) == 7 and len(labels) == 5
         lines = [equation(v) + label for v, label in zip(scripts, labels)]
@@ -766,6 +766,10 @@ def table(xml, accounting=False, algorithms=False):
         script = '{1} over {' + rows[1][0] + '}'
         tree = convert(script)
         return dict(type='equation', sourceScript=script, math=tree, label=math_label(tree))
+    if scripts == list('ABF'):
+        assert rows[:2] == [['입력', '출력'], ['', '', '']]
+        assert [''.join(row) for row in rows[2:]] == ['000', '011', '101', '110']
+        return dict(type='table', caption='진리표', rows=[['입력 A', '입력 B', '출력 F'], *rows[2:]])
     if scripts == list('ABCDF'):
         assert len(rows) == 17 and all(len(row) == 5 for row in rows)
         assert [''.join(row[:4]) for row in rows[1:]] == [format(i, '04b') for i in range(16)]
@@ -1269,6 +1273,9 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     value = script.replace(' ANGLE ', '∠').replace('`', '').replace(' ', '')
                     line.append(dict(type='text', text=value, sourceScript=script))
                     continue
+                if script == '{bar{AB`}}':
+                    line.append(dict(type='text', text='¬(AB)', sourceScript=script))
+                    continue
                 if native_math and '{bar{' in script:
                     # Complement bars apply to individual inputs in the Boolean expressions.
                     value = re.sub(r'\{bar\{([ABCD])\}\}', r'\1̅', script.replace('`', '').replace(' ', ''))
@@ -1600,6 +1607,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if local_industrial:
             paths['alt'] = {11: '폴리프로필렌의 두 입체 구조', 19: '바이오에탄올 공정의 네 단계',
                             20: 'E2 반응의 반응물과 시약'}.get(n)
+        if folder == 'images/local/2025/electronics/':
+            paths['alt'] = {6: '다이오드와 연산증폭기의 연결', 10: '입력 파형과 다이오드 회로',
+                            13: '트랜지스터와 저항의 배치', 15: '위상동기루프 구성도',
+                            16: '연산증폭기의 두 입력단과 저항', 18: '전류원과 부하가 연결된 연산증폭기',
+                            19: '교류 전원과 부하 임피던스', 20: '논리 게이트의 연결'}.get(n)
         if paths['local_electrical']:
             paths['alt'] = {2: '전압원과 전류원이 있는 저항 회로', 3: '커패시터의 두 연결 방식',
                             5: '교류 전원과 부하', 6: '단자 a와 b 사이의 회로', 7: 'Y 결선된 3상 부하',

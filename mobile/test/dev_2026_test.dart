@@ -280,6 +280,23 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 logic and resonance at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['01', '05']) {
+      final q = bank.byId['official-2025-local-electronics-$number']!;
+      expect(q.body, contains(number == '01' ? '출력 F' : '<sup>5'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 bearing coefficients and chain speed at phone width', (
     tester,
   ) async {
@@ -394,6 +411,14 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('local-electronics-06', 1),
+    ('local-electronics-10', 1),
+    ('local-electronics-13', 1),
+    ('local-electronics-15', 1),
+    ('local-electronics-16', 1),
+    ('local-electronics-18', 1),
+    ('local-electronics-19', 1),
+    ('local-electronics-20', 1),
     ('local-electrical-02', 1),
     ('local-electrical-03', 1),
     ('local-electrical-05', 1),

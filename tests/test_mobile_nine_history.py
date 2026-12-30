@@ -406,6 +406,14 @@ class ReviewedNineHistory(unittest.TestCase):
                           for t in line if t.get('sub') and t['text'] == 'L'], ['L'] * 3)
         self.assertTrue(all('TRIANGLE' not in q['text'] and 'dot{' not in q['text'] for q in rows))
 
+    def test_local_electronics_truth_and_exponent(self):
+        rows = read('mobile/content/nine-history/local-2025-electronics.json')['questions']
+        table, = [t for line in rows[0]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual([r[-1] for r in table['rows'][1:]], list('0110'))
+        self.assertEqual([t['text'].strip() for line in rows[4]['content']['prompt']
+                          for t in line if t.get('sup')], ['5'])
+        self.assertEqual(rows[-1]['options'][3], '¬(AB)')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
