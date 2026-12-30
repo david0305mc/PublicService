@@ -5,6 +5,8 @@ import 'study.dart';
 import 'study_brand.dart';
 import 'google_account.dart';
 import 'privacy_links.dart';
+import 'sync_service.dart';
+import 'sync_views.dart';
 
 /// Android offers Google, iOS offers Apple; both offer guest entry.
 /// Learning records stay device-local until a separate server migration flow.
@@ -34,12 +36,15 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     if (working || session.busy || session.restoring) return;
     setState(() => working = true);
-    final connected = await session.signIn(
-      saveEntry: widget.controller.preferGoogleEntry,
-    );
+    final sync = SyncScope.maybeOf(context);
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final connected = await signInWithGoogle(session, sync, widget.controller);
     if (mounted) {
       setState(() => working = false);
       if (connected) widget.onGoogleConnected?.call();
+    }
+    if (connected && sync != null) {
+      await offerGuestMerge(navigator, sync, widget.controller);
     }
   }
 
@@ -65,6 +70,8 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => working = true);
     try {
       final session = GoogleAccountScope.maybeOf(context);
+      final sync = SyncScope.maybeOf(context);
+      if (sync?.connected ?? false) await sync!.disconnect();
       if (session != null && !await session.signOut()) return;
       await widget.onGuest();
     } catch (_) {
@@ -83,6 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final session = GoogleAccountScope.maybeOf(context);
+    final syncOn = SyncScope.maybeOf(context)?.enabled ?? false;
     final showGoogle =
         !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     final showApple = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
@@ -174,6 +182,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         showApple
                             ? 'Apple 로그인은 연결 준비 중입니다. 지금은 게스트로 시작해 주세요.'
+                            : (session?.supported ?? false) && syncOn
+                            ? '로그인하면 복습 상태·즐겨찾기·내 시험 설정·모의고사 점수가 계정에 저장되어 다른 기기에서도 이어집니다.'
                             : (session?.supported ?? false)
                             ? 'Google 계정으로 연결할 수 있습니다. 학습 기록은 이 기기에 저장됩니다.'
                             : 'Google 로그인은 연결 준비 중입니다.',

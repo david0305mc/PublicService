@@ -114,6 +114,18 @@ extension TimedStudy on StudyController {
   Map<String, dynamic>? get activeMock =>
       state['mobileMock'] as Map<String, dynamic>?;
   List<dynamic> get mockHistory => state['mobileMockHistory'] as List;
+
+  /// Scores of exams finished on another phone, newest first.
+  List<Map<String, dynamic>> get mockSummaries {
+    final here = {for (final m in mockHistory) m['id']};
+    return [
+      for (final e in (state['mobileMockSummaries'] as Map).entries)
+        if (!here.contains(e.key)) (e.value as Map).cast<String, dynamic>(),
+    ]..sort(
+      (a, b) => (b['finishedAt'] as int).compareTo(a['finishedAt'] as int),
+    );
+  }
+
   Future<void> archiveMock() => change((s) {
     final m = s['mobileMock'];
     if (m == null) return;

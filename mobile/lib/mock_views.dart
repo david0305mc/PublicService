@@ -176,6 +176,28 @@ class MockLobby extends StatelessWidget {
                   ),
                 ),
             ],
+            if (c.mockSummaries.isNotEmpty) ...[
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  '다른 기기에서 본 모의고사',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                ),
+              ),
+              const Text(
+                '점수만 이어집니다. 고른 답은 시험을 본 기기에서 볼 수 있어요.',
+                style: TextStyle(height: 1.6),
+              ),
+              for (final result in c.mockSummaries)
+                Card(
+                  child: ListTile(
+                    title: Text(result['title'] as String),
+                    subtitle: Text(
+                      '${(result['score'] as num).toStringAsFixed(1)}점 · ${dayKey(DateTime.fromMillisecondsSinceEpoch(result['finishedAt'] as int))}',
+                    ),
+                  ),
+                ),
+            ],
           ],
         ),
       );

@@ -114,55 +114,65 @@ void main() {
     expect(c.pendingCount, 0, reason: 'a guest never has uploads');
   });
 
-  test('every kind of change is marked with its time and survives a restart', () async {
-    var c = await StudyController.load(storage, bank);
-    await c.openAccount(accountA);
-    await solve(c, q(0));
-    await c.star(q(1).id);
-    await c.savePaper(bank.papers.first, true);
-    await c.change((s) => s['settings']['dailyGoal'] = 20);
-    final expected = {
-      'review:${q(0).id}',
-      'star:${q(1).id}',
-      'paper:${bank.papers.first.id}',
-      'setting:dailyGoal',
-    };
-    expect(c.marks.keys.toSet(), expected);
-    expect(c.pendingCount, 4);
-    c = await reload();
-    expect(c.account, accountA);
-    expect(c.marks.keys.toSet(), expected);
-    expect(c.pendingCount, 4);
-    final sent = {for (final i in c.changedItems(10)) i.item: i.value};
-    expect(sent['setting:dailyGoal'], 20);
-    expect(jsonEncode(sent), isNot(contains('answer')));
-    await pretendSynced(c);
-    c = await reload();
-    expect(c.pendingCount, 0);
-    expect(c.position.cursor, 1);
-    expect(c.position.syncedAt, 5);
-    await c.star(q(1).id);
-    expect(c.changedItems(10).single.value, isNull, reason: 'a deletion');
-  });
+  test(
+    'every kind of change is marked with its time and survives a restart',
+    () async {
+      var c = await StudyController.load(storage, bank);
+      await c.openAccount(accountA);
+      await solve(c, q(0));
+      await c.star(q(1).id);
+      await c.savePaper(bank.papers.first, true);
+      await c.change((s) => s['settings']['dailyGoal'] = 20);
+      final expected = {
+        'review:${q(0).id}',
+        'star:${q(1).id}',
+        'paper:${bank.papers.first.id}',
+        'setting:dailyGoal',
+      };
+      expect(c.marks.keys.toSet(), expected);
+      expect(c.pendingCount, 4);
+      c = await reload();
+      expect(c.account, accountA);
+      expect(c.marks.keys.toSet(), expected);
+      expect(c.pendingCount, 4);
+      final sent = {for (final i in c.changedItems(10)) i.item: i.value};
+      expect(sent['setting:dailyGoal'], 20);
+      expect(jsonEncode(sent), isNot(contains('answer')));
+      await pretendSynced(c);
+      c = await reload();
+      expect(c.pendingCount, 0);
+      expect(c.position.cursor, 1);
+      expect(c.position.syncedAt, 5);
+      await c.star(q(1).id);
+      expect(c.changedItems(10).single.value, isNull, reason: 'a deletion');
+    },
+  );
 
-  test('accounts never see each other and the name is never offered for upload', () async {
-    final c = await StudyController.load(storage, bank);
-    await c.openAccount(accountA);
-    await c.change((s) => s['settings']['name'] = '홍길동');
-    await c.star(q(0).id);
-    await c.closeAccount();
-    expect(c.account, accountA, reason: 'records stay visible after sign-out');
-    await c.openAccount(accountB);
-    expect(c.bookmarks, isEmpty);
-    expect(c.changedItems(10), isEmpty);
-    await c.star(q(1).id);
-    await c.openAccount(accountA);
-    expect(c.bookmarks, [q(0).id]);
-    expect(
-      jsonEncode(c.changedItems(100).map((i) => i.toJson()).toList()),
-      isNot(contains('홍길동')),
-    );
-  });
+  test(
+    'accounts never see each other and the name is never offered for upload',
+    () async {
+      final c = await StudyController.load(storage, bank);
+      await c.openAccount(accountA);
+      await c.change((s) => s['settings']['name'] = '홍길동');
+      await c.star(q(0).id);
+      await c.closeAccount();
+      expect(
+        c.account,
+        accountA,
+        reason: 'records stay visible after sign-out',
+      );
+      await c.openAccount(accountB);
+      expect(c.bookmarks, isEmpty);
+      expect(c.changedItems(10), isEmpty);
+      await c.star(q(1).id);
+      await c.openAccount(accountA);
+      expect(c.bookmarks, [q(0).id]);
+      expect(
+        jsonEncode(c.changedItems(100).map((i) => i.toJson()).toList()),
+        isNot(contains('홍길동')),
+      );
+    },
+  );
 
   test('guest records kept apart return after sign-out', () async {
     final c = await StudyController.load(storage, bank);
@@ -223,7 +233,11 @@ void main() {
     c = await reload();
     expect(c.attempts, hasLength(2));
     await c.openAccount(accountB);
-    expect(c.guestHasRecords, isFalse, reason: 'not offered to a second account');
+    expect(
+      c.guestHasRecords,
+      isFalse,
+      reason: 'not offered to a second account',
+    );
     await c.openAccount(accountA);
     // Undo separates them again and takes the joined items off the server.
     await c.undoMerge();
@@ -237,24 +251,27 @@ void main() {
     expect(c.attempts, hasLength(2));
   });
 
-  test('an edit made while a request is running is kept and sent next time', () async {
-    final c = await StudyController.load(storage, bank);
-    await c.openAccount(accountA);
-    await c.star(q(0).id);
-    await c.star(q(1).id);
-    final sent = c.changedItems(100);
-    await c.star(q(0).id);
-    await c.applySync(
-      owner: accountA,
-      sent: sent,
-      received: [
-        for (final i in sent) SyncItem(i.item, i.value, i.changedAt),
-      ],
-      next: const SyncPosition(cursor: 1, generation: 'g'),
-    );
-    expect(c.bookmarks, [q(1).id]);
-    expect(c.changedItems(100).single.item, 'star:${q(0).id}');
-  });
+  test(
+    'an edit made while a request is running is kept and sent next time',
+    () async {
+      final c = await StudyController.load(storage, bank);
+      await c.openAccount(accountA);
+      await c.star(q(0).id);
+      await c.star(q(1).id);
+      final sent = c.changedItems(100);
+      await c.star(q(0).id);
+      await c.applySync(
+        owner: accountA,
+        sent: sent,
+        received: [
+          for (final i in sent) SyncItem(i.item, i.value, i.changedAt),
+        ],
+        next: const SyncPosition(cursor: 1, generation: 'g'),
+      );
+      expect(c.bookmarks, [q(1).id]);
+      expect(c.changedItems(100).single.item, 'star:${q(0).id}');
+    },
+  );
 
   test('the server corrects a time from a phone clock that is ahead', () async {
     final c = await StudyController.load(storage, bank);
@@ -277,51 +294,57 @@ void main() {
     expect(c.bookmarks, isEmpty);
   });
 
-  test('a reply for another account or an unreadable record changes nothing', () async {
-    final c = await StudyController.load(storage, bank);
-    await c.openAccount(accountA);
-    await c.star(q(0).id);
-    final before = c.export();
-    await expectLater(
-      c.applySync(
-        owner: accountB,
-        sent: const [],
-        received: [SyncItem('star:x', true, 1)],
-        next: const SyncPosition(cursor: 9),
-      ),
-      throwsStateError,
-    );
-    await expectLater(
-      c.applySync(
-        owner: accountA,
-        sent: const [],
-        received: [
-          const SyncItem('mock:m', {'title': 'broken'}, 1),
-        ],
-        next: const SyncPosition(cursor: 9),
-      ),
-      throwsFormatException,
-    );
-    expect(c.export(), before);
-    expect(c.position.cursor, 0);
-    expect((await reload()).position.cursor, 0);
-  });
+  test(
+    'a reply for another account or an unreadable record changes nothing',
+    () async {
+      final c = await StudyController.load(storage, bank);
+      await c.openAccount(accountA);
+      await c.star(q(0).id);
+      final before = c.export();
+      await expectLater(
+        c.applySync(
+          owner: accountB,
+          sent: const [],
+          received: [SyncItem('star:x', true, 1)],
+          next: const SyncPosition(cursor: 9),
+        ),
+        throwsStateError,
+      );
+      await expectLater(
+        c.applySync(
+          owner: accountA,
+          sent: const [],
+          received: [
+            const SyncItem('mock:m', {'title': 'broken'}, 1),
+          ],
+          next: const SyncPosition(cursor: 9),
+        ),
+        throwsFormatException,
+      );
+      expect(c.export(), before);
+      expect(c.position.cursor, 0);
+      expect((await reload()).position.cursor, 0);
+    },
+  );
 
-  test('answers and sync results wait for each other without losing either', () async {
-    final c = await StudyController.load(storage, bank);
-    await c.openAccount(accountA);
-    await Future.wait([
-      c.star(q(0).id),
-      c.applySync(
-        owner: accountA,
-        sent: const [],
-        received: [SyncItem('star:${q(1).id}', true, 1000)],
-        next: const SyncPosition(cursor: 1, generation: 'g'),
-      ),
-    ]);
-    expect(c.bookmarks.toSet(), {q(0).id, q(1).id});
-    expect((await reload()).bookmarks.toSet(), {q(0).id, q(1).id});
-  });
+  test(
+    'answers and sync results wait for each other without losing either',
+    () async {
+      final c = await StudyController.load(storage, bank);
+      await c.openAccount(accountA);
+      await Future.wait([
+        c.star(q(0).id),
+        c.applySync(
+          owner: accountA,
+          sent: const [],
+          received: [SyncItem('star:${q(1).id}', true, 1000)],
+          next: const SyncPosition(cursor: 1, generation: 'g'),
+        ),
+      ]);
+      expect(c.bookmarks.toSet(), {q(0).id, q(1).id});
+      expect((await reload()).bookmarks.toSet(), {q(0).id, q(1).id});
+    },
+  );
 
   test('a mock exam travels as a score line without answers', () async {
     final c = await StudyController.load(storage, bank);
@@ -348,51 +371,57 @@ void main() {
     expect((await reload()).state['mobileMockSummaries'], hasLength(1));
   });
 
-  test('removing a deleted account keeps or erases its records on this phone', () async {
-    var c = await StudyController.load(storage, bank);
-    await c.star(q(0).id);
-    await c.openAccount(accountA);
-    await c.mergeGuest();
-    await c.star(q(1).id);
-    await c.removeAccount(keepRecords: true);
-    expect(c.account, isNull);
-    expect(c.bookmarks.toSet(), {q(0).id, q(1).id});
-    expect(await storage.read(account: accountA), isNull);
-    await c.openAccount(accountA);
-    await c.mergeGuest();
-    await c.removeAccount(keepRecords: false);
-    expect(c.bookmarks, isEmpty);
-    expect(await storage.readGuestCopy(), isNull);
-    c = await reload();
-    expect(c.account, isNull);
-    expect(c.bookmarks, isEmpty);
-    expect(await storage.database.query('sync_marks'), isEmpty);
-  });
+  test(
+    'removing a deleted account keeps or erases its records on this phone',
+    () async {
+      var c = await StudyController.load(storage, bank);
+      await c.star(q(0).id);
+      await c.openAccount(accountA);
+      await c.mergeGuest();
+      await c.star(q(1).id);
+      await c.removeAccount(keepRecords: true);
+      expect(c.account, isNull);
+      expect(c.bookmarks.toSet(), {q(0).id, q(1).id});
+      expect(await storage.read(account: accountA), isNull);
+      await c.openAccount(accountA);
+      await c.mergeGuest();
+      await c.removeAccount(keepRecords: false);
+      expect(c.bookmarks, isEmpty);
+      expect(await storage.readGuestCopy(), isNull);
+      c = await reload();
+      expect(c.account, isNull);
+      expect(c.bookmarks, isEmpty);
+      expect(await storage.database.query('sync_marks'), isEmpty);
+    },
+  );
 
-  test('a record the server would refuse stays local and does not block the rest', () async {
-    final c = await StudyController.load(storage, bank);
-    await c.openAccount(accountA);
-    await c.change((s) {
-      s['progress']['bad date'] = {
-        'stage': 0,
-        'due': '2026-13-40',
-        'correct': true,
-        'count': 1,
-      };
-      s['progress']['x9'] = {
-        'stage': 0,
-        'due': '2026-13-40',
-        'correct': true,
-        'count': 1,
-      };
-      s['progress']['fine'] = {
-        'stage': 0,
-        'due': '2026-12-30',
-        'correct': true,
-        'count': 1,
-      };
-    });
-    expect(c.changedItems(10).map((i) => i.item), ['review:fine']);
-    expect(c.progress, hasLength(3));
-  });
+  test(
+    'a record the server would refuse stays local and does not block the rest',
+    () async {
+      final c = await StudyController.load(storage, bank);
+      await c.openAccount(accountA);
+      await c.change((s) {
+        s['progress']['bad date'] = {
+          'stage': 0,
+          'due': '2026-13-40',
+          'correct': true,
+          'count': 1,
+        };
+        s['progress']['x9'] = {
+          'stage': 0,
+          'due': '2026-13-40',
+          'correct': true,
+          'count': 1,
+        };
+        s['progress']['fine'] = {
+          'stage': 0,
+          'due': '2026-12-30',
+          'correct': true,
+          'count': 1,
+        };
+      });
+      expect(c.changedItems(10).map((i) => i.item), ['review:fine']);
+      expect(c.progress, hasLength(3));
+    },
+  );
 }

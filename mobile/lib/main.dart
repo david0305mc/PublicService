@@ -20,6 +20,8 @@ import 'google_account.dart';
 import 'google_account_card.dart';
 import 'support_purchase.dart';
 import 'support_page.dart';
+import 'sync_service.dart';
+import 'sync_views.dart';
 import 'privacy_links.dart';
 part 'home_views.dart';
 part 'mock_views.dart';
@@ -37,10 +39,12 @@ class GongbuApp extends StatefulWidget {
     this.controller,
     this.googleGateway,
     this.supportStore,
+    this.sync,
   });
   final StudyController? controller;
   final GoogleAccountGateway? googleGateway;
   final SupportStore? supportStore;
+  final SyncService? sync;
   @override
   State<GongbuApp> createState() => _GongbuAppState();
 }
@@ -49,6 +53,7 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   late final supportPurchase = SupportPurchase(
     widget.supportStore ?? GooglePlaySupportStore(),
   );
+  late final SyncService sync = widget.sync ?? SyncService.fromBuild();
   late final GoogleAccountSession googleSession = GoogleAccountSession(
     widget.googleGateway ?? NativeGoogleAccountGateway(),
   );
@@ -63,12 +68,15 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && supportPurchase.store.supported) {
       unawaited(supportPurchase.load());
     }
+    if (state == AppLifecycleState.resumed) sync.onForeground();
+    if (state == AppLifecycleState.paused) sync.onBackground();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     googleSession.dispose();
+    sync.dispose();
     supportPurchase.dispose();
     super.dispose();
   }
@@ -76,75 +84,78 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => GoogleAccountScope(
     session: googleSession,
-    child: SupportScope(
-      purchase: supportPurchase,
-      child: MaterialApp(
-        title: '스마트 기출',
-        debugShowCheckedModeBanner: false,
-        locale: const Locale('ko'),
-        supportedLocales: const [Locale('ko')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData(
-          useMaterial3: true,
-          scaffoldBackgroundColor: paper,
-          colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
-              .copyWith(
-                primary: pine,
-                onSurface: ink,
-                secondaryContainer: const Color(0xFFD7F5E7),
-                onSecondaryContainer: pine,
-              ),
-          navigationBarTheme: NavigationBarThemeData(
-            backgroundColor: Colors.white,
-            elevation: 0,
-            height: 72,
-            indicatorColor: const Color(0xFFD7F5E7),
-            labelTextStyle: WidgetStateProperty.resolveWith((states) {
-              final active = states.contains(WidgetState.selected);
-              return TextStyle(
-                fontSize: 12,
-                color: active ? pine : const Color(0xFF536562),
-                fontWeight: active ? FontWeight.w800 : FontWeight.w500,
-              );
-            }),
-          ),
-          appBarTheme: const AppBarTheme(
-            centerTitle: false,
-            titleSpacing: 20,
-            backgroundColor: paper,
-            surfaceTintColor: Colors.transparent,
-          ),
-          cardTheme: CardThemeData(
-            color: Colors.white,
-            elevation: 0,
-            margin: const EdgeInsets.only(bottom: 12),
-            shape: RoundedRectangleBorder(
-              side: const BorderSide(color: Color(0xFFE0EAE6)),
-              borderRadius: BorderRadius.circular(20),
+    child: SyncScope(
+      sync: sync,
+      child: SupportScope(
+        purchase: supportPurchase,
+        child: MaterialApp(
+          title: '스마트 기출',
+          debugShowCheckedModeBanner: false,
+          locale: const Locale('ko'),
+          supportedLocales: const [Locale('ko')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: paper,
+            colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
+                .copyWith(
+                  primary: pine,
+                  onSurface: ink,
+                  secondaryContainer: const Color(0xFFD7F5E7),
+                  onSecondaryContainer: pine,
+                ),
+            navigationBarTheme: NavigationBarThemeData(
+              backgroundColor: Colors.white,
+              elevation: 0,
+              height: 72,
+              indicatorColor: const Color(0xFFD7F5E7),
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                final active = states.contains(WidgetState.selected);
+                return TextStyle(
+                  fontSize: 12,
+                  color: active ? pine : const Color(0xFF536562),
+                  fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                );
+              }),
             ),
-          ),
-          filledButtonTheme: FilledButtonThemeData(
-            style: FilledButton.styleFrom(
-              textStyle: Theme.of(context).textTheme.labelLarge
-                  ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
-              minimumSize: const Size(48, 52),
+            appBarTheme: const AppBarTheme(
+              centerTitle: false,
+              titleSpacing: 20,
+              backgroundColor: paper,
+              surfaceTintColor: Colors.transparent,
+            ),
+            cardTheme: CardThemeData(
+              color: Colors.white,
+              elevation: 0,
+              margin: const EdgeInsets.only(bottom: 12),
               shape: RoundedRectangleBorder(
+                side: const BorderSide(color: Color(0xFFE0EAE6)),
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            filledButtonTheme: FilledButtonThemeData(
+              style: FilledButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+                minimumSize: const Size(48, 52),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+            inputDecorationTheme: InputDecorationTheme(
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide.none,
               ),
             ),
           ),
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: Colors.white,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide.none,
-            ),
-          ),
+          home: widget.controller == null
+              ? const Bootstrap()
+              : LoginGate(controller: widget.controller!),
         ),
-        home: widget.controller == null
-            ? const Bootstrap()
-            : LoginGate(controller: widget.controller!),
       ),
     ),
   );
@@ -218,6 +229,12 @@ class _LoginGateState extends State<LoginGate> {
     super.didChangeDependencies();
     if (!started) {
       started = true;
+      final sync = SyncScope.maybeOf(context);
+      if (sync != null && sync.enabled) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(sync.attach(widget.controller));
+        });
+      }
       final session = GoogleAccountScope.maybeOf(context);
       if (widget.controller.googleEntryPreferred && session != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -230,11 +247,20 @@ class _LoginGateState extends State<LoginGate> {
   @override
   Widget build(BuildContext context) {
     final session = GoogleAccountScope.maybeOf(context);
+    final sync = SyncScope.maybeOf(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([widget.controller, ?session]),
+      listenable: Listenable.merge([widget.controller, ?session, ?sync]),
       builder: (context, _) =>
-          widget.controller.guestEntryAccepted || (session?.signedIn ?? false)
-          ? Home(controller: widget.controller)
+          widget.controller.guestEntryAccepted ||
+              (session?.signedIn ?? false) ||
+              (sync?.active ?? false)
+          ? Home(
+              // Filters chosen for one person's exam do not carry over.
+              key: ValueKey(widget.controller.account),
+              controller: widget.controller,
+            )
+          : (sync?.restoring ?? false)
+          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : LoginScreen(
               controller: widget.controller,
               onGuest: widget.controller.continueAsGuest,
@@ -401,9 +427,7 @@ class _HomeState extends State<Home> {
                 ? SizedBox(
                     width: 86,
                     child: Text(
-                      (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
-                          ? 'Google · 기기 저장'
-                          : '게스트 · 기기 저장',
+                      storageLabel(context, c),
                       style: const TextStyle(fontSize: 11, color: pine),
                       textAlign: TextAlign.center,
                       maxLines: 2,
@@ -417,9 +441,7 @@ class _HomeState extends State<Home> {
                       color: pine,
                     ),
                     label: Text(
-                      (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
-                          ? 'Google · 기기 저장'
-                          : '게스트 · 기기 저장',
+                      storageLabel(context, c),
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
@@ -864,7 +886,7 @@ class _HomeState extends State<Home> {
         builder: (context) => AlertDialog(
           title: const Text('백업 기록을 어떻게 가져올까요?'),
           content: Text(
-            '현재 풀이 ${c.attempts.length}건 · 백업 풀이 ${(incoming['attempts'] as List).length}건\n\n합치기를 선택하면 중복 풀이를 제외하고 기록을 함께 보관합니다. 교체를 선택하면 백업 내용으로 바뀝니다. 작업 전 기록은 기기에 보관합니다.',
+            '현재 풀이 ${c.attempts.length}건 · 백업 풀이 ${(incoming['attempts'] as List).length}건\n\n합치기를 선택하면 중복 풀이를 제외하고 기록을 함께 보관합니다. 교체를 선택하면 백업 내용으로 바뀝니다. 작업 전 기록은 기기에 보관합니다.${c.account == null ? '' : '\n\n이 기록은 로그인한 계정의 기록입니다. 가져온 결과가 계정과 다른 기기에도 반영됩니다.'}',
           ),
           actions: [
             TextButton(
@@ -923,8 +945,11 @@ class _HomeState extends State<Home> {
       heading('MY PAGE', '나의 학습 공간', '내 시험과 학습 기록을 한곳에서 관리해요.'),
       profileCardV2(),
       summaryPanelV2(),
-      if (GoogleAccountScope.maybeOf(context)?.signedIn ?? false)
+      if ((GoogleAccountScope.maybeOf(context)?.signedIn ?? false) ||
+          (SyncScope.maybeOf(context)?.active ?? false))
         panel(GoogleAccountCard(controller: c))
+      else if (c.account != null)
+        panel(const SignedOutAccountCard())
       else
         panel(
           const Column(
@@ -1057,8 +1082,8 @@ class _HomeState extends State<Home> {
                           context: context,
                           builder: (context) => AlertDialog(
                             title: const Text('합치기 전 기록으로 돌아갈까요?'),
-                            content: const Text(
-                              '합친 뒤 추가한 기록도 바뀝니다. 필요한 경우 먼저 백업을 내보내 주세요.',
+                            content: Text(
+                              '합친 뒤 추가한 기록도 바뀝니다. 필요한 경우 먼저 백업을 내보내 주세요.${c.account == null ? '' : ' 로그인한 계정과 다른 기기에도 반영됩니다.'}',
                             ),
                             actions: [
                               TextButton(
@@ -1073,11 +1098,7 @@ class _HomeState extends State<Home> {
                           ),
                         );
                         if (confirmed == true) {
-                          await perform(
-                            () => c.restore(
-                              jsonEncode(c.state['mobileBeforeMerge']),
-                            ),
-                          );
+                          await perform(c.undoMerge);
                         }
                       },
                 child: const Text('합치기 전 기록으로 되돌리기'),
@@ -1094,9 +1115,11 @@ class _HomeState extends State<Home> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            const Text(
-              '로그인 방법 보기에서 이 기기의 로그인 옵션을 확인할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다.',
-              style: TextStyle(height: 1.7),
+            Text(
+              SyncScope.maybeOf(context)?.enabled ?? false
+                  ? '로그인하면 복습 상태·즐겨찾기·내 시험 설정·모의고사 점수가 계정에 저장됩니다. 풀이 이력과 이어 풀기는 이 기기에만 남아요.'
+                  : '로그인 방법 보기에서 이 기기의 로그인 옵션을 확인할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다.',
+              style: const TextStyle(height: 1.7),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(

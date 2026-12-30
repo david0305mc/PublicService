@@ -63,9 +63,7 @@ class MemoryStorage implements StudyStorage {
     if (c.removeGuestCopy) guestCopy = null;
     guestCopy = c.guestCopy ?? guestCopy;
     if (c.payload != null) {
-      c.account == null
-          ? value = c.payload
-          : accounts[c.account!] = c.payload!;
+      c.account == null ? value = c.payload : accounts[c.account!] = c.payload!;
     }
     if (c.account != null && c.position != null) {
       positions[c.account!] = c.position!;

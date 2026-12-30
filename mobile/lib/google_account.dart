@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'sync_api.dart';
+
 // Public OAuth identifiers, verified in Google Cloud project smart-gichul.
 const googleWebClientId =
     '903313117552-9sfj21f6nk395e9tv0p1fvc4t1cq17td.apps.googleusercontent.com';
@@ -15,10 +17,14 @@ class GoogleProfile {
     required this.id,
     required this.email,
     this.displayName,
+    this.idToken,
   });
   final String id;
   final String email;
   final String? displayName;
+
+  /// Kept in memory only, to open the app session right after signing in.
+  final String? idToken;
 }
 
 abstract class GoogleAccountGateway {
@@ -70,12 +76,13 @@ class NativeGoogleAccountGateway extends GoogleAccountGateway {
         (user.authentication.idToken?.isEmpty ?? true)) {
       throw StateError('Google identity missing');
     }
-    // SDK verifies Google sign-in. No token is decoded into an app account,
-    // logged, persisted to SQLite/backups, or sent to the frozen Worker.
+    // SDK verifies Google sign-in. The token is never logged or persisted. It
+    // is sent only to the app API, and only in builds with sync enabled.
     return GoogleProfile(
       id: user.id,
       email: user.email,
       displayName: user.displayName,
+      idToken: user.authentication.idToken,
     );
   }
 
@@ -131,6 +138,8 @@ class GoogleAccountSession extends ChangeNotifier {
   }
 
   String _error(Object error) {
+    if (error is SyncException) return syncProblemText(error.problem);
+
     if (error is GoogleSignInException) {
       return switch (error.code) {
         GoogleSignInExceptionCode.canceled =>
@@ -169,15 +178,21 @@ class GoogleAccountSession extends ChangeNotifier {
     }
   }
 
-  Future<bool> signIn({required Future<void> Function() saveEntry}) async {
+  /// [again] asks Google for a new login even though one is known, which a
+  /// server session that has ended needs.
+  Future<bool> signIn({
+    required Future<void> Function(GoogleProfile profile) saveEntry,
+    bool again = false,
+  }) async {
     if (busy || restoring) return false;
-    if (signedIn) return true;
+    if (signedIn && !again) return true;
     if (!supported) {
       message = '이 플랫폼의 Google 로그인은 아직 설정되지 않았습니다. Android에서 먼저 연결합니다.';
       _notify();
       return false;
     }
     final epoch = ++_epoch;
+    var kept = profile;
     busy = true;
     message = null;
     _notify();
@@ -188,8 +203,9 @@ class GoogleAccountSession extends ChangeNotifier {
       }
       if (_disposed || epoch != _epoch) return false;
       try {
-        await saveEntry();
+        await saveEntry(next);
       } catch (_) {
+        kept = null;
         await gateway.signOut();
         rethrow;
       }
@@ -198,7 +214,7 @@ class GoogleAccountSession extends ChangeNotifier {
       return true;
     } catch (error) {
       if (epoch == _epoch) {
-        profile = null;
+        profile = kept;
         message = _error(error);
       }
       return false;

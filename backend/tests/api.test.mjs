@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {DatabaseSync} from 'node:sqlite';
 import {readFile} from 'node:fs/promises';
 import {generateKeyPair, SignJWT} from 'jose';
+import {database} from './d1.mjs';
 import {createAuthenticator, authConfig} from '../src/auth.js';
 import {createWorker} from '../src/worker.js';
 import {createSession, deleteAccount, endSession, readSession, SESSION_DAYS} from '../src/session.js';
@@ -16,25 +16,6 @@ const call = (items=[],over={}) => ({cursor:0,generation:null,items,...over});
 const alice = {id:'a'.repeat(64),provider:'google',subject:'alice'};
 const bob = {id:'b'.repeat(64),provider:'apple',subject:'bob'};
 const request = (path,options={}) => new Request(`https://api.example.com${path}`,options);
-async function database() {
-  const db = new DatabaseSync(':memory:'); db.exec('PRAGMA foreign_keys=ON');
-  for(const file of ['0001_sync.sql','0002_item_sync.sql'])db.exec(await readFile(new URL(`../migrations/${file}`,import.meta.url),'utf8'));
-  const binding = {
-    withSession(mode) {assert.equal(mode,'first-primary');return this;},
-    prepare(sql) {
-      let args=[];
-      return {bind(...values){args=values;return this;},
-        async first(){return db.prepare(sql).get(...args) || null;},
-        async all(){return {results:db.prepare(sql).all(...args)};},
-        async run(){return this.execute();},
-        execute(){const result=db.prepare(sql).run(...args);return {meta:{changes:result.changes}};},
-      };
-    },
-    async batch(statements){db.exec('BEGIN');try{const result=statements.map(s=>s.execute());db.exec('COMMIT');return result;}catch(error){db.exec('ROLLBACK');throw error;}},
-  };
-  return {db,binding};
-}
-
 test('real migration and readiness distinguish environments; health is not DB readiness',async()=>{
   const {db,binding}=await database();const worker=createWorker();
   for(const environment of ['development','production']){

@@ -162,7 +162,10 @@ extension AccountStudy on StudyController {
   }
 
   List<SyncItem> changedItems(int limit) {
-    final dirty = marks.entries.where((e) => e.value.dirty).take(limit).toList();
+    final dirty = marks.entries
+        .where((e) => e.value.dirty)
+        .take(limit)
+        .toList();
     if (dirty.isEmpty) return const [];
     final values = syncItems(state);
     return [

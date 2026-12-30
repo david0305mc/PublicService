@@ -41,8 +41,7 @@ bool _text(Object? v, int max) => v is String && v.length <= max;
 bool _day(Object? v) {
   if (v is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(v)) return false;
   // DateTime.parse accepts 2026-13-40 and moves it to a later month.
-  return DateTime.tryParse('${v}T00:00:00Z')?.toIso8601String()
-          .startsWith(v) ??
+  return DateTime.tryParse('${v}T00:00:00Z')?.toIso8601String().startsWith(v) ??
       false;
 }
 
@@ -156,11 +155,14 @@ Map<String, Object> syncItems(Map<String, dynamic> state) {
 bool sameSyncValue(Object? a, Object? b) {
   if (a is Map && b is Map) {
     return a.length == b.length &&
-        a.entries.every((e) => b.containsKey(e.key) && sameSyncValue(e.value, b[e.key]));
+        a.entries.every(
+          (e) => b.containsKey(e.key) && sameSyncValue(e.value, b[e.key]),
+        );
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        Iterable<int>.generate(a.length).every((i) => sameSyncValue(a[i], b[i]));
+        Iterable<int>.generate(a.length)
+            .every((i) => sameSyncValue(a[i], b[i]));
   }
   return a == b;
 }
@@ -222,7 +224,8 @@ Map<String, SyncMark> derivedMarks(Map<String, dynamic> state) {
         result[e.key] = SyncMark(positive((value as Map)['finishedAt']));
       case 'setting':
         // An untouched default must not replace a choice made elsewhere.
-        if (edits['setting:$key'] != null || !sameSyncValue(value, defaults[key])) {
+        if (edits['setting:$key'] != null ||
+            !sameSyncValue(value, defaults[key])) {
           result[e.key] = SyncMark(positive(edits['setting:$key']));
         }
     }

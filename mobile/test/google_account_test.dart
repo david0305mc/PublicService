@@ -113,7 +113,7 @@ void main() {
       final gateway = FakeGoogleGateway();
       final session = GoogleAccountSession(gateway);
       final result = await session.signIn(
-        saveEntry: () async {
+        saveEntry: (_) async {
           throw StateError('disk full');
         },
       );

@@ -61,11 +61,19 @@ Android와 iOS 식별자는 서로 다르다. 이 문서 작업에서 기존 식
 
 공식 안내: [App ID 기능 활성화](https://developer.apple.com/help/account/identifiers/enable-app-capabilities/), [Services ID와 웹 설정](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/), [다른 플랫폼 환경 설정](https://developer.apple.com/documentation/signinwithapple/configuring-your-environment-for-sign-in-with-apple).
 
-## 서버 계정 연결은 다음 단계
+## 서버 계정과 동기화 (2026-12-30)
 
-게스트 선택 저장은 인증 세션이 아니다. Google의 네이티브 계정 인증과 자체 서버의 계정 인증/권한은 별개다. Android SDK 인증은 연결했지만 현재 앱은 토큰·학습 기록을 Worker로 전송하지 않는다. Web ID의 서버 허용 목록, 서버 토큰 검증·계정 삭제·동기화와 계정별 프로필 분리를 활성화해야 클라우드 계정 기능이 동작한다. 현재 웹/Worker/D1/인증은 고정 범위이므로 변경하지 않았다. iOS URL scheme/capability 및 Apple SDK도 후속 작업이다.
+앱과 서버 소스에 계정 동기화를 구현했다. 서버는 배포하지 않았고 앱도 빌드하지 않았다. 기본 빌드에서는 꺼져 있으며 이전과 같이 기기 저장만 한다.
 
-실제 연결 시 [ACCOUNT_MERGE.md](ACCOUNT_MERGE.md)의 동의·계정 격리·중복 전송/충돌 처리 절차를 적용한다. 이메일 일치만으로 Google·Apple 계정을 합치지 않는다. 학습용 게스트 기록을 지우거나 로그인 성공으로 표시하는 가짜 인증은 제공하지 않는다.
+켜려면 다음이 필요하다.
+
+1. 개발 서버의 `GOOGLE_CLIENT_IDS`에 위 **Web Client ID**를 넣고 `0002_item_sync.sql`과 새 코드를 배포한다.
+2. 앱을 `--dart-define=SYNC_API_URL=https://...`로 빌드한다. `https` 주소만 받는다.
+3. 등록된 서명 인증서로 서명한 Android 앱에서 실제 계정으로 확인한다.
+
+동작 규칙은 [ACCOUNT_MERGE.md](ACCOUNT_MERGE.md)에 있다. 이메일이 같아도 Google·Apple 계정을 합치지 않는다. 가짜 로그인은 테스트에만 둔다.
+
+iOS에는 Apple과 Google 로그인을 모두 넣기로 했다(다음 작업). 위의 iOS 관련 설명은 현재 구현 상태다. iOS 로그인 화면에는 "안드로이드에서도 쓰려면 Google로 로그인하세요"를 안내한다.
 
 ## 이전 선택 화면 작업 검증 (2026-12-27)
 

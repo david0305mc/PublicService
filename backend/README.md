@@ -1,6 +1,6 @@
 # 공:부 앱 API
 
-Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리자 대시보드 DB와 분리한다. Flutter는 계속 SQLite로 오프라인 학습하며, 이 서버를 추가한 것만으로 앱이 기록을 업로드하지 않는다.
+Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리자 대시보드 DB와 분리한다. Flutter는 계속 SQLite로 오프라인 학습하며, 서버 주소를 넣어 빌드한 앱만 접속한다. 아래 내용은 소스 기준이며, 새 동기화 API와 `0002_item_sync.sql`은 개발·운영 어디에도 아직 배포하지 않았다.
 
 ## 환경
 
@@ -37,9 +37,9 @@ npm run deploy:prod
 
 1. **Google:** Google Cloud 프로젝트에서 동의 화면과 OAuth 클라이언트를 생성한다. Flutter Android의 패키지명·서명 인증서 SHA와 iOS Bundle ID를 등록하고, 앱에서 요청하는 서버용 Client ID를 확정한다. 승인할 ID만 환경별 `GOOGLE_CLIENT_IDS`에 쉼표로 구분해 기록한다.
 2. **Apple:** Apple Developer에서 최종 Bundle ID에 Sign in with Apple 기능을 활성화한다. 웹/Android 로그인도 제공하면 Services ID·도메인·리턴 URL을 별도 등록한다. 승인할 Bundle ID/Services ID를 `APPLE_CLIENT_IDS`에 기록한다. 현재 임시 앱 ID를 최종 ID로 간주하지 않는다.
-3. 개발 환경부터 재배포하고 실제 SDK에서 발급한 ID 토큰으로 검증한다. Flutter 로그인 SDK, 안전한 자격 정보 저장, 로그인 해제·계정 삭제·Apple 자격 상태 확인은 후속 앱 작업이다.
+3. 개발 환경부터 재배포하고 실제 SDK에서 발급한 ID 토큰으로 검증한다. Apple 로그인과 Apple 자격 상태 확인은 후속 작업이다.
 
-이 ID들은 공개 식별자다. 비밀키·Client Secret·사용자 토큰은 소스에 넣지 않는다. 이 API의 1차 인증은 SDK가 발급한 단기 **ID 토큰**을 HTTPS `Authorization: Bearer <ID_TOKEN>`로 보내는 방식이다. 자체 장기 세션·자동 갱신 토큰은 발급하지 않는다. SDK에서 만료 토큰을 갱신/재인증해야 한다. Apple 웹 인증 코드 교환은 이 API에서 아직 제공하지 않는다.
+이 ID들은 공개 식별자다. 비밀키·Client Secret·사용자 토큰은 소스에 넣지 않는다. 앱은 SDK가 발급한 단기 **ID 토큰**을 `POST /v1/session`에 한 번 보내고, 이후 요청에는 서버가 발급한 앱 세션 토큰을 쓴다. 세션은 마지막 사용 후 90일 동안 유지되며 서버에는 해시만 저장한다. Apple 웹 인증 코드 교환은 이 API에서 아직 제공하지 않는다.
 
 JWT는 `jose`로 고정된 Google·Apple 공개키, RS256 서명, issuer, 허용 audience, 만료·발급 시각·subject를 검증한다. 이메일로 Google/Apple 또는 기존 Sites 계정을 자동 연결하지 않는다. 기존 웹 계정과의 연결은 별도 검증 절차가 필요하다. 관리자 대시보드의 Cloudflare Access는 앱 사용자 로그인에 재사용하지 않는다.
 
@@ -52,41 +52,35 @@ JWT는 `jose`로 고정된 Google·Apple 공개키, RS256 서명, issuer, 허용
 | `GET /healthz` | 공개 | Worker 실행 상태·환경·버전 |
 | `GET /readyz` | 공개 | D1 바인딩과 스키마 버전 확인 |
 | `GET /v1/config` | 공개 | 제공자 활성화 여부·동기화 형식·용량 제한 |
-| `GET /v1/me` | 필요 | 서버가 검증한 `account`와 제공자 |
-| `GET /v1/sync/pull` | 필요 | 계정 자신의 `revision`, `state`, `updatedAt` |
-| `POST /v1/sync/push` | 필요 | 계정 자신의 새 revision 또는 충돌 |
+| `POST /v1/session` | Google·Apple ID 토큰 | `account`, `provider`, 앱 세션 `token`, `expiresAt` |
+| `POST /v1/session/end` | 앱 세션 | 이 기기의 세션 종료 |
+| `GET /v1/me` | 앱 세션 | 서버가 검증한 `account`와 제공자 |
+| `POST /v1/sync` | 앱 세션 | 바뀐 항목 저장과 다른 기기의 변경 받기 |
+| `POST /v1/account/delete` | 앱 세션 | 계정, 모든 세션, 학습 기록 삭제 |
 
-저장할 JSON 예시(설명용 데이터이며 사용자 기록이 아님):
+동기화 요청 예시(설명용 데이터):
 
 ```json
 {
-  "account": "GET /v1/me가 반환한 계정 ID",
-  "baseRevision": 0,
-  "deviceId": "기기별-무작위-ID",
-  "mutationId": "전송-작업별-UUID",
-  "state": {
-    "version": 1,
-    "settings": {},
-    "progress": {},
-    "attempts": [],
-    "bookmarks": []
-  }
+  "cursor": 12,
+  "generation": "이전 응답의 값, 처음에는 null",
+  "items": [
+    {"item": "star:문항-ID", "value": true, "changedAt": 1798600000000},
+    {"item": "star:다른-문항-ID", "value": null, "changedAt": 1798600001000}
+  ]
 }
 ```
 
-예시의 deviceId는 설명용이며 실제 값은 UUID 등 영문·숫자·`:_-` 조합으로 생성한다. state는 기존 공:부 백업 version 1을 보존하는 **스냅샷**이다. 최초 버전은 개별 이벤트 스트림을 구현하지 않는다. 진행 중 화면(`session`, `mobileSession`, 미완료 mock)은 업로드에서 제외한다. 서버는 학습 이력을 보관하며 점수·보상의 신뢰 근거로 사용하지 않는다.
+응답은 `account`, `generation`, `serverTime`, `more`, `cursor`, `items`다. `more`가 `true`면 새 `cursor`로 이어서 요청한다.
 
-### Flutter 동기화 구현 시 지킬 순서
+- 항목마다 `changedAt`이 더 늦은 값만 남는다. 같은 요청을 다시 보내도 결과가 같다. 서버 시각보다 60초 넘게 앞선 시각은 줄여서 저장한다.
+- `value: null`은 삭제 표시다. 다른 기기가 받을 수 있도록 남겨 둔다.
+- 계정을 지우고 다시 만들면 `generation`이 달라진다. 이전 위치로 요청하면 `409 RESYNC_REQUIRED`를 받고 앱이 처음부터 다시 보낸다.
+- 한 번에 500개·600,000바이트, 하루 30,000개까지 받는다. 넘으면 `413`이나 `400`, `429`를 돌려준다.
+- 이름과 이메일은 저장하지 않는다. 허용하지 않은 항목이나 형식은 `400 INVALID_SYNC`로 거절한다.
 
-1. SQLite에 먼저 기록한다. 네트워크 오류로 로컬 학습을 실패시키지 않는다.
-2. 로그인 계정별로 대기 작업·revision·기기 ID를 분리한다. 계정을 바꿨을 때 다른 사용자의 대기 기록을 전송하지 않는다.
-3. pull 후 로컬 기록과 병합한다. 풀이 ID로 중복을 제거하고, 북마크 삭제/설정은 수정 시각을 보존한다. 서버는 자동 병합하지 않는다.
-4. 병합 결과를 `baseRevision`과 함께 push한다. 성공 전까지 동일 작업의 mutationId와 본문을 보존한다.
-5. 네트워크 재시도는 같은 mutationId·본문을 사용한다. `409 REVISION_CONFLICT`는 다시 pull·병합한 후 새 mutationId로 전송한다. revision만 바꿔 덮어쓰지 않는다.
-6. `401`은 SDK 토큰 갱신/재로그인, `503 AUTH_NOT_CONFIGURED`는 서버 로그인 설정 대기, `413`은 서버 제한 초과다. 로컬 원본과 백업을 유지한다.
-
-스냅샷 최대 1 MiB, 요청 본문 최대 1,200,000바이트다. 더 큰 기기 백업도 자동 분할되지 않는다. 동기화 영수증은 중복 방지를 위해 유지한다. 서비스 규모가 커지면 보존 기간·데이터 정리·계정 삭제·요청 제한을 정책과 함께 확장한다.
+이전 스냅샷 방식의 `/v1/sync/pull`, `/v1/sync/push`는 없앴다. 공개된 앱이 쓴 적은 없다. 관련 테이블은 데이터 확인 없이 지우지 않도록 남겨 두었다. 앱의 동작은 [ACCOUNT_MERGE.md](../mobile/ACCOUNT_MERGE.md)를 따른다.
 
 ## 검증 범위
 
-Node의 실제 SQLite에 마이그레이션을 적용해 격리·덮어쓰기 충돌·중복 전송·동시 요청을 검증하고, 로컬에서 서명한 JWT로 서명/issuer/audience/만료 거부를 검증한다. 배포 후에는 두 환경의 health·실제 D1 ready·미인증 거부를 확인한다. 실제 Google/Apple 계정 로그인과 Flutter 자동 동기화는 Client ID 발급·앱 구현 전에는 완료된 것으로 간주하지 않는다.
+Node의 실제 SQLite에 마이그레이션을 적용해 계정 격리·늦은 변경 우선·중복 전송·동시 요청·계정 삭제를 검증하고, 로컬에서 서명한 JWT로 서명/issuer/audience/만료 거부를 검증한다. `tests/local-server.mjs`는 앱 테스트가 이 컴퓨터에서만 쓰는 서버로, 가짜 로그인을 받으므로 배포하지 않는다. 배포 후에는 두 환경의 health·D1 ready·미인증 거부를 확인한다. 실제 Google·Apple 계정 로그인과 실제 기기의 동기화는 아직 확인하지 않았다.
