@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 지역인재 9급 국어 공식 문항 (2026-12-30)
+
+8월 29일 가책형 공식 PDF와 공공데이터포털 공개 묶음을 확인하고 9월 6일 최종정답 중 지역인재 표만 대조했다. 공통 지문을 해당 문항마다 포함했다. 1번 공문서가 인용하는 공동주택관리법 제93조·제102조도 확인했다. 20문항과 무손실 WebP 20개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6017) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6018) · [공공데이터포털](https://www.data.go.kr/data/15127682/fileData.do).
+
+앱 10,260문항(공식 10,224개, 예제 36개), 이미지 3,524개, `mobile-d4afd368f0f406e99dc5`. 전문 감수와 실기기 확인은 남았다.
+
+공식 원본 보관 환경에서 `.venv/bin/python scripts/prepare-mobile-first.py regional9 korean --check`로 시험지·최종정답 및 이미지 원장을 대조한다.
+
 ## 2026년 국가직 5급 1차 헌법 공식 문항 (2026-12-30)
 
 3월 7일 나책형의 4지선다 25문항을 3월 16일 최종정답 1쪽과 대조했다. 시험일 시행 헌법·법률 및 선고된 판례를 확인했다. 3번은 2021헌마1464, 23번은 2013헌가6에서 위임 한계와 비례성 심사를 구분했다. 25문항과 무손실 WebP 25개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5980) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5982) · [공공데이터포털](https://www.data.go.kr/data/15060909/fileData.do).

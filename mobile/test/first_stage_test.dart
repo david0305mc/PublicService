@@ -79,4 +79,34 @@ void main() {
       expect(copy.state['bookmarks'], contains(q.id));
     },
   );
+
+  test(
+    'regional talent restores only selected papers and keeps prior progress',
+    () async {
+      final bank = await QuestionBank.load();
+      final controller = await StudyController.load(MemoryStorage(), bank);
+      await controller.configureExam('regional9', ['regional9']);
+      final papers = controller.myPapers;
+      expect(papers.map((p) => p.subject), unorderedEquals(['korean']));
+      for (final p in papers) {
+        expect(p.source, 'regional9');
+        expect(p.questions, hasLength(20));
+        expect(p.booklet, '가');
+        for (final q in p.questions) {
+          expect(q.options, hasLength(4));
+          expect(q.data['choiceNotes'], hasLength(4));
+        }
+      }
+      final paper = papers.singleWhere((p) => p.subject == 'korean');
+      await controller.openPaper(paper);
+      final q = paper.questions.first;
+      await controller.answer(q, q.key.single, 'sure');
+      await controller.star(q.id);
+      final copy = await StudyController.load(MemoryStorage(), bank);
+      await copy.restore(controller.export());
+      expect(copy.examTrack!['id'], 'regional9');
+      expect(copy.paperCorrect(paper), 1);
+      expect(copy.state['bookmarks'], contains(q.id));
+    },
+  );
 }

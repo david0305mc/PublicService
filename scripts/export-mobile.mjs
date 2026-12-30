@@ -71,7 +71,7 @@ const bank = {
   programs: examRules.programs,
   examRules,
   tracks: curriculum.tracks.filter(track => {
-    const professional = track.subjectIds.filter(id => !['korean','english','history'].includes(id));
+    const professional = track.id === 'regional9' ? track.subjectIds : track.subjectIds.filter(id => !['korean','english','history'].includes(id));
     return questions.some(q => q.kind === 'official' && professional.includes(q.subjectId) &&
       (track.source ? q.examType === track.source : ['national','local'].includes(q.examType)));
   }),

@@ -14,6 +14,13 @@ from mobile_subject_gaps import ROOT, read, verified
 seven = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-seven.py'))
 civil, NOTICE = seven['civil'], seven['NOTICE']
 PAPERS = {
+    'regional9': dict(name='지역인재 9급 수습직원', grade='9급', track='지역인재 수습직원',
+                      date='2026-08-29', final='2026-09-06', booklet='가',
+                      problem=6017, decision=6018, portal='15127682', count=20,
+                      archive='c4541fa6b5059eb7d67ead49e6d8776154fa9c331f0db61f3c4bef90958b673f',
+                      public='c4541fa6b5059eb7d67ead49e6d8776154fa9c331f0db61f3c4bef90958b673f',
+                      key='ed0e0adbbda79bf0ddabfe603d7bd60ad517e1fbeb04519ced88e8108dd203fc',
+                      subjects={'korean': '국어', 'english': '영어', 'history': '한국사'}),
     'psat5': dict(name='국가직 5급 1차', grade='국가직 5급', track='1차 PSAT·헌법',
                   date='2026-03-07', final='2026-03-16', booklet='나',
                   problem=5980, decision=5982, portal='15060909', count=40,
@@ -34,6 +41,8 @@ PAPERS = {
 
 def paper_spec(exam, subject):
     spec = PAPERS[exam]
+    if exam == 'regional9':
+        return dict(spec, choices=4, profile='regional9-choice')
     if exam == 'psat5' and subject == 'constitution':
         return dict(spec, count=25, choices=4, profile='psat5-constitution')
     return dict(spec, choices=5, profile=exam+'-choice')
@@ -65,6 +74,17 @@ def verify_parallel_text(path, pdf, subject):
 
 
 def final_answers(path, spec, subject):
+    if spec['problem'] == 6017:
+        with fitz.open(path) as doc:
+            heading = doc[0].get_text().replace('\x01', '').split('2026년도 우수인재')[0]
+        cells = heading.split()
+        if '지역인재 9급' not in heading or cells.count('㉮') != 3:
+            raise ValueError('지역인재 정답표 책형 불일치')
+        start = cells.index(spec['subjects'][subject])
+        answers = list(map(int, cells[start+2:start+22]))
+        if cells[start+1] != '㉮' or len(answers) != 20 or not all(1 <= v <= 4 for v in answers):
+            raise ValueError('지역인재 정답표 행 불일치')
+        return 1, answers
     page = list(spec['subjects']).index(subject) + 1
     with fitz.open(path) as doc:
         text = doc[page-1].get_text()
@@ -178,7 +198,7 @@ def main(exam, subject, check):
     if catalog['examRules']['profiles'].setdefault(spec['profile'], profile) != profile:
         raise ValueError('채점 규칙 변경 감지')
     for key, label in spec['subjects'].items():
-        if key == 'constitution':
+        if key == 'constitution' or exam == 'regional9':
             continue
         append(c['subjects'], 'id', dict(id=key, name=label, short=label[:2], icon='book',
                                         description='공직적격성평가', tint='#eaf5ef', color='#187767'))

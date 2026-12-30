@@ -989,6 +989,7 @@ String sourceLabelV2(String source) =>
     const {
       'national': '국가직',
       'local': '지방직',
+      'regional9': '지역인재 9급',
       'national7': '국가직 7급',
       'psat5': '국가직 5급 1차',
       'psat7': '국가직 7급 1차',
