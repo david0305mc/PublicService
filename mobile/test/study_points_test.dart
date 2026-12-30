@@ -67,6 +67,32 @@ void main() {
     },
   );
 
+  test(
+    'weekly points start again on Monday and the total keeps growing',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final sunday = DateTime(2027, 1, 3, 23, 59);
+      final monday = DateTime(2027, 1, 4);
+      await solve(
+        c,
+        true,
+        DateTime(2026, 12, 27, 12),
+      ); // Sunday, a week earlier
+      await solve(c, true, DateTime(2026, 12, 28)); // Monday
+      await solve(c, true, DateTime(2026, 12, 28, 1)); // Same day, no point
+      await solve(c, false, DateTime(2026, 12, 29));
+      await solve(c, true, sunday);
+      expect(c.pointsInWeek(sunday), 2);
+      expect(c.pointsLastWeek(sunday), 1);
+      expect(c.pointsInWeek(monday), 0);
+      expect(c.pointsLastWeek(monday), 2);
+      await solve(c, true, monday);
+      expect(c.pointsInWeek(monday), 1);
+      expect(c.pointsInWeek(sunday), 2);
+      expect(c.points, 4);
+    },
+  );
+
   testWidgets('home and grading show points on a narrow phone', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -78,7 +104,8 @@ void main() {
     await solve(c, true, DateTime.now());
     await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
     await tester.pumpAndSettle();
-    expect(find.text('학습 포인트 1P · 오늘 +1P'), findsOneWidget);
+    expect(find.text('포인트 이번 주 1P · 누적 1P'), findsOneWidget);
+    expect(find.text('오늘 +1P · 지난주 0P'), findsOneWidget);
 
     Future<void> expectReader(String text) async {
       await tester.ensureVisible(find.text('이어 풀기'));
@@ -99,7 +126,21 @@ void main() {
     await solve(c, true, DateTime.now());
     await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
     await tester.pumpAndSettle();
-    expect(find.text('학습 포인트 1P · 오늘 +1P'), findsOneWidget);
+    expect(find.text('포인트 이번 주 1P · 누적 1P'), findsOneWidget);
+    expect(find.text('오늘 +1P · 지난주 0P'), findsOneWidget);
     await expectReader('이 문제의 오늘 포인트는 이미 받았어요');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('마이페이지'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('자세히'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('자세히'));
+    await tester.pumpAndSettle();
+    expect(find.text('포인트 이번 주 1P · 누적 1P'), findsOneWidget);
+    expect(find.text('지난주 0P'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

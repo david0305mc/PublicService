@@ -824,6 +824,7 @@ class _HomeState extends State<Home> {
   Widget stats() {
     final attempts = c.attempts;
     final correct = attempts.where((a) => a['correct'] == true).length;
+    final now = DateTime.now();
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -845,13 +846,18 @@ class _HomeState extends State<Home> {
               ),
               const SizedBox(height: 12),
               Text(
-                '학습 포인트 ${c.points}P',
+                '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              const Text('정답을 맞히면 1P, 같은 문제는 하루에 한 번만 쌓여요.'),
+              const SizedBox(height: 4),
+              Text('지난주 ${c.pointsLastWeek(now)}P'),
+              const SizedBox(height: 4),
+              const Text(
+                '정답을 맞히면 1P, 같은 문제는 하루에 한 번만 쌓여요. 주간 포인트는 월요일에 새로 시작하고 누적 포인트는 계속 쌓여요.',
+              ),
             ],
           ),
         ),
@@ -1007,9 +1013,14 @@ class _HomeState extends State<Home> {
                 children: [
                   Icon(Icons.person_outline, color: pine),
                   SizedBox(width: 8),
-                  Text(
-                    '게스트로 학습 중',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  Expanded(
+                    child: Text(
+                      '게스트로 학습 중',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ],
               ),

@@ -113,7 +113,8 @@ extension _HomeLibraryViews on _HomeState {
         .map((a) => a['questionId'])
         .toSet()
         .length;
-    final todayPoints = c.pointsOn(dayKey(DateTime.now()));
+    final now = DateTime.now();
+    final todayPoints = c.pointsOn(dayKey(now));
     final goal = c.state['settings']['dailyGoal'] as int;
     final allDue = c.dueQuestions();
     final review = allDue.where(c.matchesMyExam).toList();
@@ -281,11 +282,16 @@ extension _HomeLibraryViews on _HomeState {
               ),
               const SizedBox(height: 12),
               Text(
-                '학습 포인트 ${c.points}P · 오늘 +${todayPoints}P',
+                '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
                 ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '오늘 +${todayPoints}P · 지난주 ${c.pointsLastWeek(now)}P',
+                style: const TextStyle(color: Color(0xFFDBF5E9)),
               ),
               const SizedBox(height: 18),
               if (current != null) ...[
