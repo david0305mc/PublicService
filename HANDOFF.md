@@ -696,3 +696,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-systemsecurity.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 16문항과 선지 해설 64개 수록. 공고 PDF 2쪽의 수록분과 5번 그림을 대조했다. 2번 RFC 4880, 7번 OWASP 파일 업로드 보호 지침, 12번 OAuth 인가와 OpenID Connect 인증의 구별, 15번 RFC 5424, 19번 Microsoft 계정 로그온 감사 문서를 확인했다. 시험의 단순화된 표현은 선지 해설에서 구별했다.
 - 앱 mobile-cf8d8b7790ab27232e9e, 기존 12,924문항 원장 유지, 총 12,940문항. 9급 누적 8,041개. Python 91개, Node 44개, Flutter 325개, 이미지 3,907개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 4·16·18·20번은 웹 취약점 점검 절차, 필터링 우회, 원격 침입 도구 및 분석 회피 관련으로 보류. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,519개 번호에 무효 문항 포함. 다음은 2024 국가직 조경계획및설계 가책형 1번부터, 이어 조경학.
+
+### 2024년 국가직 조경계획및설계 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-landscapeplan.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽 대조. 6·11번 면적 위첨자와 14·18번 책 제목 괄호 확인. 시험일 도시공원녹지법 제15조, 시행령 제24조의2 별표 1의2와 시행규칙 제13조 별표 6, 생물다양성법 제16조, 주차장법 시행규칙 제3조 표, 도시계획시설규칙 제59·61조, 산림휴양법 제22조의2, 관광진흥법 제70조, 청소년활동 진흥법 제10조, 농어촌정비법·수목원정원법 각 제2조 대조. 환경부 생태관광지역 운영·관리 가이드라인 7~8쪽과 KDS 34 40 10 식재밀도 및 34 70 20 저습지 정의를 참고했다.
+- 앱 mobile-b8e5fbdf15e8c19bfcb0, 기존 12,940문항 원장 유지, 총 12,960문항. 9급 누적 8,061개. Python 92개, Node 44개, Flutter 326개, 이미지 3,907개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,499개 번호에 무효 문항 포함. 다음은 2024 국가직 조경학 가책형 1번부터, 이어 직업상담심리학개론.

@@ -676,6 +676,16 @@ class ReviewedNineHistory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '보류 근거'):
             builder['build'](review)
 
+    def test_2024_landscapeplan_titles(self):
+        rows = read('mobile/content/nine-history/national-2024-landscapeplan.json')['questions']
+        for index in (5, 10):
+            self.assertTrue(any(t.get('sup') and t.get('text') == '2'
+                                for option in rows[index]['content']['options']
+                                for line in option for t in line))
+        self.assertIn('『삼국사기』', rows[13]['options'][0])
+        self.assertIn('『일본서기』', rows[13]['options'][1])
+        self.assertIn('『궁궐지』', rows[17]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -1831,6 +1831,12 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             title, = [t for line in q['promptBlocks'] for t in line if '\U000f0854' in t.get('text', '')]
             assert title['text'].count('\U000f0855') == 1
             title['text'] = title['text'].replace('\U000f0854', '『').replace('\U000f0855', '』')
+        if folder == 'images/national/2024/landscapeplan/' and n in (14, 18):
+            blocks_with_titles = [q['promptBlocks']] if n == 18 else [o['blocks'] for o in q['options'][:2]]
+            for group in blocks_with_titles:
+                marks = [t for line in group for t in line if t.get('text') in ('\U000f0854', '\U000f0855')]
+                assert [t['text'] for t in marks] == ['\U000f0854', '\U000f0855']
+                marks[0]['text'], marks[1]['text'] = '『', '』'
         if (r['subjectId'], r['year'], n) == ('landscapeplan', 2025, 20):
             citation = q['promptBlocks'][1][1]
             title = '\U000f0854대동사강\U000f0855'

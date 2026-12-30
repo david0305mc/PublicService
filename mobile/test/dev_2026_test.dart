@@ -1082,6 +1082,23 @@ void main() {
     }
   });
 
+  testWidgets('2024 landscapeplan titles and units at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['06', '11', '14', '18', '20']) {
+      final q = bank.byId['official-2024-national-landscapeplan-$number']!;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('2024 election long options at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
