@@ -111,7 +111,14 @@ def report():
         limit = 40 if title == '2차 2교시' else 80
         pending = set()
         if limit == 40:
-            pending = set(read('mobile/content/reviews/2026-stage2-session2-review.json')['pendingOriginalNumbers'])
+            review = read('mobile/content/reviews/2026-stage2-session2-review.json')
+            pending = numbered(review['pendingQuestions'], '공인중개사 보류')
+            require(sorted(pending) == review['pendingOriginalNumbers'], '공인중개사 보류 번호')
+            key = read('mobile/content/reviews/2026-stage2-key.json')
+            session = next(k for k in key['sessions'] if k['session'] == review['session'])
+            for entry in review['pendingQuestions']:
+                answer = session['answers'][entry['number'] - session['firstNumber']]
+                require(not entry['publishReady'] and entry['answer'] == answer, '공인중개사 보류 정답')
         partition(numbers, pending, set(range(1, limit + 1)), '공인중개사 ' + title)
         for subject in dict.fromkeys(q['subjectId'] for q in items):
             count = sum(q['subjectId'] == subject for q in items)
@@ -216,7 +223,7 @@ def report():
         lines.append(f'|{title}|{name}|{count} / 40|{omitted}|')
     lines.extend([
         '', f"[공식 최종정답]({questions[REALTOR[0][0]][0]['answerSourceUrl']}) · "
-        '[2차 2교시 보류 기록](2026-stage2-session2-review.json)',
+        '[24번 등기선례 대조](realtor-2026-session2-q24.md)',
         '', '## 경찰 순경 공채', '',
         f"[1차]({police[0]['paperUrl']})는 [정정 가답안]({police[0]['keyUrl']})까지만 확인했다. "
         f"[2차]({police[1]['paperUrl']})는 [최종답안]({police[1]['keyUrl']})에 따라 자료실 풀이를 제공한다.", '',

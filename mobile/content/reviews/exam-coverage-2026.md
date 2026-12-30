@@ -127,7 +127,7 @@
 |2차 1교시|부동산공법|40 / 40|없음|
 |2차 2교시|부동산공시법령 및 세법|39 / 40|24|
 
-[공식 최종정답](https://www.q-net.or.kr/cst003.do?artlSeq=5283337&boardId=Q004&gId=08&gSite=L&id=cst00302&menuType=cst00310) · [2차 2교시 보류 기록](2026-stage2-session2-review.json)
+[공식 최종정답](https://www.q-net.or.kr/cst003.do?artlSeq=5283337&boardId=Q004&gId=08&gSite=L&id=cst00302&menuType=cst00310) · [24번 등기선례 대조](realtor-2026-session2-q24.md)
 
 ## 경찰 순경 공채
 
