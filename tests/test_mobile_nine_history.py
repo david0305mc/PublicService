@@ -235,6 +235,17 @@ class ReviewedNineHistory(unittest.TestCase):
         for start, ages in enumerate(table['rows'][1], 1):
             self.assertEqual(list(map(int, ages.split(','))), list(range(start, 31, 5)))
 
+    def test_algorithms_nested_heap(self):
+        rows = read('mobile/content/nine-history/national-2025-algorithms.json')['questions']
+        self.assertIn('Ω(n²)', rows[10]['options'][0])
+        q = rows[15]
+        self.assertEqual([a['target'] for a in q['media']], ['prompt'] + ['option'] * 4)
+        parts = [q['content']['prompt'], *q['content']['options']]
+        for part, media in zip(parts, q['media']):
+            token, = [t for line in part for t in line if t['type'] == 'image']
+            self.assertEqual(token['path'], media['path'])
+        self.assertIn('1b9283c14ca6', q['media'][0]['path'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

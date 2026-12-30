@@ -56,6 +56,14 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2025, 'algorithms'): [
+            ('BinData/image2.tif', '772a12fa13fb2117a56568e00ae13336b007841dddeeeb1691a45a8388974904', 5, 'prompt'),
+            ('BinData/image3.tif', '711e3f5e945e51c46fbfa9847825cd237d1f7976e071c28cc9a836e6b9bb05c5', 15, 'prompt'),
+            ('BinData/image5.tif', '0ca61b84160331d0f1e47209230ae49647975516ee3c045cdbc0d76b551f77b6', 16, 'option'),
+            ('BinData/image6.tif', '824892da72e19a4e1f4773c40fbc20b19bc88fb8c0997ad8792a305bbd7c7021', 16, 'option'),
+            ('BinData/image7.tif', 'c8d13b2d779fe4634a2bd4342dcff092b9a360c6214b6c84a7f179952c3d99aa', 16, 'option'),
+            ('BinData/image8.tif', '1b8cedcd3200b7f2aed0dc5fa20a918a2b2b76d51613d6f98af65f35235b5148', 16, 'option'),
+            ('BinData/image9.tif', '8a3f68fa8b09bb38355d5203762f2f1807519cd0abd53d95a8fc0fe99dfe9ed1', 19, 'prompt')],
         ('local', 2025, 'libraryreference'): [
             ('BinData/image2.tif', 'cf2823968dc93be736e7ffc0ccc622995c633e7c26e432ad51322ddf6dc898f8', 2, 'option'),
             ('BinData/image3.tif', '4a8ff30b1abb4816af66056f6d450773e1786dae8ad765a027159a738c4a3721', 2, 'option'),
@@ -72,6 +80,9 @@ def build(r, *, check=True):
             ('BinData/image2.tif', 'bb50061d17a9aa1981ea1c5c54555da04279f65ad079d4dc501667be8fc8df82', 8, 'prompt')],
     }.get((exam, year, subject), [])
     require(placements == expected, '그림 대조 필요')
+    if (exam, year, subject) == ('national', 2025, 'algorithms'):
+        # The initial heap is inside a nested table, absent from imageCandidates.
+        expected.insert(2, ('BinData/image4.tif', '1b9283c14ca6a94319bc710b35463e485fb73a1d84e654fc2db0adcc929840ff', 16, 'prompt'))
     # Re-extract under an isolated root, never rewrite the shared staging area.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         path = Path(tmp)/source['path']
@@ -81,6 +92,8 @@ def build(r, *, check=True):
             dict(r, solutions=[dict(s, formula='') for s in r['solutions']]),
             '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp), check_images=check)
     require(len(images) == len(expected) and len(rows) == 20, '내용 확인 필요')
+    require([(a['sourceMember'], a['sha256']) for a in images] ==
+            [item[:2] for item in expected], '원본 그림 순서')
     require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==
             [(n, target, a['path']) for (_, _, n, target), a in zip(expected, images)], '그림 위치')
     instructions = None

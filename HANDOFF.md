@@ -396,3 +396,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-economicsintro.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 게임 A~D의 갑·을 보수표, 17번 생산량·가격 표와 20번 비용표를 원본 셀과 대조했다. 재화·화폐시장 동시균형 175, 공공재 8, 종량세 귀착 1·2, 선물환율 약 1,047.62원, GDP디플레이터 120 및 3개 생산 시 이윤 10만 원을 재계산했다.
 - 앱 mobile-83835541a26d9bf192ea, 기존 11,928문항 원장 유지, 총 11,948문항. 9급 누적 7,049개. Python 41개, Node 44개, Flutter 48개, 이미지 3,636개 및 웹 고정 4,291개 검사 통과. 360 폭의 경제학 표·수식과 세법개론부터 이번 9과목의 180개 ID·최종정답 및 선지 해설 720개를 대조했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,511개 번호에 무효 문항 포함. 다음은 2025 국가직 알고리즘 나책형 1번 연속 부분합. 16번 본문의 삽입 전 힙 그림은 HWPX 중첩 표 안의 BinData/image4.tif여서 자동 추출 그림 7개에 별도 추가 필요. 2025 미수록은 국가직 260개, 지방직 200개, 지역인재 60개 번호.
+
+### 2025년 국가직 알고리즘 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-algorithms.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [Princeton 알고리즘 교재](https://algs4.cs.princeton.edu/43mst/)와 그래프를 대조하고 연속합 10, 허프만 높이 3, 이진 탐색 누계 5·9, 다섯 번째 간선 bf를 확인했다. 16번 중첩 표의 image4.tif를 별도 검증하여 삽입 전 힙을 복원하고 전체 그림 8장과 위치를 확인했다.
+- 앱 mobile-213624f5c142654c9003, 기존 11,948문항 원장 유지, 총 11,968문항. 9급 누적 7,069개. Python 42개, Node 44개, Flutter 49개, 이미지 3,644개 및 웹 고정 4,291개 검사 통과. 360 폭에서 힙 그림 5장 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,491개 번호에 무효 문항 포함. 다음은 2025 국가직 기계설계 1번 설계 고려 사항.

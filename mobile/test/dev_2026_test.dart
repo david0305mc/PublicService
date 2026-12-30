@@ -260,6 +260,7 @@ void main() {
     ('local-libraryreference-02', 4),
     ('national-construction-04', 4),
     ('national-database-14', 1),
+    ('national-algorithms-16', 5),
   ]) {
     testWidgets('2025 $id images at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

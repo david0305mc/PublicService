@@ -566,6 +566,11 @@ def equation(script):
                   'THETA(2^{n})': 'Θ(2ⁿ)', 'THETA(n^{3})': 'Θ(n³)', 'THETA(n!)': 'Θ(n!)',
                   'THETA(nlogn)': 'Θ(n log n)', 'h(x)=xmod13': 'h(x) = x mod 13'}
     compact = ''.join(script.replace(chr(96), '').split())
+    complexity.update({
+        'O(logn)': 'O(log n)', 'h(k)=kmod8': 'h(k) = k mod 8',
+        'f(n)=7nlogn+logn-20n+6': 'f(n) = 7n log n + log n − 20n + 6',
+        'f(n)=OMEGA(n^{2})': 'f(n) = Ω(n²)', 'f(n)=O(n^{2})': 'f(n) = O(n²)',
+        'f(n)=THETA(nlogn)': 'f(n) = Θ(n log n)', 'f(n)+n^{2}=O(n^{2})': 'f(n) + n² = O(n²)'})
     if compact in complexity:
         return complexity[compact]
     if 'THETA' in script:
@@ -596,6 +601,9 @@ def table(xml, accounting=False, algorithms=False):
         return dict(type='text', text='\n'.join(lines))
     if scripts == ['R', 'Q  _{1}', 'I  _{rm B it}', 'V  _{CC}']:
         return dict(type='text', text='ㄱ. 저항 R\nㄴ. Q₁의 이미터 면적\nㄷ. 바이어스 전류 I_B\nㄹ. 바이어스 전압 V_CC')
+    if algorithms and len(scripts) == 1:
+        assert scripts[0].startswith('f(n)=7n')
+        return dict(type='text', text=equation(scripts[0]))
     if scripts and scripts != list('ABCDF'):
         labels = [inline_text(t) for t in root.iterfind('.//{*}t') if inline_text(t).strip()]
         assert len(scripts) == 7 and len(labels) == 5
@@ -664,7 +672,7 @@ def table(xml, accounting=False, algorithms=False):
         if rows[0][0] == '배열':
             assert rows[0] == ['배열', '65', '40', '80', '15'] and len(rows[1]) == 2
             return dict(type='text', text='  '.join(rows[0]) + '\n' + ''.join(rows[1]))
-        caption = {'분말 종류': '분말별 무게와 이익', '위치': '배열', '버킷 번호': '해시 테이블',
+        caption = {'분말 종류': '분말별 무게와 이익', '위치': '배열', '버킷 번호': '해시 테이블', '인덱스': '해시 테이블',
                    '초기 상태': '정렬 단계', '문자': '문자별 빈도수'}[rows[0][0]]
         assert all(len(row) == len(rows[0]) for row in rows)
         return dict(type='table', caption=caption, rows=rows)
@@ -1124,6 +1132,8 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 elif ids in (['image10'], ['image11']) and 'BinData/image10.TIF' in image:
                     alt = '(가) 두 D 래치와 인버터' if ids == ['image10'] else '(나) 클록과 입력 파형'
                     line.append(dict(type='image', path=image['BinData/'+ids[0]+'.TIF'], alt=alt))
+                elif algorithms and ids == ['image4']:
+                    line.append(dict(type='image', path=image['BinData/image4.tif'], alt='삽입 전 최대 힙'))
                 elif chemical and ids:
                     assert ids == ['image2']
                     line.append(dict(type='image', path=image['BinData/image2.TIF'], alt=image['alt']))
@@ -1171,7 +1181,7 @@ def plain(lines):
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)
 
 
-def native_graphs(r, folder, members):
+def native_graphs(r, folder, members, *, check_images):
     with zipfile.ZipFile(ROOT/r['sourceFile']) as z:
         for member in members:
             raw = z.read(member)
@@ -1182,7 +1192,13 @@ def native_graphs(r, folder, members):
             data = buf.getvalue()
             digest = hashlib.sha256(data).hexdigest()
             path = folder+digest+'.webp'
-            (ROOT/'mobile/content'/path).write_bytes(data)
+            dest = ROOT/'mobile/content'/path
+            if check_images or dest.exists():
+                if dest.read_bytes() != data:
+                    raise ValueError('원본 그림 불일치 '+path)
+            else:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
             yield dict(path=path, sourceFile=r['sourceFile'], sourceSha256=r['sourceSha256'],
                        reviewedAt=r['checkedAt'], sourceCropPixels=[0,0,*im.size],
                        sha256=digest, bytes=len(data), width=im.width, height=im.height,
@@ -1251,13 +1267,15 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                             **{k: a[k] for k in ('sha256','bytes','width','height','sourceMember',
                                                  'sourceMemberSha256','lossless','resized')}))
     if folder == 'images/local/2025/computer/':
-        figures.extend(native_graphs(r, folder, [f'BinData/image{i}.tif' for i in range(3, 7)]))
+        figures.extend(native_graphs(r, folder, [f'BinData/image{i}.tif' for i in range(3, 7)], check_images=check_images))
     if folder == 'images/national/2026/industrialchemistry/':
-        figures.extend(native_graphs(r, folder, ['BinData/image2.TIF']))
+        figures.extend(native_graphs(r, folder, ['BinData/image2.TIF'], check_images=check_images))
     if folder == 'images/national/2026/database/':
-        figures.extend(native_graphs(r, folder, ['BinData/image3.TIF']))
-    if r['subjectId'] == 'electronics':
-        figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF']))
+        figures.extend(native_graphs(r, folder, ['BinData/image3.TIF'], check_images=check_images))
+    if r['year'] == 2026 and r['subjectId'] == 'electronics':
+        figures.extend(native_graphs(r, folder, ['BinData/image10.TIF', 'BinData/image11.TIF'], check_images=check_images))
+    if folder == 'images/national/2025/algorithms/':
+        figures[2:2] = list(native_graphs(r, folder, ['BinData/image4.tif'], check_images=check_images))
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['database_2025'] = folder == 'images/national/2025/database/'
     paths['alt'] = {
@@ -1324,6 +1342,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if folder == 'images/national/2025/algorithms/':
+            paths['alt'] = {5: '정렬 과정', 15: '최소 신장 트리 문제의 그래프', 19: '깊이 우선 탐색 그래프'}.get(n)
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
                         styles, **flags)
         printed = queue and n == 9
@@ -1343,7 +1363,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             if r['subjectId'] == 'database':
                 label = ' 선행 그래프'
             if r['subjectId'] == 'algorithms':
-                label = ' 신장 트리'
+                label = ' 최대 힙' if r['year'] == 2025 else ' 신장 트리'
             if folder == 'images/national/2025/construction/' and n == 4:
                 label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
