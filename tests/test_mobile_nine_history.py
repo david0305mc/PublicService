@@ -624,6 +624,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('C→B', rows[11]['media'][2]['alt'])
         self.assertEqual(rows[19]['options'][1], 'T(n) = T(n/2) + c, Θ(log₂ n)')
 
+    def test_2024_forest_units_and_compounding(self):
+        rows = read('mobile/content/nine-history/national-2024-management.json')['questions']
+        for n, powers in ((7, ['2', '3']), (13, ['3'] * 4), (14, ['33']), (18, ['8'])):
+            self.assertEqual([t['text'] for line in rows[n-1]['content']['prompt']
+                              for t in line if t.get('sup') and t['text'].strip()], powers)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
