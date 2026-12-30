@@ -333,6 +333,23 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 local reaction rates at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['06', '07', '17']) {
+      final q = bank.byId['official-2025-local-chemicalengineering-$number']!;
+      if (number == '06') expect(q.body, contains('k₋₁'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 bearing coefficients and chain speed at phone width', (
     tester,
   ) async {
@@ -447,6 +464,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('local-chemicalengineering-05', 1),
+    ('local-chemicalengineering-14', 1),
     ('local-chemistry-07', 1),
     ('local-communications-18', 2),
     ('local-communications-19', 1),

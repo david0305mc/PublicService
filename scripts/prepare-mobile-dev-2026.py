@@ -1319,6 +1319,20 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         assert not re.search('[A-Z_{}]', value)
                         line.append(dict(type='text', text=value, sourceScript=script))
                         continue
+                if image.get('local_chemical_engineering'):
+                    key = ''.join(script.replace('`', '').split())
+                    value = {
+                        'rm6CO_{2}+6H_{2}OrarrowC_{6}H_{12}O_{6}+6O_{2}': '6CO₂ ＋ 6H₂O → C₆H₁₂O₆ ＋ 6O₂',
+                        'rmArarrowB': 'A → B', 'rmA->B': 'A → B',
+                        'rmA+BRELEXARROW{itk_{1}rm}{itk_{-1}rm}rmC': 'A ＋ B ⇄(k₁, k₋₁) C',
+                        'rmRELrarrow{itk_{2}rm}{}rmD': ' ─(k₂)→ D',
+                        'rmA+Brarrow2C+D': 'A ＋ B → 2C ＋ D',
+                        'ln2': 'ln 2', 'ln10': 'ln 10', 'rmDELTAitS': 'ΔS',
+                    }.get(key)
+                    if value:
+                        line.append(dict(type='text', text=value, sourceScript=script))
+                        continue
+                    display = display.replace('–', '-')
                 if image.get('local_electrical'):
                     code = ''.join(script.replace('`', '').split())
                     if 'dot' in code or 'TRIANGLE' in code:
@@ -1568,6 +1582,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['chemistry_2025'] = paths['local_chemistry'] or folder == 'images/national/2025/chemistry/'
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
     paths['local_communications'] = folder == 'images/local/2025/communications/'
+    paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
@@ -1660,6 +1675,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {18: '선분 PQ로 나눈 삼각형의 넓이와 변의 길이', 20: '필지 경계점 A, B, C, D의 좌표'}.get(n)
         if paths['local_communications']:
             paths['alt'] = {18: '병렬 경로와 직렬 블록의 연결', 19: '이산 랜덤변수의 값별 확률'}.get(n)
+        if paths['local_chemical_engineering']:
+            paths['alt'] = {5: '다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계',
+                            14: '속도구배와 전단응력의 관계를 나타낸 그래프 A~D'}.get(n)
         if paths['local_electrical']:
             paths['alt'] = {2: '전압원과 전류원이 있는 저항 회로', 3: '커패시터의 두 연결 방식',
                             5: '교류 전원과 부하', 6: '단자 a와 b 사이의 회로', 7: 'Y 결선된 3상 부하',

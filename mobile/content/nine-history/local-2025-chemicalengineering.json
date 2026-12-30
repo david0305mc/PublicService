@@ -1,0 +1,5843 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2025-local-chemicalengineering-01",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "에너지의 차원",
+      "prompt": "에너지의 단위가 아닌 것은?",
+      "options": [
+        "lbf ft",
+        "psia ft3",
+        "dyne cm",
+        "Btu ft"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "에너지의 단위가 아닌 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  lb"
+              },
+              {
+                "type": "text",
+                "text": "f ",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "ft"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  psia ft"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "dyne cm"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Btu ft"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "에너지의 단위가 아닌 것은?\n①lbf ft\n②psia ft3\n③dyne cm\n④Btu ft",
+      "answer": 3,
+      "explanation": "일은 힘에 이동 거리를 곱한 양이다. 압력은 힘을 면적으로 나눈 값이므로 부피를 곱하면 역시 일의 차원이 된다.",
+      "choiceNotes": [
+        "파운드힘에 길이 피트를 곱한 일의 단위다.",
+        "절대압력에 부피를 곱한 값으로 단위 환산을 거치면 에너지로 표시된다.",
+        "다인에 센티미터를 곱한 것은 CGS 단위계에서 1 에르그에 해당한다.",
+        "Btu 자체가 에너지 단위라서 피트를 곱하면 길이 차원이 하나 더 붙는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 1,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-02",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "광합성 물질수지",
+      "prompt": "이산화탄소(CO_(2))는 광합성 반응(6CO₂ ＋ 6H₂O → C₆H₁₂O₆ ＋ 6O₂)을 통해 포도당(C_(6)H_(12)O_(6))으로 전환된다. 180 kg의 포도당을 생산하기 위해 필요한 이산화탄소의 양[kg]은? (단, H, C, O의 원자량은 각각 1, 12, 16이다)",
+      "options": [
+        "44",
+        "132",
+        "180",
+        "264"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "이산화탄소("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm CO _{2}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "O"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "CO_(2)"
+            },
+            {
+              "type": "text",
+              "text": ")는 광합성 반응("
+            },
+            {
+              "type": "text",
+              "text": "6CO₂ ＋ 6H₂O → C₆H₁₂O₆ ＋ 6O₂",
+              "sourceScript": "rm `6CO _{2} `+`6H _{2} O`` rarrow ``C _{6} H _{12} O _{6} `+`6O _{2}"
+            },
+            {
+              "type": "text",
+              "text": ")을 통해 포도당("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm`C _{6} H _{12} O _{6}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "6"
+                    ]
+                  ]
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "H"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "12"
+                    ]
+                  ]
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "O"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "6"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(6)H_(12)O_(6)"
+            },
+            {
+              "type": "text",
+              "text": ")으로 전환된다. "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 180",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "180"
+                ]
+              ],
+              "label": "180"
+            },
+            {
+              "type": "text",
+              "text": " kg의 포도당을 생산하기 "
+            },
+            {
+              "type": "text",
+              "text": "위해 필요한 이산화탄소의 양[kg]은? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm`H",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "H"
+                ]
+              ],
+              "label": "H"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmC",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "C"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmO",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "O"
+                ]
+              ],
+              "label": "O"
+            },
+            {
+              "type": "text",
+              "text": "의 원자량은 "
+            },
+            {
+              "type": "text",
+              "text": "각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "1",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "1"
+                ]
+              ],
+              "label": "1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "12",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "12"
+                ]
+              ],
+              "label": "12"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "16",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "16"
+                ]
+              ],
+              "label": "16"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "44",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "44"
+                  ]
+                ],
+                "label": "44"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "132",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "132"
+                  ]
+                ],
+                "label": "132"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "180",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "180"
+                  ]
+                ],
+                "label": "180"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "264",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "264"
+                  ]
+                ],
+                "label": "264"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "이산화탄소(CO_(2))는 광합성 반응(6CO₂ ＋ 6H₂O → C₆H₁₂O₆ ＋ 6O₂)을 통해 포도당(C_(6)H_(12)O_(6))으로 전환된다. 180 kg의 포도당을 생산하기 위해 필요한 이산화탄소의 양[kg]은? (단, H, C, O의 원자량은 각각 1, 12, 16이다)\n①44\n②132\n③180\n④264",
+      "answer": 3,
+      "explanation": "포도당의 몰질량은 6×12＋12＋6×16＝180 kg/kmol이다. 포도당 1 kmol이 생성될 때 이산화탄소는 반응식 계수에 따라 6 kmol 소모된다.",
+      "choiceNotes": [
+        "44 kg은 이산화탄소 1 kmol의 질량이다.",
+        "132 kg은 3 kmol로 필요한 양의 절반이다.",
+        "180 kg은 포도당의 질량이며 물과 산소까지 수지에 포함해야 한다.",
+        "이산화탄소 6 kmol에 44 kg/kmol을 곱하면 264 kg이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 2,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-03",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "열가소성 고분자",
+      "prompt": "열가소성 고분자에 대한 설명으로 옳은 것은?",
+      "options": [
+        "망상 또는 네트워크형 분자구조를 갖는다.",
+        "폴리염화비닐(PVC)과 폴리에틸렌(PE)이 대표적인 예이다.",
+        "냉각 시 연화되어 성형 가공성이 개선된다.",
+        "가열 시 많은 화학적 가교결합이 형성되어 가공 유동성이 줄어든다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "열가소성 고분자에 대한 설명으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "망상 또는 네트워크형 분자구조를 갖는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "폴리염화비닐(PVC)과 폴리에틸렌(PE)이 대표적인 예이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "냉각 시 연화되어 성형 가공성이 개선된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "가열 시 많은 화학적 가교결합이 형성되어 가공 유동성이 "
+              },
+              {
+                "type": "text",
+                "text": "줄어든다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "열가소성 고분자에 대한 설명으로 옳은 것은?\n①망상 또는 네트워크형 분자구조를 갖는다.\n②폴리염화비닐(PVC)과 폴리에틸렌(PE)이 대표적인 예이다.\n③냉각 시 연화되어 성형 가공성이 개선된다.\n④가열 시 많은 화학적 가교결합이 형성되어 가공 유동성이 줄어든다.",
+      "answer": 1,
+      "explanation": "열가소성 수지는 가열하면 사슬이 움직이기 쉬워져 성형할 수 있고 냉각하면 다시 굳는다. 사슬 사이의 영구적인 가교 여부를 살핀다.",
+      "choiceNotes": [
+        "조밀한 망상 가교 구조는 경화된 열경화성 수지의 특징이다.",
+        "PVC와 PE는 가열하여 성형할 수 있는 대표적인 열가소성 수지다.",
+        "연화되는 방향은 냉각이 아니라 가열이다.",
+        "가열로 가교가 많이 생겨 흐름이 제한되는 것은 열경화성 수지의 경화 과정이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 3,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-04",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "가역 열기관",
+      "prompt": "열효율이 0.4인 수증기 동력장치가 있다. 이 동력장치로 들어가는 수증기의 온도가 800 K일 때, 나오는 수증기의 온도[K]는? (단, 수증기 동력장치는 자체 열손실이 없는 가역적 기관이고, 수증기는 이상기체이다)",
+      "options": [
+        "240",
+        "320",
+        "400",
+        "480"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "열효율이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.4",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.4"
+                ]
+              ],
+              "label": "0.4"
+            },
+            {
+              "type": "text",
+              "text": "인 수증기 동력장치가 있다. 이 동력장치로 들어가는 "
+            },
+            {
+              "type": "text",
+              "text": "수증기의 온도가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 800",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "800"
+                ]
+              ],
+              "label": "800"
+            },
+            {
+              "type": "text",
+              "text": " K일 때, 나오는 수증기의 온도[K]는? (단, 수증기 "
+            },
+            {
+              "type": "text",
+              "text": "동력장치는 자체 열손실이 없는 가역적 기관이고, 수증기는 이상"
+            },
+            {
+              "type": "text",
+              "text": "기체이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "240",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "240"
+                  ]
+                ],
+                "label": "240"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "320",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "320"
+                  ]
+                ],
+                "label": "320"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "400",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "400"
+                  ]
+                ],
+                "label": "400"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "480",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "480"
+                  ]
+                ],
+                "label": "480"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "열효율이 0.4인 수증기 동력장치가 있다. 이 동력장치로 들어가는 수증기의 온도가 800 K일 때, 나오는 수증기의 온도[K]는? (단, 수증기 동력장치는 자체 열손실이 없는 가역적 기관이고, 수증기는 이상기체이다)\n①240\n②320\n③400\n④480",
+      "answer": 3,
+      "explanation": "문제의 두 절대온도를 각각 고온부와 저온부 온도로 보고 가역 열기관의 효율 η＝1－T저/T고를 적용한다. 따라서 저온부 온도는 고온부의 60%이다.",
+      "choiceNotes": [
+        "240 K라면 효율은 1－0.3＝0.7이다.",
+        "320 K는 두 온도의 차이 800×0.4에 해당한다.",
+        "400 K를 넣으면 열효율이 0.5로 커진다.",
+        "800×(1－0.4)＝480 K이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 4,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-05",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "불균일계 촉매반응",
+      "prompt": "그림에 나타난 불균일계 촉매반응(A → B)의 각 단계에 대한 설명으로 옳지 않은 것은? (단, A는 반응물이고, B는 생성물이다)\n다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계",
+      "options": [
+        "1단계에서는 A가 벌크유체에서 촉매입자의 외부표면으로 전달된다.",
+        "4단계에서는 A가 벌크유체에서 반응하여 B로 변환된다.",
+        "5단계에서는 B가 촉매 활성점에서 탈착한다.",
+        "6단계에서는 B가 촉매세공을 통해 촉매입자의 외부표면으로 확산한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림에 나타난 불균일계 촉매반응("
+            },
+            {
+              "type": "text",
+              "text": "A → B",
+              "sourceScript": "rm A` rarrow `B"
+            },
+            {
+              "type": "text",
+              "text": ")의 각 단계에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmA",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "는 반응물이고, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmB",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "B"
+                ]
+              ],
+              "label": "B"
+            },
+            {
+              "type": "text",
+              "text": "는 생성물이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2025/chemicalengineering/62219614e3f99bdb562f5d6ccec001c6f9e528504e547541fc92d2da720c3693.webp",
+              "alt": "다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1단계에서는 A가 벌크유체에서 촉매입자의 외부표면으로 전달된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4단계에서는 A가 벌크유체에서 반응하여 B로 변환된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5단계에서는 B가 촉매 활성점에서 탈착한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6단계에서는 B가 촉매세공을 통해 촉매입자의 외부표면으로 "
+              },
+              {
+                "type": "text",
+                "text": "확산한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2025/chemicalengineering/62219614e3f99bdb562f5d6ccec001c6f9e528504e547541fc92d2da720c3693.webp",
+          "alt": "다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림에 나타난 불균일계 촉매반응(A → B)의 각 단계에 대한 설명으로 옳지 않은 것은? (단, A는 반응물이고, B는 생성물이다)\n다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계\n①1단계에서는 A가 벌크유체에서 촉매입자의 외부표면으로 전달된다.\n②4단계에서는 A가 벌크유체에서 반응하여 B로 변환된다.\n③5단계에서는 B가 촉매 활성점에서 탈착한다.\n④6단계에서는 B가 촉매세공을 통해 촉매입자의 외부표면으로 확산한다.",
+      "answer": 1,
+      "explanation": "반응물은 외부 유체와 세공을 지나 활성점에 흡착하고 표면에서 반응한다. 생성물은 탈착한 다음 반대 경로로 빠져나간다.",
+      "choiceNotes": [
+        "1단계 화살표는 벌크에서 입자 외부로 향하는 외부 물질전달이다.",
+        "4단계는 활성점에서 일어나는 표면반응이므로 벌크유체에서 반응한다는 설명이 틀렸다.",
+        "5단계는 표면에 붙어 있던 B가 떨어지는 탈착이다.",
+        "6단계는 생성물 B가 세공 내부에서 입자 외부표면까지 이동하는 내부확산이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 5,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-06",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "중간체의 순생성속도",
+      "prompt": "연속반응 A ＋ B ⇄(k₁, k₋₁) C ─(k₂)→ D에서 C의 반응속도(r_(C))는? (단, k_(1), k_(-1), k_(2)는 반응속도상수이고, C_(A), C_(B), C_(C)는 각각 A, B, C의 농도이며, 모든 반응은 기초반응이다)",
+      "options": [
+        "k_(1)C_(A)C_(B)",
+        "k_(1)C_(A)C_(B)-k_(2)C_(C)",
+        "k_(1)C_(A)C_(B)-(k_(-1)+k_(2))C_(C)",
+        "k_(1)C_(A)C_(B)-(k_(-1)-k_(2))C_(C)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "연속반응 "
+            },
+            {
+              "type": "text",
+              "text": "A ＋ B ⇄(k₁, k₋₁) C",
+              "sourceScript": "rm A+B`` REL EXARROW {it k _{1} rm} {it k _{-1} rm} ` rm `C"
+            },
+            {
+              "type": "text",
+              "text": " ─(k₂)→ D",
+              "sourceScript": "rm ` REL rarrow {it k _{2} rm} {} ` rm D"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmC",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "C"
+            },
+            {
+              "type": "text",
+              "text": "의 반응속도("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "r _{rmC}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "r"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "C"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "r_(C)"
+            },
+            {
+              "type": "text",
+              "text": ")는? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "k _{1}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "k"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "k_(1)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "k _{-1}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "k"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "k_(-1)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "k _{2}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "k"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "k_(2)"
+            },
+            {
+              "type": "text",
+              "text": "는 반응속도상수이고, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm C _{A}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "A"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(A)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm C _{B}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "B"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(B)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm C _{C}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "C"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(C)"
+            },
+            {
+              "type": "text",
+              "text": "는 각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm`A",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm `B",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "B"
+                ]
+              ],
+              "label": "B"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm `C",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "C"
+            },
+            {
+              "type": "text",
+              "text": "의 농도이며, 모든 반응은 기초반응이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "k _{1} rm C _{A} C _{B}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "B"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "k_(1)C_(A)C_(B)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "k _{1} rm C _{A} C _{B} - it k _{2} rm C _{C} `",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "B"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "k_(1)C_(A)C_(B)-k_(2)C_(C)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "k _{1} rm C _{A} C _{B} - it (k _{-1} +k _{2} ) rm C _{C} `",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "B"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "k_(1)C_(A)C_(B)-(k_(-1)+k_(2))C_(C)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "k _{1} rm C _{A} C _{B} - it (k _{-1} -k _{2} ) rm C _{C} `",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "B"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "k"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "k_(1)C_(A)C_(B)-(k_(-1)-k_(2))C_(C)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "연속반응 A ＋ B ⇄(k₁, k₋₁) C ─(k₂)→ D에서 C의 반응속도(r_(C))는? (단, k_(1), k_(-1), k_(2)는 반응속도상수이고, C_(A), C_(B), C_(C)는 각각 A, B, C의 농도이며, 모든 반응은 기초반응이다)\n①k_(1)C_(A)C_(B)\n②k_(1)C_(A)C_(B)-k_(2)C_(C)\n③k_(1)C_(A)C_(B)-(k_(-1)+k_(2))C_(C)\n④k_(1)C_(A)C_(B)-(k_(-1)-k_(2))C_(C)",
+      "answer": 2,
+      "explanation": "C가 생기는 경로는 A와 B의 정반응 하나다. C는 역반응으로 A와 B가 되거나 후속 반응으로 D가 되어 소모된다. 두 소모속도를 모두 뺀다.",
+      "choiceNotes": [
+        "정반응의 생성속도만 있어 C의 소모를 반영하지 않았다.",
+        "D로의 전환은 반영했지만 역반응의 소모항이 없다.",
+        "정반응 속도에서 C 농도에 k₋₁과 k₂의 합을 곱한 값을 빼면 된다.",
+        "괄호를 풀면 D로의 전환이 C의 생성에 기여하는 잘못된 부호가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 6,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-07",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "회분식 반응기의 전환율",
+      "prompt": "등온 회분식반응기에서 A ＋ B → 2C ＋ D 반응이 양론비로 진행될 때, A와 C의 농도(C_(A), C_(C))를 나타내는 식으로 옳은 것은? (단, 반응기 부피는 V로 일정하고, 반응물 A의 전환율은 X이며, 반응 초기에는 A와 B만 존재하고, 이때 A의 몰 수는 N_(A0)이다)",
+      "options": [
+        "C_(A)=N_(A0)X, C_(C)=N_(A0)X",
+        "C_(A)=N_(A0)-N_(A0)X, C_(C)=2N_(A0)X",
+        "C_(A)=(N_(A0)-N_(A0)X)/(V), C_(C)=(N_(A0)X)/(V)",
+        "C_(A)=(N_(A0)-N_(A0)X)/(V), C_(C)=(2N_(A0)X)/(V)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "등온 회분식반응기에서 "
+            },
+            {
+              "type": "text",
+              "text": "A ＋ B → 2C ＋ D",
+              "sourceScript": "rm `A+B`` rarrow ``2C+D"
+            },
+            {
+              "type": "text",
+              "text": " 반응이 양론비로 진행될 때, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm A",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmC",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "C"
+                ]
+              ],
+              "label": "C"
+            },
+            {
+              "type": "text",
+              "text": "의 농도("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmC _{A}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "A"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(A)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm C _{C}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "C"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(C)"
+            },
+            {
+              "type": "text",
+              "text": ")를 나타내는 식으로 옳은 것은? (단, 반응기 부피는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmV",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "V"
+                ]
+              ],
+              "label": "V"
+            },
+            {
+              "type": "text",
+              "text": "로 일정하고, 반응물 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm A",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 전환율은 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm `X",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "X"
+                ]
+              ],
+              "label": "X"
+            },
+            {
+              "type": "text",
+              "text": "이며, 반응 초기에는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm A",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm B",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "B"
+                ]
+              ],
+              "label": "B"
+            },
+            {
+              "type": "text",
+              "text": "만 존재하고, 이때 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmA",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 몰 수는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm N _{A0} ",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "N"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "A"
+                    ],
+                    [
+                      "mn",
+                      "0"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "N_(A0)"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{A} =`N _{A0} X",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ],
+                      [
+                        "mn",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ]
+                ],
+                "label": "C_(A)=N_(A0)X"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{C} =`N _{A0} X",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ],
+                      [
+                        "mn",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ]
+                ],
+                "label": "C_(C)=N_(A0)X"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{A} =`N _{A0} –N _{A0} X",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ],
+                      [
+                        "mn",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ],
+                      [
+                        "mn",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ]
+                ],
+                "label": "C_(A)=N_(A0)-N_(A0)X"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{C} =`2N _{A0} X",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "N"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ],
+                      [
+                        "mn",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ]
+                ],
+                "label": "C_(C)=2N_(A0)X"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{A} =` {N _{A0} –N _{A0} X`} over {`V}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ],
+                          [
+                            "mn",
+                            "0"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ],
+                          [
+                            "mn",
+                            "0"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mi",
+                        "X"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "V"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "C_(A)=(N_(A0)-N_(A0)X)/(V)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{C} =` {N _{A0} X} over {V}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ],
+                          [
+                            "mn",
+                            "0"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mi",
+                        "X"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "V"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "C_(C)=(N_(A0)X)/(V)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{A} =` {N _{A0} –N _{A0} X`} over {`V}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "A"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ],
+                          [
+                            "mn",
+                            "0"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ],
+                          [
+                            "mn",
+                            "0"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mi",
+                        "X"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "V"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "C_(A)=(N_(A0)-N_(A0)X)/(V)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm C _{C} =` {2N _{A0} X} over {V}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "C"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "C"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "N"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ],
+                          [
+                            "mn",
+                            "0"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mi",
+                        "X"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "V"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "C_(C)=(2N_(A0)X)/(V)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "등온 회분식반응기에서 A ＋ B → 2C ＋ D 반응이 양론비로 진행될 때, A와 C의 농도(C_(A), C_(C))를 나타내는 식으로 옳은 것은? (단, 반응기 부피는 V로 일정하고, 반응물 A의 전환율은 X이며, 반응 초기에는 A와 B만 존재하고, 이때 A의 몰 수는 N_(A0)이다)\n①C_(A)=N_(A0)X, C_(C)=N_(A0)X\n②C_(A)=N_(A0)-N_(A0)X, C_(C)=2N_(A0)X\n③C_(A)=(N_(A0)-N_(A0)X)/(V), C_(C)=(N_(A0)X)/(V)\n④C_(A)=(N_(A0)-N_(A0)X)/(V), C_(C)=(2N_(A0)X)/(V)",
+      "answer": 3,
+      "explanation": "A의 초기 몰수를 N이라 쓰면 NX가 반응해 A는 N(1－X)만큼 남고 C는 2NX만큼 생긴다. 농도는 각각의 몰수를 일정 부피 V로 나눈 값이다.",
+      "choiceNotes": [
+        "A의 소모량과 잔량을 혼동했고 C의 계수 2도 누락했다.",
+        "두 식이 각각의 몰수에서 끝나므로 부피로 나누어야 농도가 된다.",
+        "C의 생성 몰수는 A의 소모 몰수의 두 배다.",
+        "A의 잔량과 C의 생성량을 모두 V로 나눴고 X＝0에서 C도 0이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 7,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-08",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "층류의 마찰계수",
+      "prompt": "수평원형관에서 비압축성 뉴턴 유체(Newtonian fluid)가 완전발달된 정상상태의 층류로 흐를 때 레이놀즈 수는? (단, Fanning 마찰계수는 1.6이다)",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "수평"
+            },
+            {
+              "type": "text",
+              "text": "원형관에서 비압축성 뉴턴 유체(Newtonian fluid)가 완전발달된 "
+            },
+            {
+              "type": "text",
+              "text": "정상상태의 층류로 흐를 때 레이놀즈 수는? (단, Fanning 마찰계수는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "1.6",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "1.6"
+                ]
+              ],
+              "label": "1.6"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "10"
+                  ]
+                ],
+                "label": "10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "20",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "20"
+                  ]
+                ],
+                "label": "20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "30",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "30"
+                  ]
+                ],
+                "label": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "40",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "40"
+                  ]
+                ],
+                "label": "40"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "수평원형관에서 비압축성 뉴턴 유체(Newtonian fluid)가 완전발달된 정상상태의 층류로 흐를 때 레이놀즈 수는? (단, Fanning 마찰계수는 1.6이다)\n①10\n②20\n③30\n④40",
+      "answer": 0,
+      "explanation": "완전히 발달한 원형관 층류에서 Fanning 마찰계수는 16/Re이다. Darcy 마찰계수는 이 값의 네 배이므로 정의를 먼저 확인한다.",
+      "choiceNotes": [
+        "Re＝16/1.6＝10으로 주어진 마찰계수를 얻는다.",
+        "Re가 20이면 Fanning 계수는 0.8이다.",
+        "Re가 30이면 계수는 약 0.53이다.",
+        "64/1.6＝40은 Darcy 계수의 식을 적용한 결과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 8,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-09",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "1차 반응의 전환 시간",
+      "prompt": "등온 회분식반응기에서 1차 반응(A → B)이 진행된다. 전환율 50 %를 얻기 위해 28분이 필요하다면, 동일 조건에서 전환율 90 %를 얻기 위해 필요한 시간[min]은? (단, ln 2와 ln 10은 각각 0.7과 2.3이다)",
+      "options": [
+        "23",
+        "46",
+        "92",
+        "184"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "등온"
+            },
+            {
+              "type": "text",
+              "text": " 회분식반응기에서 1차 반응("
+            },
+            {
+              "type": "text",
+              "text": "A → B",
+              "sourceScript": "rm A` ->`B"
+            },
+            {
+              "type": "text",
+              "text": ")이 진행된다. 전환율 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "50",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "50"
+                ]
+              ],
+              "label": "50"
+            },
+            {
+              "type": "text",
+              "text": " %를 "
+            },
+            {
+              "type": "text",
+              "text": "얻기 위해 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "28",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "28"
+                ]
+              ],
+              "label": "28"
+            },
+            {
+              "type": "text",
+              "text": "분이 필요하다면, 동일 조건에서 전환율 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "90",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "90"
+                ]
+              ],
+              "label": "90"
+            },
+            {
+              "type": "text",
+              "text": " %를 얻기 위해 필요한 시간[min]은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "ln 2",
+              "sourceScript": "ln`2"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "ln 10",
+              "sourceScript": "ln`10"
+            },
+            {
+              "type": "text",
+              "text": "은 각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.7",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.7"
+                ]
+              ],
+              "label": "0.7"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "2.3",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "2.3"
+                ]
+              ],
+              "label": "2.3"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "23",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "23"
+                  ]
+                ],
+                "label": "23"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "46",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "46"
+                  ]
+                ],
+                "label": "46"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "92",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "92"
+                  ]
+                ],
+                "label": "92"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "184",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "184"
+                  ]
+                ],
+                "label": "184"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "등온 회분식반응기에서 1차 반응(A → B)이 진행된다. 전환율 50 %를 얻기 위해 28분이 필요하다면, 동일 조건에서 전환율 90 %를 얻기 위해 필요한 시간[min]은? (단, ln 2와 ln 10은 각각 0.7과 2.3이다)\n①23\n②46\n③92\n④184",
+      "answer": 2,
+      "explanation": "1차 반응의 전환율이 X일 때 kt＝ln[1/(1－X)]이다. 반감기 28분에서 k＝0.7/28＝0.025 min⁻¹를 얻는다.",
+      "choiceNotes": [
+        "23분은 반감기보다 짧아서 전환율이 50%에도 미치지 못한다.",
+        "46분에서는 kt가 1.15로 ln 10의 절반이다.",
+        "전환율 90%에서 남는 비율은 0.1이므로 2.3/0.025＝92분이다.",
+        "184분이면 kt가 2 ln 10이 되어 1%만 남는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 9,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-10",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "확산계수의 차원",
+      "prompt": "비정상상태 확산의 해석에 사용되는 Fick의 확산 제2법칙에서 확산계수의 차원은? (단, L, T, M은 각각 길이, 시간, 질량의 차원이다)",
+      "options": [
+        "(L)/(T)",
+        "(L^(2))/(T)",
+        "(L^(3))/(T)",
+        "(L^(3))/(M)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비정상상태 확산의 해석에 사용되는 Fick의 확산 제2법칙에서 "
+            },
+            {
+              "type": "text",
+              "text": "확산계수의 차원은? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm`L",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "L"
+                ]
+              ],
+              "label": "L"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmT",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "T"
+                ]
+              ],
+              "label": "T"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmM",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "M"
+                ]
+              ],
+              "label": "M"
+            },
+            {
+              "type": "text",
+              "text": "은 각각 길이, 시간, 질량의 차원이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm L over T",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "L"
+                      ]
+                    ],
+                    [
+                      "mi",
+                      "T"
+                    ]
+                  ]
+                ],
+                "label": "(L)/(T)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm {L^{2}} over {T}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "L"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "T"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(L^(2))/(T)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm {L ^{3}} over {T}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "L"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "3"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "T"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(L^(3))/(T)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm {L ^{3}} over {M}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "L"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "3"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "M"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(L^(3))/(M)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비정상상태 확산의 해석에 사용되는 Fick의 확산 제2법칙에서 확산계수의 차원은? (단, L, T, M은 각각 길이, 시간, 질량의 차원이다)\n①(L)/(T)\n②(L^(2))/(T)\n③(L^(3))/(T)\n④(L^(3))/(M)",
+      "answer": 1,
+      "explanation": "Fick 제2법칙에서 농도의 시간 변화율은 확산계수와 농도의 공간 이계도함수의 곱이다. 양변의 농도 차원을 지우면 1/T＝D/L²이다.",
+      "choiceNotes": [
+        "L/T는 속도의 차원이다.",
+        "D＝L²/T이고 SI 단위는 m²/s이다.",
+        "L³/T는 체적 유량의 차원이다.",
+        "L³/M은 단위 질량당 부피인 비체적의 차원이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 10,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-11",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "열효율과 비용",
+      "prompt": "동일한 열량을 공급하는 전기인덕션과 가스버너를 각각 1시간 동안 사용하였다. 전기인덕션의 소비전력이 2 kW이고, 효율이 90 %이며, 가스버너의 효율이 30 %일 때, 두 장치 중 에너지비용이 더 저렴한 장치와 두 장치 간 에너지비용의 차이[원]를 바르게 연결한 것은? (단, 전기요금과 도시가스요금은 kWh당 각각 250원, 100원이다)\n에너지비용이 더 저렴한 장치    에너지비용의 차이[원]",
+      "options": [
+        "전기인덕션  100",
+        "전기인덕션  150",
+        "가스버너  270",
+        "가스버너  320"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동일한 열량을 공급하는 전기인덕션과 가스버너를 각각 1시간 동안 사용하였다. 전기인덕션의 소비전력이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm2",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "2"
+                ]
+              ],
+              "label": "2"
+            },
+            {
+              "type": "text",
+              "text": " kW이고, 효율이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "90",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "90"
+                ]
+              ],
+              "label": "90"
+            },
+            {
+              "type": "text",
+              "text": " %이며, "
+            },
+            {
+              "type": "text",
+              "text": "가스버너의 효율이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "30",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "30"
+                ]
+              ],
+              "label": "30"
+            },
+            {
+              "type": "text",
+              "text": " %일 때, 두 장치 중 에너지비용이 더 저렴한 "
+            },
+            {
+              "type": "text",
+              "text": "장치와 두 장치 간 에너지비용의 차이[원]를 바르게 연결한 것은? (단, 전기요금과 도시가스요금은 kWh당 각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "250",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "250"
+                ]
+              ],
+              "label": "250"
+            },
+            {
+              "type": "text",
+              "text": "원, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "100 rm ",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "100"
+                ]
+              ],
+              "label": "100"
+            },
+            {
+              "type": "text",
+              "text": "원이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "에너지비용이 더 저렴한 장치 ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "에너지비용의 차이[원] ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기인덕션"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "100",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "100"
+                  ]
+                ],
+                "label": "100"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기인덕션"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "150",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "150"
+                  ]
+                ],
+                "label": "150"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "가스버너"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "270",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "270"
+                  ]
+                ],
+                "label": "270"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "가스버너"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "320",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "320"
+                  ]
+                ],
+                "label": "320"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동일한 열량을 공급하는 전기인덕션과 가스버너를 각각 1시간 동안 사용하였다. 전기인덕션의 소비전력이 2 kW이고, 효율이 90 %이며, 가스버너의 효율이 30 %일 때, 두 장치 중 에너지비용이 더 저렴한 장치와 두 장치 간 에너지비용의 차이[원]를 바르게 연결한 것은? (단, 전기요금과 도시가스요금은 kWh당 각각 250원, 100원이다)\n에너지비용이 더 저렴한 장치    에너지비용의 차이[원]\n①전기인덕션  100\n②전기인덕션  150\n③가스버너  270\n④가스버너  320",
+      "answer": 0,
+      "explanation": "전기인덕션의 유효열량은 2 kWh×0.9＝1.8 kWh이다. 같은 열량을 공급하려면 가스는 1.8/0.3＝6 kWh가 필요하다.",
+      "choiceNotes": [
+        "전기 500원과 가스 600원을 비교하면 전기인덕션이 100원 싸다.",
+        "150원 차이가 되려면 가스비가 650원이어야 하지만 사용량이 6 kWh다.",
+        "가스의 단가가 낮아도 필요한 투입 에너지가 세 배로 커서 더 비싸다.",
+        "가스비를 180원으로 계산하면 유효열량에만 요금을 매겨 효율 손실을 누락한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 11,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-12",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "구형도",
+      "prompt": "입자의 구형도(sphericity)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "구형 입자의 구형도는 0이다.",
+        "입자 한 개의 부피에 비례한다.",
+        "입자 한 개의 표면적에 반비례한다.",
+        "입자의 상당지름에 반비례한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "입자의 구형도(sphericity)에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "구형 입자의 구형도는 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0"
+                  ]
+                ],
+                "label": "0"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입자 한 개의 부피에 비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입자 한 개의 표면적에 반비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입자의 상당지름에 반비례한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "입자의 구형도(sphericity)에 대한 설명으로 옳지 않은 것은?\n①구형 입자의 구형도는 0이다.\n②입자 한 개의 부피에 비례한다.\n③입자 한 개의 표면적에 반비례한다.\n④입자의 상당지름에 반비례한다.",
+      "answer": 0,
+      "explanation": "구형도는 같은 부피를 가지는 구의 표면적을 실제 입자 표면적으로 나눈 비다. 부피 V, 표면적 S, 등체적 구의 지름 d를 쓰면 6V/(Sd)로 나타낼 수 있다.",
+      "choiceNotes": [
+        "구라면 비교하는 두 면적이 같으므로 구형도는 1이다. 0이라는 부분이 틀렸다.",
+        "식에서 V가 분자에 놓인다. 실제 크기 변화에서는 d도 V에 따라 달라진다.",
+        "같은 부피에서 표면적이 클수록 구형도는 작아진다.",
+        "상당지름 d는 6V/(Sd)의 분모에 들어간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 12,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-13",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "평판의 열전도",
+      "prompt": "단열재를 사용하여 보일러의 열손실을 2,000 W m-2으로 유지하고자 할 때 단열재의 두께[m]는? (단, 단열재의 열전도도는 0.5 W m-1 K-1이고, 단열재 내벽과 외벽의 온도는 각각 1,000 K과 500 K이며, 단열재 두께 방향으로의 열전도만 고려한다)",
+      "options": [
+        "0.1",
+        "0.125",
+        "0.15",
+        "0.175"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "단열재를 사용하여 보일러의 열손실을 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 2,000",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mn",
+                  "000"
+                ]
+              ],
+              "label": "2,000"
+            },
+            {
+              "type": "text",
+              "text": " W m"
+            },
+            {
+              "type": "text",
+              "text": "-2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "으로 유지하고자 할 때 "
+            },
+            {
+              "type": "text",
+              "text": "단열재의 두께[m]는? (단, 단열재의 열전도도는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 0.5",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.5"
+                ]
+              ],
+              "label": "0.5"
+            },
+            {
+              "type": "text",
+              "text": " W m"
+            },
+            {
+              "type": "text",
+              "text": "-1 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이고, 단열재 내벽과 외벽의 온도는 각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 1,000",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "1"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mn",
+                  "000"
+                ]
+              ],
+              "label": "1,000"
+            },
+            {
+              "type": "text",
+              "text": " K과 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 500",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "500"
+                ]
+              ],
+              "label": "500"
+            },
+            {
+              "type": "text",
+              "text": " K이며, 단열재 두께 방향으로의 열전도만 고려한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.1",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.1"
+                  ]
+                ],
+                "label": "0.1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.125",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.125"
+                  ]
+                ],
+                "label": "0.125"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.15",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.15"
+                  ]
+                ],
+                "label": "0.15"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.175",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.175"
+                  ]
+                ],
+                "label": "0.175"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "단열재를 사용하여 보일러의 열손실을 2,000 W m-2으로 유지하고자 할 때 단열재의 두께[m]는? (단, 단열재의 열전도도는 0.5 W m-1 K-1이고, 단열재 내벽과 외벽의 온도는 각각 1,000 K과 500 K이며, 단열재 두께 방향으로의 열전도만 고려한다)\n①0.1\n②0.125\n③0.15\n④0.175",
+      "answer": 1,
+      "explanation": "두께 방향의 정상 열전도에서 단위 면적당 열전달률은 열전도도와 온도차의 곱을 두께로 나눈 값이다. 온도차는 500 K이다.",
+      "choiceNotes": [
+        "두께 0.1 m이면 열유속은 2,500 W/m²로 목표를 초과한다.",
+        "0.5×500/2,000＝0.125 m가 필요하다.",
+        "0.15 m를 적용하면 열유속은 약 1,667 W/m²가 된다.",
+        "0.175 m일 때는 약 1,429 W/m²로 목표보다 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 13,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-14",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "유체의 유동 곡선",
+      "prompt": "다음은 유체의 전단응력과 속도구배의 관계를 나타낸 그래프이다. 각 유체에 대한 설명으로 옳지 않은 것은?\n속도구배와 전단응력의 관계를 나타낸 그래프 A~D",
+      "options": [
+        "A는 하수 슬러지와 같은 유체로서 전단응력이 역치(threshold) 이상의 값을 가질 때 흐르기 시작한다.",
+        "B는 고무 라텍스처럼 유사가소성 유체(pseudoplastic fluid)의 거동을 한다.",
+        "C는 비뉴턴 유체(non-Newtonian fluid)로서 전단율 희석성(shear rate-thinning) 거동을 한다.",
+        "D는 유사(quicksand)와 모래의 에멀션(emulsion)처럼 팽창성 유체(dilatant fluid)의 거동을 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 "
+            },
+            {
+              "type": "text",
+              "text": "유체의 전단응력과 속도구배의 관계를 나타낸 그래프이다. 각 유체에 대한 설명으로 옳지 않은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2025/chemicalengineering/14784738e023511d7a2c315f4fb06f9756f96e359dd9fdc56c29081f36070d30.webp",
+              "alt": "속도구배와 전단응력의 관계를 나타낸 그래프 A~D"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "는 하수 슬러지와 같은 유체로서 전단응력이 역치(threshold) 이상의 값을 가질 때 흐르기 시작한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": "는 고무 라텍스처럼 유사가소성 유체(pseudoplastic fluid)의 거동을 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "는 비뉴턴 유체(non-Newtonian fluid)로서 전단율 희석성(shear "
+              },
+              {
+                "type": "text",
+                "text": "rate-thinning) 거동을 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "D는 유사(quicksand)와 모래의 에멀션(emulsion)처럼 팽창성 유체(dilatant fluid)의 거동을 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2025/chemicalengineering/14784738e023511d7a2c315f4fb06f9756f96e359dd9fdc56c29081f36070d30.webp",
+          "alt": "속도구배와 전단응력의 관계를 나타낸 그래프 A~D",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음은 유체의 전단응력과 속도구배의 관계를 나타낸 그래프이다. 각 유체에 대한 설명으로 옳지 않은 것은?\n속도구배와 전단응력의 관계를 나타낸 그래프 A~D\n①A는 하수 슬러지와 같은 유체로서 전단응력이 역치(threshold) 이상의 값을 가질 때 흐르기 시작한다.\n②B는 고무 라텍스처럼 유사가소성 유체(pseudoplastic fluid)의 거동을 한다.\n③C는 비뉴턴 유체(non-Newtonian fluid)로서 전단율 희석성(shear rate-thinning) 거동을 한다.\n④D는 유사(quicksand)와 모래의 에멀션(emulsion)처럼 팽창성 유체(dilatant fluid)의 거동을 한다.",
+      "answer": 2,
+      "explanation": "원점에서 곡선 위의 한 점까지 이은 직선의 기울기는 겉보기 점도다. 원점을 지나는 직선은 전단율이 달라져도 점도가 일정함을 뜻한다.",
+      "choiceNotes": [
+        "A는 세로축 절편만큼 항복응력이 있어야 흐르는 빙엄 소성유체의 형태다.",
+        "B는 전단율이 증가하면 겉보기 점도가 감소하는 유사가소성 유체다.",
+        "C는 원점을 지나는 직선이므로 뉴턴 유체다. 전단율 증가에 따른 희석이 없다.",
+        "D는 오른쪽으로 갈수록 겉보기 점도가 증가하는 팽창성 유체다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 14,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-15",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "라울의 법칙과 기액평형",
+      "prompt": "이상용액 거동을 하는 78 °C의 60 mol% 벤젠과 40 mol% 톨루엔 혼합용액이 기-액 평형상태에 있고, 기체상태 벤젠과 톨루엔의 몰분율은 각각 0.8, 0.2이다. 이 온도에서 순수한 벤젠의 증기압이 720 mmHg일 때 순수한 톨루엔의 증기압[mmHg]은? (단, 계의 온도는 일정하다)",
+      "options": [
+        "240",
+        "270",
+        "300",
+        "330"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  이상용액 거동을 하는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "78",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "78"
+                ]
+              ],
+              "label": "78"
+            },
+            {
+              "type": "text",
+              "text": " °C의 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm60",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "60"
+                ]
+              ],
+              "label": "60"
+            },
+            {
+              "type": "text",
+              "text": " mol% 벤젠과 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 40",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "40"
+                ]
+              ],
+              "label": "40"
+            },
+            {
+              "type": "text",
+              "text": " mol% 톨루엔 "
+            },
+            {
+              "type": "text",
+              "text": "혼합용액이 기-액 평형상태에 있고, 기체상태 벤젠과 톨루엔의 "
+            },
+            {
+              "type": "text",
+              "text": "몰분율은 각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.8",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.8"
+                ]
+              ],
+              "label": "0.8"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.2",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.2"
+                ]
+              ],
+              "label": "0.2"
+            },
+            {
+              "type": "text",
+              "text": "이다. 이 온도에서 순수한 벤젠의 증기압이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm720",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "720"
+                ]
+              ],
+              "label": "720"
+            },
+            {
+              "type": "text",
+              "text": " mmHg일 때 순수한 톨루엔의 증기압[mmHg]은?"
+            },
+            {
+              "type": "text",
+              "text": " (단, 계의 "
+            },
+            {
+              "type": "text",
+              "text": "온도는 일정하다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "240\n",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "240"
+                  ]
+                ],
+                "label": "240"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "270",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "270"
+                  ]
+                ],
+                "label": "270"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "300",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "300"
+                  ]
+                ],
+                "label": "300"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "330",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "330"
+                  ]
+                ],
+                "label": "330"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "이상용액 거동을 하는 78 °C의 60 mol% 벤젠과 40 mol% 톨루엔 혼합용액이 기-액 평형상태에 있고, 기체상태 벤젠과 톨루엔의 몰분율은 각각 0.8, 0.2이다. 이 온도에서 순수한 벤젠의 증기압이 720 mmHg일 때 순수한 톨루엔의 증기압[mmHg]은? (단, 계의 온도는 일정하다)\n①240\n②270\n③300\n④330",
+      "answer": 1,
+      "explanation": "각 성분의 분압은 액상 몰분율과 순수 성분 증기압의 곱이자 기상 몰분율과 전압의 곱이다. 벤젠 분압은 0.6×720＝432 mmHg이고 전압은 432/0.8＝540 mmHg이다.",
+      "choiceNotes": [
+        "240을 쓰면 톨루엔 분압은 96 mmHg로 전압의 20%에 미달한다.",
+        "톨루엔 분압 540×0.2＝108 mmHg를 액상 몰분율 0.4로 나누면 270 mmHg이다.",
+        "300을 넣으면 분압이 120 mmHg여서 벤젠 분압과의 비가 1 대 4가 되지 않는다.",
+        "330을 넣으면 분압이 132 mmHg로 요구되는 108 mmHg보다 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 15,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-16",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "유량계의 원리",
+      "prompt": "압력강하를 일정하게 유지하면서, 유량에 따라 변하는 유로면적(annular space)을 이용해 유체의 유량을 측정하는 기구는?",
+      "options": [
+        "오리피스 미터(orifice meter)",
+        "벤튜리 미터(venturi meter)",
+        "로터미터(rotameter)",
+        "피토관(pitot tube)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "압력강하를 일정하게 유지하면서, 유량에 따라 변하는 유로면적"
+            },
+            {
+              "type": "text",
+              "text": "(annular space)을 이용해 유체의 유량을 측정하는 기구는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "오리피스 미터(orifice meter)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "벤튜리 미터(venturi meter)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "로터미터(rotameter)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "피토관(pitot tube)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "압력강하를 일정하게 유지하면서, 유량에 따라 변하는 유로면적(annular space)을 이용해 유체의 유량을 측정하는 기구는?\n①오리피스 미터(orifice meter)\n②벤튜리 미터(venturi meter)\n③로터미터(rotameter)\n④피토관(pitot tube)",
+      "answer": 2,
+      "explanation": "위로 갈수록 넓어지는 관 속에서 부자가 힘의 평형을 이루는 높이를 읽는다. 유량이 커지면 부자가 올라가고 둘레의 유로면적이 커진다.",
+      "choiceNotes": [
+        "오리피스 미터는 고정된 구멍 전후의 차압을 이용한다.",
+        "벤튜리 미터는 관의 넓은 부분과 고정된 목 부분의 압력차를 쓴다.",
+        "로터미터는 압력강하를 거의 일정하게 유지하면서 환상 유로면적이 변하는 면적식 유량계다.",
+        "피토관은 정체압과 정압의 차로 국소 유속을 구한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 16,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-17",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "병류 열교환기",
+      "prompt": "총괄열전달계수가 10 kcal m-2 °C-1 s-1인 병류(parallel-flow)의 이중관 열교환기에서 물을 이용하여 220 °C의 기름을 150 °C로 냉각시키고 있다. 물과 기름의 유속은 모두 10 kg s-1이고, 유입되는 물의 온도가 20 °C이며, 유출되는 물의 온도가 50 °C일 때, 열교환기의 면적[m2]은? (단, 물과 기름의 상변화는 없고, 물의 비열은 1.0 cal g-1 °C-1이며, ln 2는 0.7이다)",
+      "options": [
+        "0.21",
+        "0.42",
+        "0.63",
+        "0.84"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "총괄열전달계수가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 10",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "10"
+                ]
+              ],
+              "label": "10"
+            },
+            {
+              "type": "text",
+              "text": " kcal m"
+            },
+            {
+              "type": "text",
+              "text": "-2 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "°C"
+            },
+            {
+              "type": "text",
+              "text": "-1 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "인 병류(parallel-flow)의 이중관 "
+            },
+            {
+              "type": "text",
+              "text": "열교환기에서 물을 이용하여 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "220",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "220"
+                ]
+              ],
+              "label": "220"
+            },
+            {
+              "type": "text",
+              "text": " °C의 기름을 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "150",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "150"
+                ]
+              ],
+              "label": "150"
+            },
+            {
+              "type": "text",
+              "text": " °C로 냉각시키고 "
+            },
+            {
+              "type": "text",
+              "text": "있다. 물과 기름의 유속은 모두 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 10",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "10"
+                ]
+              ],
+              "label": "10"
+            },
+            {
+              "type": "text",
+              "text": " kg s"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이고, 유입되는 물의 온도가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "20",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "20"
+                ]
+              ],
+              "label": "20"
+            },
+            {
+              "type": "text",
+              "text": " °C이며, 유출되는 물의 온도가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "50",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "50"
+                ]
+              ],
+              "label": "50"
+            },
+            {
+              "type": "text",
+              "text": " °C일 때, 열교환기의 면적[m"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "]은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 물과 기름의 상변화는 없고, 물의 비열은 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm1.0",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "1.0"
+                ]
+              ],
+              "label": "1.0"
+            },
+            {
+              "type": "text",
+              "text": " cal g"
+            },
+            {
+              "type": "text",
+              "text": "-1 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "°C"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이며, "
+            },
+            {
+              "type": "text",
+              "text": "ln 2",
+              "sourceScript": "ln`2"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.7",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.7"
+                ]
+              ],
+              "label": "0.7"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.21",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.21"
+                  ]
+                ],
+                "label": "0.21"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.42",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.42"
+                  ]
+                ],
+                "label": "0.42"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.63",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.63"
+                  ]
+                ],
+                "label": "0.63"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0.84",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0.84"
+                  ]
+                ],
+                "label": "0.84"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "총괄열전달계수가 10 kcal m-2 °C-1 s-1인 병류(parallel-flow)의 이중관 열교환기에서 물을 이용하여 220 °C의 기름을 150 °C로 냉각시키고 있다. 물과 기름의 유속은 모두 10 kg s-1이고, 유입되는 물의 온도가 20 °C이며, 유출되는 물의 온도가 50 °C일 때, 열교환기의 면적[m2]은? (단, 물과 기름의 상변화는 없고, 물의 비열은 1.0 cal g-1 °C-1이며, ln 2는 0.7이다)\n①0.21\n②0.42\n③0.63\n④0.84",
+      "answer": 0,
+      "explanation": "물의 비열은 1 kcal/(kg·°C)이므로 열전달률은 10×1×30＝300 kcal/s이다. 병류의 입구 온도차는 200 °C이고 출구 온도차는 100 °C이므로 대수평균 온도차는 100/0.7 °C이다.",
+      "choiceNotes": [
+        "면적은 열전달률을 총괄열전달계수와 대수평균 온도차의 곱으로 나눈 300×0.7/(10×100)＝0.21 m²이다.",
+        "0.42 m²이면 같은 온도 조건에서 열전달률이 600 kcal/s가 된다.",
+        "0.63 m²에서는 900 kcal/s로 물이 받은 열의 세 배다.",
+        "0.84 m²를 적용하면 1,200 kcal/s로 열수지가 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 17,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-18",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "깁스 두헴 관계",
+      "prompt": "기체 A와 B로 구성된 2성분계 혼합물에서 A의 몰분율이 0.25이다. 일정한 온도와 압력하에서 A의 화학퍼텐셜(chemical potential)이 3 J mol-1 증가할 때, B의 화학퍼텐셜의 변화량[J mol-1]은? (단, A와 B는 이상기체이다)",
+      "options": [
+        "-3",
+        "-1",
+        "0",
+        "1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "기체 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmA",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmB",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "B"
+                ]
+              ],
+              "label": "B"
+            },
+            {
+              "type": "text",
+              "text": "로 구성된 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "2",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "2"
+                ]
+              ],
+              "label": "2"
+            },
+            {
+              "type": "text",
+              "text": "성분계 혼합물에서 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmA",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 몰분율이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.25",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.25"
+                ]
+              ],
+              "label": "0.25"
+            },
+            {
+              "type": "text",
+              "text": "이다. "
+            },
+            {
+              "type": "text",
+              "text": "일정한 온도와 압력하에서 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmA",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 화학퍼텐셜(chemical potential)이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 3",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "3"
+                ]
+              ],
+              "label": "3"
+            },
+            {
+              "type": "text",
+              "text": " J mol"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " 증가할 때, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm B",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "B"
+                ]
+              ],
+              "label": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 화학퍼텐셜의 변화량[J mol"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "]은? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmA",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "A"
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmB",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "B"
+                ]
+              ],
+              "label": "B"
+            },
+            {
+              "type": "text",
+              "text": "는 이상기체이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "-3",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mn",
+                    "3"
+                  ]
+                ],
+                "label": "-3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "-1",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mn",
+                    "1"
+                  ]
+                ],
+                "label": "-1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "0",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "0"
+                  ]
+                ],
+                "label": "0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "1",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "1"
+                  ]
+                ],
+                "label": "1"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "기체 A와 B로 구성된 2성분계 혼합물에서 A의 몰분율이 0.25이다. 일정한 온도와 압력하에서 A의 화학퍼텐셜(chemical potential)이 3 J mol-1 증가할 때, B의 화학퍼텐셜의 변화량[J mol-1]은? (단, A와 B는 이상기체이다)\n①-3\n②-1\n③0\n④1",
+      "answer": 1,
+      "explanation": "일정한 온도와 압력에서 각 성분의 화학퍼텐셜 미소 변화에 몰분율을 곱한 합은 0이다. 주어진 조성에서 변화량을 미분식에 적용하면 0.25×3＋0.75×dμ_B＝0이다.",
+      "choiceNotes": [
+        "두 성분의 몰분율이 같을 때에만 미소 변화의 크기가 같다.",
+        "B의 변화는 －(0.25/0.75)×3＝－1 J/mol이다.",
+        "A의 기여가 0이 아니므로 B의 변화가 필요하다.",
+        "두 변화가 모두 양수이면 가중합이 0이 될 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 18,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-19",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "이상기체의 등압 가열",
+      "prompt": "3 mol의 이상기체가 등압 가열될 때 엔트로피 변화(ΔS)가 42 J K-1이다. 이 과정에서 기체의 초기 온도가 300 K일 때, 가열 후 최종 온도[K]​는? (단, 정적열용량(C_(v))은 12 J mol-1 K-1이고, 기체상수(R)는 8 J mol-1 K-1이며, ln 2는 0.7이다)",
+      "options": [
+        "300",
+        "600",
+        "1,200",
+        "2,400"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm3",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "3"
+                ]
+              ],
+              "label": "3"
+            },
+            {
+              "type": "text",
+              "text": " mol의 이상기체가 등압 가열될 때 엔트로피 변화("
+            },
+            {
+              "type": "text",
+              "text": "ΔS",
+              "sourceScript": "rm DELTA itS`"
+            },
+            {
+              "type": "text",
+              "text": ")가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm 42",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "42"
+                ]
+              ],
+              "label": "42"
+            },
+            {
+              "type": "text",
+              "text": " J K"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이다. "
+            },
+            {
+              "type": "text",
+              "text": "이 과정에서 기체의 초기 온도가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm300",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "300"
+                ]
+              ],
+              "label": "300"
+            },
+            {
+              "type": "text",
+              "text": " K일 때, 가열 후 최종 온도[K]​는? (단, 정적열용량("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm C_v",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mi",
+                    "v"
+                  ]
+                ]
+              ],
+              "label": "C_(v)"
+            },
+            {
+              "type": "text",
+              "text": ")은 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "12` rm ",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "12"
+                ]
+              ],
+              "label": "12"
+            },
+            {
+              "type": "text",
+              "text": " J mol"
+            },
+            {
+              "type": "text",
+              "text": "-1 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이고, 기체상수("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rmR",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "R"
+                ]
+              ],
+              "label": "R"
+            },
+            {
+              "type": "text",
+              "text": ")는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "8 rm",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "8"
+                ]
+              ],
+              "label": "8"
+            },
+            {
+              "type": "text",
+              "text": " J mol"
+            },
+            {
+              "type": "text",
+              "text": "-1 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이며, "
+            },
+            {
+              "type": "text",
+              "text": "ln 2",
+              "sourceScript": "ln`2"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "0.7",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "0.7"
+                ]
+              ],
+              "label": "0.7"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "300",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "300"
+                  ]
+                ],
+                "label": "300"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "600",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "600"
+                  ]
+                ],
+                "label": "600"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "1,200",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "1"
+                  ],
+                  [
+                    "mo",
+                    ","
+                  ],
+                  [
+                    "mn",
+                    "200"
+                  ]
+                ],
+                "label": "1,200"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2,400",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mo",
+                    ","
+                  ],
+                  [
+                    "mn",
+                    "400"
+                  ]
+                ],
+                "label": "2,400"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "3 mol의 이상기체가 등압 가열될 때 엔트로피 변화(ΔS)가 42 J K-1이다. 이 과정에서 기체의 초기 온도가 300 K일 때, 가열 후 최종 온도[K]​는? (단, 정적열용량(C_(v))은 12 J mol-1 K-1이고, 기체상수(R)는 8 J mol-1 K-1이며, ln 2는 0.7이다)\n①300\n②600\n③1,200\n④2,400",
+      "answer": 1,
+      "explanation": "몰 정압열용량은 정적열용량에 R을 더한 20 J/(mol·K)이다. 등압이므로 ΔS＝nCₚ ln(T₂/T₁)에서 온도비의 자연로그가 42/60＝0.7이다.",
+      "choiceNotes": [
+        "온도가 그대로라면 등압에서 엔트로피 변화가 없다.",
+        "0.7은 주어진 ln 2이므로 최종 온도는 300 K의 두 배인 600 K이다.",
+        "온도비가 4이면 ln 4＝1.4로 엔트로피가 84 J/K 증가한다.",
+        "온도비가 8이면 ln 8＝2.1이므로 증가량이 126 J/K가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 19,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2025-local-chemicalengineering-20",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "건조기의 분류",
+      "prompt": "대류식 건조기가 아닌 것은?",
+      "options": [
+        "동결 건조기(freeze dryer)",
+        "분무 건조기(spray dryer)",
+        "상자형 건조기(compartment dryer)",
+        "터널 건조기(tunnel dryer)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "대류식 건조기가 아닌 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동결 건조기(freeze dryer)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "분무 건조기(spray dryer)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "상자형 건조기(compartment dryer)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "터널 건조기(tunnel dryer)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "대류식 건조기가 아닌 것은?\n①동결 건조기(freeze dryer)\n②분무 건조기(spray dryer)\n③상자형 건조기(compartment dryer)\n④터널 건조기(tunnel dryer)",
+      "answer": 0,
+      "explanation": "가열한 기체를 재료에 접촉시켜 수분을 증발시키는지 확인한다. 동결 건조는 재료를 얼리고 감압하여 고체 상태의 물을 승화시킨다.",
+      "choiceNotes": [
+        "진공에서 얼음의 승화를 이용하는 동결 건조기는 일반적인 열풍 대류식에 속하지 않는다.",
+        "분무 건조기는 미세한 액적을 뜨거운 기체와 접촉시킨다.",
+        "상자형 건조기는 선반 위 재료에 열풍을 순환시켜 수분을 제거한다.",
+        "터널 건조기는 재료가 통로를 이동하면서 열풍과 접촉한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2025,
+      "number": 20,
+      "booklet": "B",
+      "examDate": "2025-06-21",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2025",
+      "answerPublished": "2025-06-30",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742",
+      "sourceSha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+      "answerSha256": "e682bc133de8deaf118810da3b403510eca3c03551488388bb8c632c214d627d",
+      "original": {
+        "file": "data/originals/archives/f845be190f890a5a07ec12abc79f51953771575e9b34d3ead80f7b311fbebde4/c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43.hwpx",
+        "sha256": "c4eda61552358260598334dc119317924d1737a50dd113a3d21d3ec2a3785f43",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}

@@ -528,3 +528,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2025-chemistry.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 7번 단위세포의 체심·꼭짓점·모서리 배치, 9번 표준 자유에너지, 16번 광분해와 18번 B₂·O₂⁺·NO⁺의 첨자 및 전하를 대조했다. [2차 반응](https://www.chem.purdue.edu/gchelp/howtosolveit/Kinetics/Halflife.html), [분자 오비탈](https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory), [전자 영역 배치](https://www.chm.davidson.edu/vce/VSEPR/VSEPR.html) 참고.
 - 앱 mobile-af389ee0bc031b2bcf52, 기존 12,368문항 원장 유지, 총 12,388문항. 9급 누적 7,489개. Python 63개, Node 44개, Flutter 160개, 이미지 3,784개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,071개 번호에 무효 문항 포함. 다음은 2025 지방직 화학공학일반 1번 에너지 단위. 지방직 20개와 지역인재 60개 남음.
+
+### 2025년 지방직 화학공학일반 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2025-chemicalengineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 5번 촉매 반응 단계, 14번 전단응력 그래프, 6~7번 역반응·농도와 17번 병류 열교환 면적 0.21 m²를 대조했다. [층류 마찰계수](https://pages.mtu.edu/~fmorriso/cm310/MEB.pdf#page=25) 참고. 2025 지방직 37과목 740개 수록 완료.
+- 앱 mobile-fb2c9cc4075fd15b872c, 기존 12,388문항 원장 유지, 총 12,408문항. 9급 누적 7,509개. Python 64개, Node 44개, Flutter 163개, 이미지 3,786개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,051개 번호에 무효 문항 포함. 다음은 2025 지역인재 한국사 가책형 1번 고구려와 부여. 지역인재 60개 남음.

@@ -439,6 +439,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([t['text'] for t in ions if t.get('sup')], ['＋', '＋'])
         self.assertEqual([t['text'] for t in ions if t.get('sub')], ['2', '2'])
 
+    def test_local_chemical_engineering_rates(self):
+        rows = read('mobile/content/nine-history/local-2025-chemicalengineering.json')['questions']
+        self.assertIn('k₋₁', rows[5]['prompt'])
+        self.assertIn('k_(-1)+k_(2)', rows[5]['options'][2])
+        self.assertIn('(2N_(A0)X)/(V)', rows[6]['options'][3])
+        self.assertIn('ln 10', rows[8]['prompt'])
+        self.assertIn('ΔS', rows[18]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
