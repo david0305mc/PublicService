@@ -414,7 +414,12 @@ class SqliteStudyStorage implements StudyStorage {
               'CREATE TABLE local_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
             );
           }
-          if (oldVersion < 3) await _createAccountTables(db);
+          if (oldVersion < 3) {
+            await _createAccountTables(db);
+            // An older app that was installed in between changed guest records
+            // without marking them. Their times are derived again.
+            await db.delete('sync_marks', where: "account = ''");
+          }
         },
       ),
     );
@@ -426,13 +431,15 @@ class SqliteStudyStorage implements StudyStorage {
   static const _guestRow = 1;
   static const _guestCopyRow = 2;
 
+  // An older app sets the version back but leaves these tables, so they can
+  // already exist when this version returns.
   static Future<void> _createAccountTables(DatabaseExecutor db) async {
     await db.execute(
-      'CREATE TABLE account_state (account TEXT PRIMARY KEY, payload TEXT NOT NULL, '
+      'CREATE TABLE IF NOT EXISTS account_state (account TEXT PRIMARY KEY, payload TEXT NOT NULL, '
       'cursor INTEGER NOT NULL DEFAULT 0, generation TEXT, synced_at INTEGER)',
     );
     await db.execute(
-      'CREATE TABLE sync_marks (account TEXT NOT NULL, item TEXT NOT NULL, '
+      'CREATE TABLE IF NOT EXISTS sync_marks (account TEXT NOT NULL, item TEXT NOT NULL, '
       'changed_at INTEGER NOT NULL, dirty INTEGER NOT NULL, '
       'PRIMARY KEY (account, item)) WITHOUT ROWID',
     );

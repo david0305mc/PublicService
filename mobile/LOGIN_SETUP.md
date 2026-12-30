@@ -63,12 +63,12 @@ Android와 iOS 식별자는 서로 다르다. 이 문서 작업에서 기존 식
 
 ## 서버 계정과 동기화 (2026-12-30)
 
-앱과 서버 소스에 계정 동기화를 구현했다. 서버는 배포하지 않았고 앱도 빌드하지 않았다. 기본 빌드에서는 꺼져 있으며 이전과 같이 기기 저장만 한다.
+앱과 서버 소스에 계정 동기화를 구현했다. 개발 서버에만 배포했고 시험용 APK를 빌드했다. 실제 계정 로그인은 확인 전이다. 기본 빌드에서는 꺼져 있으며 이전과 같이 기기 저장만 한다.
 
 켜려면 다음이 필요하다.
 
-1. 개발 서버의 `GOOGLE_CLIENT_IDS`에 위 **Web Client ID**를 넣고 `0002_item_sync.sql`과 새 코드를 배포한다.
-2. 앱을 `--dart-define=SYNC_API_URL=https://...`로 빌드한다. `https` 주소만 받는다.
+1. 개발 서버의 `GOOGLE_CLIENT_IDS`에 위 **Web Client ID와 Android Client ID**를 쉼표로 넣고(Android 토큰은 `aud`에 Web ID, `azp`에 Android ID가 들어 있어 둘 다 필요하다. 인증서를 추가 등록하면 그 Android ID도 넣는다) `0002_item_sync.sql`과 새 코드를 배포한다.
+2. 앱을 `--dart-define=SYNC_API_URL=https://...`로 빌드한다. `https` 주소만 받는다. 이 Mac에서는 `scripts/android-release.py --require-existing-key --format apk --sync-api-url https://...`를 쓴다.
 3. 등록된 서명 인증서로 서명한 Android 앱에서 실제 계정으로 확인한다.
 
 동작 규칙은 [ACCOUNT_MERGE.md](ACCOUNT_MERGE.md)에 있다. 이메일이 같아도 Google·Apple 계정을 합치지 않는다. 가짜 로그인은 테스트에만 둔다.

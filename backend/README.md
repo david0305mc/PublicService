@@ -1,6 +1,6 @@
 # 공:부 앱 API
 
-Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리자 대시보드 DB와 분리한다. Flutter는 계속 SQLite로 오프라인 학습하며, 서버 주소를 넣어 빌드한 앱만 접속한다. 아래 내용은 소스 기준이며, 새 동기화 API와 `0002_item_sync.sql`은 개발·운영 어디에도 아직 배포하지 않았다.
+Flutter용 Cloudflare Worker와 D1이다. 기존 Sites 웹 Worker·D1 및 관리자 대시보드 DB와 분리한다. Flutter는 계속 SQLite로 오프라인 학습하며, 서버 주소를 넣어 빌드한 앱만 접속한다. 아래 내용은 소스 기준이며, 새 동기화 API와 `0002_item_sync.sql`은 2026-12-30에 **개발 환경에만** 배포했다. 운영은 이전 버전이다.
 
 ## 환경
 
@@ -33,7 +33,7 @@ npm run deploy:prod
 
 ## Google·Apple 인증 설정 대기
 
-두 제공자의 Client ID를 아직 발급하지 않아 초기 환경값은 비어 있다. `GET /v1/config`가 두 제공자 모두 `enabled:false`로 표시하며, 개인 API는 잠겨 있다. 개발용 가짜 계정이나 인증 우회는 운영에 포함하지 않는다.
+개발 환경에는 Google Web·Android Client ID를 등록했다. Apple과 운영 환경은 비어 있으며 `GET /v1/config`가 `enabled:false`로 표시하고 개인 API는 잠겨 있다. 개발용 가짜 계정이나 인증 우회는 운영에 포함하지 않는다.
 
 1. **Google:** Google Cloud 프로젝트에서 동의 화면과 OAuth 클라이언트를 생성한다. Flutter Android의 패키지명·서명 인증서 SHA와 iOS Bundle ID를 등록하고, 앱에서 요청하는 서버용 Client ID를 확정한다. 승인할 ID만 환경별 `GOOGLE_CLIENT_IDS`에 쉼표로 구분해 기록한다.
 2. **Apple:** Apple Developer에서 최종 Bundle ID에 Sign in with Apple 기능을 활성화한다. 웹/Android 로그인도 제공하면 Services ID·도메인·리턴 URL을 별도 등록한다. 승인할 Bundle ID/Services ID를 `APPLE_CLIENT_IDS`에 기록한다. 현재 임시 앱 ID를 최종 ID로 간주하지 않는다.

@@ -46,6 +46,10 @@ test('Google and Apple signatures, issuer, audience, algorithm and expiry are ve
   assert.equal(google.provider,'google');assert.equal(apple.provider,'apple');assert.notEqual(google.id,apple.id);
   assert.equal((await auth(await sign({issuer:'accounts.google.com'}))).id,google.id);
   for(const options of [{audience:'evil-client'},{issuer:'https://evil.example'},{expires:'-1h'},{key:bad.privateKey},{extra:{azp:'evil-client'}}])await assert.rejects(auth(await sign(options)),{code:'INVALID_TOKEN'});
+  const android={GOOGLE_CLIENT_IDS:'google-client,android-client'};
+  const phone=request('/v1/session',{headers:{authorization:`Bearer ${await sign({extra:{azp:'android-client'}})}`}});
+  assert.equal((await verify(phone,android)).id,google.id);
+  await assert.rejects(verify(phone,env),{code:'INVALID_TOKEN'});
   const unsigned='eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20ifQ.';
   await assert.rejects(auth(unsigned),{code:'INVALID_TOKEN'});
 });
@@ -165,6 +169,12 @@ test('routes: login token to session, sync, confirmed deletion, limits and origi
 test('environment config has separate DBs and no credentials',async()=>{
   const config=JSON.parse(await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8'));
   assert.notEqual(config.env.development.d1_databases[0].database_id,config.env.production.d1_databases[0].database_id);
-  for(const stage of ['development','production']){assert.equal(config.env[stage].vars.GOOGLE_CLIENT_IDS,'');assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'');}
+  // Production stays locked until release. Android tokens name both the web
+  // client (aud) and the Android client (azp), so development lists both.
+  assert.equal(config.env.production.vars.GOOGLE_CLIENT_IDS,'');
+  const app=await readFile(new URL('../../mobile/lib/google_account.dart',import.meta.url),'utf8');
+  const ids=['googleWebClientId','googleAndroidClientId'].map(name=>app.match(new RegExp(`${name} =\\s*'([^']+)'`))[1]);
+  assert.deepEqual(config.env.development.vars.GOOGLE_CLIENT_IDS.split(','),ids);
+  for(const stage of ['development','production'])assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'');
   assert(!JSON.stringify(config).includes('CF_API_TOKEN'));assert.equal(config.preview_urls,false);
 });

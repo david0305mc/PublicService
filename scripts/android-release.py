@@ -72,6 +72,7 @@ def main():
     parser.add_argument("--initialize-key", action="store_true", help="Create or verify the Keychain entry without building.")
     parser.add_argument("--require-existing-key", action="store_true", help="Refuse to create a replacement signing identity for an app update.")
     parser.add_argument("--format", choices=["appbundle", "apk"], default="appbundle", help="Build a Play bundle or a directly installable APK.")
+    parser.add_argument("--sync-api-url", help="Turn on account sync against this server. Leave out for a build without sync.")
     args = parser.parse_args()
     java_home = os.environ.get("JAVA_HOME")
     keytool = str(Path(java_home) / "bin/keytool") if java_home else shutil.which("keytool")
@@ -130,7 +131,8 @@ def main():
         ], env=environment, check=True)
         if args.initialize_key:
             return
-        subprocess.run([flutter, "build", args.format, "--release"], cwd=ROOT / "mobile", env=environment, check=True)
+        defines = [f"--dart-define=SYNC_API_URL={args.sync_api_url}"] if args.sync_api_url else []
+        subprocess.run([flutter, "build", args.format, "--release", *defines], cwd=ROOT / "mobile", env=environment, check=True)
         if args.format == "appbundle":
             artifact = ROOT / "mobile/build/app/outputs/bundle/release/app-release.aab"
             verification = subprocess.run([jarsigner, "-verify", str(artifact)], capture_output=True, text=True, check=True)

@@ -115,6 +115,38 @@ void main() {
   });
 
   test(
+    'installing an older app and then this one again keeps all records',
+    () async {
+      var c = await StudyController.load(storage, bank);
+      await c.star(q(0).id);
+      await c.openAccount(accountA);
+      await c.star(q(1).id);
+      await storage.database.close();
+      final older = await databaseFactoryFfi.openDatabase(
+        '${directory.path}/study.db',
+        options: OpenDatabaseOptions(version: 2),
+      );
+      final rows = await older.query('state', where: 'id = 1');
+      final guest = parseState(rows.single['payload'] as String);
+      expect(guest['bookmarks'], [q(0).id]);
+      (guest['bookmarks'] as List).clear();
+      guest['edits']['star:${q(0).id}'] = 9000000000000;
+      await older.update('state', {
+        'payload': jsonEncode(guest),
+      }, where: 'id = 1');
+      await older.close();
+      storage = await open();
+      c = await StudyController.load(storage, bank);
+      expect(c.account, accountA);
+      expect(c.bookmarks, [q(1).id]);
+      expect(c.pendingCount, 1);
+      expect(await storage.readMarks(), isEmpty);
+      await c.closeAccount();
+      await c.openAccount(accountB);
+    },
+  );
+
+  test(
     'every kind of change is marked with its time and survives a restart',
     () async {
       var c = await StudyController.load(storage, bank);
