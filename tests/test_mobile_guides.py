@@ -305,6 +305,8 @@ class GuideTests(unittest.TestCase):
                         other_row = ''.join(pdf[0].get_text().split()).split('□' + guide['subject'])[1].split('□')[0]
                     self.assertEqual(other_row, compact.split('□' + guide['subject'])[1].split('□')[0])
                     track = '해경학과기관(경장)'
+                if track == '구조(순경)' and guide['subject'] == '잠수이론':
+                    track = '중특단,구조,특공(전술)(순경)'
                 if third and track == '경위공채(경위)' and src['answerPage'] in (2, 3):
                     # The officer key spans three pages with a single heading on page one.
                     with fitz.open(original(src['final'])) as pdf:
