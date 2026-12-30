@@ -610,3 +610,20 @@ class GuideTests(unittest.TestCase):
         }
         for name, (first, last) in ends.items():
             self.assertPrintedPages(name, first, last)
+
+    def test_locations_graduate(self):
+        ends = {
+            'graduate-archplan': (1, [10, 20]),
+            'graduate-archstructure': (1, [12, 20]),
+            'graduate-civil': (1, [10, 20]),
+            'graduate-cultivation': (1, [12, 20]),
+            'graduate-drawing': (1, [11, 20]),
+            'graduate-electricalmachines': (1, [11, 20]),
+            'graduate-electricaltheory': (1, [8, 14, 20]),
+            'graduate-machines': (1, [11, 20]),
+            'graduate-physics': (1, [5, 10, 15, 20]),
+            'graduate-survey': (1, [10, 17, 20]),
+            'biology': (1, [8, 14, 20]),
+        }
+        for name, (first, last) in ends.items():
+            self.assertPrintedPages(name, first, last)
