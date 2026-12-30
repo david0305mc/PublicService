@@ -1,6 +1,6 @@
 # 문제 파일 시험별 분리 설계
 
-작성: 2026-12-30. 상태: 설계 단계이며 코드와 문항 자료는 바꾸지 않았다. 기준 자료는 `mobile-fb16ccab9cf70ce645a5`(10,300문항)다.
+작성: 2026-12-30. 상태: 1단계(생성기) 완료, 2단계(읽기 전환) 대기. 앱은 아직 `questions.json`을 읽는다. 기준 자료는 `mobile-fb16ccab9cf70ce645a5`(10,300문항)다.
 
 ## 결론
 
@@ -21,7 +21,7 @@
 | 목록 파일(미리보기 제외) | 1.7MB | 약 13ms | 약 14MB |
 | 가장 큰 과목 본문 | 1.5MB | 약 6ms | 약 4MB |
 
-80자 미리보기는 약 1.2MB이므로 완성된 목록 파일은 약 2.9MB로 예상한다.
+80자 미리보기를 포함한 실제 목록 파일은 2.9MB다.
 
 본문 파일을 모두 합치면 29.3MB다. 앱이 쓰지 않는 검수용 필드(`original`, `references` 등)와 중복 필드를 빼기 때문이다. 이 정보는 저작 원본에 그대로 남는다. gzip 기준으로는 6.3MB에서 약 5.3MB로 줄어 **APK 크기는 크게 달라지지 않는다.** 주된 효과는 시작 시간과 메모리다.
 
@@ -75,7 +75,9 @@ assets/bank/
 ```
 
 - **시험지:** 위 필드와 `programId`, `profileId`, `source`, `examDate`, `answerPublished`, `license`, `licenseUrl`, 원본·정답 해시
-- **문항:** 위 필드와 `subjectNumber`, `gradingRevision`, `contentRevision`, `acceptedAnswers`, `voided`, `points`, `answerLabelsOnly`, 구조화 본문 여부, 일부 검토 여부
+- **문항:** 위 필드와 `subjectNumber`, `gradingRevision`, `contentRevision`, `acceptedAnswers`, `voided`, `points`, `answerLabelsOnly`
+- **문항 표시값:** `structured`는 구조화 본문(`content`)이 있다는 뜻이다. `partialReview`는 검토 대기의 근거로, `subject`(과목) 또는 `paper`(시험지)다. 자료실은 두 값을 모두, 모의고사는 `subject`만 검토 대기로 본다.
+- **순서:** `order`는 `[시험지 위치, 이어지는 문항 수]` 목록이다. 문항이 끊겨 있는 시험지 2개까지 기존 순서로 복원한다.
 - 개정 번호 1처럼 기본값인 항목은 생략한다. 읽을 때 기본값을 채운다.
 
 정답을 목록에 두는 이유는 두 가지다. 복습 대상과 시험지 진도는 정답 유무로 계산한다. 또한 시간이 끝난 모의고사는 앱을 켤 때 본문 없이 채점해야 한다.
@@ -147,8 +149,8 @@ class QuestionBank {
 
 각 단계는 따로 커밋하고, 단계가 끝날 때마다 앱이 정상 동작해야 한다.
 
-1. **생성기:** 새 파일을 기존 `questions.json`과 함께 만들고 검사 1~3을 통과시킨다.
-2. **읽기 전환:** 앱이 새 파일을 모두 읽게 한다. 화면 동작은 그대로다.
+1. **생성기 (완료):** `scripts/mobile-bank-split.mjs`가 새 파일을 기존 `questions.json`과 함께 만들고, 생성할 때마다 다시 합쳐 원래 문항과 비교한다. 검사 1·2·5와 문항 순서를 확인했다. 시험지·모의고사 ID는 2단계에서 앱 코드로 확인한다.
+2. **읽기 전환:** `packs/` 폴더를 `pubspec.yaml`에 등록하고 앱이 새 파일을 모두 읽게 한다. 지금 등록하면 쓰지 않는 본문이 APK에 중복으로 들어가므로 이 단계로 미뤘다. 화면 동작은 그대로다.
 3. **필요할 때 읽기:** 풀이·모의고사·검색에 `ensureLoaded`를 연결하고 검사 4를 통과시킨다.
 4. **정리:** `questions.json`을 없애고 APK 검사 도구를 바꾼다. 실제 기기에서 시작 시간과 메모리를 잰다.
 

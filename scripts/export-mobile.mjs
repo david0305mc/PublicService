@@ -1,9 +1,10 @@
-import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import{mobileContentSource}from'./mobile-content-source.mjs';
 import{verifyWebFreeze}from'./verify-web-freeze.mjs';
+import {splitFiles} from './mobile-bank-split.mjs';
 import {transcript, hasTranscript} from '../src/transcript.js';
 import {renderQuestionText} from '../src/media.js';
 import {detailedSolution} from '../src/detailed-solution.js';
@@ -85,16 +86,25 @@ const bank = {
   })),
 };
 const serialized = `${JSON.stringify(bank)}\n`;
-const manifest = `${JSON.stringify({schemaVersion: 1, contentVersion: bank.contentVersion, questions: questions.length, official: questions.filter(q => q.kind === 'official').length, samples: questions.filter(q => q.kind === 'sample').length, images: images.length, sha256: createHash('sha256').update(serialized).digest('hex')}, null, 2)}\n`;
+// The app still reads questions.json. Split files are generated beside it until
+// the loader switches over (mobile/BANK_SPLIT_DESIGN.md, step 2).
+const split = splitFiles(bank);
+const manifest = `${JSON.stringify({schemaVersion: 1, contentVersion: bank.contentVersion, questions: questions.length, official: questions.filter(q => q.kind === 'official').length, samples: questions.filter(q => q.kind === 'sample').length, images: images.length, sha256: createHash('sha256').update(serialized).digest('hex'), files: split.map(f => f.entry), imageFiles: images.map(({path, bytes, sha256}) => ({path, bytes, sha256}))}, null, 2)}\n`;
+const outputs = [['questions.json', serialized], ['manifest.json', manifest], ...split.map(f => [f.path, f.text])];
 const pubspecPath = new URL('mobile/pubspec.yaml', root);
 const pubspec = await readFile(pubspecPath, 'utf8');
 const directories = ['assets/bank/', ...new Set(images.map(image => `assets/bank/${path.posix.dirname(image.path)}/`))].sort();
 const updatedPubspec = pubspec.replace(/    # BEGIN GENERATED BANK ASSETS[\s\S]*?    # END GENERATED BANK ASSETS/, `    # BEGIN GENERATED BANK ASSETS\n${directories.map(dir => `    - ${dir}`).join('\n')}\n    # END GENERATED BANK ASSETS`);
 if (check) {
   if (updatedPubspec !== pubspec) throw Error('Flutter 이미지 등록이 오래되었습니다: npm run mobile:content');
-  for (const [file, expected] of [['questions.json', serialized], ['manifest.json', manifest]]) {
+  for (const [file, expected] of outputs) {
     if (await readFile(new URL(file, destination), 'utf8') !== expected) throw Error(`모바일 자료가 오래되었습니다: npm run mobile:content (${file})`);
   }
+  const packs = (await readdir(new URL('packs/', destination), {recursive: true, withFileTypes: true}))
+    .filter(entry => !entry.isDirectory())
+    .map(entry => path.relative(fileURLToPath(destination), path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
+  const extra = packs.filter(file => !split.some(f => f.path === file));
+  if (extra.length) throw Error('사용하지 않는 본문 파일: ' + extra.join(', '));
   for (const image of images) {
     const bytes = await readFile(new URL(image.path, destination));
     if (createHash('sha256').update(bytes).digest('hex') !== image.sha256) throw Error(`모바일 이미지 불일치: ${image.path}`);
@@ -103,11 +113,16 @@ if (check) {
   await writeFile(pubspecPath, updatedPubspec);
   await mkdir(destination, {recursive: true});
   await rm(new URL('images/', destination), {recursive: true, force: true});
-  for (const [file, value] of [['questions.json', serialized], ['manifest.json', manifest]]) await writeFile(new URL(file, destination), value);
+  await rm(new URL('packs/', destination), {recursive: true, force: true});
+  for (const [file, value] of outputs) {
+    const target = new URL(file, destination);
+    await mkdir(path.dirname(fileURLToPath(target)), {recursive: true});
+    await writeFile(target, value);
+  }
   for (const image of images) {
     const target = new URL(image.path, destination);
     await mkdir(path.dirname(fileURLToPath(target)), {recursive: true});
     await cp(new URL(`${image.inputRoot}${image.path}`, root), target);
   }
 }
-console.log(`Flutter 오프라인 자료 ${check ? '검증' : '생성'}: ${questions.length}문항 · 이미지 ${images.length}개 · ${bank.contentVersion}`);
+console.log(`Flutter 오프라인 자료 ${check ? '검증' : '생성'}: ${questions.length}문항 · 이미지 ${images.length}개 · 본문 ${split.length - 1}개 · ${bank.contentVersion}`);
