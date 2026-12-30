@@ -708,3 +708,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-landscape.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽 및 11번 전정 그림의 A·B와 지피융기선·지륭 위치 대조. KCS 34 40 05 식재공통의 근원직경과 고사식물 하자보수, KDS 34 70 10 조류서식처, 저영향개발 기법 설계 가이드라인 표 3-10의 공원·녹지 식생체류지 효과를 확인했다.
 - 앱 mobile-05fdb1029cad0a41b4be, 기존 12,960문항 원장 유지, 총 12,980문항. 9급 누적 8,081개. Python 93개, Node 44개, Flutter 331개, 이미지 3,908개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,479개 번호에 무효 문항 포함. 다음은 2024 국가직 직업상담심리학개론 가책형 1번부터, 이어 통계학개론.
+
+### 2024년 국가직 직업상담심리학개론 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-counseling.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽 대조. 6번의 한 문단에 섞여 있던 이론·상담전략 표제를 분리하고 원본 ①~④ 기준으로 각 선지를 복원했다. CASVE와 사회학습, WDEP, 진로가계도와 가족체계, NCDA 역량 및 표준등급을 대조했다.
+- 앱 mobile-8120526a5201ca3094fd, 기존 12,980문항 원장 유지, 총 13,000문항. 9급 누적 8,101개. Python 94개, Node 44개, Flutter 332개, 이미지 3,908개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,459개 번호에 무효 문항 포함. 다음은 2024 국가직 통계학개론 가책형 1번부터, 이어 형법.

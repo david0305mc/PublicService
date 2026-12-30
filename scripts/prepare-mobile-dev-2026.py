@@ -1705,6 +1705,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     industrial_2024 = folder == 'images/national/2024/industrialchemistry/'
     if industrial_2024:
         expected = ['option-boundary-review-required:8']
+    if folder == 'images/national/2024/counseling/':
+        expected = ['option-boundary-review-required:6']
     if journals:
         expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
@@ -1822,6 +1824,15 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             if first[0]['text'].strip() == str(n) and first[1]['text'].startswith('.\t'):
                 first[0]['text'] += '.'
                 first[1]['text'] = first[1]['text'][1:]
+        if folder == 'images/national/2024/counseling/' and n == 6:
+            # The two headings and all four rows share the same HWP paragraph.
+            row = q['promptBlocks'][1]
+            starts = [i for i, token in enumerate(row) if token.get('text') in list('①②③④')]
+            assert not q['options'] and [row[i]['text'] for i in starts] == list('①②③④')
+            assert [t['text'] for t in row[:starts[0]] if t['text'].strip()] == ['이론', '상담전략']
+            q['promptBlocks'][1] = row[:starts[0]]
+            q['options'] = [dict(number=i, blocks=[row[a:b]])
+                            for i, (a, b) in enumerate(zip(starts, starts[1:] + [len(row)]), 1)]
         if folder == 'images/local/2025/construction/' and n == 16:
             first = q['promptBlocks'][0]
             assert first[0]['text'] == '16.\t｢' and first[1]['text'].startswith('주택법｣')

@@ -693,6 +693,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('㉡', rows[10]['options'][3])
         self.assertIn('소은병', rows[19]['prompt'])
 
+    def test_2024_counseling_rows(self):
+        rows = read('mobile/content/nine-history/national-2024-counseling.json')['questions']
+        question = rows[5]
+        self.assertIn('상담전략', question['prompt'])
+        self.assertNotIn('CASVE', question['prompt'])
+        self.assertEqual([o.split()[0] for o in question['options']],
+                         ['진로의사결정이론', '사회인지진로이론', '직업적응진로이론', '사회학습진로이론'])
+        self.assertIn('진로검사를 시행한다.', question['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
