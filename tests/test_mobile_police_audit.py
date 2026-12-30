@@ -36,6 +36,7 @@ class PoliceSourceTests(unittest.TestCase):
         self.assertFalse(audit['redistributionConfirmed'])
         for tag, title, counts in [
             ('const', '헌법', {2: 6, 3: 6, 4: 5, 5: 3}),
+            ('criminal', '형사법', {6: 6, 7: 6, 8: 6, 9: 6, 10: 6, 11: 6, 12: 4}),
         ]:
             with self.subTest(subject=title):
                 file = ROOT / f'mobile/content/reviews/police-2026-1-{tag}-review.md'
