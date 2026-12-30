@@ -45,8 +45,14 @@ class GuideTests(unittest.TestCase):
                 self.assertTrue(item['reason'])
             for item in guide['items']:
                 self.assertEqual(set(item), {'number', 'topic', 'answer', 'summary', 'notes', 'sources'})
-                self.assertEqual(str(item['answer']), answers[item['number'] - 1])
-                self.assertIn(item['answer'], range(1, 5))
+                choices = item['answer']
+                if isinstance(choices, list):
+                    self.assertGreater(len(choices), 1)
+                    self.assertEqual(choices, sorted(set(choices)))
+                else:
+                    choices = [choices]
+                self.assertTrue(all(c in range(1, 5) for c in choices))
+                self.assertEqual(''.join(map(str, choices)), answers[item['number'] - 1])
                 self.assertEqual(len(item['notes']), 4)
                 self.assertEqual(len(set(item['notes'])), 4)
                 self.assertGreater(len(item['summary']), 12)
@@ -289,5 +295,19 @@ class GuideTests(unittest.TestCase):
                     track = '해경학과기관(경장)'
                 self.assertIn(track, compact)
                 row = compact.split('□' + guide['subject'].replace(' ', ''))[1].split('□')[0]
-                self.assertEqual(row, ''.join(str(i) + '①②③④'[int(v)-1]
-                                              for i, v in enumerate(record['answers'], 1)))
+                # The PDF can wrap a multiple-answer cell without a comma.
+                expected = ''.join(str(i) + ''.join('①②③④'[int(c)-1] for c in v)
+                                   for i, v in enumerate(record['answers'], 1))
+                self.assertEqual(row.replace(',', ''), expected)
+                for common in src.get('commonPapers', []):
+                    other = original(common['paper'])
+                    with zipfile.ZipFile(original(src['archive'])) as archive:
+                        self.assertTrue(any(archive.read(n) == other.read_bytes() for n in archive.namelist()))
+                    with fitz.open(paper) as ref, fitz.open(other) as alt:
+                        for i in range(start - 1, end):
+                            left, right = [''.join(doc[i].get_text().split()) for doc in (ref, alt)]
+                            self.assertEqual(left.replace(paper_track, common['track'], 1), right)
+                    with fitz.open(original(src['final'])) as pdf:
+                        text = ''.join(pdf[common['answerPage']-1].get_text().split())
+                    self.assertIn(common['answerTrack'], text)
+                    self.assertEqual(text.split('□' + guide['subject'])[1].split('□')[0], row)

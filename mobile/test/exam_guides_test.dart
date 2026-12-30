@@ -122,6 +122,18 @@ void main() {
     expect(guide['items'].last['number'], 20);
   });
 
+  test('shared police guide shows every accepted choice', () async {
+    final guide = (await loadExamGuides()).singleWhere(
+      (g) => g['subject'] == '해양경찰학개론' && g['exam'] == '2026 해양경찰 2차 공채(순경)',
+    );
+    final items = guide['items'] as List;
+    expect(items[2]['answer'], [3, 4]);
+    expect(guideAnswerLabel(items[2]['answer']), '공식 정답 3번 또는 4번');
+    expect(items[3]['answer'], [1, 2, 3, 4]);
+    expect(guideAnswerLabel(items[3]['answer']), '공식 정답 1~4번 모두 인정');
+    expect(guideAnswerLabel(items[4]['answer']), '공식 정답 3번');
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));

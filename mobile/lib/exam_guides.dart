@@ -6,6 +6,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 typedef ExamGuideData = Map<String, dynamic>;
 
+String guideAnswerLabel(Object answer) {
+  if (answer is List) {
+    if (answer.length == 4) return '공식 정답 1~4번 모두 인정';
+    return '공식 정답 ${answer.map((n) => "$n번").join(" 또는 ")}';
+  }
+  return '공식 정답 $answer번';
+}
+
 Future<List<ExamGuideData>> loadExamGuides() async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
   final paths =
@@ -176,7 +184,7 @@ class _GuidePage extends StatelessWidget {
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 children: [
                   Text(
-                    "공식 정답 ${q['answer']}번",
+                    guideAnswerLabel(q['answer']),
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: theme.colorScheme.primary,
                     ),
