@@ -83,6 +83,11 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertEqual([t['text'] for line in option for t in line if t.get('underline')], ['1'])
         self.assertIn('Lincoln, G.', rows[18]['text'])
 
+    def test_local_construction_housing_act(self):
+        rows = read('mobile/content/nine-history/local-2025-construction.json')['questions']
+        self.assertTrue(rows[15]['prompt'].strip().startswith('｢주택법｣상 용어의 정의이다.'))
+        self.assertIn('300', rows[15]['text'])
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

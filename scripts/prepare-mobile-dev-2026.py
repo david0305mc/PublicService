@@ -1190,6 +1190,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             if first[0]['text'].strip() == str(n) and first[1]['text'].startswith('.\t'):
                 first[0]['text'] += '.'
                 first[1]['text'] = first[1]['text'][1:]
+        if folder == 'images/local/2025/construction/' and n == 16:
+            first = q['promptBlocks'][0]
+            assert first[0]['text'] == '16.\t｢' and first[1]['text'].startswith('주택법｣')
+            first[0]['text'] = '16.'
+            first[1]['text'] = '｢' + first[1]['text']
         if folder == 'images/local/2025/libraryorganization/' and n in (13, 15, 19):
             title, = [t for line in q['promptBlocks'] for t in line if '\U000f0854' in t.get('text', '')]
             assert title['text'].count('\U000f0855') == 1

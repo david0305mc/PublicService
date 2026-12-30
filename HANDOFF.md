@@ -252,3 +252,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-libraryorganization.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 4번 끝자리 밑줄과 5·7·13·15·19번 표 크기, 책 제목 괄호를 검사했다. 국립중앙도서관 KORMARC 통합서지용, 문체부 KDC 6판 요목표, OCLC DDC와 IFLA 참조모형을 참고했다.
 - 앱 mobile-cd685a6fd7122245f487, 기존 11,448문항 원장 유지, 총 11,468문항. 9급 누적 6,569개. Python 29개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,991개 번호에 무효 문항 포함. 다음은 2025 지방직 건축계획 B책형 1번 모듈 치수.
+
+### 2025년 지방직 건축계획 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-construction.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 16번 번호에 붙은 법령명 여는 괄호를 원문에 복원해 검사했다. 소방시설법 시행령 별표 1, 건축법 시행령 제3조의2 및 주택법 제2조의 시험 문구와 대조했다.
+- 앱 mobile-ba8702f7f0e852b770ba, 기존 11,468문항 원장 유지, 총 11,488문항. 9급 누적 6,589개. Python 30개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,971개 번호에 무효 문항 포함. 다음은 2025 지방직 보건행정 B책형 1번 만족모형.
