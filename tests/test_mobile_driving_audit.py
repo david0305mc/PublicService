@@ -42,6 +42,8 @@ class DrivingTests(unittest.TestCase):
         documents = [json.loads(p.read_text()) for p in DIRECTORY.glob('*.json')]
         seen = verify(source, documents)
         self.assertEqual(len(source), 700)
+        self.assertIn('“DOT YO A1 BC 2726”', source[1012]['prompt'])
+        self.assertNotRegex(json.dumps(source, ensure_ascii=False), r'[\ue000-\uf8ff\ufffd]')
         self.assertEqual({n for n in seen if n <= 37}, set(range(1, 38)) - {8, 15, 18, 29})
         self.assertTrue(seen.isdisjoint(range(681, 1001)))
         item = documents[0]['items'][0]

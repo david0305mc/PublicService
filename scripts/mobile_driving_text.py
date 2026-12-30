@@ -40,6 +40,11 @@ def parse(doc, audit):
                 rows[n] = None
                 continue
             body = body.replace('ⓛ', '①').strip()
+            # Page 337 renders both quotation marks with the same private code.
+            if n == 1012:
+                body = body.replace('\uf000DOT YO A1 BC 2726\uf000', '“DOT YO A1 BC 2726”')
+            if re.search(r'[\ue000-\uf8ff\ufffd]', body):
+                raise ValueError(f'{n} unresolved PDF glyph')
             if not body.endswith('■') or key[1] != digits or count != 4:
                 raise ValueError(f'{n} malformed body or answer')
             prompt, *options = map(normalize, re.split('[①②③④]', body[:-1]))
