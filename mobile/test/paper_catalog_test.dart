@@ -107,7 +107,13 @@ void main() {
   testWidgets('police notes use subject and number without history weights', (
     tester,
   ) async {
-    const dates = {'2025-08-30', '2025-03-15', '2024-08-17', '2024-03-16'};
+    const dates = {
+      '2025-08-30',
+      '2025-03-15',
+      '2024-08-17',
+      '2024-03-16',
+      '2023-08-19',
+    };
     final papers = sheets.where((g) => dates.contains(g['examDate']));
     expect(papers.length, dates.length * 3);
     final sheet = papers.singleWhere(
