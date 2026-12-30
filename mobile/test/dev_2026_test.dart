@@ -297,6 +297,24 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 radar and Fourier integral at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['08', '16', '17']) {
+      final q = bank.byId['official-2025-local-communications-$number']!;
+      if (number == '08') expect(q.body, contains('<sup>8'));
+      if (number == '17') expect(q.body, contains('<sup>−jωt'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 bearing coefficients and chain speed at phone width', (
     tester,
   ) async {
@@ -411,6 +429,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('local-communications-18', 2),
+    ('local-communications-19', 1),
     ('local-cadastralsurvey-18', 1),
     ('local-cadastralsurvey-20', 1),
     ('local-electronics-06', 1),

@@ -599,6 +599,10 @@ def table(xml, accounting=False, algorithms=False):
             assert label.count(':') == 1
             lines.append(label.replace(':', symbol+' :', 1))
         return dict(type='text', text='\n'.join(lines))
+    if scripts == ['s _{1} (t)=sin(2 pi f _{c} t)', 's _{2} (t)=cos(2 pi f _{c} t)']:
+        return dict(type='text', text='s₁(t)＝sin(2πf_c t)\ns₂(t)＝cos(2πf_c t)')
+    if scripts == ['f _{X} (x)= {cases{{1} over {2} x,`&0 LEQ x<2#0,&rm otherwise}}']:
+        return dict(type='text', text='f_X(x)＝x/2  (0 ≤ x < 2)\nf_X(x)＝0  (그 밖의 경우)')
     if scripts == ['R', 'Q  _{1}', 'I  _{rm B it}', 'V  _{CC}']:
         return dict(type='text', text='ㄱ. 저항 R\nㄴ. Q₁의 이미터 면적\nㄷ. 바이어스 전류 I_B\nㄹ. 바이어스 전압 V_CC')
     if len(scripts) == 1 and scripts[0].strip() == 'mu' and 'IT5' in xml:
@@ -1290,6 +1294,25 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if script == 'rmmm':
                     line.append(dict(type='text', text='mm', sourceScript=script))
                     continue
+                if image.get('local_communications'):
+                    if script == 'int _{- INF } ^{INF } {x(t)e ^{-j omega t} dt}':
+                        line.extend([dict(type='text', text='∫', sourceScript=script),
+                                     dict(type='text', text='−∞', sub=True),
+                                     dict(type='text', text='∞', sup=True),
+                                     dict(type='text', text=' x(t)e'),
+                                     dict(type='text', text='−jωt', sup=True),
+                                     dict(type='text', text=' dt')])
+                        continue
+                    if script == '[ rm bit/symbol]':
+                        line.append(dict(type='text', text='[bit/symbol]', sourceScript=script))
+                        continue
+                    if 'AST' in script:
+                        value = ''.join(script.split()).replace('AST', '∗').replace('LEFT', '').replace('RIGHT', '')
+                        for i, digit in enumerate('₁₂₃', 1):
+                            value = value.replace('h_{%d}' % i, 'h'+digit)
+                        assert not re.search('[A-Z_{}]', value)
+                        line.append(dict(type='text', text=value, sourceScript=script))
+                        continue
                 if image.get('local_electrical'):
                     code = ''.join(script.replace('`', '').split())
                     if 'dot' in code or 'TRIANGLE' in code:
@@ -1399,7 +1422,10 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         box['text'] = box['text'].replace('K+', 'K⁺')
                     line.append(box)
             elif t['type'] == 'image':
-                line.append(dict(type='image', path=image[t['sourceMember']], alt=image['alt']))
+                alt = image['alt']
+                if image.get('local_communications') and t['sourceMember'] == 'BinData/image2.tif':
+                    alt = '원 안의 더하기 기호'
+                line.append(dict(type='image', path=image[t['sourceMember']], alt=alt))
             else:
                 raise ValueError('미검토 HWPX 요소')
         result.append(line)
@@ -1534,6 +1560,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['chemistry_2025'] = folder == 'images/national/2025/chemistry/'
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
+    paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
@@ -1557,7 +1584,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=beam or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     pending = {p['number'] for p in r.get('pending', [])}
     included = [q for q in draft['questions'] if q['number'] not in pending]
@@ -1624,6 +1651,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                             19: '교류 전원과 부하 임피던스', 20: '논리 게이트의 연결'}.get(n)
         if paths['survey_2025']:
             paths['alt'] = {18: '선분 PQ로 나눈 삼각형의 넓이와 변의 길이', 20: '필지 경계점 A, B, C, D의 좌표'}.get(n)
+        if paths['local_communications']:
+            paths['alt'] = {18: '병렬 경로와 직렬 블록의 연결', 19: '이산 랜덤변수의 값별 확률'}.get(n)
         if paths['local_electrical']:
             paths['alt'] = {2: '전압원과 전류원이 있는 저항 회로', 3: '커패시터의 두 연결 방식',
                             5: '교류 전원과 부하', 6: '단자 a와 b 사이의 회로', 7: 'Y 결선된 3상 부하',

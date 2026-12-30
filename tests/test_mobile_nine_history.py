@@ -421,6 +421,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('A̅Q̅', rows[17]['prompt'])
         self.assertEqual([q['number'] for q in rows if q['media']], [18, 20])
 
+    def test_local_communications_units_and_convolution(self):
+        rows = read('mobile/content/nine-history/local-2025-communications.json')['questions']
+        self.assertIn('μs', rows[7]['prompt'])
+        self.assertIn('0 ≤ x < 2', rows[15]['prompt'])
+        self.assertIn('∫', rows[16]['prompt'])
+        self.assertEqual(rows[17]['options'][3].count('∗'), 3)
+        self.assertIn('bit/symbol', rows[18]['prompt'])
+        self.assertTrue(any(t.get('sup') and t.get('text', '').strip() == '8'
+                            for line in rows[7]['content']['prompt'] for t in line))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
