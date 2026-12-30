@@ -111,6 +111,15 @@ MATH_SUBJECTS = ELECTRIC_SUBJECTS + MACHINE_SUBJECTS + CHEMICAL_SUBJECTS + SAFET
 NUMBERS = list(range(1, 21))
 
 
+# Subjects available in earlier years with previously missing 2026 papers.
+BACKFILL = {
+    'libraryorganization': ['mobile/content/reviews/libraryorganization-2026-local-libraryorganization.json'],
+    'forest': [f'mobile/content/reviews/forest-2026-{exam}-forest.json' for exam in ('national', 'local')],
+    'crop': [f'mobile/content/reviews/crop-2026-{exam}-crop.json' for exam in ('national', 'local')],
+}
+TRACKS.update(BACKFILL)
+
+
 def validate(r):
     y = r["year"]
     exam, subject = r['examType'], r['subjectId']
@@ -132,7 +141,7 @@ def validate(r):
             raise ValueError('건축 원본 표제 또는 책형 불일치')
     elif (source['subjectId'], source['subjectName']) != (subject, r['subjectName']):
         raise ValueError('시험 과목 불일치')
-    if subject in (*MATH_SUBJECTS, 'food', 'libraryreference', 'accounting', 'accountingprinciples', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications', 'management') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
+    if subject in (*MATH_SUBJECTS, *BACKFILL, 'food', 'libraryreference', 'accounting', 'accountingprinciples', 'nursing', 'publichealth', 'election', 'customs', 'corrections', 'international', 'laborintro', 'database', 'health', 'tax', 'algorithms', 'landscape', 'localtax', 'communitynursing', 'cadastralcomputing', 'cadastralsurvey', 'communications', 'management') and (y != 2026 or original(source) != (r['subjectName'], r['booklet'])):
         raise ValueError('전문과목 원본 표제 또는 책형 불일치')
     if not source['path'].endswith('.'+r['format']) or source['sha256'] != r['sourceSha256']:
         raise ValueError('시험 원본 불일치')
@@ -1247,7 +1256,8 @@ def main(check, year, track='dev'):
             digest = hashlib.sha256((q['subjectId']+'-'+q['unit']).encode()).hexdigest()[:12]
             units.append(dict(id='unit-'+digest, subjectId=q['subjectId'], label=q['unit'], sourceLabels=[q['unit']]))
     outputs = {'catalog': catalog}
-    for name, field, key, items in [('questions','questions','id',questions), ('assets','images','path',images)]:
+    bank = 'nine-2026' if track in BACKFILL else 'questions'
+    for name, field, key, items in [(bank,'questions','id',questions), ('assets','images','path',images)]:
         doc = read('mobile/content/'+name+'.json')
         old = {a[key]: a for a in doc[field]}
         for item in items:

@@ -27,14 +27,17 @@ test('stored copies match their ledger without changing paths or content version
   const source = await mobileContentSource({check: true});
   const images = await appImages(source.images);
   assert.deepEqual(images.map(i => i.path), source.images.map(i => i.path));
-  // Keep the original bank pinned while text-only driving batches are added.
+  // Keep the original bank pinned across appended units, images and papers.
   const read = async file => JSON.parse(await readFile(new URL('../mobile/content/' + file, import.meta.url), 'utf8'));
   const {curriculum, examRules} = await read('catalog.json');
   const current = await read('ledger.json');
   const hashes = Object.entries(current.questions).map(([id, q]) => [id, q.contentHash]);
-  const version = (catalog, rules, rows) =>
-    'mobile-' + digest([catalog, rules, rows, source.images.map(i => i.sha256)]).slice(0, 20);
-  assert.equal(version(curriculum, examRules, hashes.filter(([id]) => !id.startsWith('driving-ko-'))),
+  const version = (catalog, rules, rows, assets = source.images) =>
+    'mobile-' + digest([catalog, rules, rows, assets.map(i => i.sha256)]).slice(0, 20);
+  const added = new Set((await read('nine-2026.json')).questions.map(q => q.id));
+  const original = hashes.filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
+  const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
+  assert.equal(version(priorCatalog, examRules, original, source.images.slice(0, 3564)),
     'mobile-fb16ccab9cf70ce645a5');
   assert.equal(source.version, version(source.curriculum, source.examRules, hashes));
   const total = list => list.reduce((sum, i) => sum + i.bytes, 0);
