@@ -645,6 +645,13 @@ def table(xml, accounting=False, algorithms=False):
         if rows == [['']]:
             return dict(type='text', text='□')
         if len(rows) > 1:
+            headers = [''.join(value.split()) for value in rows[0]]
+            if headers == ['구분', '기초잔액', '기말잔액']:
+                assert [row[0].strip() for row in rows[1:]] == ['자산', '부채']
+                return dict(type='table', caption='자산·부채 잔액', rows=rows)
+            if headers == ['계정과목', '수정전시산표잔액', '수정후시산표잔액']:
+                assert len(rows) == 5 and all(len(row) == 3 for row in rows)
+                return dict(type='table', caption='수정 전후 시산표', rows=rows)
             caption = {(5, 4): '원가자료', (3, 2): '생산량별 고정원가', (3, 3): '자본 변동',
                        (4, 3): '재무 자료', (5, 2): '생산 자료'}[len(rows), len(rows[0])]
             if caption == '생산 자료':
@@ -1118,6 +1125,12 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     for q, s in zip(included, r['solutions']):
         assert q['number'] == s['number']
         n = q['number']
+        if (r['subjectId'], r['year'], r['examType']) == ('accountingprinciples', 2025, 'national'):
+            # In some HWP runs the period is styled as the first character of the stem.
+            first = q['promptBlocks'][0]
+            if first[0]['text'].strip() == str(n) and first[1]['text'].startswith('.\t'):
+                first[0]['text'] += '.'
+                first[1]['text'] = first[1]['text'][1:]
         if (r['subjectId'], r['year'], n) == ('landscapeplan', 2025, 20):
             citation = q['promptBlocks'][1][1]
             title = '\U000f0854대동사강\U000f0855'

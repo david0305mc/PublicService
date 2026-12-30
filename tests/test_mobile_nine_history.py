@@ -35,6 +35,18 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertTrue(any(t.get('sup') and t['text'] == '-10' for t in tokens))
         self.assertEqual(question['answer'], 0)
 
+    def test_accounting_principles_stems_and_balances(self):
+        rows = read('mobile/content/nine-history/national-2025-accountingprinciples.json')['questions']
+        self.assertEqual([q['number'] for q in rows], list(range(1, 21)))
+        self.assertTrue(rows[1]['text'].startswith('충당부채의 인식'))
+        balances = rows[4]['content']['prompt'][-1][-1]
+        self.assertEqual(balances['caption'], '자산·부채 잔액')
+        self.assertEqual([row[0] for row in balances['rows']], ['구분', '자산', '부채'])
+        adjusted = rows[13]['content']['prompt'][-1][-1]
+        self.assertEqual(adjusted['rows'][0], ['계정과목', '수정전시산표 잔액', '수정후시산표 잔액'])
+        self.assertEqual([row[0] for row in adjusted['rows'][1:]], ['선급비용', '미지급비용', '선수수익', '미수수익'])
+        self.assertTrue(adjusted['rows'][-1][-1].endswith('4,000'))
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

@@ -228,3 +228,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2025-engineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 11·13·15·17번 산소량·레이놀즈수·탈수·압축 결과 재계산. [환경정책기본법 시행령 별표 1](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=129373215&gubun=)의 PM-2.5 연평균과 [폐기물관리법 시행령 별표 1](https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=149607507)의 고로슬래그 제외 대조.
 - 앱 mobile-6ddb62af2b09f6a522ba, 기존 11,368문항 원장 유지, 총 11,388문항. 9급 누적 6,489개. Python 25개, Node 53개, Flutter 전체 464개, 이미지와 웹 고정 4,291개 검사 통과. 조경학·조경계획및설계·직업상담심리학개론·국가직 및 지방직 환경공학개론 100개 ID와 정답, 선지 해설 400개, 본문 사용자 정의 문자 잔존 여부 대조.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,071개 번호에 무효 문항 포함. 다음은 2025 국가직 회계원리 나책형 1번. 문항번호와 마침표의 스타일이 다른 11곳 및 5·14번 표 검증.
+
+### 2025년 국가직 회계원리 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-accountingprinciples.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 회계원리 11개 문항의 번호와 마침표가 서로 다른 글자 모양으로 저장된 것을 확인했다. 5번 기초·기말 자산과 부채, 14번 수정 전후 시산표를 원자료와 대조해 표 제목과 셀을 검사했다. 제1115호 재매입약정과 제1037호 현재의무, 제1038호 내부창출 항목, 19번 시험 당시 제1001호 한138.2 일반산식 대조.
+- 앱 mobile-96a677b84d7a9626da0c, 기존 11,388문항 원장 유지, 총 11,408문항. 9급 누적 6,509개. Python 26개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,051개 번호에 무효 문항 포함. 다음은 2025 국가직 회계학 나책형 1번 국가·지방 회계기준.
