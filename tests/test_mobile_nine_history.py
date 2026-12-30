@@ -734,6 +734,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertNotEqual(general[13]['prompt'], criminal[13]['prompt'])
         self.assertIn('전동킥보드', general[19]['prompt'])
 
+    def test_2024_procedure_charges(self):
+        rows = read('mobile/content/nine-history/national-2024-procedure.json')['questions']
+        self.assertIn('증거보전청구', rows[0]['options'][0])
+        self.assertIn('검찰청법', rows[13]['prompt'])
+        self.assertIn('면소판결', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
