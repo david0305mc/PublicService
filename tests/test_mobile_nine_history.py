@@ -70,6 +70,19 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertEqual(len(table['rows']), count)
             self.assertTrue(all(len(row) == len(table['rows'][0]) for row in table['rows']))
 
+    def test_local_library_tables_and_book_titles(self):
+        rows = read('mobile/content/nine-history/local-2025-libraryorganization.json')['questions']
+        for number, height, width in [(5, 3, 2), (7, 2, 2), (13, 3, 1), (15, 2, 1), (19, 9, 6)]:
+            table, = [t for line in rows[number-1]['content']['prompt'] for t in line if t['type'] == 'table']
+            self.assertEqual(len(table['rows']), height)
+            self.assertTrue(all(len(row) == width for row in table['rows']))
+        for n in [13, 15, 19]:
+            self.assertIn('『', rows[n-1]['prompt'])
+            self.assertIn('』', rows[n-1]['prompt'])
+        for option in rows[3]['content']['options']:
+            self.assertEqual([t['text'] for line in option for t in line if t.get('underline')], ['1'])
+        self.assertIn('Lincoln, G.', rows[18]['text'])
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

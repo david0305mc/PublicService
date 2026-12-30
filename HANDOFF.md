@@ -246,3 +246,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2025-accounting.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 1·10번 분개 표 안의 원본 번호와 금액을 대조해 각각 네 선지로 분리했다. 1번 ④의 매출과 원가 두 줄을 유지하고 8·9·17·20번 표, 17번 단계배부액 455,000원, 19번 정상공손 1,600개를 확인했다. 15·16번은 시험일 기준 지방자치단체 회계기준 제21·49·56조 등과 국가회계기준 제39조 대조.
 - 앱 mobile-af23ac94e8f393bf419a, 기존 11,428문항 원장 유지, 총 11,448문항. 9급 누적 6,549개. Python 28개, Node 53개, Flutter 전체 465개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과. 회계 60문항 공통 조건을 각 한 번 표시하고 이번 8개 시험지 160개 고유 ID, 최종정답과 선지 해설 640개를 앱 생성본과 대조했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,011개 번호에 무효 문항 포함. 다음은 2025 지방직 자료조직개론 B책형 1번 개념의 내포와 외연. 5·7·13·15·19번 표와 13·15·19번 책 제목 괄호를 확인한다. 2025년 국가직 580개, 지방직 380개, 지역인재 60개 번호 미수록.
+
+### 2025년 지방직 자료조직개론 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-libraryorganization.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 4번 끝자리 밑줄과 5·7·13·15·19번 표 크기, 책 제목 괄호를 검사했다. 국립중앙도서관 KORMARC 통합서지용, 문체부 KDC 6판 요목표, OCLC DDC와 IFLA 참조모형을 참고했다.
+- 앱 mobile-cd685a6fd7122245f487, 기존 11,448문항 원장 유지, 총 11,468문항. 9급 누적 6,569개. Python 29개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,991개 번호에 무효 문항 포함. 다음은 2025 지방직 건축계획 B책형 1번 모듈 치수.

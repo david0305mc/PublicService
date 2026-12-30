@@ -606,6 +606,20 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if rows[0][0] == '245' and len(rows) == 3:
+        assert [row[0] for row in rows] == ['245', '(가)', '(나)']
+        return dict(type='table', caption='통합서지용 레코드', rows=rows)
+    if rows[0] == ['<표제면>', '<판권기>']:
+        return dict(type='table', caption='자료의 정보원', rows=rows)
+    if rows[0][0].strip().startswith('810 American literature'):
+        assert len(rows) == 3 and all(len(row) == 1 for row in rows)
+        return dict(type='table', caption='DDC 본표와 보조표', rows=rows)
+    if rows[0][0].strip().startswith('360 법률'):
+        assert len(rows) == 2 and all(len(row) == 1 for row in rows)
+        return dict(type='table', caption='법학 분류와 표준구분표', rows=rows)
+    if rows[0][:3] == ['Basi', '311', 'Lape']:
+        assert len(rows) == 9 and all(len(row) == 6 for row in rows)
+        return dict(type='table', caption='도서기호표', rows=rows)
     if '임업소득임업조수익' in rows[0][0]:
         # A two-row nested table with a shared horizontal border is a fraction.
         fraction, = [t for t in root.iterfind('.//{*}tbl') if len(t.findall('./{*}tr')) == 2]
@@ -1176,6 +1190,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             if first[0]['text'].strip() == str(n) and first[1]['text'].startswith('.\t'):
                 first[0]['text'] += '.'
                 first[1]['text'] = first[1]['text'][1:]
+        if folder == 'images/local/2025/libraryorganization/' and n in (13, 15, 19):
+            title, = [t for line in q['promptBlocks'] for t in line if '\U000f0854' in t.get('text', '')]
+            assert title['text'].count('\U000f0855') == 1
+            title['text'] = title['text'].replace('\U000f0854', '『').replace('\U000f0855', '』')
         if (r['subjectId'], r['year'], n) == ('landscapeplan', 2025, 20):
             citation = q['promptBlocks'][1][1]
             title = '\U000f0854대동사강\U000f0855'
