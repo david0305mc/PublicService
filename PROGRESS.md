@@ -3199,3 +3199,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 공업화학](mobile/content/reviews/nine-national-2024-industrialchemistry.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,009개 수록.
 
 [국가직 공직선거법](mobile/content/reviews/nine-national-2024-election.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,029개 수록.
+
+[국가직 관세법개론](mobile/content/reviews/nine-national-2024-customs.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,049개 수록.

@@ -582,3 +582,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-election.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 2024.3.8. 시행 공직선거법 제24조의3·제65조·제151조·제190조·제213조·제263조·제265조·제270조 등과 헌재 2008헌마491, 2016헌마524, 2017헌마813, 2015헌마1056 등 대조. 공고 PDF 4쪽 지문·선지를 공백과 법령 괄호 등 정규화 후 확인하고 판례 공통 지시문을 보존했다. 2024 국가직 HWP 5과목 재추출 포함.
 - 앱 mobile-2ddbe6e5a93eba7a9e5f, 기존 12,548문항 원장 유지, 총 12,568문항. 9급 누적 7,669개. Python 72개, Node 44개, Flutter 239개, 이미지 3,859개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,891개 번호에 무효 문항 포함. 다음은 2024 국가직 관세법개론 1번 신고 포상금.
+
+### 2024년 국가직 관세법개론 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-customs.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 HWP 전 지문·보기 대조. 관세법(2024.1.1.) 제11조·제43조의2·제116조의4·제241조 등과 시행령(2024.2.29.) 제1조의5·제2조의2·제95조·제144조의6 등 확인. 6번은 [시행 당시 편익관세 표](https://www.law.go.kr/flDownload.do?flSeq=29289497)로 직접 확인했다. 2024 국가직 HWP 6과목 재추출 포함.
+- 앱 mobile-80d90760939d0c16883b, 기존 12,568문항 원장 유지, 총 12,588문항. 9급 누적 7,689개. Python 73개, Node 44개, Flutter 240개, 이미지 3,859개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,871개 번호에 무효 문항 포함. 다음은 2024 국가직 교정학개론 1번 범죄학의 고전주의와 실증주의.

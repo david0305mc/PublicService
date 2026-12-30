@@ -518,6 +518,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('제122조의2', rows[8]['options'][2])
         self.assertIn('재외투표관리관', rows[19]['prompt'])
 
+    def test_2024_customs_statutory_limits(self):
+        rows = read('mobile/content/nine-history/national-2024-customs.json')['questions']
+        self.assertIn('시리아, 소말리아, 바티칸', rows[5]['options'][3])
+        self.assertIn('제240조의6', rows[9]['prompt'])
+        self.assertIn('31명 이내', rows[17]['options'][2])
+        self.assertIn('22명 이내', rows[17]['choiceNotes'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
