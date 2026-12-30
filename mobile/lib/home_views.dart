@@ -133,9 +133,8 @@ extension _HomeLibraryViews on _HomeState {
       ...c.recentPapers.where((p) => !c.matchesMyExam(p.first)),
     ];
     // Unfinished answers and results stay reachable whatever the exam is.
-    final hasMocks = timedExams.any(
-      (m) => c.inExamScope(m.questions.first, ExamScope.category),
-    );
+    final mocks = c.offeredMocks;
+    final hasMocks = mocks.isNotEmpty;
     final mockRecords =
         c.mockHistory.isNotEmpty ||
         (c.state['mobileMockArchive'] as List).isNotEmpty;
@@ -207,7 +206,9 @@ extension _HomeLibraryViews on _HomeState {
       c.activeMock != null
           ? '진행 중인 모의고사가 있어요'
           : hasMocks
-          ? '공인중개사·한능검'
+          ? c.examCategory == ExamCategory.civil
+                ? '${c.examTitle} ${mocks.where((m) => m.available).length}회분'
+                : '공인중개사·한능검'
           : '지난 모의고사 기록',
       () => Navigator.push(
         context,

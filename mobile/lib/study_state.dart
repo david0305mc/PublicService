@@ -194,6 +194,9 @@ Map<String, dynamic> parseState(String value) {
   return {...initialState(), ...raw};
 }
 
+/// Mock exams of a 9급 track, named after its entry in the exam rules.
+const civilMockProfile = 'civil-choice';
+
 void validateTimedMock(dynamic m, {bool finished = false}) {
   if (m == null && !finished) return;
   Never invalid() => throw const FormatException('손상된 시간제 모의고사 기록입니다.');
@@ -205,6 +208,7 @@ void validateTimedMock(dynamic m, {bool finished = false}) {
         'realtor-stage1',
         'realtor-stage2',
         'hann-advanced',
+        civilMockProfile,
       ].contains(m['profile']) ||
       m['ids'] is! List ||
       m['ids'].isEmpty ||

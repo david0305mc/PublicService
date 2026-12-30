@@ -18,12 +18,11 @@ class MockLobby extends StatelessWidget {
     builder: (context, _) {
       final c = controller;
       final current = c.activeMock;
-      final inCategory = buildTimedExams(c.bank)
-          .where((m) => c.inExamScope(m.questions.first, ExamScope.category));
-      bool mine(TimedExam m) => c.matchesMyExam(m.questions.first);
+      final offered = c.offeredMocks;
+      final canSkipHistory = offered.any((m) => m.withoutHistory != null);
       final papers = [
-        ...inCategory.where(mine),
-        ...inCategory.where((m) => !mine(m)),
+        for (final m in offered)
+          c.skipsHistory ? m.withoutHistory ?? m : m,
       ];
       return Scaffold(
         appBar: AppBar(title: const Text('실전 모의고사')),
@@ -88,8 +87,41 @@ class MockLobby extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Text(
-                  '${c.examCategory?.label ?? '이'} 시험의 실전 모의고사는 아직 없어요. 진행 중이거나 지난 답안은 그대로 볼 수 있어요.',
+                  '${c.examTitle} 모의고사는 아직 없어요. 진행 중이거나 지난 답안은 그대로 볼 수 있어요.',
                   style: const TextStyle(height: 1.6),
+                ),
+              ),
+            if (!c.hasExam)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 16),
+                child: Text(
+                  '9급 공무원 모의고사는 홈에서 내 시험을 고르면 직렬에 맞게 나와요.',
+                  style: TextStyle(height: 1.6),
+                ),
+              ),
+            if (canSkipHistory)
+              Card(
+                child: SwitchListTile(
+                  value: c.skipsHistory,
+                  onChanged: c.busy
+                      ? null
+                      : (value) async {
+                          try {
+                            await c.setSkipsHistory(value);
+                          } catch (_) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('설정을 저장하지 못했습니다. 다시 시도해 주세요.'),
+                                ),
+                              );
+                            }
+                          }
+                        },
+                  title: const Text('한국사 빼고 풀기'),
+                  subtitle: const Text(
+                    '2027년 시험부터 한국사는 한능검 3급 이상으로 대신해요. 시간도 20분 줄어듭니다.',
+                  ),
                 ),
               ),
             for (final paper in papers)
@@ -107,6 +139,15 @@ class MockLobby extends StatelessWidget {
                       Text(
                         '${paper.minutes}분 · ${paper.questions.length}/${paper.expected}문항',
                       ),
+                      if (paper.trackId != null)
+                        Text(
+                          paper.subjects.map(c.bank.subjectName).join(' · '),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: Colors.black54,
+                            height: 1.5,
+                          ),
+                        ),
                       if (!paper.available)
                         const Text('원문·정답 검토와 전체 문항 수록이 끝나면 열립니다.'),
                       const SizedBox(height: 8),
@@ -590,6 +631,8 @@ class MockResultScreen extends StatelessWidget {
           Text(
             hann
                 ? '연습 결과 · $grade'
+                : result['profile'] == civilMockProfile
+                ? '${result['thresholdMet'] == true ? '모든 과목이 40점 이상이에요' : '40점 미만(과락) 과목이 있어요'}\n합격선은 해마다 다릅니다. 공식 합격 판정이 아닌 연습 결과입니다.'
                 : '${result['thresholdMet'] == true ? '평균 60점·과목별 40점 기준 충족' : '평균 60점·과목별 40점 기준 미달'}${result['profile'] == 'realtor-stage2' ? '\n해당 교시의 연습 결과입니다. 2차 전체 합격 판정이 아닙니다.' : '\n공식 합격 판정이 아닌 연습 결과입니다.'}',
           ),
           Text(result['expired'] == true ? '시간 종료로 자동 제출했습니다.' : '답안을 제출했습니다.'),
@@ -623,7 +666,7 @@ class MockResultScreen extends StatelessWidget {
                 final row = result['results'][id];
                 return ExpansionTile(
                   title: Text(
-                    '${i + 1}번 · ${row['correct']
+                    '${i + 1}번 · ${q != null && result['profile'] == civilMockProfile ? '${c.bank.subjectName(q.subject)} · ' : ''}${row['correct']
                         ? '정답'
                         : row['answer'] == null
                         ? '미응답'

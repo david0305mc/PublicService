@@ -129,6 +129,7 @@ class QuestionBank {
   final AssetBundle? _assets;
   final int? _maxPacks;
   late final List<StudyPaper> papers = buildStudyPapers(this);
+  late final timedExams = buildTimedExams(this);
   late final paperById = {for (final paper in papers) paper.id: paper};
   late final paperForQuestion = {
     for (final paper in papers)

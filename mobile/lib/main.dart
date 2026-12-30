@@ -320,7 +320,6 @@ class _HomeState extends State<Home> {
   bool reviewOthers = false;
   bool shelfOthers = false;
   late String examKey;
-  late final timedExams = buildTimedExams(c.bank);
   String shelfFilter = 'all';
   int reviewBatch = 10;
   void updateView(VoidCallback action) => setState(action);

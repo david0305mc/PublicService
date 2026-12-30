@@ -9,8 +9,12 @@ class TimedExam {
     required this.expected,
     required this.subjects,
     required this.questions,
+    this.trackId,
   });
   final String id, title, profile;
+
+  /// Set for 9급 exams, which share their common subjects between tracks.
+  final String? trackId;
   final int minutes, expected;
   final List<String> subjects;
   final List<Question> questions;
@@ -27,6 +31,84 @@ class TimedExam {
             numbers.length == count &&
             List.generate(count, (i) => i + 1).every(numbers.contains);
       });
+
+  /// From 2027 the 9급 exam replaces its Korean history paper with a separate
+  /// certificate. Null when this exam has no history paper to leave out.
+  TimedExam? get withoutHistory {
+    if (trackId == null || !subjects.contains('history')) return null;
+    final perSubject = expected ~/ subjects.length;
+    return TimedExam(
+      id: '$id::no-history',
+      title: '$title · 한국사 제외',
+      profile: profile,
+      minutes: minutes - perSubject,
+      expected: expected - perSubject,
+      subjects: [...subjects.where((s) => s != 'history')],
+      questions: List.unmodifiable(
+        questions.where((q) => q.subject != 'history'),
+      ),
+      trackId: trackId,
+    );
+  }
+}
+
+/// A track lists every subject it can meet; each exam body sets its own four.
+const _otherBodySubject = {
+  'tax-9': {'national': 'localtax', 'local': 'tax'},
+};
+
+/// Each year's 9급 exam as one track sat it: Korean, English, Korean history
+/// and the track's two major subjects.
+List<TimedExam> _civilExams(QuestionBank bank) {
+  final papers = <String, Map<String, StudyPaper>>{};
+  for (final p in bank.papers) {
+    if (p.source != 'national' && p.source != 'local') continue;
+    if (!p.examName.contains(' 9급')) continue;
+    ((papers['${p.year}::${p.examName}'] ??= {}))[p.subject] ??= p;
+  }
+  final result = <TimedExam>[];
+  for (final track in bank.tracks.where((t) => t['grade'] == '9급')) {
+    for (final entry in papers.entries) {
+      final first = entry.value.values.first;
+      if (!examSourcesOf(track).contains(first.source)) continue;
+      final minutes = (bank.examRules['mockPaperRules'] as List?)
+          ?.where(
+            (r) =>
+                first.year >= (r['fromYear'] ?? 0) &&
+                first.year <= (r['throughYear'] ?? 9999),
+          )
+          .firstOrNull?['minutes'];
+      if (minutes is! int) continue;
+      final listed = examSubjectsOf(track)
+        ..remove(_otherBodySubject[track['id']]?[first.source]);
+      const common = ['korean', 'english', 'history'];
+      final subjects = [
+        ...common,
+        ...listed.where((s) => !common.contains(s)),
+      ];
+      if (subjects.length != 5 || !subjects.every(entry.value.containsKey)) {
+        continue;
+      }
+      result.add(
+        TimedExam(
+          id: 'civil::${track['id']}::${entry.key}',
+          title: '${first.year}년 ${first.examName} ${track['name']}',
+          profile: civilMockProfile,
+          minutes: minutes,
+          expected: 100,
+          subjects: subjects,
+          questions: List.unmodifiable([
+            for (final s in subjects) ...entry.value[s]!.questions,
+          ]),
+          trackId: track['id'] as String,
+        ),
+      );
+    }
+  }
+  return result..sort((a, b) {
+    final year = b.questions.first.year.compareTo(a.questions.first.year);
+    return year != 0 ? year : a.id.compareTo(b.id);
+  });
 }
 
 List<TimedExam> buildTimedExams(QuestionBank bank) {
@@ -97,7 +179,7 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
   result.sort(
     (a, b) => b.questions.first.year.compareTo(a.questions.first.year),
   );
-  return List.unmodifiable(result);
+  return List.unmodifiable([...result, ..._civilExams(bank)]);
 }
 
 int mockRemaining(Map mock, DateTime now) {
@@ -111,6 +193,32 @@ int mockRemaining(Map mock, DateTime now) {
 }
 
 extension TimedStudy on StudyController {
+  /// The common subjects belong to every 9급 track, so the track decides.
+  bool isMyMock(TimedExam m) =>
+      matchesMyExam(m.questions.first) &&
+      (m.trackId == null || hasExam && m.trackId == examTrack!['id']);
+
+  /// Mock exams to offer: my category, but only my own track of the 9급 exams.
+  /// Those of the exam body I chose come first.
+  List<TimedExam> get offeredMocks {
+    final offered = bank.timedExams.where(
+      (m) => m.trackId == null
+          ? inExamScope(m.questions.first, ExamScope.category)
+          : hasExam && m.trackId == examTrack!['id'],
+    );
+    return [
+      ...offered.where(isMyMock),
+      ...offered.where((m) => !isMyMock(m)),
+    ];
+  }
+
+  bool get skipsHistory => state['settings']['historyCertified'] == true;
+  Future<void> setSkipsHistory(bool value) => change((s) {
+    s['settings']['historyCertified'] = value;
+    s['edits']['setting:historyCertified'] =
+        DateTime.now().millisecondsSinceEpoch;
+  });
+
   Map<String, dynamic>? get activeMock =>
       state['mobileMock'] as Map<String, dynamic>?;
   List<dynamic> get mockHistory => state['mobileMockHistory'] as List;
@@ -149,7 +257,8 @@ extension TimedStudy on StudyController {
       );
 
   Future<void> startMock(TimedExam paper, {DateTime? now}) => change((s) {
-    final actual = buildTimedExams(bank)
+    final actual = bank.timedExams
+        .expand((p) => [p, ?p.withoutHistory])
         .where((p) => p.id == paper.id)
         .firstOrNull;
     if (activeMock != null || actual == null || !actual.available) {
@@ -339,6 +448,8 @@ extension TimedStudy on StudyController {
         'score': score,
         'thresholdMet': m['profile'] == 'hann-advanced'
             ? score >= 60
+            : m['profile'] == civilMockProfile
+            ? subjects.values.every((v) => v['score'] >= 40)
             : score >= 60 && subjects.values.every((v) => v['score'] >= 40),
       });
       s['mobileMock'] = null;

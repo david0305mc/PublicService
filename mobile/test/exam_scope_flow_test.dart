@@ -192,7 +192,7 @@ void main() {
     expect(find.text('오늘 복습 1문제'), findsOneWidget);
     expect(find.textContaining('다른 시험 · '), findsOneWidget);
     expect(find.text('이어 풀기'), findsOneWidget);
-    expect(find.text('실전 모의고사'), findsNothing);
+    expect(find.textContaining('9급 일반토목 '), findsOneWidget);
     await tap(tester, find.text('다른 시험 복습 1문제 보기'));
     expect(find.widgetWithText(ChoiceChip, '오늘 복습 2'), findsOneWidget);
 
@@ -211,13 +211,14 @@ void main() {
     final c = await StudyController.load(MemoryStorage(), bank);
     final mock = buildTimedExams(bank).firstWhere((m) => m.available);
     await c.startMock(mock);
-    await c.configureExam('civil-9', ['local']);
+    // The bank has no mock exam for this track.
+    await c.configureExam('nursing-8', ['local']);
     await open(tester, c, height: 1600);
     expect(find.text('진행 중인 모의고사가 있어요'), findsOneWidget);
     await tap(tester, find.text('실전 모의고사'));
     expect(find.text('모의고사 이어 풀기'), findsOneWidget);
     expect(find.text('모의고사 시작'), findsNothing);
-    expect(find.textContaining('공무원 시험의 실전 모의고사는 아직 없어요'), findsOneWidget);
+    expect(find.textContaining('8급 간호 모의고사는 아직 없어요'), findsOneWidget);
     await tap(tester, find.text('채점하지 않고 답안 보관'));
     expect(find.textContaining('미채점 보관'), findsOneWidget);
     await tap(tester, find.byType(BackButton));
