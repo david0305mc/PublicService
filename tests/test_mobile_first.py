@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 first = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-first.py'))
 keys = {
+    'psat5-datainterpretation': '3441351214235125151344314212434451322535',
     'psat5-verbal': '2434353251554122143545414544325123222133',
     'psat7-datainterpretation': '2441354155324335212122154',
     'psat7-judgment': '4343233544135525411315242',
