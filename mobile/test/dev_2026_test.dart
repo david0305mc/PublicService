@@ -280,6 +280,21 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets('2025 process memory blank at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final q = bank.byId['official-2025-national-systemsecurity-19']!;
+    expect(q.body, contains('그중 □은 프로세스'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('2025 ESP tunnel packet at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;

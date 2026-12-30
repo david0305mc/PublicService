@@ -468,3 +468,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-network.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [SSH 전송계층](https://www.rfc-editor.org/rfc/rfc4253), [SNMP](https://www.rfc-editor.org/rfc/rfc3416), [ESP](https://www.rfc-editor.org/rfc/rfc4303)를 대조했다. LAN·IPv4·Go-Back-N 그림 3장, 17번 중첩 표와 20번 패킷 여섯 칸의 순서를 확인했다. 20번 한 줄 표는 앱에서 세로 구분선으로 원문 경계를 보존했다.
 - 앱 mobile-493e26082111f1277fd7, 기존 12,168문항 원장 유지, 총 12,188문항. 9급 누적 7,289개. Python 53개, Node 44개, Flutter 113개, 이미지 3,734개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,271개 번호에 무효 문항 포함. 다음은 2025 국가직 정보시스템보안 1번 제로데이.
+
+### 2025년 국가직 정보시스템보안 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-systemsecurity.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [KISA ARIA](https://seed.kisa.or.kr/kisa/algorithm/EgovAriaInfo.do), [HTTP 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html), [TLS 하트비트](https://www.rfc-editor.org/rfc/rfc6520), [IMAP](https://www.rfc-editor.org/rfc/rfc9051)을 대조했다. 2·13번의 분리된 문항 번호, 19번 중첩 표의 빈칸을 확인했다. 2025년 국가직 51과목 1,020개 번호 전부 수록 및 최종정답 대조 완료.
+- 앱 mobile-da3ee0920c7c6999b326, 기존 12,188문항 원장 유지, 총 12,208문항. 9급 누적 7,309개. Python 54개, Node 44개, Flutter 114개, 이미지 3,734개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,251개 번호에 무효 문항 포함. 다음은 2025 지방직 B책형 건축구조 1번 가구식 구조. 2025년 미수록은 지방직 200개와 지역인재 60개.

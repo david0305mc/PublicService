@@ -360,6 +360,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('(나)', rows[16]['text'])
         self.assertIn('(가) │ (나) │ (다) │ TCP │ 데이터 │ …', rows[-1]['text'])
 
+    def test_security_split_numbers_and_empty_box(self):
+        rows = read('mobile/content/nine-history/national-2025-systemsecurity.json')['questions']
+        self.assertTrue(rows[1]['text'].startswith('침입자'))
+        self.assertTrue(rows[12]['text'].startswith('TLS'))
+        self.assertIn('그중 □은 프로세스', rows[18]['text'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -630,6 +630,12 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if '프로세스 로직이 실행되는 데 필요한' in xml:
+        blank, = root.iterfind('.//{*}tbl')
+        assert not ''.join(blank.itertext()).strip() and len(rows) == len(rows[0]) == 1
+        value, count = re.subn(r'그중\s*은 프로세스', '그중 □은 프로세스', rows[0][0])
+        assert count == 1
+        return dict(type='text', text=value)
     if rows[0] == ['INPUT', '', 'OUTPUT']:
         assert rows[1] == ['A', '', 'B', '→', 'AND', '', 'OR', '', 'XOR']
         assert [r[:2] for r in rows[2:]] == [['0', '0'], ['0', '1'], ['1', '0'], ['1', '1']]
@@ -1506,6 +1512,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             first = q['promptBlocks'][0]
             assert (ord(first[3]['text']), ord(first[5]['text'])) == (0xf0854, 0xf0855)
             first[3]['text'], first[5]['text'] = '『', '』'
+        if r['year'] == 2025 and r['subjectId'] == 'systemsecurity' and n in (2, 13):
+            first = q['promptBlocks'][0]
+            assert first[0]['text'].strip() == str(n) and first[1]['text'].startswith('.')
+            first[0]['text'] += '.'
+            first[1]['text'] = first[1]['text'][1:]
         if r['year'] == 2026 and r['subjectId'] in ('network', 'systemsecurity'):
             first = q['promptBlocks'][0]
             if r['subjectId'] == 'network' and n == 17:
