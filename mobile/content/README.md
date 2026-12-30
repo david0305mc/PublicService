@@ -1,5 +1,13 @@
 # 앱 전용 콘텐츠
 
+## 2026년 지역인재 9급 영어 공식 문항 (2026-12-30)
+
+8월 29일 가책형 공식 PDF와 공공데이터포털 공개 묶음을 확인하고 9월 6일 최종정답 중 지역인재 표만 대조했다. 공통 안내와 지문, 문법 밑줄, 삽입 위치 및 안내문 이미지를 각 문제에 보존했다. 20문항과 무손실 WebP 20개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6017) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6018) · [공공데이터포털](https://www.data.go.kr/data/15127682/fileData.do).
+
+앱 10,280문항(공식 10,244개, 예제 36개), 이미지 3,544개, `mobile-07720af8b0248b430550`. 전문 감수와 실기기 확인은 남았다.
+
+공식 원본 보관 환경에서 `.venv/bin/python scripts/prepare-mobile-first.py regional9 english --check`로 시험지·최종정답 및 이미지 원장을 대조한다.
+
 ## 2026년 지역인재 9급 국어 공식 문항 (2026-12-30)
 
 8월 29일 가책형 공식 PDF와 공공데이터포털 공개 묶음을 확인하고 9월 6일 최종정답 중 지역인재 표만 대조했다. 공통 지문을 해당 문항마다 포함했다. 1번 공문서가 인용하는 공동주택관리법 제93조·제102조도 확인했다. 20문항과 무손실 WebP 20개, 선지별 자체 해설을 반영했다. [원문](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6017) · [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6018) · [공공데이터포털](https://www.data.go.kr/data/15127682/fileData.do).

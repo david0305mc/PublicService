@@ -87,7 +87,10 @@ void main() {
       final controller = await StudyController.load(MemoryStorage(), bank);
       await controller.configureExam('regional9', ['regional9']);
       final papers = controller.myPapers;
-      expect(papers.map((p) => p.subject), unorderedEquals(['korean']));
+      expect(
+        papers.map((p) => p.subject),
+        unorderedEquals(['korean', 'english']),
+      );
       for (final p in papers) {
         expect(p.source, 'regional9');
         expect(p.questions, hasLength(20));
