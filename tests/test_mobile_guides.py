@@ -627,3 +627,13 @@ class GuideTests(unittest.TestCase):
         }
         for name, (first, last) in ends.items():
             self.assertPrintedPages(name, first, last)
+
+    def test_locations_postal(self):
+        ends = {
+            'postal': (1, [5, 11, 17, 20]),
+            'deposit': (5, [5, 10, 15, 20]),
+            'insurance': (9, [6, 12, 17, 20]),
+            'postcomputer': (13, [7, 13, 18, 20]),
+        }
+        for name, (first, last) in ends.items():
+            self.assertPrintedPages(name, first, last)
