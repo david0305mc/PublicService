@@ -83,4 +83,4 @@ JWT는 `jose`로 고정된 Google·Apple 공개키, RS256 서명, issuer, 허용
 
 ## 검증 범위
 
-Node의 실제 SQLite에 마이그레이션을 적용해 계정 격리·늦은 변경 우선·중복 전송·동시 요청·계정 삭제를 검증하고, 로컬에서 서명한 JWT로 서명/issuer/audience/만료 거부를 검증한다. `tests/local-server.mjs`는 앱 테스트가 이 컴퓨터에서만 쓰는 서버로, 가짜 로그인을 받으므로 배포하지 않는다. 배포 후에는 두 환경의 health·D1 ready·미인증 거부를 확인한다. 실제 Google·Apple 계정 로그인과 실제 기기의 동기화는 아직 확인하지 않았다.
+Node의 실제 SQLite에 마이그레이션을 적용해 계정 격리·늦은 변경 우선·중복 전송·동시 요청·계정 삭제를 검증하고, 로컬에서 서명한 JWT로 서명/issuer/audience/만료 거부를 검증한다. `tests/local-server.mjs`는 앱 테스트가 이 컴퓨터에서만 쓰는 서버로, 가짜 로그인을 받으므로 배포하지 않는다. 배포 후에는 두 환경의 health·D1 ready·미인증 거부를 확인한다. 개발 환경에서 실제 Google 로그인과 동기화를 Android 에뮬레이터로 확인했다. Apple 로그인과 실물 기기는 아직 확인하지 않았다.
