@@ -3115,3 +3115,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 교정학개론](mobile/content/reviews/nine-national-2025-corrections.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,169개 수록.
 
 [국가직 형사정책개론](mobile/content/reviews/nine-national-2025-criminology.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,189개 수록.
+
+[국가직 노동법개론](mobile/content/reviews/nine-national-2025-laborintro.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 4,209개 수록.
