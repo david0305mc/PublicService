@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
 import 'study_state.dart';
 
 /// When an item last changed, and whether the server still has to receive it.
@@ -45,6 +49,63 @@ bool _day(Object? v) {
       false;
 }
 
+/// The most points of one day that are shared, as in backend/src/sync.js.
+const maxDayPoints = 700;
+final _pointCode = RegExp(r'^[\w-]{8}$');
+final _codes = <String, String>{};
+
+/// A short stand-in for a question ID, so a whole day fits in one item.
+String pointCode(String questionId) => _codes[questionId] ??= base64Url.encode(
+  sha256.convert(utf8.encode(questionId)).bytes.sublist(0, 6),
+);
+
+/// The questions that earned a point, by day: one point per question and day.
+/// Answers on this phone count directly; `mobilePoints` holds the points of
+/// other phones. Uniting both never counts a question twice.
+Map<String, Set<String>> pointDays(Map<String, dynamic> state) {
+  final days = <String, Set<String>>{
+    for (final e in (state['mobilePoints'] as Map).entries)
+      e.key as String: {...(e.value as List).cast<String>()},
+  };
+  for (final a in state['attempts'] as List) {
+    if (a['correct'] == true) {
+      (days[a['day'] as String] ??= {}).add(
+        pointCode(a['questionId'] as String),
+      );
+    }
+  }
+  return days;
+}
+
+List<String> _sharedPoints(Iterable<String> codes) =>
+    (codes.toSet().toList()..sort()).take(maxDayPoints).toList();
+
+/// Points of an account never shrink, also not when a backup replaces the
+/// answers they came from. [next] is changed in place.
+void keepPoints(Map<String, dynamic> before, Map<String, dynamic> next) {
+  final after = pointDays(next);
+  for (final e in pointDays(before).entries) {
+    if (!e.value.every((after[e.key] ?? const {}).contains)) {
+      addPoints(next, e.key, e.value);
+    }
+  }
+}
+
+/// Adds points that did not come from an answer on this phone.
+void addPoints(Map<String, dynamic> state, String day, Iterable<String> codes) {
+  final own = {
+    for (final a in state['attempts'] as List)
+      if (a['correct'] == true && a['day'] == day)
+        pointCode(a['questionId'] as String),
+  };
+  final stored = state['mobilePoints'] as Map;
+  final all = _sharedPoints([
+    ...?(stored[day] as List?)?.cast<String>(),
+    ...codes.where((c) => !own.contains(c)),
+  ]);
+  if (all.isNotEmpty) stored[day] = all;
+}
+
 /// The same rules as backend/src/sync.js. Records that break them stay on the
 /// phone instead of blocking every other record in the same request.
 bool validSyncValue(String item, Object? v) {
@@ -57,6 +118,13 @@ bool validSyncValue(String item, Object? v) {
   switch (item.substring(0, split)) {
     case 'star' || 'paper':
       return v == null || v == true;
+    case 'points':
+      return _day(key) &&
+          v is List &&
+          v.isNotEmpty &&
+          v.length <= maxDayPoints &&
+          v.every((c) => c is String && _pointCode.hasMatch(c)) &&
+          v.toSet().length == v.length;
     case 'review':
       return v == null ||
           v is Map &&
@@ -141,6 +209,8 @@ Map<String, Object> syncItems(Map<String, dynamic> state) {
       'mock:${m['id']}': mockSummary(m as Map),
     for (final e in (state['progress'] as Map).entries)
       'review:${e.key}': _reviewValue(e.value as Map),
+    for (final e in pointDays(state).entries)
+      'points:${e.key}': _sharedPoints(e.value),
     for (final id in state['bookmarks'] as List) 'star:$id': true,
     for (final e in (state['mobileLibrary'] as Map).entries)
       if (e.value['saved'] == true) 'paper:${e.key}': true,
@@ -179,7 +249,9 @@ Map<String, SyncMark> changedMarks(
   final b = syncItems(after);
   return {
     for (final item in {...a.keys, ...b.keys})
-      if (!sameSyncValue(a[item], b[item]))
+      if (!sameSyncValue(a[item], b[item]) &&
+          // The server refuses to remove points.
+          !(b[item] == null && item.startsWith('points:')))
         item: SyncMark(
           (marks[item]?.changedAt ?? 0) >= now
               ? marks[item]!.changedAt + 1
@@ -214,6 +286,10 @@ Map<String, SyncMark> derivedMarks(Map<String, dynamic> state) {
             : DateTime.parse('${day}T00:00:00').millisecondsSinceEpoch;
         final at = answered[key] ?? 0;
         result[e.key] = SyncMark(positive(at > dayTime ? at : dayTime));
+      case 'points':
+        result[e.key] = SyncMark(
+          positive(DateTime.parse('${key}T00:00:00').millisecondsSinceEpoch),
+        );
       case 'star':
         result[e.key] = SyncMark(positive(edits['star:$key']));
       case 'paper':
@@ -258,6 +334,8 @@ void applySyncItem(
           'lastStudied': ?value['l'],
         };
       }
+    case 'points':
+      if (value is List) addPoints(state, key, value.cast<String>());
     case 'star':
       final stars = state['bookmarks'] as List;
       stars.remove(key);
@@ -295,6 +373,7 @@ void applySyncItem(
 bool hasStudyRecords(Map<String, dynamic> state) =>
     (state['attempts'] as List).isNotEmpty ||
     (state['progress'] as Map).isNotEmpty ||
+    (state['mobilePoints'] as Map).isNotEmpty ||
     (state['bookmarks'] as List).isNotEmpty ||
     (state['mobileLibrary'] as Map).isNotEmpty ||
     (state['mobileMockHistory'] as List).isNotEmpty ||

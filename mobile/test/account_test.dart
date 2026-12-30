@@ -157,16 +157,17 @@ void main() {
       await c.change((s) => s['settings']['dailyGoal'] = 20);
       final expected = {
         'review:${q(0).id}',
+        'points:${c.attempts.single['day']}',
         'star:${q(1).id}',
         'paper:${bank.papers.first.id}',
         'setting:dailyGoal',
       };
       expect(c.marks.keys.toSet(), expected);
-      expect(c.pendingCount, 4);
+      expect(c.pendingCount, 5);
       c = await reload();
       expect(c.account, accountA);
       expect(c.marks.keys.toSet(), expected);
-      expect(c.pendingCount, 4);
+      expect(c.pendingCount, 5);
       final sent = {for (final i in c.changedItems(10)) i.item: i.value};
       expect(sent['setting:dailyGoal'], 20);
       expect(jsonEncode(sent), isNot(contains('answer')));
@@ -259,6 +260,7 @@ void main() {
     expect(c.guestHasRecords, isFalse);
     expect(c.changedItems(100).map((i) => i.item).toSet(), {
       'review:${q(1).id}',
+      'points:2026-12-20',
       'star:${q(2).id}',
       'setting:targetScore',
     });
@@ -272,8 +274,13 @@ void main() {
     );
     await c.openAccount(accountA);
     // Undo separates them again and takes the joined items off the server.
+    // Joined points stay: the server never takes points away.
     await c.undoMerge();
-    expect(c.export(), before);
+    expect(c.points, 2);
+    expect(
+      copyRecords(c.state)..remove('mobilePoints'),
+      (jsonDecode(before) as Map)..remove('mobilePoints'),
+    );
     expect(c.guestHasRecords, isTrue);
     final removed = {for (final i in c.changedItems(100)) i.item: i.value};
     expect(removed.containsKey('star:${q(2).id}'), isTrue);

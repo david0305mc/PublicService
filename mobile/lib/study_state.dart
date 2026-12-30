@@ -30,6 +30,7 @@ Map<String, dynamic> initialState() => {
   'mobileMockHistory': <dynamic>[],
   'mobileMockArchive': <dynamic>[],
   'mobileMockSummaries': <String, dynamic>{},
+  'mobilePoints': <String, dynamic>{},
 };
 
 // Preserve unknown web fields on round trips. Mobile checkpoints have a separate
@@ -140,6 +141,14 @@ Map<String, dynamic> parseState(String value) {
         (e) => e.value != null && validSyncValue('mock:${e.key}', e.value),
       )) {
     throw const FormatException('손상된 모의고사 점수 기록입니다.');
+  }
+  final points = raw['mobilePoints'] ??= <String, dynamic>{};
+  if (points is! Map ||
+      points.length > 20000 ||
+      !points.entries.every(
+        (e) => validSyncValue('points:${e.key}', e.value),
+      )) {
+    throw const FormatException('손상된 학습 포인트 기록입니다.');
   }
   for (final key in ['mobileLibrary', 'mobilePaperSessions']) {
     if (raw[key] != null &&

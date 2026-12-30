@@ -70,6 +70,16 @@ extension AccountStudy on StudyController {
         ...theirs.keys,
         ...syncItems(merged).keys,
       }) {
+        if (item.startsWith('points:')) {
+          // Already united by mergeStudyRecords; upload what the account lacks.
+          final had = (mine[item] as List?) ?? const [];
+          if (!((theirs[item] as List?) ?? const []).every(had.contains)) {
+            final a = marks[item]?.changedAt ?? 0;
+            final b = guestMarks[item]?.changedAt ?? 0;
+            joined[item] = SyncMark(a > b ? a : b);
+          }
+          continue;
+        }
         final own = marks[item];
         final other = theirs[item] == null ? null : guestMarks[item];
         final setting = item.startsWith('setting:');
@@ -192,6 +202,23 @@ extension AccountStudy on StudyController {
       final current = received.isEmpty ? const {} : syncItems(state);
       for (final item in received) {
         final mark = updated[item.item] ?? marks[item.item];
+        if (item.item.startsWith('points:')) {
+          // Both sides count. Points earned meanwhile still have to go up.
+          final mine = (current[item.item] as List?) ?? const [];
+          final theirs = item.value as List;
+          final ahead =
+              theirs.length < maxDayPoints && !mine.every(theirs.contains);
+          final at = mark?.changedAt ?? 0;
+          updated[item.item] = SyncMark(
+            at > item.changedAt ? at : item.changedAt,
+            dirty: ahead,
+          );
+          if (!theirs.every(mine.contains)) {
+            records ??= copyRecords(state);
+            applySyncItem(records, item.item, theirs, item.changedAt);
+          }
+          continue;
+        }
         if (mark != null && mark.dirty && mark.changedAt > item.changedAt) {
           continue;
         }

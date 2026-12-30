@@ -761,6 +761,7 @@ class StudyController extends ChangeNotifier {
       await _exclusive(() async {
         final next = copyRecords(state);
         update(next);
+        if (account != null) keepPoints(state, next);
         final changed = changedMarks(
           state,
           next,

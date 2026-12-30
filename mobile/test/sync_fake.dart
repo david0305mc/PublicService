@@ -73,6 +73,18 @@ class FakeSyncServer implements SyncApi {
     if (items.isNotEmpty) account.seq++;
     for (final i in items) {
       final old = account.rows[i.item];
+      if (old != null && i.item.startsWith('points:')) {
+        final had = (old.$1.value as List).cast<String>();
+        final all = {...had, ...(i.value as List).cast<String>()}.toList()
+          ..sort();
+        if (all.length > had.length) {
+          final at = i.changedAt > old.$1.changedAt
+              ? i.changedAt
+              : old.$1.changedAt;
+          account.rows[i.item] = (SyncItem(i.item, all, at), account.seq);
+        }
+        continue;
+      }
       if (old == null || i.changedAt > old.$1.changedAt) {
         account.rows[i.item] = (i, account.seq);
       }

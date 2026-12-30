@@ -196,7 +196,7 @@ class SyncDetails extends StatelessWidget {
         if (problem != null)
           Text(syncProblemText(problem), style: const TextStyle(height: 1.7)),
         const Text(
-          '복습 상태·즐겨찾기·내 시험 설정·모의고사 점수가 이어집니다. 풀이 이력과 이어 풀기는 이 기기에만 저장돼요.',
+          '복습 상태·학습 포인트·즐겨찾기·내 시험 설정·모의고사 점수가 이어집니다. 풀이 이력과 이어 풀기는 이 기기에만 저장돼요.',
           style: TextStyle(fontSize: 13, height: 1.7),
         ),
         const SizedBox(height: 8),

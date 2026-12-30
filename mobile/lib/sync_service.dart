@@ -23,7 +23,7 @@ class SyncService extends ChangeNotifier {
   final DateTime Function() _now;
 
   static const interval = Duration(minutes: 5);
-  static const refreshAfter = Duration(hours: 3);
+  static const refreshAfter = Duration(minutes: 10);
   static const retries = [
     Duration(minutes: 1),
     Duration(minutes: 5),
@@ -50,6 +50,10 @@ class SyncService extends ChangeNotifier {
 
   /// An account is in use, even if its login has to be renewed.
   bool get active => connected || status == SyncStatus.needsLogin;
+
+  /// The account was just opened and its first records are on their way.
+  bool get receiving =>
+      connected && lastSyncedAt == null && status == SyncStatus.syncing;
   int? get lastSyncedAt => _controller?.position.syncedAt;
   int get pending => _controller?.pendingCount ?? 0;
 

@@ -6,6 +6,7 @@ export const PAGE_SIZE = 1000;
 export const DAILY_ITEMS = 30000;
 const FUTURE_MS = 60000;
 const MAX_VALUE_CHARS = 8000;
+export const MAX_DAY_POINTS = 700;
 
 const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const whole = (v, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v >= 0 && v <= max;
@@ -25,6 +26,9 @@ const kinds = {
   review: v => object(v) && only(v, ['s', 'd', 'c', 'f', 'n', 'l']) && whole(v.s, 4) && day(v.d) &&
     typeof v.c === 'boolean' && ['sure', 'unsure', 'unknown'].includes(v.f) && whole(v.n, 1e6) && (v.l === undefined || day(v.l)),
   star: v => v === true,
+  // Short codes of the questions that earned a point on one day.
+  points: (v, key) => day(key) && Array.isArray(v) && v.length > 0 && v.length <= MAX_DAY_POINTS &&
+    v.every(c => typeof c === 'string' && /^[\w-]{8}$/.test(c)) && new Set(v).size === v.length,
   paper: v => v === true,
   setting: (v, key) => Object.hasOwn(settings, key) && settings[key](v),
   mock: v => object(v) && only(v, ['title', 'profile', 'paperId', 'finishedAt', 'score', 'thresholdMet', 'expired', 'usedMs', 'subjects']) &&
@@ -39,7 +43,8 @@ export function validateItem(row) {
   const split = row.item.indexOf(':');
   const kind = row.item.slice(0, split), key = row.item.slice(split + 1);
   if (split < 1 || !Object.hasOwn(kinds, kind) || !/^[^\s\p{Cc}]+$/u.test(key)) return false;
-  return row.value === null ? kind !== 'setting' || Object.hasOwn(settings, key)
+  // Points are only ever added, so no phone can take them from the others.
+  return row.value === null ? kind !== 'points' && (kind !== 'setting' || Object.hasOwn(settings, key))
     : kinds[kind](row.value, key) && JSON.stringify(row.value).length <= MAX_VALUE_CHARS;
 }
 
@@ -91,8 +96,14 @@ export async function sync(db, user, raw, now = Date.now()) {
       db.prepare(`INSERT INTO sync_items(user_id,item,value,changed_at,seq)
         SELECT a.user_id, json_extract(j.value,'$[0]'), json_extract(j.value,'$[1]'), json_extract(j.value,'$[2]'), a.seq
         FROM json_each(?) j JOIN sync_accounts a ON a.user_id = ? WHERE true
-        ON CONFLICT(user_id,item) DO UPDATE SET value = excluded.value, changed_at = excluded.changed_at, seq = excluded.seq
-        WHERE excluded.changed_at > sync_items.changed_at`).bind(rows, user.id),
+        ON CONFLICT(user_id,item) DO UPDATE SET
+          value = CASE WHEN excluded.item GLOB 'points:*' THEN (SELECT json_group_array(code) FROM (
+            SELECT value AS code FROM json_each(sync_items.value) UNION SELECT value FROM json_each(excluded.value) ORDER BY code LIMIT ${MAX_DAY_POINTS}))
+            ELSE excluded.value END,
+          changed_at = max(excluded.changed_at, sync_items.changed_at), seq = excluded.seq
+        WHERE CASE WHEN excluded.item GLOB 'points:*'
+          THEN EXISTS (SELECT 1 FROM json_each(excluded.value) WHERE value NOT IN (SELECT value FROM json_each(sync_items.value)))
+          ELSE excluded.changed_at > sync_items.changed_at END`).bind(rows, user.id),
     ]);
     state = await account();
     if (!state) throw new ApiError(401, 'INVALID_SESSION');

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/google_account.dart';
@@ -43,11 +45,26 @@ void main() {
     return (c, server, gateway);
   }
 
+  // An account without an exam is asked for one before the home page opens.
+  Future<void> skipPicker(WidgetTester tester) async {
+    final later = find.text('나중에 고르기');
+    if (find.byType(AlertDialog).evaluate().isNotEmpty) return;
+    if (find.byType(ExamPicker).evaluate().isEmpty) return;
+    await tester.scrollUntilVisible(
+      later,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(later);
+    await tester.pumpAndSettle();
+  }
+
   Future<void> press(WidgetTester tester, String text) async {
     await tester.ensureVisible(find.text(text));
     await tester.pumpAndSettle();
     await tester.tap(find.text(text));
     await tester.pumpAndSettle();
+    await skipPicker(tester);
   }
 
   Future<void> myPage(WidgetTester tester, String target) async {
@@ -169,6 +186,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await skipPicker(tester);
     expect(find.text('Google · 기기 저장'), findsOneWidget);
     expect(server.sessions, isEmpty, reason: 'nothing leaves without a tap');
     await myPage(tester, '동기화 시작');
@@ -198,8 +216,54 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await skipPicker(tester);
     expect(find.text('계정 · 동기화'), findsOneWidget);
     expect(server.requests, hasLength(1));
+  });
+
+  testWidgets('a second phone waits for the exam of the account', (
+    tester,
+  ) async {
+    final first = await StudyController.load(MemoryStorage(), bank);
+    final server = FakeSyncServer();
+    final sync = SyncService(api: server, sessions: MemorySessions());
+    await sync.attach(first);
+    await sync.connect('kim');
+    await first.configureExam(bank.tracks.first['id'] as String, ['national']);
+    expect(await sync.sync(), isTrue);
+    sync.dispose();
+
+    final c = await StudyController.load(
+      MemoryStorage()..guestEntryAccepted = false,
+      bank,
+    );
+    await tester.pumpWidget(
+      GongbuApp(
+        controller: c,
+        googleGateway: FakeGoogleGateway()
+          ..next = const GoogleProfile(
+            id: 'kim',
+            email: 'learner@example.com',
+            idToken: 'kim',
+          ),
+        sync: SyncService(api: server, sessions: MemorySessions()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final gate = Completer<void>();
+    server.onSync = () => gate.future;
+    await tester.ensureVisible(find.text('Google로 계속하기'));
+    await tester.tap(find.text('Google로 계속하기'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(server.requests.length, greaterThan(2));
+    expect(find.byType(ExamPicker), findsNothing);
+    expect(find.byType(Home), findsNothing);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(Home), findsOneWidget);
+    expect(c.examConfigured, isTrue);
   });
 
   testWidgets('signing out keeps the records with a clear owner', (

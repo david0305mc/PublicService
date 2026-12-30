@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'study_state.dart';
+import 'sync_items.dart' show maxDayPoints;
 
 Map<String, dynamic> copyRecords(Map<String, dynamic> state) =>
     jsonDecode(jsonEncode(state)) as Map<String, dynamic>;
@@ -254,6 +255,16 @@ Map<String, dynamic> mergeStudyRecords(
       'mobileMockSummaries': {
         ...remote['mobileMockSummaries'] as Map,
         ...local['mobileMockSummaries'] as Map,
+      },
+      'mobilePoints': {
+        for (final day in {
+          ...(remote['mobilePoints'] as Map).keys,
+          ...(local['mobilePoints'] as Map).keys,
+        })
+          day: ({
+            ...?remote['mobilePoints'][day] as List?,
+            ...?local['mobilePoints'][day] as List?,
+          }.toList()..sort()).take(maxDayPoints).toList(),
       },
       'mobileLibrary': library,
       'mobilePaperSessions': {

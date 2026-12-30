@@ -6,7 +6,7 @@ import {database} from './d1.mjs';
 import {createAuthenticator, authConfig} from '../src/auth.js';
 import {createWorker} from '../src/worker.js';
 import {createSession, deleteAccount, endSession, readSession, SESSION_DAYS} from '../src/session.js';
-import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_ITEMS, PAGE_SIZE, sync} from '../src/sync.js';
+import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_DAY_POINTS, MAX_ITEMS, PAGE_SIZE, sync} from '../src/sync.js';
 
 const NOW = Date.parse('2026-12-30T03:00:00Z');
 const review = (over={}) => ({s:1,d:'2027-01-01',c:true,f:'sure',n:1,l:'2026-12-30',...over});
@@ -123,6 +123,26 @@ test('accounts are isolated and deletion removes everything, including other pho
   await member(binding);
   await assert.rejects(sync(binding,alice,call([],{cursor:mine.cursor,generation:mine.generation}),NOW),{code:'RESYNC_REQUIRED'});
   assert.deepEqual((await sync(binding,alice,call(),NOW)).items,[]);db.close();
+});
+test('points of one day are united, never replaced or removed, and repeats change nothing',async()=>{
+  const {db,binding}=await database();await member(binding);
+  const code=n=>String(n).padStart(8,'0'),day='points:2026-12-30';
+  const a=await sync(binding,alice,call([row(day,[code(1),code(2)])]),NOW);
+  const b=await sync(binding,alice,call([row(day,[code(2),code(3)],NOW-5000)]),NOW);
+  assert.deepEqual(b.items,[{item:day,value:[code(1),code(2),code(3)],changedAt:NOW-1000}]);
+  const next=await sync(binding,alice,call([],{cursor:a.cursor,generation:a.generation}),NOW);
+  assert.equal(next.items[0].value.length,3);
+  const again=await sync(binding,alice,call([row(day,[code(3)],NOW+1)],{cursor:next.cursor,generation:a.generation}),NOW);
+  assert.deepEqual(again.items,[]);
+  const many=from=>Array.from({length:MAX_DAY_POINTS},(_,i)=>code(from+i));
+  await sync(binding,alice,call([row(day,many(10))]),NOW);
+  const full=(await sync(binding,alice,call(),NOW)).items[0].value;
+  assert.equal(full.length,MAX_DAY_POINTS);assert(full.includes(code(1)));
+  for(const bad of [row(day,null),row(day,[]),row(day,[code(1),code(1)]),row(day,['short']),row(day,'00000001'),row('points:2026-13-40',[code(1)]),row('points:x',[code(1)]),row(day,[...many(1),code(9999)])])
+    await assert.rejects(sync(binding,alice,call([bad]),NOW),{code:'INVALID_SYNC'},JSON.stringify(bad).slice(0,80));
+  // Other kinds keep the later value.
+  await sync(binding,alice,call([row('star:q1',true)]),NOW);await sync(binding,alice,call([row('star:q1',null,NOW+5)]),NOW+5);
+  assert.equal((await sync(binding,alice,call(),NOW)).items.find(r=>r.item==='star:q1').value,null);db.close();
 });
 test('invalid, private and oversized items are refused before anything is stored',async()=>{
   const {db,binding}=await database();await member(binding);

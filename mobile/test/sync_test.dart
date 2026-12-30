@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -115,12 +116,114 @@ void main() {
       expect(await a.sync.sync(), isFalse);
       expect(a.sync.status, SyncStatus.waiting);
       expect(a.sync.problem, SyncProblem.network);
-      expect(a.sync.pending, 1);
+      expect(a.sync.pending, 2, reason: 'the review and the point');
       expect(await a.sync.sync(), isTrue);
       expect(a.sync.pending, 0);
-      expect(server.accounts.values.single.rows, hasLength(1));
+      expect(server.accounts.values.single.rows, hasLength(2));
     },
   );
+
+  test(
+    'points of two phones add up and the same question counts once',
+    () async {
+      final a = await phone();
+      final b = await phone();
+      await a.sync.connect('kim');
+      await b.sync.connect('kim');
+      final q = some(3);
+      await solve(a.c, q[0]);
+      await solve(a.c, q[1]);
+      await solve(b.c, q[1]);
+      await solve(b.c, q[2]);
+      expect([a.c.points, b.c.points], [2, 2]);
+      for (final p in [a, b, a]) {
+        expect(await p.sync.sync(), isTrue);
+        expect(p.sync.pending, 0);
+      }
+      for (final p in [a, b]) {
+        expect(p.c.points, 3);
+        expect(p.c.pointsInWeek(DateTime.now()), 3);
+        expect(p.c.earnedPoint(p.c.attempts.last as Map), isTrue);
+      }
+      // Already earned on the other phone today.
+      await solve(a.c, q[2]);
+      expect(a.c.points, 3);
+      expect(a.c.earnedPoint(a.c.attempts.last as Map), isFalse);
+      // Nothing keeps travelling once both agree.
+      await a.sync.sync();
+      final before = server.accounts.values.single.seq;
+      await b.sync.sync();
+      await a.sync.sync();
+      expect(server.accounts.values.single.seq, before);
+      // A new phone gets the total although answers stay on their phones.
+      final c = await phone();
+      await c.sync.connect('kim');
+      expect(c.c.attempts, isEmpty);
+      expect(c.c.points, 3);
+      final reopened = await StudyController.load(c.storage, bank);
+      expect(reopened.points, 3);
+    },
+  );
+
+  test('a point earned while a reply is on its way is not lost', () async {
+    final a = await phone();
+    final b = await phone();
+    await a.sync.connect('kim');
+    await b.sync.connect('kim');
+    final q = some(3);
+    await solve(b.c, q[0]);
+    await b.sync.sync();
+    await solve(a.c, q[1]);
+    final gate = Completer<void>();
+    server.onSync = () => gate.future;
+    final running = a.sync.sync();
+    await Future<void>.delayed(Duration.zero);
+    await solve(a.c, q[2]);
+    gate.complete();
+    expect(await running, isTrue);
+    server.onSync = null;
+    expect(a.c.points, 3);
+    expect(a.sync.pending, greaterThan(0));
+    await a.sync.sync();
+    await b.sync.sync();
+    expect([a.c.points, b.c.points], [3, 3]);
+  });
+
+  test(
+    'replacing records with an old backup keeps the account points',
+    () async {
+      final a = await phone();
+      await a.sync.connect('kim');
+      final q = some(2);
+      final empty = jsonEncode(a.c.state);
+      await solve(a.c, q[0]);
+      await a.sync.sync();
+      await a.c.restore(empty);
+      expect(a.c.attempts, isEmpty);
+      expect(a.c.points, 1);
+      expect(await a.sync.sync(), isTrue);
+      await solve(a.c, q[1]);
+      expect(await a.sync.sync(), isTrue);
+      expect(a.c.points, 2);
+    },
+  );
+
+  test('guest points join the account without counting twice', () async {
+    final first = await phone();
+    await first.sync.connect('kim');
+    final q = some(2);
+    await solve(first.c, q[0]);
+    await first.sync.sync();
+    final p = await phone();
+    await solve(p.c, q[0]);
+    await solve(p.c, q[1]);
+    await p.sync.connect('kim');
+    expect(p.c.points, 1);
+    expect(await p.sync.mergeGuest(), isTrue);
+    expect(p.c.points, 2);
+    await first.sync.sync();
+    expect(first.c.points, 2);
+  });
 
   test('thousands of items go up and come down in parts', () async {
     server.pageSize = 700;
@@ -164,9 +267,11 @@ void main() {
       expect(server.accounts[FakeSyncServer.idOf('kim')]!.rows, isEmpty);
       expect(a.c.guestHasRecords, isTrue);
       await a.sync.mergeGuest();
-      expect(server.accounts[FakeSyncServer.idOf('kim')]!.rows.keys, [
+      final today = dayKey(DateTime.now());
+      expect(server.accounts[FakeSyncServer.idOf('kim')]!.rows.keys.toSet(), {
         'review:${q[0].id}',
-      ]);
+        'points:$today',
+      });
       await a.sync.disconnect();
       expect(a.keys.tokens, isEmpty);
       expect(server.sessions, isEmpty);
@@ -184,6 +289,7 @@ void main() {
       await a.sync.connect('kim');
       expect(server.accounts[FakeSyncServer.idOf('kim')]!.rows.keys.toSet(), {
         'review:${q[0].id}',
+        'points:$today',
         'star:${q[1].id}',
       });
     },
@@ -349,9 +455,11 @@ void main() {
       expect(server.requests, hasLength(6), reason: 'leaving the app');
       expect(sync.pending, 0);
       sync.onForeground();
-      time.elapse(const Duration(hours: 2));
+      time.elapse(const Duration(minutes: 9));
+      sync.onForeground();
+      time.flushMicrotasks();
       expect(server.requests, hasLength(6));
-      time.elapse(const Duration(hours: 2));
+      time.elapse(const Duration(minutes: 2));
       sync.onForeground();
       time.flushMicrotasks();
       expect(server.requests, hasLength(7), reason: 'look for other phones');

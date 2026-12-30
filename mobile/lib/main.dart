@@ -276,6 +276,9 @@ class _LoginGateState extends State<LoginGate> {
                     controller: widget.controller,
                     onGuest: widget.controller.continueAsGuest,
                   )
+          : widget.controller.needsExamIntro && (sync?.receiving ?? false)
+          // The account may already have an exam; do not let a new choice win.
+          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : widget.controller.needsExamIntro
           ? ExamPicker(
               controller: widget.controller,
@@ -1203,7 +1206,7 @@ class _HomeState extends State<Home> {
             const SizedBox(height: 8),
             Text(
               SyncScope.maybeOf(context)?.enabled ?? false
-                  ? '로그인하면 복습 상태·즐겨찾기·내 시험 설정·모의고사 점수가 계정에 저장됩니다. 풀이 이력과 이어 풀기는 이 기기에만 남아요.'
+                  ? '로그인하면 복습 상태·학습 포인트·즐겨찾기·내 시험 설정·모의고사 점수가 계정에 저장됩니다. 풀이 이력과 이어 풀기는 이 기기에만 남아요.'
                   : '로그인 방법 보기에서 이 기기의 로그인 옵션을 확인할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다.',
               style: const TextStyle(height: 1.7),
             ),
