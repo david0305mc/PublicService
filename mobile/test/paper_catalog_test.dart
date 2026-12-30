@@ -33,6 +33,19 @@ void main() {
       }
     }
   });
+  test('all 2025 history sheets include paginated explanations', () {
+    final year = sheets.where(
+      (g) => g['examDate'].startsWith('2025') && g['agency'] == '국사편찬위원회',
+    );
+    expect(year.length, 6);
+    for (final sheet in year) {
+      expect(sheet['hasSolutions'], isTrue);
+      for (final q in sheet['items']) {
+        expect(q['summary'], startsWith('문제지 '));
+        expect(q['summary'], contains("${q['points']}점"));
+      }
+    }
+  });
   test('75th advanced and basic have separate solutions', () {
     final round = sheets.where((g) => g['exam'].contains('제75회'));
     expect(round.length, 2);
