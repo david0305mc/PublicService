@@ -1,0 +1,107 @@
+"""Reproduce reviewed historical grade-nine papers without changing shared sources."""
+import argparse
+import hashlib
+import json
+import runpy
+import shutil
+import tempfile
+import zipfile
+from pathlib import Path
+
+from mobile_nine_audit import ROOT, key_rows, normalize, original, read, verified
+
+dev = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-dev-2026.py'))
+DEST = ROOT / 'mobile/content/nine-history'
+
+
+def require(valid, label):
+    if not valid:
+        raise ValueError(label)
+
+
+def build(r):
+    exam, year, subject = r['examType'], r['year'], r['subjectId']
+    require(exam in ('national', 'local') and 2022 <= year <= 2025, '시행처·연도')
+    require(r['examId'] == f'{exam}-9-{year}', '시험 ID')
+    base, = [p for p in read('mobile/assets/bank/index.json')['papers']
+             if p.get('examId') == r['examId'] and p['subjectId'] == 'korean']
+    for field in ('booklet', 'sourceUrl', 'answerSourceUrl', 'examDate', 'answerPublished'):
+        require(base[field] == r[field], field)
+    title, = [s['name'] for s in read('mobile/content/catalog.json')['curriculum']['subjects']
+              if s['id'] == subject]
+    require(normalize(title) == r['subjectName'], '과목명')
+    source, = [s for s in read('data/expansion/sources.json')['entries']
+               if (s['examType'], s['year'], s['path']) == (exam, year, r['sourceFile'])]
+    require(original(source) == (r['subjectName'], r['booklet']), '원본 책형')
+    require(r['format'] == 'hwpx' and source['path'].endswith('.hwpx'), '원본 형식')
+    require(source['sha256'] == r['sourceSha256'] and source['candidateFile'] == r['stagingFile'], '원장')
+    require(source['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
+            and source['sourceUrl'] == r['catalogUrl'], '이용 조건')
+    raw = verified(source['path'], source['sha256'])
+    archive = verified(f'data/originals/downloads/{exam}-{year}-data-portal.zip', source['archiveSha256'])
+    with zipfile.ZipFile(archive) as z:
+        require(z.read(source['archiveMember']) == raw.read_bytes(), '공식 ZIP과 원본 불일치')
+    filename = f'{exam}-{year}-answers.pdf'
+    require(r['answerFile'] == 'public/exams/'+filename and
+            r['answerSha256'] == read('data/exam-hashes.json')[filename], '최종정답 파일')
+    key, = [values for name, book, page, values in key_rows(exam, year)
+            if (name, book, page) == (r['subjectName'], r['booklet'], r['answerPage'])]
+    require(key == [(v,) for v in r['answers']], '최종정답')
+    require(not r['expertReviewed'] and not r['currentStandardReviewed'], '검토 구분')
+    require([s['number'] for s in r['solutions']] == list(range(1, 21)), '번호')
+    for s in r['solutions']:
+        require(s['unit'].strip() and s['summary'].strip() and len(s['choiceNotes']) == 4
+                and all(v.strip() for v in s['choiceNotes']), '해설')
+    require(not read(r['stagingFile'])['imageCandidates'], '그림 대조 필요')
+    # Re-extract under an isolated root, never rewrite the shared staging area.
+    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        path = Path(tmp)/source['path']
+        path.parent.mkdir(parents=True)
+        shutil.copyfile(raw, path)
+        rows, images = dev['hwpx_paper'](
+            dict(r, solutions=[dict(s, formula='') for s in r['solutions']]),
+            '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp))
+    require(not images and len(rows) == 20, '내용 확인 필요')
+    for q in rows:
+        q.pop('solution')
+        q['verification'].pop('fullPageVisualSelfChecked')
+        q['verification']['sourceFormat'] = r['format']
+        q['answerPage'] = r['answerPage']
+        q['licenseUrl'] = r['catalogUrl']
+    return rows
+
+
+def write(path, data, check):
+    text = json.dumps(data, ensure_ascii=False, indent=2)+'\n'
+    if not path.exists() or text != path.read_text(encoding='utf8'):
+        if check:
+            raise ValueError(f'재생성 필요 {path}')
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text, encoding='utf8')
+
+
+def main(check):
+    catalog = read('mobile/content/catalog.json')
+    units = catalog['curriculum']['units']
+    known = {(u['subjectId'], u['label']) for u in units}
+    files = set()
+    for review in sorted((ROOT/'mobile/content/reviews').glob('nine-*.json')):
+        rows = build(read(review))
+        output = DEST/review.name[5:]
+        require(output.name == '{examType}-{year}-{subjectId}.json'.format(**rows[0]), '파일명')
+        files.add(output)
+        for q in rows:
+            pair = q['subjectId'], q['unit']
+            if pair not in known:
+                digest = hashlib.sha256('-'.join(pair).encode()).hexdigest()[:12]
+                units.append(dict(id='unit-'+digest, subjectId=pair[0], label=pair[1], sourceLabels=[pair[1]]))
+                known.add(pair)
+        write(output, dict(schemaVersion=1, questions=rows), check)
+    require(files == set(DEST.glob('*.json')), '검토 원장 없는 과거 시험지')
+    write(ROOT/'mobile/content/catalog.json', catalog, check)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true')
+    main(parser.parse_args().check)

@@ -1,0 +1,32 @@
+import runpy
+import unittest
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
+builder = runpy.run_path(str(ROOT/'scripts/prepare-mobile-nine-history.py'))
+read = builder['read']
+
+
+class ReviewedNineHistory(unittest.TestCase):
+    def test_rebuild(self):
+        builder['main'](True)
+        rows = read('mobile/content/nine-history/national-2025-machine.json')['questions']
+        self.assertEqual([q['answer']+1 for q in rows], list(map(int, '23131231232321444423')))
+        self.assertTrue(any(t.get('sup') and t['text']=='2' for line in rows[10]['content']['prompt'] for t in line))
+        self.assertEqual(len({q['id'] for q in rows}), 20)
+        for row in rows:
+            self.assertEqual(len(row['options']), 4)
+            self.assertEqual(len(row['choiceNotes']), 4)
+            self.assertFalse(row['verification']['expertReviewed'])
+
+    def test_bad_review(self):
+        review = read('mobile/content/reviews/nine-national-2025-machine.json')
+        for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
+                     ('termsNote', ''), ('subjectId', 'design')]:
+            with self.assertRaises(ValueError):
+                builder['build'](dict(review, **{k: v}))
+        review['solutions'][0]['choiceNotes'].pop()
+        with self.assertRaises(ValueError):
+            builder['build'](review)

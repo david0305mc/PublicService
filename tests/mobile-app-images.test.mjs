@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import {digest} from '../scripts/content-lib.mjs';
 import assert from 'node:assert/strict';
 import {appImages, replaceImages} from '../scripts/mobile-app-images.mjs';
@@ -35,6 +35,11 @@ test('stored copies match their ledger without changing paths or content version
   const version = (catalog, rules, rows, assets = source.images) =>
     'mobile-' + digest([catalog, rules, rows, assets.map(i => i.sha256)]).slice(0, 20);
   const added = new Set((await read('nine-2026.json')).questions.map(q => q.id));
+  for (const file of await readdir(new URL('../mobile/content/nine-history/', import.meta.url))) {
+    if (file.endsWith('.json')) {
+      for (const q of (await read('nine-history/'+file)).questions) added.add(q.id);
+    }
+  }
   const original = hashes.filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original, source.images.slice(0, 3564)),

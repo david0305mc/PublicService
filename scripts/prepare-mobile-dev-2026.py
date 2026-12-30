@@ -1016,9 +1016,9 @@ def native_graphs(r, folder, members):
                        lossless=True, resized=False)
 
 
-def hwpx_paper(r, name):
+def hwpx_paper(r, name, *, extract_root=ROOT):
     folder = "images/{examType}/{year}/{subjectId}/".format(**r)
-    draft = extract_hwpx(ROOT/r['sourceFile'], ROOT)
+    draft = extract_hwpx(extract_root/r['sourceFile'], extract_root)
     verified(r['stagingFile'], r['stagingSha256'])
     queue = folder == 'images/local/2024/computer/'
     expected = ['option-boundary-review-required:9'] if queue else []

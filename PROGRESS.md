@@ -3049,3 +3049,7 @@ GitHub origin을 변경하지 않는다. 추적 소스만 .deployment/site에 �
 ## 새 대화
 
 AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_SETUP.md. 콘텐츠 구조는 data/content/README.md → data/curriculum.json → data/exam-rules.json 및 원장/패치를 읽는다. 등록부 data/civil-papers.json, 크롭 data/civil-crops.json 및 등록부 pdfOverrides, 자체 해설 세 파일(data/civil-explanations.json·civil-2025-explanations.json·civil-2024-2026-explanations.json), 서비스 src/civil-bank.js·data/assets.json. 원본 data/originals 및 검수 중간본 data/staging은 보존한다.
+
+## 2026-12-31 9급 과거 시험 추가
+
+[국가직 기계일반](mobile/content/reviews/nine-national-2025-machine.json) 2025년 나책형 20문항과 선지별 설명 80개를 앱에 추가했다. 기본 원장 11,088개는 유지했다. [5개년 대조표](mobile/content/reviews/nine-2022-2026.md)와 [검증 기록](HANDOFF.md)을 함께 갱신한다.

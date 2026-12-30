@@ -1,4 +1,4 @@
-import{readFile,writeFile}from'node:fs/promises';
+import{readFile,writeFile,readdir}from'node:fs/promises';
 import{createHash}from'node:crypto';
 import{QUESTIONS as sharedQuestions}from'../src/data.js';
 import{notes}from'./solution-source.mjs';
@@ -28,6 +28,16 @@ export async function mobileContentSource({check=false}={}){
  const baseline=applyContentPatches(sharedQuestions.map(q=>({...structuredClone(q),choiceNotes:structuredClone(notes[q.id]||[]),review:structuredClone(verifiedReviews[q.id]||q.review||null)})),(await read('data/content/patches.json')).patches);
  const additions=approvedMobileAdditions(await read('mobile/content/questions.json'));
  additions.push(...approvedMobileAdditions(await read('mobile/content/nine-2026.json')));
+ const archives='mobile/content/nine-history/';
+ for(const file of (await readdir(new URL(archives,root))).sort()){
+  if(!file.endsWith('.json'))continue;
+  const records=approvedMobileAdditions(await read(archives+file));
+  for(const q of records){
+   if(q.kind!=='official'||q.year<2022||q.year>2025||file!==[q.examType,q.year,q.subjectId].join('-')+'.json')
+    throw Error('9급 과거 시험지와 문항 정보 불일치: '+q.id);
+  }
+  additions.push(...records);
+ }
  additions.push(...approvedMobileAdditions({schemaVersion:1,questions:await addDrivingBank(curriculum,examRules)}));
  let records=applyContentPatches([...baseline.filter(q=>q.programId!=='realtor'),...appRealtor.map(q=>({...structuredClone(q),review:q.review||null})),...structuredClone(additions)],(await read('mobile/content/patches.json')).patches);
  const units=new Map(curriculum.units.flatMap(u=>[u.label,...u.sourceLabels].map(label=>[u.subjectId+'\0'+label,u])));
