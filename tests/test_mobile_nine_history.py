@@ -539,6 +539,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('uti possidetis', rows[7]['options'][3])
         self.assertIn('precautionary principle', rows[19]['prompt'])
 
+    def test_2024_design_equation_repairs(self):
+        rows = read('mobile/content/nine-history/national-2024-design.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']], [6, 7, 11, 17])
+        self.assertIn('인장하중(P)', rows[6]['prompt'])
+        self.assertIn('/(x_(2))', rows[6]['options'][3])
+        self.assertIn('(pr)/(4t)', rows[15]['options'][3])
+        self.assertIn('(πd^(4)G)/(32L)', rows[16]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -600,3 +600,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-international.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 HWP 대조. ICJ 규정 제60·61조, 유엔헌장 제51조, 영사관계협약 제31·44조, ILC 외교보호 제18조·국제기구책임 제7조·국가책임 제50조, 해양법협약 제42조, GATT 제20·21조 및 리우선언 제15원칙 등을 확인했다. 2024 국가직 HWP 8과목 재추출 포함.
 - 앱 mobile-8c1c5406fb1b09f9964b, 기존 12,608문항 원장 유지, 총 12,628문항. 9급 누적 7,729개. Python 75개, Node 44개, Flutter 242개, 이미지 3,859개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,831개 번호에 무효 문항 포함. 다음은 2024 국가직 기계설계 1번 끼워맞춤.
+
+### 2024년 국가직 기계설계 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2024-design.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 두 쪽과 HWP 그림 4개·수식 71개를 대조했다. 7번 P의 닫힘 누락과 ④ 분수 경계, 16번 pr 표기를 원 수식 보존 후 화면에서만 보정했다. 9번 이중전단 유효강도 1.8배, 15번 결합력 440 N과 전달토크 20 N·m 확인. 2024 국가직 HWP 9과목 재추출 포함.
+- 앱 mobile-5ae548856675d37e82a2, 기존 12,628문항 원장 유지, 총 12,648문항. 9급 누적 7,749개. Python 76개, Node 44개, Flutter 248개, 이미지 3,863개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,811개 번호에 무효 문항 포함. 다음은 2024 국가직 기계일반 1번 표면의 압축잔류응력.

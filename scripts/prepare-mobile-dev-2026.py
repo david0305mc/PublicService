@@ -1383,6 +1383,13 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     display = display.replace('TRIANGLE', 'DELTA')
                 if image.get('electronics_2025') and display in ('under{``tau  _{1}``', 'under{``tau  _{2}``'):
                     display += '}'
+                if image.get('design_2024'):
+                    # The printed paper shows P and a fraction with denominator x₂ in item 7.
+                    if display == '{P`':
+                        display += '}'
+                    if display == '{(x _{1} + x_2 )} overx _{2}':
+                        display = '{(x _{1} + x_2 )} over {x _{2}}'
+                    display = display.replace('{pr}', '{p r}')
                 if image.get('machines_2025'):
                     # Keep sourceScript intact. Interpret the aligned subscripts in 15,
                     # and close the final angle group in the phasor diagram in 19.
@@ -1618,6 +1625,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['local_industrial'] = local_industrial
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
+    paths['design_2024'] = folder == 'images/national/2024/design/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
     paths['local_chemistry'] = folder == 'images/local/2025/chemistry/'
@@ -1741,6 +1749,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if folder == 'images/national/2025/network/':
             paths['alt'] = {8: '세 시스템의 LAN 주소', 9: 'IPv4 헤더의 필드 위치',
                             11: 'Go-Back-N 송수신 순서'}.get(n)
+        if paths['design_2024']:
+            paths['alt'] = {6: '사각나사와 너트에 작용하는 회전력과 하중', 7: '앵글 양쪽의 용접 길이와 도심 거리',
+                            11: '피벗 베어링의 안지름과 바깥지름', 17: '토션 바의 길이와 하중 작용점'}.get(n)
         if industrial_2024:
             paths['alt'] = {11: '고분자 (가)부터 (라)까지의 반복 단위', 13: '불포화 에스터와 말론산 에스터의 반응',
                             14: '벤젠과 염화 아세틸의 반응', 20: '2족과 13~15족 원소의 주기율표'}.get(n)
