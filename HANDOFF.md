@@ -630,3 +630,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-database.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 4쪽과 그림 7개 및 관계대수 수식 4개 대조. 6·9·10·12~15·17·20번의 표 구조를 복원했다. 7번 선지별 사상 원소 수, 8·12번 키 밑줄, 15번 학생과 그룹의 행 위치, 17번 권한 부여문을 확인했다.
 - 앱 mobile-8e4805f526a42859dca8, 기존 12,704문항 원장 유지, 총 12,724문항. 9급 누적 7,825개. Python 80개, Node 44개, Flutter 265개, 이미지 3,871개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,735개 번호에 무효 문항 포함. 다음은 2024 국가직 무선공학개론 가책형 1번부터, 이어 세법개론과 식용작물.
+
+### 2024년 국가직 무선공학개론 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-wireless.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 HWP의 그림 2개 및 수식 44개를 대조했다. 6번 변조식의 곱과 11번 sinc 함수의 0에서의 값 및 그 외 구간을 원본 수식과 함께 보존했다. 10번 도플러 방향과 18번 지연별 선형 전력을 재계산했다.
+- 앱 mobile-701636286c36d31f5be8, 기존 12,724문항 원장 유지, 총 12,744문항. 9급 누적 7,845개. Python 81개, Node 44개, Flutter 271개, 이미지 3,873개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,715개 번호에 무효 문항 포함. 다음은 2024 국가직 세법개론 가책형 1번부터, 이어 식용작물과 안전관리론.

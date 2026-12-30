@@ -584,6 +584,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(group[0]['rows'][-1], ['E', '50'])
         self.assertEqual(rows[16]['content']['prompt'][1][0]['rows'][-1][:2], ['5', 'U4'])
 
+    def test_2024_wireless_functions(self):
+        rows = read('mobile/content/nine-history/national-2024-wireless.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']], [10, 18])
+        self.assertIn('1+am_(n)(t)', rows[5]['prompt'])
+        self.assertIn('sinc(2t)', rows[10]['prompt'])
+        self.assertIn('1 (t = 0)', rows[10]['prompt'])
+        self.assertIn('30√(3)', rows[9]['options'])
+        self.assertIn('−6 dB', rows[17]['media'][0]['alt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -711,6 +711,34 @@ void main() {
     });
   }
 
+  for (final number in ['01', '06', '08', '10', '11', '18']) {
+    testWidgets('2024 wireless $number at phone width', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.byId['official-2024-national-wireless-$number']!;
+      await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+      for (final media in q.authored['media']) {
+        final path = media['path'];
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage('assets/bank/$path'),
+            tester.element(find.byType(Scaffold)),
+          ),
+        );
+      }
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(['10', '18'].contains(number) ? 1 : 0));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final number in ['08', '11', '13', '14', '18', '20']) {
     testWidgets('2024 industrialchemistry $number at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

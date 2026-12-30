@@ -1457,6 +1457,16 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     if display == '{(x _{1} + x_2 )} overx _{2}':
                         display = '{(x _{1} + x_2 )} over {x _{2}}'
                     display = display.replace('{pr}', '{p r}')
+                if image.get('wireless_2024'):
+                    display = display.replace('am _{n}', 'a m _{n}')
+                    if 'sinc' in script:
+                        labels = {
+                            'g(t) = {rm sinc} (it 2t)': 'g(t) = sinc(2t)',
+                            'rm sinc it (t)= {cases{{sin( pi t)} over {pi t}&,``t != 0#1,&`````t=0}}':
+                                'sinc(t) = { sin(πt)/(πt) (t ≠ 0),  1 (t = 0) }',
+                        }
+                        line.append(dict(type='text', text=labels[script], sourceScript=script))
+                        continue
                 if image.get('machine_2024') and 'sin LEFT' in display:
                     # In item 7 the four grouping braces before sine lack their final close.
                     assert display.count('{') == display.count('}') + 1 and display.endswith('RIGHT ]')
@@ -1700,6 +1710,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_industrial'] = local_industrial
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['design_2024'] = folder == 'images/national/2024/design/'
+    paths['wireless_2024'] = folder == 'images/national/2024/wireless/'
     paths['machine_2024'] = folder == 'images/national/2024/machine/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
@@ -1830,6 +1841,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {8: '직원과 프로젝트의 다대다 참여 관계와 근무 시간',
                             11: '검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간',
                             15: '왼쪽 외부 조인 기호'}.get(n)
+        if paths['wireless_2024']:
+            paths['alt'] = {10: '600 MHz 송신기 방향과 30 m/s 수신기 이동 방향 사이의 각 θ',
+                            18: '지연 1, 2, 4 μs에서 각각 −3, −3, −6 dB인 전력지연 프로파일'}.get(n)
         if paths['machine_2024'] and n == 7:
             paths['alt'] = '테이퍼 공작물의 두 지름과 길이, 심압대 편위량'
         if industrial_2024:
