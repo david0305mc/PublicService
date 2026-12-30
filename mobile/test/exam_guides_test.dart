@@ -4,6 +4,25 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('Driving pairs require both options and preserve PDF numbers', () async {
+    final guide = (await loadExamGuides()).singleWhere(
+      (g) => g['agency'] == '한국도로교통공단',
+    );
+    final items = guide['items'] as List;
+    expect(items.length, 116);
+    expect(items.first['number'], 8);
+    expect(items.last['number'], 1120);
+    expect(guide['instructions'], contains('모두'));
+    for (final q in items) {
+      expect(q['notes'].length, 4);
+      final label = guideAnswerLabel(q['answer']);
+      expect(label, matches(RegExp(r'^공식 정답 [1-4]·[1-4]번$')));
+      expect(label, isNot(contains('또는')));
+    }
+    final item = items.singleWhere((q) => q['number'] == 389);
+    expect(guideAnswerLabel(item['answer']), '공식 정답 1·3번');
+  });
+
   test('Police regular recruitment uses the confirmed key', () async {
     final guides = await loadExamGuides();
     final police = guides.where((g) => g['agency'] == '경찰청').toList();

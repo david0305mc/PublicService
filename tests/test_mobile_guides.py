@@ -34,7 +34,10 @@ class GuideTests(unittest.TestCase):
             record = self.records[key]
             self.assertEqual(record['id'], key)
             self.assertTrue(guide['examDate'].startswith('2026-'))
-            if not guide['answerPublished'].startswith('일자 미확인'):
+            if key == 'drivingboth':
+                self.assertEqual(guide['agency'], '한국도로교통공단')
+                self.assertLessEqual(guide['answerPublished'], guide['examDate'])
+            elif not guide['answerPublished'].startswith('일자 미확인'):
                 self.assertLessEqual(guide['examDate'], guide['answerPublished'])
             else:
                 self.assertEqual(guide['agency'], '국사편찬위원회')
@@ -56,7 +59,11 @@ class GuideTests(unittest.TestCase):
                     if other is not None:
                         self.assertEqual(str(by_number[other]['answer']), answers[number - 1])
                         numbers.append(number)
-            self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
+            if key == 'drivingboth':
+                self.assertEqual(numbers, list(map(int, answers)))
+                self.assertFalse(guide['pending'])
+            else:
+                self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
             for item in guide['pending']:
                 answer = answers[item['number'] - 1]
                 label = '①②③④⑤'[int(answer) - 1]
@@ -65,17 +72,41 @@ class GuideTests(unittest.TestCase):
             for item in guide['items']:
                 self.assertEqual(set(item), {'number', 'topic', 'answer', 'summary', 'notes', 'sources'})
                 choices = item['answer']
+                if key == 'drivingboth':
+                    self.assertRegex(choices, r'^[1-4]·[1-4]$')
+                    choices = list(map(int, choices.split('·')))
                 if isinstance(choices, list):
                     self.assertGreater(len(choices), 1)
                     self.assertEqual(choices, sorted(set(choices)))
                 else:
                     choices = [choices]
                 self.assertTrue(all(c in range(1, option_count + 1) for c in choices))
-                self.assertEqual(''.join(map(str, choices)), answers[item['number'] - 1])
+                index = str(item['number']) if key == 'drivingboth' else item['number'] - 1
+                self.assertEqual(''.join(map(str, choices)), answers[index])
                 self.assertEqual(len(item['notes']), option_count)
                 self.assertEqual(len(set(item['notes'])), option_count)
                 self.assertGreater(len(item['summary']), 12)
                 self.assertTrue(all(len(n) > 7 for n in item['notes']))
+
+    def test_driving_pair_keys(self):
+        from mobile_driving_audit import build
+        source = build()
+        guide = self.guides['drivingboth']
+        record = self.records['drivingboth']
+        self.assertEqual(guide['examDate'], source['effectiveDate'])
+        self.assertEqual(guide['answerPublished'], source['published'])
+        self.assertEqual([link['url'] for link in guide['links']],
+                         [source['sourceUrl'], source['downloadUrl']])
+        self.assertEqual(record['originals'], [{k: source[k] for k in ('path', 'sha256')}])
+        self.assertEqual(record['mode'], 'both')
+        self.assertFalse(record['graded'])
+        pairs = [(str(n), page, key) for n, page, count, key, mode in source['rows']
+                 if mode == 'both' and count == 4 and not 681 <= n <= 1000]
+        self.assertEqual(len(pairs), 116)
+        self.assertEqual(record['answers'], {n: key for n, _, key in pairs})
+        self.assertEqual(record['pages'], {n: page for n, page, _ in pairs})
+        self.assertEqual([item['answer'] for item in guide['items']],
+                         ['·'.join(key) for _, _, key in pairs])
 
     def test_hann_guide_keys(self):
         for key, guide in self.guides.items():
