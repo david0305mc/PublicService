@@ -396,7 +396,11 @@ class _HomeState extends State<Home> {
           .showSnackBar(const SnackBar(content: Text('선택한 범위에 문제가 없습니다.')));
       return;
     }
-    if (c.session != null) {
+    // An unfinished paper returns afterwards, and quick sets are disposable.
+    final open = c.session;
+    if (open != null &&
+        !(mode == 'quick' &&
+            (open['paperId'] != null || open['mode'] == 'quick'))) {
       final replace = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -1543,7 +1547,8 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: c,
     builder: (context, _) {
-      if (c.session == null) {
+      // A finished set can bring back the paper that was open before it.
+      if (c.session == null || completed != null) {
         final result = completed;
         if (result == null) {
           return Scaffold(appBar: AppBar(title: const Text('학습 종료')));
@@ -1558,7 +1563,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                     label: '오답 다시 풀기',
                     mode: 'review',
                   );
-                  completed = null;
+                  if (mounted) setState(() => completed = null);
                 }),
         );
       }
@@ -1730,13 +1735,11 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                       onPressed: c.busy
                           ? null
                           : () => perform(() async {
-                              if (index + 1 == current['ids'].length) {
-                                completed = _PracticeResult(
-                                  c.sessionQuestions,
-                                  current,
-                                );
-                              }
+                              final result = index + 1 == current['ids'].length
+                                  ? _PracticeResult(c.sessionQuestions, current)
+                                  : null;
                               await c.next();
+                              completed = result;
                               clockQuestionId = null;
                               questionClock.stop();
                               if (mounted) {

@@ -16,6 +16,7 @@ part 'study_account.dart';
 part 'study_library.dart';
 part 'study_points.dart';
 part 'study_mock.dart';
+part 'study_quick.dart';
 
 String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -801,6 +802,11 @@ class StudyController extends ChangeNotifier {
   }) => change((s) {
     if (questions.isEmpty) throw StateError('선택한 범위에 문제가 없습니다.');
     archivePaperSession(s);
+    // The unfinished paper comes back when this set is done.
+    final before = s['mobileSession'];
+    final paperId = before is Map
+        ? before['paperId'] ?? before['returnTo']
+        : null;
     s['mobileSession'] = {
       'ids': questions.map((q) => q.id).toList(),
       'index': 0,
@@ -808,6 +814,7 @@ class StudyController extends ChangeNotifier {
       'answers': <String, dynamic>{},
       'label': label,
       'mode': mode,
+      'returnTo': ?paperId,
       'updatedAt': DateTime.now().millisecondsSinceEpoch,
     };
   }, needs: questions);
@@ -873,7 +880,10 @@ class StudyController extends ChangeNotifier {
     if ((current['index'] as int) + 1 >= current['ids'].length) {
       final paperId = current['paperId'];
       if (paperId is String) (s['mobilePaperSessions'] as Map).remove(paperId);
-      s['mobileSession'] = null;
+      // Absent once that paper was finished or removed.
+      s['mobileSession'] = paperId is String
+          ? null
+          : (s['mobilePaperSessions'] as Map)[current['returnTo']];
     } else {
       current['index'] = (current['index'] as int) + 1;
       current['updatedAt'] = DateTime.now().millisecondsSinceEpoch;

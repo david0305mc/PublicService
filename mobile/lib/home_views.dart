@@ -107,6 +107,52 @@ extension _HomeLibraryViews on _HomeState {
     ),
   );
 
+  Future<void> quickV2({bool oneSubject = false}) async {
+    if (c.busy) return;
+    if (!c.hasExam) {
+      await chooseExamV2();
+      if (!mounted || !c.hasExam) return;
+    }
+    String? subject;
+    if (oneSubject) {
+      final ready = c.quickPool.map((q) => q.subject).toSet();
+      subject = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (sheet) => SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              const ListTile(
+                title: Text(
+                  '어떤 과목을 풀까요?',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                ),
+              ),
+              for (final s in c.bank.subjects.where(
+                (s) => ready.contains(s['id']),
+              ))
+                ListTile(
+                  title: Text(s['name'] as String),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.pop(sheet, s['id'] as String),
+                ),
+            ],
+          ),
+        ),
+      );
+      if (subject == null || !mounted) return;
+    }
+    final questions = c.pickQuick(subject: subject);
+    await begin(
+      questions,
+      label:
+          '바로 ${questions.length}문제${subject == null ? '' : ' · ${c.bank.subjectName(subject)}'}',
+      mode: 'quick',
+    );
+  }
+
   Widget dashboardV2() {
     final today = c.attempts
         .where((a) => a['day'] == dayKey(DateTime.now()))
@@ -219,7 +265,7 @@ extension _HomeLibraryViews on _HomeState {
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 28),
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
@@ -327,13 +373,29 @@ extension _HomeLibraryViews on _HomeState {
                     ? null
                     : resume
                     ? openReader
-                    : library,
+                    : quickV2,
                 icon: Icon(
-                  resume
-                      ? Icons.play_arrow_rounded
-                      : Icons.manage_search_rounded,
+                  resume ? Icons.play_arrow_rounded : Icons.bolt_rounded,
                 ),
-                label: Text(resume ? '이어 풀기' : '문제 고르기'),
+                label: Text(resume ? '이어 풀기' : '바로 $quickCount문제 풀기'),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final (label, action) in [
+                    if (resume) ('바로 $quickCount문제 풀기', quickV2),
+                    ('한 과목만', () => quickV2(oneSubject: true)),
+                    if (!resume) ('문제 고르기', library),
+                  ])
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: c.busy ? null : action,
+                      child: Text(label),
+                    ),
+                ],
               ),
             ],
           ),
