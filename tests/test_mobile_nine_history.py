@@ -119,6 +119,11 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertIn('제주특별자치도', row['paperInstructions'])
             self.assertTrue(row['paperInstructions'].endswith('위임 조례는 고려하지 않음'))
 
+    def test_national_election_instructions(self):
+        rows = read('mobile/content/nine-history/national-2025-election.json')['questions']
+        for row in rows:
+            self.assertEqual(row['paperInstructions'], '지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함')
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

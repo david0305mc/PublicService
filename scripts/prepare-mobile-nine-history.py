@@ -79,6 +79,13 @@ def build(r, *, check=True):
     elif (exam, year, subject) == ('local', 2025, 'localtax'):
         instructions = ('본 과목 풀이 시 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법령과 '
                         '이에 근거한 위임 조례는 고려하지 않음')
+    elif exam == 'national' and year == 2025 and subject in (
+            'election', 'international', 'laborintro', 'criminal', 'criminalgeneral',
+            'procedure', 'procedureintro', 'tax'):
+        instructions = '지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함'
+        if subject == 'tax':
+            instructions = ('○본 과목 풀이 시 세부담 최소화를 가정하며, 주어진 자료 이외의 다른 사항은 고려하지 않음'
+                            '○' + instructions)
     if instructions:
         with zipfile.ZipFile(raw) as z:
             section = ET.fromstring(z.read('Contents/section0.xml'))
