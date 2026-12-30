@@ -720,3 +720,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-statisticsintro.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 수식 원문 165개 대조. 8·10·11·14·15·16번 도수·확률·분산분석표의 열과 빈칸을 복원하고 교집합, 모평균 추정량, 잔차 제곱과 합계 범위를 확인했다. 20문항 모두 360 폭 표시 검사.
 - 앱 mobile-8595b36763500e8ec776, 기존 13,000문항 원장 유지, 총 13,020문항. 9급 누적 8,121개. Python 95개, Node 44개, Flutter 333개, 이미지 3,908개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,439개 번호에 무효 문항 포함. 다음은 2024 국가직 형법 가책형 1번부터, 이어 형법총론.
+
+### 2024년 국가직 형법 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2024-criminal.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 4쪽 대조. 시험일 형법 제1·13·16·18·20·23·25·27·30~33·55·59의2·61~65·127·129·130·271·347의2·355·362·366조와 국가법령정보센터 판례를 대조했다. 대표 사례는 [화랑 자구행위](https://www.law.go.kr/LSW/precInfoP.do?precSeq=100041), [합동절도](https://www.law.go.kr/LSW/precInfoP.do?precSeq=120929), [직권남용과 포괄일죄](https://www.law.go.kr/LSW/precInfoP.do?precSeq=214597), [장물성 평가](https://www.law.go.kr/LSW/precInfoP.do?precSeq=149722), [위임 초과 인출](https://www.law.go.kr/LSW/precInfoP.do?precSeq=165004), 대법원 2019도13764. 2024 국가직 신규 원장 전체 재추출 대조.
+- 앱 mobile-a4e248ca26bc4252d78b, 기존 13,020문항 원장 유지, 총 13,040문항. 9급 누적 8,141개. Python 96개, Node 44개, Flutter 334개, 이미지 3,908개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,419개 번호에 무효 문항 포함. 다음은 2024 국가직 형법총론 가책형 1번부터, 이어 형사소송법.

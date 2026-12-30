@@ -716,6 +716,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('μ̂_(1)', rows[6]['prompt'])
         self.assertIn('e_(i)^(2)', rows[17]['prompt'])
 
+    def test_2024_criminal_cases(self):
+        rows = read('mobile/content/nine-history/national-2024-criminal.json')['questions']
+        self.assertIn('제271조제3항', rows[13]['options'][1])
+        self.assertIn('ㄹ.', rows[17]['prompt'])
+        self.assertIn('굴삭기', rows[19]['prompt'])
+        self.assertEqual(rows[19]['options'][3].split(), ['ㄴ,', 'ㄷ,', 'ㄹ'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
