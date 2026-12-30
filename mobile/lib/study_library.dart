@@ -163,8 +163,13 @@ extension LibraryStudy on StudyController {
       examSubjectsOf(track).difference(
         papersFor(track, examSourcesOf(track)).map((p) => p.subject).toSet(),
       );
+
+  /// An exam was chosen and this app has it, so there is something to narrow to.
+  bool get hasExam => examConfigured && examTrack != null;
   bool matchesMyExam(Question q) {
-    if (!examConfigured || examTrack == null) return true;
+    if (!hasExam) return true;
+    // Practice samples have no exam of their own, only a subject.
+    if (!q.official) return examSubjects.contains(q.subject);
     final track = examTrack!;
     final sources = ((state['settings']['mobileExamSources'] as List?) ?? [])
         .cast<String>();
@@ -176,8 +181,7 @@ extension LibraryStudy on StudyController {
             sources.contains(q.data['examType']));
   }
 
-  ExamCategory? get examCategory =>
-      !examConfigured || examTrack == null ? null : examCategoryOf(examTrack!);
+  ExamCategory? get examCategory => hasExam ? examCategoryOf(examTrack!) : null;
 
   /// Without a usable exam choice every scope shows the whole bank.
   bool inExamScope(Question q, ExamScope scope) => switch (scope) {
