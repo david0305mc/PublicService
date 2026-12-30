@@ -571,3 +571,32 @@ class GuideTests(unittest.TestCase):
                 heading, _, text = item['summary'].partition('\n')
                 self.assertEqual(heading, f'원본 PDF {page}쪽 · {hint}')
                 self.assertGreater(len(text), 12)
+
+    def assertPrintedPages(self, name, first, last):
+        guide = self.guides[name]
+        self.assertEqual(last[-1], len(self.records[name]['answers']))
+        for item in guide['items']:
+            n = item['number']
+            printed = next(p for p, end in enumerate(last, first) if n <= end)
+            expected = f'문제지 {printed}쪽'
+            if name.startswith('kma9'):
+                expected += f' · PDF {printed + 1}쪽'
+            if name == 'firelaw':
+                expected = f'경채 {printed}쪽'
+                if n in guide['publicNumbers']:
+                    common = guide['publicNumbers'].index(n) + 1
+                    public_ends = [2, 5, 7, 9, 12, 15, 19, 21, 25]
+                    page = next(p for p, end in enumerate(public_ends, 7) if common <= end)
+                    expected += f' · 공채 {page}쪽'
+            heading, _, text = item['summary'].partition('\n')
+            self.assertEqual(heading, expected, (name, n))
+            self.assertGreater(len(text), 12)
+
+    def test_locations_police(self):
+        ends = {
+            'police2const': (1, [6, 12, 17, 20]),
+            'police2criminal': (5, [5, 12, 18, 24, 30, 36, 40]),
+            'police2science': (12, [6, 17, 25, 34, 40]),
+        }
+        for name, (first, last) in ends.items():
+            self.assertPrintedPages(name, first, last)
