@@ -300,3 +300,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-publichealth.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 원본 2번 γ-globulin과 10번 CO₂ 아래첨자를 복원했다. 시험일 기준 의료급여법 제9조, 노인장기요양보험법 제23조·시행규칙 제11조, 복지부 직제 제2조, 식품위생법 제48조, 산업안전보건법 시행규칙 제197조를 대조했다. 18번은 R=1이 지속될 때의 평형으로 해설했다.
 - 앱 mobile-3a6164c9d4c8eefd6b87, 기존 11,608문항 원장 유지, 총 11,628문항. 9급 누적 6,729개. Python 33개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,831개 번호에 무효 문항 포함. 다음은 2025 지방직 지방세법 B책형 1번 지방세징수권 소멸시효.
+
+### 2025년 지방직 지방세법 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-localtax.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 제주특별법령과 위임 조례를 제외하는 원본 조건을 20문항에 연결했다. 2025-06-21 기준 지방세기본법 제40조·제60조·제102조, 지방세법 시행령 제18조의4·제37조, 지방세징수법의 시효완성정리, 지방세특례제한법 제4~5조 등을 대조했다.
+- 앱 mobile-7daa005a6acb8bbaeda0, 기존 11,628문항 원장 유지, 총 11,648문항. 9급 누적 6,749개. Python 34개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,811개 번호에 무효 문항 포함. 다음은 2025 국가직 공직선거법 나책형 1번 선거 여론조사.

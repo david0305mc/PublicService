@@ -113,6 +113,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertNotIn('gamma', rows[1]['prompt'])
         self.assertIn('CO₂', rows[9]['prompt'])
 
+    def test_local_tax_paper_instructions(self):
+        rows = read('mobile/content/nine-history/local-2025-localtax.json')['questions']
+        for row in rows:
+            self.assertIn('제주특별자치도', row['paperInstructions'])
+            self.assertTrue(row['paperInstructions'].endswith('위임 조례는 고려하지 않음'))
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

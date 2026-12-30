@@ -76,9 +76,13 @@ def build(r, *, check=True):
         instructions = ('본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 '
                         '기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, '
                         '자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음')
+    elif (exam, year, subject) == ('local', 2025, 'localtax'):
+        instructions = ('본 과목 풀이 시 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법령과 '
+                        '이에 근거한 위임 조례는 고려하지 않음')
+    if instructions:
         with zipfile.ZipFile(raw) as z:
             section = ET.fromstring(z.read('Contents/section0.xml'))
-        require(instructions in ''.join(section.itertext()), '회계 공통 조건')
+        require(instructions in ''.join(section.itertext()), '과목 공통 조건')
     for q in rows:
         if instructions:
             q['paperInstructions'] = instructions
