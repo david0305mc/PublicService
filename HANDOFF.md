@@ -390,3 +390,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-libraryreference.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 2번의 CC BY-NC-SA 등 네 표지를 직접 대조하고 WebP 원본 4개와 앱 사본 4개를 등록했다. [CC 이용 조건](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko), [ACRL 프레임워크](https://www.ala.org/acrl/standards/ilframework), [역문헌빈도](https://nlp.stanford.edu/IR-book/html/htmledition/inverse-document-frequency-1.html) 및 SCONUL 관리와 제시의 차이를 확인했다.
 - 앱 mobile-8b1a4791699ede20c2b7, 기존 11,908문항 원장 유지, 총 11,928문항. 9급 누적 7,029개. Python 40개, Node 53개, Flutter 전체 469개, 이미지 3,636개 및 웹 고정 4,291개 검사 통과. 깨끗한 체크아웃의 인덱스 일치 및 세법개론부터 8개 과목 160개 ID와 선지 해설 640개 대조.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,531개 번호에 무효 문항 포함. 다음은 2025 국가직 경제학개론 나책형 1번 범위의 경제.
+
+### 2025년 국가직 경제학개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-economicsintro.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 게임 A~D의 갑·을 보수표, 17번 생산량·가격 표와 20번 비용표를 원본 셀과 대조했다. 재화·화폐시장 동시균형 175, 공공재 8, 종량세 귀착 1·2, 선물환율 약 1,047.62원, GDP디플레이터 120 및 3개 생산 시 이윤 10만 원을 재계산했다.
+- 앱 mobile-83835541a26d9bf192ea, 기존 11,928문항 원장 유지, 총 11,948문항. 9급 누적 7,049개. Python 41개, Node 44개, Flutter 48개, 이미지 3,636개 및 웹 고정 4,291개 검사 통과. 360 폭의 경제학 표·수식과 세법개론부터 이번 9과목의 180개 ID·최종정답 및 선지 해설 720개를 대조했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,511개 번호에 무효 문항 포함. 다음은 2025 국가직 알고리즘 나책형 1번 연속 부분합. 16번 본문의 삽입 전 힙 그림은 HWPX 중첩 표 안의 BinData/image4.tif여서 자동 추출 그림 7개에 별도 추가 필요. 2025 미수록은 국가직 260개, 지방직 200개, 지역인재 60개 번호.

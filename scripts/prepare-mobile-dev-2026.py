@@ -828,7 +828,35 @@ def chemistry_box(xml):
 
 def economics_box(xml):
     root = ET.fromstring(xml)
-    if len(root.findall('./{*}tr')) == 3:
+    count = len(root.findall('./{*}tr'))
+    if count in (4, 6):
+        rows = []
+        for tr in root.findall('./{*}tr'):
+            row = []
+            for c in tr.findall('./{*}tc'):
+                parts = []
+                for node in c.iter():
+                    if node.tag.endswith('}t'):
+                        parts.append(inline_text(node))
+                    elif node.tag.endswith('}script'):
+                        symbol = node.text.replace('`', '').strip()
+                        assert symbol in ('X', 'Y')
+                        parts.append(symbol)
+                row.append(''.join(parts).strip())
+            rows.append(row)
+        if rows[0][0] in ('게임 A', '게임 B', '게임 C', '게임 D'):
+            (title, col), strategies, (player, *first), second = rows
+            assert (player, col) == ('갑', '을') and strategies == ['전략 1', '전략 2']
+            assert [first[0], second[0]] == strategies and len(first) == len(second) == 3
+            return [dict(type='table', caption=title,
+                         rows=[[player+' ＼ '+col, *strategies], first, second])]
+        if rows[0] == ['', 'X재', 'Y재']:
+            assert rows[1] == ['생산량', '가격'] * 2
+            headers = [''] + [good+' '+label for good in rows[0][1:] for label in rows[1][:2]]
+            return [dict(type='table', caption='생산량 및 가격', rows=[headers, *rows[2:]])]
+        assert rows[0] == ['생산량(개)', '한계수입(만 원)', '한계비용(만 원)']
+        return [dict(type='table', caption='생산량별 한계수입과 한계비용', rows=rows)]
+    if count == 3:
         result = table(xml)
         assert result['rows'][0] == ['', '통화정책', '재정정책']
         return [dict(result, caption='정책시차')]
@@ -1137,7 +1165,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
 def plain(lines):
     def text(t):
         if t['type'] == 'table':
-            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비', '사원', '부서', '제품', '주문', '고객', 'R', 'S', '학생', '수강') else ''
+            caption = '\n' + t['caption'] + '\n' if t['caption'] in ('매출채권', '소모품비', '사원', '부서', '제품', '주문', '고객', 'R', 'S', '학생', '수강', '게임 A', '게임 B', '게임 C', '게임 D') else ''
             return caption + '\n'.join(' '.join(row) for row in t['rows'])
         return t.get('text', t.get('label', t.get('alt')))
     return '\n'.join(''.join(map(text, line)).strip() for line in lines)

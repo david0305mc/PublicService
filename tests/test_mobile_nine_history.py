@@ -181,6 +181,19 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('120개', rows[7]['prompt'])
         self.assertIn('(가)은/는', rows[17]['prompt'])
 
+    def test_economics_2025(self):
+        rows = read('mobile/content/nine-history/national-2025-economicsintro.json')['questions']
+        choices = rows[4]['content']['options']
+        games = [t for choice in choices for line in choice for t in line if t['type'] == 'table']
+        self.assertEqual([t['caption'] for t in games], ['게임 '+c for c in 'ABCD'])
+        self.assertTrue(all(len(t['rows']) == 3 and all(len(r) == 3 for r in t['rows']) for t in games))
+        self.assertEqual(games[3]['rows'][2], ['전략 2', '(6, 10)', '(15, 3)'])
+        gdp, costs = [[t['rows'] for line in rows[i]['content']['prompt']
+                       for t in line if t['type'] == 'table'][0] for i in (16, 19)]
+        self.assertEqual(gdp[0], ['', 'X재 생산량', 'X재 가격', 'Y재 생산량', 'Y재 가격'])
+        self.assertEqual(gdp[2], ['2025년', '10', '10', '100', '5'])
+        self.assertEqual(costs[-1], ['4', '10', '12'])
+
     def test_food(self):
         for exam, key in [('national', '41332432411422243342'), ('local', '12441322333134131144')]:
             rows = read(f'mobile/content/nine-history/{exam}-2025-food.json')['questions']

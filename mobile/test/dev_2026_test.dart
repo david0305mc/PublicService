@@ -182,6 +182,30 @@ void main() {
     expect(restored.myPapers.map((p) => p.subject), contains('accountingprinciples'));
     expect(restored.myPapers.every((p) => p.source == 'national'), isTrue);
   });
+  testWidgets('2025 economics tables and equations at phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final n in ['05', '07', '08', '12', '15', '17', '19', '20']) {
+      final q = bank.byId['official-2025-national-economicsintro-$n']!;
+      if (n == '05') {
+        expect('<table'.allMatches(q.body), hasLength(4));
+        expect(q.body, contains('게임 D'));
+      }
+      if (n == '17') expect(q.body, contains('Y재 가격'));
+      if (n == '20') expect(q.body, contains('한계비용(만 원)'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 database relations and schedules at phone width', (
     tester,
   ) async {
