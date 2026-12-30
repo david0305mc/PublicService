@@ -324,3 +324,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-corrections.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 형집행법 제77조·제84~85조와 시행규칙 제129조의 귀휴 요건, 교도관직무규칙의 분류심사업무, 치료감호법 제18조를 시험일 기준 대조했다. 14번은 2년형의 3분의 1인 8개월과 특별귀휴 사유를 구별했다. [근대 재판제도](https://encykorea.aks.ac.kr/Article/E0049064)도 확인했다.
 - 앱 mobile-b5b721d6b287f2b3ff25, 기존 11,688문항 원장 유지, 총 11,708문항. 9급 누적 6,809개. Python 36개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,751개 번호에 무효 문항 포함. 다음은 2025 국가직 형사정책개론 나책형 1번 연구 방법.
+
+### 2025년 국가직 형사정책개론 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-criminology.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 소년법 제33·60조, 치료감호법 제7조, 보호관찰법 제46조의3, 전자장치 부착법 제31조의6을 시험일 기준 대조했다. [노조 선거 특별준수사항](https://law.go.kr/LSW/precInfoP.do?precSeq=146315)과 [보조인 심리기일 통지](https://www.law.go.kr/LSW/precInfoP.do?evtNo=94%ED%8A%B810) 판례를 확인했다.
+- 앱 mobile-815fc85527db114e7782, 기존 11,708문항 원장 유지, 총 11,728문항. 9급 누적 6,829개. Python 36개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,731개 번호에 무효 문항 포함. 다음은 2025 국가직 노동법개론 나책형 1번 부당노동행위.
