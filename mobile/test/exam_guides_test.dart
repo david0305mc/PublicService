@@ -153,6 +153,34 @@ void main() {
     expect(guideAnswerLabel(items[4]['answer']), '공식 정답 3번');
   });
 
+  testWidgets('pending answers require a tap and stay outside solutions', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 740));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final data = await tester.runAsync(loadExamGuides);
+    final guide = data!.singleWhere((g) => g['subject'] == '응급처치학개론');
+    await tester.pumpWidget(
+      MaterialApp(home: ExamGuides(loader: () async => [guide])),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('응급처치학개론'));
+    await tester.pumpAndSettle();
+    final pending = find.text('5번 · 해설 검토 중');
+    final reason = find.textContaining('공식 정답은 ②이다. 야간 착륙');
+    expect(reason, findsNothing);
+    await tester.ensureVisible(pending);
+    await tester.tap(pending);
+    await tester.pumpAndSettle();
+    expect(reason, findsOneWidget);
+    expect(find.textContaining('소변량의 체중 단위'), findsNothing);
+    await tester.tap(pending);
+    await tester.pumpAndSettle();
+    expect(reason, findsNothing);
+    expect(guide['items'].length, 36);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('solutions stay collapsed until selected', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));

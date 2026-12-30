@@ -190,7 +190,22 @@ class _GuidePage extends StatelessWidget {
                     ),
                     const Text('공:부 자체 해설 · 시험일 기준 · 전문 감수 전'),
                     for (final hold in guide['pending'])
-                      Text("${hold['number']}번은 검토 중입니다."),
+                      ExpansionTile(
+                        key: PageStorageKey<String>(
+                          "pending-${hold['number']}",
+                        ),
+                        tilePadding: EdgeInsets.zero,
+                        title: Text("${hold['number']}번 · 해설 검토 중"),
+                        subtitle: const Text('공식 정답과 보류 사유'),
+                        expandedAlignment: Alignment.centerLeft,
+                        childrenPadding: const EdgeInsets.only(bottom: 12),
+                        children: [
+                          Text(
+                            hold['reason'],
+                            style: const TextStyle(height: 1.5),
+                          ),
+                        ],
+                      ),
                   ],
                 ),
               );

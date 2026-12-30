@@ -54,7 +54,10 @@ class GuideTests(unittest.TestCase):
                         numbers.append(number)
             self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
             for item in guide['pending']:
-                self.assertTrue(item['reason'])
+                answer = answers[item['number'] - 1]
+                label = '①②③④'[int(answer) - 1]
+                self.assertTrue(item['reason'].startswith(f'공식 정답은 {label}이다. '), (key, item))
+                self.assertGreater(len(item['reason'].split('. ', 1)[1]), 10)
             for item in guide['items']:
                 self.assertEqual(set(item), {'number', 'topic', 'answer', 'summary', 'notes', 'sources'})
                 choices = item['answer']
@@ -253,6 +256,49 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(cells[index-1:index+2+size],
                                  [str(src['serial']), guide['subject'], booklet, *record['answers']])
                 self.assertEqual(len(record['answers']), size)
+
+    def test_shared_navigation_questions_match_ship_paper(self):
+        # These two specific papers use two columns and numbered left margins.
+        def questions(key):
+            src, = self.records[key]['originals']
+            result = {}
+            with fitz.open(original(src['paper'])) as pdf:
+                start, end = src['pages']
+                for index in range(start - 1, end):
+                    page = pdf[index]
+                    width = page.rect.width / 2
+                    for left in (0, width):
+                        markers, words = [], []
+                        for x, y, _, _, text, *_ in page.get_text('words'):
+                            if not left <= x < left + width:
+                                continue
+                            if x < left + 30 and re.fullmatch(r'\d+\.', text):
+                                markers.append((y, int(text[:-1])))
+                            else:
+                                words.append((y, text))
+                        markers.sort()
+                        for j, (top, number) in enumerate(markers):
+                            bottom = markers[j + 1][0] if j + 1 < len(markers) else page.rect.height
+                            # The stem baseline can be slightly above the number.
+                            result[number] = ''.join(t for y, t in words if top - 4 <= y < bottom - 4)
+            self.assertEqual(sorted(result), list(range(1, 21)))
+            return result
+
+        nav = questions('kcg3nav')
+        ship = questions('kcg3ship')
+        shared = self.guides['kcg3nav']['shared']
+        self.assertEqual(shared['guide'], 'kcg3ship')
+        pairs = [(n, s) for n, s in enumerate(shared['numbers'], 1) if s is not None]
+        self.assertEqual(len(pairs), 10)
+        for n, s in pairs:
+            with self.subTest(navigation=n, ship=s):
+                self.assertTrue(all(mark in nav[n] for mark in '①②③④'))
+                expected = ship[s]
+                if (n, s) == (2, 2):
+                    expected = expected.replace('중네모아래', '중아래', 1)
+                if (n, s) == (13, 8):
+                    expected = expected.replace('‘', '“').replace('’', '”')
+                self.assertEqual(nav[n], expected)
 
     def test_coast_guard_revised_keys_and_papers(self):
         self.assertIn('kcg2criminal', self.guides)
