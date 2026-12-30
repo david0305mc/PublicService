@@ -608,6 +608,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('β-glucan', rows[4]['options'][0])
         self.assertEqual(rows[19]['answer'], 0)
 
+    def test_2024_safety_formula_and_motion(self):
+        rows = read('mobile/content/nine-history/national-2024-safety.json')['questions']
+        self.assertEqual(rows[3]['options'][0], '√(도수율 × 강도율)')
+        self.assertEqual(rows[3]['options'][3], '도수율 × 연천인율')
+        self.assertIn('기준 물체', rows[17]['content']['prompt'][1][0]['rows'][2][1])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

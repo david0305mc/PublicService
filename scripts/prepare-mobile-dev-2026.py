@@ -1467,6 +1467,13 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         }
                         line.append(dict(type='text', text=labels[script], sourceScript=script))
                         continue
+                if image.get('safety_2024'):
+                    labels = {'sqrt {도수율 `TIMES` 강도율}': '√(도수율 × 강도율)',
+                              'sqrt {도수율 `TIMES`연천인율}': '√(도수율 × 연천인율)',
+                              '도수율 `TIMES` 강도율': '도수율 × 강도율',
+                              '도수율 `TIMES` 연천인율': '도수율 × 연천인율'}
+                    line.append(dict(type='text', text=labels[script], sourceScript=script))
+                    continue
                 if image.get('machine_2024') and 'sin LEFT' in display:
                     # In item 7 the four grouping braces before sine lack their final close.
                     assert display.count('{') == display.count('}') + 1 and display.endswith('RIGHT ]')
@@ -1711,6 +1718,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['wireless_2025'] = folder == 'images/national/2025/wireless/'
     paths['design_2024'] = folder == 'images/national/2024/design/'
     paths['wireless_2024'] = folder == 'images/national/2024/wireless/'
+    paths['safety_2024'] = folder == 'images/national/2024/safety/'
     paths['machine_2024'] = folder == 'images/national/2024/machine/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
@@ -1957,6 +1965,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if folder == 'images/national/2024/food/' and n == 5:
             beta, = [t for line in options[0] for t in line if t.get('text') == 'beta']
             beta.update(text='β', sourceScript='beta')
+        if paths['safety_2024'] and n == 18:
+            cells = [t['text'] for t in prompt[1] if t['text'].strip()]
+            assert len(cells) == 8 and cells[2] == '(가)' and cells[5] == '(나)'
+            prompt[1] = [dict(type='table', caption='착각 현상',
+                              rows=[cells[:2], [cells[2], ''.join(cells[3:5])], [cells[5], ''.join(cells[6:])]])]
         if folder == 'images/national/2024/economicsintro/':
             if n == 16:
                 # The HWP places both denominators on separate baselines.

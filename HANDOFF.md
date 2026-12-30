@@ -648,3 +648,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-food.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽과 대조해 4번의 제곱미터 위첨자와 5번 β-glucan의 수식 원형을 확인했다. 4번 콩 수량 1,800 kg과 8번 요소 500 kg을 단위 환산으로 검산했다. 11번 좁은 의미의 내비성과 19번 저장용 완두 수확 시기를 구분했다.
 - 앱 mobile-55006dad23632d414b95, 기존 12,764문항 원장 유지, 총 12,784문항. 9급 누적 7,885개. Python 83개, Node 44개, Flutter 273개, 이미지 3,873개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,675개 번호에 무효 문항 포함. 다음은 2024 국가직 안전관리론 가책형 1번부터, 이어 알고리즘과 임업경영.
+
+### 2024년 국가직 안전관리론 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2024-safety.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 2쪽과 4번 제곱근 범위, 18번 표의 두 설명을 대조했다. 시험일 소방기본법·화학물질관리법·위험물안전관리법·중대재해처벌법·도로교통법의 정의, 소방시설·위험물·산업안전보건교육 별표, 테러방지법 시행령 제14조, 전기생활용품안전법 제7조 및 식품안전기본법 제24조의2 등 확인. 19번 RMR의 원문 표기와 통상 용어를 구분했다.
+- 앱 mobile-2da8d845952d2a43f7ae, 기존 12,784문항 원장 유지, 총 12,804문항. 9급 누적 7,905개. Python 84개, Node 44개, Flutter 274개, 이미지 3,873개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,655개 번호에 무효 문항 포함. 다음은 2024 국가직 알고리즘 가책형 1번부터, 이어 임업경영과 재난관리론.
