@@ -33,6 +33,18 @@ void main() {
       }
     }
   });
+  test('75th advanced and basic have separate solutions', () {
+    final round = sheets.where((g) => g['exam'].contains('제75회'));
+    expect(round.length, 2);
+    for (final guide in round) {
+      expect(guide['hasSolutions'], isTrue);
+      expect(
+        guide['items'][0]['topic'],
+        guide['subject'] == '심화' ? '송국리 유적과 청동기' : '전곡리의 구석기 문화',
+      );
+      expect(guide['items'][49]['summary'], contains('12쪽'));
+    }
+  });
   testWidgets('history solution opens only after submission', (tester) async {
     final sheet = sheets.singleWhere(
       (g) => g['exam'].contains('제76회') && g['subject'] == '심화',
