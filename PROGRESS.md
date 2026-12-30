@@ -1,5 +1,11 @@
 # 개발 진행 상황
 
+## 시험 선택 첫 화면 설계 (2026-12-30)
+
+[설계 문서](mobile/EXAM_PICKER_DESIGN.md)를 작성했다. `공무원 / 자격증 / 운전면허` 분류와 세부 시험을 차례로 고르고, 화면마다 내 시험부터 보여 준다. 기존 시험 설정과 학습 기록 형식은 유지한다. 구현은 3단계이며 앱 코드는 아직 바꾸지 않았다. 문서만 바꿔 테스트는 실행하지 않았다.
+
+사용자가 문제 파일 분리가 반영된 APK를 휴대전화에서 확인하고 잘 된다고 알려 왔다. 시작 시간과 메모리는 수치로 재지 않았다.
+
 ## APK0.3.2+5 빌드·자동 공개·실제 다운로드 검증 (2026-12-30)
 
 사용자 요청으로 main `af8572f8bcfa5c64fd14c7c2efd601ef3e0332f3`의 [Actions39번 빌드](https://github.com/david0305mc/PublicService/actions/runs/52677520372)를 실행했다. 콘텐츠/이미지·Flutter 정적 분석/테스트·기존 키 서명·APK 검증이 성공했고, [자동 공개 작업](https://github.com/david0305mc/PublicService/actions/runs/52678492787)도 성공했다. [공개 릴리스](https://github.com/david0305mc/PublicService/releases/tag/android-v0.3.2-5-build39)는 `android-v0.3.2-5-build39`다.
