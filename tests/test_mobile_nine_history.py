@@ -498,6 +498,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('0.00096', rows[11]['options'][3])
         self.assertIn('∛34', rows[15]['options'][2])
 
+    def test_2024_economics_fractions_and_payoffs(self):
+        rows = read('mobile/content/nine-history/national-2024-economicsintro.json')['questions']
+        self.assertEqual(rows[15]['options'][3].count('생산량의 변화율 / '), 2)
+        self.assertEqual(rows[17]['content']['prompt'][1][0]['rows'][1],
+                         ['H', '(5, －1)', '(a, 0)'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

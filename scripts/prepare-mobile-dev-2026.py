@@ -1804,6 +1804,21 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
+        if folder == 'images/national/2024/economicsintro/':
+            if n == 16:
+                # The HWP places both denominators on separate baselines.
+                assert ''.join(plain(options[3]).split()) == (
+                    '생산의노동탄력성(생산량의변화율)노동량의변화율과'
+                    '생산의자본탄력성(생산량의변화율)자본량의변화율은각각α와β이다.')
+                options[3] = [[dict(type='text', text=(
+                    '생산의 노동탄력성(생산량의 변화율 / 노동량의 변화율)과 '
+                    '생산의 자본탄력성(생산량의 변화율 / 자본량의 변화율)은 각각 α와 β이다.'))]]
+            if n == 18:
+                assert ''.join(plain([prompt[1]]).split()) == '기업BHL기업AH(5,－1)(a,0)L(6,4)(10,0)'
+                prompt[1] = [dict(type='table', caption='기업 A와 기업 B의 보수행렬',
+                                  rows=[['기업 A ＼ 기업 B', 'H', 'L'],
+                                        ['H', '(5, －1)', '(a, 0)'],
+                                        ['L', '(6, 4)', '(10, 0)']])]
         if folder == 'images/local/2025/libraryreference/' and n == 2:
             for mark, code, choice in zip('①②③④', ['BY NC SA', 'BY NC ND', 'BY SA', 'BY ND'], options):
                 icon, = [t for line in choice for t in line if t['type'] == 'image']
