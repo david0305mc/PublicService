@@ -36,7 +36,7 @@ class GuideTests(unittest.TestCase):
             self.assertTrue(guide['examDate'].startswith('2026-'))
             driving = guide['agency'] == '한국도로교통공단'
             if driving:
-                self.assertIn(key, {'drivingboth', 'drivingsigns', 'drivingphotos'})
+                self.assertIn(key, {'drivingboth', 'drivingsigns', 'drivingphotos', 'drivingscenes'})
                 self.assertLessEqual(guide['answerPublished'], guide['examDate'])
             elif not guide['answerPublished'].startswith('일자 미확인'):
                 self.assertLessEqual(guide['examDate'], guide['answerPublished'])
@@ -46,7 +46,7 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(record[field], guide[field])
             self.assertFalse(record['expertReviewed'])
             self.assertFalse(record['currentStandardReviewed'])
-            option_count = 5 if guide["subject"] == "한국사 심화" or key == "drivingphotos" else 4
+            option_count = 5 if guide["subject"] == "한국사 심화" or key in {"drivingphotos", "drivingscenes"} else 4
             answers = record['answers']
             numbers = [i['number'] for i in guide['items'] + guide['pending']]
             if 'shared' in guide:
@@ -114,6 +114,7 @@ class GuideTests(unittest.TestCase):
         source = build()
         for name, start, end, mode in [
             ('drivingphotos', 681, 780, 'both'),
+            ('drivingscenes', 781, 865, 'both'),
             ('drivingsigns', 866, 965, 'mixed'),
         ]:
             guide, record = self.guides[name], self.records[name]
