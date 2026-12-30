@@ -751,6 +751,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertNotEqual(general[13]['prompt'], procedure[13]['prompt'])
         self.assertIn('공소기각', general[19]['prompt'])
 
+    def test_2024_criminology_terms(self):
+        rows = read('mobile/content/nine-history/national-2024-criminology.json')['questions']
+        self.assertIn('암수범죄', rows[0]['prompt'])
+        self.assertIn('48시간', rows[5]['options'][2])
+        self.assertIn('스토킹범죄', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
