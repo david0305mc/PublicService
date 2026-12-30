@@ -600,3 +600,13 @@ class GuideTests(unittest.TestCase):
         }
         for name, (first, last) in ends.items():
             self.assertPrintedPages(name, first, last)
+
+    def test_locations_fire(self):
+        ends = {
+            'firetheory': (1, [6, 11, 16, 21, 23, 25]),
+            'firelaw': (7, [2, 6, 9, 12, 14, 17, 20, 24, 29, 32, 34, 38, 40]),
+            'fireadmin': (16, [4, 7, 11, 15, 17, 19, 22, 24, 25]),
+            'emergency': (20, [5, 8, 13, 19, 24, 29, 33, 38, 40]),
+        }
+        for name, (first, last) in ends.items():
+            self.assertPrintedPages(name, first, last)
