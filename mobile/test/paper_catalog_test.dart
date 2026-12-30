@@ -33,11 +33,13 @@ void main() {
       }
     }
   });
-  test('all 2025 history sheets include paginated explanations', () {
+  test('all 2024 and 2025 history sheets include paginated explanations', () {
     final year = sheets.where(
-      (g) => g['examDate'].startsWith('2025') && g['agency'] == '국사편찬위원회',
+      (g) =>
+          ['2024', '2025'].contains(g['examDate'].substring(0, 4)) &&
+          g['agency'] == '국사편찬위원회',
     );
-    expect(year.length, 6);
+    expect(year.length, 12);
     for (final sheet in year) {
       expect(sheet['hasSolutions'], isTrue);
       for (final q in sheet['items']) {
