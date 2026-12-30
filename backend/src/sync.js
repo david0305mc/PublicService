@@ -1,25 +1,57 @@
-import {ApiError, sha256} from './auth.js';
+import {ApiError} from './auth.js';
 
-export const MAX_BODY_BYTES = 1200000;
+export const MAX_BODY_BYTES = 600000;
+export const MAX_ITEMS = 500;
+export const PAGE_SIZE = 1000;
+export const DAILY_ITEMS = 30000;
+const FUTURE_MS = 60000;
+const MAX_VALUE_CHARS = 8000;
+
 const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
-const id = v => typeof v === 'string' && /^[A-Za-z0-9:_-]{1,160}$/.test(v);
+const whole = (v, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v >= 0 && v <= max;
 const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
-export function validatePush(body, account) {
-  if (!object(body) || body.account !== account) throw new ApiError(403, 'ACCOUNT_MISMATCH');
-  if (!Number.isSafeInteger(body.baseRevision) || body.baseRevision < 0 || body.baseRevision >= Number.MAX_SAFE_INTEGER || !id(body.deviceId) || !id(body.mutationId)) throw new ApiError(400, 'INVALID_SYNC');
-  const s = body.state;
-  if (!object(s) || s.version !== 1 || !object(s.settings) || !object(s.progress) || !Array.isArray(s.attempts) || !Array.isArray(s.bookmarks) ||
-      s.attempts.length > 50000 || Object.keys(s.progress).length > 20000 || s.bookmarks.length > 20000 || !s.bookmarks.every(id) ||
-      !Object.entries(s.progress).every(([key,p]) => id(key) && object(p) && Number.isInteger(p.stage) && p.stage >= 0 && p.stage <= 4 && day(p.due) && typeof p.correct === 'boolean' && Number.isSafeInteger(p.count) && p.count >= 0) ||
-      !s.attempts.every(a => object(a) && id(a.questionId) && typeof a.correct === 'boolean' && day(a.day) && ['sure','unsure','unknown'].includes(a.confidence))) throw new ApiError(400, 'INVALID_STATE');
-  // Preserve shared backup fields but keep in-progress screens device-local.
-  const state = {...s, session: null, mobileSession: null, mock: s.mock?.finished ? s.mock : null};
-  delete state.mobileBeforeRestore;
-  delete state.mobileBeforeMerge;
-  const payload = JSON.stringify(state);
-  if (new TextEncoder().encode(payload).length > 1048576) throw new ApiError(413, 'STATE_TOO_LARGE');
-  return {...body, payload};
+const text = (v, max) => typeof v === 'string' && v.length <= max;
+const only = (v, keys) => Object.keys(v).every(k => keys.includes(k));
+const number = (v, max) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
+
+const settings = {
+  programId: v => text(v, 80), trackId: v => text(v, 80), year: v => whole(v, 9999),
+  dailyGoal: v => whole(v, 1000), targetScore: v => number(v, 1000), targetDate: v => text(v, 20),
+  historyCertified: v => typeof v === 'boolean', mobileExamConfigured: v => typeof v === 'boolean',
+  mobileExamSources: v => Array.isArray(v) && v.length <= 30 && v.every(s => text(s, 60)),
+};
+// Only what the next phone needs. Answers, names and e-mail are not accepted.
+const kinds = {
+  review: v => object(v) && only(v, ['s', 'd', 'c', 'f', 'n', 'l']) && whole(v.s, 4) && day(v.d) &&
+    typeof v.c === 'boolean' && ['sure', 'unsure', 'unknown'].includes(v.f) && whole(v.n, 1e6) && (v.l === undefined || day(v.l)),
+  star: v => v === true,
+  paper: v => v === true,
+  setting: (v, key) => Object.hasOwn(settings, key) && settings[key](v),
+  mock: v => object(v) && only(v, ['title', 'profile', 'paperId', 'finishedAt', 'score', 'thresholdMet', 'expired', 'usedMs', 'subjects']) &&
+    text(v.title, 200) && text(v.profile, 60) && text(v.paperId, 240) && whole(v.finishedAt) && number(v.score, 100) &&
+    typeof v.thresholdMet === 'boolean' && typeof v.expired === 'boolean' && whole(v.usedMs, 9000000) &&
+    object(v.subjects) && Object.keys(v.subjects).length <= 20 && Object.entries(v.subjects).every(([k, s]) =>
+      text(k, 80) && object(s) && only(s, ['score', 'total', 'correct']) && number(s.score, 100) && whole(s.total, 200) && whole(s.correct, s.total)),
+};
+
+export function validateItem(row) {
+  if (!object(row) || !text(row.item, 260) || !whole(row.changedAt) || row.changedAt < 1 || row.value === undefined) return false;
+  const split = row.item.indexOf(':');
+  const kind = row.item.slice(0, split), key = row.item.slice(split + 1);
+  if (split < 1 || !Object.hasOwn(kinds, kind) || !/^[^\s\p{Cc}]+$/u.test(key)) return false;
+  return row.value === null ? kind !== 'setting' || Object.hasOwn(settings, key)
+    : kinds[kind](row.value, key) && JSON.stringify(row.value).length <= MAX_VALUE_CHARS;
 }
+
+export function validateSync(body) {
+  if (!object(body) || !whole(body.cursor) || !(body.generation === null || text(body.generation, 60)) ||
+      (body.generation === null && body.cursor !== 0) || !Array.isArray(body.items) || body.items.length > MAX_ITEMS ||
+      !body.items.every(validateItem) || new Set(body.items.map(r => r.item)).size !== body.items.length) {
+    throw new ApiError(400, 'INVALID_SYNC');
+  }
+  return body;
+}
+
 export async function readBody(request) {
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') throw new ApiError(415, 'JSON_REQUIRED');
   const declared = request.headers.get('content-length');
@@ -28,46 +60,53 @@ export async function readBody(request) {
   const reader = request.body.getReader();
   const chunks = []; let size = 0;
   for (;;) {
-    const {done,value} = await reader.read(); if (done) break;
+    const {done, value} = await reader.read(); if (done) break;
     size += value.byteLength;
     if (size > MAX_BODY_BYTES) { await reader.cancel(); throw new ApiError(413, 'BODY_TOO_LARGE'); }
     chunks.push(value);
   }
   const joined = new Uint8Array(size); let offset = 0;
   for (const chunk of chunks) { joined.set(chunk, offset); offset += chunk.length; }
-  try { return JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(joined)); } catch { throw new ApiError(400, 'INVALID_JSON'); }
+  try { return JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(joined)); } catch { throw new ApiError(400, 'INVALID_JSON'); }
 }
-export async function pull(db, user) {
-  const row = await db.prepare('SELECT revision,payload,updated_at FROM study_snapshots WHERE user_id = ?').bind(user.id).first();
-  return row ? {account:user.id,revision:row.revision,updatedAt:row.updated_at,state:JSON.parse(row.payload)} : {account:user.id,revision:0,state:null};
-}
-export async function push(db, user, raw, now = new Date().toISOString()) {
-  const body = validatePush(raw, user.id);
-  const hash = await sha256(JSON.stringify([body.baseRevision,body.deviceId,body.payload]));
-  const receiptQuery = () => db.prepare('SELECT request_hash,revision,updated_at FROM sync_receipts WHERE user_id = ? AND mutation_id = ?').bind(user.id,body.mutationId).first();
-  const reply = row => {
-    if (row.request_hash !== hash) throw new ApiError(409, 'MUTATION_REUSED');
-    return {account:user.id,mutationId:body.mutationId,revision:row.revision,updatedAt:row.updated_at};
+
+/// Stores the changed items, then returns everything after the phone's cursor.
+/// Sending the same request again changes nothing, so retries are safe.
+export async function sync(db, user, raw, now = Date.now()) {
+  const body = validateSync(raw);
+  const account = () => db.prepare('SELECT generation,seq,quota_day,quota_used FROM sync_accounts WHERE user_id = ?').bind(user.id).first();
+  let state = await account();
+  if (!state) throw new ApiError(401, 'INVALID_SESSION');
+  if (body.generation !== null && (body.generation !== state.generation || body.cursor > state.seq)) throw new ApiError(409, 'RESYNC_REQUIRED');
+  if (body.items.length) {
+    const today = new Date(now).toISOString().slice(0, 10);
+    if ((state.quota_day === today ? state.quota_used : 0) + body.items.length > DAILY_ITEMS) throw new ApiError(429, 'DAILY_LIMIT');
+    // A phone clock set in the future must not win forever.
+    const rows = JSON.stringify(body.items.map(r => [r.item, r.value === null ? null : JSON.stringify(r.value), Math.min(r.changedAt, now + FUTURE_MS)]));
+    // D1 runs a batch as one transaction: the new seq and its rows appear together.
+    await db.batch([
+      db.prepare(`UPDATE sync_accounts SET seq = seq + 1, updated_at = ?,
+        quota_used = CASE WHEN quota_day = ? THEN quota_used ELSE 0 END + ?, quota_day = ? WHERE user_id = ?`)
+        .bind(now, today, body.items.length, today, user.id),
+      db.prepare(`INSERT INTO sync_items(user_id,item,value,changed_at,seq)
+        SELECT a.user_id, json_extract(j.value,'$[0]'), json_extract(j.value,'$[1]'), json_extract(j.value,'$[2]'), a.seq
+        FROM json_each(?) j JOIN sync_accounts a ON a.user_id = ? WHERE true
+        ON CONFLICT(user_id,item) DO UPDATE SET value = excluded.value, changed_at = excluded.changed_at, seq = excluded.seq
+        WHERE excluded.changed_at > sync_items.changed_at`).bind(rows, user.id),
+    ]);
+    state = await account();
+    if (!state) throw new ApiError(401, 'INVALID_SESSION');
+  }
+  const {results} = await db.prepare(`SELECT item,value,changed_at,seq FROM sync_items INDEXED BY sync_items_changes
+    WHERE user_id = ? AND seq > ? ORDER BY seq, item LIMIT ?`).bind(user.id, body.cursor, PAGE_SIZE + 1).all();
+  const more = results.length > PAGE_SIZE;
+  // Rows saved together share a seq. Never cut such a group: one request saves
+  // at most MAX_ITEMS rows, so a full page always holds a complete group.
+  const last = more ? results[PAGE_SIZE].seq : null;
+  const page = more ? results.filter(r => r.seq < last) : results;
+  return {
+    account: user.id, generation: state.generation, serverTime: now, more,
+    cursor: more ? page.at(-1).seq : Math.max(state.seq, body.cursor),
+    items: page.map(r => ({item: r.item, value: r.value === null ? null : JSON.parse(r.value), changedAt: r.changed_at})),
   };
-  const existing = await receiptQuery();
-  if (existing) return {...reply(existing),replayed:true};
-  // D1 batch is atomic. The revision comparison and receipt guard also live in
-  // SQL, so concurrent devices cannot silently overwrite each other.
-  await db.batch([
-    db.prepare('INSERT OR IGNORE INTO users(id,provider,subject,created_at) VALUES (?,?,?,?)').bind(user.id,user.provider,user.subject,now),
-    db.prepare(`INSERT INTO study_snapshots(user_id,revision,payload,updated_at,device_id,last_mutation_id,last_request_hash)
-      SELECT ?,1,?,?,?,?,? WHERE (? = 0 OR EXISTS (SELECT 1 FROM study_snapshots WHERE user_id = ?))
-        AND NOT EXISTS (SELECT 1 FROM sync_receipts WHERE user_id = ? AND mutation_id = ?)
-      ON CONFLICT(user_id) DO UPDATE SET revision=study_snapshots.revision+1,payload=excluded.payload,updated_at=excluded.updated_at,
-        device_id=excluded.device_id,last_mutation_id=excluded.last_mutation_id,last_request_hash=excluded.last_request_hash
-      WHERE study_snapshots.revision = ? AND NOT EXISTS (SELECT 1 FROM sync_receipts WHERE user_id = ? AND mutation_id = ?)`)
-      .bind(user.id,body.payload,now,body.deviceId,body.mutationId,hash,body.baseRevision,user.id,user.id,body.mutationId,body.baseRevision,user.id,body.mutationId),
-    db.prepare(`INSERT OR IGNORE INTO sync_receipts(user_id,mutation_id,request_hash,revision,updated_at)
-      SELECT user_id,last_mutation_id,last_request_hash,revision,updated_at FROM study_snapshots
-      WHERE user_id = ? AND revision = ? AND last_mutation_id = ? AND last_request_hash = ?`)
-      .bind(user.id,body.baseRevision+1,body.mutationId,hash),
-  ]);
-  const saved = await receiptQuery();
-  if (saved) return {...reply(saved),replayed:false};
-  throw new ApiError(409, 'REVISION_CONFLICT');
 }

@@ -5,22 +5,28 @@ import {readFile} from 'node:fs/promises';
 import {generateKeyPair, SignJWT} from 'jose';
 import {createAuthenticator, authConfig} from '../src/auth.js';
 import {createWorker} from '../src/worker.js';
-import {push, pull, MAX_BODY_BYTES} from '../src/sync.js';
+import {createSession, deleteAccount, endSession, readSession, SESSION_DAYS} from '../src/session.js';
+import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_ITEMS, PAGE_SIZE, sync} from '../src/sync.js';
 
-const state = () => ({version:1,settings:{name:'수험생'},progress:{q1:{stage:1,due:'2027-01-01',correct:true,count:1}},attempts:[{questionId:'q1',correct:true,day:'2026-12-26',confidence:'sure'}],bookmarks:['q1'],session:{private:'local-screen'},mobileSession:{ids:['q1']}});
+const NOW = Date.parse('2026-12-30T03:00:00Z');
+const review = (over={}) => ({s:1,d:'2027-01-01',c:true,f:'sure',n:1,l:'2026-12-30',...over});
+const mock = (over={}) => ({title:'모의고사',profile:'hann-advanced',paperId:'p',finishedAt:NOW,score:80,thresholdMet:true,expired:false,usedMs:1000,subjects:{history:{score:80,total:50,correct:40}},...over});
+const row = (item,value,changedAt=NOW-1000) => ({item,value,changedAt});
+const call = (items=[],over={}) => ({cursor:0,generation:null,items,...over});
 const alice = {id:'a'.repeat(64),provider:'google',subject:'alice'};
 const bob = {id:'b'.repeat(64),provider:'apple',subject:'bob'};
-const body = (user=alice,overrides={}) => ({account:user.id,baseRevision:0,deviceId:'device-1',mutationId:crypto.randomUUID(),state:state(),...overrides});
 const request = (path,options={}) => new Request(`https://api.example.com${path}`,options);
 async function database() {
   const db = new DatabaseSync(':memory:'); db.exec('PRAGMA foreign_keys=ON');
-  db.exec(await readFile(new URL('../migrations/0001_sync.sql',import.meta.url),'utf8'));
+  for(const file of ['0001_sync.sql','0002_item_sync.sql'])db.exec(await readFile(new URL(`../migrations/${file}`,import.meta.url),'utf8'));
   const binding = {
     withSession(mode) {assert.equal(mode,'first-primary');return this;},
     prepare(sql) {
       let args=[];
       return {bind(...values){args=values;return this;},
         async first(){return db.prepare(sql).get(...args) || null;},
+        async all(){return {results:db.prepare(sql).all(...args)};},
+        async run(){return this.execute();},
         execute(){const result=db.prepare(sql).run(...args);return {meta:{changes:result.changes}};},
       };
     },
@@ -34,18 +40,18 @@ test('real migration and readiness distinguish environments; health is not DB re
   for(const environment of ['development','production']){
     const env={DB:binding,APP_ENV:environment,APP_VERSION:'0.1.0'};
     const response=await worker.fetch(request('/readyz'),env);assert.equal(response.status,200);
-    assert.deepEqual(await response.json(),{ok:true,environment,database:'ready',schemaVersion:1});
+    assert.deepEqual(await response.json(),{ok:true,environment,database:'ready',schemaVersion:2});
   }
   assert.equal((await worker.fetch(request('/healthz'),{APP_ENV:'development'})).status,200);
   db.close();
 });
 test('private endpoints reject missing identity without touching the database or trusting identity headers',async()=>{
   const worker=createWorker();
-  for(const path of ['/v1/me','/v1/sync/pull','/v1/sync/push']){
-    const response=await worker.fetch(request(path,{method:path.endsWith('push')?'POST':'GET',headers:{'oai-authenticated-user-id':'forged','cf-access-authenticated-user-email':'owner@example.com'}}),{});
+  for(const [path,method] of [['/v1/me','GET'],['/v1/sync','POST'],['/v1/session','POST'],['/v1/session/end','POST'],['/v1/account/delete','POST']]){
+    const response=await worker.fetch(request(path,{method,headers:{'oai-authenticated-user-id':'forged','cf-access-authenticated-user-email':'owner@example.com'}}),{DB:{withSession(){throw Error('database touched');}}});
     assert.equal(response.status,401);assert.equal((await response.json()).error,'LOGIN_REQUIRED');
   }
-  const blocked=await worker.fetch(request('/v1/me',{headers:{authorization:'Bearer fake'}}),{});
+  const blocked=await worker.fetch(request('/v1/session',{method:'POST',headers:{authorization:'Bearer fake'}}),{});
   assert.equal(blocked.status,503);assert.equal((await blocked.json()).error,'AUTH_NOT_CONFIGURED');
   assert.deepEqual(authConfig({}),{google:{enabled:false},apple:{enabled:false}});
 });
@@ -62,56 +68,118 @@ test('Google and Apple signatures, issuer, audience, algorithm and expiry are ve
   const unsigned='eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20ifQ.';
   await assert.rejects(auth(unsigned),{code:'INVALID_TOKEN'});
 });
-test('revisioned snapshots round trip, preserve backup fields and keep active screens local',async()=>{
+async function member(binding,user=alice,now=NOW){return createSession(binding,user,now);}
+const as = token => request('/v1/me',{headers:{authorization:`Bearer ${token}`}});
+
+test('a session is stored only as a hash, renews while used, expires and can be ended',async()=>{
   const {db,binding}=await database();
-  assert.deepEqual(await pull(binding,alice),{account:alice.id,revision:0,state:null});
-  const first=body(alice);first.state.customField={preserved:true};
-  first.state.mobileBeforeMerge={deviceOnly:'previous-merge'};
-  first.state.mobileBeforeRestore={deviceOnly:'previous-restore'};
-  assert.equal((await push(binding,alice,first)).revision,1);
-  const received=await pull(binding,alice);assert.equal(received.state.session,null);assert.equal(received.state.mobileSession,null);assert.equal(received.state.customField.preserved,true);
-  assert.equal(received.state.mobileBeforeMerge,undefined);assert.equal(received.state.mobileBeforeRestore,undefined);
-  const second=body(alice,{baseRevision:1});second.state.bookmarks=[];
-  assert.equal((await push(binding,alice,second)).revision,2);
-  assert.deepEqual((await pull(binding,alice)).state.bookmarks,[]);db.close();
+  const s=await member(binding);assert.equal(s.account,alice.id);
+  assert(!JSON.stringify(db.prepare('SELECT * FROM sessions').all()).includes(s.token));
+  const other=await member(binding);assert.notEqual(other.token,s.token);
+  const DAY=86400000;
+  assert.equal((await readSession(binding,as(s.token),NOW+80*DAY)).id,alice.id);
+  assert.equal((await readSession(binding,as(s.token),NOW+160*DAY)).id,alice.id);
+  await assert.rejects(readSession(binding,as(other.token),NOW+(SESSION_DAYS+1)*DAY),{code:'INVALID_SESSION'});
+  for(const bad of ['gs_short','gs_'+'A'.repeat(43),'eyJ.a.b'])await assert.rejects(readSession(binding,as(bad),NOW),{code:'INVALID_SESSION'});
+  await endSession(binding,await readSession(binding,as(s.token),NOW+161*DAY));
+  await assert.rejects(readSession(binding,as(s.token),NOW+161*DAY),{code:'INVALID_SESSION'});db.close();
 });
-test('idempotent retries cannot duplicate writes; stale devices receive conflict',async()=>{
-  const {db,binding}=await database();const first=body();
-  const result=await push(binding,alice,first);assert.equal((await push(binding,alice,first)).replayed,true);
-  await assert.rejects(push(binding,alice,body()),{code:'REVISION_CONFLICT'});
-  assert.equal((await pull(binding,alice)).revision,1);
-  await push(binding,alice,body(alice,{baseRevision:1}));
-  assert.equal((await push(binding,alice,first)).revision,result.revision);
-  await assert.rejects(push(binding,alice,{...first,baseRevision:2}),{code:'MUTATION_REUSED'});
-  assert.equal((await pull(binding,alice)).revision,2);db.close();
+test('two phones exchange only changed items; the newer change wins in either order',async()=>{
+  const {db,binding}=await database();await member(binding);
+  const a=await sync(binding,alice,call([row('review:q1',review()),row('star:q1',true),row('mock:m1',mock())]),NOW);
+  assert.equal(a.items.length,3);assert.equal(a.more,false);
+  const b=await sync(binding,alice,call([row('review:q1',review({n:9}),NOW-5000),row('star:q2',true)]),NOW);
+  const byItem=Object.fromEntries(b.items.map(r=>[r.item,r]));
+  assert.equal(byItem['review:q1'].value.n,1);assert.equal(byItem['mock:m1'].value.title,'모의고사');assert.equal(byItem['star:q2'].value,true);
+  const next=await sync(binding,alice,call([],{cursor:a.cursor,generation:a.generation}),NOW);
+  assert.deepEqual(next.items.map(r=>r.item),['star:q2']);
+  const idle=await sync(binding,alice,call([],{cursor:next.cursor,generation:a.generation}),NOW);
+  assert.deepEqual(idle.items,[]);assert.equal(idle.cursor,next.cursor);db.close();
 });
-test('simultaneous devices cannot both win the same revision',async()=>{
+test('a repeated request changes nothing and deletions reach other phones',async()=>{
+  const {db,binding}=await database();await member(binding);
+  const first=call([row('star:q1',true)]);
+  const a=await sync(binding,alice,first,NOW);await sync(binding,alice,first,NOW);
+  assert.deepEqual((await sync(binding,alice,call([],{cursor:a.cursor,generation:a.generation}),NOW)).items,[]);
+  await sync(binding,alice,call([row('star:q1',null,NOW-10)]),NOW);
+  const seen=await sync(binding,alice,call([],{cursor:a.cursor,generation:a.generation}),NOW);
+  assert.deepEqual(seen.items,[{item:'star:q1',value:null,changedAt:NOW-10}]);
+  await sync(binding,alice,first,NOW);
+  assert.equal((await sync(binding,alice,call(),NOW)).items[0].value,null);db.close();
+});
+test('a clock in the future is limited so later edits still win',async()=>{
+  const {db,binding}=await database();await member(binding);
+  const a=await sync(binding,alice,call([row('setting:dailyGoal',30,NOW+1e10)]),NOW);
+  assert.equal(a.items[0].changedAt,NOW+60000);
+  const b=await sync(binding,alice,call([row('setting:dailyGoal',5,NOW+120000)]),NOW+120000);
+  assert.equal(b.items[0].value,5);db.close();
+});
+test('large accounts arrive in pages without a missing or repeated item',async()=>{
+  const {db,binding}=await database();await member(binding);
+  const total=2300;
+  for(let i=0;i<total;i+=MAX_ITEMS)await sync(binding,alice,call(Array.from({length:Math.min(MAX_ITEMS,total-i)},(_,n)=>row(`review:q${i+n}`,review()))),NOW);
+  const seen=[];let cursor=0,generation=null,more=true,rounds=0;
+  while(more){const page=await sync(binding,alice,call([],{cursor,generation}),NOW);assert(page.items.length<=PAGE_SIZE&&page.items.length>0);seen.push(...page.items.map(r=>r.item));({cursor,generation,more}=page);assert(++rounds<20);}
+  assert.equal(seen.length,total);assert.equal(new Set(seen).size,total);db.close();
+});
+test('accounts are isolated and deletion removes everything, including other phones sessions',async()=>{
   const {db,binding}=await database();
-  const results=await Promise.allSettled([push(binding,alice,body()),push(binding,alice,body())]);
-  assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
-  assert.equal(results.find(r=>r.status==='rejected').reason.code,'REVISION_CONFLICT');
-  assert.equal((await pull(binding,alice)).revision,1);db.close();
+  const s1=await member(binding);const s2=await member(binding);await member(binding,bob);
+  const mine=await sync(binding,alice,call([row('star:mine',true)]),NOW);
+  await sync(binding,bob,call([row('star:his',true)]),NOW);
+  assert.deepEqual((await sync(binding,bob,call(),NOW)).items.map(r=>r.item),['star:his']);
+  await deleteAccount(binding,await readSession(binding,as(s1.token),NOW));
+  for(const s of [s1,s2])await assert.rejects(readSession(binding,as(s.token),NOW),{code:'INVALID_SESSION'});
+  for(const [table,column] of [['users','id'],['sessions','user_id'],['sync_items','user_id'],['sync_accounts','user_id']])
+    assert.equal(db.prepare(`SELECT COUNT(*) n FROM ${table} WHERE ${column} = ?`).get(alice.id).n,0,table);
+  assert.equal((await sync(binding,bob,call(),NOW)).items.length,1);
+  // A request that was already past the session check cannot recreate data.
+  await assert.rejects(sync(binding,alice,call([row('star:late',true)]),NOW),{code:'INVALID_SESSION'});
+  await member(binding);
+  await assert.rejects(sync(binding,alice,call([],{cursor:mine.cursor,generation:mine.generation}),NOW),{code:'RESYNC_REQUIRED'});
+  assert.deepEqual((await sync(binding,alice,call(),NOW)).items,[]);db.close();
 });
-test('users are isolated; account spoofing and invalid snapshots cannot write',async()=>{
-  const {db,binding}=await database();
-  await push(binding,alice,body());assert.equal((await pull(binding,bob)).revision,0);
-  await assert.rejects(push(binding,bob,body()),{code:'ACCOUNT_MISMATCH'});
-  for(const invalid of [null,{}, {...state(),attempts:[{questionId:'q1'}]}, {...state(),bookmarks:[23]}])await assert.rejects(push(binding,bob,body(bob,{state:invalid})),{code:'INVALID_STATE'});
-  await assert.rejects(push(binding,bob,body(bob,{baseRevision:5})),{code:'REVISION_CONFLICT'});
-  assert.equal((await pull(binding,alice)).revision,1);db.close();
+test('invalid, private and oversized items are refused before anything is stored',async()=>{
+  const {db,binding}=await database();await member(binding);
+  const bad=[row('review:q1',review({s:9})),row('review:q1',{...review(),answer:2}),row('review:q1',review({d:'2026-13-40'})),
+    row('setting:name','홍길동'),row('setting:email','a@b.c'),row('setting:constructor',1),row('star:q1',false),row('other:q1',true),row('constructor:q1',true),
+    row('star:',true),row('star:a b',true),row('star:q1',true,0),row('star:q1',true,1.5),{item:'star:q1',changedAt:1},
+    row('mock:m1',mock({answers:{q1:1}})),row('mock:m1',mock({score:101})),row('mock:m1',mock({title:'가'.repeat(201)}))];
+  for(const item of bad)await assert.rejects(sync(binding,alice,call([row('star:good',true),item]),NOW),{code:'INVALID_SYNC'},JSON.stringify(item));
+  for(const body of [null,{},call([row('star:a',true),row('star:a',null)]),call([],{cursor:5}),call([],{cursor:-1}),call(Array.from({length:MAX_ITEMS+1},(_,i)=>row(`star:${i}`,true)))])
+    await assert.rejects(sync(binding,alice,body,NOW),{code:'INVALID_SYNC'});
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM sync_items').get().n,0);
+  await sync(binding,alice,call([row('setting:mobileExamSources',['national','local']),row('paper:national-9-2026::law::%EA%B0%80',true)]),NOW);db.close();
 });
-test('request parsing enforces bounded bytes, JSON, origin and route restrictions',async()=>{
+test('one account cannot use up the daily write allowance and it resets the next day',async()=>{
+  const {db,binding}=await database();await member(binding);
+  await sync(binding,alice,call([row('star:q1',true)]),NOW);
+  db.prepare('UPDATE sync_accounts SET quota_used = ?').run(DAILY_ITEMS);
+  await assert.rejects(sync(binding,alice,call([row('star:q2',true)]),NOW),{code:'DAILY_LIMIT'});
+  assert.equal((await sync(binding,alice,call(),NOW)).items.length,1);
+  await sync(binding,alice,call([row('star:q2',true)]),NOW+86400000);
+  assert.equal(db.prepare('SELECT quota_used n FROM sync_accounts').get().n,1);db.close();
+});
+test('routes: login token to session, sync, confirmed deletion, limits and origin rules',async()=>{
   const {db,binding}=await database();const worker=createWorker(async()=>alice);const env={DB:binding};
-  const post=(content,headers={})=>worker.fetch(request('/v1/sync/push',{method:'POST',headers:{'content-type':'application/json',...headers},body:content}),env);
-  assert.equal((await post('{')).status,400);
-  assert.equal((await post('{}',{'content-type':'text/plain'})).status,415);
-  assert.equal((await post(' '.repeat(MAX_BODY_BYTES+1))).status,413);
-  assert.equal((await post(JSON.stringify(body()),{origin:'https://evil.example'})).status,403);
-  assert.equal((await worker.fetch(request('/v1/sync/push',{method:'GET'}),env)).status,405);
-  assert.equal((await worker.fetch(request('/api/proxy'),env)).status,404);
-  assert.equal((await worker.fetch(request('/v1/sync/pull?user=bob'),env)).status,400);
-  const response=await post(JSON.stringify(body()));assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'private, no-store');
-  assert(!JSON.stringify(await response.json()).includes('subject'));db.close();
+  const post=(path,content,token,headers={})=>worker.fetch(request(path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`}:{}),...headers},body:content}),env);
+  const opened=await post('/v1/session',undefined,'id-token');assert.equal(opened.status,200);
+  const {token}=await opened.json();
+  assert.equal((await post('/v1/sync','{}','id-token')).status,401);
+  assert.equal((await post('/v1/sync','{',token)).status,400);
+  assert.equal((await post('/v1/sync','{}',token,{'content-type':'text/plain'})).status,415);
+  assert.equal((await post('/v1/sync',' '.repeat(MAX_BODY_BYTES+1),token)).status,413);
+  assert.equal((await post('/v1/sync',JSON.stringify(call()),token,{origin:'https://evil.example'})).status,403);
+  assert.equal((await worker.fetch(request('/v1/sync'),env)).status,405);
+  assert.equal((await worker.fetch(request('/v1/sync/pull'),env)).status,404);
+  assert.equal((await worker.fetch(request('/v1/me?user=bob'),env)).status,400);
+  const response=await post('/v1/sync',JSON.stringify(call([row('star:q1',true)])),token);
+  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'private, no-store');
+  assert(!JSON.stringify(await response.json()).includes('alice'));
+  assert.equal((await post('/v1/account/delete',JSON.stringify({account:alice.id}),token)).status,400);
+  assert.equal((await post('/v1/account/delete',JSON.stringify({account:bob.id,confirm:'DELETE'}),token)).status,400);
+  assert.equal((await post('/v1/account/delete',JSON.stringify({account:alice.id,confirm:'DELETE'}),token)).status,200);
+  assert.equal((await post('/v1/sync',JSON.stringify(call()),token)).status,401);db.close();
 });
 test('environment config has separate DBs and no credentials',async()=>{
   const config=JSON.parse(await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8'));
