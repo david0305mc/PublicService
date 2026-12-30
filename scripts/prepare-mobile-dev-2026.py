@@ -1320,6 +1320,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
+        if folder == 'images/local/2025/libraryreference/' and n == 2:
+            for mark, code, choice in zip('①②③④', ['BY NC SA', 'BY NC ND', 'BY SA', 'BY ND'], options):
+                icon, = [t for line in choice for t in line if t['type'] == 'image']
+                icon['alt'] = mark+' CC '+code
         media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
                  for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
         media.extend(dict(path=t['path'], alt=t['alt'], target='option', optionIndex=index, afterParagraph=i)

@@ -233,6 +233,7 @@ void main() {
   );
   for (final (id, count) in [
     ('local-food-08', 1),
+    ('local-libraryreference-02', 4),
     ('national-construction-04', 4),
     ('national-database-14', 1),
   ]) {

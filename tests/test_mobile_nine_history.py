@@ -173,6 +173,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('평행주차', table['caption'])
         self.assertEqual(table['rows'][2], ['일반형', '(나)미터 이상', '6.0미터 이상'])
 
+    def test_libraryreference_2025(self):
+        rows = read('mobile/content/nine-history/local-2025-libraryreference.json')['questions']
+        self.assertEqual([m['optionIndex'] for m in rows[1]['media']], [0, 1, 2, 3])
+        self.assertEqual([m['alt'] for m in rows[1]['media']],
+                         ['① CC BY NC SA', '② CC BY NC ND', '③ CC BY SA', '④ CC BY ND'])
+        self.assertIn('120개', rows[7]['prompt'])
+        self.assertIn('(가)은/는', rows[17]['prompt'])
+
     def test_food(self):
         for exam, key in [('national', '41332432411422243342'), ('local', '12441322333134131144')]:
             rows = read(f'mobile/content/nine-history/{exam}-2025-food.json')['questions']

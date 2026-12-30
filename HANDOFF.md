@@ -384,3 +384,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-construction.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 4번 급기·배기 팬 유무를 원본 4개로 대조하고 11번 0.36÷0.0006＝600 m³/h, 19번 평행주차 표를 확인했다. 시험일 건축법 제14조·시행령 제11조, 편의증진법 시행규칙 별표 1, 주차장법 시행규칙 제3조, 건축물 피난·방화구조 규칙 제9조에 따라 신고 범위와 출입구·주차장·피난계단 기준을 구별했다.
 - 앱 mobile-84d3f5a3cf1ec5078586, 기존 11,888문항 원장 유지, 총 11,908문항. 9급 누적 7,009개. Python 39개, Node 44개, Flutter 46개, 이미지 3,632개·웹 고정 4,291개 검사 통과. 깨끗한 체크아웃과 인덱스 일치. 360 폭에서 환기 그림 네 개와 데이터베이스 관계도를 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,551개 번호에 무효 문항 포함. 다음은 2025 지방직 정보봉사개론 B책형 1번 불용어.
+
+### 2025년 지방직 정보봉사개론 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-libraryreference.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 2번의 CC BY-NC-SA 등 네 표지를 직접 대조하고 WebP 원본 4개와 앱 사본 4개를 등록했다. [CC 이용 조건](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko), [ACRL 프레임워크](https://www.ala.org/acrl/standards/ilframework), [역문헌빈도](https://nlp.stanford.edu/IR-book/html/htmledition/inverse-document-frequency-1.html) 및 SCONUL 관리와 제시의 차이를 확인했다.
+- 앱 mobile-8b1a4791699ede20c2b7, 기존 11,908문항 원장 유지, 총 11,928문항. 9급 누적 7,029개. Python 40개, Node 53개, Flutter 전체 469개, 이미지 3,636개 및 웹 고정 4,291개 검사 통과. 깨끗한 체크아웃의 인덱스 일치 및 세법개론부터 8개 과목 160개 ID와 선지 해설 640개 대조.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,531개 번호에 무효 문항 포함. 다음은 2025 국가직 경제학개론 나책형 1번 범위의 경제.
