@@ -294,3 +294,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-disaster.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 자연재해대책법 제29조의2의 가뭄 예보 주체와 시행령의 45일·30일 협의기간, 재난안전법령의 중앙긴급구조통제단장 및 훈련 비용 부담, 재해구호법의 현금 지급 예외를 대조했다.
 - 앱 mobile-9b0b9ad94172f9f008b9, 기존 11,588문항 원장 유지, 총 11,608문항. 9급 누적 6,709개. Python 32개, Node 53개, Flutter 전체 465개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과. 이번 자료조직개론부터 8개 시험지의 고유 ID 160개, 정답과 선지 해설 640개를 앱 생성본과 대조했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,851개 번호에 무효 문항 포함. 다음은 2025 지방직 공중보건 B책형 1번 말라리아. 2번 γ-globulin과 10번 CO₂ 아래첨자에 유의한다. 지방세법 제주 특례 제외 문구 및 국가직 법과목 판례 기준은 시험지별로 확인한다. 2025년 미수록은 국가직 540개, 지방직 260개, 지역인재 60개 번호.
+
+### 2025년 지방직 공중보건 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-publichealth.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 원본 2번 γ-globulin과 10번 CO₂ 아래첨자를 복원했다. 시험일 기준 의료급여법 제9조, 노인장기요양보험법 제23조·시행규칙 제11조, 복지부 직제 제2조, 식품위생법 제48조, 산업안전보건법 시행규칙 제197조를 대조했다. 18번은 R=1이 지속될 때의 평형으로 해설했다.
+- 앱 mobile-3a6164c9d4c8eefd6b87, 기존 11,608문항 원장 유지, 총 11,628문항. 9급 누적 6,729개. Python 33개, Node 44개, Flutter 43개, 이미지 3,627개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,831개 번호에 무효 문항 포함. 다음은 2025 지방직 지방세법 B책형 1번 지방세징수권 소멸시효.

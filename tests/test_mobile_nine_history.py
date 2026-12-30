@@ -107,6 +107,12 @@ class ReviewedNineHistory(unittest.TestCase):
         for row, mark in zip(table['rows'][1:], ['(가)', '(나)']):
             self.assertTrue(row[1].strip().startswith(mark))
 
+    def test_local_public_health_gamma(self):
+        rows = read('mobile/content/nine-history/local-2025-publichealth.json')['questions']
+        self.assertIn('γ-globulin', rows[1]['prompt'])
+        self.assertNotIn('gamma', rows[1]['prompt'])
+        self.assertIn('CO₂', rows[9]['prompt'])
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))

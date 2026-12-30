@@ -548,7 +548,7 @@ def validate(r):
 
 
 def equation(script):
-    symbols = {'phi': 'φ', 'l': 'l', 't': 't', 'delta   _{A}': 'δA', 'delta   _{B}': 'δB',
+    symbols = {'gamma': 'γ', 'phi': 'φ', 'l': 'l', 't': 't', 'delta   _{A}': 'δA', 'delta   _{B}': 'δB',
                'd  _{b}': 'dᵦ', 'phi V  _{s}': 'φVₛ'}
     if script.strip() in symbols:
         return symbols[script.strip()]
@@ -611,6 +611,10 @@ def table(xml, accounting=False, algorithms=False):
         assert [r[:2] for r in rows[2:]] == [['0', '0'], ['0', '1'], ['1', '0'], ['1', '1']]
         return dict(type='table', caption='INPUT → OUTPUT',
                     rows=[['A', 'B', 'AND', 'OR', 'XOR'], *rows[2:]])
+    if len(rows) == len(rows[0]) == 1 and '고습, 체취 등의 냄새, CO2' in rows[0][0]:
+        assert any(run.get('charPrIDRef') == '24' and ''.join(run.itertext()) == '2'
+                   for run in root.iterfind('.//{*}run'))
+        return dict(type='text', text=rows[0][0].replace('CO2', 'CO₂'))
     if rows[0] == ['교육대상', '교육시간']:
         assert len(rows) == 3 and all(len(row) == 2 for row in rows)
         return dict(type='table', caption='작업내용 변경 시 교육', rows=rows)
