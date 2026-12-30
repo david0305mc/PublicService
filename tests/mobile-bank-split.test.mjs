@@ -92,8 +92,6 @@ test('every question field the Flutter app reads is carried by the split files',
     for (const [, field] of code.matchAll(/\bdata\['(\w+)'\]/g)) used.add(field);
   }
   assert.ok(used.has('bodyHtml'));
-  // These two become the structured and partialReview flags.
-  const replaced = ['content', 'verification'];
-  const carried = new Set([...PAPER_FIELDS, ...ROW_FIELDS, ...BODY_FIELDS, ...replaced, ...Object.keys(runtimeQuestion(question('a')))]);
+  const carried = new Set([...PAPER_FIELDS, ...ROW_FIELDS, ...BODY_FIELDS, ...Object.keys(runtimeQuestion(question('a')))]);
   assert.deepEqual([...used].filter(field => !carried.has(field)), []);
 });

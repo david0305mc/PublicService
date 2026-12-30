@@ -86,14 +86,14 @@ const bank = {
   })),
 };
 const serialized = `${JSON.stringify(bank)}\n`;
-// The app still reads questions.json. Split files are generated beside it until
-// the loader switches over (mobile/BANK_SPLIT_DESIGN.md, step 2).
+// The app reads the split files. questions.json stays for the comparison tests
+// and APK checks until step 4 of mobile/BANK_SPLIT_DESIGN.md.
 const split = splitFiles(bank);
 const manifest = `${JSON.stringify({schemaVersion: 1, contentVersion: bank.contentVersion, questions: questions.length, official: questions.filter(q => q.kind === 'official').length, samples: questions.filter(q => q.kind === 'sample').length, images: images.length, sha256: createHash('sha256').update(serialized).digest('hex'), files: split.map(f => f.entry), imageFiles: images.map(({path, bytes, sha256}) => ({path, bytes, sha256}))}, null, 2)}\n`;
 const outputs = [['questions.json', serialized], ['manifest.json', manifest], ...split.map(f => [f.path, f.text])];
 const pubspecPath = new URL('mobile/pubspec.yaml', root);
 const pubspec = await readFile(pubspecPath, 'utf8');
-const directories = ['assets/bank/', ...new Set(images.map(image => `assets/bank/${path.posix.dirname(image.path)}/`))].sort();
+const directories = ['assets/bank/', ...new Set([...images, ...split.slice(1)].map(file => `assets/bank/${path.posix.dirname(file.path)}/`))].sort();
 const updatedPubspec = pubspec.replace(/    # BEGIN GENERATED BANK ASSETS[\s\S]*?    # END GENERATED BANK ASSETS/, `    # BEGIN GENERATED BANK ASSETS\n${directories.map(dir => `    - ${dir}`).join('\n')}\n    # END GENERATED BANK ASSETS`);
 if (check) {
   if (updatedPubspec !== pubspec) throw Error('Flutter 이미지 등록이 오래되었습니다: npm run mobile:content');

@@ -16,12 +16,7 @@ class TimedExam {
   final List<Question> questions;
   bool get available =>
       questions.length == expected &&
-      questions.every(
-        (q) =>
-            q.key.isNotEmpty &&
-            q.data['verification']?['subjectReviewStatus'] !=
-                'partial-review-pending',
-      ) &&
+      questions.every((q) => q.key.isNotEmpty && !q.subjectReviewPending) &&
       subjects.every((s) {
         final rows = questions.where((q) => q.subject == s).toList();
         final count = expected ~/ subjects.length;

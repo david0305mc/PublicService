@@ -1471,7 +1471,7 @@ class _ReaderState extends State<Reader> with WidgetsBindingObserver {
                       child: PaperHtml(q.presentation.stem),
                     ),
                   ),
-                  if (q.official && q.data['content'] == null)
+                  if (q.official && !q.structured)
                     const Padding(
                       padding: EdgeInsets.only(bottom: 12),
                       child: Text(

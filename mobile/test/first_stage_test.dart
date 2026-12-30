@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/study.dart';
 
 import 'study_test.dart' show MemoryStorage;
+import 'unsplit_bank.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -59,7 +60,7 @@ void main() {
       for (final item in constitution.questions) {
         expect(item.options, hasLength(4));
         expect(item.data['choiceNotes'], hasLength(4));
-        expect(item.data['references'], isNotEmpty);
+        expect(item.authored['references'], isNotEmpty);
       }
       expect(fifth.booklet, '나');
       expect(fifth.questions, hasLength(40));

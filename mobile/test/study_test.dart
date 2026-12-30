@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/study.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'unsplit_bank.dart';
+
 class MemoryStorage implements StudyStorage {
   String? value;
   bool fail = false;
@@ -66,7 +68,7 @@ void main() {
     );
     for (final q in bank.questions) {
       expect(q.body, isNotEmpty, reason: q.id);
-      expect(q.options.length, q.data['options'].length, reason: q.id);
+      expect(q.options.length, q.authored['options'].length, reason: q.id);
       expect(
         q.key.every((k) => k >= 0 && k < q.options.length),
         isTrue,

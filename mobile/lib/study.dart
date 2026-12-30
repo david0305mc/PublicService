@@ -35,7 +35,7 @@ class Question {
       return (stem: body, choices: const <String>[]);
     }
     final stem = '${body.substring(0, split)}</div>';
-    if (data['content'] != null) return (stem: stem, choices: options);
+    if (structured) return (stem: stem, choices: options);
     final list = html.parseFragment(body).querySelector('ol.paper-choices')!;
     final choices = [
       for (final li in list.children) li.children.last.innerHtml,
@@ -54,6 +54,12 @@ class Question {
       : ((data['acceptedAnswers'] as List?)?.cast<int>() ??
             [data['answer'] as int]);
   bool get official => data['kind'] == 'official';
+  // The transcript has its own table, formula and image blocks.
+  bool get structured => data['structured'] == true;
+  // Library badges use any pending review; timed mocks only the subject's own.
+  bool get reviewPending => data['partialReview'] != null;
+  bool get subjectReviewPending => data['partialReview'] == 'subject';
+  String get packPath => 'packs/${data['examType'] ?? 'sample'}/$subject.json';
   String get label => official
       ? '${data['examName']} · $year년 · ${data['number']}번'
       : '스마트 기출 자체 예제';
@@ -81,22 +87,88 @@ class QuestionBank {
   late final byId = {for (final q in questions) q.id: q};
   String subjectName(String id) =>
       subjects.firstWhere((s) => s['id'] == id)['name'] as String;
-  static Future<QuestionBank> load() async {
-    final raw = jsonDecode(
-      await rootBundle.loadString('assets/bank/questions.json'),
-    ) as Map<String, dynamic>;
-    if (raw['schemaVersion'] != 1) {
+
+  // The index lists every question; its text lives in one pack per exam and
+  // subject. All packs are still read at startup (mobile/BANK_SPLIT_DESIGN.md).
+  static Future<QuestionBank> load({AssetBundle? bundle}) async {
+    final assets = bundle ?? rootBundle;
+    final index = await _readBankFile(assets, 'index.json');
+    if (index['schemaVersion'] != 2) {
       throw const FormatException('지원하지 않는 문제 자료입니다.');
     }
-    return QuestionBank(
-      raw['contentVersion'] as String,
-      (raw['subjects'] as List).cast<Map<String, dynamic>>(),
-      (raw['questions'] as List)
-          .map((q) => Question(q as Map<String, dynamic>))
-          .toList(),
-      tracks: ((raw['tracks'] as List?) ?? []).cast<Map<String, dynamic>>(),
-      examRules: (raw['examRules'] as Map?)?.cast<String, dynamic>() ?? {},
+    final bank = QuestionBank(
+      index['contentVersion'] as String,
+      (index['subjects'] as List).cast<Map<String, dynamic>>(),
+      _indexQuestions(index),
+      tracks: ((index['tracks'] as List?) ?? []).cast<Map<String, dynamic>>(),
+      examRules: (index['examRules'] as Map?)?.cast<String, dynamic>() ?? {},
     );
+    final packs = <String, List<Question>>{};
+    for (final q in bank.questions) {
+      (packs[q.packPath] ??= []).add(q);
+    }
+    for (final entry in packs.entries) {
+      final pack = await _readBankFile(assets, entry.key);
+      final bodies = pack['questions'];
+      if (pack['schemaVersion'] != index['schemaVersion'] ||
+          pack['contentVersion'] != bank.version ||
+          bodies is! Map<String, dynamic> ||
+          bodies.length != entry.value.length) {
+        throw FormatException('목록과 본문 자료가 다릅니다: ${entry.key}');
+      }
+      for (final q in entry.value) {
+        final body = bodies[q.id];
+        if (body is! Map<String, dynamic>) {
+          throw FormatException('문항 본문이 없습니다: ${q.id}');
+        }
+        q.data.addAll(body);
+      }
+    }
+    return bank;
+  }
+
+  static Future<Map<String, dynamic>> _readBankFile(
+    AssetBundle assets,
+    String path,
+  ) async {
+    final bytes = await assets.load('assets/bank/$path');
+    return jsonDecode(utf8.decode(Uint8List.sublistView(bytes)))
+        as Map<String, dynamic>;
+  }
+
+  // Paper details are stored once. `order` holds runs of [paper, count], which
+  // restore the original order even when two papers interleave.
+  static List<Question> _indexQuestions(Map<String, dynamic> index) {
+    final papers = (index['papers'] as List).cast<Map<String, dynamic>>();
+    final used = List.filled(papers.length, 0);
+    final questions = <Question>[];
+    final ids = <String>{};
+    for (final run in (index['order'] as List).cast<List>()) {
+      final position = run[0] as int;
+      final shared = {...papers[position]};
+      final rows = shared.remove('questions') as List;
+      final end = used[position] + (run[1] as int);
+      for (final row in rows.sublist(used[position], end)) {
+        final question = Question({
+          'gradingRevision': 1,
+          'contentRevision': 1,
+          'answerLabelsOnly': false,
+          ...shared,
+          ...row as Map<String, dynamic>,
+        });
+        if (!ids.add(question.id)) {
+          throw FormatException('문항이 중복되었습니다: ${question.id}');
+        }
+        questions.add(question);
+      }
+      used[position] = end;
+    }
+    for (var i = 0; i < papers.length; i++) {
+      if (used[i] != (papers[i]['questions'] as List).length) {
+        throw const FormatException('문제 목록의 순서 정보가 다릅니다.');
+      }
+    }
+    return questions;
   }
 }
 

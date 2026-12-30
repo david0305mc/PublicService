@@ -4,6 +4,7 @@ import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
 
 import 'study_test.dart' show MemoryStorage;
+import 'unsplit_bank.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -107,7 +108,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       expect(
-        bank.byId['realtor-36-stage2-session2-A-40']!.data['options'][1],
+        bank.byId['realtor-36-stage2-session2-A-40']!.authored['options'][1],
         '1억원',
       );
     },

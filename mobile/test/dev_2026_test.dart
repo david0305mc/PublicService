@@ -4,6 +4,7 @@ import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
 
 import 'study_test.dart' show MemoryStorage;
+import 'unsplit_bank.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -370,7 +371,7 @@ void main() {
           .byId[id.startsWith('20') ? 'official-$id' : 'official-2026-$id']!;
       expect(q.data['answerLabelsOnly'], isTrue);
       await tester.pumpWidget(const MaterialApp(home: Scaffold()));
-      for (final media in q.data['media']) {
+      for (final media in q.authored['media']) {
         final path = media['path'];
         await tester.runAsync(
           () => precacheImage(

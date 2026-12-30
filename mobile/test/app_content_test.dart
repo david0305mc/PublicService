@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/study.dart';
 
 import 'study_test.dart' show MemoryStorage;
+import 'unsplit_bank.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -103,7 +104,7 @@ void main() {
     final q = bank.byId['realtor-37-stage1-79']!;
     expect(q.options.length, 5);
     expect(q.key, [4]);
-    expect(q.data['verification']['expertReviewed'], false);
+    expect(q.authored['verification']['expertReviewed'], false);
     expect(q.data['solutionHtml'], contains('전문 감수 전'));
     await c.openPaper(civil);
     await c.answer(civil.first, civil.first.key.first, 'sure');
@@ -180,7 +181,7 @@ void main() {
     expect(tax.questions.any((q) => q.data['number'] == 24), false);
     final table = bank.byId['realtor-37-stage2-session2-38']!;
     expect(
-      (table.data['content']['prompt'] as List)
+      (table.authored['content']['prompt'] as List)
           .expand((p) => p as List)
           .any((t) => t['type'] == 'table'),
       true,
