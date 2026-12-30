@@ -192,3 +192,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-forest.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 19번 순환택벌 모식도 다섯 열의 1~30년 수령과 5년 간격을 대조했다. [미시간대 열대우림](https://sites.lsa.umich.edu/globalchange/lectures/the-tropical-rainforest/)과 [오리건주립대 토양수분 설명](https://extension.oregonstate.edu/catalog/em-9544-soil-plant-water-relationships) 참조.
 - 앱 mobile-768c33cc6bb233c21b4e, 기존 11,248문항 원장 유지, 총 11,268문항. 9급 누적 6,369개. Python 23개, Node 44개, Flutter 42개(360픽셀 표 표시 포함), 이미지 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,191개 번호에 무효 문항 포함. 다음은 2025 지방직 조림 B책형 1번.
+
+### 2025년 지방직 조림 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-forest.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [산림청 고시 제2023-60호](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000227096) 제3조제3호의 불량림 수종갱신과 유실수 갱신을 구별했다. 12번 저장법·19번 영급은 출제 당시 정답에 맞춘 설명이며 최신 권장조건이나 통계로 일반화하지 않는다.
+- 앱 mobile-f7e771aaaaafe247e6e9, 기존 11,268문항 원장 유지, 총 11,288문항. 9급 누적 6,389개. Python 23개, Node 53개, Flutter 전체 464개, 이미지 및 웹 고정 4,291개 검사 통과. 식용작물·재배학개론·임업경영·조림 양 시행처 합산 160개 고유 ID, 자체 해설 160개, 선지 해설 640개와 정답 일치 확인.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,171개 번호에 무효 문항 포함. 다음은 2025 국가직 조경학 나책형 1번(전돌포장) → 조경계획및설계. 후자는 2026년 19번 전용 특수문자 처리를 연도로 제한해야 한다. 국가직 700개, 지방직 420개, 지역인재 60개 번호가 2025년에 남았다.
