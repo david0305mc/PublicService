@@ -1115,7 +1115,12 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     for q, s in zip(included, r['solutions']):
         assert q['number'] == s['number']
         n = q['number']
-        if r['subjectId'] == 'landscapeplan' and n == 19:
+        if (r['subjectId'], r['year'], n) == ('landscapeplan', 2025, 20):
+            citation = q['promptBlocks'][1][1]
+            title = '\U000f0854대동사강\U000f0855'
+            assert citation['sourceXml'].count(title) == 1
+            citation['sourceXml'] = citation['sourceXml'].replace(title, '『대동사강』')
+        if (r['subjectId'], r['year'], n) == ('landscapeplan', 2026, 19):
             first = q['promptBlocks'][0]
             assert (ord(first[3]['text']), ord(first[5]['text'])) == (0xf0854, 0xf0855)
             first[3]['text'], first[5]['text'] = '『', '』'

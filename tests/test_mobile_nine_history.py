@@ -21,6 +21,13 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertEqual(len(row['choiceNotes']), 4)
             self.assertFalse(row['verification']['expertReviewed'])
 
+    def test_landscape_plan_units_and_citation(self):
+        rows = read('mobile/content/nine-history/national-2025-landscapeplan.json')['questions']
+        units = rows[18]['content']['prompt'][1]
+        self.assertEqual([t['text'] for t in units if t.get('sup')], ['2'] * 3)
+        self.assertIn('『대동사강』', rows[19]['content']['prompt'][1][1]['text'])
+        self.assertEqual([q['answer'] + 1 for q in rows[-2:]], [1, 2])
+
     def test_local_machine(self):
         rows = read('mobile/content/nine-history/local-2025-machine.json')['questions']
         self.assertEqual([q['number'] for q in rows], list(range(1, 21)))
