@@ -168,3 +168,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-crop.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 10번 Aa 자식·여교배의 동형접합 비율이 모두 절반임을 확인했다. 19번 [미네소타대 토양수분 자료](https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling) 참조.
 - 앱 mobile-84c5962fd0188e35f351, 기존 11,168문항 원장 유지, 총 11,188문항. 9급 누적 6,289개. Python 20개, Node 44개, Flutter 9급 41개와 이미지·웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,271개 번호에 무효 문항 포함. 다음은 2025 지방직 재배학개론 B책형 1번.
+
+### 2025년 지방직 재배학개론 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-crop.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 11번 원본 표 여덟 줄의 교배 순서와 앱 본문 줄바꿈을 확인했다. 15번 [꽃등에 자료](https://entomology.ces.ncsu.edu/biological-control-information-center/beneficial-predators/hover-fly/)와 17번 [UPOV 품종 심사 기준](https://www.upov.int/en/find-and-explore/information-and-guidance/examination-guidance) 참조.
+- 앱 mobile-3f2c6191ec4345ede608, 기존 11,188문항 원장 유지, 총 11,208문항. 9급 누적 6,309개. Python 20개, Node 44개, Flutter 9급 41개와 이미지·웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,251개 번호에 무효 문항 포함. 다음은 2025 국가직 임업경영 나책형 1번. 13번 표 안 지수 기호 및 20번 지수와 괄호 대조 필요.
