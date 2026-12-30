@@ -42,7 +42,7 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(record[field], guide[field])
             self.assertFalse(record['expertReviewed'])
             self.assertFalse(record['currentStandardReviewed'])
-            option_count = 5 if guide["agency"] == "국사편찬위원회" else 4
+            option_count = 5 if guide["subject"] == "한국사 심화" else 4
             answers = record['answers']
             numbers = [i['number'] for i in guide['items'] + guide['pending']]
             if 'shared' in guide:
@@ -83,17 +83,23 @@ class GuideTests(unittest.TestCase):
                 continue
             record = self.records[key]
             src, = record['originals']
-            paper_id = key.removeprefix('hann')
-            meta = read(CONTENT / 'reviews' / f'hann-advanced-{paper_id}-source.json')
+            basic = key.startswith('hannbasic')
+            paper_id = key.removeprefix('hannbasic' if basic else 'hann')
+            level = 'basic' if basic else 'advanced'
+            meta = read(CONTENT / 'reviews' / f'hann-{level}-{paper_id}-source.json')
+            self.assertEqual(meta['level'], '기본' if basic else '심화')
+            self.assertEqual(guide['subject'], '한국사 ' + meta['level'])
+            self.assertEqual(meta['id'], f'hann-{level}-{paper_id}')
             self.assertTrue(meta['finalAnswerConfirmed'])
             self.assertEqual(guide['links'][0]['url'], meta['sourceUrl'])
             if meta.get('answerLookup'):
-                self.assertIsNone(meta['finalAnswerNotice'])
+                self.assertEqual(meta['lookupPairs'], [f'{a}{p}' for _, a, p in meta['rows']])
+            if not meta['finalAnswerNotice']:
+                self.assertTrue(meta['answerLookup'])
                 self.assertIsNone(meta['answerPublished'])
                 self.assertEqual(guide['links'][1]['url'], meta['answerLookup'])
                 self.assertLessEqual(meta['examDate'], meta['lookupDate'])
                 self.assertEqual(guide['answerPublished'], f"일자 미확인 ({meta['lookupDate']} 공식 정답 대조)")
-                self.assertEqual(meta['lookupPairs'], [f'{a}{p}' for _, a, p in meta['rows']])
             else:
                 self.assertEqual(guide['links'][1]['url'], meta['finalAnswerNotice'])
                 self.assertEqual(guide['answerPublished'], meta['answerPublished'])

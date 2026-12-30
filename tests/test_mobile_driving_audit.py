@@ -36,6 +36,19 @@ class DrivingTests(unittest.TestCase):
                 for n, _ in by_page[i]:
                     self.assertTrue(any(line.startswith(f'{n}.') for line in lines), n)
 
+    def test_published_text_and_order(self):
+        from scripts.mobile_driving_text import DIRECTORY, load_source, verify
+        source = load_source()
+        documents = [json.loads(p.read_text()) for p in DIRECTORY.glob('*.json')]
+        seen = verify(source, documents)
+        self.assertEqual(len(source), 700)
+        self.assertEqual({n for n in seen if n <= 37}, set(range(1, 38)) - {8, 15, 18, 29})
+        self.assertTrue(seen.isdisjoint(range(681, 1001)))
+        item = documents[0]['items'][0]
+        item['options'].reverse()
+        with self.assertRaises(ValueError):
+            verify(source, documents)
+
     def test_reject_malformed(self):
         example = '1. 예시\n① 가 ② 나 ③ 다 ④ 라\n■ 정답：3\n'
         for old, new in [('①', '②'), ('3', '5'), ('3', '2, 3'),
