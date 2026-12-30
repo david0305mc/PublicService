@@ -36,7 +36,7 @@ class GuideTests(unittest.TestCase):
             self.assertTrue(guide['examDate'].startswith('2026-'))
             driving = guide['agency'] == '한국도로교통공단'
             if driving:
-                self.assertIn(key, {'drivingboth', 'drivingsigns'})
+                self.assertIn(key, {'drivingboth', 'drivingsigns', 'drivingphotos'})
                 self.assertLessEqual(guide['answerPublished'], guide['examDate'])
             elif not guide['answerPublished'].startswith('일자 미확인'):
                 self.assertLessEqual(guide['examDate'], guide['answerPublished'])
@@ -46,7 +46,7 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(record[field], guide[field])
             self.assertFalse(record['expertReviewed'])
             self.assertFalse(record['currentStandardReviewed'])
-            option_count = 5 if guide["subject"] == "한국사 심화" else 4
+            option_count = 5 if guide["subject"] == "한국사 심화" or key == "drivingphotos" else 4
             answers = record['answers']
             numbers = [i['number'] for i in guide['items'] + guide['pending']]
             if 'shared' in guide:
@@ -74,7 +74,7 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(set(item), {'number', 'topic', 'answer', 'summary', 'notes', 'sources'})
                 choices = item['answer']
                 if driving and isinstance(choices, str):
-                    self.assertRegex(choices, r'^[1-4]·[1-4]$')
+                    self.assertRegex(choices, r'^[1-5]·[1-5]$')
                     choices = list(map(int, choices.split('·')))
                 if isinstance(choices, list):
                     self.assertGreater(len(choices), 1)
@@ -112,7 +112,10 @@ class GuideTests(unittest.TestCase):
     def test_driving_media_keys(self):
         from mobile_driving_audit import build, PDF
         source = build()
-        for name, start, end, mode in [('drivingsigns', 866, 965, 'mixed')]:
+        for name, start, end, mode in [
+            ('drivingphotos', 681, 780, 'both'),
+            ('drivingsigns', 866, 965, 'mixed'),
+        ]:
             guide, record = self.guides[name], self.records[name]
             self.assertEqual(guide['examDate'], source['effectiveDate'])
             self.assertEqual(guide['answerPublished'], source['published'])
