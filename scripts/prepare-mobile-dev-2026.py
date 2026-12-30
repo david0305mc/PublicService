@@ -765,6 +765,17 @@ def table(xml, accounting=False, algorithms=False):
 def chemical_box(xml):
     # One-cell source boxes also contain styled formula fragments and inline equations.
     root = ET.fromstring(xml)
+    if '총 내부에너지 변화' in xml:
+        rows = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
+                for tr in root.findall('./{*}tr')]
+        assert len(rows) == 6 and all(len(row) == 4 for row in rows)
+        assert [rows[2][1], rows[4][2], rows[5][3]] == ['(가)', '(나)', '(다)']
+        for row in rows:
+            for i, cell in enumerate(row):
+                row[i] = re.sub(r'^(∆Ut|Q|W)([1-4]→[1-4]|cycle)$',
+                                lambda m: m[1].replace('∆Ut', '∆Uᵗ') + '₍' +
+                                m[2].translate(str.maketrans('1234', '₁₂₃₄')) + '₎', cell)
+        return dict(type='table', caption='공정별 에너지 변화', rows=rows)
     assert len(root.findall('.//{*}tc')) == 1
     lines = []
     for paragraph in root.findall('.//{*}p'):
@@ -774,7 +785,9 @@ def chemical_box(xml):
             if tag == 't':
                 parts.append(inline_text(node))
             elif tag == 'script':
-                if node.text.startswith('DELTA H'):
+                if node.text == 'REL EXARROW':
+                    parts.append(' ⇌ ')
+                elif node.text.startswith('DELTA H'):
                     parts.append('  ΔH°₂₉₈')
                 else:
                     value = math_label(convert(node.text)).replace('->', '→')
@@ -784,7 +797,7 @@ def chemical_box(xml):
             line = line.replace('_('+digit+')', digit)
         line = re.sub(r'(?<=[CHOe])([0-9]+)', lambda m: m[1].translate(str.maketrans(
             '0123456789', '₀₁₂₃₄₅₆₇₈₉')), line)
-        lines.append(line)
+        lines.append(line.replace('As4', 'As₄'))
     return dict(type='text', text='\n'.join(lines))
 
 
@@ -1102,6 +1115,15 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if chemistry and ' over ' not in script:
                     line.append(dict(type='text', text=chemistry_text(script), sourceScript=script))
                     continue
+                if chemical and script in ('dP/dx', 'du/dx', '{UNDER{``dP/dx``}', '{UNDER{``du/dx``}'):
+                    value = 'dP/dx' if 'dP/dx' in script else 'du/dx'
+                    line.append(dict(type='text', text=value, sourceScript=script,
+                                     underline='UNDER' in script))
+                    continue
+                if chemical and script == 'eta  _{M} != 1':
+                    line.extend([dict(type='text', text='η', sourceScript=script),
+                                 dict(type='text', text='M', sub=True), dict(type='text', text=' ≠ 1')])
+                    continue
                 if chemical and script.startswith('{bar{M'):
                     assert script in ('{bar{M  _{n}}}', '{bar{M  _{w}}}')
                     line.append(dict(type='text', text='M̄', sourceScript=script))
@@ -1288,6 +1310,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths = {a['sourceMember']: a['path'] for a in figures}
     paths['database_2025'] = folder == 'images/national/2025/database/'
     paths['alt'] = {
+        'images/national/2025/chemicalengineering/': '전달함수 G₁~G₅로 구성된 음의 피드백 블록선도',
         'images/national/2025/database/': '직원과 과제의 할당 관계',
         'images/national/2026/database/': '3단계 스키마와 사상 관계',
         'images/national/2026/network/': 'ESP 터널 모드의 헤더와 보호 범위 (가)~(다)',

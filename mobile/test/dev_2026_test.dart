@@ -182,6 +182,21 @@ void main() {
     expect(restored.myPapers.map((p) => p.subject), contains('accountingprinciples'));
     expect(restored.myPapers.every((p) => p.source == 'national'), isTrue);
   });
+  testWidgets('2025 chemical cycle at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final q = bank.byId['official-2025-national-chemicalengineering-16']!;
+    expect(q.body, contains('공정별 에너지 변화'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('2025 design tolerances and exponents at phone width', (
     tester,
   ) async {
@@ -281,6 +296,7 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-chemicalengineering-14', 1),
     ('national-design-11', 1),
     ('national-design-16', 1),
   ]) {

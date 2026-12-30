@@ -255,6 +255,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('≥40', rows[19]['prompt'])
         self.assertIn('GEQ', str(rows[19]['content']['prompt']))
 
+    def test_chemical_engineering_cycle_and_feedback(self):
+        rows = read('mobile/content/nine-history/national-2025-chemicalengineering.json')['questions']
+        self.assertIn('1+G_(1)G_(2)G_(3)G_(4)G_(5)', rows[13]['options'][2])
+        self.assertIn('As₄O₆', rows[14]['prompt'])
+        self.assertIn('⇌', rows[14]['prompt'])
+        table, = [t for line in rows[15]['content']['prompt'] for t in line if t['type'] == 'table']
+        cells = table['rows']
+        self.assertEqual([cells[2][1], cells[4][2], cells[5][3]], ['(가)', '(나)', '(다)'])
+        self.assertIn('∆Uᵗ', cells[5][1])
+        self.assertTrue(any(t.get('sup') for line in rows[18]['content']['options'][1] for t in line))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

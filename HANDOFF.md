@@ -408,3 +408,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-design.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [기어 종류](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)와 베어링 수명지수, 공차표의 JS7·h6 최대 틈새 0.034 mm, 맞대기 용접 단면계수 tl²/6 및 마찰차 토크 1,000 N·mm를 대조했다. 수식 원문을 보존하고 GEQ를 ≥로 표시한다. 그림 2장 검토.
 - 앱 mobile-1d865d698a9822b86d5d, 기존 11,968문항 원장 유지, 총 11,988문항. 9급 누적 7,089개. Python 50개, Node 44개, Flutter 52개, 이미지 3,646개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,471개 번호에 무효 문항 포함. 다음은 2025 국가직 화학공학일반 1번 기체 용해도.
+
+### 2025년 국가직 화학공학일반 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2025-chemicalengineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [미시간대 반응기 자료](https://public.websites.umich.edu/~elements/6e/powerpoints/2013lectures/Lec5_PDF.pdf)와 [MIT 피드백 강의](https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/lecture11.pdf)를 참고했다. CSTR 180 L, 14번 음의 귀환 경로, 15번 평형식, 16번 표의 −2,500·−2,000·−1,500 J와 19번 지수 −10을 대조했다.
+- 앱 mobile-53ed2997187ba8ebdfdb, 기존 11,988문항 원장 유지, 총 12,008문항. 9급 누적 7,109개. Python 44개, Node 44개, Flutter 54개, 이미지 3,647개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,451개 번호에 무효 문항 포함. 다음은 2025 국가직 무선공학개론 1번 안테나 이득.
