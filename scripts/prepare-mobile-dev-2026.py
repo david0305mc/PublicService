@@ -1016,7 +1016,7 @@ def native_graphs(r, folder, members):
                        lossless=True, resized=False)
 
 
-def hwpx_paper(r, name, *, extract_root=ROOT):
+def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     folder = "images/{examType}/{year}/{subjectId}/".format(**r)
     draft = extract_hwpx(extract_root/r['sourceFile'], extract_root)
     verified(r['stagingFile'], r['stagingSha256'])
@@ -1046,8 +1046,12 @@ def hwpx_paper(r, name, *, extract_root=ROOT):
             assert crop.size == optimized.size and crop.convert('RGB').tobytes() == optimized.convert('RGB').tobytes()
         path = folder+a['sha256']+'.webp'
         dest = ROOT/'mobile/content'/path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
+        if check_images or dest.exists():
+            if dest.read_bytes() != data:
+                raise ValueError('원본 그림 불일치 '+path)
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
         figures.append(dict(path=path, sourceFile=r['sourceFile'], sourceSha256=r['sourceSha256'],
                             reviewedAt=r['checkedAt'], sourceCropPixels=a['cropPixels'],
                             **{k: a[k] for k in ('sha256','bytes','width','height','sourceMember',
@@ -1068,6 +1072,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT):
         'images/national/2026/security/': '블록 암호 복호화 원본 그림',
         'images/national/2025/computer/': '소켓 호출 순서',
         'images/local/2025/computer/': '중위 순회 이진 트리',
+        'images/local/2025/food/': '벼의 뿌리와 종자 위치를 나타낸 그림 (가)~(다)',
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []

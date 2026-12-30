@@ -28,6 +28,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('지름의 1/10,000이', rows[14]['options'][2])
         self.assertIn(rows[14]['options'][2], rows[14]['text'])
 
+    def test_food(self):
+        for exam, key in [('national', '41332432411422243342'), ('local', '12441322333134131144')]:
+            rows = read(f'mobile/content/nine-history/{exam}-2025-food.json')['questions']
+            self.assertEqual(''.join(str(q['answer']+1) for q in rows), key)
+        image, = rows[7]['media']
+        self.assertEqual(image['target'], 'prompt')
+        self.assertEqual(image['path'], rows[7]['content']['prompt'][1][1]['path'])
+        self.assertIn('γ선', rows[18]['options'][2])
+        self.assertIn(rows[18]['options'][2], rows[18]['text'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

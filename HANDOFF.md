@@ -156,3 +156,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-food.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 4번의 수술 6개와 꽃밥당 화분낭 4개는 [UC Davis 벼꽃 해부 자료](https://labs.plb.ucdavis.edu/rost/Rice/Reproduction/flower/flower.html) 참조.
 - 앱 mobile-ef8dc87b6998ec2ae265, 기존 11,128문항 원장 유지, 총 11,148문항. 9급 누적 6,249개. Python 19개, Node 53개, Flutter 462개 통과. 이미지 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,311개 번호에 무효 문항 포함. 다음은 지방직 2025 식용작물 B책형 1번부터, 8번 뿌리 그림 포함.
+
+### 2025년 지방직 식용작물 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-food.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 8번 벼 뿌리 TIFF와 무손실 WebP의 잘라낸 영역 픽셀 및 지시선을 확인했다. 19번 수식 gamma를 γ로 표시한다. 2번 [농촌진흥청 병해 정보](https://ncpms.rda.go.kr/npms/SicknsInfoDtlR.np?sicknsListNo=D00000740), 18번 [미네소타대 콩 생육 단계](https://extension.umn.edu/agriculture/crop-production/soybean/soybean-growth-stages) 참조.
+- 앱 mobile-54da77e591fc71172d56, 기존 11,148문항 원장 유지, 총 11,168문항. 9급 누적 6,269개. Python 20개, Node 53개, Flutter 463개 통과. 360픽셀 화면 그림 표시, 이미지와 웹 고정 4,291개 검사 및 깨끗한 임시 체크아웃 앱 생성·대조 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,291개 번호에 무효 문항 포함. 다음은 국가직 2025 재배학개론 나책형 1번.

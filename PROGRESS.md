@@ -3057,3 +3057,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 기계일반](mobile/content/reviews/nine-local-2025-machine.json) 2025년 B책형도 20문항과 선지별 설명 80개를 추가했다. 15번 ③의 표 가로선을 분수선으로 확인해 1/10,000으로 표시한다. 9급 5개년 대조 대상 8,920개 번호 중 3,589개를 수록했다.
 
 [국가직 식용작물](mobile/content/reviews/nine-national-2025-food.json) 2025년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,609개 수록.
+
+[지방직 식용작물](mobile/content/reviews/nine-local-2025-food.json) 2025년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 3,629개 수록.

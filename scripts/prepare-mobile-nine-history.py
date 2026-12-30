@@ -19,7 +19,7 @@ def require(valid, label):
         raise ValueError(label)
 
 
-def build(r):
+def build(r, *, check=True):
     exam, year, subject = r['examType'], r['year'], r['subjectId']
     require(exam in ('national', 'local') and 2022 <= year <= 2025, '시행처·연도')
     require(r['examId'] == f'{exam}-9-{year}', '시험 ID')
@@ -52,7 +52,13 @@ def build(r):
     for s in r['solutions']:
         require(s['unit'].strip() and s['summary'].strip() and len(s['choiceNotes']) == 4
                 and all(v.strip() for v in s['choiceNotes']), '해설')
-    require(not read(r['stagingFile'])['imageCandidates'], '그림 대조 필요')
+    placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
+                  for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
+    expected = {
+        ('local', 2025, 'food'): [
+            ('BinData/image2.tif', 'bb50061d17a9aa1981ea1c5c54555da04279f65ad079d4dc501667be8fc8df82', 8, 'prompt')],
+    }.get((exam, year, subject), [])
+    require(placements == expected, '그림 대조 필요')
     # Re-extract under an isolated root, never rewrite the shared staging area.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         path = Path(tmp)/source['path']
@@ -60,16 +66,23 @@ def build(r):
         shutil.copyfile(raw, path)
         rows, images = dev['hwpx_paper'](
             dict(r, solutions=[dict(s, formula='') for s in r['solutions']]),
-            '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp))
-    require(not images and len(rows) == 20, '내용 확인 필요')
+            '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp), check_images=check)
+    require(len(images) == len(expected) and len(rows) == 20, '내용 확인 필요')
+    require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==
+            [(n, target, a['path']) for (_, _, n, target), a in zip(expected, images)], '그림 위치')
     for q in rows:
+        option = q['content']['options'][2]
         # The HWPX uses a horizontal cell border as the fraction bar.
         if (exam, year, subject, q['number']) == ('local', 2025, 'machine', 15):
-            option = q['content']['options'][2]
             fraction, = [t for line in option for t in line if t['type'] == 'table']
             require(fraction['rows'] == [['1'], ['10,000']], '15번 분수')
             fraction.clear()
             fraction.update(type='text', text='1/10,000')
+        # HWPX equation script gamma followed by a spacing mark means γ.
+        if (exam, year, subject, q['number']) == ('local', 2025, 'food', 19):
+            gamma, = [t for line in option for t in line if t.get('text') == 'gamma']
+            gamma['text'] = 'γ'
+        if q['options'][2] != dev['plain'](option):
             q['options'][2] = dev['plain'](option)
             q['text'] = q['prompt'] + '\n' + '\n'.join(
                 m + o for m, o in zip('①②③④', q['options']))
@@ -78,7 +91,7 @@ def build(r):
         q['verification']['sourceFormat'] = r['format']
         q['answerPage'] = r['answerPage']
         q['licenseUrl'] = r['catalogUrl']
-    return rows
+    return rows, images
 
 
 def write(path, data, check):
@@ -94,9 +107,18 @@ def main(check):
     catalog = read('mobile/content/catalog.json')
     units = catalog['curriculum']['units']
     known = {(u['subjectId'], u['label']) for u in units}
+    assets = read('mobile/content/assets.json')
+    existing = {a['path']: a for a in assets['images']}
     files = set()
     for review in sorted((ROOT/'mobile/content/reviews').glob('nine-*.json')):
-        rows = build(read(review))
+        rows, images = build(read(review), check=check)
+        for image in images:
+            path = image['path']
+            if path in existing:
+                require(existing[path] == image, '그림 원장 불일치')
+            else:
+                assets['images'].append(image)
+                existing[path] = image
         output = DEST/review.name[5:]
         require(output.name == '{examType}-{year}-{subjectId}.json'.format(**rows[0]), '파일명')
         files.add(output)
@@ -108,6 +130,7 @@ def main(check):
                 known.add(pair)
         write(output, dict(schemaVersion=1, questions=rows), check)
     require(files == set(DEST.glob('*.json')), '검토 원장 없는 과거 시험지')
+    write(ROOT/'mobile/content/assets.json', assets, check)
     write(ROOT/'mobile/content/catalog.json', catalog, check)
 
 

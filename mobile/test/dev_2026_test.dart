@@ -191,6 +191,35 @@ void main() {
       }
     },
   );
+  testWidgets('2025 local rice roots at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final q = bank.byId['official-2025-local-food-08']!;
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    for (final media in q.authored['media']) {
+      final path = media['path'];
+      await tester.runAsync(
+        () => precacheImage(
+          AssetImage('assets/bank/$path'),
+          tester.element(find.byType(Scaffold)),
+        ),
+      );
+    }
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsOneWidget);
+    final bounds = tester.getRect(find.byType(Image));
+    expect(bounds.width, lessThanOrEqualTo(360));
+    expect(bounds.height, greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('2025 local bearing fraction at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
