@@ -390,6 +390,13 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('cot', rows[18]['options'][3])
         self.assertIn('mm', rows[12]['prompt'])
 
+    def test_local_machines_delta(self):
+        rows = read('mobile/content/nine-history/local-2025-machines.json')['questions']
+        self.assertIn('Δ-Δ', rows[2]['prompt'])
+        self.assertNotIn('TRIANGLE', rows[2]['prompt'])
+        self.assertEqual([q['number'] for q in rows if q['media']], [10])
+        self.assertIn('√', rows[11]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

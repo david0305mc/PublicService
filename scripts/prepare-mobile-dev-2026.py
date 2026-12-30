@@ -1277,6 +1277,9 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     continue
                 # Separate the rate constant and time in the first-order decay exponent.
                 display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                if script == 'TRIANGLE-TRIANGLE':
+                    line.append(dict(type='text', text='Δ-Δ', sourceScript=script))
+                    continue
                 if script == 'rmmm':
                     line.append(dict(type='text', text='mm', sourceScript=script))
                     continue
@@ -1582,6 +1585,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if local_industrial:
             paths['alt'] = {11: '폴리프로필렌의 두 입체 구조', 19: '바이오에탄올 공정의 네 단계',
                             20: 'E2 반응의 반응물과 시약'}.get(n)
+        if folder == 'images/local/2025/machines/':
+            paths['alt'] = '주권선과 보조권선이 있는 단상 유도전동기 회로'
         if folder == 'images/local/2025/design/':
             paths['alt'] = {9: '편심하중을 받는 네 리벳의 배치', 12: '입력축과 출력축 사이의 기어 배열'}.get(n)
         if folder == 'images/local/2025/structure/':

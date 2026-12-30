@@ -492,3 +492,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2025-design.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [SKF 수명식](https://cdn.skfmediahub.skf.com/api/public/0901d1968020b9ca/pdf_preview_medium/0901d1968020b9ca_pdf_preview_medium.pdf#page=153), [사각나사 자립 조건](https://mechanicsmap.psu.edu/websites/7_friction/7-4_screws/screws.html)과 리벳·복합 기어 그림 2장, 수식 53개, 15번 베어링 계수표의 두 하중 구간을 대조했다. 19번 cot 변환에 따른 수식과 문서 형식 검사 11개를 Python 합계에 포함했다.
 - 앱 mobile-262efa934b31f8c6b0dd, 기존 12,248문항 원장 유지, 총 12,268문항. 9급 누적 7,369개. Python 68개, Node 44개, Flutter 127개, 이미지 3,753개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,191개 번호에 무효 문항 포함. 다음은 2025 지방직 전기기기 1번 직류기 정류.
+
+### 2025년 지방직 전기기기 B책형
+
+- [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-machines.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [직류기 권선](https://web.eecs.utk.edu/~tolbert/teaching/ece321/handouts/armature.pdf#page=2), [기동 콘덴서](https://www.aces.edu/blog/topics/farming/start-and-run-capacitors-for-electric-motors/), [유도발전기 슬립](https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2023/11/ECEN667_Fall2023_Lect18.pdf)을 대조했다. 3번 Δ-Δ 결선과 회로도 1장, 12번 합성 역률 및 20번 내분권 복권발전기 유기기전력 256 V를 검산했다.
+- 앱 mobile-8ada4c3fa0c9ae5ebf57, 기존 12,268문항 원장 유지, 총 12,288문항. 9급 누적 7,389개. Python 58개, Node 44개, Flutter 128개, 이미지 3,754개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,171개 번호에 무효 문항 포함. 다음은 2025 지방직 전기이론 1번 고조파 실횻값.
