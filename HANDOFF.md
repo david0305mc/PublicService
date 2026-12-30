@@ -198,3 +198,9 @@
 - [2025-06-21 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4738)와 [2025-06-30 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4742) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2025-forest.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [산림청 고시 제2023-60호](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000227096) 제3조제3호의 불량림 수종갱신과 유실수 갱신을 구별했다. 12번 저장법·19번 영급은 출제 당시 정답에 맞춘 설명이며 최신 권장조건이나 통계로 일반화하지 않는다.
 - 앱 mobile-f7e771aaaaafe247e6e9, 기존 11,268문항 원장 유지, 총 11,288문항. 9급 누적 6,389개. Python 23개, Node 53개, Flutter 전체 464개, 이미지 및 웹 고정 4,291개 검사 통과. 식용작물·재배학개론·임업경영·조림 양 시행처 합산 160개 고유 ID, 자체 해설 160개, 선지 해설 640개와 정답 일치 확인.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,171개 번호에 무효 문항 포함. 다음은 2025 국가직 조경학 나책형 1번(전돌포장) → 조경계획및설계. 후자는 2026년 19번 전용 특수문자 처리를 연도로 제한해야 한다. 국가직 700개, 지방직 420개, 지역인재 60개 번호가 2025년에 남았다.
+
+### 2025년 국가직 조경학 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2025-landscape.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 8번 [도로비탈면 지침 표 3.1](https://www.codil.or.kr/filebank/files/202502/helpdesk/BBS_202502240932506240.pdf?atchFileId=FILE_000000000010744&fileSn=0), 10·11번 KDS 34 99 10 및 34 70 35, 12번 생물다양성법 제16조, 14번 지정 목록, 18번 [시행령 별표 2](https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=149008311&gubun=) 대조. 18번 원문 ‘보전’은 보존하고 해설에 공식 명칭 ‘보존’을 썼다.
+- 앱 mobile-519673cbb10565a5d092, 기존 11,288문항 원장 유지, 총 11,308문항. 9급 누적 6,409개. Python 23개, Node 44개, Flutter 42개, 이미지 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 5,151개 번호에 무효 문항 포함. 다음은 2025 국가직 조경계획및설계 나책형 1번. 19번 단위와 20번 서명 괄호를 확인한다.
