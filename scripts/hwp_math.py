@@ -6,7 +6,7 @@ the MathML tree; this is deliberately not a general HWP equation interpreter.
 import re
 
 SYMBOLS = dict(sum='∑', INF='∞', omega='ω', Th='Th', eq='eq', nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
-               beta='β', epsilon='ε', varepsilon='ε', phi='φ', LEQ='≤', alpha='α',
+               beta='β', epsilon='ε', varepsilon='ε', phi='φ', LEQ='≤', GEQ='≥', alpha='α',
                mu='μ', theta='θ', gamma='γ', lambda_='λ', SIMEQ='≃', APPROX='≈', TIMES='×', DELTA='Δ', delta='δ', upsilon='υ', xi='ξ', prime='′', SIM='∼', downarrow='↓', uparrow='↑')
 SYMBOLS['lambda'] = SYMBOLS.pop('lambda_')
 # The 2025 national source leaves this denominator group open. Its end-of-
@@ -71,7 +71,7 @@ def convert(script):
         elif t in ('}', 'over', '_', '^'):
             raise ValueError('Unexpected operator: ' + script)
         elif t in SYMBOLS:
-            value = ['mo' if t in ('LEQ','SIMEQ','SIM','APPROX','TIMES','downarrow','uparrow','prime') else 'mi', SYMBOLS[t]]
+            value = ['mo' if t in ('LEQ','GEQ','SIMEQ','SIM','APPROX','TIMES','downarrow','uparrow','prime') else 'mi', SYMBOLS[t]]
         elif re.fullmatch(r'\d+(?:\.\d+)?', t):
             value = ['mn', t]
         elif re.fullmatch('[A-Za-z]+', t):

@@ -402,3 +402,9 @@
 - [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2025-algorithms.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [Princeton 알고리즘 교재](https://algs4.cs.princeton.edu/43mst/)와 그래프를 대조하고 연속합 10, 허프만 높이 3, 이진 탐색 누계 5·9, 다섯 번째 간선 bf를 확인했다. 16번 중첩 표의 image4.tif를 별도 검증하여 삽입 전 힙을 복원하고 전체 그림 8장과 위치를 확인했다.
 - 앱 mobile-213624f5c142654c9003, 기존 11,948문항 원장 유지, 총 11,968문항. 9급 누적 7,069개. Python 42개, Node 44개, Flutter 49개, 이미지 3,644개 및 웹 고정 4,291개 검사 통과. 360 폭에서 힙 그림 5장 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,491개 번호에 무효 문항 포함. 다음은 2025 국가직 기계설계 1번 설계 고려 사항.
+
+### 2025년 국가직 기계설계 나책형
+
+- [2025-04-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4689)와 [2025-04-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4704) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2025-design.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. [기어 종류](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html)와 베어링 수명지수, 공차표의 JS7·h6 최대 틈새 0.034 mm, 맞대기 용접 단면계수 tl²/6 및 마찰차 토크 1,000 N·mm를 대조했다. 수식 원문을 보존하고 GEQ를 ≥로 표시한다. 그림 2장 검토.
+- 앱 mobile-1d865d698a9822b86d5d, 기존 11,968문항 원장 유지, 총 11,988문항. 9급 누적 7,089개. Python 50개, Node 44개, Flutter 52개, 이미지 3,646개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 4,471개 번호에 무효 문항 포함. 다음은 2025 국가직 화학공학일반 1번 기체 용해도.

@@ -182,6 +182,26 @@ void main() {
     expect(restored.myPapers.map((p) => p.subject), contains('accountingprinciples'));
     expect(restored.myPapers.every((p) => p.source == 'national'), isTrue);
   });
+  testWidgets('2025 design tolerances and exponents at phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final n in ['06', '07', '09', '12', '20']) {
+      final q = bank.byId['official-2025-national-design-$n']!;
+      if (n == '07') expect(q.body, contains('μm'));
+      if (n == '20') expect(q.body, contains('≥'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('2025 economics tables and equations at phone width', (
     tester,
   ) async {
@@ -261,6 +281,8 @@ void main() {
     ('national-construction-04', 4),
     ('national-database-14', 1),
     ('national-algorithms-16', 5),
+    ('national-design-11', 1),
+    ('national-design-16', 1),
   ]) {
     testWidgets('2025 $id images at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

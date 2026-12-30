@@ -246,6 +246,15 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertEqual(token['path'], media['path'])
         self.assertIn('1b9283c14ca6', q['media'][0]['path'])
 
+    def test_design_limits_and_tolerances(self):
+        rows = read('mobile/content/nine-history/national-2025-design.json')['questions']
+        table, = [t for line in rows[6]['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertIn('μm', table['caption'])
+        self.assertEqual(table['rows'][2], ['50 초과 80 이하', '13', '19', '30', '46'])
+        self.assertIn('tl^(2)', rows[10]['options'][1])
+        self.assertIn('≥40', rows[19]['prompt'])
+        self.assertIn('GEQ', str(rows[19]['content']['prompt']))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

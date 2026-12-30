@@ -601,6 +601,14 @@ def table(xml, accounting=False, algorithms=False):
         return dict(type='text', text='\n'.join(lines))
     if scripts == ['R', 'Q  _{1}', 'I  _{rm B it}', 'V  _{CC}']:
         return dict(type='text', text='ㄱ. 저항 R\nㄴ. Q₁의 이미터 면적\nㄷ. 바이어스 전류 I_B\nㄹ. 바이어스 전압 V_CC')
+    if len(scripts) == 1 and scripts[0].strip() == 'mu' and 'IT5' in xml:
+        cells = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
+                 for tr in root.findall('./{*}tr')]
+        assert cells[1][1:] == ['IT5', 'IT6', 'IT7', 'IT8']
+        assert len(cells) == 4 and all(len(row) == 6 for row in cells[2:])
+        return dict(type='table', caption='치수 구분(mm)과 공차 등급별 공차(μm)',
+                    rows=[['치수 구분', *cells[1][1:]],
+                          *[[' '.join(row[:2]), *row[2:]] for row in cells[2:]]])
     if algorithms and len(scripts) == 1:
         assert scripts[0].startswith('f(n)=7n')
         return dict(type='text', text=equation(scripts[0]))
@@ -1111,6 +1119,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     continue
                 # Separate the rate constant and time in the first-order decay exponent.
                 display = 'e ^{-k t}' if script.strip() == 'e  ^{-kt}' else script
+                display = display.replace('{tl ^{2}}', '{t l ^{2}}')
                 tree = convert(display.replace('_{out}', '_{o u t}').replace('_{in}', '_{i n}'))
                 line.append(dict(type='equation', sourceScript=t['sourceScript'], math=tree, label=math_label(tree)))
             elif t['type'] == 'equation':
@@ -1342,6 +1351,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             indent, obj = q['promptBlocks'].pop()
             assert not indent['text'].strip() and obj['objectType'] == 'tbl'
             entries = journal_options(obj['sourceXml'], n)
+        if folder == 'images/national/2025/design/':
+            paths['alt'] = {11: '맞대기 용접부의 치수와 굽힘 모멘트', 16: '원판 A와 마찰차 B의 접촉 위치'}.get(n)
         if folder == 'images/national/2025/algorithms/':
             paths['alt'] = {5: '정렬 과정', 15: '최소 신장 트리 문제의 그래프', 19: '깊이 우선 탐색 그래프'}.get(n)
         prompt = blocks(q['promptBlocks'], f'{n}.', dict(paths, alt=s.get('diagram', paths['alt'])),
