@@ -64,6 +64,21 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('national', 2024, 'electrical'): [
+            ('BinData/BIN0005.tif', 'cf8deea4838e86b0370279f2354a9a5dd48b2d38723a7b94368c2f1928aa7c70', 1, 'prompt'),
+            ('BinData/BIN0006.tif', 'c099297bf3913e150f16efb778bc7443d7cdc5d456cf16c2d0ba28a84d864376', 2, 'prompt'),
+            ('BinData/BIN0001.tif', '0bb866204f378f70fd6a3f0fe26b889162c163f5b7c169117b72ed3aca4331d7', 3, 'prompt'),
+            ('BinData/BIN0008.tif', '697707845cdeb005759a35a6976077dbf3fd01a2ebbf111adff9073a2c41a21e', 5, 'prompt'),
+            ('BinData/BIN0007.tif', 'b6864035cc8f9952018dcc48905d29780bc70b305c4be0194d8debe3ea591bf2', 7, 'prompt'),
+            ('BinData/BIN0002.tif', '353f1bb87f3126a452119ea92157b5534c3cca771fab070d663d682b70a4db7c', 8, 'prompt'),
+            ('BinData/BIN0003.tif', '083b37705c71ee59f9a930ad66e09a946baf6969a3735015ceef7bd309950b83', 10, 'prompt'),
+            ('BinData/BIN0009.tif', '8a441eaa10d172dc6fc3d0715ddc2f2b68fb44a031cc605c21971d6ed143445a', 13, 'prompt'),
+            ('BinData/BIN000A.tif', '17fac1c55c715abd85a0a1b087872373ee7c0322f8398166ab764102047d9c3b', 14, 'prompt'),
+            ('BinData/BIN000B.tif', 'ac99da7cf5fe8343e74f2f86eca4195bd27163dcdd9b2af5e3bf54296d863185', 15, 'prompt'),
+            ('BinData/BIN000C.tif', '45bf45148ee57417a9b09d6b0ac00e1e8f35d8f24992376c21d4615240f53063', 16, 'prompt'),
+            ('BinData/BIN0004.tif', '23bc94af48273655cf038e77cb94353ec0fdbc23d24e54b18e276dc4fb5e9e1d', 18, 'prompt'),
+            ('BinData/BIN000D.tif', 'bd1b4426ea1324a5e4e6c43e7e5a8aeea74ac8d9a0dc467b33c02344dcb9f7e5', 19, 'prompt'),
+            ('BinData/BIN000E.tif', '02e50a4d2ad7b94d8a8e928bb354051a7ce3628463913fd37cf98594d459b58f', 20, 'prompt')],
         ('national', 2024, 'machines'): [
             ('BinData/BIN0001.tif', '0cb1cec42e486b45bb6d51fa39cd75043b63736379f1aa47bd248751f1dcdfd0', 12, 'prompt'),
             ('BinData/BIN0002.tif', '6d992ad0d6f327459118979b49750c1990a2a32ff5b368271f9ffbfc38e69c89', 13, 'prompt')],

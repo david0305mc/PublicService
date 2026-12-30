@@ -3231,3 +3231,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 재난관리론](mobile/content/reviews/nine-national-2024-disaster.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,325개 수록.
 
 [국가직 전기기기](mobile/content/reviews/nine-national-2024-machines.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,345개 수록.
+
+[국가직 전기이론](mobile/content/reviews/nine-national-2024-electrical.json) 2024년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,365개 수록.

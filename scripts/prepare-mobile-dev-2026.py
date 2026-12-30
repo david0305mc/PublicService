@@ -1444,6 +1444,28 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                                 line.append(dict(type='text', text=part, sourceScript=script, sub=part in ('L','ab')))
                         continue
                     display = display.replace('th', 't h')
+                if image.get('electrical_2024'):
+                    code = ''.join(script.replace(chr(96), '').split())
+                    if 'dot' in code:
+                        value = {'{dot{V}}=100+j50': 'V̇ = 100 + j50', '{dot{I}}=4+j3': 'İ = 4 + j3'}[code]
+                        line.append(dict(type='text', text=value, sourceScript=script))
+                        continue
+                    if display in ('R_{1', 'R_{2'):
+                        display += '}'
+                    if 'int ' in display:
+                        pieces = re.split(r'- *int ', display.replace(chr(96), ' '))
+                        assert not pieces[0].strip() and len(pieces) in (2, 3)
+                        tree = ['mrow']
+                        for piece in pieces[1:]:
+                            lower, upper, integrand = re.fullmatch(
+                                r'_[{](INF|a) *[}] *[\^][{]([ab])[}] *(.+)', piece.strip()).groups()
+                            sign = ['msub', ['mo', '∫'], convert(lower)]
+                            tree.extend([['mo', '−'], ['msup', sign, convert(upper)],
+                                         convert(integrand.replace('dr}', 'd r}'))])
+                        line.append(dict(type='equation', sourceScript=script, math=tree, label=math_label(tree)))
+                        continue
+                    display = display.replace('te ^', 't e ^')
+                    display = display.replace('RLCs','R L C s').replace('LCs','L C s').replace('Ls','L s')
                 if image.get('electrical_2025'):
                     # The HWP choices for 6 omit a closing group in 5√3.
                     display = display.replace('5{sqrt3', '5 sqrt {3}').replace('ft', 'f t')
@@ -1749,6 +1771,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
+    paths['electrical_2024'] = folder == 'images/national/2024/electrical/'
     paths['electrical_2025'] = folder == 'images/national/2025/electrical/'
     paths['electronics_2025'] = folder == 'images/national/2025/electronics/'
     paths['machines_2025'] = folder == 'images/national/2025/machines/'
@@ -1896,6 +1919,23 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = '결정 단위세포의 A, B, X 배치'
         elif paths['chemistry_2025']:
             paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
+        if paths['electrical_2024']:
+            paths['alt'] = {
+                1: '36 V 전원과 병렬인 R 및 12 Ω. 왼쪽 전원으로 8 A가 흐르고 오른쪽 전원에서 10 Ω을 거쳐 왼쪽으로 13 A가 흐른다.',
+                2: '12 V 전원부터 위쪽에 12, 2, 3 Ω이 차례로 있고 각 저항 뒤에서 아래 공통선으로 6 Ω, 위쪽 방향 10 A 전류원, 부하가 연결된다.',
+                3: '6 H 코일의 위쪽과 4 H 코일의 아래쪽에 점 표시, 상호 인덕턴스 2 H. T형 회로는 왼쪽 La, 오른쪽 Lb, 가운데 세로 Lc.',
+                5: '아래쪽 N1 권선에 입력을 연결하고 N1과 위쪽 N2를 합친 양단에 부하를 연결한 단권변압기',
+                7: '입력에서 R을 지나 병렬인 L과 C 양단의 전압을 출력으로 측정한다.',
+                8: 'a와 c선에 각각 전력계 W1과 W2, b선에 전류계, a와 b 사이에 전압계를 연결한 전동기',
+                10: '전원과 5 Ω을 거쳐 10 Ω 가변저항의 접점으로 전류가 들어가며 저항의 양 끝은 모두 전원 음극에 연결된다.',
+                13: '4cos(2t) V 전원에 C와 직렬 RL 가지가 병렬로 연결되어 있고 R은 2 Ω, L은 1 H이다.',
+                14: '위쪽 저항은 왼쪽부터 10, 8, 10 Ω, 아래쪽은 12, 10 Ω이고 세로 가지는 왼쪽부터 40, 40, 20 Ω인 사다리 회로',
+                15: '스위치와 2 Ω 다음에 아래로 2 Ω, 오른쪽으로 1 Ω과 2 F 커패시터의 직렬 가지가 연결된다.',
+                16: '100 V 전원에 5 Ω과 브리지가 직렬이다. 왼쪽 위아래는 12, 6 Ω, 오른쪽 위아래는 24, 120 Ω이며 중간 연결은 36 Ω이다.',
+                18: '선간전압 Vbc는 크기 100√3 V, 각도 −90°이며 Y 부하의 각 상 임피던스는 크기 100 Ω, 각도 60°다.',
+                19: '20cos(1000t) V 전원과 10 Ω 직렬 저항 뒤에 9 mH 인덕터와 90 Ω이 병렬로 연결된다.',
+                20: '위쪽 방향 6u(t) A 전류원에 2 Ω, 2 H, 1/8 F가 병렬이며 커패시터 위쪽이 양극이다.',
+            }.get(n)
         if paths['electrical_2025']:
             paths['alt'] = {3: '전원과 두 병렬 저항', 4: '세 임피던스의 Y결선', 6: '직렬 저항과 코일',
                             7: '전류원과 중앙 전압원이 있는 회로', 8: '점 표시가 다른 코일의 두 직렬접속',

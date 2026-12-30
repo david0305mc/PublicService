@@ -678,3 +678,9 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-machines.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽을 대조하고 12·13번 회전자와 승압 회로 그림 2개 및 수식 8개를 확인했다.
 - 앱 mobile-00cd891d760238fa5c30, 기존 12,864문항 원장 유지, 총 12,884문항. 9급 누적 7,985개. Python 88개, Node 44개, Flutter 290개, 이미지 3,881개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,575개 번호에 무효 문항 포함. 다음은 2024 국가직 전기이론 가책형 1번부터, 이어 전자공학개론.
+
+### 2024년 국가직 전기이론 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2024-electrical.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 회로 그림 14개, 수식 83개 대조. 6번 페이저 점, 10번 아래첨자, 17번 적분 상하한, 20번 지수 항을 원문대로 표시했다. 16번 브리지의 등가저항과 20번 계단응답을 재계산했다.
+- 앱 mobile-ee33fcdf9d4460b5dd05, 기존 12,884문항 원장 유지, 총 12,904문항. 9급 누적 8,005개. Python 89개, Node 44개, Flutter 310개, 이미지 3,895개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,555개 번호에 무효 문항 포함. 다음은 2024 국가직 전자공학개론 가책형 1번부터, 이어 정보시스템보안.

@@ -645,6 +645,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('V_(i)=100', rows[12]['prompt'])
         self.assertIn('3+j4', rows[16]['prompt'])
 
+    def test_2024_electrical_phasors(self):
+        rows = read('mobile/content/nine-history/national-2024-electrical.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']],
+                         [1, 2, 3, 5, 7, 8, 10, 13, 14, 15, 16, 18, 19, 20])
+        self.assertIn('V̇', rows[5]['prompt'])
+        self.assertIn('R_(2)', rows[9]['prompt'])
+        self.assertEqual([o.count('∫') for o in rows[16]['options']], [1, 1, 1, 2])
+        self.assertIn('48te^(-2t)', rows[19]['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
