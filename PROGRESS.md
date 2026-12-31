@@ -3705,3 +3705,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 공업화학](mobile/content/reviews/nine-local-2021-industrialchemistry.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,699개 수록.
 
 [지방직 자료조직개론](mobile/content/reviews/nine-local-2021-libraryorganization.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,719개 수록.
+
+[지방직 정보봉사개론](mobile/content/reviews/nine-local-2021-libraryreference.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,739개 수록.
