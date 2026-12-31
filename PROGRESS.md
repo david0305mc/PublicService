@@ -3289,3 +3289,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 안전관리론](mobile/content/reviews/nine-local-2024-safety.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,821개 수록.
 
 [지방직 임업경영](mobile/content/reviews/nine-local-2024-management.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,841개 수록.
+
+[지방직 자료조직개론](mobile/content/reviews/nine-local-2024-libraryorganization.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,861개 수록.

@@ -887,6 +887,18 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[16]['options'][0], 'X=A-B(1+5p)')
         self.assertEqual(rows[15]['options'][rows[15]['answer']], f'{5 * (500 - 400) * 102 // (7 - 2):,}')
 
+    def test_2024_local_libraryorganization(self):
+        rows = read('mobile/content/nine-history/local-2024-libraryorganization.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 2, 2, 3, 4, 4, 2, 3, 3, 1, 2, 4, 1, 4, 2, 3, 2, 4, 3, 1])
+        self.assertTrue(all(ord(c) < 0xf0000 for q in rows for c in q['text']))
+        self.assertIn('388.15', rows[5]['prompt'])
+        self.assertIn('『영국문학전집』\n820', rows[7]['options'][2])
+        self.assertEqual(rows[9]['options'][0], '김16김')
+        tables = [t for q in rows for line in q['content']['prompt'] for t in line if t['type'] == 'table']
+        self.assertEqual([t['caption'] for t in tables], ['저자기호표', '본표제 전사', '저자와 저작', '서지 레코드'])
+        self.assertIn('The world in [d]anger', rows[14]['prompt'])
+        self.assertIn('▾aMacbeth', rows[16]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

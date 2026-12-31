@@ -918,6 +918,24 @@ void main() {
     });
   }
 
+  for (final number in ['01', '06', '07', '08', '09', '10', '15', '16', '17']) {
+    testWidgets('2024 local libraryorganization $number at phone width', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.byId['official-2024-local-libraryorganization-$number']!;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(0));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final number in ['06', '07', '19']) {
     testWidgets('2024 machine $number at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

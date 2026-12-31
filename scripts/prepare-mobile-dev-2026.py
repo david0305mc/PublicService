@@ -637,6 +637,17 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if rows[0] == ['자음기호', '모음기호']:
+        assert list(map(len, rows)) == [2, 2, 3]
+        return dict(type='table', caption='저자기호표',
+                    rows=[['자음기호', *['모음기호 · ' + v for v in rows[1]]], rows[2]])
+    header = [v.strip() for v in rows[0]]
+    if header in (['', '본표제', '전사'], ['저자', '저작']) or header[:1] == ['245']:
+        caption = {'': '본표제 전사', '저자': '저자와 저작', '245': '서지 레코드'}[rows[0][0]]
+        return dict(type='table', caption=caption, rows=rows)
+    if len(rows) > 1 and header and header[0].startswith(('380\t풍습', '523.3\tMoon')):
+        assert all(len(row) == 1 for row in rows)
+        return dict(type='text', text='\n'.join(row[0].replace('\t', '  ') for row in rows))
     if rows[0] == ['', '구분', 'NHI', 'NHS']:
         assert len(rows) == 5 and all(len(row) == 4 for row in rows)
         return dict(type='table', caption='사회보험방식과 국가보건서비스방식', rows=rows)
@@ -1780,7 +1791,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     if beam:
         expected = ['option-boundary-review-required:20']
     industrial_2024 = folder == 'images/national/2024/industrialchemistry/'
-    if industrial_2024:
+    library_table = folder == 'images/local/2024/libraryorganization/'
+    if industrial_2024 or library_table:
         expected = ['option-boundary-review-required:8']
     if folder == 'images/national/2024/counseling/':
         expected = ['option-boundary-review-required:6']
@@ -1955,6 +1967,27 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 assert first[0]['text'] == str(n) and first[1]['text'].startswith('.')
                 first[0]['text'] += '.'
                 first[1]['text'] = first[1]['text'][1:]
+        if library_table and n in (1, 4, 6, 7, 9, 10):
+            # HWP encodes the title brackets in the supplementary private-use area.
+            for group in [q['promptBlocks'], *[o['blocks'] for o in q['options']]]:
+                for line in group:
+                    for token in line:
+                        for key in ('text', 'sourceXml'):
+                            if key in token:
+                                token[key] = token[key].translate({0xf0854: '『', 0xf0855: '』'})
+        if library_table and n == 8:
+            # Each row of the source table pairs a title with its DDC notation.
+            assert not q['options']
+            indent, obj = q['promptBlocks'].pop()
+            assert not indent['text'].strip() and obj['objectType'] == 'tbl'
+            grid = [[''.join(c.itertext()) for c in tr.findall('./{*}tc')]
+                    for tr in ET.fromstring(obj['sourceXml']).findall('./{*}tr')]
+            assert grid[0] == ['', '서명', '분류기호 조합'] and len(grid) == 5
+            entries = []
+            for mark, (label, title, notation) in zip('①②③④', grid[1:]):
+                assert mark == label and ord(title[0]) == 0xf0854 and ord(title[-1]) == 0xf0855
+                entries.append([[dict(type='text', text='『'+title[1:-1]+'』')],
+                                [dict(type='text', text=notation)]])
         if journals and n in (1, 10):
             # The last table stores the choices, including a continuation row for entry ④.
             assert not q['options']
@@ -2127,7 +2160,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 ''.join(''.join(row).split()) for row in cells)
             prompt[1] = [dict(type='table', caption='복도의 유효너비', rows=cells)]
         printed = (queue and n == 9) or (beam and n == 20)
-        if journals and n in (1, 10):
+        if (journals and n in (1, 10)) or (library_table and n == 8):
             options = entries
         elif printed:
             # All four circled labels are already printed inside the TIFFs.
