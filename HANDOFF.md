@@ -2307,3 +2307,9 @@
 - [2020-06-13 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759)와 [2020-06-22 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2020-welfare.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-5a9a662ed76ed2a879e5, 기존 18,172문항 원장 유지, 총 18,192문항. 9급 누적 13,293개. Python 155개, Node 5개, Flutter 1101개(360 폭 포함), 이미지 4,614개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 761개 번호에 무효 문항 포함. 다음은 2020 국가직 회계학 가책형 1번.
+
+### 2020년 국가직 회계학 가책형
+
+- [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2020-accounting.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 계산 문항 전부 검산, 시험일 국가·지방 회계기준 조문 대조. K-IFRS 원문은 따로 열지 않음
+- 앱 mobile-f1ebec956c4b51521717, 기존 18,192문항 원장 유지, 총 18,212문항. 9급 누적 13,313개. Python 155개, Node 5개, Flutter 1102개(360 폭 포함), 이미지 4,614개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 741개 번호에 무효 문항 포함. 다음은 2020 국가직 회계원리 가책형 1번.
