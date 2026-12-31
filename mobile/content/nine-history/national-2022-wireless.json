@@ -1,0 +1,4126 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-national-wireless-01",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "오류제어 부호화",
+      "prompt": "디지털 정보의 송수신 중 발생할 수 있는 오류를 검출하거나 정정하기 위해 사용하는 기술은?",
+      "options": [
+        "변조",
+        "채널코딩",
+        "소스코딩",
+        "암호화"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "디지털 "
+            },
+            {
+              "type": "text",
+              "text": "정보의 송수신 중 발생할 수 있는 오류를 검출하거나 "
+            },
+            {
+              "type": "text",
+              "text": "정정하기 위해 사용하는 기술은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "변조"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "채널코딩"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "소스코딩"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "암호화"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "디지털 정보의 송수신 중 발생할 수 있는 오류를 검출하거나 정정하기 위해 사용하는 기술은?\n①변조\n②채널코딩\n③소스코딩\n④암호화",
+      "answer": 1,
+      "explanation": "채널코딩은 전송할 정보에 여분의 비트를 더해 수신측에서 오류를 검출하거나 정정하게 한다.",
+      "choiceNotes": [
+        "변조는 정보를 반송파에 실어 전송하기 알맞은 신호로 바꾸는 과정이다.",
+        "CRC나 길쌈 부호처럼 여분의 비트를 활용하는 기술이다.",
+        "소스코딩은 정보의 중복을 줄여 데이터의 양을 압축한다.",
+        "암호화는 허락받지 않은 사람이 내용을 읽지 못하게 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-02",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "레이더의 거리 측정",
+      "prompt": "레이더에서 펄스가 발사된 후 목표물에 반사되어 되돌아오기까지 총 2 [ms]의 시간이 소요되었을 때, 레이더에서 목표물까지의 거리[km]는? (단, 레이더 전파의 속도는 3 × 108 [m/s]이다)",
+      "options": [
+        "30",
+        "60",
+        "300",
+        "600"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "레이더에서 펄스가 발사된 후 목표물에 반사되어 되돌아오기까지 "
+            },
+            {
+              "type": "text",
+              "text": "총 2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[ms]"
+            },
+            {
+              "type": "text",
+              "text": "의 시간이 소요되었을 때, 레이더에서 목표물까지의 "
+            },
+            {
+              "type": "text",
+              "text": "거리"
+            },
+            {
+              "type": "text",
+              "text": "[km]"
+            },
+            {
+              "type": "text",
+              "text": "는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 레이더 전파의 속도는 "
+            },
+            {
+              "type": "text",
+              "text": "3 × 10",
+              "sourceScript": "3 TIMES 10 ^{8}"
+            },
+            {
+              "type": "text",
+              "text": "8",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[m/s]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "60"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "300"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "600"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "레이더에서 펄스가 발사된 후 목표물에 반사되어 되돌아오기까지 총 2 [ms]의 시간이 소요되었을 때, 레이더에서 목표물까지의 거리[km]는? (단, 레이더 전파의 속도는 3 × 108 [m/s]이다)\n①30\n②60\n③300\n④600",
+      "answer": 2,
+      "explanation": "전파가 왕복한 거리는 3 × 10⁸ × 2 × 10⁻³ = 6 × 10⁵ m = 600 km이다. 목표물까지는 그 절반인 300 km이다.",
+      "choiceNotes": [
+        "300 km를 다시 10으로 나눈 값으로 단위 환산이 맞지 않는다.",
+        "왕복거리 600 km의 자릿수를 하나 줄인 값이다.",
+        "왕복시간의 절반인 1 ms 동안 전파가 이동한 거리다.",
+        "편도로 나누지 않은 왕복거리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-03",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "FM의 대역폭",
+      "prompt": "대역폭이 15 [kHz]인 정보신호를 최대 주파수 편이(frequency deviation)가 75 [kHz]가 되도록 FM(frequency modulation) 변조했을 때, 변조된 신호의 대역폭[kHz]은? (단, 카슨(Carson)의 법칙을 적용한다)",
+      "options": [
+        "90",
+        "120",
+        "150",
+        "180"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "대역폭이 15"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kHz]"
+            },
+            {
+              "type": "text",
+              "text": "인 정보신호를 최대 주파수 편이("
+            },
+            {
+              "type": "text",
+              "text": "frequency "
+            },
+            {
+              "type": "text",
+              "text": "deviation)"
+            },
+            {
+              "type": "text",
+              "text": "가 75"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kHz]"
+            },
+            {
+              "type": "text",
+              "text": "가 되도록 "
+            },
+            {
+              "type": "text",
+              "text": "FM(frequency modulation) "
+            },
+            {
+              "type": "text",
+              "text": "변조했을 때, 변조된 신호의 대역폭"
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "kHz",
+              "sourceScript": "rm kHz"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 카슨("
+            },
+            {
+              "type": "text",
+              "text": "Carson)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "법칙을 적용한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "90"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "120"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "150"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "180"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "대역폭이 15 [kHz]인 정보신호를 최대 주파수 편이(frequency deviation)가 75 [kHz]가 되도록 FM(frequency modulation) 변조했을 때, 변조된 신호의 대역폭[kHz]은? (단, 카슨(Carson)의 법칙을 적용한다)\n①90\n②120\n③150\n④180",
+      "answer": 3,
+      "explanation": "카슨의 법칙에 따라 BW = 2(Δf + fm) = 2(75 + 15) = 180 kHz이다.",
+      "choiceNotes": [
+        "75 + 15만 계산하고 2를 곱하지 않았다.",
+        "75와 15의 차인 60에 2를 곱한 값이다.",
+        "최대 주파수 편이에만 2를 곱하고 신호의 대역폭을 빠뜨렸다.",
+        "주파수 편이와 신호 대역폭의 합에 2를 곱했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-04",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "셀룰러 시스템",
+      "prompt": "셀룰러 통신시스템에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "주파수 재사용 기술을 사용한다.",
+        "사용자 위치 추적 기술을 사용한다.",
+        "셀 반경을 크게 함으로써 시스템 사용자 용량을 증가시킬 수 있다.",
+        "셀 간을 이동하는 단말기에 끊김 없는 서비스를 제공하기 위하여 핸드오프(handoff) 기술이 필요하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "셀룰러 통신시스템에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주파수 재사용 기술을 사용한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 위치 추적 기술을 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "셀 반경을 크게 함으로써 시스템 사용자 용량을 증가시킬 수 "
+              },
+              {
+                "type": "text",
+                "text": "있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "셀 간을 이동하는 단말기에 끊김 없는 서비스를 제공하기 "
+              },
+              {
+                "type": "text",
+                "text": "위하여 핸드오프("
+              },
+              {
+                "type": "text",
+                "text": "handoff) "
+              },
+              {
+                "type": "text",
+                "text": "기술이 필요하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "셀룰러 통신시스템에 대한 설명으로 옳지 않은 것은?\n①주파수 재사용 기술을 사용한다.\n②사용자 위치 추적 기술을 사용한다.\n③셀 반경을 크게 함으로써 시스템 사용자 용량을 증가시킬 수 있다.\n④셀 간을 이동하는 단말기에 끊김 없는 서비스를 제공하기 위하여 핸드오프(handoff) 기술이 필요하다.",
+      "answer": 2,
+      "explanation": "셀 반경을 작게 하여 같은 주파수를 더 자주 재사용해야 사용자 용량이 늘어난다. 반경을 키우면 단위 면적당 쓸 수 있는 채널이 줄어든다.",
+      "choiceNotes": [
+        "떨어진 셀에서 같은 주파수를 다시 써서 용량을 늘린다.",
+        "걸려 온 호를 연결하려면 단말기가 있는 위치영역을 알아야 한다.",
+        "용량을 늘리는 셀 분할과 반대되는 설명이다.",
+        "단말기가 옮겨 갈 때 통화채널을 다음 셀로 넘겨 서비스를 이어 간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-05",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "주파수 대역의 활용",
+      "prompt": "주파수 대역과 우리나라의 활용 분야가 잘못 짝 지어진 것은?",
+      "options": [
+        "LF(low frequency) － TV 방송",
+        "VHF(very high frequency) － FM 방송",
+        "UHF(ultra high frequency) － 이동통신",
+        "SHF(super high frequency) － 위성통신"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "주파수 대역과 우리나라의 활용 분야가 잘못 짝 지어진 것은?"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "LF(low frequency)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "TV "
+              },
+              {
+                "type": "text",
+                "text": "방송"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "VHF(very high frequency)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "FM "
+              },
+              {
+                "type": "text",
+                "text": "방송"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UHF(ultra high frequency)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "이동통신"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SHF(super high frequency)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "위성통신"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주파수 대역과 우리나라의 활용 분야가 잘못 짝 지어진 것은?\n①LF(low frequency) － TV 방송\n②VHF(very high frequency) － FM 방송\n③UHF(ultra high frequency) － 이동통신\n④SHF(super high frequency) － 위성통신",
+      "answer": 0,
+      "explanation": "LF는 30～300 kHz로 표준시각 방송이나 항법 등에 쓴다. 넓은 대역이 필요한 TV 방송은 VHF나 UHF를 쓴다.",
+      "choiceNotes": [
+        "LF의 좁은 대역에는 영상신호를 실을 수 없다.",
+        "FM 방송의 88～108 MHz는 VHF에 속한다.",
+        "300 MHz～3 GHz의 UHF에는 이동통신 대역이 많다.",
+        "3～30 GHz의 SHF는 위성통신과 마이크로파 중계에 쓴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-06",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "FDD와 TDD",
+      "prompt": "이동통신에서 사용하는 FDD(frequency division duplex)와 TDD(time division duplex) 방식에 대한 설명으로 옳은 것은?",
+      "options": [
+        "FDD는 기지국의 송수신 주파수 채널을 분리하지 않는다.",
+        "FDD는 상향 링크와 하향 링크의 주파수 대역폭을 비대칭으로 설계한다.",
+        "TDD는 상향 링크와 하향 링크 간 보호 주파수 대역이 필요하므로 주파수 효율성이 떨어진다.",
+        "TDD는 송수신기 간에 시각을 동기시켜야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "이동통신에서 사용하는 "
+            },
+            {
+              "type": "text",
+              "text": "FDD(frequency division duplex)"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "TDD(time division duplex) "
+            },
+            {
+              "type": "text",
+              "text": "방식에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FDD"
+              },
+              {
+                "type": "text",
+                "text": "는 기지국의 송수신 주파수 채널을 분리하지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FDD"
+              },
+              {
+                "type": "text",
+                "text": "는 상향 링크와 하향 링크의 주파수 대역폭을 비대칭으로 "
+              },
+              {
+                "type": "text",
+                "text": "설계한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TDD"
+              },
+              {
+                "type": "text",
+                "text": "는 상향 링크와 하향 링크 간 보호 주파수 대역이 "
+              },
+              {
+                "type": "text",
+                "text": "필요하므로 주파수 효율성이 떨어진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TDD"
+              },
+              {
+                "type": "text",
+                "text": "는 송수신기 간에 시각을 동기시켜야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "이동통신에서 사용하는 FDD(frequency division duplex)와 TDD(time division duplex) 방식에 대한 설명으로 옳은 것은?\n①FDD는 기지국의 송수신 주파수 채널을 분리하지 않는다.\n②FDD는 상향 링크와 하향 링크의 주파수 대역폭을 비대칭으로 설계한다.\n③TDD는 상향 링크와 하향 링크 간 보호 주파수 대역이 필요하므로 주파수 효율성이 떨어진다.\n④TDD는 송수신기 간에 시각을 동기시켜야 한다.",
+      "answer": 3,
+      "explanation": "TDD는 같은 주파수를 시간으로 나누어 상향과 하향에 쓴다. 송신과 수신 구간이 겹치지 않도록 송수신기의 시각을 맞춰야 한다.",
+      "choiceNotes": [
+        "FDD는 송신과 수신에 서로 다른 주파수 채널을 쓴다.",
+        "FDD는 보통 상향과 하향에 같은 크기의 대역을 짝으로 배정한다.",
+        "TDD에 필요한 것은 보호 주파수 대역이 아니라 보호 시간이다.",
+        "시간구간을 구별하기 위한 동기의 필요성을 바르게 설명했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-07",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "무손실 전송선로",
+      "prompt": "위상속도가 2 × 108 [m/s]인 무손실 전송선로의 단위 길이당 등가 인덕턴스가 1 [μH/m]일 때, 단위 길이당 등가 커패시턴스[pF/m]는?",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "30"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "위상속도가 "
+            },
+            {
+              "type": "text",
+              "text": "2 × 10",
+              "sourceScript": "2 TIMES  10 ^{8}"
+            },
+            {
+              "type": "text",
+              "text": "8",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[m/s]"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "무손실 전송선로의 단위 길이당 "
+            },
+            {
+              "type": "text",
+              "text": "등가 인덕턴스가 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu "
+            },
+            {
+              "type": "text",
+              "text": "H/m]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 단위 길이당 등가 커패시턴스"
+            },
+            {
+              "type": "text",
+              "text": "[pF/m]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "15"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "위상속도가 2 × 108 [m/s]인 무손실 전송선로의 단위 길이당 등가 인덕턴스가 1 [μH/m]일 때, 단위 길이당 등가 커패시턴스[pF/m]는?\n①15\n②20\n③25\n④30",
+      "answer": 2,
+      "explanation": "위상속도는 v = 1/√(LC)이다. C = 1/(v²L) = 1/(4 × 10¹⁶ × 10⁻⁶) = 2.5 × 10⁻¹¹ F/m = 25 pF/m이다.",
+      "choiceNotes": [
+        "15 pF/m이면 위상속도가 약 2.58 × 10⁸ m/s가 된다.",
+        "20 pF/m이면 위상속도가 약 2.24 × 10⁸ m/s가 된다.",
+        "LC = 2.5 × 10⁻¹⁷에서 주어진 2 × 10⁸ m/s가 나온다.",
+        "30 pF/m이면 위상속도가 약 1.83 × 10⁸ m/s로 줄어든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-08",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "이동통신 채널",
+      "prompt": "무선이동통신의 채널 환경에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "자유공간에서 송수신기 사이의 경로손실은 거리의 제곱에 비례한다.",
+        "건물이나 터널 등으로 인해 전파의 음영지역이 발생할 수 있다.",
+        "라이시안(Rician) 페이딩은 레일리(Rayleigh) 페이딩보다 LOS(line-of-sight) 신호 성분이 더 강하다.",
+        "단말기가 고속으로 이동할수록 채널이 더 시불변(time-invariant)해진다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "무선이동통신의 채널 환경에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "자유공간에서 송수신기 사이의 경로손실은 거리의 제곱에 "
+              },
+              {
+                "type": "text",
+                "text": "비례한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "건물이나 터널 등으로 인해 전파의 음영지역이 발생할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "라이시안("
+              },
+              {
+                "type": "text",
+                "text": "Rician) "
+              },
+              {
+                "type": "text",
+                "text": "페이딩은 레일리("
+              },
+              {
+                "type": "text",
+                "text": "Rayleigh) "
+              },
+              {
+                "type": "text",
+                "text": "페이딩보다 "
+              },
+              {
+                "type": "text",
+                "text": "LOS"
+              },
+              {
+                "type": "text",
+                "text": "(line-of-sight) "
+              },
+              {
+                "type": "text",
+                "text": "신호 성분이 더 강하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단말기가 고속으로 이동할수록 채널이 더 시불변("
+              },
+              {
+                "type": "text",
+                "text": "time-invariant)"
+              },
+              {
+                "type": "text",
+                "text": "해진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "무선이동통신의 채널 환경에 대한 설명으로 옳지 않은 것은?\n①자유공간에서 송수신기 사이의 경로손실은 거리의 제곱에 비례한다.\n②건물이나 터널 등으로 인해 전파의 음영지역이 발생할 수 있다.\n③라이시안(Rician) 페이딩은 레일리(Rayleigh) 페이딩보다 LOS(line-of-sight) 신호 성분이 더 강하다.\n④단말기가 고속으로 이동할수록 채널이 더 시불변(time-invariant)해진다.",
+      "answer": 3,
+      "explanation": "단말기가 빠를수록 도플러 확산이 커지고 채널이 더 빠르게 변한다. 시불변이 아니라 시변 특성이 강해진다.",
+      "choiceNotes": [
+        "자유공간의 수신전력은 거리의 제곱에 반비례하여 손실은 제곱에 비례한다.",
+        "큰 장애물이 전파를 가리면 신호가 약한 음영지역이 생긴다.",
+        "라이시안 페이딩은 강한 직접파가 있고 레일리 페이딩은 뚜렷한 직접파가 없다.",
+        "채널의 상관시간이 짧아지는데 더 시불변해진다고 했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-09",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "잡음지수",
+      "prompt": "증폭기의 입력신호가 15 [mW]이고 입력잡음이 0.3 [mW], 출력신호가 240 [mW]이고 출력잡음이 48 [mW]일 때, 잡음지수(NF, noise figure)[dB]는?",
+      "options": [
+        "－20",
+        "－10",
+        "10",
+        "20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "증폭기의 입력신호가 15"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mW]"
+            },
+            {
+              "type": "text",
+              "text": "이고 입력잡음이 0.3"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mW], "
+            },
+            {
+              "type": "text",
+              "text": "출력신호가 240"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mW]"
+            },
+            {
+              "type": "text",
+              "text": "이고 출력잡음이 48"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mW]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 잡음지수"
+            },
+            {
+              "type": "text",
+              "text": "(NF, noise figure)[dB]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "증폭기의 입력신호가 15 [mW]이고 입력잡음이 0.3 [mW], 출력신호가 240 [mW]이고 출력잡음이 48 [mW]일 때, 잡음지수(NF, noise figure)[dB]는?\n①－20\n②－10\n③10\n④20",
+      "answer": 2,
+      "explanation": "입력 SNR은 15/0.3 = 50, 출력 SNR은 240/48 = 5이다. 잡음지수는 50/5 = 10이므로 10 log₁₀10 = 10 dB이다.",
+      "choiceNotes": [
+        "출력 SNR이 입력보다 커져야 하는 음의 값이라 이 증폭기와 맞지 않는다.",
+        "입력과 출력의 SNR 비를 뒤집은 0.1을 dB로 바꾸었다.",
+        "SNR이 10분의 1로 나빠진 것을 나타낸다.",
+        "전력비 10에 10이 아닌 20을 곱했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-10",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "양자화",
+      "prompt": "양자화(quantization)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "표본화된 신호의 아날로그 레벨 값을 유한한 디지털 레벨 값으로 분류하는 과정이다.",
+        "비균일 양자화 방식은 균일 양자화 방식에 비해 특정 진폭 구간을 더 세분화 할 수 있다.",
+        "균일 양자화 방식에서 양자화 레벨에 할당되는 이진 부호가 1비트 증가하면 신호 대 양자화잡음비가 약 3 [dB] 개선된다.",
+        "μ－law와 A－law는 비균일 양자화에 사용된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "양자화("
+            },
+            {
+              "type": "text",
+              "text": "quantization)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "표본화된 신호의 아날로그 레벨 값을 유한한 디지털 레벨 "
+              },
+              {
+                "type": "text",
+                "text": "값으로 분류하는 과정이다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비균일 양자화 방식은 균일 양자화 방식에 비해 특정 진폭 "
+              },
+              {
+                "type": "text",
+                "text": "구간을 더 세분화 할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "균일 양자화 방식에서 양자화 레벨에 할당되는 이진 부호가 "
+              },
+              {
+                "type": "text",
+                "text": "1비트 증가하면 신호 대 양자화잡음비가 약 3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[dB] "
+              },
+              {
+                "type": "text",
+                "text": "개선된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "μ",
+                "sourceScript": "mu "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "law"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "law"
+              },
+              {
+                "type": "text",
+                "text": "는 비균일 양자화에 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "양자화(quantization)에 대한 설명으로 옳지 않은 것은?\n①표본화된 신호의 아날로그 레벨 값을 유한한 디지털 레벨 값으로 분류하는 과정이다.\n②비균일 양자화 방식은 균일 양자화 방식에 비해 특정 진폭 구간을 더 세분화 할 수 있다.\n③균일 양자화 방식에서 양자화 레벨에 할당되는 이진 부호가 1비트 증가하면 신호 대 양자화잡음비가 약 3 [dB] 개선된다.\n④μ－law와 A－law는 비균일 양자화에 사용된다.",
+      "answer": 2,
+      "explanation": "균일 양자화에서 비트 하나가 늘면 양자화 간격이 절반이 된다. 잡음전력은 4분의 1이 되므로 신호 대 양자화잡음비는 약 6 dB 좋아진다.",
+      "choiceNotes": [
+        "연속적인 진폭을 정해진 개수의 값으로 바꾸는 단계다.",
+        "작은 진폭 구간의 간격을 좁게 하면 작은 신호의 잡음비를 높일 수 있다.",
+        "비트당 약 6 dB인 개선 폭을 절반으로 적었다.",
+        "미국과 유럽 방식의 음성 압신 법칙이 μ-law와 A-law다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-11",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "백색가우시안 잡음",
+      "prompt": "통신시스템에서 백색가우시안 잡음에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "신호 성분과 곱해져서 왜곡을 초래한다.",
+        "진폭은 가우시안 확률 분포를 따른다.",
+        "진폭의 평균값은 0이다.",
+        "모든 주파수 대역에서 일정한 전력밀도 스펙트럼을 보인다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "통신시스템에서 백색가우시안 잡음에 대한 설명으로 옳지 않은 "
+            },
+            {
+              "type": "text",
+              "text": "것은? "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "신호 성분과 곱해져서 왜곡을 초래한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "진폭은 가우시안 확률 분포를 따른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "진폭의 평균값은 0이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "모든 주파수 대역에서 일정한 전력밀도 스펙트럼을 보인다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "통신시스템에서 백색가우시안 잡음에 대한 설명으로 옳지 않은 것은?\n①신호 성분과 곱해져서 왜곡을 초래한다.\n②진폭은 가우시안 확률 분포를 따른다.\n③진폭의 평균값은 0이다.\n④모든 주파수 대역에서 일정한 전력밀도 스펙트럼을 보인다.",
+      "answer": 0,
+      "explanation": "백색가우시안 잡음은 신호와 독립적으로 생겨 신호에 더해지는 잡음이다. 신호와 곱해지는 것은 페이딩 같은 채널 이득이다.",
+      "choiceNotes": [
+        "더해지는 잡음을 곱해지는 왜곡으로 잘못 설명했다.",
+        "이름의 가우시안은 진폭의 확률분포를 뜻한다.",
+        "통신에서 다루는 열잡음의 평균 진폭은 0이다.",
+        "백색은 주파수에 관계없이 전력밀도가 일정하다는 뜻이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-12",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "전자파의 전파",
+      "prompt": "전자파의 전파(propagation)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "서로 다른 밀도를 갖는 두 매질의 경계면을 투과할 때 굴절이 일어날 수 있다.",
+        "반사와 굴절이 동시에 발생할 수 있다.",
+        "빛과 달리 직진성 혹은 지향성을 갖지 않는다.",
+        "전계와 자계 성분을 모두 갖는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전자파의 전파("
+            },
+            {
+              "type": "text",
+              "text": "propagation)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "서로 다른 밀도를 갖는 두 매질의 경계면을 투과할 때 굴절이 "
+              },
+              {
+                "type": "text",
+                "text": "일어날 수 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반사와 굴절이 동시에 발생할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "빛과 달리 직진성 혹은 지향성을 갖지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전계와 자계 성분을 모두 갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전자파의 전파(propagation)에 대한 설명으로 옳지 않은 것은?\n①서로 다른 밀도를 갖는 두 매질의 경계면을 투과할 때 굴절이 일어날 수 있다.\n②반사와 굴절이 동시에 발생할 수 있다.\n③빛과 달리 직진성 혹은 지향성을 갖지 않는다.\n④전계와 자계 성분을 모두 갖는다.",
+      "answer": 2,
+      "explanation": "전자파도 빛처럼 균일한 매질에서 곧게 나아가며 안테나를 써서 특정 방향으로 모을 수 있다. 주파수가 높을수록 이런 성질이 뚜렷하다.",
+      "choiceNotes": [
+        "매질에 따라 전파속도가 달라 경계면에서 진행 방향이 바뀐다.",
+        "경계면에서 일부는 되돌아오고 일부는 꺾여 들어갈 수 있다.",
+        "빛도 전자파이므로 직진성과 지향성을 부정한 설명은 틀렸다.",
+        "서로 수직인 전계와 자계가 함께 퍼져 나간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-13",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "링크버짓",
+      "prompt": "송신전력이 －10 [dBm]인 마이크로파 신호를 전송하는 경우, 송수신안테나의 이득이 각각 10 [dB]이고 경로 손실이 30 [dB]일 때, 수신전력[mW]은?",
+      "options": [
+        "1",
+        "0.1",
+        "0.01",
+        "0.001"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "송신전력이 "
+            },
+            {
+              "type": "text",
+              "text": "－10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dBm]"
+            },
+            {
+              "type": "text",
+              "text": "인 마이크로파 신호를 전송하는 경우, "
+            },
+            {
+              "type": "text",
+              "text": "송수신안테나의 이득이 각각 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dB]"
+            },
+            {
+              "type": "text",
+              "text": "이고 경로 손실이 30"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dB]"
+            },
+            {
+              "type": "text",
+              "text": "일 "
+            },
+            {
+              "type": "text",
+              "text": "때,"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "수신전력"
+            },
+            {
+              "type": "text",
+              "text": "[mW]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.01"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.001"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "송신전력이 －10 [dBm]인 마이크로파 신호를 전송하는 경우, 송수신안테나의 이득이 각각 10 [dB]이고 경로 손실이 30 [dB]일 때, 수신전력[mW]은?\n①1\n②0.1\n③0.01\n④0.001",
+      "answer": 2,
+      "explanation": "수신전력은 -10 + 10 + 10 - 30 = -20 dBm이다. 이를 mW로 바꾸면 10^(-20/10) = 0.01 mW이다.",
+      "choiceNotes": [
+        "0 dBm으로 손실 30 dB를 모두 반영하지 않은 값이다.",
+        "-10 dBm으로 한쪽 안테나 이득을 한 번 더 더한 결과다.",
+        "두 안테나 이득과 경로손실을 모두 넣은 -20 dBm에 해당한다.",
+        "-30 dBm으로 한쪽 안테나 이득을 빠뜨린 결과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-14",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "위성통신의 특징",
+      "prompt": "위성통신의 특징을 나타내는 용어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "접속 용이성:  동일 내용의 정보를 복수 지점에서 동시에 수신할 수 있음을 의미한다.",
+        "회선구성의 융통성:  유연한 회선의 설정이 가능하고 구성이 용이함을 의미한다.",
+        "광역성:  소수의 위성으로 넓은 영역에 통신을 지원할 수 있음을 의미한다.",
+        "광대역성:  넓은 주파수 대역을 사용하여 대용량 정보 전송이 가능함을 의미한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "위성통신의 특징을 나타내는 용어에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "접속 용이성:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "동일 내용의 정보를 복수 지점에서 동시에 "
+              },
+              {
+                "type": "text",
+                "text": "수신할 수 있음을 의미한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "회선구성의 융통성:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "유연한 회선의 설정이 가능하고 구성이 "
+              },
+              {
+                "type": "text",
+                "text": "용이함을 의미한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "광역성:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "소수의 위성으로 넓은 영역에 통신을 지원할 수 "
+              },
+              {
+                "type": "text",
+                "text": "있음을 의미한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "광대역성:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "넓은 주파수 대역을 사용하여 대용량 정보 전송이 "
+              },
+              {
+                "type": "text",
+                "text": "가능함을 의미한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "위성통신의 특징을 나타내는 용어에 대한 설명으로 옳지 않은 것은?\n①접속 용이성:  동일 내용의 정보를 복수 지점에서 동시에 수신할 수 있음을 의미한다.\n②회선구성의 융통성:  유연한 회선의 설정이 가능하고 구성이 용이함을 의미한다.\n③광역성:  소수의 위성으로 넓은 영역에 통신을 지원할 수 있음을 의미한다.\n④광대역성:  넓은 주파수 대역을 사용하여 대용량 정보 전송이 가능함을 의미한다.",
+      "answer": 0,
+      "explanation": "한 위성의 같은 정보를 여러 지점에서 동시에 받는 성질은 동보성이다. 접속 용이성과는 다른 특징이다.",
+      "choiceNotes": [
+        "동보성의 뜻을 다른 용어에 붙였다.",
+        "지구국을 옮기거나 더하면 필요한 곳에 회선을 만들 수 있다.",
+        "정지위성 하나가 지구 표면의 약 3분의 1을 덮을 수 있다.",
+        "높은 주파수의 넓은 대역을 써서 많은 정보를 보낼 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-15",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "위성신호의 감쇠",
+      "prompt": "정지위성에서 지구국으로 보내는 신호의 감쇠가 심해지는 경우가 아닌 것은?",
+      "options": [
+        "위성과 지구국과의 거리가 멀수록",
+        "대기가 건조할수록",
+        "신호의 파장이 짧을수록",
+        "위성과 지구국의 앙각이 작을수록"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정지위성에서 지구국으로 보내는 신호의 감쇠가 심해지는 경우가 "
+            },
+            {
+              "type": "text",
+              "text": "아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성과 지구국과의 거리가 멀수록"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "대기가 건조할수록"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "신호의 파장이 짧을수록"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성과 지구국의 앙각이 작을수록"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정지위성에서 지구국으로 보내는 신호의 감쇠가 심해지는 경우가 아닌 것은?\n①위성과 지구국과의 거리가 멀수록\n②대기가 건조할수록\n③신호의 파장이 짧을수록\n④위성과 지구국의 앙각이 작을수록",
+      "answer": 1,
+      "explanation": "위성신호는 대기 중의 수증기와 비에 흡수되고 산란한다. 대기가 건조하면 이런 손실이 줄어든다.",
+      "choiceNotes": [
+        "자유공간 손실은 거리의 제곱에 비례하여 커진다.",
+        "수분이 적어 오히려 감쇠가 작아지는 조건이다.",
+        "파장이 짧을수록 자유공간 손실과 비에 의한 감쇠가 커진다.",
+        "앙각이 작으면 전파가 대기를 지나는 길이가 길어진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-16",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "GPS의 오차",
+      "prompt": "민간용 GPS(global positioning system)를 사용할 때 위치 측정의 오차가 발생하는 원인으로 옳은 것만을 모두 고르면?\nㄱ.  위성들의 근접한 배치 형태 \nㄴ.  대기층에서의 전파 지연 \nㄷ.  DGPS(differential GPS)의 사용 \nㄹ.  위성의 제한적 선택 사용",
+      "options": [
+        "ㄱ, ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄹ",
+        "ㄱ, ㄷ, ㄹ",
+        "ㄴ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "민간용 "
+            },
+            {
+              "type": "text",
+              "text": "GPS(global positioning system)"
+            },
+            {
+              "type": "text",
+              "text": "를 사용할 때 위치 측정의 "
+            },
+            {
+              "type": "text",
+              "text": "오차가 발생하는 원인으로 옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "위성들의 근접한 배치 형태"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "대기층에서의 전파 지연"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "DGPS(differential GPS)"
+            },
+            {
+              "type": "text",
+              "text": "의 사용"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "위성의 제한적 선택 사용"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "민간용 GPS(global positioning system)를 사용할 때 위치 측정의 오차가 발생하는 원인으로 옳은 것만을 모두 고르면?\nㄱ.  위성들의 근접한 배치 형태 \nㄴ.  대기층에서의 전파 지연 \nㄷ.  DGPS(differential GPS)의 사용 \nㄹ.  위성의 제한적 선택 사용\n①ㄱ, ㄴ, ㄷ\n②ㄱ, ㄴ, ㄹ\n③ㄱ, ㄷ, ㄹ\n④ㄴ, ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "ㄱ의 나쁜 위성 배치, ㄴ의 대기층 지연, ㄹ의 제한된 위성 선택은 오차를 키운다. DGPS는 기준국의 보정정보로 오차를 줄이는 방법이다.",
+      "choiceNotes": [
+        "오차를 줄이는 ㄷ이 들어 있고 ㄹ이 빠졌다.",
+        "측위 오차를 만드는 세 원인만 골랐다.",
+        "ㄴ이 빠지고 보정기술인 ㄷ이 들어갔다.",
+        "ㄷ을 원인으로 보고 위성들이 몰려 있는 ㄱ을 빠뜨렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-17",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "DSB-TC의 전력효율",
+      "prompt": "정보신호 m(t)=cos(2πf_mt+(π)/(4))를 반송파 전송 양측파대(DSB－TC, double sideband-transmitted carrier)로 변조한 신호가 s(t)=A_c[1+(1)/(2)m(t)]cos(2πf_ct)일 때, 전력 효율[%]은? (단, fm은 정보신호의 주파수이고, Ac와 fc는 각각 반송파의 진폭과 주파수이며 fc > > fm > 0이다)",
+      "options": [
+        "약 11.11",
+        "약 22.22",
+        "약 33.33",
+        "약 66.66"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정보신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m(t)=cos LEFT ( 2 pi  f_{m}`  t+ {pi } over {4} RIGHT )",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "m"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "π"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "4"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "m(t)=cos(2πf_mt+(π)/(4))"
+            },
+            {
+              "type": "text",
+              "text": "를 반송파 전송 양측파대"
+            },
+            {
+              "type": "text",
+              "text": "(DSB"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "TC, double sideband-transmitted carrier)"
+            },
+            {
+              "type": "text",
+              "text": "로 변조한 "
+            },
+            {
+              "type": "text",
+              "text": "신호가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "s(t)=A _{c} LEFT [ 1+ {1} over {2} m(t) RIGHT ] cos LEFT ( 2 pi  f _{c} `t RIGHT )",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "s"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "A"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "["
+                ],
+                [
+                  "mn",
+                  "1"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "]"
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "s(t)=A_c[1+(1)/(2)m(t)]cos(2πf_ct)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 전력 효율"
+            },
+            {
+              "type": "text",
+              "text": "[%]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{m}"
+            },
+            {
+              "type": "text",
+              "text": "m",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "은 정보신호의 주파수이고, "
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sourceScript": "A _{c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "는 각각 반송파의 "
+            },
+            {
+              "type": "text",
+              "text": "진폭과 주파수이며 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{c}  >>  f _{m} >0"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " > > f"
+            },
+            {
+              "type": "text",
+              "text": "m",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " > 0"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 11.11"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 22.22"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 33.33"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 66.66"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정보신호 m(t)=cos(2πf_mt+(π)/(4))를 반송파 전송 양측파대(DSB－TC, double sideband-transmitted carrier)로 변조한 신호가 s(t)=A_c[1+(1)/(2)m(t)]cos(2πf_ct)일 때, 전력 효율[%]은? (단, fm은 정보신호의 주파수이고, Ac와 fc는 각각 반송파의 진폭과 주파수이며 fc > > fm > 0이다)\n①약 11.11\n②약 22.22\n③약 33.33\n④약 66.66",
+      "answer": 0,
+      "explanation": "변조지수가 1/2인 단일 정현파이므로 효율은 m²/(2 + m²) = 0.25/2.25 = 1/9, 약 11.11%이다.",
+      "choiceNotes": [
+        "반송파전력까지 포함한 전체 전력에서 측파대전력이 차지하는 비율이다.",
+        "약 11.11%의 두 배로 측파대전력을 두 번 센 값이다.",
+        "변조지수가 1일 때의 최대 효율이다.",
+        "변조지수가 1이어도 넘을 수 없는 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-18",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "비트에러율",
+      "prompt": "QPSK(quadrature phase shift keying) 변조 방식을 사용하는 통신시스템의 비트에러율(BER, bit error rate)이 10−6이고, 데이터 전송률이 200 [Mbps]일 때, 매 초당 발생하는 에러 비트 수의 평균값은?",
+      "options": [
+        "10",
+        "20",
+        "100",
+        "200"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "QPSK(quadrature phase shift keying) "
+            },
+            {
+              "type": "text",
+              "text": "변조 방식을 사용하는 "
+            },
+            {
+              "type": "text",
+              "text": "통신시스템의 비트에러율("
+            },
+            {
+              "type": "text",
+              "text": "BER, bit error rate)"
+            },
+            {
+              "type": "text",
+              "text": "이 "
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sourceScript": "10 ^{-6}"
+            },
+            {
+              "type": "text",
+              "text": "−6",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이고, "
+            },
+            {
+              "type": "text",
+              "text": "데이터 전송률이 200"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Mbps]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 매 초당 발생하는 에러 비트 "
+            },
+            {
+              "type": "text",
+              "text": "수의 평균값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "QPSK(quadrature phase shift keying) 변조 방식을 사용하는 통신시스템의 비트에러율(BER, bit error rate)이 10−6이고, 데이터 전송률이 200 [Mbps]일 때, 매 초당 발생하는 에러 비트 수의 평균값은?\n①10\n②20\n③100\n④200",
+      "answer": 3,
+      "explanation": "1초에 200 × 10⁶비트를 보내고 비트에러율이 10⁻⁶이므로 평균 에러 비트 수는 200 × 10⁶ × 10⁻⁶ = 200개다.",
+      "choiceNotes": [
+        "전송률이 10 Mbps일 때의 값이다.",
+        "전송률이 20 Mbps일 때의 값이다.",
+        "QPSK의 심벌률 100 M에 곱한 값이다. 비트에러율에는 비트율을 곱해야 한다.",
+        "비트율과 비트에러율을 바로 곱한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-19",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "연속위상 변조",
+      "prompt": "위상의 연속성을 언제나 유지하는 변조 방식은?",
+      "options": [
+        "MSK(minimum shift keying)",
+        "QPSK(quadrature phase shift keying)",
+        "OQPSK(offset quadrature phase shift keying)",
+        "DQPSK(differential quadrature phase shift keying)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "위상의 연속성을 언제나 유지하는 변조 방식은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "MSK(minimum shift keying)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "QPSK(quadrature phase shift keying)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "OQPSK(offset quadrature phase shift keying)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DQPSK(differential quadrature phase shift keying)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "위상의 연속성을 언제나 유지하는 변조 방식은?\n①MSK(minimum shift keying)\n②QPSK(quadrature phase shift keying)\n③OQPSK(offset quadrature phase shift keying)\n④DQPSK(differential quadrature phase shift keying)",
+      "answer": 0,
+      "explanation": "MSK는 변조지수가 0.5인 연속위상 주파수 변조다. 비트가 바뀌는 순간에도 위상이 끊기지 않고 이어진다.",
+      "choiceNotes": [
+        "두 주파수의 위상이 경계에서 이어지도록 만든 방식이다.",
+        "심벌이 바뀔 때 최대 180°의 위상 변화가 생긴다.",
+        "두 채널을 반 심벌 어긋나게 하지만 90°의 위상 변화는 남는다.",
+        "이전 심벌과의 위상차로 정보를 보내며 심벌 경계에서 위상이 뛴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-wireless-20",
+      "subjectId": "wireless",
+      "kind": "official",
+      "unit": "안테나의 길이",
+      "prompt": "반송파의 주파수가 2 [GHz]인 LTE(long-term evolution) 단말기의 안테나에 비해 주파수가 3.6 [GHz]인 반송파를 사용하는 5G(generation) 단말기의 안테나 길이는? (단, LTE 및 5G 모두 1/4 파장 안테나를 사용한다고 가정한다)",
+      "options": [
+        "동일하다.",
+        "5/9배가 된다.",
+        "7/9배가 된다.",
+        "8/9배가 된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "반송파의 주파수가 2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[GHz]"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "LTE(long-term evolution) "
+            },
+            {
+              "type": "text",
+              "text": "단말기의 "
+            },
+            {
+              "type": "text",
+              "text": "안테나에 비해 주파수가 3.6"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[GHz]"
+            },
+            {
+              "type": "text",
+              "text": "인 반송파를 사용하는 5"
+            },
+            {
+              "type": "text",
+              "text": "G"
+            },
+            {
+              "type": "text",
+              "text": "(generation) "
+            },
+            {
+              "type": "text",
+              "text": "단말기의 안테나 길이는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "LTE "
+            },
+            {
+              "type": "text",
+              "text": "및 5"
+            },
+            {
+              "type": "text",
+              "text": "G "
+            },
+            {
+              "type": "text",
+              "text": "모두 "
+            },
+            {
+              "type": "text",
+              "text": "1/4 파장 안테나를 사용한다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동일하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5/9배가 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7/9배가 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8/9배가 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "반송파의 주파수가 2 [GHz]인 LTE(long-term evolution) 단말기의 안테나에 비해 주파수가 3.6 [GHz]인 반송파를 사용하는 5G(generation) 단말기의 안테나 길이는? (단, LTE 및 5G 모두 1/4 파장 안테나를 사용한다고 가정한다)\n①동일하다.\n②5/9배가 된다.\n③7/9배가 된다.\n④8/9배가 된다.",
+      "answer": 1,
+      "explanation": "1/4 파장 안테나의 길이는 c/(4f)이므로 주파수에 반비례한다. 2/3.6 = 5/9이므로 5/9배가 된다.",
+      "choiceNotes": [
+        "두 주파수가 같을 때만 길이가 같다.",
+        "주파수가 1.8배가 되어 길이는 1/1.8배가 된다.",
+        "7/9배라면 주파수가 약 2.57 GHz여야 한다.",
+        "8/9배라면 주파수가 2.25 GHz여야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678.hwp",
+        "sha256": "fe9e34503bf9b9f175fd4bf51fa6aa20a07b4f9332f8f3883ea5e363f3cb0678",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}
