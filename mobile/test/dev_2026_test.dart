@@ -621,19 +621,21 @@ void main() {
   }
 
   for (final (id, count) in [
-    for (var n = 1; n <= 20; n++)
-      ('regional9-korean-${n.toString().padLeft(2, '0')}', 1),
-    for (var n = 1; n <= 20; n++)
-      ('regional9-english-${n.toString().padLeft(2, '0')}', 1),
-    for (var n = 1; n <= 20; n++)
-      ('regional9-history-${n.toString().padLeft(2, '0')}', 1),
+    for (final (year, subject) in [
+      (2023, 'korean'),
+      (2024, 'korean'),
+      (2024, 'english'),
+      (2024, 'history'),
+    ])
+      for (var n = 1; n <= 20; n++)
+        ('$year-regional9-$subject-${n.toString().padLeft(2, '0')}', 1),
   ]) {
-    testWidgets('2024 $id images at phone width', (tester) async {
+    testWidgets('$id images at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      final q = bank.byId['official-2024-$id']!;
+      final q = bank.byId['official-$id']!;
       await tester.pumpWidget(const MaterialApp(home: Scaffold()));
       for (final media in q.authored['media']) {
         final path = media['path'];

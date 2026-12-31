@@ -5,10 +5,13 @@ import hashlib
 import json
 import re
 import runpy
+import struct
 import zipfile
+import zlib
 import xml.etree.ElementTree as ET
 
 import fitz
+import olefile
 from mobile_subject_gaps import ROOT, read, verified
 
 seven = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-seven.py'))
@@ -52,6 +55,36 @@ def evidence(r, part):
     return verified(r[part+'File'], r[part+'Sha256'])
 
 
+def hwp_text(data):
+    """Paragraph text of an unprotected HWP 5 file, without its control data."""
+    out = []
+    with olefile.OleFileIO(io.BytesIO(data)) as ole:
+        flags = struct.unpack_from('<I', ole.openstream('FileHeader').read(), 36)[0]
+        if flags & 6:
+            raise ValueError('보호된 HWP 확인 필요')
+        for stream in sorted(s for s in ole.listdir() if s[0] == 'BodyText'):
+            raw = ole.openstream(stream).read()
+            raw = zlib.decompress(raw, -15) if flags & 1 else raw
+            pos = 0
+            while pos < len(raw):
+                head, = struct.unpack_from('<I', raw, pos)
+                pos, size = pos + 4, head >> 20
+                if size == 4095:
+                    size, = struct.unpack_from('<I', raw, pos)
+                    pos += 4
+                if head & 1023 == 67:
+                    units = struct.unpack(f'<{size//2}H', raw[pos:pos+size])
+                    i = 0
+                    while i < len(units):
+                        if units[i] < 32 and units[i] not in (0, 10, 13, 24, 25, 26, 27, 28, 29, 30, 31):
+                            i += 8  # inline and extended controls occupy eight units
+                        else:
+                            out.append(struct.pack('<H', units[i]).decode('utf-16le', 'ignore'))
+                            i += 1
+                pos += size
+    return ''.join(out)
+
+
 def verify_parallel_text(path, pdf, subject, *, suffix=None):
     # The portal supplies HWPX. Pin the official PDF separately and match each
     # page against the corresponding HWPX, ignoring layout and typeset symbols.
@@ -63,11 +96,14 @@ def verify_parallel_text(path, pdf, subject, *, suffix=None):
             name = item.encode('cp437').decode('cp949')
             return name.endswith(suffix) if suffix else name.startswith(subject)
 
-        item, = [i for i in archive.namelist() if i.endswith('.hwpx') and matches(i)]
-        with zipfile.ZipFile(io.BytesIO(archive.read(item))) as z:
-            text = letters(''.join(''.join(el.itertext()) for k in z.namelist()
-                                   if re.fullmatch(r'Contents/section\d+.xml', k)
-                                   for el in ET.fromstring(z.read(k)).iter() if el.tag.endswith('}t')))
+        item, = [i for i in archive.namelist() if i.endswith(('.hwpx', '.hwp')) and matches(i)]
+        if item.endswith('.hwp'):
+            text = letters(hwp_text(archive.read(item)))
+        else:
+            with zipfile.ZipFile(io.BytesIO(archive.read(item))) as z:
+                text = letters(''.join(''.join(el.itertext()) for k in z.namelist()
+                                       if re.fullmatch(r'Contents/section\d+.xml', k)
+                                       for el in ET.fromstring(z.read(k)).iter() if el.tag.endswith('}t')))
     with fitz.open(pdf) as doc:
         for p in doc:
             content = letters(p.get_text())
@@ -156,7 +192,7 @@ def validate_regional_sources(r, spec):
     for part in ('public', 'answer'):
         evidence(r, part)
     verify_parallel_text(evidence(r, 'archive'), evidence(r, 'source'), title,
-                         suffix=(' ' if year == 2024 else '-') + f"{title}-{r['booklet']}.hwpx")
+                         suffix=('-' if year == 2025 else ' ') + f"{title}-{r['booklet']}." + ('hwp' if year == 2023 else 'hwpx'))
     # Reopen the pinned notice ZIP and key, including the actual PDF heading.
     sheet, = [row for row in regional_rows(year) if row[0] == title]
     if (r['booklet'], r['answerPage'], r['answers']) != (sheet[1], sheet[2], [a for a, in sheet[3]]):
@@ -165,7 +201,7 @@ def validate_regional_sources(r, spec):
 
 def validate(r):
     spec = paper_spec(r['examType'], r['subjectId'])
-    if r['examType'] == 'regional9' and r['year'] in (2024, 2025):
+    if r['examType'] == 'regional9' and r['year'] in (2023, 2024, 2025):
         validate_regional_sources(r, spec)
     else:
         validate_2026_sources(r)

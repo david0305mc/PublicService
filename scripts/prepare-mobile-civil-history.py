@@ -51,8 +51,13 @@ def render_regions(review, drawings, file_key, hash_key):
                 if 'continuation' in drawing:
                     # Keep both columns at native scale in reading order.
                     x2, y2, r2, b2 = drawing['continuation']
-                    assert 0 <= x2 < r2 <= page.width and 0 <= y2 < b2 <= page.height
-                    tail = page.crop(drawing['continuation'])
+                    after = page
+                    if 'continuationPage' in drawing:
+                        # A shared heading can be printed at the end of the preceding page.
+                        pix = pdf[drawing['continuationPage'] - 1].get_pixmap(matrix=fitz.Matrix(scale, scale))
+                        after = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+                    assert 0 <= x2 < r2 <= after.width and 0 <= y2 < b2 <= after.height
+                    tail = after.crop(drawing['continuation'])
                     joined = Image.new('RGB', (max(cut.width, tail.width), cut.height + tail.height), 'white')
                     joined.paste(cut)
                     joined.paste(tail, (0, cut.height))
@@ -83,6 +88,8 @@ def render_regions(review, drawings, file_key, hash_key):
                                    lossless=True, resized=False, reviewedAt=review['checkedAt']))
                 if 'continuation' in drawing:
                     assets[-1]['continuationCropPixels'] = drawing['continuation']
+                if 'continuationPage' in drawing:
+                    assets[-1]['continuationPage'] = drawing['continuationPage']
 
     return figures, assets
 

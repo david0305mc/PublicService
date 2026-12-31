@@ -75,7 +75,7 @@ def accounting_2024(q, subject):
 def build(r, *, check=True):
     exam, year, subject = r['examType'], r['year'], r['subjectId']
     if exam == 'regional9':
-        require(year in (2024, 2025) and not r['pending'], '지역인재 검토 범위')
+        require(year in (2023, 2024, 2025) and not r['pending'], '지역인재 검토 범위')
         first = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-first.py'))
         return first['build'](r)
     require(exam in ('national', 'local') and 2022 <= year <= 2025, '시행처·연도')
