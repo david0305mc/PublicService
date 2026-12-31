@@ -1299,3 +1299,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2023-laborintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 근로기준법·노동조합법·최저임금법령 관련 조문을 시험일 원문과 대조. 판례 문항은 2004다29736 등 일부만 판결문을 열었고 나머지는 확립된 판례의 결론으로 풀이
 - 앱 mobile-15fff24413a2bf33c11c, 기존 14,860문항 원장 유지, 총 14,880문항. 9급 누적 9,981개. Python 143개, Node 5개, Flutter 878개(360 폭 포함), 이미지 4,174개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,579개 번호에 무효 문항 포함. 다음은 2023 국가직 세법개론 나책형 1번.
+
+### 2023년 국가직 세법개론 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2023-tax.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 국세기본법·국세징수법·소득세법·법인세법·부가가치세법·상속세 및 증여세법령을 시험일 원문과 대조
+- 앱 mobile-51716a4d7c844431cc62, 기존 14,880문항 원장 유지, 총 14,900문항. 9급 누적 10,001개. Python 143개, Node 5개, Flutter 879개(360 폭 포함), 이미지 4,174개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,559개 번호에 무효 문항 포함. 다음은 2023 국가직 건축구조 나책형 1번.
