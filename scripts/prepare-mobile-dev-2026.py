@@ -2034,7 +2034,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=beam or folder in ('images/national/2024/structure/', 'images/local/2024/structure/') or folder in ('images/local/2024/communications/', 'images/local/2025/communications/') or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or folder in ('images/national/2024/structure/', 'images/local/2024/structure/') or folder in ('images/local/2024/communications/', 'images/local/2025/communications/') or folder in ('images/local/2025/structure/', 'images/local/2023/structure/') or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     included = [q for q in draft['questions'] if q['number'] not in pending]
     assert len(included) == len(r['solutions'])
@@ -2311,6 +2311,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {4: '중앙에 집중하중을 받는 단순보와 직사각형 단면',
                             6: '수평력과 수직력이 작용하는 트러스의 절점과 길이',
                             17: '집중하중과 등분포하중을 받는 겔버보와 힌지 D'}.get(n)
+        if folder == 'images/local/2023/structure/':
+            paths['alt'] = {5: 'A는 힌지, F는 이동 지점인 육각 라멘. B에 오른쪽 20 kN, D는 F의 수직 위',
+                            6: '왼쪽 고정단과 두 지점으로 지지된 연속보의 첫 경간 중앙에 집중하중 P',
+                            7: '경간 l 전 구간에 등분포하중 ω를 받는 단순보의 중앙 처짐 δ',
+                            10: '위 폭 230 mm, 아래 폭 480 mm, 높이 500 mm, 유효깊이 400 mm인 등변사다리꼴'}.get(n)
         if folder == 'images/local/2023/construction/':
             paths['alt'] = {5: '피벗 종축창의 평면도. 90°일 때와 그보다 덜 열었을 때의 양쪽 개방 거리를 각각 l/2, l′/2로 표시',
                             14: '지붕 평면의 (가), 입면의 기둥 높이 차 (나), 기둥 하단 수평 거리 (다), 처마 끝 높이 차 (라)'}.get(n)
@@ -2344,6 +2349,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         else:
             assert [o['number'] for o in q['options']] == [1,2,3,4]
             label = ' 출력 파형' if r['subjectId'] == 'electronics' else ' 반도체 기호'
+            if folder == 'images/local/2023/structure/':
+                label = ' 연속보 휨모멘트도'
             if folder == 'images/national/2025/statisticsintro/':
                 label = ' 산점도'
             if local_industrial or industrial_2024 or paths['industrial_2025']:

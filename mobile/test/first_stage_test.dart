@@ -97,12 +97,15 @@ void main() {
           (2025, 'english'),
           (2025, 'korean'),
           (2025, 'history'),
+          (2024, 'korean'),
+          (2024, 'english'),
+          (2024, 'history'),
         ]),
       );
       for (final p in papers) {
         expect(p.source, 'regional9');
         expect(p.questions, hasLength(20));
-        expect(p.booklet, '가');
+        expect(p.booklet, p.year == 2024 ? '나' : '가');
         for (final q in p.questions) {
           expect(q.options, hasLength(4));
           expect(q.data['choiceNotes'], hasLength(4));

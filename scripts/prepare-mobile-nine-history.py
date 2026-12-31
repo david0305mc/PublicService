@@ -119,6 +119,15 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2023, 'structure'): [
+            ('BinData/BIN0007.tif', 'c7f93a3a8ecce755605bf48c7554a238d79d0f75bee0f7ec9f24d2a9911576dc', 5, 'prompt'),
+            ('BinData/BIN0002.tif', 'e49c0587c4cbc6224cdb3d3efb1f40dee6047e22c14e744b25da7c8f2c10d796', 6, 'prompt'),
+            ('BinData/BIN0005.tif', '6630a80808c1688e34559e45d8b5a8d603995cd6420b9ff7b54bfd6b14481f7f', 6, 'option'),
+            ('BinData/BIN0006.tif', '6d3c66dcf64146d438b9d579e881bc6d77bdcaa6806543d8e4981de906264c72', 6, 'option'),
+            ('BinData/BIN0003.tif', '26f0af7fd6f1e0727800d3794840b2589927d2d5ed367124250101122687bcbf', 6, 'option'),
+            ('BinData/BIN0004.tif', '938d6990d42e7ef391af4682aedb00fa0708d4afb07af131997e1db42291e6fb', 6, 'option'),
+            ('BinData/BIN0008.tif', 'fcfb5ab5d9227fc79a789b199350446d4c90b1005e31b9da0f8535cf67ff6cf0', 7, 'prompt'),
+            ('BinData/BIN0001.tif', '8c1afc5a6d796401da588b8cfff536dfa50b28418b34bc9b6ed1d8bdf897cece', 10, 'prompt')],
         ('local', 2023, 'construction'): [
             ('BinData/BIN0002.tif', '7c5deb44c74e942250b8a13cf4ee1e4c5f38fc6d151a180d0811b789271b8a97', 5, 'prompt'),
             ('BinData/BIN0001.tif', '7dbed60786737cab7eba3f942143d050877baf35cb306db6d7e5f08670dd95c4', 14, 'prompt')],
@@ -497,6 +506,9 @@ def build(r, *, check=True):
         if subject == 'tax':
             instructions = ('○본 과목 풀이 시 세부담 최소화를 가정하며, 주어진 자료 이외의 다른 사항은 고려하지 않음'
                             '○' + instructions)
+    elif (exam, year, subject) == ('local', 2023, 'structure'):
+        instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
+                        '건축구조기준: KDS 41 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함')
     elif year == 2025 and subject == 'structure':
         instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
                         '건축구조기준: KDS 41 00 00)에 부합하도록 출제함')
