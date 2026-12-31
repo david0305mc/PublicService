@@ -3721,3 +3721,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 정보보호론](mobile/content/reviews/nine-local-2021-security.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,859개 수록.
 
 [지방직 건축구조](mobile/content/reviews/nine-local-2021-structure.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,879개 수록.
+
+[지방직 사회복지학개론](mobile/content/reviews/nine-local-2021-welfare.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,899개 수록.
