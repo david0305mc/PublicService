@@ -1353,3 +1353,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-statisticsintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 4개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 줄기-잎 그림과 표 7개, 합 기호 수식, 누적분포함수 그림 4개를 인쇄면과 눈으로 대조. 계산 문항 전부 검산
 - 앱 mobile-9a9f8e688301067662e9, 기존 15,040문항 원장 유지, 총 15,060문항. 9급 누적 10,161개. Python 147개, Node 5개, Flutter 887개(360 폭 포함), 이미지 4,236개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,399개 번호에 무효 문항 포함. 다음은 2022 국가직 이용 조건 재확인.
+
+### 2022년 국가직 건축계획 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2022-construction.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 노인복지법·주택법 시행령·피난방화규칙 조문 대조. 편의증진법 시행규칙 별표 1은 열지 않음
+- 앱 mobile-750210f7e05bc8a27596, 기존 15,060문항 원장 유지, 총 15,080문항. 9급 누적 10,181개. Python 147개, Node 5개, Flutter 888개(360 폭 포함), 이미지 4,236개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,379개 번호에 무효 문항 포함. 다음은 2022 국가직 조경학 가책형 1번.

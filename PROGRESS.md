@@ -3457,3 +3457,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 전자공학개론](mobile/content/reviews/nine-national-2023-electronics.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,501개 수록.
 
 [국가직 통계학개론](mobile/content/reviews/nine-national-2023-statisticsintro.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,521개 수록.
+
+[국가직 건축계획](mobile/content/reviews/nine-national-2022-construction.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,541개 수록.
