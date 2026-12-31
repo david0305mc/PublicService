@@ -1311,3 +1311,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2023-structure.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 6개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 그림 6개를 인쇄면과 대조. 4·7·8·15번 검산. 구조설계기준·건축구조기준 원문은 따로 열지 않고 알려진 기준값으로 풀이
 - 앱 mobile-5cbe14ad1d5527791872, 기존 14,900문항 원장 유지, 총 14,920문항. 9급 누적 10,021개. Python 143개, Node 5개, Flutter 880개(360 폭 포함), 이미지 4,180개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,539개 번호에 무효 문항 포함. 다음은 2023 국가직 공업화학 나책형 1번.
+
+### 2023년 국가직 공업화학 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2023-industrialchemistry.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 10개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 반응식과 구조식 그림 10개를 인쇄면과 대조. 4·11·16번 검산
+- 앱 mobile-a8dcd5bcc2001217eb55, 기존 14,920문항 원장 유지, 총 14,940문항. 9급 누적 10,041개. Python 143개, Node 5개, Flutter 881개(360 폭 포함), 이미지 4,190개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,519개 번호에 무효 문항 포함. 다음은 2023 국가직 기계설계 나책형 1번.
