@@ -3391,3 +3391,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 기계일반](mobile/content/reviews/nine-national-2023-machine.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,841개 수록.
 
 [국가직 식용작물](mobile/content/reviews/nine-national-2023-food.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,861개 수록.
+
+[국가직 재배학개론](mobile/content/reviews/nine-national-2023-crop.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,881개 수록.
