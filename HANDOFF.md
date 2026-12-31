@@ -1101,3 +1101,9 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2023-chemicalengineering.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 17번 흐름도 확인. 1·5·9·11~17번 검산. 14번 농도비의 인쇄 분수는 한 줄 분수로 옮김
 - 앱 mobile-f30c9e03ba7c1c866a8d, 기존 14,200문항 원장 유지, 총 14,220문항. 9급 누적 9,321개. Python 137개, Node 5개, Flutter 788개(360 폭 포함), 이미지 4,101개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,239개 번호에 무효 문항 포함. 다음은 2023 지방직 환경공학개론 B책형 1번, 이어 회계학.
+
+### 2023년 지방직 환경공학개론 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2023-engineering.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 5개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 연기 형태 4개·1/C 그래프·표 2개를 인쇄면과 대조. 2·5·6·10·11·12·15·16·17·19번 검산. 9번은 대기환경보전법 시행규칙 11조(2023-05-25 시행), 20번은 폐기물관리법 2조와 시행령 3조 확인. 시행령 별표 1은 열지 못해 공식 정답과 교과 지식으로 확인
+- 앱 mobile-eb5f0eeefe8576d2868e, 기존 14,220문항 원장 유지, 총 14,240문항. 9급 누적 9,341개. Python 137개, Node 5개, Flutter 789개(360 폭 포함), 이미지 4,106개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,219개 번호에 무효 문항 포함. 다음은 2023 지방직 회계학 B책형 1번.

@@ -3373,3 +3373,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 화학](mobile/content/reviews/nine-local-2023-chemistry.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,661개 수록.
 
 [지방직 화학공학일반](mobile/content/reviews/nine-local-2023-chemicalengineering.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,681개 수록.
+
+[지방직 환경공학개론](mobile/content/reviews/nine-local-2023-engineering.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,701개 수록.
