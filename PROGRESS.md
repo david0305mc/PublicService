@@ -3507,3 +3507,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 관세법개론](mobile/content/reviews/nine-national-2022-customs.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,001개 수록.
 
 [국가직 국제법개론](mobile/content/reviews/nine-national-2022-international.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,021개 수록.
+
+[국가직 노동법개론](mobile/content/reviews/nine-national-2022-laborintro.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,041개 수록.
