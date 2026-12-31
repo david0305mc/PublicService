@@ -860,6 +860,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('100분의 □이다', rows[14]['prompt'])
         self.assertEqual(rows[14]['options'], ['5', '10', '15', '20'])
 
+    def test_2024_local_food(self):
+        rows = read('mobile/content/nine-history/local-2024-food.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 2, 2, 1, 2, 3, 2, 1, 3, 2, 4, 4, 1, 1, 4, 1, 3, 2, 1, 4])
+        self.assertIn('수전기', rows[6]['prompt'])
+        self.assertEqual(rows[6]['options'][1].split(), ['10', '40', '80'])
+        self.assertIn('IR8//Yukara', rows[10]['prompt'])
+        self.assertIn('ㅁ.', rows[11]['prompt'])
+        self.assertIn('청예사료', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
