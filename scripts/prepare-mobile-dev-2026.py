@@ -14,7 +14,7 @@ from PIL import Image
 
 from hwp_math import convert, plain as math_label
 from hwpx import extract_hwpx, inline_text
-from mobile_reviewed_layout import Layout
+from mobile_reviewed_layout import Layout, join_numbered
 from mobile_subject_gaps import ROOT, read, verified, normalize, original
 
 spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mobile-civil-history.py')
@@ -1932,10 +1932,14 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         expected = ['option-boundary-review-required:6']
     if journals:
         expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
-    if r.get('layout', {}).get('choices'):
+    joined = r.get('layout', {}).get('joined', [])
+    if joined or r.get('layout', {}).get('choices'):
         assert not expected
-        expected = [f"option-boundary-review-required:{c['number']}" for c in r['layout']['choices']]
+        expected = ['question-boundary-review-required'] if joined else []
+        expected += [f"option-boundary-review-required:{n}" for n in
+                     sorted(c['number'] for c in [*joined, *r['layout'].get('choices', [])])]
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
+    draft['questions'] = join_numbered(draft['questions'], joined)
     assert [q['number'] for q in draft['questions']] == NUMBERS
     styles = {}
     for xml in draft['charStylesXml']:

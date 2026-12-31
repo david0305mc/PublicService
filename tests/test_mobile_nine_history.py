@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
+import mobile_reviewed_layout as scope_layout
+
 builder = runpy.run_path(str(ROOT/'scripts/prepare-mobile-nine-history.py'))
 read = builder['read']
 
@@ -1207,6 +1209,56 @@ class ReviewedNineHistory(unittest.TestCase):
                 builder['notice_terms']({**terms, 'record': {**terms['record'], k: v}}, r, source)
         with self.assertRaises(ValueError):
             builder['notice_terms'](terms, r, {**source, 'archiveSha256': 'a'*64})
+
+    def test_ministry_originals_terms(self):
+        terms = read('mobile/content/reviews/terms-ministry-originals.json')
+        r = dict(examType='national', year=2022, catalogUrl=terms['catalogUrl'], termsNote=terms['termsNote'],
+                 sourceSha256=terms['files']['national-2022'][0]['sha256'])
+        builder['ministry_terms'](terms, r)
+        for bad in (dict(r, sourceSha256='a'*64), dict(r, year=2021), dict(r, examType='local'),
+                    dict(r, termsNote=''), dict(r, catalogUrl='https://www.data.go.kr/data/1/fileData.do')):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                builder['ministry_terms'](terms, bad)
+        for k, v in [('useScopeCode', 'COEX01'), ('dataCpyrhtensureAt', 'Y'), ('insttNm', '다른 기관')]:
+            with self.subTest(k), self.assertRaises(ValueError):
+                builder['ministry_terms']({**terms, 'record': {**terms['record'], k: v}}, r)
+        # Every regular paper kept from the 2020-2022 notices is in the bundle.
+        for s in read('data/expansion/sources.json')['entries']:
+            files = terms['files'].get(f"{s['examType']}-{s['year']}")
+            if files and s['examType'] == 'national' and s['path'].endswith('.hwp'):
+                self.assertIn(s['sha256'], [f['sha256'] for f in files])
+
+    def test_printed_question_label(self):
+        layout = scope_layout.Layout(dict(layout={}), {'0': {}}, {})
+        def line(text):
+            return [dict(type='text', text=text, charStyle='0')]
+        def question(first):
+            return dict(number=1, promptBlocks=[line(first)],
+                        options=[dict(number=i, blocks=[line(m + ' 보기')]) for i, m in enumerate('①②③④', 1)])
+        for first in ('1.\t물음', '문  1.\t물음', ' 문 1. 물음'):
+            prompt, options = layout.question(question(first), lambda v: '')
+            self.assertEqual((prompt[0][0]['text'], len(options)), ('물음', 4))
+        for first in ('문 2. 물음', '문항 1. 물음', '물음'):
+            with self.subTest(first), self.assertRaises(ValueError):
+                layout.question(question(first), lambda v: '')
+
+    def test_numbered_paragraph_inside_question(self):
+        parts = [dict(number=5, promptBlocks=['물음'], options=[]), dict(number=3, promptBlocks=['3. 정의'], options=['가']),
+                 dict(number=6, promptBlocks=['다음'], options=['나'])]
+        joined = scope_layout.join_numbered(parts, [dict(number=5, heading=3)])
+        self.assertEqual([q['number'] for q in joined], [5, 6])
+        self.assertEqual((joined[0]['promptBlocks'], joined[0]['options']), (['물음', '3. 정의'], ['가']))
+        self.assertEqual(parts[0]['promptBlocks'], ['물음'])
+        for bad in (dict(number=5, heading=4), dict(number=6, heading=3)):
+            with self.subTest(bad), self.assertRaises((ValueError, IndexError)):
+                scope_layout.join_numbered(parts, [bad])
+
+    def test_explanations_are_plain_text(self):
+        # The app prints explanations as they are, so index marks must be real characters.
+        for path in sorted((ROOT/'mobile/content/nine-history').glob('*.json')):
+            for q in read(path)['questions']:
+                for text in [q['explanation'], *q['choiceNotes']]:
+                    self.assertNotRegex(text, r'[_^]\{|__\{', f"{path.name} {q['number']}")
 
     def test_accepted_answers(self):
         # A final key with two right choices must be kept whole, never cut to one.

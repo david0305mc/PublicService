@@ -162,10 +162,23 @@ def letters(text):
     return sorted(c for c in text if not c.isspace())
 
 
+def join_numbered(questions, joined):
+    """Put back a quoted paragraph such as "3. ..." that was read as the next question."""
+    result = list(questions)
+    for item in joined:
+        i, = [i for i, q in enumerate(result) if q['number'] == item['number'] and not q['options']]
+        part = result.pop(i+1)
+        if part['number'] != item['heading']:
+            raise ValueError(f"{item['number']}번 안의 번호 문단 확인 필요")
+        result[i] = dict(result[i], promptBlocks=result[i]['promptBlocks'] + part['promptBlocks'],
+                         options=part['options'])
+    return result
+
+
 class Layout:
     def __init__(self, review, styles, paths):
         self.data = review['layout']
-        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices'}
+        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices', 'joined'}
         if unknown:
             raise ValueError(f'배치 항목 확인 필요 {unknown}')
         self.styles, self.paths = styles, paths
@@ -221,7 +234,10 @@ class Layout:
 
     def question(self, q, plain):
         n = q['number']
-        prompt = self.paragraphs(q['promptBlocks'], f'{n}.')
+        # Papers up to 2022 print the number as "문 1.".
+        first = ''.join(t.get('text', '') for t in q['promptBlocks'][0]).replace('\t', '  ')
+        label = re.match(rf'\s*(문 +{n}\.)', first)
+        prompt = self.paragraphs(q['promptBlocks'], label[1] if label else f'{n}.')
         tabled = self.items('choices', n)
         if [o['number'] for o in q['options']] != ([] if tabled else [1, 2, 3, 4]):
             raise ValueError(f'{n}번 선지 확인 필요')

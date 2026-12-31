@@ -90,13 +90,25 @@ def notice_terms(terms, r, source):
     return f"data/originals/browser/{source['archiveSha256']}.zip"
 
 
+def ministry_terms(terms, r):
+    """The ministry's open bundle must hold this very paper."""
+    record = terms['record']
+    require(terms['catalogUrl'] == r['catalogUrl'] == f"https://www.data.go.kr/data/{record['publicDataPk']}/fileData.do"
+            and terms['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
+            and record['insttNm'] == '인사혁신처' and record['dataUrl'] == terms['post']['url']
+            and (record['useScopeCode'], record['usePrmisnEnnc'], record['dataCpyrhtensureAt']) == ('COEX07', 'N', 'N'),
+            '이용 조건')
+    files = terms['files'].get(f"{r['examType']}-{r['year']}", [])
+    require(r['sourceSha256'] in [f['sha256'] for f in files], '공개 원본 묶음')
+
+
 def build(r, *, check=True):
     exam, year, subject = r['examType'], r['year'], r['subjectId']
     if exam == 'regional9':
         require(year in (2023, 2024, 2025) and not r['pending'], '지역인재 검토 범위')
         first = runpy.run_path(str(ROOT / 'scripts/prepare-mobile-first.py'))
         return first['build'](r)
-    require(exam in ('national', 'local') and 2022 <= year <= 2025, '시행처·연도')
+    require(exam in ('national', 'local') and 2020 <= year <= 2025, '시행처·연도')
     require(r['examId'] == f'{exam}-9-{year}', '시험 ID')
     base, = [p for p in read('mobile/assets/bank/index.json')['papers']
              if p.get('examId') == r['examId'] and p['subjectId'] == 'korean']
@@ -113,6 +125,10 @@ def build(r, *, check=True):
             source.get('candidateFile', f"data/staging/{source['sha256']}/questions.json") == r['stagingFile'], '원장')
     if (exam, year) == ('national', 2023):
         archive_path = notice_terms(read('mobile/content/reviews/terms-national-2023.json'), r, source)
+    elif year <= 2022:
+        ministry_terms(read('mobile/content/reviews/terms-ministry-originals.json'), r)
+        require(source['sourceUrl'] == r['sourceUrl'], '공고')
+        archive_path = f"data/originals/browser/{source['archiveSha256']}.zip"
     else:
         require(source['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
                 and source['sourceUrl'] == r['catalogUrl'], '이용 조건')
@@ -129,11 +145,13 @@ def build(r, *, check=True):
     # The final key can accept more than one choice.
     accepted = {int(n): tuple(v) for n, v in r.get('accepted', {}).items()}
     require(all(len(v) > 1 and v[0] == r['answers'][n-1] for n, v in accepted.items())
-            and key == [accepted.get(n, (v,)) for n, v in enumerate(r['answers'], 1)], '최종정답')
+            and key == [accepted.get(n, (v,) if v else ()) for n, v in enumerate(r['answers'], 1)], '최종정답')
     require(not r['expertReviewed'] and not r['currentStandardReviewed'], '검토 구분')
     pending = {
         ('national', 2024, 'network'): [6, 9, 13, 20],
         ('national', 2024, 'systemsecurity'): [4, 16, 18, 20],
+        # The final key says "정답 없음", so the question cannot be graded.
+        ('national', 2022, 'electrical'): [8],
     }.get((exam, year, subject), [])
     require([p['number'] for p in r.get('pending', [])] == pending, '보류 번호')
     for item in r.get('pending', []):
