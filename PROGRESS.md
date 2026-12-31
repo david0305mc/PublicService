@@ -3623,3 +3623,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 기계설계](mobile/content/reviews/nine-national-2021-design.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 880개 수록.
 
 [국가직 재난관리론](mobile/content/reviews/nine-national-2021-disaster.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 900개 수록.
+
+[국가직 경제학개론](mobile/content/reviews/nine-national-2021-economicsintro.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 920개 수록.
