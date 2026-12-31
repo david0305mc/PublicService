@@ -1331,6 +1331,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[14]['options'], list('①②③④'))
         self.assertIn('A: ____ B: Thank you!', rows[4]['prompt'])
 
+    def test_2022_regional_history(self):
+        r = read('mobile/content/reviews/nine-regional9-2022-history.json')
+        rows = read('mobile/content/nine-history/regional9-2022-history.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [3, 4, 3, 2, 1, 4, 3, 3, 1, 4, 3, 4, 1, 1, 2, 4, 4, 2, 2, 3])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [])
+        self.assertTrue(all(row['booklet'] == '나' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertIn('『기기도설』', rows[5]['options'][2])
+        self.assertIn('(가)의 장군 살리타', rows[13]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

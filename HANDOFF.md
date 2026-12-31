@@ -1761,3 +1761,9 @@
 - [2022-09-03 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4189)와 [2022-09-13 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4191) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2022-english.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 공개 묶음의 HWP와 공고 PDF 본문을 대조하고 인쇄면 이미지를 확인
 - 앱 mobile-48e455fadb5054d54503, 기존 16,393문항 원장 유지, 총 16,413문항. 9급 누적 11,514개. Python 150개, Node 5개, Flutter 993개(360 폭 포함), 이미지 4,430개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 46개 번호에 무효 문항 포함. 다음은 2022 지역인재 한국사 나책형 1번.
+
+### 2022년 지역인재 한국사 나책형
+
+- [2022-09-03 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4189)와 [2022-09-13 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4191) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2022-history.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 공개 묶음의 HWP와 공고 PDF 본문을 대조하고 사진과 인쇄면을 확인
+- 앱 mobile-d02a96af4f8eefd94d9d, 기존 16,413문항 원장 유지, 총 16,433문항. 9급 누적 11,534개. Python 151개, Node 5개, Flutter 1013개(360 폭 포함), 이미지 4,450개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 26개 번호에 무효 문항 포함. 다음은 2021 국가직 누락 과목 나책형 1번.

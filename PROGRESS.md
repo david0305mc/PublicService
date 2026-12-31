@@ -3593,3 +3593,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지역인재 국어](mobile/content/reviews/nine-regional9-2022-korean.json) 2022년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,854개 수록.
 
 [지역인재 영어](mobile/content/reviews/nine-regional9-2022-english.json) 2022년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,874개 수록.
+
+[지역인재 한국사](mobile/content/reviews/nine-regional9-2022-history.json) 2022년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,894개 수록.

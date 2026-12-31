@@ -103,6 +103,7 @@ void main() {
           (2023, 'history'),
           (2023, 'english'),
           (2023, 'korean'),
+          (2022, 'history'),
           (2022, 'english'),
           (2022, 'korean'),
         ]),
