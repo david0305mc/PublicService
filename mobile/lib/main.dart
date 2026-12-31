@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' show Random;
 import 'dart:io';
 import 'dart:async';
 
@@ -28,6 +29,7 @@ part 'exam_picker.dart';
 part 'home_views.dart';
 part 'catalog_views.dart';
 part 'shelf_views.dart';
+part 'review_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
 part 'question_text.dart';
@@ -319,13 +321,11 @@ class _HomeState extends State<Home> {
   late final textSearch = _TextSearch(c.bank);
   bool includeSamples = false;
   bool starsOnly = false;
-  String reviewFilter = 'due';
+  final revisions = _ReviewOptions();
   // The library and the question finder share one scope.
   ExamScope scope = ExamScope.mine;
-  bool reviewOthers = false;
   final shelf = _ShelfOptions();
   late String examKey;
-  int reviewBatch = 10;
   void updateView(VoidCallback action) => setState(action);
   @override
   void initState() {
@@ -345,7 +345,7 @@ class _HomeState extends State<Home> {
     if (examKey == currentExamKey) return;
     examKey = currentExamKey;
     scope = ExamScope.mine;
-    reviewOthers = false;
+    revisions.reset();
     shelf.reset();
     clearFilters();
     searching = false;
@@ -364,6 +364,8 @@ class _HomeState extends State<Home> {
     c.removeListener(followExam);
     shelf.search.dispose();
     shelf.scroll.dispose();
+    revisions.search.dispose();
+    revisions.scroll.dispose();
     catalogScroll.dispose();
     librarySearch.dispose();
     textSearch.dispose();
@@ -494,8 +496,8 @@ class _HomeState extends State<Home> {
         titleSpacing: 12,
         title: tab == 2 && shelf.editing
             ? Text('${shelf.selected.length}권 선택')
-            : tab == 1 || tab == 2
-            ? catalogTitle(isShelf: tab == 2)
+            : tab == 1 || tab == 2 || tab == 3
+            ? catalogTitle()
             : FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -506,7 +508,9 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
-        actions: tab == 2
+        actions: tab == 3
+            ? [reviewSearchButton()]
+            : tab == 2
             ? shelfActions(saved)
             : tab == 1
             ? [if (!searching) catalogShortcuts(), catalogSearchButton()]
@@ -575,7 +579,7 @@ class _HomeState extends State<Home> {
                 dashboardV2(reviewToday, due.length - reviewToday.length),
                 libraryV2(),
                 shelfV2(saved),
-                review(due),
+                review(),
                 settings(),
               ],
             ),
@@ -816,94 +820,6 @@ class _HomeState extends State<Home> {
       onTap: c.busy ? null : () => begin([q]),
     ),
   );
-  Widget review(List<Question> due) {
-    // Every list is split the same way, so hidden records are always counted.
-    final all = {
-      'wrong': wrong,
-      'due': due,
-      'star': c.bank.questions
-          .where((q) => c.bookmarks.contains(q.id))
-          .toList(),
-    };
-    final shown = {
-      for (final e in all.entries)
-        e.key: reviewOthers ? e.value : e.value.where(c.matchesMyExam).toList(),
-    };
-    final pool = shown[reviewFilter]!;
-    final others = all[reviewFilter]!.where((q) => !c.matchesMyExam(q)).length;
-    final batch = pool.take(reviewBatch).toList();
-    final minutes = c.reviewMinutes(batch.length);
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        heading('REVIEW', '다시 보면, 내 것이 돼요', '오답과 복습할 문제를 모았어요.'),
-        if (c.hasExam)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              reviewOthers ? '모든 시험' : c.examTitle,
-              style: const TextStyle(fontWeight: FontWeight.w700, color: pine),
-            ),
-          ),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final entry in {
-              'wrong': '오답 ${shown['wrong']!.length}',
-              'due': '오늘 복습 ${shown['due']!.length}',
-              'star': '즐겨찾기 ${shown['star']!.length}',
-            }.entries)
-              ChoiceChip(
-                label: Text(entry.value),
-                selected: reviewFilter == entry.key,
-                onSelected: (_) => setState(() => reviewFilter = entry.key),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final count in [5, 10, 20])
-              ChoiceChip(
-                label: Text('$count문제씩'),
-                selected: reviewBatch == count,
-                onSelected: (_) => setState(() => reviewBatch = count),
-              ),
-          ],
-        ),
-        if (reviewOthers || others > 0)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () => setState(() => reviewOthers = !reviewOthers),
-              child: Text(reviewOthers ? '내 시험만 보기' : '다른 시험 $others문제 보기'),
-            ),
-          ),
-        Text(
-          '이번에 ${batch.length}문제${minutes == null ? '' : ' · 예상 약 $minutes분'}',
-          style: const TextStyle(color: pine),
-        ),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: pool.isEmpty || c.busy
-              ? null
-              : () => begin(batch, label: '복습', mode: 'review'),
-          child: const Text('복습 시작하기'),
-        ),
-        const SizedBox(height: 20),
-        if (pool.isEmpty)
-          panel(
-            const Text(
-              '아직 모인 문제가 없어요.\n문제를 풀면 복습할 내용이 여기에 쌓입니다.',
-              style: TextStyle(height: 1.7),
-            ),
-          ),
-        ...pool.map(questionTile),
-      ],
-    );
-  }
-
   Widget stats() {
     final attempts = c.attempts;
     final correct = attempts.where((a) => a['correct'] == true).length;

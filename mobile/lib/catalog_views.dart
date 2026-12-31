@@ -1,42 +1,63 @@
 part of 'main.dart';
 
+String examGroup(String source) => switch (source) {
+  'national' || 'local' || 'regional9' => '9급',
+  'national7' || 'local7' || 'psat7' => '7급',
+  'realtor-stage1' || 'realtor-stage2' => '공인중개사',
+  'hann' => '한능검',
+  'driving' => '운전면허',
+  _ => sourceLabelV2(source),
+};
+
 enum _Layout { compact, large, list }
 
 enum _Facet { category, exam, source, track, subject, year }
 
 extension _CatalogViews on _HomeState {
-  Widget catalogTitle({required bool isShelf}) => AnimatedSwitcher(
-    duration: const Duration(milliseconds: 180),
-    transitionBuilder: (child, animation) => SizeTransition(
-      axis: Axis.horizontal,
-      alignment: Alignment.centerRight,
-      sizeFactor: animation,
-      child: child,
-    ),
-    layoutBuilder: (current, previous) => Stack(
-      alignment: Alignment.centerRight,
-      children: [...previous, ?current],
-    ),
-    child: (isShelf ? shelf.searching : searching)
-        ? TextField(
-            controller: isShelf ? shelf.search : librarySearch,
-            autofocus: true,
-            decoration: const InputDecoration(
-              hintText: '시험명, 과목, 연도',
-              border: InputBorder.none,
+  Widget catalogTitle() {
+    final (title, active, controller) = switch (tab) {
+      2 => ('내 책장', shelf.searching, shelf.search),
+      3 => ('복습', revisions.searching, revisions.search),
+      _ => ('기출문제', searching, librarySearch),
+    };
+    return AnimatedSwitcher(
+      key: ValueKey(tab),
+      duration: const Duration(milliseconds: 180),
+      transitionBuilder: (child, animation) => SizeTransition(
+        axis: Axis.horizontal,
+        alignment: Alignment.centerRight,
+        sizeFactor: animation,
+        child: child,
+      ),
+      layoutBuilder: (current, previous) => Stack(
+        alignment: Alignment.centerRight,
+        children: [...previous, ?current],
+      ),
+      child: active
+          ? TextField(
+              controller: controller,
+              autofocus: true,
+              decoration: InputDecoration(
+                hintText: tab == 3 ? '문제 미리보기, 과목, 시험명' : '시험명, 과목, 연도',
+                border: InputBorder.none,
+              ),
+              onChanged: (_) => updateView(() {
+                if (tab == 2) shelf.top();
+                if (tab == 3) revisions.top();
+              }),
+            )
+          : Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
             ),
-            onChanged: (_) => updateView(() {
-              if (isShelf) shelf.top();
-            }),
-          )
-        : Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              isShelf ? '내 책장' : '기출문제',
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-            ),
-          ),
-  );
+    );
+  }
 
   Widget catalogShortcuts() => PopupMenuButton<VoidCallback>(
     tooltip: '기출문제 바로가기',
@@ -143,18 +164,7 @@ extension _CatalogViews on _HomeState {
           '분류',
           (p) => examCategoryOf(p.first.data)?.label ?? p.program,
         ) &&
-        facet(
-          _Facet.exam,
-          '시험',
-          (p) => switch (p.source) {
-            'national' || 'local' || 'regional9' => '9급',
-            'national7' || 'local7' || 'psat7' => '7급',
-            'realtor-stage1' || 'realtor-stage2' => '공인중개사',
-            'hann' => '한능검',
-            'driving' => '운전면허',
-            _ => sourceLabelV2(p.source),
-          },
-        ) &&
+        facet(_Facet.exam, '시험', (p) => examGroup(p.source)) &&
         facet(_Facet.source, '시행처', (p) => sourceLabelV2(p.source))) {
       if (papers.isNotEmpty &&
           papers.first.program == 'civil-service' &&

@@ -228,9 +228,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(NavigationDestination).at(3));
       await tester.pumpAndSettle();
-      expect(find.text('이번에 1문제'), findsOneWidget);
-      await tester.ensureVisible(find.text('복습 시작하기'));
-      await tester.tap(find.text('복습 시작하기'));
+      expect(find.text('1문제 복습 시작'), findsOneWidget);
+      await tester.ensureVisible(find.text('1문제 복습 시작'));
+      await tester.tap(find.text('1문제 복습 시작'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('새로 시작'));
       await tester.pumpAndSettle();

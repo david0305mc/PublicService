@@ -408,8 +408,7 @@ extension _HomeLibraryViews on _HomeState {
       child: Text(label, textAlign: TextAlign.center),
     );
     void showReview() => updateView(() {
-      reviewFilter = 'due';
-      reviewOthers = false;
+      revisions.reset();
       tab = 3;
     });
     return ListView(
@@ -669,8 +668,7 @@ extension _HomeLibraryViews on _HomeState {
         if (otherDue > 0)
           TextButton(
             onPressed: () => updateView(() {
-              reviewFilter = 'due';
-              reviewOthers = true;
+              revisions.reset(all: true);
               tab = 3;
             }),
             child: Text('다른 시험 복습 $otherDue문제 보기'),

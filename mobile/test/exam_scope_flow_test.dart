@@ -338,10 +338,10 @@ void main() {
     await tab(tester, 3);
     for (final label in ['오답', '오늘 복습', '즐겨찾기']) {
       await tap(tester, find.widgetWithText(ChoiceChip, '$label 1'));
-      expect(find.text('이번에 1문제'), findsOneWidget);
-      await tap(tester, find.text('다른 시험 1문제 보기'));
+      expect(find.text('1문제 복습 시작'), findsOneWidget);
+      await tap(tester, find.widgetWithText(ChoiceChip, '모든 시험'));
       expect(find.widgetWithText(ChoiceChip, '$label 2'), findsOneWidget);
-      await tap(tester, find.text('내 시험만 보기'));
+      await tap(tester, find.widgetWithText(ChoiceChip, '내 시험'));
     }
     expect(c.export(), before);
     expect(tester.takeException(), isNull);
