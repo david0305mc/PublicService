@@ -14,6 +14,7 @@ from PIL import Image
 
 from hwp_math import convert, plain as math_label
 from hwpx import extract_hwpx, inline_text
+from mobile_reviewed_layout import Layout
 from mobile_subject_gaps import ROOT, read, verified, normalize, original
 
 spec = importlib.util.spec_from_file_location('civil', ROOT/'scripts/prepare-mobile-civil-history.py')
@@ -1899,6 +1900,15 @@ def journal_options(xml, number):
     return groups
 
 
+def media_places(prompt, options):
+    media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
+             for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
+    media.extend(dict(path=t['path'], alt=t['alt'], target='option', optionIndex=index, afterParagraph=i)
+                 for index, option in enumerate(options) for i, line in enumerate(option)
+                 for t in line if t['type'] == 'image')
+    return media
+
+
 def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     folder = "images/{examType}/{year}/{subjectId}/".format(**r)
     binary = r['format'] == 'hwp'
@@ -2038,9 +2048,17 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     included = [q for q in draft['questions'] if q['number'] not in pending]
     assert len(included) == len(r['solutions'])
+    reviewed = Layout(r, styles, paths) if 'layout' in r else None
+    if reviewed:
+        reviewed.native(draft['nativeObjects'])
     for q, s in zip(included, r['solutions']):
         assert q['number'] == s['number']
         n = q['number']
+        if reviewed:
+            prompt, options = reviewed.question(q, plain)
+            rows.append(civil.make_record(r, name, n, s, plain(prompt), list(map(plain, options)), prompt,
+                                          options, media_places(prompt, options), pending))
+            continue
         if r['subjectId'] in ('accountingprinciples', 'accounting') and r['year'] == 2025 and r['examType'] == 'national':
             # In some HWP runs the period is styled as the first character of the stem.
             first = q['promptBlocks'][0]
@@ -2486,15 +2504,13 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             for mark, code, choice in zip('①②③④', ['BY NC SA', 'BY NC ND', 'BY SA', 'BY ND'], options):
                 icon, = [t for line in choice for t in line if t['type'] == 'image']
                 icon['alt'] = mark+' CC '+code
-        media = [dict(path=t['path'], alt=t['alt'], target='prompt', optionIndex=None, afterParagraph=i)
-                 for i, line in enumerate(prompt) for t in line if t['type'] == 'image']
-        media.extend(dict(path=t['path'], alt=t['alt'], target='option', optionIndex=index, afterParagraph=i)
-                     for index, option in enumerate(options) for i, line in enumerate(option)
-                     for t in line if t['type'] == 'image')
+        media = media_places(prompt, options)
         rows.append(civil.make_record(r, name, n, s, plain(prompt), list(map(plain, options)),
                                       prompt, options, media, pending))
         if printed:
             rows[-1]['original']['includesChoices'] = True
+    if reviewed:
+        reviewed.finish()
     return rows, figures
 
 

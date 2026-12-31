@@ -1098,6 +1098,47 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('δ', rows[6]['prompt'])
         self.assertIn('480 mm', rows[9]['media'][0]['alt'])
 
+    def test_reviewed_layouts(self):
+        for path in sorted((ROOT/'mobile/content/reviews').glob('nine-*.json')):
+            review = read(path)
+            if 'layout' not in review:
+                continue
+            with self.subTest(path.name):
+                rows = read('mobile/content/nine-history/' + path.name[5:])['questions']
+                pending = [p['number'] for p in review.get('pending', [])]
+                self.assertEqual([q['number'] for q in rows], [n for n in range(1, 21) if n not in pending])
+                self.assertEqual([q['answer'] + 1 for q in rows], [review['answers'][q['number']-1] for q in rows])
+                figures = [n for _, _, n, _ in review['layout']['figures'] if n not in pending]
+                self.assertEqual(sorted(figures), [q['number'] for q in rows for _ in q['media']])
+                for q in rows:
+                    self.assertTrue(all(o.strip() for o in q['options']) and len(set(q['options'])) == 4)
+                    self.assertNotRegex(q['text'], r'[_^]\{|rm |itrm|[\ue000-\uf8ff]')
+                    self.assertTrue(q['choiceNotes'][q['answer']].strip())
+
+    def test_layout_checks(self):
+        layout = runpy.run_path(str(ROOT/'scripts/mobile_reviewed_layout.py'))
+        def show(script):
+            return ''.join({'sub': '_', 'sup': '^'}.get(next((k for k in ('sub', 'sup') if t.get(k)), ''), '')
+                           + t['text'] for t in layout['inline'](script))
+        self.assertEqual(show('rm TRIANGLE  it S`+` rm TRIANGLE  it S _{rm surr it} `>`0'), 'ΔS + ΔS_surr > 0')
+        self.assertEqual(show('rmZn(its)`rarrow {} {} `rmZn ^{2+} (itaq)`+rm2e ^{-}'), 'Zn(s) → Zn^2+(aq) +2e^−')
+        for script in ('{1} over {2}', 'sqrt {2}', 'V _{CH _{4}}', '{a', 'Rarrow', '{bar{AB}}'):
+            with self.assertRaises(ValueError, msg=script):
+                layout['inline'](script)
+        paths, styles = {}, {'0': {}}
+        text = lambda v: [dict(type='text', text=v, charStyle='0')]
+        question = dict(number=1, promptBlocks=[text('1.\t표'), text('구분 값 가 10')],
+                        options=[dict(number=i, blocks=[text(m + v)]) for i, (m, v) in enumerate(zip('①②③④', 'abcd'), 1)])
+        table = dict(number=1, paragraph=1, parts=[dict(caption='표', rows=[['구분', '값'], ['가', '10']])])
+        plain = lambda lines: '\n'.join(''.join(t.get('text', '') for t in line) for line in lines)
+        prompt, _ = layout['Layout']({'layout': dict(tables=[table])}, styles, paths).question(question, plain)
+        self.assertEqual(prompt[1][0]['rows'][1], ['가', '10'])
+        table['parts'][0]['rows'][1][1] = '11'
+        with self.assertRaises(ValueError):
+            layout['Layout']({'layout': dict(tables=[table])}, styles, paths).question(question, plain)
+        with self.assertRaises(ValueError):
+            layout['Layout']({'layout': dict(equations={'x': 'y'})}, styles, paths).finish()
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -21,7 +21,9 @@ for _source in ('bold{rmM_A','rm bold{i','rm bold{j','rm bold{k',
     SOURCE_REPAIRS[_source] = _source + '}'
 
 
-def convert(script):
+def convert(script, *, words=False):
+    """Set words only for reviewed ledgers whose multi-letter names print as words."""
+    named = words
     script = SOURCE_REPAIRS.get(script, script)
     # HWP equation revision 1.3 p.12: apostrophe is a quarter-space,
     # not a derivative/prime. Preserve the original script in learning records.
@@ -42,6 +44,9 @@ def convert(script):
         elif re.fullmatch('[A-Za-z]+', word):
             if len(word) > 1 and any(c.islower() for c in word):
                 # Known products such as Ad, qL, fck have separate script groups.
+                if named and re.fullmatch('[A-Z]?[a-z]+', word):
+                    tokens.append(word)
+                    continue
                 if word not in ('Ad', 'qL', 'wL', 'Pr', 'Pa', 'Kl', 'bh', 'nA'):
                     raise ValueError('Unsupported HWP command: ' + word)
             tokens.extend(word)

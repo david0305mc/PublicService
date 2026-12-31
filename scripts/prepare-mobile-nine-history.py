@@ -449,6 +449,11 @@ def build(r, *, check=True):
         ('local', 2025, 'food'): [
             ('BinData/image2.tif', 'bb50061d17a9aa1981ea1c5c54555da04279f65ad079d4dc501667be8fc8df82', 8, 'prompt')],
     }.get((exam, year, subject), [])
+    layout = r.get('layout')
+    if layout:
+        # Newer ledgers keep their figure list beside the rest of the review.
+        require(not expected, '그림 목록 중복')
+        expected = [tuple(item) for item in layout.get('figures', [])]
     require(placements == expected, '그림 대조 필요')
     if (exam, year, subject) == ('national', 2025, 'algorithms'):
         # The initial heap is inside a nested table, absent from imageCandidates.
@@ -521,6 +526,9 @@ def build(r, *, check=True):
     elif exam == 'national' and year == 2024 and subject in (
             'election', 'laborintro', 'criminal', 'criminalgeneral', 'procedure', 'procedureintro'):
         instructions = '지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함'
+    if layout and layout.get('instructions'):
+        require(instructions is None, '공통 조건 중복')
+        instructions = layout['instructions']
     if instructions and r['format'] == 'hwp':
         preamble = read(r['stagingFile'])['preamble']
         require(instructions in ''.join(t.get('text', '') for line in preamble for t in line), '과목 공통 조건')
