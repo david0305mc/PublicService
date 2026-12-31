@@ -8,7 +8,7 @@ import mobile_past_sheets as sheets
 
 CONTENT = Path(__file__).resolve().parents[1] / 'mobile/content'
 # Advanced rounds whose five choices all have their own explanation.
-NOTED = {76, 75, 74}
+NOTED = set(range(73, 77))
 
 
 class PastSheets(unittest.TestCase):
