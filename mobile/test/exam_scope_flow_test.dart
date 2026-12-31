@@ -154,6 +154,36 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('history learners see both ways to solve every round', (
+    tester,
+  ) async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.configureExam('hann-advanced', ['hann']);
+    await open(tester, c);
+    await tab(tester, 1);
+    expect(find.text('앱에서 바로 풀기 · 80·81회'), findsOneWidget);
+    final entry = find.text('문제지 보며 풀기 · 57~79회');
+    await tester.ensureVisible(entry);
+    await tester.pumpAndSettle();
+    await tester.tap(entry);
+    // The sheets are decoded outside the fake clock.
+    for (var i = 0; i < 50 && find.text('심화').evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    expect(chosen(tester, '한능검'), isTrue);
+    expect(chosen(tester, '심화'), isTrue);
+    await tester.scrollUntilVisible(find.textContaining('제79회'), 200);
+    expect(find.textContaining('제79회'), findsOneWidget);
+    await tap(tester, find.byType(BackButton));
+    await tap(tester, find.widgetWithText(ChoiceChip, '자격증 전체'));
+    expect(find.textContaining('문제지 보며 풀기'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('without an exam the library shows all and offers the picker', (
     tester,
   ) async {

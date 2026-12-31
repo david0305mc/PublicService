@@ -89,6 +89,87 @@ void main() {
     expect(find.text('전곡리 주먹도끼'), findsOneWidget);
     expect(find.textContaining('문제지 1쪽 · 1점'), findsOneWidget);
   });
+  testWidgets('choice notes stay hidden until grading on a narrow phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final sheet = sheets.singleWhere(
+      (g) => g['exam'].contains('제76회') && g['subject'] == '심화',
+    );
+    final notes = (sheet['items'][0]['notes'] as List).cast<String>();
+    expect(notes, hasLength(5));
+    await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
+    for (final note in notes) {
+      expect(find.text(note, skipOffstage: false), findsNothing);
+    }
+    await tester.tap(find.byKey(const ValueKey('answer-1-2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('채점하기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('제출'));
+    await tester.pumpAndSettle();
+    expect(find.text(notes.first, skipOffstage: false), findsNothing);
+    await tester.ensureVisible(find.text('1번 · 오답'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1번 · 오답'));
+    await tester.pumpAndSettle();
+    for (final (i, note) in notes.indexed) {
+      final text = find.text(note);
+      await tester.scrollUntilVisible(text, 100);
+      await tester.pumpAndSettle();
+      final box = tester.getRect(text);
+      expect(
+        box.left,
+        greaterThan(tester.getRect(find.text('①②③④⑤'[i])).right),
+      );
+      expect(box.right, lessThanOrEqualTo(344));
+      expect(box.width, greaterThan(230));
+    }
+    expect(tester.takeException(), isNull);
+  });
+  test('only advanced history papers carry choice notes', () {
+    for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
+      if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
+      for (final q in sheet['items']) {
+        expect(q['notes'], isNull);
+      }
+    }
+  });
+  testWidgets('history catalog lists advanced rounds newest first', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 9000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PaperCatalog(papers: Future.value(sheets), agency: '국사편찬위원회'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    List<int> rounds() => [
+      for (final text in tester.widgetList<Text>(
+        find.textContaining(RegExp(r'제\d+회 한국사능력검정시험')),
+      ))
+        int.parse(RegExp(r'제(\d+)회').firstMatch(text.data!)![1]!),
+    ];
+    expect(rounds(), [for (var n = 79; n >= 57; n--) n]);
+    await tester.tap(find.widgetWithText(ChoiceChip, '기본'));
+    await tester.pumpAndSettle();
+    expect(rounds().first, 79);
+    expect(rounds().length, 14);
+    // Other agencies keep the year filter.
+    await tester.tap(find.text('경찰'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ChoiceChip, '2026'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('history credit applies even when left blank', (tester) async {
     final sheet = sheets.singleWhere(
       (g) => g['exam'].contains('제63회') && g['subject'] == '심화',

@@ -63,6 +63,24 @@ class PaperButtons extends StatelessWidget {
   }
 }
 
+/// The number stays apart so that wrapped lines keep their left edge.
+List<Widget> _choiceNotes(List? notes) => [
+  for (final (i, note) in (notes ?? const []).indexed)
+    Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('①②③④⑤'[i], style: const TextStyle(height: 1.5)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(note as String, style: const TextStyle(height: 1.5)),
+          ),
+        ],
+      ),
+    ),
+];
+
 class PaperSheet extends StatefulWidget {
   const PaperSheet({super.key, required this.guide, this.public = false});
   final ExamGuideData guide;
@@ -202,9 +220,17 @@ class _PaperSheetState extends State<PaperSheet> {
                   if (q['answer'] == '*') {
                     return ListTile(
                       title: Text('$label · 전원 정답'),
-                      subtitle: submitted && q['summary'] != null
+                      subtitle: !submitted || q['summary'] == null
+                          ? null
+                          : notes == null
                           ? Text(q['summary'])
-                          : null,
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(q['summary']),
+                                ..._choiceNotes(notes),
+                              ],
+                            ),
                     );
                   }
                   if (submitted && q['summary'] == null) {
@@ -223,12 +249,14 @@ class _PaperSheetState extends State<PaperSheet> {
                         "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}",
                       ),
                       expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                      childrenPadding: notes == null
+                          ? null
+                          : const EdgeInsets.fromLTRB(16, 0, 16, 12),
                       children: [
                         Text(q['topic']),
                         const Text('공:부 자체 해설 · 전문 감수 전'),
                         Text(q['summary']),
-                        for (final (i, note) in (notes ?? const []).indexed)
-                          Text('${i + 1}. $note'),
+                        ..._choiceNotes(notes),
                         for (final id in q['sources'])
                           _SourceLink(
                             guide['sources'][id]['label'],

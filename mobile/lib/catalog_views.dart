@@ -181,6 +181,14 @@ extension _CatalogViews on _HomeState {
           )
           .toList();
     }
+    // Only two history papers are in the bank; the rest need the official PDF.
+    final history =
+        papers.isNotEmpty &&
+        papers.every((p) => p.source == 'hann') &&
+        query.isEmpty;
+    final rounds = [
+      for (final p in papers) ?RegExp(r'제(\d+)회').firstMatch(p.title)?[1],
+    ]..sort();
     final groups = <int, List<StudyPaper>>{};
     for (final p in papers) {
       (groups[p.year] ??= []).add(p);
@@ -222,6 +230,34 @@ extension _CatalogViews on _HomeState {
                         label: const Text('내 시험을 골라 맞는 자료만 보기'),
                       ),
                     ...rows,
+                    if (history) ...[
+                      Card(
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        child: ListTile(
+                          title: const Text('문제지 보며 풀기 · 57~79회'),
+                          subtitle: const Text(
+                            '공식 문제지를 열고 답을 입력하면 채점과 해설을 볼 수 있어요.',
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => PaperCatalog(
+                                papers: loadPaperCatalog(),
+                                agency: '국사편찬위원회',
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Text(
+                        "앱에서 바로 풀기 · ${rounds.join('·')}회",
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
                     Row(
                       children: [
                         Expanded(

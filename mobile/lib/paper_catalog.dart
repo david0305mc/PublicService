@@ -54,6 +54,7 @@ Future<List<ExamGuideData>> loadPaperCatalog([
                       ? "$pageLabel ${note['page']}쪽 · 시험 당시 기준\n${note['summary']}"
                       : "$pageLabel ${note['page']}쪽 · ${points[i]}점\n${note['summary']}",
                   'sources': note['sources'] ?? const <String>[],
+                  if (note['notes'] != null) 'notes': note['notes'],
                 },
                 if (points != null) 'points': int.parse(points[i]),
               },
@@ -65,8 +66,17 @@ Future<List<ExamGuideData>> loadPaperCatalog([
 }
 
 class PaperCatalog extends StatefulWidget {
-  const PaperCatalog({super.key, required this.papers});
+  const PaperCatalog({
+    super.key,
+    required this.papers,
+    this.agency = '경찰청',
+    this.subject = '심화',
+  });
   final Future<List<ExamGuideData>> papers;
+  final String agency;
+
+  /// Which history paper is listed first.
+  final String subject;
   @override
   State<PaperCatalog> createState() => _PaperCatalogState();
 }
@@ -80,8 +90,10 @@ class _PaperCatalogState extends State<PaperCatalog> {
     return '채점 및 해설 $count문항';
   }
 
-  String agency = '경찰청';
+  late String agency = widget.agency;
+  late String level = widget.subject;
   String year = '2026';
+  bool get history => agency == '국사편찬위원회';
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -100,7 +112,12 @@ class _PaperCatalogState extends State<PaperCatalog> {
           final years = all
               .map((g) => (g['examDate'] as String).substring(0, 4))
               .toSet();
-          final shown = all.where((g) => g['examDate'].startsWith(year));
+          // History learners look for a round, so every year is listed at once.
+          final shown = history
+              ? (all.where((g) => g['subject'].endsWith(level)).toList()..sort(
+                  (a, b) => b['examDate'].compareTo(a['examDate'] as String),
+                ))
+              : all.where((g) => g['examDate'].startsWith(year));
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -131,7 +148,7 @@ class _PaperCatalogState extends State<PaperCatalog> {
                             )
                             .toSet();
                         // Some agencies only have sheets for the latest year.
-                        if (!own.contains(year)) year = own.first;
+                        if (!history && !own.contains(year)) year = own.first;
                       }),
                     ),
                 ],
@@ -139,20 +156,28 @@ class _PaperCatalogState extends State<PaperCatalog> {
               Wrap(
                 spacing: 6,
                 children: [
-                  for (final y in years)
-                    ChoiceChip(
-                      label: Text(y),
-                      selected: y == year,
-                      onSelected: (_) => setState(() => year = y),
-                    ),
+                  if (history)
+                    for (final l in ['심화', '기본'])
+                      ChoiceChip(
+                        label: Text(l),
+                        selected: l == level,
+                        onSelected: (_) => setState(() => level = l),
+                      )
+                  else
+                    for (final y in years)
+                      ChoiceChip(
+                        label: Text(y),
+                        selected: y == year,
+                        onSelected: (_) => setState(() => year = y),
+                      ),
                 ],
               ),
               if (agency == '경찰청' && year == '2026')
                 const Text('1차는 최종정답 확인 중입니다.'),
               if (agency == '경찰청' && year == '2022')
                 const Text('2차 경찰학 31번은 공식 답안에 정답 없음으로 표시돼 채점에서 제외합니다.'),
-              if (agency == '국사편찬위원회' && year == '2026')
-                const Text('80·81회 심화는 기출문제에서 풀 수 있습니다.'),
+              if (history && level == '심화')
+                const Text('80·81회 심화는 기출문제에서 바로 풀 수 있습니다.'),
               for (final guide in shown)
                 Card(
                   child: Padding(

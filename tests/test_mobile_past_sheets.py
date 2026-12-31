@@ -7,6 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import mobile_past_sheets as sheets
 
 CONTENT = Path(__file__).resolve().parents[1] / 'mobile/content'
+# Advanced rounds whose five choices all have their own explanation.
+NOTED = {76}
 
 
 class PastSheets(unittest.TestCase):
@@ -62,6 +64,27 @@ class PastSheets(unittest.TestCase):
             for row in rows:
                 self.assertTrue(row['topic'])
                 self.assertGreater(len(row['summary']), 35)
+
+    def test_choice_notes(self):
+        seen = {}
+        rounds = set()
+        for path in sorted((CONTENT / 'paper-notes').glob('*.json')):
+            doc = json.loads(path.read_text())
+            if not any('notes' in row for row in doc['items']):
+                continue
+            sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
+            self.assertEqual(doc['subject'], '심화')
+            rounds.add(int(sheet['exam'].split('제')[1].split('회')[0]))
+            for row in doc['items']:
+                where = (path.stem, row['number'])
+                self.assertEqual(len(row['notes']), sheet['choices'], where)
+                for note in row['notes']:
+                    self.assertEqual(note, note.strip(), where)
+                    self.assertGreater(len(note), 15, where)
+                    self.assertTrue(note.endswith('.'), where)
+                    self.assertNotIn(note, seen, (where, seen.get(note)))
+                    seen[note] = where
+        self.assertEqual(rounds, NOTED)
 
     def test_police_notes(self):
         paths = list((CONTENT / 'paper-notes').glob('police-*.json'))
