@@ -1071,3 +1071,9 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2023-electronics.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 회로도·그래프 20개를 인쇄면과 대조. 6번은 원본이 선지를 표 안에 두어 인쇄면 그대로 네 선지로 나누고 글자 전체를 대조. 6번 파형, 9번 4 V·0.8 kΩ, 13번 9.3 mA, 17번 10,100, 19번 −0.5·3.5 V, 20번 카르노 맵 10칸 검산
 - 앱 mobile-5e2edb2603864fbf3f83, 기존 14,100문항 원장 유지, 총 14,120문항. 9급 누적 9,221개. Python 137개, Node 5개, Flutter 783개(360 폭 포함), 이미지 4,087개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,339개 번호에 무효 문항 포함. 다음은 2023 지방직 지적전산학개론 B책형 1번, 이어 지적측량.
+
+### 2023년 지방직 지적전산학개론 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2023-cadastralcomputing.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 15번 그림 확인. 공간정보관리법 73조, 부동산종합공부시스템 운영 및 관리규정(2021-11-29 시행), 지적원도 데이터베이스 구축 작업기준(2020-08-10 시행) 4·11조의 시험일 시행본 확인. 20번 권한은 규정 별표 1을 열지 못해 공식 정답과 교과 지식으로 확인
+- 앱 mobile-21e3d0a23e50adf707bc, 기존 14,120문항 원장 유지, 총 14,140문항. 9급 누적 9,241개. Python 137개, Node 5개, Flutter 784개(360 폭 포함), 이미지 4,088개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,319개 번호에 무효 문항 포함. 다음은 2023 지방직 지적측량 B책형 1번, 이어 통신이론.
