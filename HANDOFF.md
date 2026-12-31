@@ -1587,3 +1587,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2022-health.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-46365dd931d2ea14d474, 기존 15,819문항 원장 유지, 총 15,839문항. 9급 누적 10,940개. Python 148개, Node 5개, Flutter 926개(360 폭 포함), 이미지 4,314개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 620개 번호에 무효 문항 포함. 다음은 2022 지방직 지방세법 A책형 1번.
+
+### 2022년 지방직 지방세법 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-localtax.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 지방세법·지방세기본법과 시행령 조문 대조. 시행령 제64조의 표와 제11조 제3항 원문은 따로 열지 않음
+- 앱 mobile-c0244ec92c9e4b519093, 기존 15,839문항 원장 유지, 총 15,859문항. 9급 누적 10,960개. Python 148개, Node 5개, Flutter 927개(360 폭 포함), 이미지 4,314개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 600개 번호에 무효 문항 포함. 다음은 2022 지방직 식용작물 A책형 1번.
