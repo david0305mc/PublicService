@@ -1671,3 +1671,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-libraryreference.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면 전체 글자와 최종정답 대조
 - 앱 mobile-27a99d55386c91944e0c, 기존 16,098문항 원장 유지, 총 16,118문항. 9급 누적 11,219개. Python 148개, Node 5개, Flutter 940개(360 폭 포함), 이미지 4,320개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 341개 번호에 무효 문항 포함. 다음은 2022 지방직 자료조직개론 A책형 1번.
+
+### 2022년 지방직 자료조직개론 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-libraryorganization.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 17문항, 선지 해설 68개, 그림 1개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 분류표와 목록규칙 원문을 열지 못한 5·8·9번 보류
+- 앱 mobile-72185759dafb6ff2ca56, 기존 16,118문항 원장 유지, 총 16,135문항. 9급 누적 11,236개. Python 148개, Node 5개, Flutter 941개(360 폭 포함), 이미지 4,321개 및 웹 고정 4,291개 검사 통과.
+- 보류: 5번 KDC 제6판의 별법 기호를 원문으로 확인하지 못함; 8번 DDC 제23판과 KDC 제6판의 문학류 세부 기호를 원문으로 확인하지 못함; 9번 KDC 제6판 900류의 시대와 지역 부가 순서를 원문으로 확인하지 못함 전문감수·현행 전수검토 미완료. 5개년 미수록 324개 번호에 무효 문항 포함. 다음은 2022 지방직 건축계획 A책형 1번.
