@@ -3521,3 +3521,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 건축구조](mobile/content/reviews/nine-national-2022-structure.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,141개 수록.
 
 [국가직 기계설계](mobile/content/reviews/nine-national-2022-design.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,161개 수록.
+
+[국가직 전기기기](mobile/content/reviews/nine-national-2022-machines.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,181개 수록.
