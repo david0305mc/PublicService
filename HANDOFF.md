@@ -1695,3 +1695,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2022-industrialchemistry.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 17개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 구조식 17개를 인쇄면과 대조. 14번의 본문에 이어진 ①·②를 인쇄면대로 선지로 분리
 - 앱 mobile-673e44133a406856f201, 기존 16,173문항 원장 유지, 총 16,193문항. 9급 누적 11,294개. Python 148개, Node 5개, Flutter 944개(360 폭 포함), 이미지 4,344개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 266개 번호에 무효 문항 포함. 다음은 2022 지방직 기계설계 A책형 1번.
+
+### 2022년 지방직 기계설계 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2022-design.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 5개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-bb06bdde53c29aa98f43, 기존 16,193문항 원장 유지, 총 16,213문항. 9급 누적 11,314개. Python 148개, Node 5개, Flutter 945개(360 폭 포함), 이미지 4,349개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 246개 번호에 무효 문항 포함. 다음은 2022 지방직 전기기기 A책형 1번.
