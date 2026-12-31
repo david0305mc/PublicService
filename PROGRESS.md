@@ -3799,3 +3799,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 경제학개론](mobile/content/reviews/nine-national-2020-economicsintro.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,639개 수록.
 
 [국가직 공직선거법](mobile/content/reviews/nine-national-2020-election.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,659개 수록.
+
+[국가직 식용작물](mobile/content/reviews/nine-national-2020-food.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,679개 수록.
