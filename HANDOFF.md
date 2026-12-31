@@ -2008,3 +2008,9 @@
 - [2021-06-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963)와 [2021-06-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2021-accounting.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 계산 문항 전부 검산, 시험일 국가·지방 회계 법령 조문 대조. K-IFRS 원문은 따로 열지 않음
 - 앱 mobile-7128ed0feb425ab3e6aa, 기존 17,192문항 원장 유지, 총 17,212문항. 9급 누적 12,313개. Python 155개, Node 5개, Flutter 1052개(360 폭 포함), 이미지 4,527개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,741개 번호에 무효 문항 포함. 다음은 2021 지방직 지적전산학개론 A책형 1번.
+
+### 2021년 지방직 지적전산학개론 A책형
+
+- [2021-06-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963)와 [2021-06-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2021-cadastralcomputing.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
+- 앱 mobile-234709a72a0b1262a8c2, 기존 17,212문항 원장 유지, 총 17,232문항. 9급 누적 12,333개. Python 155개, Node 5개, Flutter 1053개(360 폭 포함), 이미지 4,528개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,721개 번호에 무효 문항 포함. 다음은 2021 지방직 지적측량 A책형 1번.
