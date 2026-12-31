@@ -119,6 +119,11 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2024, 'structure'): [
+            ('BinData/image2.tif', 'b0f5f104ab4732188049b9b3c6ad3e8fc8d220b88016a6f9e87718f8c7d60320', 6, 'prompt'),
+            ('BinData/image3.tif', 'b3f719a871e1e83f84167128e0b5e807edd4de48bcf3d0dc60175c37c57bc279', 11, 'prompt'),
+            ('BinData/image4.tif', '69b9af0a5c2a11f887952519492b6ab4808d68f5218e3cea65aad63c146a4ae1', 13, 'prompt'),
+            ('BinData/image5.tif', '41cba36a040a2fdd01a26ec7c38a21e8f88dccd4751481445713cc201b8f5361', 18, 'prompt')],
         ('local', 2024, 'construction'): [
             ('BinData/image2.tif', 'b5dd0e2d23177ede858ca3533a276f2f658bbc3afae275fdce99f1af8cbd892e', 7, 'prompt')],
         ('national', 2024, 'chemicalengineering'): [
@@ -434,6 +439,9 @@ def build(r, *, check=True):
     elif year == 2025 and subject == 'structure':
         instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
                         '건축구조기준: KDS 41 00 00)에 부합하도록 출제함')
+    elif (exam, year, subject) == ('local', 2024, 'structure'):
+        instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
+                        '건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함')
     elif (exam, year, subject) == ('national', 2024, 'structure'):
         instructions = ('본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, '
                         '건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00)에 부합하도록 출제함')

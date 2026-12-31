@@ -1425,6 +1425,8 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if script == 'rmmm':
                     line.append(dict(type='text', text='mm', sourceScript=script))
                     continue
+                if image.get('local_structure_2024'):
+                    display = display.replace('LITER', 'ell').replace('liter', 'ell')
                 if image.get('structure_2024'):
                     key = ''.join(script.split())
                     value = {'varepsilon_t': 'εₜ', 'varepsilon_{t}': 'εₜ', 'LITER_{n}': 'ℓₙ',
@@ -1835,6 +1837,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
     paths['structure_2024'] = folder == 'images/national/2024/structure/'
     paths['local_communications'] = folder == 'images/local/2025/communications/'
+    paths['local_structure_2024'] = folder == 'images/local/2024/structure/'
     paths['chemical_2024'] = folder == 'images/national/2024/chemicalengineering/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
@@ -1864,7 +1867,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=beam or folder == 'images/national/2024/structure/' or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or folder in ('images/national/2024/structure/', 'images/local/2024/structure/') or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     included = [q for q in draft['questions'] if q['number'] not in pending]
     assert len(included) == len(r['solutions'])
@@ -2008,6 +2011,13 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = '결정 단위세포의 A, B, X 배치'
         elif paths['chemistry_2025']:
             paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
+        if paths['local_structure_2024']:
+            paths['alt'] = {
+                6: '길이 6 m 단순보에 A에서 8 kN/m, B에서 4 kN/m인 하향 선형분포하중',
+                11: '왼쪽이 고정된 길이 ℓ의 캔틸레버보 전 구간에 하향 등분포하중 ω',
+                13: '좌측 하단 힌지, 우측 하단 고정인 2층 1경간 골조. 각 층에 왼쪽 아래에서 오른쪽 위로 양단 힌지 가새가 있다.',
+                18: '왼쪽 A에서 시계방향 20 kN·m가 작용하는 단순보. AC는 6 m이고 CB는 4 m이다.',
+            }.get(n)
         if paths['chemical_2024']:
             paths['alt'] = {
                 9: '기체 벌크의 yA에서 계면의 yA,i까지 감소하고 액체 쪽은 계면의 xA,i에서 벌크의 xA로 감소하는 몰분율 곡선',

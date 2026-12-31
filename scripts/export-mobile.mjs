@@ -24,7 +24,7 @@ const images=await appImages(originals);
 // Web buttons only implement image zoom. Flutter supplies its own zoom gesture;
 // the static HTML renderer intentionally drops interactive button subtrees.
 const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const symbols = {'∇':'nabla','∑':'sum','∞':'infty','Δ':'Delta','α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'varepsilon','η':'eta','θ':'theta','λ':'lambda','μ':'mu','ν':'nu','ξ':'xi','π':'pi','ρ':'rho','σ':'sigma','τ':'tau','ω':'omega','υ':'upsilon','φ':'varphi','↑':'uparrow','↓':'downarrow','∼':'sim','≃':'simeq','≤':'leq','≈':'approx','×':'times','·':'cdot'};
+const symbols = {'ℓ':'ell','∇':'nabla','∑':'sum','∞':'infty','Δ':'Delta','α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'varepsilon','η':'eta','θ':'theta','λ':'lambda','μ':'mu','ν':'nu','ξ':'xi','π':'pi','ρ':'rho','σ':'sigma','τ':'tau','ω':'omega','υ':'upsilon','φ':'varphi','↑':'uparrow','↓':'downarrow','∼':'sim','≃':'simeq','≤':'leq','≈':'approx','×':'times','·':'cdot'};
 function tex(tree) {
   const [tag, ...children] = tree;
   if (['mi', 'mn', 'mo'].includes(tag)) {

@@ -1,0 +1,3245 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-local-structure-01",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "강도설계 하중조합",
+      "prompt": "강도설계법을 사용하여 구조물의 소요강도를 산정하는 경우, 고정하중과 지진하중만으로 하중을 조합할 때 고정하중에 적용하는 하중계수는?",
+      "options": [
+        "0.9",
+        "1.0",
+        "1.2",
+        "1.4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강도설계법을 사용하여 구조물의 소요강도를 산정하는 경우, 고정하중과 "
+            },
+            {
+              "type": "text",
+              "text": "지진하중만으로 하중을 조합할 때 고정하중에 적용하는 하중계수는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.9"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.2"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강도설계법을 사용하여 구조물의 소요강도를 산정하는 경우, 고정하중과 지진하중만으로 하중을 조합할 때 고정하중에 적용하는 하중계수는?\n①0.9\n②1.0\n③1.2\n④1.4",
+      "answer": 0,
+      "explanation": "건축물 설계하중 기준에서 고정하중 D와 지진하중 E 두 항만으로 구성된 조합은 0.9D+1.0E이다. 지진에 의한 전도 등을 억제하는 고정하중의 유리한 효과를 줄여 평가한다.",
+      "choiceNotes": [
+        "두 항으로 제시된 조합에서 고정하중 D 앞의 계수다.",
+        "이 조합에서 1.0은 지진하중 E의 계수다.",
+        "1.2는 활하중 등을 포함하는 별도 지진하중 조합에서 고정하중에 쓰인다.",
+        "1.4는 고정하중 단독 조합의 계수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-02",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "지진력 저항 시스템",
+      "prompt": "건축물 내진설계기준에서 수직하중과 횡력을 보와 기둥으로 구성된 라멘골조가 저항하는 구조방식은?",
+      "options": [
+        "건물골조방식",
+        "모멘트골조방식",
+        "내력벽방식",
+        "이중골조방식"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "건축물 내진설계기준에서 수직하중과 횡력을 보와 기둥으로 구성된 라멘골조가 저항하는 구조방식은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "건물골조방식"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "모멘트골조방식"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "내력벽방식"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  이중골조방식"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "건축물 내진설계기준에서 수직하중과 횡력을 보와 기둥으로 구성된 라멘골조가 저항하는 구조방식은?\n①건물골조방식\n②모멘트골조방식\n③내력벽방식\n④이중골조방식",
+      "answer": 1,
+      "explanation": "모멘트골조는 보와 기둥의 접합부에서 휨모멘트를 전달한다. 이 라멘골조 자체가 중력에 의한 수직하중과 지진에 의한 횡력에 저항한다.",
+      "choiceNotes": [
+        "건물골조방식에서는 일반적으로 전단벽이나 가새골조가 지진력을 부담한다.",
+        "보와 기둥의 휨저항을 이용해 횡력까지 부담하는 방식이다.",
+        "내력벽방식은 벽체가 수직하중을 주로 지지한다.",
+        "이중골조는 모멘트골조와 전단벽 또는 가새골조를 함께 사용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-03",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "콘크리트 압축연단 변형률",
+      "prompt": "휨 모멘트를 받는 부재의 콘크리트 설계기준압축강도가 40 MPa일 때, 콘크리트 압축연단의 극한변형률 ε_(cu) 값은?",
+      "options": [
+        "0.0030",
+        "0.0031",
+        "0.0032",
+        "0.0033"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "휨 모멘트를 받는 부재의 콘크리트 설계기준압축강도가 40 MPa일 때, "
+            },
+            {
+              "type": "text",
+              "text": "콘크리트 압축연단의 극한변형률 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "epsilon _{cu}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "ε"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "cu"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "ε_(cu)"
+            },
+            {
+              "type": "text",
+              "text": " 값은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.0030"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.0031"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.0032"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.0033"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "휨 모멘트를 받는 부재의 콘크리트 설계기준압축강도가 40 MPa일 때, 콘크리트 압축연단의 극한변형률 ε_(cu) 값은?\n①0.0030\n②0.0031\n③0.0032\n④0.0033",
+      "answer": 3,
+      "explanation": "KDS 14 20 20에서 설계기준압축강도 40 MPa까지의 휨부재에 적용하는 압축연단 극한변형률은 0.0033이다. 40 MPa가 포함되는 경계에 유의한다.",
+      "choiceNotes": [
+        "0.0030은 문제에 적용하는 기준의 40 MPa 값보다 작다.",
+        "40 MPa에서 0.0002를 미리 감할 근거가 없다.",
+        "40 MPa를 초과할 때의 감소를 경계값에 미리 적용하면 안 된다.",
+        "0.0033은 길이에 대한 변형량의 비로 0.33%에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-04",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "조적조 시험체",
+      "prompt": "조적식구조에서 그라우트 또는 모르타르가 포함된 단위조적 개체로 조적조의 성질을 규정하기 위해 사용하는 시험체는?",
+      "options": [
+        "면살",
+        "프리즘",
+        "겹",
+        "대린벽"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "조적식구조에서 그라우트 또는 모르타르가 포함된 단위조적 개체로 "
+            },
+            {
+              "type": "text",
+              "text": "조적조의 성질을 규정하기 위해 사용하는 시험체는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "면살"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "프리즘"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "겹"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "대린벽"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "조적식구조에서 그라우트 또는 모르타르가 포함된 단위조적 개체로 조적조의 성질을 규정하기 위해 사용하는 시험체는?\n①면살\n②프리즘\n③겹\n④대린벽",
+      "answer": 1,
+      "explanation": "조적 개체를 실제 조적과 유사하게 모르타르 등으로 쌓아 조적체의 성질을 평가하는 시험체를 프리즘이라고 한다.",
+      "choiceNotes": [
+        "면살은 속빈 조적 개체의 바깥쪽 벽 두께를 이루는 부분이다.",
+        "개체와 줄눈 등의 결합 효과를 함께 확인하는 조적 시험체다.",
+        "겹은 벽 두께 방향으로 구분되는 조적벽의 한 층이다.",
+        "대린벽은 다른 벽에 직각으로 연결되어 그 벽을 지지하는 벽체다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-05",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "전단철근의 배치",
+      "prompt": "철근콘크리트 부재의 전단철근으로 적절하지 않은 것은?",
+      "options": [
+        "부재축에 평행하게 배치한 용접철망",
+        "나선철근 또는 원형 띠철근",
+        "주인장철근에 45도 이상의 각도로 설치되는 스터럽",
+        "주인장철근에 30도 이상의 각도로 구부린 굽힘철근"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철근콘크리트 부재의 전단철근으로 적절하지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부재축에 평행하게 배치한 용접철망"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "나선철근 또는 원형 띠철근"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주인장철근에 45도 이상의 각도로 설치되는 스터럽"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주인장철근에 30도 이상의 각도로 구부린 굽힘철근"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철근콘크리트 부재의 전단철근으로 적절하지 않은 것은?\n①부재축에 평행하게 배치한 용접철망\n②나선철근 또는 원형 띠철근\n③주인장철근에 45도 이상의 각도로 설치되는 스터럽\n④주인장철근에 30도 이상의 각도로 구부린 굽힘철근",
+      "answer": 0,
+      "explanation": "KDS 14 20 22의 전단 보강은 경사균열을 가로지르도록 계획한다. 용접철망을 이용하는 경우에는 부재축에 직각이 되도록 배치하는 형식이 규정되어 있다.",
+      "choiceNotes": [
+        "부재축에 평행하게 배치한다고 한 부분이 기준과 다르다.",
+        "나선철근과 원형 띠철근은 전단 보강에 이용할 수 있다.",
+        "경사 스터럽은 주인장철근과 이루는 각도가 45도 이상이어야 한다.",
+        "굽힘철근의 경우 주인장철근에 대해 30도 이상으로 구부리는 형식이 허용된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-06",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "사다리꼴 분포하중의 반력",
+      "prompt": "그림과 같은 단순보에서 B 지점의 수직반력[kN]은? (단, 보의 자중은 무시한다)\n길이 6 m 단순보에 A에서 8 kN/m, B에서 4 kN/m인 하향 선형분포하중",
+      "options": [
+        "10",
+        "16",
+        "20",
+        "22"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 단순보에서 B 지점의 수직반력[kN]은? (단, 보의 자중은 "
+            },
+            {
+              "type": "text",
+              "text": "무시한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/structure/b0f5f104ab4732188049b9b3c6ad3e8fc8d220b88016a6f9e87718f8c7d60320.webp",
+              "alt": "길이 6 m 단순보에 A에서 8 kN/m, B에서 4 kN/m인 하향 선형분포하중"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "22"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/structure/b0f5f104ab4732188049b9b3c6ad3e8fc8d220b88016a6f9e87718f8c7d60320.webp",
+          "alt": "길이 6 m 단순보에 A에서 8 kN/m, B에서 4 kN/m인 하향 선형분포하중",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 단순보에서 B 지점의 수직반력[kN]은? (단, 보의 자중은 무시한다)\n길이 6 m 단순보에 A에서 8 kN/m, B에서 4 kN/m인 하향 선형분포하중\n①10\n②16\n③20\n④22",
+      "answer": 1,
+      "explanation": "전 구간의 4 kN/m 등분포와 왼쪽에서 4 kN/m로 시작하는 삼각형으로 나눈다. 합력은 각각 24 kN과 12 kN이고 A에서 작용점까지의 거리는 3 m와 2 m다.",
+      "choiceNotes": [
+        "등분포하중만 고려해도 B 반력은 12 kN이므로 10 kN은 작다.",
+        "A에 대한 모멘트 평형에서 B 반력은 (24×3+12×2)÷6=16 kN이다.",
+        "전체 36 kN 중 20 kN은 하중이 큰 쪽인 A에서 부담한다.",
+        "22 kN이면 B 반력의 모멘트가 132 kN·m로 외력 모멘트 96 kN·m를 초과한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-07",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "고장력볼트의 접합",
+      "prompt": "고장력볼트의 접합 방법으로 옳지 않은 것은?",
+      "options": [
+        "휨접합",
+        "마찰접합",
+        "인장접합",
+        "지압접합"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "고장력볼트의 접합 방법으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "휨접합"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "마찰접합"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인장접합"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지압접합"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "고장력볼트의 접합 방법으로 옳지 않은 것은?\n①휨접합\n②마찰접합\n③인장접합\n④지압접합",
+      "answer": 0,
+      "explanation": "고장력볼트를 힘의 전달 방식으로 분류하면 마찰접합, 지압접합, 인장접합이 있다. 접합부가 전달하는 부재력의 종류와 구분해야 한다.",
+      "choiceNotes": [
+        "휨모멘트를 전달하는 접합부에도 볼트를 쓰지만 휨접합은 여기서 묻는 볼트의 힘 전달 방식이 아니다.",
+        "마찰접합은 볼트의 도입장력으로 밀착된 접합면의 마찰을 이용한다.",
+        "인장접합에서는 볼트 축 방향으로 인장력이 작용한다.",
+        "지압접합은 볼트 몸통의 전단과 구멍 둘레의 지압을 이용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-08",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "특수모멘트골조의 보 상세",
+      "prompt": "철근콘크리트 특수모멘트골조의 휨부재에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "접합면에서 정모멘트에 대한 강도는 부모멘트에 대한 강도의 1/2 이상이어야 한다.",
+        "부재의 어느 위치에서나 정 또는 부모멘트에 대한 강도는 부재 양단 접합면의 최대 휨강도의 1/4 이상이어야 한다.",
+        "첫 번째 후프철근은 지지부재의 면부터 100 mm 이내에 위치하여야 한다.",
+        "보의 상부와 하부에 최소한 연속된 두 개의 축방향 철근으로 보강하여야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철근콘크리트 특수모멘트골조의 휨부재에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "접합면에서 정모멘트에 대한 강도는 부모멘트에 대한 강도의 1/2 "
+              },
+              {
+                "type": "text",
+                "text": "이상이어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부재의 어느 위치에서나 정 또는 부모멘트에 대한 강도는 부재 양단 접합면의 최대 휨강도의 1/4 이상이어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "첫 번째 후프철근은 지지부재의 면부터 100 mm 이내에 위치하여야 "
+              },
+              {
+                "type": "text",
+                "text": "한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "보의 "
+              },
+              {
+                "type": "text",
+                "text": "상부와 하부에 최소한 연속된 두 개의 축방향 철근으로 "
+              },
+              {
+                "type": "text",
+                "text": "보강하여야 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철근콘크리트 특수모멘트골조의 휨부재에 대한 설명으로 옳지 않은 것은?\n①접합면에서 정모멘트에 대한 강도는 부모멘트에 대한 강도의 1/2 이상이어야 한다.\n②부재의 어느 위치에서나 정 또는 부모멘트에 대한 강도는 부재 양단 접합면의 최대 휨강도의 1/4 이상이어야 한다.\n③첫 번째 후프철근은 지지부재의 면부터 100 mm 이내에 위치하여야 한다.\n④보의 상부와 하부에 최소한 연속된 두 개의 축방향 철근으로 보강하여야 한다.",
+      "answer": 2,
+      "explanation": "철근콘크리트 특수모멘트골조의 휨부재는 지지부재 가까이에서 반복 변형이 집중된다. KDS 14 20 80은 첫 후프철근을 지지부재 면으로부터 50 mm 이내에 배치하도록 한다.",
+      "choiceNotes": [
+        "접합면 정모멘트 강도의 하한은 같은 면 부모멘트 강도의 절반이다.",
+        "부재 전 구간에서 각 방향의 휨강도는 양단 접합면 최대 휨강도의 4분의 1 이상이어야 한다.",
+        "100 mm까지 허용하면 첫 후프의 위치가 50 mm 상한을 벗어날 수 있다.",
+        "보의 위아래에 각각 두 개 이상의 연속 축방향 철근이 필요하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-09",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "강종과 판두께별 항복강도",
+      "prompt": "구조용 강재의 항복강도[MPa]로 옳지 않은 것은?",
+      "options": [
+        "판두께 15 mm인 SS275:  275",
+        "판두께 30 mm인 SS275:  265",
+        "판두께 15 mm인 SN275:  275",
+        "판두께 30 mm인 SN275:  265"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "구조용 강재의 항복강도[MPa]로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "판두께 15 mm인 SS275:  275"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "판두께 30 mm인 SS275:  265"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "판두께 15 mm인 SN275:  275"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "판두께 30 mm인 SN275:  265"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "구조용 강재의 항복강도[MPa]로 옳지 않은 것은?\n①판두께 15 mm인 SS275:  275\n②판두께 30 mm인 SS275:  265\n③판두께 15 mm인 SN275:  275\n④판두께 30 mm인 SN275:  265",
+      "answer": 3,
+      "explanation": "같은 275 등급이라도 판두께에 따른 기준값은 강종별로 다르다. 두께 30 mm에서 SS275는 265 MPa이고 SN275는 275 MPa이다.",
+      "choiceNotes": [
+        "두께 15 mm의 일반구조용 SS275는 275 MPa 구간에 든다.",
+        "SS275는 16 mm 초과 40 mm 이하의 구간에서 265 MPa를 적용한다.",
+        "건축구조용 SN275는 두께 15 mm에서 275 MPa이다.",
+        "SN275는 30 mm에서도 275 MPa다. SS275의 두께별 감소값을 옮겨 쓰면 안 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-10",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "탄산화 노출등급",
+      "prompt": "콘크리트구조 내구성 설계기준에서 보통 정도의 습도에 노출되는 콘크리트로 탄산화 위험이 비교적 높은 경우에 내구성 확보를 위하여 요구되는 콘크리트 최소 설계기준압축강도[MPa]는? (단, 별도의 내구성 설계와 보호 조치는 취하지 않는다)",
+      "options": [
+        "24",
+        "27",
+        "30",
+        "35"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "콘크리트구조 내구성 설계기준에서 보통 정도의 습도에 노출되는 "
+            },
+            {
+              "type": "text",
+              "text": "콘크리트로 탄산화 위험이 비교적 높은 경우에 내구성 확보를 위하여 "
+            },
+            {
+              "type": "text",
+              "text": "요구되는 콘크리트 최소 설계기준압축강도[MPa]는? (단, 별도의 "
+            },
+            {
+              "type": "text",
+              "text": "내구성 설계와 보호 조치는 취하지 않는다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "24"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "27"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "35"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "콘크리트구조 내구성 설계기준에서 보통 정도의 습도에 노출되는 콘크리트로 탄산화 위험이 비교적 높은 경우에 내구성 확보를 위하여 요구되는 콘크리트 최소 설계기준압축강도[MPa]는? (단, 별도의 내구성 설계와 보호 조치는 취하지 않는다)\n①24\n②27\n③30\n④35",
+      "answer": 1,
+      "explanation": "보통 정도의 습도에 노출되어 탄산화 위험이 비교적 높은 환경은 EC3이다. 별도 내구성 설계나 보호 조치가 없다는 조건에서 KDS 14 20 40의 최소 설계기준압축강도를 적용한다.",
+      "choiceNotes": [
+        "24 MPa는 EC3에서 요구하는 하한보다 낮다.",
+        "EC3의 요구값은 27 MPa이다.",
+        "30 MPa는 주어진 등급의 하한을 만족하지만 최솟값은 아니다.",
+        "35 MPa까지 높이지 않아도 제시된 노출 조건의 최소 기준을 만족한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-11",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "캔틸레버의 처짐",
+      "prompt": "그림과 같이 등분포하중 ω가 작용하는 캔틸레버보의 최대 처짐은? (단, 보의 자중은 무시하고, 탄성계수(E)와 단면2차모멘트(I)는 일정하며, 선형탄성 거동하는 것으로 가정한다)\n왼쪽이 고정된 길이 ℓ의 캔틸레버보 전 구간에 하향 등분포하중 ω",
+      "options": [
+        "(ωℓ^(4))/(3EI)",
+        "(ωℓ^(4))/(8EI)",
+        "(ωℓ^(4))/(48EI)",
+        "(5ωℓ^(4))/(384EI)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같이 등분포하중 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "omega ",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "ω"
+                ]
+              ],
+              "label": "ω"
+            },
+            {
+              "type": "text",
+              "text": "가 작용하는 캔틸레버보의 최대 처짐은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 보의 자중은 무시하고, 탄성계수("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "E`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "E"
+                ]
+              ],
+              "label": "E"
+            },
+            {
+              "type": "text",
+              "text": ")와 단면2차모멘트("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "I``",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "I"
+                ]
+              ],
+              "label": "I"
+            },
+            {
+              "type": "text",
+              "text": ")는 "
+            },
+            {
+              "type": "text",
+              "text": "일정하며, 선형탄성 거동하는 것으로 가정한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/structure/b3f719a871e1e83f84167128e0b5e807edd4de48bcf3d0dc60175c37c57bc279.webp",
+              "alt": "왼쪽이 고정된 길이 ℓ의 캔틸레버보 전 구간에 하향 등분포하중 ω"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{omega  LITER  ^{`4}} over {3EI}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "ω"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "ℓ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "4"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ],
+                      [
+                        "mi",
+                        "E"
+                      ],
+                      [
+                        "mi",
+                        "I"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(ωℓ^(4))/(3EI)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{omega  LITER ` ^{4}} over {8EI}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "ω"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "ℓ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "4"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "8"
+                      ],
+                      [
+                        "mi",
+                        "E"
+                      ],
+                      [
+                        "mi",
+                        "I"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(ωℓ^(4))/(8EI)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{omega  LITER  ^{`4}} over {48EI}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "ω"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "ℓ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "4"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "48"
+                      ],
+                      [
+                        "mi",
+                        "E"
+                      ],
+                      [
+                        "mi",
+                        "I"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(ωℓ^(4))/(48EI)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{5 omega  LITER  ^{`4}} over {384EI}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "5"
+                      ],
+                      [
+                        "mi",
+                        "ω"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "ℓ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "4"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "384"
+                      ],
+                      [
+                        "mi",
+                        "E"
+                      ],
+                      [
+                        "mi",
+                        "I"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(5ωℓ^(4))/(384EI)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/structure/b3f719a871e1e83f84167128e0b5e807edd4de48bcf3d0dc60175c37c57bc279.webp",
+          "alt": "왼쪽이 고정된 길이 ℓ의 캔틸레버보 전 구간에 하향 등분포하중 ω",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같이 등분포하중 ω가 작용하는 캔틸레버보의 최대 처짐은? (단, 보의 자중은 무시하고, 탄성계수(E)와 단면2차모멘트(I)는 일정하며, 선형탄성 거동하는 것으로 가정한다)\n왼쪽이 고정된 길이 ℓ의 캔틸레버보 전 구간에 하향 등분포하중 ω\n①(ωℓ^(4))/(3EI)\n②(ωℓ^(4))/(8EI)\n③(ωℓ^(4))/(48EI)\n④(5ωℓ^(4))/(384EI)",
+      "answer": 1,
+      "explanation": "자유단에서 잰 거리 x의 단면에 작용하는 모멘트 크기는 ωx²/2이다. 자유단에 단위하중을 가한 모멘트 x를 곱해 0부터 ℓ까지 EI로 나눠 적분하면 자유단 처짐 ωℓ⁴/(8EI)를 얻는다.",
+      "choiceNotes": [
+        "분모 3은 자유단에 집중하중 P가 작용할 때의 Pℓ³/(3EI)에서 쓰인다.",
+        "최대 처짐은 지지가 없는 끝에서 생기고 등분포하중의 계수는 1/8이다.",
+        "분모 48은 양단 단순지지보 중앙의 집중하중 처짐 식에 나타난다.",
+        "5/384는 양단 단순지지보에 전 구간 등분포하중이 작용할 때의 계수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-12",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "목조 지붕의 하중 전달",
+      "prompt": "목구조에서 도리 위에 건너지르는 긴 부재로 지붕의 하중을 받아서 도리로 전달하는 부재는?",
+      "options": [
+        "서까래",
+        "대들보",
+        "종보",
+        "개판"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "목구조에서 도리 위에 건너지르는 긴 부재로 지붕의 하중을 받아서 도리로 전달하는 부재는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "서까래"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "대들보"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "종보"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "개판"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "목구조에서 도리 위에 건너지르는 긴 부재로 지붕의 하중을 받아서 도리로 전달하는 부재는?\n①서까래\n②대들보\n③종보\n④개판",
+      "answer": 0,
+      "explanation": "지붕 경사를 따라 놓여 여러 도리를 가로지르는 긴 부재가 서까래다. 지붕에서 내려오는 하중을 받아 도리를 거쳐 아래 골조에 전달한다.",
+      "choiceNotes": [
+        "서까래는 지붕면을 따라 나란히 걸치는 경사 부재다.",
+        "대들보는 기둥 사이를 가로질러 상부 하중을 지지하는 큰 보이다.",
+        "종보는 상부에서 종도리 쪽을 받치는 보로 경사진 지붕면을 이루지 않는다.",
+        "개판은 서까래 위 등을 덮는 널판이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-13",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "가새 골조의 부정정 차수",
+      "prompt": "그림과 같은 구조물의 판별 결과로 옳은 것은?\n좌측 하단 힌지, 우측 하단 고정인 2층 1경간 골조. 각 층에 왼쪽 아래에서 오른쪽 위로 양단 힌지 가새가 있다.",
+      "options": [
+        "불안정",
+        "6차 부정정",
+        "7차 부정정",
+        "8차 부정정"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 구조물의 판별 결과로 옳은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/structure/69b9af0a5c2a11f887952519492b6ab4808d68f5218e3cea65aad63c146a4ae1.webp",
+              "alt": "좌측 하단 힌지, 우측 하단 고정인 2층 1경간 골조. 각 층에 왼쪽 아래에서 오른쪽 위로 양단 힌지 가새가 있다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "불안정"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6차 부정정"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7차 부정정"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8차 부정정"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/structure/69b9af0a5c2a11f887952519492b6ab4808d68f5218e3cea65aad63c146a4ae1.webp",
+          "alt": "좌측 하단 힌지, 우측 하단 고정인 2층 1경간 골조. 각 층에 왼쪽 아래에서 오른쪽 위로 양단 힌지 가새가 있다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 구조물의 판별 결과로 옳은 것은?\n좌측 하단 힌지, 우측 하단 고정인 2층 1경간 골조. 각 층에 왼쪽 아래에서 오른쪽 위로 양단 힌지 가새가 있다.\n①불안정\n②6차 부정정\n③7차 부정정\n④8차 부정정",
+      "answer": 2,
+      "explanation": "가새를 제외한 평면 강절골조의 부재는 기둥 4개와 보 2개, 절점은 6개다. 외부 반력은 힌지 2개와 고정단 3개다. 기본 골조의 부정정 차수 3×6+5−3×6=5에 양단 힌지 가새의 축력 미지수 두 개를 더한다.",
+      "choiceNotes": [
+        "고정단과 힌지가 있고 보·기둥의 강절골조가 형상을 유지하므로 안정하다.",
+        "가새 한 개의 축력만 더한 값이다. 두 층에 각각 가새가 있다.",
+        "기본 골조 5차에 독립적인 축력 두 개를 더하면 7차다.",
+        "왼쪽 지점은 회전이 가능해 모멘트 반력을 추가로 세지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-14",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "기초의 분류",
+      "prompt": "두 개 이상의 기둥 하중을 하나의 기초판을 통하여 지반으로 전달하는 기초는?",
+      "options": [
+        "연성기초",
+        "줄기초",
+        "복합기초",
+        "연속기초"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 개 이상의 기둥 하중을 하나의 기초판을 통하여 지반으로 "
+            },
+            {
+              "type": "text",
+              "text": "전달하는 기초는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연성기초"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "줄기초"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "복합기초"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연속기초"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 개 이상의 기둥 하중을 하나의 기초판을 통하여 지반으로 전달하는 기초는?\n①연성기초\n②줄기초\n③복합기초\n④연속기초",
+      "answer": 2,
+      "explanation": "복합기초는 여러 기둥에서 내려오는 하중을 하나의 기초판으로 받아 지반에 분산시킨다. 가까운 기둥의 독립기초가 겹치는 경우 등을 생각하면 된다.",
+      "choiceNotes": [
+        "연성기초는 기초판의 변형 특성에 따른 명칭이다.",
+        "줄기초는 주로 벽 아래에 띠 모양으로 설치해 선하중을 받는다.",
+        "두 개 이상 기둥이 기초판을 공유한다는 설명에 해당한다.",
+        "연속기초는 일렬로 이어지는 지지 형태를 강조하며 문제에서 묻는 공통 기초판의 일반 명칭은 복합기초다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-15",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "용접 H형강의 폭두께비",
+      "prompt": "용접 H형강 (H － 300 × 300 × 10 × 15) 판요소의 폭두께비는?\n플랜지    웨브",
+      "options": [
+        "10  27",
+        "10  30",
+        "20  27",
+        "20  30"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "용접 H형강 (H － 300 × 300 × 10 × 15) 판요소의 폭두께비는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "플랜지 ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "웨브 ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "27"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "27"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "30"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "용접 H형강 (H － 300 × 300 × 10 × 15) 판요소의 폭두께비는?\n플랜지    웨브\n①10  27\n②10  30\n③20  27\n④20  30",
+      "answer": 0,
+      "explanation": "H형강의 표시 순서는 높이, 폭, 웨브 두께, 플랜지 두께다. 플랜지는 폭의 절반을 두께로 나눠 150/15=10, 웨브는 순높이를 두께로 나눠 (300−2×15)/10=27이다.",
+      "choiceNotes": [
+        "플랜지 반폭과 두 플랜지 사이의 웨브 순높이를 모두 반영했다.",
+        "웨브 높이에서 위아래 플랜지 두께를 빼지 않아 30이 되었다.",
+        "플랜지 전체 폭을 사용하면 양쪽 돌출부를 한꺼번에 세어 두 배가 된다.",
+        "전체 폭과 전체 높이를 사용해 두 폭두께비 모두 크게 산정했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-16",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "고장력볼트의 구멍 치수",
+      "prompt": "강구조 연결 설계기준에 따른 M20 고장력볼트의 표준구멍의 직경과 과대구멍(대형구멍)의 직경[mm]으로 옳은 것은?\n표준구멍 직경    과대구멍(대형구멍) 직경",
+      "options": [
+        "20  22",
+        "21  23",
+        "22  24",
+        "23  25"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강구조 연결 설계기준에 따른 M20 고장력볼트의 표준구멍의 직경과 "
+            },
+            {
+              "type": "text",
+              "text": "과대구멍(대형구멍)의 직경[mm]으로 옳은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "표준구멍 직경 ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "과대구멍(대형구멍) 직경 ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "22"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "21"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "23"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "22"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "24"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "23"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "25"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강구조 연결 설계기준에 따른 M20 고장력볼트의 표준구멍의 직경과 과대구멍(대형구멍)의 직경[mm]으로 옳은 것은?\n표준구멍 직경    과대구멍(대형구멍) 직경\n①20  22\n②21  23\n③22  24\n④23  25",
+      "answer": 2,
+      "explanation": "강구조 연결 설계기준의 볼트구멍 치수표에서 M20은 공칭지름이 20 mm다. 표준구멍에는 2 mm, 과대구멍에는 4 mm의 여유가 있다.",
+      "choiceNotes": [
+        "20 mm는 볼트 자체의 공칭지름이라 표준구멍의 여유가 없다.",
+        "각각 1 mm와 3 mm를 더한 조합은 M20 규격보다 작다.",
+        "표준구멍은 22 mm이고 과대구멍은 24 mm이다.",
+        "두 구멍 모두 M20 치수표보다 1 mm씩 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-17",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "리브가 있는 1방향 슬래브",
+      "prompt": "철근콘크리트 슬래브의 길이가 ℓ이고 처짐을 계산하지 않는 경우, 리브가 있는 1방향 슬래브의 최소 두께로 옳지 않은 것은? (단, 보통중량 콘크리트와 설계기준항복강도가 400 MPa인 철근을 사용하며, 큰 처짐에 의해 손상되기 쉬운 칸막이벽이나 기타 구조물을 지지 또는 부착하지 않는다)",
+      "options": [
+        "단순 지지인 경우 ℓ/16",
+        "1단 연속인 경우 ℓ/18.5",
+        "양단 연속인 경우 ℓ/21",
+        "캔틸레버인 경우 ℓ/10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "철근콘크리트 슬래브의 길이가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "liter",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "ℓ"
+                ]
+              ],
+              "label": "ℓ"
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "처짐을 계산하지 않는 경우, "
+            },
+            {
+              "type": "text",
+              "text": "리브가 있는 1방향 슬래브의"
+            },
+            {
+              "type": "text",
+              "text": " 최소 두께로 옳지 않은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "보통중량 콘크리트와 설계기준항복강도가 400 MPa인 철근을 "
+            },
+            {
+              "type": "text",
+              "text": "사용하며, 큰 처짐에 의해 손상되기 쉬운 칸막이벽이나 기타 구조물을 "
+            },
+            {
+              "type": "text",
+              "text": "지지 또는 부착하지 않는다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단순 지지인 경우 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "liter",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ℓ"
+                  ]
+                ],
+                "label": "ℓ"
+              },
+              {
+                "type": "text",
+                "text": "/16"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1단 연속인 경우 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "liter",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ℓ"
+                  ]
+                ],
+                "label": "ℓ"
+              },
+              {
+                "type": "text",
+                "text": "/18.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "양단 연속인 경우 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "liter",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ℓ"
+                  ]
+                ],
+                "label": "ℓ"
+              },
+              {
+                "type": "text",
+                "text": "/21"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "캔틸레버인 경우 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "liter",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ℓ"
+                  ]
+                ],
+                "label": "ℓ"
+              },
+              {
+                "type": "text",
+                "text": "/10"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "철근콘크리트 슬래브의 길이가 ℓ이고 처짐을 계산하지 않는 경우, 리브가 있는 1방향 슬래브의 최소 두께로 옳지 않은 것은? (단, 보통중량 콘크리트와 설계기준항복강도가 400 MPa인 철근을 사용하며, 큰 처짐에 의해 손상되기 쉬운 칸막이벽이나 기타 구조물을 지지 또는 부착하지 않는다)\n①단순 지지인 경우 ℓ/16\n②1단 연속인 경우 ℓ/18.5\n③양단 연속인 경우 ℓ/21\n④캔틸레버인 경우 ℓ/10",
+      "answer": 3,
+      "explanation": "문제의 재료 및 비구조재 조건에서 처짐 계산을 생략할 때 보와 리브가 있는 1방향 슬래브의 두께 기준을 적용한다. 캔틸레버는 ℓ/8이다.",
+      "choiceNotes": [
+        "단순 지지에서는 최소 두께가 경간의 1/16이다.",
+        "한쪽 끝만 연속이면 ℓ/18.5를 적용한다.",
+        "양쪽 끝이 연속이면 회전 구속이 커져 ℓ/21까지 허용한다.",
+        "ℓ/10은 리브가 없는 1방향 슬래브의 캔틸레버 값이다. 리브가 있으면 ℓ/8을 적용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-18",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "집중모멘트가 작용하는 단순보",
+      "prompt": "그림과 같은 단순보에서 C점에 발생하는 휨모멘트[kNㆍm]의 절댓값은? (단, 보의 자중은 무시한다)\n왼쪽 A에서 시계방향 20 kN·m가 작용하는 단순보. AC는 6 m이고 CB는 4 m이다.",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 단순보에서 C점에 발생하는 휨모멘트[kNㆍm]의 "
+            },
+            {
+              "type": "text",
+              "text": "절댓값은? (단, 보의 자중은 무시한다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/structure/41cba36a040a2fdd01a26ec7c38a21e8f88dccd4751481445713cc201b8f5361.webp",
+              "alt": "왼쪽 A에서 시계방향 20 kN·m가 작용하는 단순보. AC는 6 m이고 CB는 4 m이다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "12"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/structure/41cba36a040a2fdd01a26ec7c38a21e8f88dccd4751481445713cc201b8f5361.webp",
+          "alt": "왼쪽 A에서 시계방향 20 kN·m가 작용하는 단순보. AC는 6 m이고 CB는 4 m이다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 단순보에서 C점에 발생하는 휨모멘트[kNㆍm]의 절댓값은? (단, 보의 자중은 무시한다)\n왼쪽 A에서 시계방향 20 kN·m가 작용하는 단순보. AC는 6 m이고 CB는 4 m이다.\n①6\n②8\n③10\n④12",
+      "answer": 1,
+      "explanation": "A에서 모멘트 평형을 취하면 B의 수직반력은 20÷(6+4)=2 kN이다. C에서 절단해 오른쪽만 보면 B의 반력과 4 m의 팔길이가 남는다.",
+      "choiceNotes": [
+        "6은 A에서 C까지의 거리로 모멘트를 구하려면 힘과 거리를 곱해야 한다.",
+        "B 반력의 C에 대한 모멘트 크기는 2×4=8 kN·m이다.",
+        "10은 경간의 길이이며 작용모멘트를 균등하게 반씩 나누는 조건이 아니다.",
+        "왼쪽 구간에서 2×6만 계산하면 A에서 작용하는 20 kN·m의 집중모멘트를 빠뜨린다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-19",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "옹벽의 활동 안전율",
+      "prompt": "다음은 옹벽 설계에 대한 규정이다. (가)에 들어갈 내용으로 옳은 것은? (단, 지진하중은 고려하지 않는다)\n옹벽은 지반의 횡작용에 의한 활동(미끄러짐)에 대하여 안전율이 (가) 이상이 되도록 설계하여야 한다.",
+      "options": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  다음은 옹벽 설계에 대한 규정이다. (가)에 들어갈 내용으로 옳은 것은? (단, 지진하중은 고려하지 않는다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "옹벽은 지반의 횡작용에 의한 활동(미끄러짐)에 대하여 안전율이 (가) 이상이 되도록 설계하여야 한다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.2"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.4"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.5"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 옹벽 설계에 대한 규정이다. (가)에 들어갈 내용으로 옳은 것은? (단, 지진하중은 고려하지 않는다)\n옹벽은 지반의 횡작용에 의한 활동(미끄러짐)에 대하여 안전율이 (가) 이상이 되도록 설계하여야 한다.\n①1.2\n②1.3\n③1.4\n④1.5",
+      "answer": 3,
+      "explanation": "활동 안전율은 수평방향으로 미끄러뜨리려는 힘에 대한 저항력의 비다. 지진하중을 고려하지 않는 해당 옹벽 규정은 저항력이 활동력의 1.5배 이상일 것을 요구한다.",
+      "choiceNotes": [
+        "활동력보다 20% 큰 저항으로는 기준을 채우지 못한다.",
+        "1.3은 제시된 평상시 활동 검토의 하한에 못 미친다.",
+        "1.4도 요구되는 안전율에 0.1 부족하다.",
+        "저항력과 활동력의 비가 1.5 이상이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-structure-20",
+      "subjectId": "structure",
+      "kind": "official",
+      "unit": "강재의 재료 기호",
+      "prompt": "강구조의 재료 특성에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "SHN275는 건축구조용 열간압연형강이다.",
+        "구조용 강재의 전단탄성계수는 81,000 MPa이다.",
+        "SN355 강재의 인장강도는 355 MPa이다.",
+        "고장력볼트는 재료의 강도에 따라 F8T, F10T, F13T로 구분한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "강구조의 재료 특성에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SHN275는 건축구조용 열간압연형강이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  구조용 강재의 전단탄성계수는 81,000 MPa이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SN355 강재의 인장강도는 355 MPa이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "고장력볼트는 재료의 강도에 따라 F8T, F10T, F13T로 구분한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "강구조의 재료 특성에 대한 설명으로 옳지 않은 것은?\n①SHN275는 건축구조용 열간압연형강이다.\n②구조용 강재의 전단탄성계수는 81,000 MPa이다.\n③SN355 강재의 인장강도는 355 MPa이다.\n④고장력볼트는 재료의 강도에 따라 F8T, F10T, F13T로 구분한다.",
+      "answer": 2,
+      "explanation": "SN355의 숫자는 항복강도 등급을 나타낸다. 인장시험에서 최대 하중을 원래 단면적으로 나눈 인장강도와 항복강도를 구별한다.",
+      "choiceNotes": [
+        "SHN은 건축구조용 열간압연 형강에 사용하는 기호다.",
+        "구조용 강재의 전단탄성계수는 기준에서 81,000 MPa를 사용한다.",
+        "355 MPa를 인장강도로 읽은 것이 오류다. 강종 기호의 숫자와 인장강도 규격은 다르다.",
+        "F8T, F10T, F13T는 고장력볼트의 강도 구분을 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03.hwpx",
+        "sha256": "7428f905f16fd0a823e771af53d4169204fccd269b784cb168062423596f0e03",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "paperInstructions": "본 문제는 국토교통부에서 고시한 건설기준코드(구조설계기준: KDS 14 00 00, 건축구조기준: KDS 41 00 00, 소규모건축구조기준: KDS 42 00 00, 지반설계기준: KDS 11 00 00)에 부합하도록 출제함",
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}

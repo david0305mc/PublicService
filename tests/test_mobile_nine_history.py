@@ -807,6 +807,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('페리', rows[16]['options'][3])
         self.assertIn('ㄹ.', rows[18]['prompt'])
 
+    def test_2024_local_structure(self):
+        rows = read('mobile/content/nine-history/local-2024-structure.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 2, 4, 2, 1, 2, 1, 3, 4, 2, 2, 1, 3, 3, 1, 3, 4, 2, 4, 3])
+        self.assertTrue(all('지반설계기준: KDS 11 00 00' in q['paperInstructions'] for q in rows))
+        self.assertEqual([q['number'] for q in rows if q['media']], [6, 11, 13, 18])
+        self.assertIn('ε_(cu)', rows[2]['prompt'])
+        self.assertEqual(rows[10]['options'][1], '(ωℓ^(4))/(8EI)')
+        self.assertIn('ℓ/10', rows[16]['options'][3])
+        self.assertIn('활동(미끄러짐)', rows[18]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
