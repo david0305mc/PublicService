@@ -783,6 +783,21 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(len(rows[18]['content']['prompt']), 5)
         self.assertEqual(rows[19]['content']['prompt'][1][0]['rows'][-1], ['○ 기중 발생한 재평가잉여금', '￦50'])
 
+    def test_2024_accounting_cost_and_revenue_columns(self):
+        rows = read('mobile/content/nine-history/national-2024-accounting.json')['questions']
+        basic = read('mobile/content/nine-history/national-2024-accountingprinciples.json')['questions']
+        for a, b in zip(rows[:13], basic[:13]):
+            self.assertNotEqual(a['id'], b['id'])
+            # In item 9 the same sentence is split into two plain text runs in one HWP.
+            if a['number'] != 9:
+                self.assertEqual(a['content'], b['content'])
+            for k in ('prompt', 'options', 'answer', 'choiceNotes', 'explanation', 'paperInstructions'):
+                self.assertEqual(a[k], b[k])
+        self.assertEqual(rows[14]['content']['prompt'][1][0]['rows'][-1], ['판매량', '80개', '20개'])
+        costs, income = [line[0]['rows'] for line in rows[17]['content']['prompt'][2:]]
+        self.assertEqual([r[3] for r in costs[1:]], ['30,000', '1,000', '500', '300', '200', '40,000'])
+        self.assertEqual([r[-1] for r in income[1:]], ['프로그램수익', '비배분수익', '비교환수익'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

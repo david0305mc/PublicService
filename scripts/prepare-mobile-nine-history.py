@@ -35,10 +35,38 @@ def accounting_2024(q, subject):
             require(a == '￦' or b == '%', '금액 또는 비율')
             rows.append(['○ ' + name, a + b])
         prompt[1] = [dict(type='table', caption='재무 자료', rows=rows)]
-    elif (subject, n) in (('accountingprinciples', 16), ('accountingprinciples', 19)):
-        # Preserve the four separate bullet points in single-question practice.
+    elif subject == 'accounting' and n == 15:
+        cells = [t['text'].strip() for t in prompt[1] if t['text'].strip()]
+        require(cells[:4] == ['A', '제품', 'B', '제품'] and len(cells) == 17, '매출배합 표')
+        rows = [['', 'A제품', 'B제품']]
+        for i in (4, 9):
+            require(cells[i+1:i+5:2] == ['￦', '￦'], '제품별 금액')
+            rows.append([cells[i], cells[i+1]+cells[i+2], cells[i+3]+cells[i+4]])
+        rows.append(cells[-3:])
+        prompt[1] = [dict(type='table', caption='제품별 자료', rows=rows)]
+    elif subject == 'accounting' and n == 18:
+        # The first two columns are grouped under 세출. Repeat the merged
+        # program name to keep each expense unambiguous on a narrow screen.
+        costs, income = [[t['text'].strip() for t in line if t['text'].strip()] for line in prompt[1:]]
+        require(costs[:9] == ['(단위:', '￦)', '세출', '재무계정과목', '금액', '비고',
+                              '프로그램/', '단위사업', '목'] and len(costs) == 38, '세출 자료')
+        require(income[:6] == ['세입(목)', '재무계정과목', '금액', '관련', '프로그램', '비고']
+                and len(income) == 22, '세입 자료')
+        program = costs[9] + ' ' + costs[10]
+        require(program == income[9] + ' ' + income[10], '세입 관련 프로그램')
+        expenses = [['프로그램/단위사업', costs[8], *costs[3:6]],
+                    [program, *costs[11:15]], [program, *costs[15:19]], costs[19:24],
+                    costs[24:29], [costs[24], *costs[29:33]], costs[33:]]
+        revenue = [[*income[:3], '관련 프로그램', income[5]], [*income[6:9], program, income[11]],
+                   income[12:17], income[17:]]
+        prompt[1:] = [[dict(type='text', text='(단위: ￦)')],
+                      [dict(type='table', caption='세출', rows=expenses)],
+                      [dict(type='table', caption='세입', rows=revenue)]]
+    elif (subject, n) in (('accountingprinciples', 16), ('accountingprinciples', 19),
+                          ('accounting', 14), ('accounting', 20)):
+        # Preserve the separate bullet points in single-question practice.
         items = dev['plain'](prompt[1:]).split('○')
-        require(len(items) == 5 and not items[0], '회계 조건')
+        require(len(items) == (7 if subject == 'accounting' else 5) and not items[0], '회계 조건')
         prompt[1:] = [[dict(type='text', text='○ ' + item.strip())] for item in items[1:]]
     q['prompt'] = dev['plain'](prompt)
     q['text'] = q['prompt'] + '\n' + '\n'.join(m + o for m, o in zip('①②③④', q['options']))

@@ -1171,6 +1171,24 @@ void main() {
     }
   });
 
+  testWidgets('2024 accounting cost tables at phone width', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final number in ['13', '14', '15', '18', '20']) {
+      final q = bank.byId['official-2024-national-accounting-$number']!;
+      expect('한국채택국제회계기준'.allMatches(q.body), hasLength(1));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('2024 criminology terms at phone width', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
