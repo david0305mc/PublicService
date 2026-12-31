@@ -899,6 +899,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('The world in [d]anger', rows[14]['prompt'])
         self.assertIn('▾aMacbeth', rows[16]['prompt'])
 
+    def test_2024_local_disaster(self):
+        rows = read('mobile/content/nine-history/local-2024-disaster.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 1, 3, 1, 2, 4, 2, 2, 4, 1, 4, 3, 4, 1, 3, 3, 4, 4, 2, 3])
+        self.assertIn('중앙방사능방재대책본부', rows[1]['options'][3])
+        self.assertIn('우수유출저감시설', rows[6]['prompt'])
+        self.assertIn('관측기관협의회', rows[14]['options'][2])
+        self.assertIn('사업연속성확보계획', rows[17]['prompt'])
+        self.assertEqual(rows[19]['options'][2].split(), ['5년', '1년', '5년'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
