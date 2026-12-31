@@ -1,0 +1,3963 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-local-chemistry-01",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "순차 이온화 에너지",
+      "prompt": "다음 이온화 에너지를 가지는 3주기 원소는?\n구분 1차 2차 3차 4차\n이온화 에너지[kJ mol⁻¹] 578 1,817 2,745 11,577",
+      "options": [
+        "P",
+        "Si",
+        "Al",
+        "Mg"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음 이온화 에너지를 가지는 3주기 원소는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "table",
+              "caption": "이온화 에너지",
+              "rows": [
+                [
+                  "구분",
+                  "1차",
+                  "2차",
+                  "3차",
+                  "4차"
+                ],
+                [
+                  "이온화 에너지[kJ mol⁻¹]",
+                  "578",
+                  "1,817",
+                  "2,745",
+                  "11,577"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  P"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Si"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Al"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Mg"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 이온화 에너지를 가지는 3주기 원소는?\n구분 1차 2차 3차 4차\n이온화 에너지[kJ mol⁻¹] 578 1,817 2,745 11,577\n①P\n②Si\n③Al\n④Mg",
+      "answer": 2,
+      "explanation": "세 번째 전자까지 제거한 뒤 네 번째 이온화에 필요한 에너지가 급증한다. 원자가전자가 세 개인 3주기 원소를 찾는다.",
+      "choiceNotes": [
+        "인은 원자가전자가 다섯 개다.",
+        "규소는 네 개를 잃은 뒤 크게 뛴다.",
+        "알루미늄은 3s²3p¹을 잃고 나면 내부 전자를 떼어야 한다.",
+        "마그네슘은 세 번째부터 급증한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-02",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "보일 법칙",
+      "prompt": "일정한 온도에서 1 atm, 7 L의 이상기체가 14 L로 팽창하였을 때, 기체의 압력[mmHg]은?",
+      "options": [
+        "380",
+        "500",
+        "580",
+        "760"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  일정한 온도에서 "
+            },
+            {
+              "type": "text",
+              "text": "1 atm, 7 L의 이상기체가 14 L로 팽창하였을 때, 기체의 압력[mmHg]은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "380"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "500"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "580"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "760"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "일정한 온도에서 1 atm, 7 L의 이상기체가 14 L로 팽창하였을 때, 기체의 압력[mmHg]은?\n①380\n②500\n③580\n④760",
+      "answer": 0,
+      "explanation": "온도와 기체의 양이 일정하면 압력과 부피의 곱이 일정하다. 부피가 두 배가 되어 압력은 절반이다.",
+      "choiceNotes": [
+        "760mmHg의 절반은 380mmHg다.",
+        "500×14는 처음의 760×7보다 크다.",
+        "초기 압력의 절반보다 높다.",
+        "부피 변화 전의 압력이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-03",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "화학 평형의 이동",
+      "prompt": "다음 반응에서 평형을 오른쪽으로 이동시킬 수 있는 방법으로 옳은 것만을 모두 고르면?\nN2(g) ＋ 3H2(g)  ⇌  2NH3(g)  ΔH ＝ －92 kJ\nㄱ.  온도를 낮춘다.\nㄴ.  정촉매를 사용한다.\nㄷ.  압력을 감소시킨다.\nㄹ.  N2의 농도를 증가시킨다.",
+      "options": [
+        "ㄱ, ㄷ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄹ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  다음 반응에서 평형을 오른쪽으로 이동시킬 수 있는 방법으로 옳은 것만을 모두 고르면?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "N"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ") ＋ 3H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g\n"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "⇌",
+              "sourceScript": "REL EXARROW"
+            },
+            {
+              "type": "text",
+              "text": "  2NH"
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "Triangle"
+            },
+            {
+              "type": "text",
+              "text": "H ＝ －92 kJ"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ.  온도를 낮춘다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄴ.  정촉매를 사용한다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄷ.  압력을 감소시킨다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄹ.  N"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 농도를 증가시킨다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 반응에서 평형을 오른쪽으로 이동시킬 수 있는 방법으로 옳은 것만을 모두 고르면?\nN2(g) ＋ 3H2(g)  ⇌  2NH3(g)  ΔH ＝ －92 kJ\nㄱ.  온도를 낮춘다.\nㄴ.  정촉매를 사용한다.\nㄷ.  압력을 감소시킨다.\nㄹ.  N2의 농도를 증가시킨다.\n①ㄱ, ㄷ\n②ㄱ, ㄹ\n③ㄴ, ㄹ\n④ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "정반응은 발열이고 기체 몰수가 4에서 2로 준다. 온도를 낮추거나 반응물인 질소를 늘리면 암모니아 생성 쪽으로 이동한다.",
+      "choiceNotes": [
+        "감압하면 기체 몰수가 큰 왼쪽이 유리하다.",
+        "ㄱ은 발열 방향을, ㄹ은 질소 소모를 촉진한다.",
+        "촉매는 평형 도달 시간을 줄여도 평형 위치는 바꾸지 않는다.",
+        "ㄹ은 맞지만 ㄷ은 역반응 쪽이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-04",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "분자 모양과 결합각",
+      "prompt": "원자가 껍질 전자쌍 반발(VSEPR) 이론으로 예측한 분자의 결합각으로 옳지 않은 것은?",
+      "options": [
+        "BF3의 F － B － F 결합각은 120°이다.",
+        "H2S의 H － S － H 결합각은 180°이다.",
+        "CH4의 H － C － H 결합각은 109.5°이다.",
+        "H2O의 H － O － H 결합각은 104.5°이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "원자가 껍질 전자쌍 반발(VSEPR) 이론으로 예측한 분자의 결합각으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  BF"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "의 F － B － F 결합각은 120°이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "S의 H － S － H 결합각은 180°이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  CH"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "의 H － C － H 결합각은 109.5°이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "O의 H － O － H 결합각은 104.5°이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "원자가 껍질 전자쌍 반발(VSEPR) 이론으로 예측한 분자의 결합각으로 옳지 않은 것은?\n①BF3의 F － B － F 결합각은 120°이다.\n②H2S의 H － S － H 결합각은 180°이다.\n③CH4의 H － C － H 결합각은 109.5°이다.\n④H2O의 H － O － H 결합각은 104.5°이다.",
+      "answer": 1,
+      "explanation": "황화수소의 황에는 결합 전자쌍 두 쌍과 비공유 전자쌍 두 쌍이 있다. 두 수소가 이루는 구조는 굽은형이다.",
+      "choiceNotes": [
+        "평면 삼각형의 각은 120°다.",
+        "굽은형이므로 직선의 180°가 아니다.",
+        "정사면체의 결합각은 약 109.5°다.",
+        "물의 두 비공유 전자쌍이 결합각을 약 104.5°로 좁힌다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-05",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "돌턴의 부분 압력",
+      "prompt": "25 °C, 5 atm에서 1 L의 반응기에 H2(g)와 N2(g)가 3 : 1의 몰 비로 혼합되어 있을 때, H2의 부분 압력(P(H₂))[atm]과 N2의 부분 압력(P(N₂))[atm]은? (단, 기체는 이상기체이고, 혼합기체는 반응하지 않는다)\nP(H₂)    P(N₂)",
+      "options": [
+        "1.25  3.75",
+        "1.50  3.50",
+        "3.50  1.50",
+        "3.75  1.25"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  25 °C, 5 atm에서 1 L의 반응기에 H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "와 N"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "가 3 : 1의 몰 비로 혼합되어 있을 때, H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 부분 압력("
+            },
+            {
+              "type": "text",
+              "text": "P(H₂)",
+              "sourceScript": "rmP _{rm H _{2} it}"
+            },
+            {
+              "type": "text",
+              "text": ")[atm]과 N"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 부분 압력"
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "P(N₂)",
+              "sourceScript": "rmP _{rm N _{2} it}"
+            },
+            {
+              "type": "text",
+              "text": ")[atm]은? (단, 기체는 이상기체이고, 혼합기체는 반응하지 않는다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "       "
+            },
+            {
+              "type": "text",
+              "text": "P(H₂)",
+              "sourceScript": "under{``rmP _{rm H _{2} it`` }"
+            },
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "P(N₂)",
+              "sourceScript": "{under{`` rm P _{rm N _{2} it rm} `` it}}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.25  3.75"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.50  3.50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.50  1.50"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.75  1.25"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "25 °C, 5 atm에서 1 L의 반응기에 H2(g)와 N2(g)가 3 : 1의 몰 비로 혼합되어 있을 때, H2의 부분 압력(P(H₂))[atm]과 N2의 부분 압력(P(N₂))[atm]은? (단, 기체는 이상기체이고, 혼합기체는 반응하지 않는다)\nP(H₂)    P(N₂)\n①1.25  3.75\n②1.50  3.50\n③3.50  1.50\n④3.75  1.25",
+      "answer": 3,
+      "explanation": "각 기체의 부분 압력은 전체 압력에 몰분율을 곱한 값이다. 수소와 질소의 몰분율은 각각 3/4과 1/4이다.",
+      "choiceNotes": [
+        "수소와 질소의 값이 바뀌었다.",
+        "수소의 몰분율을 0.30으로 보았다.",
+        "압력비가 7대 3이 된다.",
+        "5에 각 몰분율을 곱하면 3.75와 1.25atm이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-06",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "원자와 음이온의 크기",
+      "prompt": "다음 원자와 이온 중 반지름이 가장 작은 것은?",
+      "options": [
+        "F",
+        "F-",
+        "O2-",
+        "S2-"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음 원자와 이온 중 반지름이 가장 작은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  F"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  F"
+              },
+              {
+                "type": "text",
+                "text": "-",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  O"
+              },
+              {
+                "type": "text",
+                "text": "2-",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  S"
+              },
+              {
+                "type": "text",
+                "text": "2-",
+                "sup": true
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 원자와 이온 중 반지름이 가장 작은 것은?\n①F\n②F-\n③O2-\n④S2-",
+      "answer": 0,
+      "explanation": "같은 핵에 전자가 더해지면 전자 간 반발이 커진다. 전자 수가 같은 이온끼리는 핵전하가 클수록 작다.",
+      "choiceNotes": [
+        "중성 F는 F⁻보다 작고 나머지 이온은 F⁻보다 크다.",
+        "전자 하나를 받아 F보다 커졌다.",
+        "F⁻와 등전자이고 양성자가 하나 적다.",
+        "세 번째 전자껍질까지 차 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-07",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "분자 간 힘",
+      "prompt": "분자 간 인력에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  분산력은 극성 분자와 무극성 분자 모두에서 발견된다.\nㄴ.  분자식이 C4H10인 구조 이성질체의 끓는점은 서로 다르다.\nㄷ.  HBr 분자 간 인력의 세기는 Br2 분자 간 인력의 세기와 같다.",
+      "options": [
+        "ㄱ",
+        "ㄴ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  분자 간 인력에 대한 설명으로 옳은 것만을 모두 고르면?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ.  분산력은 극성 분자와 무극성 분자 모두에서 발견된다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄴ.  분자식이 C"
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "인 구조 이성질체의 끓는점은 서로 다르다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄷ.  "
+            },
+            {
+              "type": "text",
+              "text": "HBr 분자 간 인력의 세기는 Br"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " 분자 간 인력의 세기와 같다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "분자 간 인력에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  분산력은 극성 분자와 무극성 분자 모두에서 발견된다.\nㄴ.  분자식이 C4H10인 구조 이성질체의 끓는점은 서로 다르다.\nㄷ.  HBr 분자 간 인력의 세기는 Br2 분자 간 인력의 세기와 같다.\n①ㄱ\n②ㄴ\n③ㄱ, ㄴ\n④ㄱ, ㄷ",
+      "answer": 2,
+      "explanation": "순간 쌍극자에서 오는 분산력은 모든 분자에 있다. 분자 모양에 따른 접촉 면적 차이도 끓는점에 영향을 준다.",
+      "choiceNotes": [
+        "분산력 외에 이성질체의 끓는점 차이도 맞다.",
+        "ㄴ과 함께 ㄱ도 포함해야 한다.",
+        "곧은 사슬과 가지 사슬의 접촉 면적이 달라 ㄴ도 옳다.",
+        "Br₂는 전자구름이 커서 분산력이 강하며 HBr과 인력의 세기가 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-08",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "방사성 붕괴",
+      "prompt": "밀폐된 공간에서 반감기가 3.8일인 라돈(Rn) 102.4 mg이 붕괴되어 3.2 mg으로 되는 데 경과되는 시간[일]은?",
+      "options": [
+        "3.8",
+        "19",
+        "22.8",
+        "38"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  밀폐된 공간에서 반감기가 3.8일인 라돈(Rn) 102.4 mg이 붕괴되어 3.2 mg으로 되는 데 경과되는 시간[일]은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  19"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  22.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  38"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "밀폐된 공간에서 반감기가 3.8일인 라돈(Rn) 102.4 mg이 붕괴되어 3.2 mg으로 되는 데 경과되는 시간[일]은?\n①3.8\n②19\n③22.8\n④38",
+      "answer": 1,
+      "explanation": "남은 양은 3.2/102.4＝1/32＝(1/2)⁵다. 반감기가 다섯 번 지났다.",
+      "choiceNotes": [
+        "한 번 지나면 51.2mg이다.",
+        "3.8×5＝19일이다.",
+        "여섯 번 지나 1.6mg이 된다.",
+        "열 번 지나면 0.1mg만 남는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-09",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "산화수",
+      "prompt": "산화수에 대한 계산으로 옳지 않은 것은?",
+      "options": [
+        "SO2에서 S와 O의 산화수의 합은 ＋2이다.",
+        "NaH에서 Na와 H의 산화수의 합은 0이다.",
+        "N2O5에서 N과 O의 산화수의 합은 ＋3이다.",
+        "KMnO4에서 K, Mn, O의 산화수의 합은 ＋5이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "산화수에 대한 계산으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  SO"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "에서 S와 O의 산화수의 합은 ＋2이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  NaH"
+              },
+              {
+                "type": "text",
+                "text": "에서 Na와 H의 산화수의 합은 0이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  N"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "O"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "에서 N과 O의 산화수의 합은 ＋3이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  KMnO"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "에서 K, Mn, O의 산화수의 합은 ＋5이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "산화수에 대한 계산으로 옳지 않은 것은?\n①SO2에서 S와 O의 산화수의 합은 ＋2이다.\n②NaH에서 Na와 H의 산화수의 합은 0이다.\n③N2O5에서 N과 O의 산화수의 합은 ＋3이다.\n④KMnO4에서 K, Mn, O의 산화수의 합은 ＋5이다.",
+      "answer": 3,
+      "explanation": "각 원소의 산화수를 한 번씩 더한다. KMnO₄의 산소 네 개가 총 −8이므로 망가니즈는 ＋7이다.",
+      "choiceNotes": [
+        "황 ＋4와 산소 −2의 합은 ＋2다.",
+        "금속 수소화물에서 수소는 −1로 Na의 ＋1과 상쇄된다.",
+        "질소 ＋5에 산소 −2를 더하면 ＋3이다.",
+        "＋1＋7−2＝＋6이므로 ＋5와 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-10",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "강산의 희석과 중화",
+      "prompt": "1 M의 HCl 수용액 100 mL에 대한 설명으로 옳은 것만을 모두 고르면? (단, 온도는 25 °C이고, HCl과 NaOH는 물에서 완전히 해리된다)\nㄱ.  500 mL의 증류수를 첨가하면 0.2 M이 된다.\nㄴ.  용액 안에 존재하는 이온의 총량은 2 mol이다.\nㄷ.  페놀프탈레인 용액을 넣었을 때 색이 변하지 않는다.\nㄹ.  2 M의 NaOH 수용액 50 mL를 첨가하면 pH는 7이다.",
+      "options": [
+        "ㄱ, ㄷ",
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "1 M의 HCl 수용액 100 mL에 대한 설명으로 옳은 것만을 모두 "
+            },
+            {
+              "type": "text",
+              "text": "고르면? (단, 온도는 25 °C이고, HCl과 NaOH는 물에서 완전히 "
+            },
+            {
+              "type": "text",
+              "text": "해리된다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ.  500 mL의 증류수를 첨가하면 0.2 M이 된다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄴ.  용액 안에 존재하는 이온의 총량은 2 mol이다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄷ.  페놀프탈레인 용액을 넣었을 때 색이 변하지 않는다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄹ.  2 M의 NaOH 수용액 50 mL를 첨가하면 pH는 7이다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄹ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄷ, ㄹ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "1 M의 HCl 수용액 100 mL에 대한 설명으로 옳은 것만을 모두 고르면? (단, 온도는 25 °C이고, HCl과 NaOH는 물에서 완전히 해리된다)\nㄱ.  500 mL의 증류수를 첨가하면 0.2 M이 된다.\nㄴ.  용액 안에 존재하는 이온의 총량은 2 mol이다.\nㄷ.  페놀프탈레인 용액을 넣었을 때 색이 변하지 않는다.\nㄹ.  2 M의 NaOH 수용액 50 mL를 첨가하면 pH는 7이다.\n①ㄱ, ㄷ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄷ, ㄹ",
+      "answer": 3,
+      "explanation": "HCl은 1×0.1＝0.1mol이다. 산성에서 페놀프탈레인은 무색이고 NaOH 2×0.05＝0.1mol로 완전히 중화된다.",
+      "choiceNotes": [
+        "물 첨가 후 총 0.6L이므로 약 0.167M이다.",
+        "ㄹ은 맞지만 ㄱ은 최종 부피가 500mL일 때의 농도다.",
+        "두 이온이 각각 0.1mol이라 합계는 0.2mol이다.",
+        "지시약은 무색이고 당량점에서 25°C의 pH는 7이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-11",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "원자핵 모형",
+      "prompt": "Rutherford의 알파 입자 산란 실험과 Rutherford가 제안한 원자 모형에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  전자는 양자화된 궤도를 따라 핵 주위를 움직인다.\nㄴ.  금 원자 질량의 대부분과 모든 양전하는 원자핵에 집중되어 있다.\nㄷ.  금박에 알파 입자를 조사했을 때 대부분의 알파 입자는 산란하지 않고 투과한다.",
+      "options": [
+        "ㄱ",
+        "ㄴ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "Rutherford의 알파 입자 산란 실험과 Rutherford가 제안한 원자 모형에 대한 설명으로 옳은 것만을 모두 고르면?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "ㄱ.  전자는 양자화된 궤도를 따라 핵 주위를 움직인다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄴ.  "
+            },
+            {
+              "type": "text",
+              "text": "금 원자 질량의 대부분과 모든 양전하는 원자핵에 집중되어 "
+            },
+            {
+              "type": "text",
+              "text": "있다."
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "ㄷ.  "
+            },
+            {
+              "type": "text",
+              "text": "금박에 알파 입자를 조사했을 때 대부분의 알파 입자는 "
+            },
+            {
+              "type": "text",
+              "text": "산란하지 않고 투과한다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄴ, ㄷ"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ㄱ, ㄴ, ㄷ"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "Rutherford의 알파 입자 산란 실험과 Rutherford가 제안한 원자 모형에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  전자는 양자화된 궤도를 따라 핵 주위를 움직인다.\nㄴ.  금 원자 질량의 대부분과 모든 양전하는 원자핵에 집중되어 있다.\nㄷ.  금박에 알파 입자를 조사했을 때 대부분의 알파 입자는 산란하지 않고 투과한다.\n①ㄱ\n②ㄴ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 2,
+      "explanation": "대부분의 알파 입자가 직진하고 소수만 크게 편향되므로 원자 내부 대부분은 빈 공간이며 작은 핵에 양전하와 질량이 모여 있다.",
+      "choiceNotes": [
+        "양자화된 전자 궤도는 보어 모형이다.",
+        "핵에 관한 결론과 함께 투과 관찰도 맞다.",
+        "ㄴ은 모형의 설명이고 ㄷ은 관찰 사실이다.",
+        "러더퍼드 모형에 궤도 양자화까지 넣었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-12",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "농도 평형상수",
+      "prompt": "다음은 700 K에서 H2(g)와 I2(g)가 반응하여 HI(g)가 생성되는 평형 반응식과 평형상수(Kc)이다. 평형상태에서 10 L 반응기에 들어있는 H2(g)와 I2(g)의 몰수가 각각 1 mol과 2 mol일 때, HI(g)의 농도[M]는? (단, 기체는 이상기체이다)\nH2(g) ＋ I2(g)  ⇌  2HI(g)  Kc ＝ 60.5",
+      "options": [
+        "1.0",
+        "1.1",
+        "10",
+        "11"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음은 700 K에서 H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "와 I"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "가 반응하여 HI"
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "가 생성되는 평형 "
+            },
+            {
+              "type": "text",
+              "text": "반응식과 평형상수("
+            },
+            {
+              "type": "text",
+              "text": "Kc",
+              "sourceScript": "K _{c}"
+            },
+            {
+              "type": "text",
+              "text": ")이다. 평형상태에서 10 L 반응기에 들어있는 H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "와 I"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "의 몰수가 각각 1 mol과 2 mol일 때, HI"
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "의 농도[M]는? (단, 기체는 이상기체이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "＋ I"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "⇌",
+              "sourceScript": "REL EXARROW"
+            },
+            {
+              "type": "text",
+              "text": "  2HI("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "Kc",
+              "sourceScript": "K_c"
+            },
+            {
+              "type": "text",
+              "text": " ＝ 60.5"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  11"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 700 K에서 H2(g)와 I2(g)가 반응하여 HI(g)가 생성되는 평형 반응식과 평형상수(Kc)이다. 평형상태에서 10 L 반응기에 들어있는 H2(g)와 I2(g)의 몰수가 각각 1 mol과 2 mol일 때, HI(g)의 농도[M]는? (단, 기체는 이상기체이다)\nH2(g) ＋ I2(g)  ⇌  2HI(g)  Kc ＝ 60.5\n①1.0\n②1.1\n③10\n④11",
+      "answer": 1,
+      "explanation": "수소와 아이오딘 농도는 각각 0.1M과 0.2M이다. [HI]²＝60.5×0.1×0.2＝1.21이다.",
+      "choiceNotes": [
+        "1.0M을 대입하면 평형상수는 50이다.",
+        "양의 제곱근을 취해 1.1M이다.",
+        "이 농도라면 평형상수가 5,000이다.",
+        "반응기 안의 HI 몰수 11을 농도로 착각했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-13",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "빠른 평형과 속도법칙",
+      "prompt": "NO와 Br2로부터 NOBr이 만들어지는 반응 메커니즘이 다음과 같을 때, 전체 반응의 속도법칙은? (단, k₁, k₂, k₋₁은 속도 상수이다)\nNO(g) ＋ Br2(g)   ⇌(정 k₁, 역 k₋₁)   NOBr2(g)          (빠름)\n NOBr2(g) ＋ NO(g)   ─(k₂)→   2NOBr(g)   (느림)",
+      "options": [
+        "속도 ＝ (k_(1)k_(2))/(k_(-1))[NO][Br2]",
+        "속도 ＝ (k_(1)k_(2))/(k_(-1))[NO]2[Br2]",
+        "속도 ＝ (k_(-1)k_(2))/(k_(1))[NO]2[Br2]",
+        "속도 ＝ k₂[NOBr2][NO]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "NO와 Br"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "로부터 NOBr이 만들어지는 반응 메커니즘이 다음과 같을 때, "
+            },
+            {
+              "type": "text",
+              "text": "전체 반응의 속도법칙은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "k₁",
+              "sourceScript": "k _{1}"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "k₂",
+              "sourceScript": "k _{2}"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "k₋₁",
+              "sourceScript": "k _{-1}"
+            },
+            {
+              "type": "text",
+              "text": "은 속도 상수이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": " NO("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ") ＋ Br"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": " ⇌(정 k₁, 역 k₋₁) ",
+              "sourceScript": "REL EXARROW {k _{1}} {k _{-1}}"
+            },
+            {
+              "type": "text",
+              "text": "  NOBr"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")          (빠름)"
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": " NOBr"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ") ＋ NO("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": " ─(k₂)→ ",
+              "sourceScript": "REL rarrow {```k _{2}``}"
+            },
+            {
+              "type": "text",
+              "text": "  2NOBr("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")   (느림)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  속도 ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "` {k _{1} `k _{2}} over {k _{-1}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mo",
+                            "-"
+                          ],
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(k_(1)k_(2))/(k_(-1))"
+              },
+              {
+                "type": "text",
+                "text": "[NO][Br"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  속도 ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{k _{1} `k _{2}} over {k _{-1}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mo",
+                            "-"
+                          ],
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(k_(1)k_(2))/(k_(-1))"
+              },
+              {
+                "type": "text",
+                "text": "[NO]"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": "[Br"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  속도 ＝ "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "` {k _{-1} `k _{2}} over {k _{1}} ",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mo",
+                            "-"
+                          ],
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "k"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(k_(-1)k_(2))/(k_(1))"
+              },
+              {
+                "type": "text",
+                "text": "[NO]"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": "[Br"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "]"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  속도 ＝ "
+              },
+              {
+                "type": "text",
+                "text": "k₂",
+                "sourceScript": "k _{2}"
+              },
+              {
+                "type": "text",
+                "text": "[NOBr"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "][NO]"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "NO와 Br2로부터 NOBr이 만들어지는 반응 메커니즘이 다음과 같을 때, 전체 반응의 속도법칙은? (단, k₁, k₂, k₋₁은 속도 상수이다)\nNO(g) ＋ Br2(g)   ⇌(정 k₁, 역 k₋₁)   NOBr2(g)          (빠름)\n NOBr2(g) ＋ NO(g)   ─(k₂)→   2NOBr(g)   (느림)\n①속도 ＝ (k_(1)k_(2))/(k_(-1))[NO][Br2]\n②속도 ＝ (k_(1)k_(2))/(k_(-1))[NO]2[Br2]\n③속도 ＝ (k_(-1)k_(2))/(k_(1))[NO]2[Br2]\n④속도 ＝ k₂[NOBr2][NO]",
+      "answer": 1,
+      "explanation": "첫 단계 평형에서 [NOBr₂]＝(k₁/k₋₁)[NO][Br₂]다. 느린 단계의 속도 k₂[NOBr₂][NO]에 대입한다.",
+      "choiceNotes": [
+        "두 번째 단계가 소비하는 NO 한 항이 빠졌다.",
+        "상수는 k₁k₂/k₋₁이고 NO에 대해 2차다.",
+        "첫 단계의 평형상수를 거꾸로 썼다.",
+        "느린 단계의 식에 중간체 농도가 남아 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-14",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "크로뮴의 전자배치",
+      "prompt": "24Cr의 바닥상태 전자배치에서 홀전자로 채워진 오비탈의 개수는?",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "24",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "Cr의 바닥상태 전자배치에서 홀전자로 채워진 오비탈의 개수는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  6"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "24Cr의 바닥상태 전자배치에서 홀전자로 채워진 오비탈의 개수는?\n①0\n②2\n③4\n④6",
+      "answer": 3,
+      "explanation": "바닥상태 전자배치는 [Ar]3d⁵4s¹이다. 다섯 d 오비탈과 한 s 오비탈에 전자가 하나씩 들어간다.",
+      "choiceNotes": [
+        "닫힌 껍질 구조가 아니다.",
+        "3d 전자 다섯 개만 해도 홀전자가 다섯이다.",
+        "예외적인 3d⁵4s¹ 배치를 반영하지 않았다.",
+        "홀전자가 있는 오비탈은 5＋1＝6개다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-15",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "깁스 에너지와 온도",
+      "prompt": "일정한 압력과 온도에서 어떤 화학반응의 ΔH ＝ 200 kJ mol-1이고 ΔS ＝ 500 J mol-1K-1일 때, 자발적 반응이 일어나는 온도[K]는? (단, H는 엔탈피이고 S는 엔트로피이며 온도에 따른 ΔH와 ΔS의 값은 일정하다)",
+      "options": [
+        "360",
+        "390",
+        "420",
+        "온도와 무관하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "일정한 압력과 온도에서 어떤 화학반응의 "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "rm TRIANGLE"
+            },
+            {
+              "type": "text",
+              "text": "H "
+            },
+            {
+              "type": "text",
+              "text": "＝ 200 kJ mol"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "rm TRIANGLE"
+            },
+            {
+              "type": "text",
+              "text": "S ＝ 500 J mol"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "일 때, 자발적 반응이 일어나는 온도[K]는? (단, H는 엔탈피이고 S는 엔트로피이며 온도에 따른 "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "rm TRIANGLE"
+            },
+            {
+              "type": "text",
+              "text": "H와 "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "rm TRIANGLE"
+            },
+            {
+              "type": "text",
+              "text": "S의 값은 일정하다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  360"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  390"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  420"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  온도와 무관하다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "일정한 압력과 온도에서 어떤 화학반응의 ΔH ＝ 200 kJ mol-1이고 ΔS ＝ 500 J mol-1K-1일 때, 자발적 반응이 일어나는 온도[K]는? (단, H는 엔탈피이고 S는 엔트로피이며 온도에 따른 ΔH와 ΔS의 값은 일정하다)\n①360\n②390\n③420\n④온도와 무관하다.",
+      "answer": 2,
+      "explanation": "엔트로피를 0.5kJ/(mol·K)로 환산하면 ΔG＝200−0.5T이다. 자발적이려면 T가 400K보다 높아야 한다.",
+      "choiceNotes": [
+        "ΔG가 ＋20kJ/mol이다.",
+        "ΔG가 ＋5kJ/mol이다.",
+        "ΔG가 −10kJ/mol이다.",
+        "온도에 따라 ΔG의 부호가 바뀐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-16",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "헤스 법칙",
+      "prompt": "다음은 25 °C, 표준상태에서 일어나는 열화학 반응이다. 25 °C에서 C2H2(g)의 표준 연소열(ΔHo)[kcal]은?\nH2(g) ＋ 1/2O2(g)  →  H2O(l)  ΔHo ＝ －68 kcal\nC(s) ＋ O2(g)  →  CO2(g)  ΔHo ＝ －98 kcal\n2C(s) ＋ H2(g)  →  C2H2(g)  ΔHo ＝     59 kcal",
+      "options": [
+        "－323",
+        "－225",
+        "－205",
+        "－107"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음은 25 °C, 표준상태에서 일어나는 열화학 반응이다. 25 °C에서 C"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")의 표준 연소열("
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "rm TRIANGLE"
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "o",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ")[kcal]은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ") ＋ "
+            },
+            {
+              "type": "text",
+              "text": "1/2",
+              "sourceScript": "{1} over {2}"
+            },
+            {
+              "type": "text",
+              "text": "O"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  →  H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "O("
+            },
+            {
+              "type": "text",
+              "text": "l",
+              "sourceScript": "l"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "Triangle"
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "o",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " ＝ －68 kcal"
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "C("
+            },
+            {
+              "type": "text",
+              "text": "s",
+              "sourceScript": "s"
+            },
+            {
+              "type": "text",
+              "text": ") ＋ O"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  →  CO"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "Triangle"
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "o",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " ＝ －98 kcal"
+            },
+            {
+              "type": "text",
+              "text": "\n"
+            },
+            {
+              "type": "text",
+              "text": "2C("
+            },
+            {
+              "type": "text",
+              "text": "s",
+              "sourceScript": "s"
+            },
+            {
+              "type": "text",
+              "text": ") ＋ H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  →  C"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "text",
+              "text": "g",
+              "sourceScript": "g"
+            },
+            {
+              "type": "text",
+              "text": ")  "
+            },
+            {
+              "type": "text",
+              "text": "Δ",
+              "sourceScript": "Triangle"
+            },
+            {
+              "type": "text",
+              "text": "H"
+            },
+            {
+              "type": "text",
+              "text": "o",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " ＝     59 kcal"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  －323"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  －225"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  －205"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  －107"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 25 °C, 표준상태에서 일어나는 열화학 반응이다. 25 °C에서 C2H2(g)의 표준 연소열(ΔHo)[kcal]은?\nH2(g) ＋ 1/2O2(g)  →  H2O(l)  ΔHo ＝ －68 kcal\nC(s) ＋ O2(g)  →  CO2(g)  ΔHo ＝ －98 kcal\n2C(s) ＋ H2(g)  →  C2H2(g)  ΔHo ＝     59 kcal\n①－323\n②－225\n③－205\n④－107",
+      "answer": 0,
+      "explanation": "아세틸렌 1mol이 연소하면 이산화탄소 2mol과 물 1mol이 된다. 생성물의 생성열 합에서 아세틸렌의 생성열을 뺀다.",
+      "choiceNotes": [
+        "2×(−98)−68−59＝−323kcal다.",
+        "이산화탄소를 1mol만 반영했다.",
+        "아세틸렌 생성열을 더한 값이다.",
+        "이산화탄소 계수와 아세틸렌 부호가 모두 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-17",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "가역 전지의 전기 일",
+      "prompt": "일정한 온도와 압력에서 10 mol의 전자가 전위차 1.5 V인 전지에서 가역적으로 이동할 때, │ΔG│[kJ]는? (단, G는 Gibbs 에너지이고, Faraday 상수는 96,000 C mol-1이다)",
+      "options": [
+        "1.44 × 10-3",
+        "1.44",
+        "1.44 × 103",
+        "1.44 × 106"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "일정한 온도와 압력에서 10 mol의 전자가 전위차 1.5 V인 "
+            },
+            {
+              "type": "text",
+              "text": "전지에서 가역적으로 이동할 때, "
+            },
+            {
+              "type": "text",
+              "text": "│ΔG│",
+              "sourceScript": "LEFT | TRIANGLE  rm G RIGHT |"
+            },
+            {
+              "type": "text",
+              "text": "[kJ]는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "G",
+              "sourceScript": "rmG"
+            },
+            {
+              "type": "text",
+              "text": "는 Gibbs 에너지이고, Faraday"
+            },
+            {
+              "type": "text",
+              "text": " 상수는 96,000 C mol"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.44 × 10"
+              },
+              {
+                "type": "text",
+                "text": "-3",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.44 "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.44 × 10"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.44 × 10"
+              },
+              {
+                "type": "text",
+                "text": "6",
+                "sup": true
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "일정한 온도와 압력에서 10 mol의 전자가 전위차 1.5 V인 전지에서 가역적으로 이동할 때, │ΔG│[kJ]는? (단, G는 Gibbs 에너지이고, Faraday 상수는 96,000 C mol-1이다)\n①1.44 × 10-3\n②1.44\n③1.44 × 103\n④1.44 × 106",
+      "answer": 2,
+      "explanation": "깁스 에너지 변화의 크기는 nFE＝10×96,000×1.5＝1,440,000J이다.",
+      "choiceNotes": [
+        "줄에서 킬로줄로 바꿀 때 지나치게 작아졌다.",
+        "1.44는 MJ로 나타낸 수치다.",
+        "1,000으로 나눠 1,440kJ다.",
+        "줄 단위의 수치를 그대로 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-18",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "형식 전하와 공명",
+      "prompt": "다음 구조식에 대한 설명으로 옳은 것은? (단, x는 전하수이다)\n전체 전하 x인 H–C(＝O)–CH＝CH–O의 루이스 구조. 왼쪽 산소에 비공유 전자쌍 두 쌍, 오른쪽 산소에 세 쌍.",
+      "options": [
+        "x ＝ －1인 음이온이다.",
+        "파이(π) 결합은 4개이다.",
+        "공명 구조를 갖지 않는다.",
+        "sp² 혼성 오비탈을 갖는 탄소는 2개이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "다음 구조식에 대한 설명으로 옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x"
+            },
+            {
+              "type": "text",
+              "text": "는 전하수이다)"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/chemistry/274b7aa6231868b2b561b4fb8b793f4a11c249cfa751e02d8067a896049fc730.webp",
+              "alt": "전체 전하 x인 H–C(＝O)–CH＝CH–O의 루이스 구조. 왼쪽 산소에 비공유 전자쌍 두 쌍, 오른쪽 산소에 세 쌍."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "x",
+                "sourceScript": "x"
+              },
+              {
+                "type": "text",
+                "text": " ＝ －1인 음이온이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  파이("
+              },
+              {
+                "type": "text",
+                "text": "π",
+                "sourceScript": "pi"
+              },
+              {
+                "type": "text",
+                "text": ") 결합은 4개이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  공명 구조를 갖지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "sp²",
+                "sourceScript": "sp^2"
+              },
+              {
+                "type": "text",
+                "text": " 혼성 오비탈을 갖는 탄소는 2개이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/chemistry/274b7aa6231868b2b561b4fb8b793f4a11c249cfa751e02d8067a896049fc730.webp",
+          "alt": "전체 전하 x인 H–C(＝O)–CH＝CH–O의 루이스 구조. 왼쪽 산소에 비공유 전자쌍 두 쌍, 오른쪽 산소에 세 쌍.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 구조식에 대한 설명으로 옳은 것은? (단, x는 전하수이다)\n전체 전하 x인 H–C(＝O)–CH＝CH–O의 루이스 구조. 왼쪽 산소에 비공유 전자쌍 두 쌍, 오른쪽 산소에 세 쌍.\n①x ＝ －1인 음이온이다.\n②파이(π) 결합은 4개이다.\n③공명 구조를 갖지 않는다.\n④sp² 혼성 오비탈을 갖는 탄소는 2개이다.",
+      "answer": 0,
+      "explanation": "단일 결합한 산소의 형식 전하는 6−6−1＝−1이고 다른 원자들은 중성이다. 연속한 세 탄소에 걸쳐 공액 구조가 형성된다.",
+      "choiceNotes": [
+        "전체 전하는 −1이다.",
+        "이중 결합 두 개에 π 결합은 하나씩이다.",
+        "두 산소 사이에서 전자 배치를 달리한 공명식을 그릴 수 있다.",
+        "세 탄소 모두 평면형 sp²다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-19",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "쌍극자 모멘트",
+      "prompt": "다음 분자를 쌍극자 모멘트의 세기가 큰 것부터 순서대로 바르게 나열한 것은?\nBF3, H2S, H2O",
+      "options": [
+        "H2O, H2S, BF3",
+        "H2S, H2O, BF3",
+        "BF3, H2O, H2S",
+        "H2O, BF3, H2S"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  다음 분자를"
+            },
+            {
+              "type": "text",
+              "text": " 쌍극자 모멘트의 세기가 큰 것부터 순서대로 바르게 나열한 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "BF"
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "S, H"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "O"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "O, H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "S, BF"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "S, H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "O, BF"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "BF"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "O, H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "S"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "O, BF"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ", H"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "S"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 분자를 쌍극자 모멘트의 세기가 큰 것부터 순서대로 바르게 나열한 것은?\nBF3, H2S, H2O\n①H2O, H2S, BF3\n②H2S, H2O, BF3\n③BF3, H2O, H2S\n④H2O, BF3, H2S",
+      "answer": 0,
+      "explanation": "평면 삼각형 BF₃는 결합 쌍극자가 상쇄된다. 나머지는 굽은형이며 O–H의 극성이 S–H보다 크다.",
+      "choiceNotes": [
+        "물, 황화수소, 삼플루오린화 붕소 순이다.",
+        "물과 황화수소의 순서가 반대다.",
+        "대칭적인 BF₃의 합성 모멘트는 0이다.",
+        "황화수소의 모멘트는 0보다 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-chemistry-20",
+      "subjectId": "chemistry",
+      "kind": "official",
+      "unit": "헨리 법칙",
+      "prompt": "25 °C에서 탄산수가 담긴 밀폐 용기의 CO2 부분 압력이 0.41 MPa일 때, 용액 내의 CO2 농도[M]는? (단, 25 °C에서 물에 대한 CO2의 Henry 상수는 3.4 × 10-4 mol m-3 Pa-1이다)",
+      "options": [
+        "1.4 × 10-1",
+        "1.4",
+        "1.4 × 10",
+        "1.4 × 102"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "25 °C에서 탄산수가 담긴 밀폐 용기의 CO"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " 부분 압력이 0.41 MPa일 "
+            },
+            {
+              "type": "text",
+              "text": "때, 용액 내의 CO"
+            },
+            {
+              "type": "text",
+              "text": "2 ",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "농도[M]는? (단, 25 °C에서 물에 대한 CO"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 Henry 상수는 3.4 × 10"
+            },
+            {
+              "type": "text",
+              "text": "-4 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "mol m"
+            },
+            {
+              "type": "text",
+              "text": "-3 ",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "Pa"
+            },
+            {
+              "type": "text",
+              "text": "-1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.4 × 10"
+              },
+              {
+                "type": "text",
+                "text": "-1",
+                "sup": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.4 × 10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.4 × 10"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sup": true
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "25 °C에서 탄산수가 담긴 밀폐 용기의 CO2 부분 압력이 0.41 MPa일 때, 용액 내의 CO2 농도[M]는? (단, 25 °C에서 물에 대한 CO2의 Henry 상수는 3.4 × 10-4 mol m-3 Pa-1이다)\n①1.4 × 10-1\n②1.4\n③1.4 × 10\n④1.4 × 102",
+      "answer": 0,
+      "explanation": "0.41MPa＝4.1×10⁵Pa이다. 상수에 부분 압력을 곱하면 139.4mol/m³이고 1m³는 1,000L다.",
+      "choiceNotes": [
+        "0.1394M을 유효숫자 두 자리로 표시했다.",
+        "올바른 농도의 약 10배다.",
+        "리터 환산 후보다 약 100배 크다.",
+        "세제곱미터당 몰수를 그대로 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11.hwpx",
+        "sha256": "3dec9ef82f2c64769593754acb6157cef1d8bdee5ce241110be1d35493b34c11",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}

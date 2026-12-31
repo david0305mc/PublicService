@@ -944,6 +944,19 @@ def chemistry_text(script):
     return formula
 
 
+def local_chemistry_2024(script):
+    key = ''.join(script.replace('`', '').split())
+    formulas = {
+        'rmP_{rmH_{2}it}': 'P(H₂)', 'rmP_{rmN_{2}it}': 'P(N₂)',
+        'under{rmP_{rmH_{2}it}': 'P(H₂)', '{under{rmP_{rmN_{2}itrm}it}}': 'P(N₂)',
+        'rmTRIANGLE': 'Δ', 'Triangle': 'Δ', 'LEFT|TRIANGLErmGRIGHT|': '│ΔG│',
+        'RELEXARROW': '⇌', 'RELEXARROW{k_{1}}{k_{-1}}': ' ⇌(정 k₁, 역 k₋₁) ',
+        'RELrarrow{k_{2}}': ' ─(k₂)→ ', 'K_c': 'Kc', 'k_{1}': 'k₁', 'k_{2}': 'k₂',
+        'k_{-1}': 'k₋₁', 'sp^2': 'sp²', 'pi': 'π', '{1}over{2}': '1/2', 'rmG': 'G', 'x': 'x',
+    }
+    return formulas[key] if key in formulas else chemistry_2025(script)
+
+
 def chemistry_2025(script):
     key = ''.join(script.replace('`', '').split())
     formulas = {
@@ -970,6 +983,11 @@ def chemistry_2025(script):
 
 def chemistry_2025_box(xml, image, styles):
     root = ET.fromstring(xml)
+    if image.get('chemistry_2024') and root.get('rowCnt') == '2':
+        header, values = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
+                          for tr in root.findall('./{*}tr')]
+        assert header == ['구분', '1차', '2차', '3차', '4차'] and values[0] == '이온화 에너지[kJmol-1]'
+        return [dict(type='table', caption='이온화 에너지', rows=[header, ['이온화 에너지[kJ mol⁻¹]', *values[1:]]])]
     if root.get('rowCnt') == '5':
         rows = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
                 for tr in root.findall('./{*}tr')]
@@ -996,7 +1014,8 @@ def chemistry_2025_box(xml, image, styles):
                 parts.append(dict(type='text', text=inline_text(node).replace('\t', '  '), **marks))
             elif tag == 'equation':
                 script = node.find('./{*}script').text
-                parts.append(dict(type='text', text=chemistry_2025(script), sourceScript=script))
+                render = local_chemistry_2024 if image.get('chemistry_2024') else chemistry_2025
+                parts.append(dict(type='text', text=render(script), sourceScript=script))
             elif tag == 'ctrl' and node.find('./{*}colPr') is not None:
                 continue
             elif tag == 'pic':
@@ -1420,7 +1439,10 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='text', text='Q̅₁̅Q̅₂̅', sourceScript=script))
                     continue
                 if chemistry and ' over ' not in script:
-                    line.append(dict(type='text', text=chemistry_2025(script) if image.get('chemistry_2025') else chemistry_text(script), sourceScript=script))
+                    render = chemistry_2025 if image.get('chemistry_2025') else chemistry_text
+                    if image.get('chemistry_2024'):
+                        render = local_chemistry_2024
+                    line.append(dict(type='text', text=render(script), sourceScript=script))
                     continue
                 if chemical and script in ('dP/dx', 'du/dx', '{UNDER{``dP/dx``}', '{UNDER{``du/dx``}'):
                     value = 'dP/dx' if 'dP/dx' in script else 'du/dx'
@@ -1948,7 +1970,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['machine_2024'] = folder == 'images/national/2024/machine/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
-    paths['local_chemistry'] = folder == 'images/local/2025/chemistry/'
+    paths['chemistry_2024'] = folder == 'images/local/2024/chemistry/'
+    paths['local_chemistry'] = paths['chemistry_2024'] or folder == 'images/local/2025/chemistry/'
     paths['chemistry_2025'] = paths['local_chemistry'] or folder == 'images/national/2025/chemistry/'
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
     paths['structure_2024'] = folder == 'images/national/2024/structure/'
@@ -2183,7 +2206,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['industrial_2025']:
             paths['alt'] = {10: '알켄의 수화 반응', 14: '고분자의 반복 단위',
                             18: '고분자 세 종류의 응력과 변형 곡선'}.get(n)
-        if paths['local_chemistry']:
+        if paths['chemistry_2024']:
+            paths['alt'] = '전체 전하 x인 H–C(＝O)–CH＝CH–O의 루이스 구조. 왼쪽 산소에 비공유 전자쌍 두 쌍, 오른쪽 산소에 세 쌍.'
+        elif paths['local_chemistry']:
             paths['alt'] = '결정 단위세포의 A, B, X 배치'
         elif paths['chemistry_2025']:
             paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
@@ -2296,7 +2321,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 산점도'
             if local_industrial or industrial_2024 or paths['industrial_2025']:
                 label = ' 구조식'
-            if paths['chemistry_2025']:
+            if paths['chemistry_2024']:
+                label = ' 루이스 구조'
+            elif paths['chemistry_2025']:
                 label = ' 속도상수 식' if n == 10 else ' 전체반응'
             if paths['electronics_2025']:
                 label = ' 입출력 전달특성'

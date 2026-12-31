@@ -1010,6 +1010,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('Δf', rows[19]['prompt'])
         self.assertIn('f_(c)', rows[19]['prompt'])
 
+    def test_2024_local_chemistry(self):
+        rows = read('mobile/content/nine-history/local-2024-chemistry.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [3, 1, 2, 2, 4, 1, 3, 2, 4, 4, 3, 2, 2, 4, 3, 1, 3, 1, 1, 1])
+        self.assertIn('11,577', rows[0]['prompt'])
+        self.assertIn('P(H₂)', rows[4]['prompt'])
+        self.assertIn('⇌(정 k₁, 역 k₋₁)', rows[12]['prompt'])
+        self.assertIn({'type': 'text', 'text': '2', 'sup': True}, rows[12]['content']['options'][1][0])
+        self.assertIn('1/2O2', rows[15]['prompt'])
+        self.assertIn('비공유 전자쌍', rows[17]['media'][0]['alt'])
+        self.assertIn('sp²', rows[17]['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

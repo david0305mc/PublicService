@@ -3313,3 +3313,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 지적측량](mobile/content/reviews/nine-local-2024-cadastralsurvey.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,061개 수록.
 
 [지방직 통신이론](mobile/content/reviews/nine-local-2024-communications.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,081개 수록.
+
+[지방직 화학](mobile/content/reviews/nine-local-2024-chemistry.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,101개 수록.
