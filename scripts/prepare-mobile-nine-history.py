@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import runpy
 import shutil
 import tempfile
@@ -72,6 +73,23 @@ def accounting_2024(q, subject):
     q['text'] = q['prompt'] + '\n' + '\n'.join(m + o for m, o in zip('①②③④', q['options']))
 
 
+def notice_terms(terms, r, source):
+    """The portal record of this exam links to the notice board instead of a file."""
+    record = terms['record']
+    y, m, d = r['examDate'].split('-')
+    require((terms['examType'], terms['year']) == (r['examType'], r['year'])
+            and record['stdrDe'] == f'{m}/{d}/{y}' and record['dataNm'].endswith(f'_{y}{m}{d}')
+            and record['insttNm'] == '인사혁신처'
+            and terms['catalogUrl'] == r['catalogUrl'] == f"https://www.data.go.kr/data/{record['publicDataPk']}/fileData.do"
+            and terms['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
+            # COEX07 is the code behind the page wording above; no third-party copyright is flagged.
+            and (record['useScopeCode'], record['usePrmisnEnnc'], record['dataCpyrhtensureAt']) == ('COEX07', 'N', 'N')
+            and terms['noticeUrl'] == r['sourceUrl'] == source['sourceUrl']
+            and re.search(r'bbsId=(\w+)', record['dataUrl'])[1] == re.search(r'bbsId=(\w+)', source['sourceUrl'])[1]
+            and source['archiveSha256'] in [a['sha256'] for a in terms['archives']], '이용 조건')
+    return f"data/originals/browser/{source['archiveSha256']}.zip"
+
+
 def build(r, *, check=True):
     exam, year, subject = r['examType'], r['year'], r['subjectId']
     if exam == 'regional9':
@@ -91,11 +109,16 @@ def build(r, *, check=True):
                if (s['examType'], s['year'], s['path']) == (exam, year, r['sourceFile'])]
     require(original(source) == (r['subjectName'], r['booklet']), '원본 책형')
     require(r['format'] in ('hwpx', 'hwp') and source['path'].endswith('.'+r['format']), '원본 형식')
-    require(source['sha256'] == r['sourceSha256'] and source['candidateFile'] == r['stagingFile'], '원장')
-    require(source['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
-            and source['sourceUrl'] == r['catalogUrl'], '이용 조건')
+    require(source['sha256'] == r['sourceSha256'] and
+            source.get('candidateFile', f"data/staging/{source['sha256']}/questions.json") == r['stagingFile'], '원장')
+    if (exam, year) == ('national', 2023):
+        archive_path = notice_terms(read('mobile/content/reviews/terms-national-2023.json'), r, source)
+    else:
+        require(source['termsNote'] == r['termsNote'] == '이용허락범위 제한 없음'
+                and source['sourceUrl'] == r['catalogUrl'], '이용 조건')
+        archive_path = f'data/originals/downloads/{exam}-{year}-data-portal.zip'
     raw = verified(source['path'], source['sha256'])
-    archive = verified(f'data/originals/downloads/{exam}-{year}-data-portal.zip', source['archiveSha256'])
+    archive = verified(archive_path, source['archiveSha256'])
     with zipfile.ZipFile(archive) as z:
         require(z.read(source['archiveMember']) == raw.read_bytes(), '공식 ZIP과 원본 불일치')
     filename = f'{exam}-{year}-answers.pdf'
@@ -103,7 +126,10 @@ def build(r, *, check=True):
             r['answerSha256'] == read('data/exam-hashes.json')[filename], '최종정답 파일')
     key, = [values for name, book, page, values in key_rows(exam, year)
             if (name, book, page) == (r['subjectName'], r['booklet'], r['answerPage'])]
-    require(key == [(v,) for v in r['answers']], '최종정답')
+    # The final key can accept more than one choice.
+    accepted = {int(n): tuple(v) for n, v in r.get('accepted', {}).items()}
+    require(all(len(v) > 1 and v[0] == r['answers'][n-1] for n, v in accepted.items())
+            and key == [accepted.get(n, (v,)) for n, v in enumerate(r['answers'], 1)], '최종정답')
     require(not r['expertReviewed'] and not r['currentStandardReviewed'], '검토 구분')
     pending = {
         ('national', 2024, 'network'): [6, 9, 13, 20],
@@ -564,6 +590,8 @@ def build(r, *, check=True):
         q['verification']['sourceFormat'] = r['format']
         q['answerPage'] = r['answerPage']
         q['licenseUrl'] = r['catalogUrl']
+        if q['number'] in accepted:
+            q['acceptedAnswers'] = [v - 1 for v in accepted[q['number']]]
     return rows, images
 
 

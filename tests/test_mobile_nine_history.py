@@ -1194,6 +1194,19 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('『속대전』', rows[4]['options'][1])
         self.assertTrue(all('\uf000' not in row['text'] for row in rows))
 
+    def test_2023_national_terms(self):
+        r = read('mobile/content/reviews/nine-national-2023-construction.json')
+        terms = read('mobile/content/reviews/terms-national-2023.json')
+        source, = [s for s in read('data/expansion/sources.json')['entries'] if s['path'] == r['sourceFile']]
+        path = builder['notice_terms'](terms, r, source)
+        self.assertEqual(path, f"data/originals/browser/{source['archiveSha256']}.zip")
+        for k, v in [('stdrDe', '04/02/2022'), ('useScopeCode', 'COEX01'), ('dataCpyrhtensureAt', 'Y'),
+                     ('dataUrl', 'https://www.gosi.kr/cop/bbs/selectBoardList.do?bbsId=OTHER')]:
+            with self.subTest(k), self.assertRaises(ValueError):
+                builder['notice_terms']({**terms, 'record': {**terms['record'], k: v}}, r, source)
+        with self.assertRaises(ValueError):
+            builder['notice_terms'](terms, r, {**source, 'archiveSha256': 'a'*64})
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
