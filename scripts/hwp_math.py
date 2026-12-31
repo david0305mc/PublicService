@@ -5,7 +5,7 @@ the MathML tree; this is deliberately not a general HWP equation interpreter.
 """
 import re
 
-SYMBOLS = dict(sum='∑', INF='∞', omega='ω', Th='Th', eq='eq', nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
+SYMBOLS = dict(NABLA='∇', TRIANGLE='Δ', vbar='v̄', sum='∑', INF='∞', omega='ω', Th='Th', eq='eq', nu='ν', pi='π', sigma='σ', tau='τ', rho='ρ', eta='η',
                beta='β', epsilon='ε', varepsilon='ε', phi='φ', LEQ='≤', GEQ='≥', alpha='α',
                mu='μ', theta='θ', gamma='γ', lambda_='λ', SIMEQ='≃', APPROX='≈', TIMES='×', DELTA='Δ', delta='δ', upsilon='υ', xi='ξ', prime='′', SIM='∼', downarrow='↓', uparrow='↑')
 SYMBOLS['lambda'] = SYMBOLS.pop('lambda_')
@@ -76,7 +76,7 @@ def convert(script):
             value = ['mn', t]
         elif re.fullmatch('[A-Za-z]+', t):
             value = ['mi', t]
-        elif t in '+-=<>():/.,[]°·×|':
+        elif t in '+-=<>():/.,[]°·×|*':
             value = ['mo', t]
         else:
             raise ValueError('Unsupported HWP token: ' + t)
