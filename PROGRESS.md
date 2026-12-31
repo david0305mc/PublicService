@@ -3555,3 +3555,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 정보보호론](mobile/content/reviews/nine-local-2022-security.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,479개 수록.
 
 [지방직 재난관리론](mobile/content/reviews/nine-local-2022-disaster.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,499개 수록.
+
+[지방직 기계일반](mobile/content/reviews/nine-local-2022-machine.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,519개 수록.
