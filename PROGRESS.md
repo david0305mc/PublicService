@@ -3607,3 +3607,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 컴퓨터일반](mobile/content/reviews/nine-national-2021-computer.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 720개 수록.
 
 [국가직 건축계획](mobile/content/reviews/nine-national-2021-construction.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 740개 수록.
+
+[국가직 교정학개론](mobile/content/reviews/nine-national-2021-corrections.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 760개 수록.
