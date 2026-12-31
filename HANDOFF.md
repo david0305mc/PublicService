@@ -1479,3 +1479,9 @@
 - [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2022-procedure.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 형사소송법·즉결심판법 조문과 인용 판례 원문 대조. 조회되지 않은 판례는 사건번호를 적지 않음
 - 앱 mobile-d811a91a0a6407e1cf76, 기존 15,460문항 원장 유지, 총 15,480문항. 9급 누적 10,581개. Python 147개, Node 5개, Flutter 908개(360 폭 포함), 이미지 4,242개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 979개 번호에 무효 문항 포함. 다음은 2022 국가직 형사소송법개론 가책형 1번.
+
+### 2022년 국가직 형사소송법개론 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2022-procedureintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 형사소송법·국민참여재판법·통신비밀보호법 조문과 인용 판례 원문 대조
+- 앱 mobile-af2b92e43a3a5dfba3b1, 기존 15,480문항 원장 유지, 총 15,500문항. 9급 누적 10,601개. Python 147개, Node 5개, Flutter 909개(360 폭 포함), 이미지 4,242개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 959개 번호에 무효 문항 포함. 다음은 2022 국가직 세법개론 가책형 1번.
