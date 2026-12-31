@@ -1551,3 +1551,9 @@
 - [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2022-machines.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 7개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 회로와 특성곡선 7개를 인쇄면과 대조. 계산 문항 전부 검산
 - 앱 mobile-f2a40a62e627ddab36e5, 기존 15,700문항 원장 유지, 총 15,720문항. 9급 누적 10,821개. Python 148개, Node 5개, Flutter 920개(360 폭 포함), 이미지 4,267개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 739개 번호에 무효 문항 포함. 다음은 2022 국가직 전기이론 가책형 1번.
+
+### 2022년 국가직 전기이론 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2022-electrical.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 19문항, 선지 해설 76개, 그림 17개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 8번은 최종정답이 정답 없음이라 보류. 회로와 파형 16개 대조, 계산 문항 전부 검산
+- 앱 mobile-4ae617560f6a0450c385, 기존 15,720문항 원장 유지, 총 15,739문항. 9급 누적 10,840개. Python 148개, Node 5개, Flutter 921개(360 폭 포함), 이미지 4,283개 및 웹 고정 4,291개 검사 통과.
+- 보류: 8번 최종정답이 정답 없음이라 채점할 수 없음 전문감수·현행 전수검토 미완료. 5개년 미수록 720개 번호에 무효 문항 포함. 다음은 2022 국가직 전자공학개론 가책형 1번.
