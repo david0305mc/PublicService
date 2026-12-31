@@ -1179,3 +1179,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2023-disaster.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 재난안전법 3·9·10·12조의2와 시행령 10조의2, 기업재해경감법 5·7·19·20·22조, 자연재해대책법 2·13·14조의3·15조와 시행령 15·16조의3, 지진·화산재해대책법 9조의2와 시행령 5조는 시험일 원문 대조. 10번의 서면조사 원칙은 기업재해경감법 시행령 2조 2항에서 확인
 - 앱 mobile-32c7345b044afabd2f1f, 기존 14,460문항 원장 유지, 총 14,480문항. 9급 누적 9,581개. Python 141개, Node 5개, Flutter 858개(360 폭 포함), 이미지 4,167개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,979개 번호에 무효 문항 포함. 다음은 2023 국가직 조경계획및설계 나책형 1번.
+
+### 2023년 국가직 조경계획및설계 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-landscapeplan.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 건축법 시행령 27조의2, 국토계획법 37조, 문화재보호법 시행령 6조, 조경기준은 시험일 원문 대조. 공원녹지법 시행규칙·편의증진법·산림휴양법 별표와 조경설계기준은 원문 미개봉
+- 앱 mobile-047156080abe0cf79b1f, 기존 14,480문항 원장 유지, 총 14,500문항. 9급 누적 9,601개. Python 141개, Node 5개, Flutter 859개(360 폭 포함), 이미지 4,167개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,959개 번호에 무효 문항 포함. 다음은 2023 국가직 조경학 나책형 1번.
