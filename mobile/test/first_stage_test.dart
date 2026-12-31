@@ -106,12 +106,18 @@ void main() {
           (2022, 'history'),
           (2022, 'english'),
           (2022, 'korean'),
+          (2021, 'korean'),
+          (2021, 'english'),
+          (2021, 'history'),
+          (2020, 'korean'),
+          (2020, 'english'),
+          (2020, 'history'),
         ]),
       );
       for (final p in papers) {
         expect(p.source, 'regional9');
         expect(p.questions, hasLength(20));
-        expect(p.booklet, p.year == 2024 || p.year == 2022 ? '나' : '가');
+        expect(p.booklet, {2024, 2022, 2020}.contains(p.year) ? '나' : '가');
         for (final q in p.questions) {
           expect(q.options, hasLength(4));
           expect(q.data['choiceNotes'], hasLength(4));

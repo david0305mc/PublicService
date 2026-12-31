@@ -27,7 +27,7 @@ class NineAuditTest(unittest.TestCase):
         self.assertEqual(audit.report(audit.EARLIER_YEARS), audit.EARLIER.read_text(encoding='utf8'))
         records, _ = audit.inventory(audit.EARLIER_YEARS)
         for y in audit.EARLIER_YEARS:
-            for label, count in (('national', 46), ('local', 33)):
+            for label, count in (('national', 46), ('local', 33), ('regional9', 3)):
                 self.assertEqual(sum(k[:2] == (label, y) for k in records), count)
         self.assertEqual(records['national', 2021, 'structure'][3][19], (1, 4))
         self.assertEqual(records['local', 2021, 'korean'][3][2], ())

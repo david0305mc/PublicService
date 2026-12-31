@@ -1387,6 +1387,34 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('『기기도설』', rows[5]['options'][2])
         self.assertIn('(가)의 장군 살리타', rows[13]['prompt'])
 
+    def test_2020_2021_regional_papers(self):
+        keys = {
+            (2021, 'korean'): '31224344334432112433', (2021, 'history'): '31343224143112344322',
+            (2021, 'english'): '31322331424112144314', (2020, 'korean'): '12234132142231313432',
+            (2020, 'history'): '41224241341243312433', (2020, 'english'): '32244321121342344241',
+        }
+        shared = {(2021, 'english'): [3, 4], (2020, 'english'): [2, 3, 11, 12]}
+        papers = {}
+        for (year, subject), key in keys.items():
+            r = read(f'mobile/content/reviews/nine-regional9-{year}-{subject}.json')
+            rows = papers[year, subject] = read(
+                f'mobile/content/nine-history/regional9-{year}-{subject}.json')['questions']
+            self.assertEqual(''.join(str(row['answer'] + 1) for row in rows), key)
+            self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v],
+                             shared.get((year, subject), []))
+            self.assertTrue(all(row['booklet'] == {2021: '가', 2020: '나'}[year]
+                                and row['original']['includesChoices'] and len(row['media']) == 1
+                                for row in rows))
+            for edited in (dict(r, hwpSha256='a'*64), dict(r, termsNote=''), dict(r, answers=[1]*20)):
+                with self.assertRaises(ValueError):
+                    builder['build'](edited)
+        self.assertEqual([row['number'] for row in papers[2021, 'english'] if row['options'] == list('①②③④')], [18, 19])
+        self.assertEqual([row['number'] for row in papers[2020, 'english'] if row['options'] == list('①②③④')], [4, 14, 20])
+        self.assertIn('『동아일보』 등', papers[2021, 'history'][16]['options'][3])
+        self.assertIn('황토현', papers[2021, 'history'][14]['prompt'])
+        self.assertIn('귀주에서', papers[2020, 'history'][4]['prompt'])
+        self.assertIn('즌\u1103\u11a1', papers[2020, 'korean'][17]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

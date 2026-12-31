@@ -178,17 +178,17 @@ def validate_2026_sources(r):
 
 
 def validate_regional_sources(r, spec):
-    from mobile_nine_audit import regional_rows
+    from mobile_nine_audit import regional_round, regional_rows
 
     year, title = r['year'], spec['subjects'][r['subjectId']]
-    meta, = [m for m in read('mobile/content/reviews/regional9-2022-2025.json') if m['year'] == year]
+    meta = regional_round(year)
     if meta.get('termsNote') != '이용허락범위 제한 없음':
         raise ValueError('지역인재 이용 조건 확인 필요')
     expected = dict(subjectName=title, examId=f'regional9-{year}', examDate=meta['examDate'],
                     answerPublished=meta['answerPublished'], booklet=meta['booklet'],
                     sourceUrl=NOTICE+str(meta['problemPost']), answerSourceUrl=NOTICE+str(meta['finalPost']),
                     catalogUrl=meta['catalogUrl'], termsNote=meta['termsNote'], format='pdf',
-                    archiveSha256=meta['archiveSha256' if year == 2022 else 'catalogSha256'], publicSha256=meta['archiveSha256'],
+                    archiveSha256=meta['archiveSha256' if year <= 2022 else 'catalogSha256'], publicSha256=meta['archiveSha256'],
                     answerSha256=meta['answerSha256'], sourceSha256=meta['papers'][title],
                     expertReviewed=False, currentStandardReviewed=False)
     for key, value in expected.items():
@@ -196,7 +196,7 @@ def validate_regional_sources(r, spec):
             raise ValueError('지역인재 출처 불일치 '+key)
     for part in ('public', 'answer'):
         evidence(r, part)
-    if year == 2022:
+    if year <= 2022:
         # The ministry's bundle holds the original HWP next to the noticed PDF.
         same_text(letters(hwp_text(evidence(r, 'hwp').read_bytes())), evidence(r, 'source'))
     else:
@@ -210,7 +210,7 @@ def validate_regional_sources(r, spec):
 
 def validate(r):
     spec = paper_spec(r['examType'], r['subjectId'])
-    if r['examType'] == 'regional9' and r['year'] in (2022, 2023, 2024, 2025):
+    if r['examType'] == 'regional9' and 2020 <= r['year'] <= 2025:
         validate_regional_sources(r, spec)
     else:
         validate_2026_sources(r)

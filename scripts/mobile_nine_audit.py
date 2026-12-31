@@ -76,6 +76,12 @@ def key_rows(exam, year, education=False):
         yield canonical(label), book, page, answers
 
 
+def regional_round(year):
+    meta, = [r for name in ('2022-2025', '2020-2021')
+             for r in read(f'mobile/content/reviews/regional9-{name}.json') if r['year'] == year]
+    return meta
+
+
 def regional_rows(year):
     if year == 2026:
         rows = [read(f'mobile/content/reviews/regional9-2026-{s}.json') for s in COMMON.values()]
@@ -84,7 +90,7 @@ def regional_rows(year):
         source = verified(meta['archiveFile'], meta['archiveSha256'])
         final = verified(meta['answerFile'], meta['answerSha256'])
     else:
-        meta, = [r for r in read('mobile/content/reviews/regional9-2022-2025.json') if r['year'] == year]
+        meta = regional_round(year)
         papers = meta['papers']
         source, final = [verified(f'data/originals/notices/{h}.{ext}', h)
                          for h, ext in [(meta['archiveSha256'], 'zip'), (meta['answerSha256'], 'pdf')]]
@@ -94,7 +100,7 @@ def regional_rows(year):
         section = doc[0].get_text().replace('\x01', '').split(f'{year}년도 우수인재')[0]
     book = meta['booklet']
     mark = {'가': '㉮', '나': '㉯'}[book]
-    if f'{year}년도 지역인재 9급' not in section or section.split().count(mark) != 3:
+    if not re.search(f'{year}년도 ?(?:국가직 ?)?지역인재 ?9급', section) or section.split().count(mark) != 3:
         raise ValueError((year, '지역인재 정답표 표제·책형'))
     with zipfile.ZipFile(source) as archive:
         members = {hashlib.sha256(archive.read(m)).hexdigest(): m for m in archive.namelist()
@@ -159,7 +165,7 @@ def inventory(years=YEARS):
         bank[k] = p
     result = {}
     for year in years:
-        for exam in LABELS if years == YEARS else BOOKS:
+        for exam in LABELS:
             rows = regional_rows(year) if exam == 'regional9' else key_rows(exam, year)
             if exam == 'local' and year <= 2022:
                 rows = list(rows)
@@ -203,9 +209,8 @@ def intro(years):
              '과목별로 문제지 원본 해시와 책형을 확인하고 최종정답표를 앱 번호·허용 정답 집합과 대조했다. '
                 '표의 누락은 검토 대상이며 재이용 허가나 전사 검토를 뜻하지 않는다.', '']
     return ['# 9급 2021·2020년 문제지·최종정답 대조', '',
-            '국가직·지방직 정기시험을 대상으로 한다. 동일 시험의 여러 직렬에서 쓰는 공통과목은 한 번만 센다. '
-            '과목별로 문제지 원본 해시와 책형을 확인하고 최종정답표를 앱 번호·허용 정답 집합과 대조했다. '
-            '지역인재 9급은 아직 이 표에 넣지 않았다.', '']
+            '국가직·지방직 정기시험과 지역인재 9급을 대상으로 한다. 동일 시험의 여러 직렬에서 쓰는 공통과목은 한 번만 센다. '
+            '과목별로 문제지 원본 해시와 책형을 확인하고 최종정답표를 앱 번호·허용 정답 집합과 대조했다.', '']
 
 
 def notes(years):
@@ -214,6 +219,8 @@ def notes(years):
     return ['- 고교 과목인 사회·과학·수학은 앱 과목이 아니어서 제외했다. 지방직 8급 간호관리·지역사회간호도 제외했다. '
             '지방직 교육학개론은 교육청 별도 정답표를 사용했고, 그 표의 나머지 과목은 지방직 표와 정답이 일치한다.',
             '- 2021년 국가직 건축구조 20번은 ①·④다. 지방직 국어 3번은 정답 없음으로 전체 번호에만 포함한다.',
+            '- [지역인재 원본 원장](regional9-2020-2021.json)은 시행일과 공고 번호를 보존한다. '
+            '공고 첨부 파일이 인사혁신처 공개 원본 묶음의 HWP·PDF·정답표와 같은 파일인지 확인했다.',
             '- 정답표의 쪽수는 PDF 기준이다. 직렬은 앱 과정의 과목 연결을 보여 준다.']
 
 

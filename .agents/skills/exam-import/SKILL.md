@@ -42,7 +42,7 @@ description: PublicService 앱에 공무원·경찰·소방 등의 기출 문항
 이름은 `<시행처>-<연도>-<과목 ID>`다(예: `regional9-2022-history`). 같은 시행처·과목의 최근 원장을 본보기로 삼는다. 구조만 따르고 해설 문장은 가져오지 않는다.
 
 1. `mobile/content/reviews/nine-<이름>.json`에 출처·해시·정답·문항 위치·해설을 적는다. 표와 수식의 대조 내용은 `layout`에 적는다.
-2. 지역인재는 회차 정보를 `mobile/content/reviews/regional9-2022-2025.json`과 같은 형식으로 남긴다. 2022년보다 앞선 연도는 `scripts/mobile_nine_audit.py`의 `regional_rows`와 연도 범위가 다루는지 먼저 확인하고, 정답표 형식에 맞게 넓힌다. 기존 연도의 결과는 그대로여야 한다.
+2. 지역인재는 회차 정보를 `mobile/content/reviews/regional9-2022-2025.json`, `regional9-2020-2021.json`과 같은 형식으로 남긴다. 2020년보다 앞선 연도는 `scripts/mobile_nine_audit.py`의 `regional_rows`와 연도 범위가 다루는지 먼저 확인하고, 정답표 형식에 맞게 넓힌다. 기존 연도의 결과는 그대로여야 한다.
 3. 해설 형식을 본다.
 
    ```bash
