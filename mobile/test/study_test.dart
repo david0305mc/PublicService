@@ -8,6 +8,14 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'unsplit_bank.dart';
 
 class MemoryStorage implements StudyStorage {
+  int readerSize = 17;
+  @override
+  Future<int> readReaderSize() async => readerSize;
+  @override
+  Future<void> writeReaderSize(int size) async {
+    readerSize = size;
+  }
+
   String? value;
   bool fail = false;
 

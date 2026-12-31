@@ -1,24 +1,55 @@
 part of 'main.dart';
 
 class _Explanation extends StatelessWidget {
-  const _Explanation(this.q);
+  const _Explanation(this.q, {this.focus});
+  final List<int>? focus;
   final Question q;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      if (focus != null)
+        const Text(
+          '핵심 해설',
+          style: TextStyle(
+            color: pine,
+            fontWeight: FontWeight.w800,
+            fontSize: 18,
+          ),
+        ),
       const Text('스마트 기출 자체 해설', style: TextStyle(fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
       Text(q.explanation, style: const TextStyle(fontSize: 16, height: 1.7)),
       if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
-      for (final entry in q.choiceNotes.asMap().entries)
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            '${entry.key + 1}번 · ${entry.value}',
-            style: const TextStyle(height: 1.6),
+      if (focus != null && q.choiceNotes.isNotEmpty) ...[
+        for (final i in focus!)
+          if (i < q.choiceNotes.length)
+            _Note(i, q.choiceNotes[i], q.key.contains(i)),
+        if (q.choiceNotes.asMap().keys.any((i) => !focus!.contains(i)))
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(focus!.isEmpty ? '선택지별 해설' : '나머지 선택지 해설'),
+            children: [
+              for (final e in q.choiceNotes.asMap().entries)
+                if (!focus!.contains(e.key))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      '${e.key + 1}번 · ${e.value}',
+                      style: const TextStyle(height: 1.55),
+                    ),
+                  ),
+            ],
           ),
-        ),
+      ] else
+        for (final entry in q.choiceNotes.asMap().entries)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              '${entry.key + 1}번 · ${entry.value}',
+              style: const TextStyle(height: 1.6),
+            ),
+          ),
       if (q.review != null)
         Padding(
           padding: const EdgeInsets.only(top: 12),
@@ -139,6 +170,16 @@ class _AnswerChoices extends StatelessWidget {
       );
     }
 
+    if (compact &&
+        correct == null &&
+        !_isTablet(context) &&
+        keyPrefix == 'practice-option') {
+      return _Numbers(
+        count: question.options.length,
+        selected: selected,
+        onSelect: onSelect,
+      );
+    }
     final items = List.generate(question.options.length, option);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

@@ -53,6 +53,64 @@ void main() {
   }
 
   testWidgets(
+    'phone: image answer, fixed actions, grading and device font preference',
+    (t) async {
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = const Size(360, 760);
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      final q = bank.questions.firstWhere(
+        (q) =>
+            q.presentation.choices.isEmpty &&
+            q.body.contains('<img ') &&
+            q.key.length == 1 &&
+            q.choiceNotes.length >= 4,
+      );
+      await c.start([q, bank.byId['official-2026-national-education-01']!]);
+      await t.pumpWidget(MaterialApp(home: Reader(controller: c)));
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('글자 크기'));
+      await t.pumpAndSettle();
+      await t.tap(find.widgetWithText(CheckedPopupMenuItem<int>, '크게'));
+      await t.pumpAndSettle();
+      expect((await StudyController.load(storage, bank)).readerSize, 19);
+      final image = find
+          .descendant(of: find.byType(PaperHtml), matching: find.byType(Image))
+          .first;
+      // Asset decoding runs outside the widget test clock.
+      final zoom = find
+          .ancestor(of: image, matching: find.byType(InkWell))
+          .first;
+      t.widget<InkWell>(zoom).onTap!();
+      await t.pumpAndSettle();
+      expect(find.byType(InteractiveViewer), findsOneWidget);
+      final wrong = (q.key.first + 1) % q.options.length;
+      await t.tap(find.byKey(ValueKey('practice-option-$wrong')).last);
+      await t.pumpAndSettle();
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.tap(find.text('헷갈려요'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('채점하기').hitTestable());
+      await t.pumpAndSettle();
+      expect(c.attempts.single['confidence'], 'unsure');
+      expect(find.text('내 답 ${wrong + 1}번').hitTestable(), findsOneWidget);
+      expect(find.text('핵심 해설'), findsOneWidget);
+      expect(find.text('나머지 선택지 해설'), findsOneWidget);
+      await t.tap(find.text('문제 다시 보기'));
+      await t.pumpAndSettle();
+      expect(find.byType(PaperHtml), findsWidgets);
+      await t.tap(find.text('다음 문제').hitTestable());
+      await t.pumpAndSettle();
+      expect(find.text('채점하기').hitTestable(), findsOneWidget);
+      expect(c.attempts, hasLength(1));
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'education paper, review, retry only mistakes, retain earlier attempts',
     (tester) async {
       tester.view.physicalSize = const Size(360, 800);

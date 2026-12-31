@@ -30,6 +30,7 @@ part 'shelf_views.dart';
 part 'review_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
+part 'phone_reader.dart';
 part 'question_text.dart';
 
 void main() {
@@ -933,6 +934,7 @@ class PaperHtml extends StatelessWidget {
               .hasMatch(src)) {
             return const Text('이미지를 표시할 수 없습니다.');
           }
+          final picker = _ZoomPicker.maybeOf(context);
           final alt = extension.attributes['alt'] ?? '원본 도면';
           final inline = RegExp(r'height:([0-9.]+)em')
               .firstMatch(extension.attributes['style'] ?? '');
@@ -949,25 +951,46 @@ class PaperHtml extends StatelessWidget {
                 builder: (context) => Dialog.fullscreen(
                   child: Scaffold(
                     appBar: AppBar(title: Text(alt)),
-                    body: InteractiveViewer(
-                      minScale: 0.5,
-                      maxScale: 6,
-                      child: Center(
-                        child: Image.asset(
-                          'assets/bank/$src',
-                          semanticLabel: alt,
-                        ),
-                      ),
-                    ),
+                    bottomNavigationBar: picker?.bar(),
+                    body: picker != null
+                        ? LayoutBuilder(
+                            builder: (context, box) => InteractiveViewer(
+                              constrained: false,
+                              alignment: Alignment.topLeft,
+                              maxScale: 6,
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: box.maxHeight,
+                                  minWidth: box.maxWidth,
+                                  maxWidth: box.maxWidth,
+                                ),
+                                child: Image.asset(
+                                  'assets/bank/$src',
+                                  semanticLabel: alt,
+                                  fit: BoxFit.fitWidth,
+                                ),
+                              ),
+                            ),
+                          )
+                        : InteractiveViewer(
+                            minScale: 0.5,
+                            maxScale: 6,
+                            child: Center(
+                              child: Image.asset(
+                                'assets/bank/$src',
+                                semanticLabel: alt,
+                              ),
+                            ),
+                          ),
                   ),
                 ),
               ),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxWidth: (MediaQuery.sizeOf(context).width - 80).clamp(
-                    80,
-                    720,
-                  ),
+                  maxWidth:
+                      (MediaQuery.sizeOf(context).width -
+                              (picker == null ? 80 : 28))
+                          .clamp(80, 720),
                 ),
                 child: Image.asset(
                   'assets/bank/$src',
@@ -1059,6 +1082,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
         confidence,
         elapsedMs: questionClock.elapsedMilliseconds,
       );
+      if (mounted && !_isTablet(context) && scroll.hasClients) scroll.jumpTo(0);
     } catch (_) {
       if (foreground) questionClock.start();
       if (mounted) {
@@ -1196,15 +1220,42 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
             ),
           ),
       ];
+      final nextButton = FilledButton(
+        onPressed: c.busy
+            ? null
+            : () => perform(() async {
+                final result = index + 1 == current['ids'].length
+                    ? _PracticeResult(c.sessionQuestions, current)
+                    : null;
+                await c.next();
+                completed = result;
+                clockQuestionId = null;
+                questionClock.stop();
+                if (mounted) {
+                  setState(() {
+                    selected = null;
+                    confidence = 'sure';
+                  });
+                  if (scroll.hasClients) scroll.jumpTo(0);
+                }
+              }),
+        child: Text(index + 1 == current['ids'].length ? '학습 마치기' : '다음 문제'),
+      );
+      final phone = !_isTablet(context);
+      final choices = _AnswerChoices(
+        question: q,
+        selected: answer,
+        correct: graded ? q.key : null,
+        onSelect: graded || q.key.isEmpty || c.busy
+            ? null
+            : (i) => setState(() => selected = i),
+      );
+      final gradeButton = FilledButton(
+        onPressed: selected == null || c.busy ? null : () => submitAnswer(q),
+        child: Text(c.busy ? '기록 저장 중…' : '채점하기'),
+      );
       final responses = <Widget>[
-        _AnswerChoices(
-          question: q,
-          selected: answer,
-          correct: graded ? q.key : null,
-          onSelect: graded || q.key.isEmpty || c.busy
-              ? null
-              : (i) => setState(() => selected = i),
-        ),
+        choices,
         if (!graded && q.key.isNotEmpty) ...[
           const SizedBox(height: 12),
           const Text('얼마나 확신하나요?'),
@@ -1226,12 +1277,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
             ],
           ),
           const SizedBox(height: 12),
-          FilledButton(
-            onPressed: selected == null || c.busy
-                ? null
-                : () => submitAnswer(q),
-            child: Text(c.busy ? '기록 저장 중…' : '채점하기'),
-          ),
+          gradeButton,
         ],
         if (graded || q.key.isEmpty) ...[
           const SizedBox(height: 16),
@@ -1275,29 +1321,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
               ),
             ),
           ),
-          FilledButton(
-            onPressed: c.busy
-                ? null
-                : () => perform(() async {
-                    final result = index + 1 == current['ids'].length
-                        ? _PracticeResult(c.sessionQuestions, current)
-                        : null;
-                    await c.next();
-                    completed = result;
-                    clockQuestionId = null;
-                    questionClock.stop();
-                    if (mounted) {
-                      setState(() {
-                        selected = null;
-                        confidence = 'sure';
-                      });
-                      if (scroll.hasClients) scroll.jumpTo(0);
-                    }
-                  }),
-            child: Text(
-              index + 1 == current['ids'].length ? '학습 마치기' : '다음 문제',
-            ),
-          ),
+          nextButton,
         ],
       ];
       final sources = <Widget>[
@@ -1335,6 +1359,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
             style: const TextStyle(fontSize: 16),
           ),
           actions: [
+            if (phone) _ReaderSizeButton(c),
             IconButton(
               tooltip: '문항 오류 제보',
               onPressed: () => reportQuestion(q),
@@ -1351,48 +1376,68 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
             ),
           ],
         ),
-        body: SafeArea(
-          top: false,
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: _twoPanes(context) ? 1440 : 800,
-              ),
-              child: _twoPanes(context)
-                  ? _TabletPair(
-                      left: ListView(
-                        key: ValueKey('stem-${q.id}'),
-                        primary: false,
-                        padding: const EdgeInsets.all(20),
-                        children: [...prompt, ...sources],
-                      ),
-                      right: ListView(
-                        controller: scroll,
-                        padding: const EdgeInsets.all(20),
-                        children: [
-                          Text(
-                            graded ? '선택지와 해설' : '답안 선택',
-                            style: const TextStyle(
-                              color: pine,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          ...responses,
-                          const SizedBox(height: 24),
-                        ],
-                      ),
-                    )
-                  : ListView(
-                      controller: scroll,
-                      padding: const EdgeInsets.all(20),
-                      children: [...prompt, ...responses, ...sources],
+        bottomNavigationBar: phone
+            ? _PhoneActions(
+                done: graded || q.key.isEmpty,
+                button: graded || q.key.isEmpty ? nextButton : gradeButton,
+                numbers: q.presentation.choices.isEmpty ? choices : null,
+                confidence: confidence,
+                change: (v) => setState(() => confidence = v),
+              )
+            : null,
+        body: phone
+            ? _PhonePaper(
+                key: ValueKey((q.id, graded)),
+                controller: c,
+                q: q,
+                saved: saved,
+                choices: choices,
+                sources: sources,
+                progress: (index + 1) / current['ids'].length,
+                scroll: scroll,
+              )
+            : SafeArea(
+                top: false,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: _twoPanes(context) ? 1440 : 800,
                     ),
-            ),
-          ),
-        ),
+                    child: _twoPanes(context)
+                        ? _TabletPair(
+                            left: ListView(
+                              key: ValueKey('stem-${q.id}'),
+                              primary: false,
+                              padding: const EdgeInsets.all(20),
+                              children: [...prompt, ...sources],
+                            ),
+                            right: ListView(
+                              controller: scroll,
+                              padding: const EdgeInsets.all(20),
+                              children: [
+                                Text(
+                                  graded ? '선택지와 해설' : '답안 선택',
+                                  style: const TextStyle(
+                                    color: pine,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                ...responses,
+                                const SizedBox(height: 24),
+                              ],
+                            ),
+                          )
+                        : ListView(
+                            controller: scroll,
+                            padding: const EdgeInsets.all(20),
+                            children: [...prompt, ...responses, ...sources],
+                          ),
+                  ),
+                ),
+              ),
       );
     },
   );

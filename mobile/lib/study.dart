@@ -371,6 +371,8 @@ class StudyCommit {
 }
 
 abstract class StudyStorage {
+  Future<int> readReaderSize();
+  Future<void> writeReaderSize(int size);
   Future<String?> read({String? account});
   Future<void> commit(StudyCommit commit);
   Future<Map<String, SyncMark>> readMarks({String? account});
@@ -390,6 +392,26 @@ abstract class StudyStorage {
 class SqliteStudyStorage implements StudyStorage {
   SqliteStudyStorage(this.database);
   final Database database;
+  @override
+  Future<int> readReaderSize() async {
+    final rows = await database.query(
+      'local_metadata',
+      where: 'key = ?',
+      whereArgs: ['reader_size'],
+    );
+    return rows.isEmpty
+        ? 17
+        : int.tryParse(rows.first['value'] as String) ?? 17;
+  }
+
+  @override
+  Future<void> writeReaderSize(int size) async {
+    await database.insert('local_metadata', {
+      'key': 'reader_size',
+      'value': '$size',
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
   static Future<SqliteStudyStorage> open({
     DatabaseFactory? factory,
     String? path,
@@ -658,6 +680,13 @@ class StudyController extends ChangeNotifier {
   // Guest records that are waiting beside an open account.
   bool guestHasRecords = false;
   Future<void> _tail = Future.value();
+  int readerSize = 17;
+  Future<void> setReaderSize(int value) async {
+    await storage.writeReaderSize(value);
+    readerSize = value;
+    notifyListeners();
+  }
+
   bool guestEntryAccepted = false;
   bool googleEntryPreferred = false;
   void notifyDeviceMetadata() => notifyListeners();
@@ -698,6 +727,7 @@ class StudyController extends ChangeNotifier {
     await controller._readAccountDetails(account);
     controller.guestEntryAccepted = await storage.readGuestEntryAccepted();
     controller.googleEntryPreferred = await storage.readGoogleEntryPreferred();
+    controller.readerSize = (await storage.readReaderSize()).clamp(15, 23);
     await controller.finishExpiredMock();
     return controller;
   }
