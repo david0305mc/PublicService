@@ -3793,3 +3793,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 재배학개론](mobile/content/reviews/nine-national-2020-crop.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,579개 수록.
 
 [국가직 관세법개론](mobile/content/reviews/nine-national-2020-customs.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,599개 수록.
+
+[국가직 재난관리론](mobile/content/reviews/nine-national-2020-disaster.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,619개 수록.
