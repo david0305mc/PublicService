@@ -9,6 +9,7 @@ import mobile_past_sheets as sheets
 CONTENT = Path(__file__).resolve().parents[1] / 'mobile/content'
 # Advanced rounds whose five choices all have their own explanation.
 NOTED = set(range(57, 77))
+NOTED_POLICE = {140811}
 
 
 class PastSheets(unittest.TestCase):
@@ -68,13 +69,20 @@ class PastSheets(unittest.TestCase):
     def test_choice_notes(self):
         seen = {}
         rounds = set()
+        police = set()
         for path in sorted((CONTENT / 'paper-notes').glob('*.json')):
             doc = json.loads(path.read_text())
             if not any('notes' in row for row in doc['items']):
                 continue
             sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
-            self.assertEqual(doc['subject'], '심화')
-            rounds.add(int(sheet['exam'].split('제')[1].split('회')[0]))
+            if sheet['agency'] == '경찰청':
+                # A round counts only when every scored question of the subject has notes.
+                scored = [n for n, k in enumerate(sheet['subjects'][doc['subject']], 1) if k in '1234']
+                self.assertEqual([row['number'] for row in doc['items'] if 'notes' in row], scored)
+                police.add((int(path.stem.split('-')[1]), doc['subject']))
+            else:
+                self.assertEqual(doc['subject'], '심화')
+                rounds.add(int(sheet['exam'].split('제')[1].split('회')[0]))
             for row in doc['items']:
                 where = (path.stem, row['number'])
                 self.assertEqual(len(row['notes']), sheet['choices'], where)
@@ -85,6 +93,8 @@ class PastSheets(unittest.TestCase):
                     self.assertNotIn(note, seen, (where, seen.get(note)))
                     seen[note] = where
         self.assertEqual(rounds, NOTED)
+        self.assertEqual(police, {(post, subject) for post in NOTED_POLICE
+                                  for subject in ('헌법', '형사법', '경찰학')})
 
     def test_police_notes(self):
         paths = list((CONTENT / 'paper-notes').glob('police-*.json'))

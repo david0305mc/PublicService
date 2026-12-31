@@ -132,13 +132,50 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
-  test('only advanced history papers carry choice notes', () {
+  test('choice notes cover whole papers and skip basic history', () {
     for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
       if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
-      for (final q in sheet['items']) {
-        expect(q['notes'], isNull);
+      final notes = [for (final q in sheet['items']) q['notes'] as List?];
+      if (sheet['agency'] != '경찰청' || notes.first == null) {
+        expect(notes, everyElement(isNull));
+      } else {
+        expect(notes, everyElement(hasLength(4)));
       }
     }
+  });
+  testWidgets('police choice notes open after grading on a narrow phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final sheet = sheets.singleWhere(
+      (g) => '${g['paperUrl']}'.contains('140811') && g['subject'] == '헌법',
+    );
+    final first = sheet['items'][0];
+    final notes = (first['notes'] as List).cast<String>();
+    final wrong = first['answer'] == 1 ? 2 : 1;
+    await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
+    expect(find.text(notes.first, skipOffstage: false), findsNothing);
+    await tester.tap(find.byKey(ValueKey('answer-1-$wrong')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('채점하기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('제출'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('1번 · 오답'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1번 · 오답'));
+    await tester.pumpAndSettle();
+    for (final note in notes) {
+      await tester.scrollUntilVisible(find.text(note), 100);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(find.text(note)).right, lessThanOrEqualTo(344));
+    }
+    expect(tester.takeException(), isNull);
   });
   testWidgets('history catalog lists advanced rounds newest first', (
     tester,
