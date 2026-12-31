@@ -935,3 +935,9 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2024-engineering.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. [물환경보전법 제2조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030850939), 시행규칙 별표 13, [하천 Ib 기준](https://www.daejeon.go.kr/hea/contentsHtmlView.do?menuSeq=931), 악취공정시험기준 ES 09301.b 참조. 14번 3/0.21·15번 2,970kcal/kg 검산.
 - 앱 mobile-b116fed20a911873aebe, 기존 13,660문항 원장 유지, 총 13,680문항. 9급 누적 8,781개. Python 129개, Node 5개, Flutter 644개(360 폭 포함), 이미지 3,967개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,779개 번호에 무효 문항 포함. 다음은 2024 지방직 회계학 C책형 1번, 이어 지역인재 국어 나책형.
+
+### 2024년 지방직 회계학 C책형
+
+- [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2024-accounting.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 보고기간·한국채택국제회계기준 공통 전제, 5·15·17번 표와 공란 대조. [지방자치단체 회계기준에 관한 규칙](https://www.law.go.kr/법령/지방자치단체회계기준에관한규칙), [IFRS 9](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/), [IAS 36](https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/) 참조. 13번 자본 3,004,000원·17번 영업권 13,000원 검산. 지방직 C책형 미수록분 완료.
+- 앱 mobile-a2c33b3354732081cf9a, 기존 13,680문항 원장 유지, 총 13,700문항. 9급 누적 8,801개. Python 130개, Node 5개, Flutter 664개(360 폭 포함), 이미지 3,967개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,759개 번호에 무효 문항 포함. 다음은 2024 지방직 완료. 다음 시작점은 2024 지역인재 국어 나책형 1번, 이어 영어·한국사.

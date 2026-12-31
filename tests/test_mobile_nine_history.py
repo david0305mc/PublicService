@@ -1038,6 +1038,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('이하', rows[16]['options'][1])
         self.assertIn('Halon-1301', rows[17]['options'][3])
 
+    def test_2024_local_accounting(self):
+        rows = read('mobile/content/nine-history/local-2024-accounting.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 1, 3, 4, 1, 1, 3, 4, 3, 2, 2, 1, 2, 3, 3, 3, 3, 2, 4, 1])
+        self.assertTrue(all('한국채택국제회계기준' in row['paperInstructions'] for row in rows))
+        self.assertIn('12,000,000', rows[4]['prompt'])
+        self.assertIn('재평가손실', rows[4]['options'][0])
+        self.assertIn('구분 직접재료 재공품 제품', rows[14]['prompt'])
+        self.assertIn('매출총이익률 60%', rows[14]['prompt'])
+        self.assertIn('54,000', rows[16]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

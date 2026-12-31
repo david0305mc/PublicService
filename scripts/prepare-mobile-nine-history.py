@@ -480,7 +480,7 @@ def build(r, *, check=True):
     require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==
             [(n, target, a['path']) for (_, _, n, target), a in zip(expected, images)], '그림 위치')
     instructions = None
-    if (year == 2025 or (exam, year) == ('national', 2024)) and subject in ('accountingprinciples', 'accounting'):
+    if year in (2024, 2025) and subject in ('accountingprinciples', 'accounting'):
         instructions = ('본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 '
                         '기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, '
                         '자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음')

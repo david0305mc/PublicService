@@ -781,6 +781,20 @@ def table(xml, accounting=False, algorithms=False):
         assert all(len(row) == len(rows[0]) for row in rows)
         return dict(type='table', caption=caption, rows=rows)
     if accounting:
+        if rows[0] == ['구분', '20×1년 말', '20×2년 말'] and rows[1][0] == '공정가치':
+            return dict(type='table', caption='연도별 공정가치', rows=rows)
+        if rows[0] == ['자산', '장부금액', '공정가치', '부채 및 자본', '장부금액', '공정가치']:
+            assert len(rows) == 6 and all(len(row) == 6 for row in rows)
+            return dict(type='table', caption='장부금액과 공정가치', rows=rows)
+        if '기초 및 기말 재고자산' in xml:
+            nested, = root.iterfind('.//{*}tbl')
+            amounts = [[cell(c).strip() for c in tr.findall('./{*}tc')] for tr in nested.findall('./{*}tr')]
+            assert amounts[0] == ['구분', '직접재료', '재공품', '제품']
+            assert len(amounts) == 3 and all(len(row) == 4 for row in amounts)
+            nested.clear()
+            lines = [' '.join(''.join(p.itertext()).split()) for p in root.findall('./{*}tr/{*}tc/{*}subList/{*}p')]
+            return [dict(type='text', text=lines[0]+'\n'), dict(type='table', caption='재고자산', rows=amounts),
+                    dict(type='text', text='\n'+'\n'.join(lines[1:]))]
         if rows[0] == ['일자', '구분', '수량', '단가']:
             assert len(rows) == 6
             return dict(type='table', caption='상품 거래', rows=rows)
