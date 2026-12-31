@@ -1683,3 +1683,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2022-construction.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 건축 법령 조문 대조. 별표와 화재안전기준 원문은 따로 열지 않음
 - 앱 mobile-51b0c6d5cda1ad62d6e4, 기존 16,135문항 원장 유지, 총 16,155문항. 9급 누적 11,256개. Python 148개, Node 5개, Flutter 942개(360 폭 포함), 이미지 4,321개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 304개 번호에 무효 문항 포함. 다음은 2022 지방직 건축구조 A책형 1번.
+
+### 2022년 지방직 건축구조 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2022-structure.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 18문항, 선지 해설 72개, 그림 6개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 그림 6개 대조와 역학 계산 검산. 건설기준코드 원문을 열지 못한 13·17번 보류
+- 앱 mobile-8bee3fedfe6d06cc3aa4, 기존 16,155문항 원장 유지, 총 16,173문항. 9급 누적 11,274개. Python 148개, Node 5개, Flutter 943개(360 폭 포함), 이미지 4,327개 및 웹 고정 4,291개 검사 통과.
+- 보류: 13번 목구조 방화구획의 내화성능 기준을 건설기준 원문으로 확인하지 못함; 17번 막재의 품질 기준 수치를 건설기준 원문으로 확인하지 못함 전문감수·현행 전수검토 미완료. 5개년 미수록 286개 번호에 무효 문항 포함. 다음은 2022 지방직 공업화학 A책형 1번.
