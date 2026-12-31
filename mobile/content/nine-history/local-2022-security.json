@@ -1,0 +1,4474 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-local-security-01",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "ARP 스푸핑",
+      "prompt": "송․수신자의 MAC 주소를 가로채 공격자의 MAC 주소로 변경하는 공격은?",
+      "options": [
+        "ARP spoofing",
+        "Ping of Death",
+        "SYN Flooding",
+        "DDoS"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "송"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "수신자의 "
+            },
+            {
+              "type": "text",
+              "text": "MAC "
+            },
+            {
+              "type": "text",
+              "text": "주소를 가로채 공격자의 "
+            },
+            {
+              "type": "text",
+              "text": "MAC "
+            },
+            {
+              "type": "text",
+              "text": "주소로 변경하는 "
+            },
+            {
+              "type": "text",
+              "text": "공격은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ARP spoofing"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Ping of Death"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SYN Flooding"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DDoS"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "송․수신자의 MAC 주소를 가로채 공격자의 MAC 주소로 변경하는 공격은?\n①ARP spoofing\n②Ping of Death\n③SYN Flooding\n④DDoS",
+      "answer": 0,
+      "explanation": "공격자가 거짓 ARP 응답을 보내 상대의 IP 주소에 자신의 MAC 주소를 짝짓게 한다. 두 사람이 주고받는 패킷이 공격자를 거치게 된다.",
+      "choiceNotes": [
+        "MAC 주소 정보를 속여 통신을 가로챈다.",
+        "비정상적으로 큰 ICMP 패킷을 보내 시스템을 멈추게 한다.",
+        "연결 요청만 계속 보내 대기 큐를 채운다.",
+        "많은 시스템으로 한 대상을 공격해 서비스를 막는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-02",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "스니핑의 탐지",
+      "prompt": "스니핑 공격의 탐지 방법으로 옳지 않은 것은?",
+      "options": [
+        "ping을 이용한 방법",
+        "ARP를 이용한 방법",
+        "DNS를 이용한 방법",
+        "SSID를 이용한 방법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "스니핑 공격의 탐지 방법으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ping"
+              },
+              {
+                "type": "text",
+                "text": "을 이용한 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ARP"
+              },
+              {
+                "type": "text",
+                "text": "를 이용한 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNS"
+              },
+              {
+                "type": "text",
+                "text": "를 이용한 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SSID"
+              },
+              {
+                "type": "text",
+                "text": "를 이용한 방법"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "스니핑 공격의 탐지 방법으로 옳지 않은 것은?\n①ping을 이용한 방법\n②ARP를 이용한 방법\n③DNS를 이용한 방법\n④SSID를 이용한 방법",
+      "answer": 3,
+      "explanation": "스니핑은 네트워크 카드를 무차별 모드로 두고 남의 패킷을 엿보는 것이다. SSID는 무선랜의 이름일 뿐 무차별 모드를 찾아내는 수단이 아니다.",
+      "choiceNotes": [
+        "없는 MAC 주소로 ping을 보내 응답하면 무차별 모드로 의심한다.",
+        "위조한 ARP 요청을 보내 응답하는 시스템을 찾는다.",
+        "역방향 DNS 조회를 많이 하는 시스템을 찾는다.",
+        "무선 네트워크를 구분하는 이름이라 탐지에 쓰지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-03",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "악성 소프트웨어의 종류",
+      "prompt": "공격자가 해킹을 통해 시스템에 침입하여 루트 권한을 획득한 후, 재침입할 때 권한을 쉽게 획득하기 위하여 제작된 악성 소프트웨어는?",
+      "options": [
+        "랜섬웨어",
+        "논리폭탄",
+        "슬래머 웜",
+        "백도어"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "공격자가 해킹을 통해 시스템에 침입하여 루트 권한을 획득한 "
+            },
+            {
+              "type": "text",
+              "text": "후, 재침입할 때 권한을 쉽게 획득하기 위하여 제작된 악성 "
+            },
+            {
+              "type": "text",
+              "text": "소프트웨어는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "랜섬웨어"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "논리폭탄"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "슬래머 웜"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "백도어"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "공격자가 해킹을 통해 시스템에 침입하여 루트 권한을 획득한 후, 재침입할 때 권한을 쉽게 획득하기 위하여 제작된 악성 소프트웨어는?\n①랜섬웨어\n②논리폭탄\n③슬래머 웜\n④백도어",
+      "answer": 3,
+      "explanation": "백도어는 정상적인 인증을 거치지 않고 다시 들어올 수 있도록 만들어 둔 뒷문이다.",
+      "choiceNotes": [
+        "파일을 암호화하고 풀어 주는 대가를 요구한다.",
+        "정해진 조건이 되면 해로운 동작을 하는 코드다.",
+        "SQL 서버의 취약점으로 스스로 퍼진 웜이다.",
+        "다음 침입 때 권한을 쉽게 얻는 통로다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-04",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "SSO",
+      "prompt": "다음에서 설명하는 용어는?\n○  한 번의 시스템 인증을 통해 다양한 정보시스템에 재인증 절차 없이 접근할 수 있다. \n○  이 시스템의 가장 큰 약점은 일단 최초 인증 과정을 거치면, 모든 서버나 사이트에 접속할 수 있다는 것이다.",
+      "options": [
+        "NAC(Network Access Control)",
+        "SSO(Single Sign On)",
+        "DRM(Digital Right Management)",
+        "DLP(Data Leak Prevention)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 용어는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "한 번의 시스템 인증을 통해 다양한 정보시스템에 재인증 "
+            },
+            {
+              "type": "text",
+              "text": "절차 없이 접근할 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "이 시스템의 가장 큰 약점은 일단 최초 인증 과정을 "
+            },
+            {
+              "type": "text",
+              "text": "거치면, 모든 서버나 사이트에 접속할 수 있다는 것이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NAC(Network Access Control)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SSO(Single Sign On)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DRM(Digital Right Management)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DLP(Data Leak Prevention)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 용어는?\n○  한 번의 시스템 인증을 통해 다양한 정보시스템에 재인증 절차 없이 접근할 수 있다. \n○  이 시스템의 가장 큰 약점은 일단 최초 인증 과정을 거치면, 모든 서버나 사이트에 접속할 수 있다는 것이다.\n①NAC(Network Access Control)\n②SSO(Single Sign On)\n③DRM(Digital Right Management)\n④DLP(Data Leak Prevention)",
+      "answer": 1,
+      "explanation": "SSO는 한 번 인증하면 여러 시스템을 다시 인증하지 않고 쓰게 한다. 최초 인증정보가 새면 연결된 시스템이 모두 위험해지는 약점이 있다.",
+      "choiceNotes": [
+        "단말의 보안 상태를 확인해 네트워크 접속을 통제한다.",
+        "한 번의 인증으로 여러 시스템에 접근하게 한다.",
+        "콘텐츠의 이용 권한을 관리해 불법 복제를 막는다.",
+        "중요한 정보가 밖으로 나가는 것을 막는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-05",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "소극적 공격과 적극적 공격",
+      "prompt": "보안 공격 유형에는 적극적 공격과 소극적 공격이 있다. 다음 중 공격 유형이 다른 하나는?",
+      "options": [
+        "메시지 내용 공개(release of message contents)",
+        "신분 위장(masquerade)",
+        "메시지 수정(modification of message)",
+        "서비스 거부(denial of service)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "보안 공격 유형에는 적극적 공격과 소극적 공격이 있다. 다음 "
+            },
+            {
+              "type": "text",
+              "text": "중 공격 유형이 다른 하나는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "메시지 내용 공개("
+              },
+              {
+                "type": "text",
+                "text": "release of message contents)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "신분 위장("
+              },
+              {
+                "type": "text",
+                "text": "masquerade)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "메시지 수정("
+              },
+              {
+                "type": "text",
+                "text": "modification of message)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "서비스 거부("
+              },
+              {
+                "type": "text",
+                "text": "denial of service)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "보안 공격 유형에는 적극적 공격과 소극적 공격이 있다. 다음 중 공격 유형이 다른 하나는?\n①메시지 내용 공개(release of message contents)\n②신분 위장(masquerade)\n③메시지 수정(modification of message)\n④서비스 거부(denial of service)",
+      "answer": 0,
+      "explanation": "메시지 내용을 엿보는 것은 시스템을 바꾸지 않는 소극적 공격이다. 나머지는 데이터나 서비스를 바꾸거나 방해하는 적극적 공격이다.",
+      "choiceNotes": [
+        "정보를 엿보기만 하는 소극적 공격이다.",
+        "다른 사람인 척하는 적극적 공격이다.",
+        "전송되는 내용을 바꾸는 적극적 공격이다.",
+        "서비스를 쓰지 못하게 하는 적극적 공격이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-06",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "인증서 폐기 목록",
+      "prompt": "X.509 인증서 폐기 목록(Certificate Revocation List) 형식 필드에 포함되지 않는 것은?",
+      "options": [
+        "발행자 이름(Issuer name)",
+        "사용자 이름(Subject name)",
+        "폐지된 인증서(Revoked certificate)",
+        "금번 업데이트 날짜(This update date)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "X.509 "
+            },
+            {
+              "type": "text",
+              "text": "인증서 폐기 목록("
+            },
+            {
+              "type": "text",
+              "text": "Certificate Revocation List) "
+            },
+            {
+              "type": "text",
+              "text": "형식 "
+            },
+            {
+              "type": "text",
+              "text": "필드에 포함되지 않는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "발행자 이름("
+              },
+              {
+                "type": "text",
+                "text": "Issuer name)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 이름("
+              },
+              {
+                "type": "text",
+                "text": "Subject name)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "폐지된 인증서("
+              },
+              {
+                "type": "text",
+                "text": "Revoked certificate)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "금번 업데이트 날짜("
+              },
+              {
+                "type": "text",
+                "text": "This update date)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "X.509 인증서 폐기 목록(Certificate Revocation List) 형식 필드에 포함되지 않는 것은?\n①발행자 이름(Issuer name)\n②사용자 이름(Subject name)\n③폐지된 인증서(Revoked certificate)\n④금번 업데이트 날짜(This update date)",
+      "answer": 1,
+      "explanation": "CRL은 발행자 이름, 갱신 날짜, 폐기된 인증서의 일련번호 등을 담는다. 인증서 주인의 이름은 인증서에 들어 있고 CRL에는 없다.",
+      "choiceNotes": [
+        "목록을 발행한 인증기관의 이름이다.",
+        "X.509 인증서의 필드이며 CRL의 필드가 아니다.",
+        "폐기된 인증서의 일련번호와 폐기 날짜다.",
+        "이 목록을 발행한 날짜다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-07",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "AES",
+      "prompt": "AES 알고리즘에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "블록 암호 체제를 갖추고 있다.",
+        "128/192/256bit 키 길이를 제공하고 있다.",
+        "DES 알고리즘을 보완하기 위해 고안된 알고리즘이다.",
+        "첫 번째 라운드를 수행하기 전에 먼저 초기 평문과 라운드 키의 NOR 연산을 수행한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "AES "
+            },
+            {
+              "type": "text",
+              "text": "알고리즘에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "블록 암호 체제를 갖추고 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "128/192/256bit "
+              },
+              {
+                "type": "text",
+                "text": "키 길이를 제공하고 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DES "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘을 보완하기 위해 고안된 알고리즘이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "첫 번째 라운드를 수행하기 전에 먼저 초기 평문과 라운드 키의 "
+              },
+              {
+                "type": "text",
+                "text": "NOR "
+              },
+              {
+                "type": "text",
+                "text": "연산을 수행한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "AES 알고리즘에 대한 설명으로 옳지 않은 것은?\n①블록 암호 체제를 갖추고 있다.\n②128/192/256bit 키 길이를 제공하고 있다.\n③DES 알고리즘을 보완하기 위해 고안된 알고리즘이다.\n④첫 번째 라운드를 수행하기 전에 먼저 초기 평문과 라운드 키의 NOR 연산을 수행한다.",
+      "answer": 3,
+      "explanation": "AES는 첫 라운드에 앞서 평문과 라운드 키를 비트별로 XOR하는 AddRoundKey를 한다. NOR 연산은 쓰지 않는다.",
+      "choiceNotes": [
+        "128비트 블록 단위로 암호화한다.",
+        "세 가지 키 길이에 따라 10, 12, 14라운드를 한다.",
+        "키가 짧은 DES를 대신하도록 표준으로 정했다.",
+        "초기 연산은 NOR가 아니라 XOR다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-08",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "공통평가기준의 요구사항",
+      "prompt": "정보기술과 보안 평가를 위한 CC(Common Criteria)의 보안 기능적 요구 조건에 해당하지 않는 것은?",
+      "options": [
+        "암호 지원",
+        "취약점 평가",
+        "사용자 데이터 보호",
+        "식별과 인증"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정보기술과 보안 평가를 위한 "
+            },
+            {
+              "type": "text",
+              "text": "CC(Common Criteria)"
+            },
+            {
+              "type": "text",
+              "text": "의 보안 "
+            },
+            {
+              "type": "text",
+              "text": "기능적 요구 조건에 해당하지 않는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "암호 지원"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "취약점 평가"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 데이터 보호"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "식별과 인증"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정보기술과 보안 평가를 위한 CC(Common Criteria)의 보안 기능적 요구 조건에 해당하지 않는 것은?\n①암호 지원\n②취약점 평가\n③사용자 데이터 보호\n④식별과 인증",
+      "answer": 1,
+      "explanation": "CC는 보안기능 요구사항과 보증 요구사항을 나눈다. 취약점 평가는 제품을 믿을 수 있는지 확인하는 보증 요구사항이다.",
+      "choiceNotes": [
+        "FCS 클래스의 보안기능 요구사항이다.",
+        "AVA 클래스의 보증 요구사항이다.",
+        "FDP 클래스의 보안기능 요구사항이다.",
+        "FIA 클래스의 보안기능 요구사항이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-09",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "커버로스 버전 4",
+      "prompt": "커버로스(Kerberos) 버전 4에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "사용자를 인증하기 위해 사용자의 패스워드를 중앙집중식 DB에 저장하는 인증 서버를 사용한다.",
+        "사용자는 인증 서버에게 TGS(Ticket Granting Server)를 이용하기 위한 TGT(Ticket Granting Ticket)를 요청한다.",
+        "인증 서버가 사용자에게 발급한 TGT는 유효기간 동안 재사용 할 수 있다.",
+        "네트워크 기반 인증 시스템으로 비대칭 키를 이용하여 인증을 수행한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "커버로스("
+            },
+            {
+              "type": "text",
+              "text": "Kerberos) "
+            },
+            {
+              "type": "text",
+              "text": "버전 4에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자를 인증하기 위해 사용자의 패스워드를 중앙집중식 "
+              },
+              {
+                "type": "text",
+                "text": "DB"
+              },
+              {
+                "type": "text",
+                "text": "에 저장하는 인증 서버를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자는 인증 서버에게 "
+              },
+              {
+                "type": "text",
+                "text": "TGS(Ticket Granting Server)"
+              },
+              {
+                "type": "text",
+                "text": "를 "
+              },
+              {
+                "type": "text",
+                "text": "이용하기 위한 "
+              },
+              {
+                "type": "text",
+                "text": "TGT(Ticket Granting Ticket)"
+              },
+              {
+                "type": "text",
+                "text": "를 요청한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증 서버가 사용자에게 발급한 "
+              },
+              {
+                "type": "text",
+                "text": "TGT"
+              },
+              {
+                "type": "text",
+                "text": "는 유효기간 동안 재사용 "
+              },
+              {
+                "type": "text",
+                "text": "할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "네트워크 기반 인증 시스템으로 비대칭 키를 이용하여 인증을 "
+              },
+              {
+                "type": "text",
+                "text": "수행한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "커버로스(Kerberos) 버전 4에 대한 설명으로 옳지 않은 것은?\n①사용자를 인증하기 위해 사용자의 패스워드를 중앙집중식 DB에 저장하는 인증 서버를 사용한다.\n②사용자는 인증 서버에게 TGS(Ticket Granting Server)를 이용하기 위한 TGT(Ticket Granting Ticket)를 요청한다.\n③인증 서버가 사용자에게 발급한 TGT는 유효기간 동안 재사용 할 수 있다.\n④네트워크 기반 인증 시스템으로 비대칭 키를 이용하여 인증을 수행한다.",
+      "answer": 3,
+      "explanation": "커버로스는 신뢰하는 키 분배 센터와 비밀키를 나누어 갖고 티켓으로 인증한다. 비대칭 키가 아니라 대칭 키 암호를 쓴다.",
+      "choiceNotes": [
+        "인증 서버가 사용자의 비밀번호에서 만든 키를 확인한다.",
+        "사용자는 먼저 TGT를 받아 티켓 발급 서버를 이용한다.",
+        "유효기간 안에는 비밀번호를 다시 넣지 않고 쓸 수 있다.",
+        "버전 4는 대칭 키 암호인 DES를 사용한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-10",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "슬로로리스 공격",
+      "prompt": "다음에서 설명하는 보안 공격은?\n○  정상적인 HTTP GET 패킷의 헤더 부분의 마지막에 입력되는 2개의 개행 문자(⧹r⧹n⧹r⧹n) 중 하나(⧹r⧹n)를 제거한 패킷을 웹 서버에 전송할 경우, 웹 서버는 아직 HTTP 헤더 정보가 전달되지 않은 것으로 판단하여 계속 연결을 유지하게 된다. \n○  제한된 연결 수를 모두 소진하게 되어 결국 다른 클라이언트가 해당 웹 서버에 접속할 수 없게 된다.",
+      "options": [
+        "HTTP Cache Control",
+        "Smurf",
+        "Slowloris",
+        "Replay"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 보안 공격은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "정상적인 "
+            },
+            {
+              "type": "text",
+              "text": "HTTP GET "
+            },
+            {
+              "type": "text",
+              "text": "패킷의 헤더 부분의 마지막에 "
+            },
+            {
+              "type": "text",
+              "text": "입력되는 2개의 개행 문자("
+            },
+            {
+              "type": "text",
+              "text": "⧹"
+            },
+            {
+              "type": "text",
+              "text": "r"
+            },
+            {
+              "type": "text",
+              "text": "⧹"
+            },
+            {
+              "type": "text",
+              "text": "n"
+            },
+            {
+              "type": "text",
+              "text": "⧹"
+            },
+            {
+              "type": "text",
+              "text": "r"
+            },
+            {
+              "type": "text",
+              "text": "⧹"
+            },
+            {
+              "type": "text",
+              "text": "n) "
+            },
+            {
+              "type": "text",
+              "text": "중 하나("
+            },
+            {
+              "type": "text",
+              "text": "⧹"
+            },
+            {
+              "type": "text",
+              "text": "r"
+            },
+            {
+              "type": "text",
+              "text": "⧹"
+            },
+            {
+              "type": "text",
+              "text": "n)"
+            },
+            {
+              "type": "text",
+              "text": "를 "
+            },
+            {
+              "type": "text",
+              "text": "제거한 패킷을 웹 서버에 전송할 경우, 웹 서버는 아직 "
+            },
+            {
+              "type": "text",
+              "text": "HTTP "
+            },
+            {
+              "type": "text",
+              "text": "헤더 정보가 전달되지 않은 것으로 판단하여 "
+            },
+            {
+              "type": "text",
+              "text": "계속 연결을 유지하게 된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "제한된 연결 수를 모두 소진하게 되어 결국 다른 "
+            },
+            {
+              "type": "text",
+              "text": "클라이언트가 해당 웹 서버에 접속할 수 없게 된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "HTTP Cache Control"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Smurf"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Slowloris"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Replay"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 보안 공격은?\n○  정상적인 HTTP GET 패킷의 헤더 부분의 마지막에 입력되는 2개의 개행 문자(⧹r⧹n⧹r⧹n) 중 하나(⧹r⧹n)를 제거한 패킷을 웹 서버에 전송할 경우, 웹 서버는 아직 HTTP 헤더 정보가 전달되지 않은 것으로 판단하여 계속 연결을 유지하게 된다. \n○  제한된 연결 수를 모두 소진하게 되어 결국 다른 클라이언트가 해당 웹 서버에 접속할 수 없게 된다.\n①HTTP Cache Control\n②Smurf\n③Slowloris\n④Replay",
+      "answer": 2,
+      "explanation": "Slowloris는 HTTP 헤더를 끝내지 않고 조금씩 보내 웹 서버의 연결을 오래 붙잡는다. 적은 양의 트래픽으로 연결 수를 다 쓰게 한다.",
+      "choiceNotes": [
+        "캐시를 쓰지 말라는 헤더로 웹 서버가 매번 새로 응답하게 하는 공격이다.",
+        "출발지를 희생자로 위조한 ICMP를 브로드캐스트해 응답을 몰리게 한다.",
+        "헤더의 끝을 보내지 않아 연결을 유지시킨다.",
+        "가로챈 인증 정보를 나중에 다시 보내는 공격이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-11",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "접근통제 모델",
+      "prompt": "(가), (나)에 들어갈 접근통제 보안모델을 바르게 연결한 것은?\n(가) 은 허가되지 않은 방식의 접근을 방지하는 모델로 정보 흐름 모델 최초의 수학적 보안모델이다. (나) 은 비즈니스 입장에서 직무분리 개념을 적용하고, 이해가 충돌되는 회사 간의 정보의 흐름이 일어나지 않도록 접근통제 기능을 제공하는 보안모델이다.\n(가)    (나)",
+      "options": [
+        "Bell-LaPadula Model  Biba Integrity Model",
+        "Bell-LaPadula Model  Brewer-Nash Model",
+        "Clark-Wilson Model  Biba Integrity Model",
+        "Clark-Wilson Model  Brewer-Nash Model"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "(가), (나)에 들어갈 접근통제 보안모델을 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "은 허가되지 않은 방식의 접근을 방지하는 모델로 "
+            },
+            {
+              "type": "text",
+              "text": "정보 흐름 모델 최초의 수학적 보안모델이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "은 비즈니스 입장에서 직무분리 개념을 적용하고, "
+            },
+            {
+              "type": "text",
+              "text": "이해가 충돌되는 회사 간의 정보의 흐름이 일어나지 않도록 "
+            },
+            {
+              "type": "text",
+              "text": "접근통제 기능을 제공하는 보안모델이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Bell-LaPadula Model"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Biba Integrity Model"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Bell-LaPadula Model"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Brewer-Nash Model"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Clark-Wilson Model"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Biba Integrity Model"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Clark-Wilson Model"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Brewer-Nash Model"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(가), (나)에 들어갈 접근통제 보안모델을 바르게 연결한 것은?\n(가) 은 허가되지 않은 방식의 접근을 방지하는 모델로 정보 흐름 모델 최초의 수학적 보안모델이다. (나) 은 비즈니스 입장에서 직무분리 개념을 적용하고, 이해가 충돌되는 회사 간의 정보의 흐름이 일어나지 않도록 접근통제 기능을 제공하는 보안모델이다.\n(가)    (나)\n①Bell-LaPadula Model  Biba Integrity Model\n②Bell-LaPadula Model  Brewer-Nash Model\n③Clark-Wilson Model  Biba Integrity Model\n④Clark-Wilson Model  Brewer-Nash Model",
+      "answer": 1,
+      "explanation": "벨-라파듈라 모델은 정보의 기밀성을 지키는 최초의 수학적 모델이다. 브루어-내시 모델은 이해가 충돌하는 회사의 정보에 함께 접근하지 못하게 해 만리장성 모델이라 한다.",
+      "choiceNotes": [
+        "비바 모델은 무결성 모델이며 이해충돌을 다루지 않는다.",
+        "두 설명에 맞는 모델이 차례로 들어갔다.",
+        "클라크-윌슨은 상업용 무결성 모델이고 비바도 이해충돌을 다루지 않는다.",
+        "클라크-윌슨은 최초의 수학적 모델이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-12",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "umask 계산",
+      "prompt": "리눅스 시스템에서 umask값에 따라 새로 생성된 디렉터리의 접근 권한이 ‘drwxr-xr-x’일 때 기본 접근 권한을 설정하는 umask의 값은?",
+      "options": [
+        "002",
+        "020",
+        "022",
+        "026"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "리눅스 시스템에서 "
+            },
+            {
+              "type": "text",
+              "text": "umask"
+            },
+            {
+              "type": "text",
+              "text": "값에 따라 새로 생성된 디렉터리의 "
+            },
+            {
+              "type": "text",
+              "text": "접근 권한이 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "drwxr-xr-x"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "일 때 기본 접근 권한을 설정하는 "
+            },
+            {
+              "type": "text",
+              "text": "umask"
+            },
+            {
+              "type": "text",
+              "text": "의 값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "002"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "020"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "022"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "026"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "리눅스 시스템에서 umask값에 따라 새로 생성된 디렉터리의 접근 권한이 ‘drwxr-xr-x’일 때 기본 접근 권한을 설정하는 umask의 값은?\n①002\n②020\n③022\n④026",
+      "answer": 2,
+      "explanation": "새 디렉터리의 최대 권한은 777이고 rwxr-xr-x는 755다. 777에서 umask로 가려진 비트가 022이므로 umask는 022다.",
+      "choiceNotes": [
+        "권한이 775인 rwxrwxr-x가 된다.",
+        "권한이 757인 rwxr-xrwx가 된다.",
+        "권한이 755인 rwxr-xr-x가 된다.",
+        "권한이 751인 rwxr-x--x가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-13",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "침입차단시스템의 방식",
+      "prompt": "(가), (나)에 해당하는 침입차단시스템 동작 방식에 따른 분류를 바르게 연결한 것은?\n(가)  각 서비스별로 클라이언트와 서버 사이에 프록시가 존재하며 내부 네트워크와 외부 네트워크가 직접 연결되는 것을 허용하지 않는다. (나)  서비스마다 개별 프록시를 둘 필요가 없고 프록시와 연결을 위한 전용 클라이언트 소프트웨어가 필요하다.\n(가)    (나)",
+      "options": [
+        "응용 계층 게이트웨이(application level gateway)    회선 계층 게이트웨이(circuit level gateway)",
+        "응용 계층 게이트웨이(application level gateway)    상태 검사(stateful inspection)",
+        "네트워크 계층 패킷 필터링(network level packet filtering)    상태 검사(stateful inspection)",
+        "네트워크 계층 패킷 필터링(network level packet filtering)    회선 계층 게이트웨이(circuit level gateway)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "(가), (나)에 해당하는 침입차단시스템 동작 방식에 따른 분류를 "
+            },
+            {
+              "type": "text",
+              "text": "바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "각 서비스별로 클라이언트와 서버 사이에 프록시가 "
+            },
+            {
+              "type": "text",
+              "text": "존재하며 내부 네트워크와 외부 네트워크가 직접 "
+            },
+            {
+              "type": "text",
+              "text": "연결되는 것을 허용하지 않는다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "서비스마다 개별 프록시를 둘 필요가 없고 프록시와 "
+            },
+            {
+              "type": "text",
+              "text": "연결을 위한 전용 클라이언트 소프트웨어가 필요하다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)    (나)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "응용 계층 게이트웨이(application level gateway)    회선 계층 게이트웨이(circuit level gateway)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "응용 계층 게이트웨이(application level gateway)    상태 검사(stateful inspection)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "네트워크 계층 패킷 필터링(network level packet filtering)    상태 검사(stateful inspection)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "네트워크 계층 패킷 필터링(network level packet filtering)    회선 계층 게이트웨이(circuit level gateway)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(가), (나)에 해당하는 침입차단시스템 동작 방식에 따른 분류를 바르게 연결한 것은?\n(가)  각 서비스별로 클라이언트와 서버 사이에 프록시가 존재하며 내부 네트워크와 외부 네트워크가 직접 연결되는 것을 허용하지 않는다. (나)  서비스마다 개별 프록시를 둘 필요가 없고 프록시와 연결을 위한 전용 클라이언트 소프트웨어가 필요하다.\n(가)    (나)\n①응용 계층 게이트웨이(application level gateway)    회선 계층 게이트웨이(circuit level gateway)\n②응용 계층 게이트웨이(application level gateway)    상태 검사(stateful inspection)\n③네트워크 계층 패킷 필터링(network level packet filtering)    상태 검사(stateful inspection)\n④네트워크 계층 패킷 필터링(network level packet filtering)    회선 계층 게이트웨이(circuit level gateway)",
+      "answer": 0,
+      "explanation": "응용 계층 게이트웨이는 서비스마다 전용 프록시를 둔다. 회선 계층 게이트웨이는 하나의 일반 프록시로 여러 서비스를 중계하며 이에 맞춘 클라이언트가 필요하다.",
+      "choiceNotes": [
+        "두 방식의 프록시 구성을 알맞게 연결했다.",
+        "상태 검사는 프록시 없이 연결 상태를 기억해 패킷을 걸러 낸다.",
+        "패킷 필터링은 주소와 포트로 거르며 프록시를 두지 않는다.",
+        "패킷 필터링은 서비스별 프록시를 두는 방식이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-14",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "IPSec",
+      "prompt": "IPSec에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "AH는 인증 기능을 제공한다.",
+        "ESP는 암호화 기능을 제공한다.",
+        "전송 모드는 IP 헤더를 포함한 전체 IP 패킷을 보호한다.",
+        "IKE는 Diffie-Hellman 키 교환 알고리즘을 기반으로 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "IPSec"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "AH"
+              },
+              {
+                "type": "text",
+                "text": "는 인증 기능을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ESP"
+              },
+              {
+                "type": "text",
+                "text": "는 암호화 기능을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송 모드는 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "헤더를 포함한 전체 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "패킷을 보호한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IKE"
+              },
+              {
+                "type": "text",
+                "text": "는 "
+              },
+              {
+                "type": "text",
+                "text": "Diffie-Hellman "
+              },
+              {
+                "type": "text",
+                "text": "키 교환 알고리즘을 기반으로 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "IPSec에 대한 설명으로 옳지 않은 것은?\n①AH는 인증 기능을 제공한다.\n②ESP는 암호화 기능을 제공한다.\n③전송 모드는 IP 헤더를 포함한 전체 IP 패킷을 보호한다.\n④IKE는 Diffie-Hellman 키 교환 알고리즘을 기반으로 한다.",
+      "answer": 2,
+      "explanation": "전송 모드는 IP 헤더를 그대로 두고 그 뒤의 데이터 부분을 보호한다. 원래의 IP 패킷 전체를 보호하는 것은 터널 모드다.",
+      "choiceNotes": [
+        "AH는 무결성과 출처 인증을 제공하지만 암호화는 하지 않는다.",
+        "ESP는 데이터를 암호화해 기밀성을 제공한다.",
+        "터널 모드의 보호 범위를 전송 모드에 붙였다.",
+        "IKE는 Diffie-Hellman 방식으로 공유 비밀을 만든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-15",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "서비스 거부 공격",
+      "prompt": "보안 공격에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "Land 공격은 패킷을 전송할 때 출발지와 목적지 IP를 동일하게 만들어서 공격 대상에게 전송한다.",
+        "UDP Flooding 공격은 다수의 UDP 패킷을 전송하여 공격 대상 시스템을 마비시킨다.",
+        "ICMP Flooding 공격은 ICMP 프로토콜의 echo 패킷에 대한 응답인 reply 패킷의 폭주를 통해 공격 대상 시스템을 마비시킨다.",
+        "Teardrop 공격은 공격자가 자신이 전송하는 패킷을 다른 호스트의 IP 주소로 변조하여 수신자의 패킷 조립을 방해한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "보안 공격에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Land "
+              },
+              {
+                "type": "text",
+                "text": "공격은 패킷을 전송할 때 출발지와 목적지 "
+              },
+              {
+                "type": "text",
+                "text": "IP"
+              },
+              {
+                "type": "text",
+                "text": "를 "
+              },
+              {
+                "type": "text",
+                "text": "동일하게 만들어서 공격 대상에게 전송한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UDP Flooding "
+              },
+              {
+                "type": "text",
+                "text": "공격은 다수의 "
+              },
+              {
+                "type": "text",
+                "text": "UDP "
+              },
+              {
+                "type": "text",
+                "text": "패킷을 전송하여 공격 "
+              },
+              {
+                "type": "text",
+                "text": "대상 시스템을 마비시킨다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ICMP Flooding "
+              },
+              {
+                "type": "text",
+                "text": "공격은 "
+              },
+              {
+                "type": "text",
+                "text": "ICMP "
+              },
+              {
+                "type": "text",
+                "text": "프로토콜의 "
+              },
+              {
+                "type": "text",
+                "text": "echo "
+              },
+              {
+                "type": "text",
+                "text": "패킷에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "응답인 "
+              },
+              {
+                "type": "text",
+                "text": "reply "
+              },
+              {
+                "type": "text",
+                "text": "패킷의 폭주를 통해 공격 대상 시스템을 "
+              },
+              {
+                "type": "text",
+                "text": "마비시킨다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Teardrop "
+              },
+              {
+                "type": "text",
+                "text": "공격은 공격자가 자신이 전송하는 패킷을 다른 "
+              },
+              {
+                "type": "text",
+                "text": "호스트의 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "주소로 변조하여 수신자의 패킷 조립을 방해한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "보안 공격에 대한 설명으로 옳지 않은 것은?\n①Land 공격은 패킷을 전송할 때 출발지와 목적지 IP를 동일하게 만들어서 공격 대상에게 전송한다.\n②UDP Flooding 공격은 다수의 UDP 패킷을 전송하여 공격 대상 시스템을 마비시킨다.\n③ICMP Flooding 공격은 ICMP 프로토콜의 echo 패킷에 대한 응답인 reply 패킷의 폭주를 통해 공격 대상 시스템을 마비시킨다.\n④Teardrop 공격은 공격자가 자신이 전송하는 패킷을 다른 호스트의 IP 주소로 변조하여 수신자의 패킷 조립을 방해한다.",
+      "answer": 3,
+      "explanation": "Teardrop은 나눈 패킷의 오프셋 값을 겹치거나 어긋나게 조작해 다시 합치는 과정에 오류를 일으킨다. IP 주소를 바꾸는 공격이 아니다.",
+      "choiceNotes": [
+        "대상이 자기 자신에게 응답하도록 만든다.",
+        "처리할 수 없을 만큼 많은 UDP 패킷을 보낸다.",
+        "응답 패킷이 한꺼번에 몰려 자원을 쓰게 한다.",
+        "조작하는 값은 IP 주소가 아니라 조각의 오프셋이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-16",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "지능정보사회 종합계획",
+      "prompt": "다음은 ｢지능정보화 기본법｣ 제6조(지능정보사회 종합계획의 수립)의 일부이다. (가), (나)에 들어갈 내용을 바르게 연결한 것은?\n제6조(지능정보사회 종합계획의 수립) ①  정부는 지능정보사회 정책의 효율적․체계적 추진을 위하여 지능정보사회 종합계획(이하 “종합계획”이라 한다)을 (가)  단위로 수립하여야 한다.  ②  종합계획은 (나) 이 관계 중앙행정기관(대통령 소속 기관 및 국무총리 소속 기관을 포함한다. 이하 같다)의 장 및 지방자치단체의 장의 의견을 들어 수립하며, ｢정보통신 진흥 및 융합 활성화 등에 관한 특별법｣ 제7조에 따른 정보통신 전략위원회(이하 “전략위원회”라 한다)의 심의를 거쳐 수립․확정한다. 종합계획을 변경하는 경우에도 또한 같다.\n(가)    (나)",
+      "options": [
+        "3년  과학기술정보통신부장관",
+        "3년  행정안전부장관",
+        "5년  과학기술정보통신부장관",
+        "5년  행정안전부장관"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지능정보화 기본법"
+            },
+            {
+              "type": "text",
+              "text": "｣ "
+            },
+            {
+              "type": "text",
+              "text": "제6조(지능정보사회 종합계획의 "
+            },
+            {
+              "type": "text",
+              "text": "수립)의 일부이다. (가), (나)에 들어갈 내용을 바르게 연결한 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "제6조(지능정보사회 종합계획의 수립) "
+            },
+            {
+              "type": "text",
+              "text": "①"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "정부는 지능정보"
+            },
+            {
+              "type": "text",
+              "text": "사회 정책의 효율적"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "체계적 추진을 위하여 지능정보사회 "
+            },
+            {
+              "type": "text",
+              "text": "종합계획(이하 "
+            },
+            {
+              "type": "text",
+              "text": "“"
+            },
+            {
+              "type": "text",
+              "text": "종합계획"
+            },
+            {
+              "type": "text",
+              "text": "”"
+            },
+            {
+              "type": "text",
+              "text": "이라 한다)을 "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " 단위로 "
+            },
+            {
+              "type": "text",
+              "text": "수립하여야 한다. "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "②"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "종합계획은 "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "이 관계 중앙행정기관(대통령 소속 "
+            },
+            {
+              "type": "text",
+              "text": "기관 및 국무총리 소속 기관을 포함한다. 이하 같다)의 장 "
+            },
+            {
+              "type": "text",
+              "text": "및 지방자치단체의 장의 의견을 들어 수립하며, "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "정보통신 "
+            },
+            {
+              "type": "text",
+              "text": "진흥 및 융합 활성화 등에 관한 특별법"
+            },
+            {
+              "type": "text",
+              "text": "｣ "
+            },
+            {
+              "type": "text",
+              "text": "제7조에 따른 "
+            },
+            {
+              "type": "text",
+              "text": "정보통신 전략위원회(이하 "
+            },
+            {
+              "type": "text",
+              "text": "“"
+            },
+            {
+              "type": "text",
+              "text": "전략위원회"
+            },
+            {
+              "type": "text",
+              "text": "”"
+            },
+            {
+              "type": "text",
+              "text": "라 한다)의 심의를 "
+            },
+            {
+              "type": "text",
+              "text": "거쳐 수립"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "확정한다. 종합계획을 변경하는 경우에도 또한 "
+            },
+            {
+              "type": "text",
+              "text": "같다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3년"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "과학기술정보통신부장관"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3년"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "행정안전부장관"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5년"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "과학기술정보통신부장관"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5년"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "행정안전부장관"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 ｢지능정보화 기본법｣ 제6조(지능정보사회 종합계획의 수립)의 일부이다. (가), (나)에 들어갈 내용을 바르게 연결한 것은?\n제6조(지능정보사회 종합계획의 수립) ①  정부는 지능정보사회 정책의 효율적․체계적 추진을 위하여 지능정보사회 종합계획(이하 “종합계획”이라 한다)을 (가)  단위로 수립하여야 한다.  ②  종합계획은 (나) 이 관계 중앙행정기관(대통령 소속 기관 및 국무총리 소속 기관을 포함한다. 이하 같다)의 장 및 지방자치단체의 장의 의견을 들어 수립하며, ｢정보통신 진흥 및 융합 활성화 등에 관한 특별법｣ 제7조에 따른 정보통신 전략위원회(이하 “전략위원회”라 한다)의 심의를 거쳐 수립․확정한다. 종합계획을 변경하는 경우에도 또한 같다.\n(가)    (나)\n①3년  과학기술정보통신부장관\n②3년  행정안전부장관\n③5년  과학기술정보통신부장관\n④5년  행정안전부장관",
+      "answer": 0,
+      "explanation": "지능정보화 기본법 제6조는 정부가 종합계획을 3년 단위로 세우고, 과학기술정보통신부장관이 의견을 들어 수립하도록 정한다.",
+      "choiceNotes": [
+        "기간과 수립 주체가 모두 조문과 맞는다.",
+        "기간은 맞지만 수립 주체가 행정안전부장관이 아니다.",
+        "수립 주체는 맞지만 기간은 5년이 아니라 3년이다.",
+        "기간과 수립 주체가 모두 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-17",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "개인정보 영향평가의 용어",
+      "prompt": "｢개인정보 영향평가에 관한 고시｣상 용어의 정의로 옳지 않은 것은?",
+      "options": [
+        "“대상시스템”이란 ｢개인정보 보호법 시행령｣ 제35조에 해당하는 개인정보파일을 구축․운용, 변경 또는 연계하려는 정보시스템을 말한다.",
+        "“대상기관”이란 ｢개인정보 보호법 시행령｣ 제35조에 해당하는 개인정보파일을 구축․운용, 변경 또는 연계하려는 공공기관 및 민간기관을 말한다.",
+        "“개인정보 영향평가 관련 분야 수행실적”이란 ｢개인정보 보호법 시행령｣ 제37조제1항제1호에 따른 영향평가 업무 또는 이와 유사한 업무, 정보보호 컨설팅 업무 등을 수행한 실적을 말한다.",
+        "“개인정보 영향평가”란 ｢개인정보 보호법｣ 제33조제1항에 따라 공공기관의 장이 ｢개인정보 보호법 시행령｣ 제35조에 해당하는 개인정보파일의 운용으로 인하여 정보주체의 개인정보 침해가 우려되는 경우에 그 위험요인의 분석과 개선 사항 도출을 위한 평가를 말한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "개인정보 영향평가에 관한 고시"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 용어의 정의로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "대상시스템"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 보호법 시행령"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제35조에 해당하는 "
+              },
+              {
+                "type": "text",
+                "text": "개인정보파일을 구축"
+              },
+              {
+                "type": "text",
+                "text": "․"
+              },
+              {
+                "type": "text",
+                "text": "운용, 변경 또는 연계하려는 정보시스템을 "
+              },
+              {
+                "type": "text",
+                "text": "말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "대상기관"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 보호법 시행령"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제35조에 해당하는 "
+              },
+              {
+                "type": "text",
+                "text": "개인정보파일을 구축"
+              },
+              {
+                "type": "text",
+                "text": "․"
+              },
+              {
+                "type": "text",
+                "text": "운용, 변경 또는 연계하려는 공공기관 "
+              },
+              {
+                "type": "text",
+                "text": "및 민간기관을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 영향평가 관련 분야 수행실적"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 "
+              },
+              {
+                "type": "text",
+                "text": "보호법 시행령"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제37조제1항제1호에 따른 영향평가 업무 또는 "
+              },
+              {
+                "type": "text",
+                "text": "이와 유사한 업무, 정보보호 컨설팅 업무 등을 수행한 실적을 "
+              },
+              {
+                "type": "text",
+                "text": "말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 영향평가"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "란 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 보호법"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제33조제1항에 "
+              },
+              {
+                "type": "text",
+                "text": "따라 공공기관의 장이 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 보호법 시행령"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제35조에 "
+              },
+              {
+                "type": "text",
+                "text": "해당하는 개인정보파일의 운용으로 인하여 정보주체의 개인정보 "
+              },
+              {
+                "type": "text",
+                "text": "침해가 우려되는 경우에 그 위험요인의 분석과 개선 사항 "
+              },
+              {
+                "type": "text",
+                "text": "도출을 위한 평가를 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢개인정보 영향평가에 관한 고시｣상 용어의 정의로 옳지 않은 것은?\n①“대상시스템”이란 ｢개인정보 보호법 시행령｣ 제35조에 해당하는 개인정보파일을 구축․운용, 변경 또는 연계하려는 정보시스템을 말한다.\n②“대상기관”이란 ｢개인정보 보호법 시행령｣ 제35조에 해당하는 개인정보파일을 구축․운용, 변경 또는 연계하려는 공공기관 및 민간기관을 말한다.\n③“개인정보 영향평가 관련 분야 수행실적”이란 ｢개인정보 보호법 시행령｣ 제37조제1항제1호에 따른 영향평가 업무 또는 이와 유사한 업무, 정보보호 컨설팅 업무 등을 수행한 실적을 말한다.\n④“개인정보 영향평가”란 ｢개인정보 보호법｣ 제33조제1항에 따라 공공기관의 장이 ｢개인정보 보호법 시행령｣ 제35조에 해당하는 개인정보파일의 운용으로 인하여 정보주체의 개인정보 침해가 우려되는 경우에 그 위험요인의 분석과 개선 사항 도출을 위한 평가를 말한다.",
+      "answer": 1,
+      "explanation": "시험일의 고시 제2조는 대상기관을 개인정보파일을 구축·운용, 변경 또는 연계하려는 공공기관으로 정의한다. 민간기관은 들어 있지 않다.",
+      "choiceNotes": [
+        "제4호의 대상시스템 정의와 같다.",
+        "대상기관에 민간기관까지 넣었다.",
+        "제5호의 수행실적 정의와 같다.",
+        "제1호의 영향평가 정의와 같다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-18",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "본인확인기관의 지정취소",
+      "prompt": "｢정보통신망 이용촉진 및 정보보호 등에 관한 법률｣ 제23조의4(본인확인업무의 정지 및 지정취소)상 본인확인업무에 대해 전부 또는 일부의 정지를 명하거나 본인확인기관 지정을 취소할 수 있는 사유에 해당하지 않는 것은?",
+      "options": [
+        "｢정보통신망 이용촉진 및 정보보호 등에 관한 법률｣ 제23조의3제4항에 따른 지정기준에 적합하지 아니하게 된 경우",
+        "거짓이나 그 밖의 부정한 방법으로 본인확인기관의 지정을 받은 경우",
+        "본인확인업무의 정지명령을 받은 자가 그 명령을 위반하여 업무를 정지하지 아니한 경우",
+        "지정받은 날부터 3개월 이내에 본인확인업무를 개시하지 아니하거나 3개월 이상 계속하여 본인확인업무를 휴지한 경우"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "정보통신망 이용촉진 및 정보보호 등에 관한 법률"
+            },
+            {
+              "type": "text",
+              "text": "｣ "
+            },
+            {
+              "type": "text",
+              "text": "제23조의4"
+            },
+            {
+              "type": "text",
+              "text": "(본인확인업무의 정지 및 지정취소)상 본인확인업무에 대해 전부 "
+            },
+            {
+              "type": "text",
+              "text": "또는 일부의 정지를 명하거나 본인확인기관 지정을 취소할 수 "
+            },
+            {
+              "type": "text",
+              "text": "있는 사유에 해당하지 않는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "정보통신망 이용촉진 및 정보보호 등에 관한 법률"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제23조의3"
+              },
+              {
+                "type": "text",
+                "text": "제4항에 따른 지정기준에 적합하지 아니하게 된 경우"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "거짓이나 그 밖의 부정한 방법으로 본인확인기관의 지정을 "
+              },
+              {
+                "type": "text",
+                "text": "받은 경우"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "본인확인업무의 정지명령을 받은 자가 그 명령을 위반하여 "
+              },
+              {
+                "type": "text",
+                "text": "업무를 정지하지 아니한 경우"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지정받은 날부터 3개월 이내에 본인확인업무를 개시하지 "
+              },
+              {
+                "type": "text",
+                "text": "아니하거나 3개월 이상 계속하여 본인확인업무를 휴지한 경우"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢정보통신망 이용촉진 및 정보보호 등에 관한 법률｣ 제23조의4(본인확인업무의 정지 및 지정취소)상 본인확인업무에 대해 전부 또는 일부의 정지를 명하거나 본인확인기관 지정을 취소할 수 있는 사유에 해당하지 않는 것은?\n①｢정보통신망 이용촉진 및 정보보호 등에 관한 법률｣ 제23조의3제4항에 따른 지정기준에 적합하지 아니하게 된 경우\n②거짓이나 그 밖의 부정한 방법으로 본인확인기관의 지정을 받은 경우\n③본인확인업무의 정지명령을 받은 자가 그 명령을 위반하여 업무를 정지하지 아니한 경우\n④지정받은 날부터 3개월 이내에 본인확인업무를 개시하지 아니하거나 3개월 이상 계속하여 본인확인업무를 휴지한 경우",
+      "answer": 3,
+      "explanation": "정보통신망법 제23조의4는 지정받은 날부터 6개월 안에 업무를 시작하지 않거나 6개월 이상 쉰 경우를 처분 사유로 정한다. 3개월은 해당하지 않는다.",
+      "choiceNotes": [
+        "제1항제4호의 사유다.",
+        "제1항제1호의 사유로 지정을 취소해야 한다.",
+        "제1항제2호의 사유로 지정을 취소해야 한다.",
+        "기간이 6개월이 아니라 3개월로 적혔다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-security-19",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "메일 보안 기술",
+      "prompt": "메일 보안 기술에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "PGP는 중앙 집중화된 키 인증 방식이고, PEM은 분산화된 키 인증 방식이다.",
+        "PGP를 이용하면 수신자가 이메일을 받고서도 받지 않았다고 발뺌할 수 없다.",
+        "PGP는 인터넷으로 전송하는 이메일을 암호화 또는 복호화하여 제3자가 알아볼 수 없게 하는 보안 프로그램이다.",
+        "PEM에는 메시지를 암호화하여 통신 내용을 보호하는 기능, 메시지 위․변조, 검증 및 메시지 작성자를 인증하는 보안 기능이 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "메일 보안 기술에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PGP"
+              },
+              {
+                "type": "text",
+                "text": "는 중앙 집중화된 키 인증 방식이고, "
+              },
+              {
+                "type": "text",
+                "text": "PEM"
+              },
+              {
+                "type": "text",
+                "text": "은 분산화된 "
+              },
+              {
+                "type": "text",
+                "text": "키 인증 방식이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PGP"
+              },
+              {
+                "type": "text",
+                "text": "를 이용하면 수신자가 이메일을 받고서도 받지 않았다고 "
+              },
+              {
+                "type": "text",
+                "text": "발뺌할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PGP"
+              },
+              {
+                "type": "text",
+                "text": "는 인터넷으로 전송하는 이메일을 암호화 또는 복호화하여 "
+              },
+              {
+                "type": "text",
+                "text": "제3자가 알아볼 수 없게 하는 보안 프로그램이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PEM"
+              },
+              {
+                "type": "text",
+                "text": "에는 메시지를 암호화하여 통신 내용을 보호하는 기능, "
+              },
+              {
+                "type": "text",
+                "text": "메시지 위"
+              },
+              {
+                "type": "text",
+                "text": "․"
+              },
+              {
+                "type": "text",
+                "text": "변조, 검증 및 메시지 작성자를 인증하는 보안 "
+              },
+              {
+                "type": "text",
+                "text": "기능이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "메일 보안 기술에 대한 설명으로 옳지 않은 것은?\n①PGP는 중앙 집중화된 키 인증 방식이고, PEM은 분산화된 키 인증 방식이다.\n②PGP를 이용하면 수신자가 이메일을 받고서도 받지 않았다고 발뺌할 수 없다.\n③PGP는 인터넷으로 전송하는 이메일을 암호화 또는 복호화하여 제3자가 알아볼 수 없게 하는 보안 프로그램이다.\n④PEM에는 메시지를 암호화하여 통신 내용을 보호하는 기능, 메시지 위․변조, 검증 및 메시지 작성자를 인증하는 보안 기능이 있다.",
+      "answer": 0,
+      "explanation": "최종정답은 ①과 ②를 모두 정답으로 인정했다. PGP는 사용자끼리 서로 보증하는 분산 방식이고 PEM은 인증기관을 두는 중앙집중 방식이다. PGP는 발신자의 부인은 막지만 수신자의 부인은 막지 못한다.",
+      "choiceNotes": [
+        "PGP와 PEM의 키 인증 방식을 서로 바꾸어 적었다.",
+        "수신했다는 사실을 증명하는 기능은 PGP가 제공하지 않는다.",
+        "대칭 키와 공개 키 암호를 함께 써서 메일을 암호화한다.",
+        "암호화, 무결성 확인, 작성자 인증을 제공하는 메일 보안 표준이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do",
+      "acceptedAnswers": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "official-2022-local-security-20",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "공개키 기반 구조의 기관",
+      "prompt": "(가) ~ (다)에 해당하는 트리형 공개키 기반 구조의 구성 기관을 바르게 연결한 것은? (단, PAA는 Policy Approval Authorities, RA는 Registration Authority, PCA는 Policy Certification Authorities를 의미한다)\n(가)  PKI에 대한 정책을 결정하고 하위 기관의 정책을 승인하는 기관 (나)  Root CA 인증서를 발급하고 CA가 준수해야 할 기본 정책을 수립하는 기관 (다)  CA를 대신하여 PKI 인증 요청을 확인하고, CA 간 인터페이스를 제공하는 기관\n(가)    (나)    (다)",
+      "options": [
+        "PAA  RA  PCA",
+        "PAA  PCA  RA",
+        "PCA  RA  PAA",
+        "PCA  PAA  RA"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "~"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(다)에 해당하는 트리형 공개키 기반 구조의 구성 기관을 "
+            },
+            {
+              "type": "text",
+              "text": "바르게 연결한 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "PAA"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "Policy Approval Authorities, "
+            },
+            {
+              "type": "text",
+              "text": "RA"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "Registration Authority, PCA"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "Policy Certification "
+            },
+            {
+              "type": "text",
+              "text": "Authorities"
+            },
+            {
+              "type": "text",
+              "text": "를 의미한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "PKI"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 정책을 결정하고 하위 기관의 정책을 "
+            },
+            {
+              "type": "text",
+              "text": "승인하는 기관"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "Root CA "
+            },
+            {
+              "type": "text",
+              "text": "인증서를 발급하고 "
+            },
+            {
+              "type": "text",
+              "text": "CA"
+            },
+            {
+              "type": "text",
+              "text": "가 준수해야 할 기본 "
+            },
+            {
+              "type": "text",
+              "text": "정책을 수립하는 기관"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "CA"
+            },
+            {
+              "type": "text",
+              "text": "를 대신하여 "
+            },
+            {
+              "type": "text",
+              "text": "PKI "
+            },
+            {
+              "type": "text",
+              "text": "인증 요청을 확인하고, "
+            },
+            {
+              "type": "text",
+              "text": "CA "
+            },
+            {
+              "type": "text",
+              "text": "간 "
+            },
+            {
+              "type": "text",
+              "text": "인터페이스를 제공하는 기관"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(나)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "(다)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PAA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PCA"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PAA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PCA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RA"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PCA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PAA"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PCA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PAA"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RA"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(가) ~ (다)에 해당하는 트리형 공개키 기반 구조의 구성 기관을 바르게 연결한 것은? (단, PAA는 Policy Approval Authorities, RA는 Registration Authority, PCA는 Policy Certification Authorities를 의미한다)\n(가)  PKI에 대한 정책을 결정하고 하위 기관의 정책을 승인하는 기관 (나)  Root CA 인증서를 발급하고 CA가 준수해야 할 기본 정책을 수립하는 기관 (다)  CA를 대신하여 PKI 인증 요청을 확인하고, CA 간 인터페이스를 제공하는 기관\n(가)    (나)    (다)\n①PAA  RA  PCA\n②PAA  PCA  RA\n③PCA  RA  PAA\n④PCA  PAA  RA",
+      "answer": 1,
+      "explanation": "PAA는 전체 정책을 정하는 최상위 기관이고, PCA는 그 아래에서 CA가 따를 정책을 세운다. RA는 CA를 대신해 신청자의 신원과 인증 요청을 확인한다.",
+      "choiceNotes": [
+        "(나)와 (다)의 기관이 서로 바뀌었다.",
+        "정책 승인, 정책 인증, 등록의 역할이 모두 맞는다.",
+        "세 기관의 역할이 모두 다르다.",
+        "(가)와 (나)의 기관이 서로 바뀌었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683.hwp",
+        "sha256": "c2fd145604b30e15ba8496f53e78ec17aca96d0f94850fe616bee1774064b683",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}
