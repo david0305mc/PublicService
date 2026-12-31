@@ -3449,3 +3449,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 기계설계](mobile/content/reviews/nine-national-2023-design.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,421개 수록.
 
 [국가직 무선공학개론](mobile/content/reviews/nine-national-2023-wireless.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,441개 수록.
+
+[국가직 전기기기](mobile/content/reviews/nine-national-2023-machines.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,461개 수록.

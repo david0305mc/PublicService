@@ -1329,3 +1329,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2023-wireless.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 4개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 그림 4개를 인쇄면과 대조. 계산 문항 전부 검산. 먼저 올린 2023년 6개 과목의 해설에서 q^{2}처럼 기호가 그대로 보이던 표기를 실제 첨자로 고치고 재발 검사를 추가. 2020~2022년 이용 조건은 [인사혁신처 공개 원본 묶음 원장](mobile/content/reviews/terms-ministry-originals.json)으로 확인
 - 앱 mobile-2e7c380ce91d1946ed49, 기존 14,960문항 원장 유지, 총 14,980문항. 9급 누적 10,081개. Python 147개, Node 5개, Flutter 883개(360 폭 포함), 이미지 4,197개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,479개 번호에 무효 문항 포함. 다음은 2023 국가직 전기기기 나책형 1번.
+
+### 2023년 국가직 전기기기 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-machines.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 2개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 그림 2개와 위상각 표기를 인쇄면과 대조. 계산 문항 전부 검산
+- 앱 mobile-4d816755e09c56d74941, 기존 14,980문항 원장 유지, 총 15,000문항. 9급 누적 10,101개. Python 147개, Node 5개, Flutter 884개(360 폭 포함), 이미지 4,199개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,459개 번호에 무효 문항 포함. 다음은 2023 국가직 전기이론 나책형 1번.
