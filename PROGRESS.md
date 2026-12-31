@@ -3361,3 +3361,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 전기기기](mobile/content/reviews/nine-local-2023-machines.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,541개 수록.
 
 [지방직 전기이론](mobile/content/reviews/nine-local-2023-electrical.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,561개 수록.
+
+[지방직 전자공학개론](mobile/content/reviews/nine-local-2023-electronics.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,581개 수록.

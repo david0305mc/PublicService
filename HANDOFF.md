@@ -1065,3 +1065,9 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2023-electrical.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 11개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 회로도·파형 11개를 인쇄면과 대조. 5번 점 표시 부호, 6번 결합계수 0.5, 9번 전지 극성과 4 V, 10번 20 V, 20번 평균값 5 등 계산 문항 검산
 - 앱 mobile-787749da20705c4609dc, 기존 14,080문항 원장 유지, 총 14,100문항. 9급 누적 9,201개. Python 137개, Node 5개, Flutter 782개(360 폭 포함), 이미지 4,067개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,359개 번호에 무효 문항 포함. 다음은 2023 지방직 전자공학개론 B책형 1번, 이어 지적전산학개론.
+
+### 2023년 지방직 전자공학개론 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2023-electronics.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 회로도·그래프 20개를 인쇄면과 대조. 6번은 원본이 선지를 표 안에 두어 인쇄면 그대로 네 선지로 나누고 글자 전체를 대조. 6번 파형, 9번 4 V·0.8 kΩ, 13번 9.3 mA, 17번 10,100, 19번 −0.5·3.5 V, 20번 카르노 맵 10칸 검산
+- 앱 mobile-5e2edb2603864fbf3f83, 기존 14,100문항 원장 유지, 총 14,120문항. 9급 누적 9,221개. Python 137개, Node 5개, Flutter 783개(360 폭 포함), 이미지 4,087개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,339개 번호에 무효 문항 포함. 다음은 2023 지방직 지적전산학개론 B책형 1번, 이어 지적측량.

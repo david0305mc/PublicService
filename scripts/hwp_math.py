@@ -30,6 +30,12 @@ def printed_braces(script):
     return script
 
 
+# Drawing commands that must never be printed as if they were words.
+UNREAD = {'vec', 'bar', 'hat', 'dot', 'ddot', 'tilde', 'dyad', 'acute', 'grave', 'check', 'arch', 'cases', 'pile',
+          'lpile', 'rpile', 'cpile', 'matrix', 'pmatrix', 'bmatrix', 'dmatrix', 'eqalign', 'rel', 'buildrel',
+          'atop', 'root', 'from', 'to', 'underline', 'overline', 'scale', 'color', 'box', 'binom', 'choose'}
+
+
 def convert(script, *, words=False):
     """Set words only for reviewed ledgers whose multi-letter names print as words."""
     named = words
@@ -53,6 +59,8 @@ def convert(script, *, words=False):
         elif re.fullmatch('[A-Za-z]+', word):
             if len(word) > 1 and any(c.islower() for c in word):
                 # Known products such as Ad, qL, fck have separate script groups.
+                if word in UNREAD:
+                    raise ValueError('Unsupported HWP command: ' + word)
                 if named and re.fullmatch('[A-Z]?[a-z]+', word):
                     tokens.append(word)
                     continue

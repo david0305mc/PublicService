@@ -1932,6 +1932,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         expected = ['option-boundary-review-required:6']
     if journals:
         expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
+    if r.get('layout', {}).get('choices'):
+        assert not expected
+        expected = [f"option-boundary-review-required:{c['number']}" for c in r['layout']['choices']]
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
     assert [q['number'] for q in draft['questions']] == NUMBERS
     styles = {}

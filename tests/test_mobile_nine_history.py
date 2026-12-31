@@ -1128,6 +1128,9 @@ class ReviewedNineHistory(unittest.TestCase):
         for script in ('LEFT { a', '{1} over {2}', 'sqrt {2}', 'V _{CH _{4}}', '{a', 'Rarrow', '{bar{AB}}'):
             with self.assertRaises(ValueError, msg=script):
                 layout['inline'](script)
+        for script in ('vec{ED}', '{bar{AB}} over {2}', 'cases{1#2}'):
+            with self.assertRaises(ValueError, msg=script):
+                layout['stacked'](script, '')
         paths, styles = {}, {'0': {}}
         text = lambda v: [dict(type='text', text=v, charStyle='0')]
         question = dict(number=1, promptBlocks=[text('1.\t표'), text('구분 값 가 10')],
@@ -1141,6 +1144,18 @@ class ReviewedNineHistory(unittest.TestCase):
             layout['Layout']({'layout': dict(tables=[table])}, styles, paths).question(question, plain)
         with self.assertRaises(ValueError):
             layout['Layout']({'layout': dict(equations={'x': 'y'})}, styles, paths).finish()
+        # Choices printed inside one table keep every character and need all four rows.
+        question = dict(number=1, promptBlocks=[text('1.\t표'), text('Q ① 0 1 ② 1 0 ③ 0 0 ④ 1 1')], options=[])
+        choices = dict(number=1, paragraph=1, heading=['Q'], options=['0  1', '1  0', '0  0', '1  1'])
+        build = lambda q, item: layout['Layout']({'layout': dict(choices=[item])}, styles, paths).question(q, plain)
+        prompt, options = build(question, choices)
+        self.assertEqual((plain(prompt[1:]), [plain(o) for o in options]), ('Q', choices['options']))
+        for bad in (dict(choices, options=['0  1', '1  0', '0  0', '1  0']), dict(choices, options=choices['options'][:3]),
+                    dict(choices, paragraph=0)):
+            with self.assertRaises(ValueError):
+                build(question, bad)
+        with self.assertRaises(ValueError):
+            layout['Layout']({'layout': {}}, styles, paths).question(question, plain)
 
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')

@@ -8,6 +8,7 @@ recorded in the ledger's "layout" object, then checked against the source:
   equations     source script -> printed text, or "=script" for a stacked formula
   tables        printed rows replacing one paragraph; no character may be lost
   lines         printed line breaks of a boxed paragraph
+  choices       printed heading and four choices that the source keeps in one table
   replacements  small source repairs such as a fraction drawn with cell borders
   native        number of drawn objects checked by eye because extraction skips them
   alts          image descriptions in reading order, by question number
@@ -161,7 +162,7 @@ def letters(text):
 class Layout:
     def __init__(self, review, styles, paths):
         self.data = review['layout']
-        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native'}
+        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices'}
         if unknown:
             raise ValueError(f'배치 항목 확인 필요 {unknown}')
         self.styles, self.paths = styles, paths
@@ -217,10 +218,14 @@ class Layout:
 
     def question(self, q, plain):
         n = q['number']
-        if [o['number'] for o in q['options']] != [1, 2, 3, 4]:
-            raise ValueError(f'{n}번 선지 확인 필요')
         prompt = self.paragraphs(q['promptBlocks'], f'{n}.')
-        options = [self.paragraphs(o['blocks'], mark) for o, mark in zip(q['options'], '①②③④')]
+        tabled = self.items('choices', n)
+        if [o['number'] for o in q['options']] != ([] if tabled else [1, 2, 3, 4]):
+            raise ValueError(f'{n}번 선지 확인 필요')
+        if tabled:
+            options = self.tabled_choices(prompt, *tabled, plain)
+        else:
+            options = [self.paragraphs(o['blocks'], mark) for o, mark in zip(q['options'], '①②③④')]
         for item in self.items('replacements', n):
             group = prompt if item['target'] == 0 else options[item['target']-1]
             line = group[item['paragraph']]
@@ -254,6 +259,21 @@ class Layout:
         for token, alt in zip(images, alts):
             token['alt'] = alt
         return prompt, options
+
+    @staticmethod
+    def tabled_choices(prompt, item, plain):
+        n = item['number']
+        if item['paragraph'] != len(prompt)-1 or len(item['options']) != 4 or not all(o.strip() for o in item['options']):
+            raise ValueError(f'{n}번 표 선지 확인 필요')
+        lines = [markup(v, None) for v in item['heading']]
+        options = [[markup(v, None)] for v in item['options']]
+        for line in [*lines, *(o[0] for o in options)]:
+            line[0].pop('sourceScript')
+        shown = plain(lines) + ''.join(mark + plain(o) for mark, o in zip('①②③④', options))
+        if letters(shown) != letters(plain([prompt[-1]])):
+            raise ValueError(f'{n}번 표 선지 원문 확인 필요: {plain([prompt[-1]])!r}')
+        prompt[-1:] = lines
+        return options
 
     def items(self, name, number):
         return [item for item in self.data.get(name, []) if item['number'] == number]
