@@ -2220,6 +2220,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {8: '직원과 프로젝트의 다대다 참여 관계와 근무 시간',
                             11: '검사점과 장애 시점에 따른 트랜잭션 일곱 개의 실행 구간',
                             15: '왼쪽 외부 조인 기호'}.get(n)
+        if folder == 'images/national/2024/network/' and n == 20:
+            paths['alt'] = 'A가 R1＝g^x mod p를 보내고, 공격자가 R3＝g^a mod p를 B에게 보낸다. B가 R2＝g^y mod p를 보내고, 공격자가 R4＝g^b mod p를 A에게 보낸다. 공격자의 두 키 KA와 KB는 물음표이다'
         if folder == 'images/national/2024/systemsecurity/' and n == 5:
             paths['alt'] = '사용자 패스워드와 (가)를 합쳐 (나)에 입력한 뒤 암호화된 패스워드를 (다)에 저장하는 흐름'
         if folder == 'images/national/2024/landscape/' and n == 11:

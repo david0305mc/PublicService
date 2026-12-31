@@ -152,17 +152,10 @@ def build(r, *, check=True):
             and key == [accepted.get(n, (v,) if v else ()) for n, v in enumerate(r['answers'], 1)], '최종정답')
     require(not r['expertReviewed'] and not r['currentStandardReviewed'], '검토 구분')
     pending = {
-        ('national', 2024, 'network'): [6, 9, 13, 20],
-        ('national', 2024, 'systemsecurity'): [4, 16, 18, 20],
         # The final key says "정답 없음", so the question cannot be graded.
         ('national', 2022, 'electrical'): [8],
-        # Rules cited by these questions could not be read in the version in force.
-        ('national', 2021, 'structure'): [20],
-        ('national', 2020, 'management'): [4, 7],
-        ('national', 2020, 'landscape'): [14, 16],
-        ('local', 2022, 'landscape'): [7],
+        # The classification tables cited by these questions could not be read.
         ('local', 2022, 'libraryorganization'): [5, 8, 9],
-        ('local', 2022, 'structure'): [13, 17],
     }.get((exam, year, subject), [])
     require([p['number'] for p in r.get('pending', [])] == pending, '보류 번호')
     for item in r.get('pending', []):

@@ -141,15 +141,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -319,15 +314,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -473,15 +463,197 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-systemsecurity-04",
+      "subjectId": "systemsecurity",
+      "kind": "official",
+      "unit": "디렉터리 노출",
+      "prompt": "다음에서 설명하는 웹 취약점은?\n웹 애플리케이션을 구동하는 웹 서버의 보안 설정이 취약하여 발생하는 보안 설정 오류 취약점이다. 정상적인 URL 경로 중 확인 대상 디렉터리까지만 직접 접근하여 이 취약점을 점검할 수 있다.",
+      "options": [
+        "SQL Injection",
+        "디렉터리 인덱싱",
+        "운영체제 명령어 실행",
+        "XSS(Cross Site Scripting)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 웹 취약점은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "웹 애플리케이션을 구동하는 웹 서버의 보안 설정이 취약하여 "
+            },
+            {
+              "type": "text",
+              "text": "발생하는 보안 설정 오류 취약점이다. 정상적인 "
+            },
+            {
+              "type": "text",
+              "text": "URL "
+            },
+            {
+              "type": "text",
+              "text": "경로 중 "
+            },
+            {
+              "type": "text",
+              "text": "확인 대상 디렉터리까지만 직접 접근하여 이 취약점을 점검할 "
+            },
+            {
+              "type": "text",
+              "text": "수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
         ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SQL Injection"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "디렉터리 인덱싱"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "운영체제 명령어 실행"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "XSS(Cross Site Scripting)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 웹 취약점은?\n웹 애플리케이션을 구동하는 웹 서버의 보안 설정이 취약하여 발생하는 보안 설정 오류 취약점이다. 정상적인 URL 경로 중 확인 대상 디렉터리까지만 직접 접근하여 이 취약점을 점검할 수 있다.\n①SQL Injection\n②디렉터리 인덱싱\n③운영체제 명령어 실행\n④XSS(Cross Site Scripting)",
+      "answer": 1,
+      "explanation": "디렉터리 인덱싱은 기본 문서가 없을 때 서버가 폴더의 파일 목록을 보여 주는 설정 오류다. 주소를 폴더까지만 입력했을 때 목록이 나오는지로 확인한다.",
+      "choiceNotes": [
+        "입력값이 데이터베이스 질의문에 섞여 실행되는 취약점이다. 서버의 폴더 설정과 관계없다.",
+        "목록 표시 기능을 끄면 막을 수 있다. 백업 파일이나 설정 파일의 이름이 드러나는 것이 위험하다.",
+        "입력값이 운영체제 명령의 일부로 실행되는 취약점이다. 폴더 주소만으로 점검하지 않는다.",
+        "다른 사용자의 브라우저에서 스크립트가 실행되는 취약점이다. 원인은 출력값 처리에 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742.hwp",
+        "sha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -806,15 +978,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -992,15 +1159,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -1212,15 +1374,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -1378,15 +1535,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -1642,15 +1794,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -1796,15 +1943,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -2136,15 +2278,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -2320,15 +2457,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -2534,15 +2666,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -2704,15 +2831,10 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
-        ],
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -2862,15 +2984,179 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-systemsecurity-16",
+      "subjectId": "systemsecurity",
+      "kind": "official",
+      "unit": "웹 취약점의 구분",
+      "prompt": "웹 취약점에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "입력 값에 대한 특수문자 검증을 통해 XSS 공격에 대응할 수 있다.",
+        "리버스 텔넷은 방화벽의 아웃바운드 정책에서 별다른 필터링을 수행하지 않는 허점을 이용한다.",
+        "취약점이 있는 컴포넌트, 라이브러리, 프레임워크 및 다른 소프트웨어 모듈이 악용되는 경우 데이터에 손실을 발생시킬 수 있다.",
+        "CSRF는 사용자의 브라우저로 전달되는 데이터에 악성코드가 포함되어 브라우저에서 실행되면서 공격하는 기법이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "웹 취약점에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
         ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입력 값에 대한 특수문자 검증을 통해 "
+              },
+              {
+                "type": "text",
+                "text": "XSS "
+              },
+              {
+                "type": "text",
+                "text": "공격에 대응할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "리버스 텔넷은 방화벽의 아웃바운드 정책에서 별다른 필터링을 "
+              },
+              {
+                "type": "text",
+                "text": "수행하지 않는 허점을 이용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "취약점이 있는 컴포넌트, 라이브러리, 프레임워크 및 다른 소프트"
+              },
+              {
+                "type": "text",
+                "text": "웨어 모듈이 악용되는 경우 데이터에 손실을 발생시킬 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "CSRF"
+              },
+              {
+                "type": "text",
+                "text": "는 사용자의 브라우저로 전달되는 데이터에 악성코드가 "
+              },
+              {
+                "type": "text",
+                "text": "포함되어 브라우저에서 실행되면서 공격하는 기법이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "웹 취약점에 대한 설명으로 옳지 않은 것은?\n①입력 값에 대한 특수문자 검증을 통해 XSS 공격에 대응할 수 있다.\n②리버스 텔넷은 방화벽의 아웃바운드 정책에서 별다른 필터링을 수행하지 않는 허점을 이용한다.\n③취약점이 있는 컴포넌트, 라이브러리, 프레임워크 및 다른 소프트웨어 모듈이 악용되는 경우 데이터에 손실을 발생시킬 수 있다.\n④CSRF는 사용자의 브라우저로 전달되는 데이터에 악성코드가 포함되어 브라우저에서 실행되면서 공격하는 기법이다.",
+      "answer": 3,
+      "explanation": "CSRF는 로그인한 사용자의 브라우저가 원하지 않은 요청을 서버로 보내게 한다. 브라우저에서 악성 스크립트를 실행시키는 것은 XSS다.",
+      "choiceNotes": [
+        "꺾쇠와 따옴표 같은 문자를 검증하고, 출력할 때 문자 그대로 보이게 바꾸면 스크립트 실행을 막을 수 있다.",
+        "안쪽 서버가 바깥으로 먼저 연결하게 만든다. 나가는 연결도 필요한 목적지만 허용해야 막을 수 있다.",
+        "취약한 구성 요소는 프로그램과 같은 권한으로 실행되는 일이 많다. 버전을 파악하고 제때 고쳐야 한다.",
+        "악성코드가 브라우저에서 실행된다는 것은 XSS의 설명이다. CSRF는 사용자의 인증 상태를 이용해 요청을 위조한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742.hwp",
+        "sha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -3036,15 +3322,189 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-systemsecurity-18",
+      "subjectId": "systemsecurity",
+      "kind": "official",
+      "unit": "백도어와 점검 도구",
+      "prompt": "다음에서 설명하는 공격을 수행할 수 있는 도구로 옳지 않은 것은?\n관리자 인증 등 정상적인 절차를 거치지 않고 시스템에 접근하기 위해 제작된 프로그램으로, 원격지에서 공격자가 몰래 정보를 수집하거나 시스템의 특정 명령을 수행하고 재구성할 수 있도록 통제한다.",
+      "options": [
+        "Netbus",
+        "Schoolbus",
+        "Nessus",
+        "Back Orifice"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 공격을 수행할 수 있는 도구로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "관리자 인증 등 정상적인 절차를 거치지 않고 시스템에 접근하기 "
+            },
+            {
+              "type": "text",
+              "text": "위해 제작된 프로그램으로, 원격지에서 공격자가 몰래 정보를 "
+            },
+            {
+              "type": "text",
+              "text": "수집하거나 시스템의 특정 명령을 수행하고 재구성할 수 있도록 "
+            },
+            {
+              "type": "text",
+              "text": "통제한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
         ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Netbus"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Schoolbus"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Nessus"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Back Orifice"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 공격을 수행할 수 있는 도구로 옳지 않은 것은?\n관리자 인증 등 정상적인 절차를 거치지 않고 시스템에 접근하기 위해 제작된 프로그램으로, 원격지에서 공격자가 몰래 정보를 수집하거나 시스템의 특정 명령을 수행하고 재구성할 수 있도록 통제한다.\n①Netbus\n②Schoolbus\n③Nessus\n④Back Orifice",
+      "answer": 2,
+      "explanation": "설명은 정상 인증을 건너뛰어 원격에서 시스템을 조종하는 백도어다. 네서스는 시스템의 취약점을 찾아 보고하는 점검 도구다.",
+      "choiceNotes": [
+        "윈도를 원격으로 조종하던 초기 백도어다. 감염된 컴퓨터에 서버 프로그램이 숨어 동작했다.",
+        "넷버스와 비슷한 윈도용 원격 제어 트로이 목마다.",
+        "취약점 스캐너다. 열린 서비스와 설정을 검사할 뿐 몰래 시스템을 조종하려고 만든 프로그램이 아니다.",
+        "1998년에 공개된 윈도 원격 관리 프로그램으로, 몰래 설치되어 백도어로 악용되었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742.hwp",
+        "sha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
@@ -3198,15 +3658,159 @@
         "figures": "lossless-source-pixels-matched",
         "equations": "supported-subset-converted",
         "explanation": "self-checked",
-        "paperReviewStatus": "partial-review-pending",
-        "publishedQuestionCount": 16,
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
         "originalQuestionCount": 20,
-        "pendingOriginalNumbers": [
-          4,
-          16,
-          18,
-          20
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2024-national-systemsecurity-20",
+      "subjectId": "systemsecurity",
+      "kind": "official",
+      "unit": "안티 리버싱",
+      "prompt": "안티 리버싱 기법으로 프로그램의 실행 코드나 데이터를 압축 및 암호화하여 저장하는 기술은?",
+      "options": [
+        "패킹",
+        "디컴파일",
+        "시큐어 코딩",
+        "안티 디버깅"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "안티 리버싱 기법으로 프로그램의 실행 코드나 데이터를 압축 및 "
+            },
+            {
+              "type": "text",
+              "text": "암호화하여 저장하는 기술은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
         ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "패킹"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "디컴파일"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "시큐어 코딩"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "안티 디버깅"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "안티 리버싱 기법으로 프로그램의 실행 코드나 데이터를 압축 및 암호화하여 저장하는 기술은?\n①패킹\n②디컴파일\n③시큐어 코딩\n④안티 디버깅",
+      "answer": 0,
+      "explanation": "패킹은 실행 파일을 압축하거나 암호화해 두고 실행할 때 메모리에서 푼다. 파일만 열어서는 원래 코드를 보기 어렵다.",
+      "choiceNotes": [
+        "코드 분석을 어렵게 하고 파일 크기도 줄인다. 악성코드가 탐지를 피하는 데 쓰기도 한다.",
+        "기계어를 사람이 읽기 쉬운 고급 언어 형태로 되돌리는 분석 방법이다. 분석을 막는 기술이 아니다.",
+        "개발할 때부터 취약점이 생기지 않게 코드를 작성하는 방법이다.",
+        "디버거로 실행을 따라가는 것을 알아채거나 방해하는 기술이다. 코드를 압축하는 것과는 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2024-03-23",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2024",
+      "answerPublished": "2024-04-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464",
+      "sourceSha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+      "answerSha256": "6d88d7b21eecb0fa433164c82783f8891c42c0ef59065321be34dee16b6fe731",
+      "original": {
+        "file": "data/originals/archives/638a9c85da2d26ea3c7a637192997e39ada9c36de1fa28ccde2dd3ae7ab8736a/a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742.hwp",
+        "sha256": "a6d3041768e0c2888c7acae8301314aa7415b959132e033528b3328e1ee3c742",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
         "expertReviewed": false,
         "currentStandardReviewed": false,
         "checkedAt": "2026-12-31",
