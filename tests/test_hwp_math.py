@@ -20,6 +20,7 @@ class HwpMathTests(unittest.TestCase):
         self.assertEqual(plain(convert('{varepsilon _{cu}} over {varepsilon _{cu}+varepsilon _{y}}')),
                          '(ε_(cu))/(ε_(cu)+ε_(y))')
         self.assertEqual(plain(convert('f _{t} LEQ 0.63 sqrt {f _{ck}}')), 'f_(t)≤0.63√(f_(ck))')
+        self.assertEqual(plain(convert('x ÷ R _{1 ∙ }')), 'x÷R_(1∙)')
 
     def test_unsupported_and_incomplete_input_is_rejected(self):
         for source in ('', '{x', 'x}', 'over {3}', 'x ^', 'matrix {x}', '<script>'):

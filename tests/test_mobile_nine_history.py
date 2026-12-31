@@ -1115,7 +1115,7 @@ class ReviewedNineHistory(unittest.TestCase):
                 for q in rows:
                     self.assertTrue(all(o.strip() for o in q['options']) and len(set(q['options'])) == 4)
                     # Leftover equation markup. The printed English word "form" is not markup.
-                    self.assertNotRegex(q['text'], r'[_^]\{|(?<!\bfo)rm |itrm|[\ue000-\uf8ff]')
+                    self.assertNotRegex(q['text'], r'[_^]\{|(?<!\bfo)(?<!\bte)rm |itrm|[\ue000-\uf8ff]')
                     self.assertTrue(q['choiceNotes'][q['answer']].strip())
 
     def test_layout_checks(self):

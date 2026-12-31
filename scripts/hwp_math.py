@@ -100,7 +100,7 @@ def convert(script, *, words=False):
             value = ['mi', t]
         elif t in '⦃⦄':
             value = ['mo', '{' if t == '⦃' else '}']
-        elif t in '+-=<>():/.,[]°·×|*':
+        elif t in '+-=<>():/.,[]°·×÷∙|*':
             value = ['mo', t]
         else:
             raise ValueError('Unsupported HWP token: ' + t)
