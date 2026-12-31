@@ -3617,3 +3617,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 형법총론](mobile/content/reviews/nine-national-2021-criminalgeneral.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 820개 수록.
 
 [국가직 재배학개론](mobile/content/reviews/nine-national-2021-crop.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 840개 수록.
+
+[국가직 관세법개론](mobile/content/reviews/nine-national-2021-customs.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 860개 수록.
