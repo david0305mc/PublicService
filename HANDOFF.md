@@ -1972,3 +1972,9 @@
 - [2021-04-17 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931)와 [2021-04-26 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2021-statisticsintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
 - 앱 mobile-dd6a70115d364bfb775a, 기존 17,073문항 원장 유지, 총 17,093문항. 9급 누적 12,194개. Python 155개, Node 5개, Flutter 1046개(360 폭 포함), 이미지 4,521개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,860개 번호에 무효 문항 포함. 다음은 2021 국가직 건축구조 나책형 1번.
+
+### 2021년 국가직 건축구조 나책형
+
+- [2021-04-17 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931)와 [2021-04-26 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2021-structure.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 19문항, 선지 해설 76개, 그림 4개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 그림 4개 대조와 역학 계산 검산. 20번은 최종정답이 ①·④를 모두 인정한 근거를 건설기준 원문으로 확인하지 못해 보류
+- 앱 mobile-6d2b9dbd83b62106cf61, 기존 17,093문항 원장 유지, 총 17,112문항. 9급 누적 12,213개. Python 155개, Node 5개, Flutter 1047개(360 폭 포함), 이미지 4,525개 및 웹 고정 4,291개 검사 통과.
+- 보류: 20번 최종정답이 ①과 ④를 모두 인정한 근거를 건설기준 원문으로 확인하지 못함 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,841개 번호에 무효 문항 포함. 다음은 2021 국가직 정보시스템보안 나책형 1번.

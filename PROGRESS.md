@@ -3663,3 +3663,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 정보보호론](mobile/content/reviews/nine-national-2021-security.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,280개 수록.
 
 [국가직 통계학개론](mobile/content/reviews/nine-national-2021-statisticsintro.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,300개 수록.
+
+[국가직 건축구조](mobile/content/reviews/nine-national-2021-structure.json) 2021년 나책형 19문항과 선지 해설 76개를 추가했다. 2021·2020년 3,160개 번호 중 1,319개 수록.
