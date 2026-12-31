@@ -821,3 +821,15 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2024-food.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. [벼 생육 단계](https://agri.jeju.go.kr/files/board/%EC%8B%9D%EB%9F%89%EC%9E%91%EB%AC%BC%28%EB%B2%BC%29.pdf#page=4), [농촌진흥청 중간 물관리](https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1038), [통일벼](https://encykorea.aks.ac.kr/Article/E0068977) 대조. 7번 10·40·80, 11번 교배 순서 및 12번 ㅁ 항목 확인. 18번 수치가 환경에 따라 달라질 수 있음을 명시.
 - 앱 mobile-2fd6bb6a97d00b986b85, 기존 13,320문항 원장 유지, 총 13,340문항. 9급 누적 8,441개. Python 112개, Node 앱 원장·이미지 5개, Flutter 425개, 이미지 3,924개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,119개 번호에 무효 문항 포함. 다음은 2024 지방직 안전관리론 C책형 1번부터, 이어 임업경영.
+
+### 2024년 지방직 안전관리론 C책형
+
+- [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2024-safety.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 시험일 도로교통법 시행규칙 제8조, 소방시설법 시행령 제3조 별표 1, 재난안전법 제3조, 화학물질관리법 제2조, 중대재해처벌법 제2조, 식품안전기본법 및 시행령 제2조, 테러방지법 시행령 제19조 대조. 1번 간접비 4억 원, 3번 강도율 10 검산. [할론 비교](https://www.govinfo.gov/content/pkg/GOVPUB-C13-8ed5cce9f9b0b7a510074b0e84774a58/pdf/GOVPUB-C13-8ed5cce9f9b0b7a510074b0e84774a58.pdf), [폭연과 폭굉 구분](https://www.nasa.gov/wp-content/uploads/2025/01/chapter-06.pdf) 참조.
+- 앱 mobile-fd08a7d5e7a3d06280df, 기존 13,340문항 원장 유지, 총 13,360문항. 9급 누적 8,461개. Python 113개, Node 앱 원장·이미지 5개, Flutter 433개, 이미지 3,924개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,099개 번호에 무효 문항 포함. 다음은 2024 지방직 임업경영 C책형 1번부터, 이어 자료조직개론.
+
+## 2026-12-31 야간 작업 마감
+
+- 경찰 미작성 699문항을 마쳐 2022~2025년 799문항 해설 완료. 2022년 2차 경찰학 31번 채점 제외. 소방은 응급처치학개론 4건과 과거 회차 공식 공고·이용 조건 확인을 보류했다.
+- [9급 5개년](mobile/content/reviews/nine-2022-2026.md) 446개 과목별 시험지 8,920개 번호 중 최초 3,549개에서 5,821개로 2,272개 증가. 2026년 1,819개(지방세법 17번 보류), 2025년 1,820개 전부, 2024년 1,367개, 2023년 455개, 2022년 360개. 2024 국가직 13건은 네트워크보안 6·9·13·20, 재배학개론 9·14, 정보시스템보안 4·16·18·20, 조림 9·11·12다.
+- 다음 시작점은 **2024 지방직 임업경영 C책형 1번**(정답표 2쪽). 이후 자료조직개론부터 지방직 미수록분, 지역인재, 2023년, 2022년 순이다. 2022년 지방직 정보보호론 19번 복수정답 유의. 이후 AGENTS.md 순서로 공인중개사 등과 전체 검증을 거쳐 2020년부터 누락분을 확인한다. 웹 배포와 APK 변경은 하지 않았다.

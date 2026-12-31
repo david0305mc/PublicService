@@ -869,6 +869,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('ㅁ.', rows[11]['prompt'])
         self.assertIn('청예사료', rows[19]['prompt'])
 
+    def test_2024_local_safety(self):
+        rows = read('mobile/content/nine-history/local-2024-safety.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 1, 2, 4, 3, 1, 2, 4, 2, 4, 4, 2, 3, 2, 3, 4, 4, 3, 1, 3])
+        self.assertIn('600회', rows[5]['prompt'])
+        self.assertIn('화학물질평가위원회', rows[10]['prompt'])
+        self.assertIn('1년 이내에 B명', rows[11]['prompt'])
+        self.assertIn('양곡관리법', rows[16]['prompt'])
+        self.assertIn('중요행사', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
