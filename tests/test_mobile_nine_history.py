@@ -817,6 +817,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('ℓ/10', rows[16]['options'][3])
         self.assertIn('활동(미끄러짐)', rows[18]['prompt'])
 
+    def test_2024_local_industrialchemistry(self):
+        rows = read('mobile/content/nine-history/local-2024-industrialchemistry.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 2, 1, 2, 1, 2, 3, 2, 4, 1, 3, 3, 3, 2, 4, 1, 1, 2, 3, 4])
+        self.assertEqual([m['optionIndex'] for m in rows[7]['media']], [None, 0, 1, 2, 3])
+        self.assertEqual({q['examName'] for q in rows}, {'지방직 9급'})
+        self.assertIn('2-메틸사이클로헥사논', rows[7]['options'][1])
+        self.assertEqual(rows[12]['options'], ['1/3', '2/3', '3/2', '3'])
+        self.assertIn('A－B 12개', rows[12]['media'][0]['alt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

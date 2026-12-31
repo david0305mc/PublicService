@@ -1635,6 +1635,12 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     line.append(dict(type='image', path=image['BinData/'+ids[0]+'.TIF'], alt=alt))
                 elif algorithms and ids == ['image4']:
                     line.append(dict(type='image', path=image['BinData/image4.tif'], alt='삽입 전 최대 힙'))
+                elif image.get('local_industrial_2024') and not ids and len(ET.fromstring(xml).findall('./{*}tr')) == 2:
+                    cells = ET.fromstring(xml).findall('./{*}tr/{*}tc')
+                    assert [c.get('borderFillIDRef') for c in cells] == ['14', '15']
+                    fraction = '/'.join(''.join(c.itertext()) for c in cells)
+                    assert fraction in ('1/3', '2/3', '3/2')
+                    line.append(dict(type='text', text=fraction))
                 elif image.get('electrical_2025'):
                     # Two stacked single cells share the printed fraction bar.
                     cells = ET.fromstring(xml).findall('./{*}tr/{*}tc')
@@ -1838,6 +1844,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['structure_2024'] = folder == 'images/national/2024/structure/'
     paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_structure_2024'] = folder == 'images/local/2024/structure/'
+    paths['local_industrial_2024'] = folder == 'images/local/2024/industrialchemistry/'
     paths['chemical_2024'] = folder == 'images/national/2024/chemicalengineering/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
@@ -2018,6 +2025,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 13: '좌측 하단 힌지, 우측 하단 고정인 2층 1경간 골조. 각 층에 왼쪽 아래에서 오른쪽 위로 양단 힌지 가새가 있다.',
                 18: '왼쪽 A에서 시계방향 20 kN·m가 작용하는 단순보. AC는 6 m이고 CB는 4 m이다.',
             }.get(n)
+        if paths['local_industrial_2024']:
+            paths['alt'] = {
+                8: '사이클로헥사논을 LDA 1당량, THF, −78 ℃ 조건에서 리튬 에놀레이트로 만든 뒤 CH₃I와 반응시켜 (가)를 얻는 과정',
+                13: '중합 전 A－B 12개, 중합 후 A－B－A－B 4개와 A－B 4개',
+            }.get(n)
         if paths['chemical_2024']:
             paths['alt'] = {
                 9: '기체 벌크의 yA에서 계면의 yA,i까지 감소하고 액체 쪽은 계면의 xA,i에서 벌크의 xA로 감소하는 몰분율 곡선',
@@ -2125,6 +2137,11 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 label = ' 환기방식'
             options = [blocks(o['blocks'], mark, dict(paths, alt=mark+label),
                               styles, **flags) for o, mark in zip(q['options'], '①②③④')]
+        if paths['local_industrial_2024'] and n == 8:
+            for option, compound in zip(options, ('메톡시사이클로헥세인', '2-메틸사이클로헥사논',
+                                              '3-메틸사이클로헥사논', '4-메틸사이클로헥사논')):
+                token, = [t for row in option for t in row if t['type'] == 'image']
+                token['alt'] = compound + ' 구조식'
         if paths['electronics_2024'] and n == 20:
             for option, formula in zip(options, ('BC + ABD + ¬A·¬D', 'B·¬C + ABD + ¬A·¬D',
                                                  'B·¬C + ABD + AD', '¬B·C + A·¬B·D + ¬A·¬D')):
