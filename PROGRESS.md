@@ -3577,3 +3577,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 전기기기](mobile/content/reviews/nine-local-2022-machines.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,694개 수록.
 
 [지방직 전기이론](mobile/content/reviews/nine-local-2022-electrical.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,714개 수록.
+
+[지방직 전자공학개론](mobile/content/reviews/nine-local-2022-electronics.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,734개 수록.

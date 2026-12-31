@@ -1,0 +1,5880 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-local-electronics-01",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "논리 회로의 간소화",
+      "prompt": "다음 논리 회로에서 출력 X의 논리식은?\n입력 A와 B가 위쪽 AND 게이트와 아래쪽 OR 게이트에 각각 들어간다. AND의 출력은 NOT 게이트를 지난다. 이 값과 OR의 출력이 마지막 AND 게이트에 들어가 X가 된다.",
+      "options": [
+        "AB̅+A̅B",
+        "AB(A+B)",
+        "(A̅+B)(A+B̅)",
+        "AB"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 논리 회로에서 출력 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X`"
+            },
+            {
+              "type": "text",
+              "text": "의 논리식은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/7cc9d3aff91400c14343719084e922831c145f92f3fd97bd0dc3e87ecf76d3a7.webp",
+              "alt": "입력 A와 B가 위쪽 AND 게이트와 아래쪽 OR 게이트에 각각 들어간다. AND의 출력은 NOT 게이트를 지난다. 이 값과 OR의 출력이 마지막 AND 게이트에 들어가 X가 된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "AB̅+A̅B",
+                "sourceScript": "A bar{B`} + bar{A`} B"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "AB(A+B)",
+                "sourceScript": "AB(A+B)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(A̅+B)(A+B̅)",
+                "sourceScript": "( bar{A`} +B)(A+ bar{B`} )"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "AB",
+                "sourceScript": "AB"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/7cc9d3aff91400c14343719084e922831c145f92f3fd97bd0dc3e87ecf76d3a7.webp",
+          "alt": "입력 A와 B가 위쪽 AND 게이트와 아래쪽 OR 게이트에 각각 들어간다. AND의 출력은 NOT 게이트를 지난다. 이 값과 OR의 출력이 마지막 AND 게이트에 들어가 X가 된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 논리 회로에서 출력 X의 논리식은?\n입력 A와 B가 위쪽 AND 게이트와 아래쪽 OR 게이트에 각각 들어간다. AND의 출력은 NOT 게이트를 지난다. 이 값과 OR의 출력이 마지막 AND 게이트에 들어가 X가 된다.\n①AB̅+A̅B\n②AB(A+B)\n③(A̅+B)(A+B̅)\n④AB",
+      "answer": 0,
+      "explanation": "위쪽은 AND 뒤에 NOT이 있어 AB의 부정이고, 아래쪽은 A ＋ B다. 둘을 AND하면 A와 B가 서로 다를 때만 1이 되는 배타적 논리합이다.",
+      "choiceNotes": [
+        "A와 B 가운데 하나만 1일 때 1이 되는 식이다.",
+        "위쪽 AND 뒤에 있는 NOT을 빠뜨렸다.",
+        "A와 B가 같을 때 1이 되는 배타적 NOR의 식이다.",
+        "두 입력이 모두 1일 때만 1이 되어 반대에 가깝다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-02",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "카르노 맵",
+      "prompt": "다음 카르노 맵(Karnaugh map)과 일치하는 논리식은?\nBC A 00 01 11 10 0 1 1 1 1 1 0 0 1 0",
+      "options": [
+        "A̅+BC",
+        "A̅+B",
+        "A+BC",
+        "A+C"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 카르노 맵("
+            },
+            {
+              "type": "text",
+              "text": "Karnaugh map)"
+            },
+            {
+              "type": "text",
+              "text": "과 일치하는 논리식은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "BC",
+              "sourceScript": "BC"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sourceScript": "A"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "00"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "01"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "11"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A̅+BC",
+                "sourceScript": "{bar{A`}} +BC"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A̅+B",
+                "sourceScript": "{bar{A`}} +B"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A+BC",
+                "sourceScript": "A+BC"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A+C",
+                "sourceScript": "A+C"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 카르노 맵(Karnaugh map)과 일치하는 논리식은?\nBC A 00 01 11 10 0 1 1 1 1 1 0 0 1 0\n①A̅+BC\n②A̅+B\n③A+BC\n④A+C",
+      "answer": 0,
+      "explanation": "A ＝ 0인 줄의 네 칸이 모두 1이므로 A의 부정으로 묶인다. BC ＝ 11인 세로 두 칸은 BC로 묶인다. 두 항을 더한다.",
+      "choiceNotes": [
+        "네 칸 묶음과 두 칸 묶음을 더한 식이다.",
+        "A ＝ 1, BC ＝ 10인 칸도 1이어야 하므로 맵과 다르다.",
+        "A ＝ 1인 줄이 모두 1이어야 하므로 맵과 다르다.",
+        "A ＝ 0, BC ＝ 00인 칸이 0이 되어 맵과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-03",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "인덕터와 커패시터",
+      "prompt": "인덕터와 커패시터에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "무한대의 전압이 인가되지 않는 한 인덕터 전류는 불연속적으로 변할 수 없다.",
+        "커패시터 전류는 인가되는 전압의 시간적 변화율의 영향을 받는다.",
+        "커패시터 양단에 직류 전압이 인가된 후 정상 상태(steady state)에 도달하면 커패시터는 개방 회로처럼 동작한다.",
+        "인덕터 두 개를 병렬 연결하면 등가 인덕턴스는 인덕터 한 개의 인덕턴스보다 크다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "인덕터와 커패시터에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "무한대의 전압이 인가되지 않는 한 인덕터 전류는 불연속적으로 "
+              },
+              {
+                "type": "text",
+                "text": "변할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "커패시터 전류는 인가되는 전압의 시간적 변화율의 영향을 "
+              },
+              {
+                "type": "text",
+                "text": "받는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "커패시터 양단에 직류 전압이 인가된 후 정상 상태("
+              },
+              {
+                "type": "text",
+                "text": "steady "
+              },
+              {
+                "type": "text",
+                "text": "state)"
+              },
+              {
+                "type": "text",
+                "text": "에 도달하면 커패시터는 개방 회로처럼 동작한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인덕터 두 개를 병렬 연결하면 등가 인덕턴스는 인덕터 "
+              },
+              {
+                "type": "text",
+                "text": "한 개의 인덕턴스보다 크다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "인덕터와 커패시터에 대한 설명으로 옳지 않은 것은?\n①무한대의 전압이 인가되지 않는 한 인덕터 전류는 불연속적으로 변할 수 없다.\n②커패시터 전류는 인가되는 전압의 시간적 변화율의 영향을 받는다.\n③커패시터 양단에 직류 전압이 인가된 후 정상 상태(steady state)에 도달하면 커패시터는 개방 회로처럼 동작한다.\n④인덕터 두 개를 병렬 연결하면 등가 인덕턴스는 인덕터 한 개의 인덕턴스보다 크다.",
+      "answer": 3,
+      "explanation": "인덕터를 병렬로 이으면 1/L의 합으로 계산하므로 등가 인덕턴스는 어느 하나보다도 작아진다.",
+      "choiceNotes": [
+        "전류가 갑자기 바뀌려면 L × di/dt인 전압이 무한대여야 한다.",
+        "커패시터의 전류는 C × dv/dt다.",
+        "전압이 일정해지면 전류가 0이 된다.",
+        "직렬로 이었을 때의 성질을 병렬에 붙였다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-04",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "다이오드 회로",
+      "prompt": "다음 회로에서 2 [kΩ] 저항에 전류가 흐르지 않도록 하는 저항 R [kΩ]은? (단, 다이오드의 순방향 전압 강하는 0.7 [V]이고 저항 성분은 무시한다)\n14 [V] 전압원에 저항 R이 직렬로 연결되어 마디에 이른다. 마디와 접지 사이에 1 [kΩ]이 있고, 마디에서 오른쪽으로 순방향인 다이오드를 지나 2 [kΩ]이 접지로 연결된다.",
+      "options": [
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 회로에서 2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "] "
+            },
+            {
+              "type": "text",
+              "text": "저항에 전류가 흐르지 않도록 하는 저항 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 다이오드의 순방향 전압 강하는 0.7"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이고 저항 "
+            },
+            {
+              "type": "text",
+              "text": "성분은 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/f6a9faadeea326d47a380ba8ec6ec4a991df61cbb03d127ae2265ac46fd9f2af.webp",
+              "alt": "14 [V] 전압원에 저항 R이 직렬로 연결되어 마디에 이른다. 마디와 접지 사이에 1 [kΩ]이 있고, 마디에서 오른쪽으로 순방향인 다이오드를 지나 2 [kΩ]이 접지로 연결된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "14"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "18"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/f6a9faadeea326d47a380ba8ec6ec4a991df61cbb03d127ae2265ac46fd9f2af.webp",
+          "alt": "14 [V] 전압원에 저항 R이 직렬로 연결되어 마디에 이른다. 마디와 접지 사이에 1 [kΩ]이 있고, 마디에서 오른쪽으로 순방향인 다이오드를 지나 2 [kΩ]이 접지로 연결된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 회로에서 2 [kΩ] 저항에 전류가 흐르지 않도록 하는 저항 R [kΩ]은? (단, 다이오드의 순방향 전압 강하는 0.7 [V]이고 저항 성분은 무시한다)\n14 [V] 전압원에 저항 R이 직렬로 연결되어 마디에 이른다. 마디와 접지 사이에 1 [kΩ]이 있고, 마디에서 오른쪽으로 순방향인 다이오드를 지나 2 [kΩ]이 접지로 연결된다.\n①14\n②16\n③18\n④20",
+      "answer": 3,
+      "explanation": "다이오드에 0.7 V가 걸려야 전류가 흐른다. 1 kΩ의 전압 14 ÷ (R ＋ 1)이 0.7 V 이하여야 하므로 R은 19 kΩ 이상이다. 선택지에서는 20 kΩ만 된다.",
+      "choiceNotes": [
+        "1 kΩ의 전압이 약 0.93 V로 다이오드가 켜진다.",
+        "1 kΩ의 전압이 약 0.82 V로 다이오드가 켜진다.",
+        "1 kΩ의 전압이 약 0.74 V로 다이오드가 켜진다.",
+        "1 kΩ의 전압이 약 0.67 V로 다이오드가 꺼진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-05",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "슈미트 트리거",
+      "prompt": "슈미트 트리거 회로의 특성으로 옳지 않은 것은?",
+      "options": [
+        "정궤환 회로에 해당한다.",
+        "멀티바이브레이터라고 하는 파형발생기로 사용될 수 있다.",
+        "히스테리시스 특성을 가진다.",
+        "잡음신호로 인한 채터링(chattering) 현상을 제거할 수 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "슈미트 트리거 회로의 특성으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정궤환 회로에 해당한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "멀티바이브레이터라고 하는 파형발생기로 사용될 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "히스테리시스 특성을 가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "잡음신호로 인한 채터링("
+              },
+              {
+                "type": "text",
+                "text": "chattering) "
+              },
+              {
+                "type": "text",
+                "text": "현상을 제거할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "슈미트 트리거 회로의 특성으로 옳지 않은 것은?\n①정궤환 회로에 해당한다.\n②멀티바이브레이터라고 하는 파형발생기로 사용될 수 있다.\n③히스테리시스 특성을 가진다.\n④잡음신호로 인한 채터링(chattering) 현상을 제거할 수 없다.",
+      "answer": 3,
+      "explanation": "슈미트 트리거는 켜지는 전압과 꺼지는 전압이 달라 작은 잡음에는 출력이 바뀌지 않는다. 그래서 채터링을 없애는 데 쓴다.",
+      "choiceNotes": [
+        "출력의 일부를 입력에 더하는 정궤환으로 두 문턱전압을 만든다.",
+        "저항과 커패시터를 더하면 구형파를 내는 비안정 멀티바이브레이터가 된다.",
+        "입력이 오를 때와 내릴 때의 문턱전압이 다르다.",
+        "제거할 수 없다는 설명이 주된 쓰임과 반대다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-06",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "반파정류회로",
+      "prompt": "부하가 저항 R인 반파정류회로에 대한 설명으로 옳지 않은 것은? (단, 전원전압은 v_s(t)=√(2)Vsinωt [V]이고, 다이오드는 이상적인 소자이다)",
+      "options": [
+        "출력전압의 평균치는 √(2)V/π [V]이다.",
+        "출력전압의 실효치는 √(2)V/2 [V]이다.",
+        "부하에 공급되는 전력은 V2/(4R) [W]이다.",
+        "다이오드에 인가되는 역방향 최대전압은 √(2)V [V]이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "부하가 저항 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R`"
+            },
+            {
+              "type": "text",
+              "text": "인 반파정류회로에 대한 설명으로 옳지 않은 "
+            },
+            {
+              "type": "text",
+              "text": "것은? (단, 전원전압은 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "v _{s} (t)= sqrt {2} V`sin omega t",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "v"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "s"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "V"
+                ],
+                [
+                  "mi",
+                  "sin"
+                ],
+                [
+                  "mi",
+                  "ω"
+                ],
+                [
+                  "mi",
+                  "t"
+                ]
+              ],
+              "label": "v_s(t)=√(2)Vsinωt"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이고, 다이오드는 "
+            },
+            {
+              "type": "text",
+              "text": "이상적인 소자이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "출력전압의 평균치는 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {2} V/ pi ",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mo",
+                    "/"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ]
+                ],
+                "label": "√(2)V/π"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[V]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "출력전압의 실효치는 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {2} V/2",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "V"
+                  ],
+                  [
+                    "mo",
+                    "/"
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ]
+                ],
+                "label": "√(2)V/2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[V]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부하에 공급되는 전력은 "
+              },
+              {
+                "type": "text",
+                "text": "V",
+                "sourceScript": "V ^{2} /(4R)"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": "/(4R)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[W]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다이오드에 인가되는 역방향 최대전압은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {2} V",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "V"
+                  ]
+                ],
+                "label": "√(2)V"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[V]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "부하가 저항 R인 반파정류회로에 대한 설명으로 옳지 않은 것은? (단, 전원전압은 v_s(t)=√(2)Vsinωt [V]이고, 다이오드는 이상적인 소자이다)\n①출력전압의 평균치는 √(2)V/π [V]이다.\n②출력전압의 실효치는 √(2)V/2 [V]이다.\n③부하에 공급되는 전력은 V2/(4R) [W]이다.\n④다이오드에 인가되는 역방향 최대전압은 √(2)V [V]이다.",
+      "answer": 2,
+      "explanation": "출력의 실효치는 √2V/2이다. 부하의 전력은 이 값의 제곱을 R로 나눈 V²/(2R)이다.",
+      "choiceNotes": [
+        "최댓값 √2V를 π로 나눈 값이다.",
+        "반파의 실효치는 최댓값의 1/2이다.",
+        "전력이 실제 값의 절반으로 적혔다.",
+        "꺼져 있는 동안 전원전압의 최댓값이 걸린다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-07",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "트랜지스터의 바이어스",
+      "prompt": "다음 트랜지스터 회로에 순방향 바이어스 전원을 연결할 때 전원 A와 B의 연결 방향으로 옳은 것은?\n이미터 화살표가 바깥쪽을 향하는 트랜지스터 회로. 베이스는 저항 RB를 지나 전원 A의 왼쪽에, 이미터는 전원 A의 오른쪽과 전원 B의 왼쪽에 연결된다. 컬렉터는 저항 RC를 지나 전원 B의 오른쪽에 연결된다.\nA    B",
+      "options": [
+        "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호  짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호",
+        "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호  짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호",
+        "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호  긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호",
+        "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호  긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 트랜지스터 회로에 순방향 바이어스 전원을 연결할 때 "
+            },
+            {
+              "type": "text",
+              "text": "전원 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 연결 방향으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/c48fef5cd24b354c49b66e75330fb16978a954299401f9e42b8d61852ba02a5f.webp",
+              "alt": "이미터 화살표가 바깥쪽을 향하는 트랜지스터 회로. 베이스는 저항 RB를 지나 전원 A의 왼쪽에, 이미터는 전원 A의 오른쪽과 전원 B의 왼쪽에 연결된다. 컬렉터는 저항 RC를 지나 전원 B의 오른쪽에 연결된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "A",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+                "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+                "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+                "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+                "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+                "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+                "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+                "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+                "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/c48fef5cd24b354c49b66e75330fb16978a954299401f9e42b8d61852ba02a5f.webp",
+          "alt": "이미터 화살표가 바깥쪽을 향하는 트랜지스터 회로. 베이스는 저항 RB를 지나 전원 A의 왼쪽에, 이미터는 전원 A의 오른쪽과 전원 B의 왼쪽에 연결된다. 컬렉터는 저항 RC를 지나 전원 B의 오른쪽에 연결된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        },
+        {
+          "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+          "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+          "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+          "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+          "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+          "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+          "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/a670df6618c9b81036d48afa48dbb1838057446d95b4109dc4057ba98c8d1c4b.webp",
+          "alt": "짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2022/electronics/afd7f2c3305680140e18e5b00dd9bd1813089ea284ea24d43bd850272e9e48cc.webp",
+          "alt": "긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음 트랜지스터 회로에 순방향 바이어스 전원을 연결할 때 전원 A와 B의 연결 방향으로 옳은 것은?\n이미터 화살표가 바깥쪽을 향하는 트랜지스터 회로. 베이스는 저항 RB를 지나 전원 A의 왼쪽에, 이미터는 전원 A의 오른쪽과 전원 B의 왼쪽에 연결된다. 컬렉터는 저항 RC를 지나 전원 B의 오른쪽에 연결된다.\nA    B\n①짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호  짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호\n②긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호  짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호\n③긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호  긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호\n④짧은 선이 왼쪽, 긴 선이 오른쪽인 전지 기호  긴 선이 왼쪽, 짧은 선이 오른쪽인 전지 기호",
+      "answer": 1,
+      "explanation": "NPN 트랜지스터가 동작하려면 베이스와 컬렉터가 이미터보다 높아야 한다. A는 베이스 쪽인 왼쪽이 양극, B는 컬렉터 쪽인 오른쪽이 양극이어야 한다.",
+      "choiceNotes": [
+        "A의 양극이 이미터 쪽에 있어 베이스와 이미터가 역방향이 된다.",
+        "A의 양극은 왼쪽, B의 양극은 오른쪽에 있다.",
+        "B의 양극이 이미터 쪽에 있어 컬렉터가 이미터보다 낮아진다.",
+        "두 전원의 방향이 모두 반대다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-08",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "소스 팔로워",
+      "prompt": "다음 회로에 대한 설명으로 옳지 않은 것은?\n전계효과 트랜지스터 회로. 드레인 D는 +VDD에 연결된다. 입력 Vin은 커패시터 C₁을 지나 게이트 G에 들어가고, 게이트와 접지 사이에 RG가 있다. 소스 S와 접지 사이에 RS가 있고, 소스에서 커패시터 C₂를 지나 출력 Vout과 부하 RL이 연결된다.",
+      "options": [
+        "전압이득은 1보다 작다.",
+        "입력임피던스는 매우 크다.",
+        "출력전압의 위상은 입력전압의 위상과 반대이다.",
+        "소스 팔로워(source-follower) 회로라 불린다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 회로에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/f836df7bafe19fad239220d5efcae5d98bbaf7d34c7d6263ad34cdee1dec82c2.webp",
+              "alt": "전계효과 트랜지스터 회로. 드레인 D는 +VDD에 연결된다. 입력 Vin은 커패시터 C₁을 지나 게이트 G에 들어가고, 게이트와 접지 사이에 RG가 있다. 소스 S와 접지 사이에 RS가 있고, 소스에서 커패시터 C₂를 지나 출력 Vout과 부하 RL이 연결된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전압이득은 1보다 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입력임피던스는 매우 크다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "출력전압의 위상은 입력전압의 위상과 반대이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "소스 팔로워("
+              },
+              {
+                "type": "text",
+                "text": "source-follower) "
+              },
+              {
+                "type": "text",
+                "text": "회로라 불린다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/f836df7bafe19fad239220d5efcae5d98bbaf7d34c7d6263ad34cdee1dec82c2.webp",
+          "alt": "전계효과 트랜지스터 회로. 드레인 D는 +VDD에 연결된다. 입력 Vin은 커패시터 C₁을 지나 게이트 G에 들어가고, 게이트와 접지 사이에 RG가 있다. 소스 S와 접지 사이에 RS가 있고, 소스에서 커패시터 C₂를 지나 출력 Vout과 부하 RL이 연결된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 회로에 대한 설명으로 옳지 않은 것은?\n전계효과 트랜지스터 회로. 드레인 D는 +VDD에 연결된다. 입력 Vin은 커패시터 C₁을 지나 게이트 G에 들어가고, 게이트와 접지 사이에 RG가 있다. 소스 S와 접지 사이에 RS가 있고, 소스에서 커패시터 C₂를 지나 출력 Vout과 부하 RL이 연결된다.\n①전압이득은 1보다 작다.\n②입력임피던스는 매우 크다.\n③출력전압의 위상은 입력전압의 위상과 반대이다.\n④소스 팔로워(source-follower) 회로라 불린다.",
+      "answer": 2,
+      "explanation": "드레인을 전원에 잇고 소스에서 출력을 꺼내는 회로다. 출력은 입력을 따라가므로 위상이 같다.",
+      "choiceNotes": [
+        "출력이 입력보다 조금 작아 이득이 1에 가깝지만 1보다 작다.",
+        "게이트에 전류가 거의 흐르지 않는다.",
+        "위상이 반대가 되는 것은 드레인에서 출력을 꺼내는 공통 소스 회로다.",
+        "소스 전압이 게이트 전압을 따라가서 붙은 이름이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-09",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "2진 코드",
+      "prompt": "2진 코드에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "BCD 코드는 10진수를 표현하는 보편적인 방법이며 10진수 31에 대한 BCD 코드는 0011 0001이다.",
+        "그레이(Gray) 코드는 가중치를 가지므로 효율적 연산을 하는 데 유리하다.",
+        "ASCII 코드는 미국 표준 코드로 영문 대소문자, 특수 문자 등을 표현하기 위해 사용된다.",
+        "해밍(Hamming) 코드는 데이터의 전송 과정에서 발생하는 오류를 검출하고 정정하는 데 사용된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "2진 코드에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "BCD "
+              },
+              {
+                "type": "text",
+                "text": "코드는 10진수를 표현하는 보편적인 방법이며 10진수 "
+              },
+              {
+                "type": "text",
+                "text": "31에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "BCD "
+              },
+              {
+                "type": "text",
+                "text": "코드는 0011 0001이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "그레이("
+              },
+              {
+                "type": "text",
+                "text": "Gray) "
+              },
+              {
+                "type": "text",
+                "text": "코드는 가중치를 가지므로 효율적 연산을 하는 데 "
+              },
+              {
+                "type": "text",
+                "text": "유리하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ASCII "
+              },
+              {
+                "type": "text",
+                "text": "코드는 미국 표준 코드로 영문 대소문자, 특수 문자 "
+              },
+              {
+                "type": "text",
+                "text": "등을 표현하기 위해 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "해밍("
+              },
+              {
+                "type": "text",
+                "text": "Hamming) "
+              },
+              {
+                "type": "text",
+                "text": "코드는 데이터의 전송 과정에서 발생하는 "
+              },
+              {
+                "type": "text",
+                "text": "오류를 검출하고 정정하는 데 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "2진 코드에 대한 설명으로 옳지 않은 것은?\n①BCD 코드는 10진수를 표현하는 보편적인 방법이며 10진수 31에 대한 BCD 코드는 0011 0001이다.\n②그레이(Gray) 코드는 가중치를 가지므로 효율적 연산을 하는 데 유리하다.\n③ASCII 코드는 미국 표준 코드로 영문 대소문자, 특수 문자 등을 표현하기 위해 사용된다.\n④해밍(Hamming) 코드는 데이터의 전송 과정에서 발생하는 오류를 검출하고 정정하는 데 사용된다.",
+      "answer": 1,
+      "explanation": "그레이 코드는 자리마다 정해진 가중치가 없는 코드다. 이웃한 수가 한 비트만 달라 위치 측정에 알맞지만 연산에는 불편하다.",
+      "choiceNotes": [
+        "3은 0011, 1은 0001이므로 이어 적으면 맞는다.",
+        "비가중치 코드를 가중치 코드라고 적었다.",
+        "7비트로 문자와 제어 부호를 나타낸다.",
+        "검사 비트의 위치로 틀린 비트를 찾아 고친다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-10",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "멀티플렉서",
+      "prompt": "다음 논리 회로에서 출력 F가 1이 되는 입력 AB와 VWXY의 값은?\n입력 A와 B 및 각각의 반전 신호가 네 개의 3입력 AND 게이트에 연결된다. 첫째 게이트에는 V와 A의 반전, B의 반전이, 둘째에는 W와 A의 반전, B가 들어간다. 셋째에는 X와 A, B의 반전이, 넷째에는 Y와 A, B가 들어간다. 네 출력이 OR 게이트를 지나 F가 된다.\nAB    VWXY",
+      "options": [
+        "00  0101",
+        "01  0110",
+        "10  0101",
+        "11  1010"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 논리 회로에서 출력 "
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "sourceScript": "F`"
+            },
+            {
+              "type": "text",
+              "text": "가 1이 되는 입력 "
+            },
+            {
+              "type": "text",
+              "text": "AB",
+              "sourceScript": "AB`"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "VWXY",
+              "sourceScript": "VWXY`"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/3287dac8427cf1f81591719a45f27e1e730bc9148094c3c779206ade1b492ef2.webp",
+              "alt": "입력 A와 B 및 각각의 반전 신호가 네 개의 3입력 AND 게이트에 연결된다. 첫째 게이트에는 V와 A의 반전, B의 반전이, 둘째에는 W와 A의 반전, B가 들어간다. 셋째에는 X와 A, B의 반전이, 넷째에는 Y와 A, B가 들어간다. 네 출력이 OR 게이트를 지나 F가 된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "AB",
+              "sourceScript": "AB"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "VWXY",
+              "sourceScript": "VWXY"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "00"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0101"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "01"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0110"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0101"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "11"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1010"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/3287dac8427cf1f81591719a45f27e1e730bc9148094c3c779206ade1b492ef2.webp",
+          "alt": "입력 A와 B 및 각각의 반전 신호가 네 개의 3입력 AND 게이트에 연결된다. 첫째 게이트에는 V와 A의 반전, B의 반전이, 둘째에는 W와 A의 반전, B가 들어간다. 셋째에는 X와 A, B의 반전이, 넷째에는 Y와 A, B가 들어간다. 네 출력이 OR 게이트를 지나 F가 된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 논리 회로에서 출력 F가 1이 되는 입력 AB와 VWXY의 값은?\n입력 A와 B 및 각각의 반전 신호가 네 개의 3입력 AND 게이트에 연결된다. 첫째 게이트에는 V와 A의 반전, B의 반전이, 둘째에는 W와 A의 반전, B가 들어간다. 셋째에는 X와 A, B의 반전이, 넷째에는 Y와 A, B가 들어간다. 네 출력이 OR 게이트를 지나 F가 된다.\nAB    VWXY\n①00  0101\n②01  0110\n③10  0101\n④11  1010",
+      "answer": 1,
+      "explanation": "네 AND 게이트는 AB가 00이면 V, 01이면 W, 10이면 X, 11이면 Y를 고른다. AB ＝ 01이고 W ＝ 1인 것이 출력 1을 낸다.",
+      "choiceNotes": [
+        "V를 고르는데 V가 0이라 출력이 0이다.",
+        "W를 고르고 W가 1이라 출력이 1이다.",
+        "X를 고르는데 X가 0이라 출력이 0이다.",
+        "Y를 고르는데 Y가 0이라 출력이 0이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-11",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "달링턴 회로",
+      "prompt": "다음 달링턴(darlington) 회로에 대한 설명으로 옳은 것은?\n트랜지스터 두 개의 컬렉터가 모두 +VCC에 연결되고, 첫째의 이미터가 둘째의 베이스에 연결된 회로. 입력 Vin은 커패시터 C₁을 지나 첫째 베이스에 들어가고, 이 점은 R₁로 전원에, R₂로 접지에 이어진다. 둘째 이미터는 RE로 접지에 이어지고 커패시터 C₂를 지나 Vout이 나온다.",
+      "options": [
+        "높은 전류이득을 가진다.",
+        "높은 전압이득을 가진다.",
+        "낮은 입력임피던스를 가진다.",
+        "공통 에미터 회로이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 달링턴("
+            },
+            {
+              "type": "text",
+              "text": "darlington) "
+            },
+            {
+              "type": "text",
+              "text": "회로에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/4da9a760fbf106aa72b759a28c1e7c1840ffd9e0a17fa5a372f254443e4ea048.webp",
+              "alt": "트랜지스터 두 개의 컬렉터가 모두 +VCC에 연결되고, 첫째의 이미터가 둘째의 베이스에 연결된 회로. 입력 Vin은 커패시터 C₁을 지나 첫째 베이스에 들어가고, 이 점은 R₁로 전원에, R₂로 접지에 이어진다. 둘째 이미터는 RE로 접지에 이어지고 커패시터 C₂를 지나 Vout이 나온다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "높은 전류이득을 가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "높은 전압이득을 가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "낮은 입력임피던스를 가진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공통 에미터 회로이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/4da9a760fbf106aa72b759a28c1e7c1840ffd9e0a17fa5a372f254443e4ea048.webp",
+          "alt": "트랜지스터 두 개의 컬렉터가 모두 +VCC에 연결되고, 첫째의 이미터가 둘째의 베이스에 연결된 회로. 입력 Vin은 커패시터 C₁을 지나 첫째 베이스에 들어가고, 이 점은 R₁로 전원에, R₂로 접지에 이어진다. 둘째 이미터는 RE로 접지에 이어지고 커패시터 C₂를 지나 Vout이 나온다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 달링턴(darlington) 회로에 대한 설명으로 옳은 것은?\n트랜지스터 두 개의 컬렉터가 모두 +VCC에 연결되고, 첫째의 이미터가 둘째의 베이스에 연결된 회로. 입력 Vin은 커패시터 C₁을 지나 첫째 베이스에 들어가고, 이 점은 R₁로 전원에, R₂로 접지에 이어진다. 둘째 이미터는 RE로 접지에 이어지고 커패시터 C₂를 지나 Vout이 나온다.\n①높은 전류이득을 가진다.\n②높은 전압이득을 가진다.\n③낮은 입력임피던스를 가진다.\n④공통 에미터 회로이다.",
+      "answer": 0,
+      "explanation": "앞 트랜지스터의 이미터 전류가 뒤 트랜지스터의 베이스로 들어간다. 전체 전류이득은 두 전류이득의 곱에 가까워 매우 크다.",
+      "choiceNotes": [
+        "두 트랜지스터의 전류이득이 곱해진다.",
+        "이미터에서 출력을 꺼내므로 전압이득은 1보다 조금 작다.",
+        "전류이득이 커서 입력임피던스가 매우 높다.",
+        "컬렉터가 전원에 이어진 공통 컬렉터 회로다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-12",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "보드 선도",
+      "prompt": "보드(Bode) 선도에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  보드 선도는 입력신호의 각 주파수 ω에 대한 전달함수(transfer function) G(jω)의 크기([dB])와 위상([degree])의 변화를 나타낸 그래프로서 근사적으로 표현 가능하다. \nㄴ.  G(jω) ＝ K이고 K가 음의 상수라면 보드 선도의 크기는 20log10|K|로 표현되고, 위상은 180 °로 일정하다. \nㄷ.  G(jω) ＝ jω라면 보드 선도의 크기는 20log10ω로 표현되고, 위상은 90 °로 일정하다. \nㄹ.  G(jω) ＝ ((1)/(1+jω/ω_c))^(2)일 때 ω > > ωc인 고주파 영역에서 근사화된 보드 선도 크기의 기울기는 －40 [dB/decade]이다.",
+      "options": [
+        "ㄱ, ㄹ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "보드("
+            },
+            {
+              "type": "text",
+              "text": "Bode) "
+            },
+            {
+              "type": "text",
+              "text": "선도에 대한 설명으로 옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "보드 선도는 입력신호의 각 주파수 "
+            },
+            {
+              "type": "text",
+              "text": "ω",
+              "sourceScript": "omega"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 전달"
+            },
+            {
+              "type": "text",
+              "text": "함수("
+            },
+            {
+              "type": "text",
+              "text": "transfer function) G("
+            },
+            {
+              "type": "text",
+              "text": "jω",
+              "sourceScript": "rm j omega"
+            },
+            {
+              "type": "text",
+              "text": ")의 크기("
+            },
+            {
+              "type": "text",
+              "text": "[dB])"
+            },
+            {
+              "type": "text",
+              "text": "와 위상"
+            },
+            {
+              "type": "text",
+              "text": "([degree])"
+            },
+            {
+              "type": "text",
+              "text": "의 변화를 나타낸 그래프로서 근사적으로 "
+            },
+            {
+              "type": "text",
+              "text": "표현 가능하다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "G("
+            },
+            {
+              "type": "text",
+              "text": "jω",
+              "sourceScript": "rm j omega"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "가 음의 상수라면 보드 선도의 크기는 "
+            },
+            {
+              "type": "text",
+              "text": "20log",
+              "sourceScript": "rm 20log _{10} LEFT | K RIGHT |"
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "|K|"
+            },
+            {
+              "type": "text",
+              "text": "로 표현되고, 위상은 180"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "°"
+            },
+            {
+              "type": "text",
+              "text": "로 일정하다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "G("
+            },
+            {
+              "type": "text",
+              "text": "jω",
+              "sourceScript": "rm j omega"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "jω",
+              "sourceScript": "rm j omega"
+            },
+            {
+              "type": "text",
+              "text": "라면 보드 선도의 크기는 "
+            },
+            {
+              "type": "text",
+              "text": "20log",
+              "sourceScript": " 20log _{10} omega"
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "ω"
+            },
+            {
+              "type": "text",
+              "text": "로 "
+            },
+            {
+              "type": "text",
+              "text": "표현되고, 위상은 90"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "°"
+            },
+            {
+              "type": "text",
+              "text": "로 일정하다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "G("
+            },
+            {
+              "type": "text",
+              "text": "jω",
+              "sourceScript": "rm j omega"
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rm LEFT ( {1} over {1+j omega /omega _{c}} RIGHT ) ^{2}",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ],
+                    [
+                      "mo",
+                      "+"
+                    ],
+                    [
+                      "mi",
+                      "j"
+                    ],
+                    [
+                      "mi",
+                      "ω"
+                    ],
+                    [
+                      "mo",
+                      "/"
+                    ],
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "ω"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "c"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "msup",
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "((1)/(1+jω/ω_c))^(2)"
+            },
+            {
+              "type": "text",
+              "text": "일 때 "
+            },
+            {
+              "type": "text",
+              "text": "ω > > ω",
+              "sourceScript": "rm omega >> omega  _{c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "인 고주파 영역에서 "
+            },
+            {
+              "type": "text",
+              "text": "근사화된 보드 선도 크기의 기울기는 "
+            },
+            {
+              "type": "text",
+              "text": "－40"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dB/decade]"
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "보드(Bode) 선도에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  보드 선도는 입력신호의 각 주파수 ω에 대한 전달함수(transfer function) G(jω)의 크기([dB])와 위상([degree])의 변화를 나타낸 그래프로서 근사적으로 표현 가능하다. \nㄴ.  G(jω) ＝ K이고 K가 음의 상수라면 보드 선도의 크기는 20log10|K|로 표현되고, 위상은 180 °로 일정하다. \nㄷ.  G(jω) ＝ jω라면 보드 선도의 크기는 20log10ω로 표현되고, 위상은 90 °로 일정하다. \nㄹ.  G(jω) ＝ ((1)/(1+jω/ω_c))^(2)일 때 ω > > ωc인 고주파 영역에서 근사화된 보드 선도 크기의 기울기는 －40 [dB/decade]이다.\n①ㄱ, ㄹ\n②ㄴ, ㄷ\n③ㄱ, ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ, ㄹ",
+      "answer": 3,
+      "explanation": "네 설명이 모두 맞다. 음의 상수는 크기가 일정하고 위상이 180°다. jω는 위상이 90°이고, 이차 저역통과는 고주파에서 십 배마다 40 dB씩 줄어든다.",
+      "choiceNotes": [
+        "맞는 설명인 ㄴ과 ㄷ이 빠졌다.",
+        "맞는 설명인 ㄱ과 ㄹ이 빠졌다.",
+        "일차 두 개가 겹쳐 －40 dB가 되는 ㄹ이 빠졌다.",
+        "ㄱ, ㄴ, ㄷ, ㄹ이 모두 들어 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-13",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "비반전 가산기",
+      "prompt": "다음 연산증폭기 회로에서 출력전압 Vout [V]은? (단, 연산증폭기는 이상적인 소자이다)\n연산증폭기의 반전 입력은 저항 R로 접지에 이어지고, 저항 2R로 출력 Vout에 이어진다. 비반전 입력은 저항 R로 V₁에, 저항 R로 V₂에, 저항 R로 접지에 각각 이어진다.",
+      "options": [
+        "V1+V2",
+        "V1+2V2",
+        "2V1+V2",
+        "V1 × V2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 연산증폭기 회로에서 출력전압 "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V_{rm out}"
+            },
+            {
+              "type": "text",
+              "text": "out",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 연산증폭기는 "
+            },
+            {
+              "type": "text",
+              "text": "이상적인 소자이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/c290e62732b7fc8d7f51b776d41757455798afcc8e49ed0da5b4cf886ab3667d.webp",
+              "alt": "연산증폭기의 반전 입력은 저항 R로 접지에 이어지고, 저항 2R로 출력 Vout에 이어진다. 비반전 입력은 저항 R로 V₁에, 저항 R로 V₂에, 저항 R로 접지에 각각 이어진다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "V",
+                "sourceScript": "V _{1} +V _{2}"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "+V"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "V",
+                "sourceScript": "V _{1} +2V _{2}"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "+2V"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2V",
+                "sourceScript": "2V _{1} +V _{2}"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "+V"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "V",
+                "sourceScript": "V _{1} TIMES V _{2}"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " × V"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/c290e62732b7fc8d7f51b776d41757455798afcc8e49ed0da5b4cf886ab3667d.webp",
+          "alt": "연산증폭기의 반전 입력은 저항 R로 접지에 이어지고, 저항 2R로 출력 Vout에 이어진다. 비반전 입력은 저항 R로 V₁에, 저항 R로 V₂에, 저항 R로 접지에 각각 이어진다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 연산증폭기 회로에서 출력전압 Vout [V]은? (단, 연산증폭기는 이상적인 소자이다)\n연산증폭기의 반전 입력은 저항 R로 접지에 이어지고, 저항 2R로 출력 Vout에 이어진다. 비반전 입력은 저항 R로 V₁에, 저항 R로 V₂에, 저항 R로 접지에 각각 이어진다.\n①V1+V2\n②V1+2V2\n③2V1+V2\n④V1 × V2",
+      "answer": 0,
+      "explanation": "비반전 입력의 전압은 같은 저항 세 개가 만나는 마디라 (V₁ ＋ V₂)/3이다. 이득은 1 ＋ 2R/R ＝ 3이므로 출력은 V₁ ＋ V₂다.",
+      "choiceNotes": [
+        "두 입력이 같은 비율로 더해지고 3배가 된다.",
+        "V₂의 저항이 V₁의 절반이어야 나오는 꼴이다.",
+        "V₁의 저항이 V₂의 절반이어야 나오는 꼴이다.",
+        "저항과 연산증폭기만으로는 두 전압의 곱을 만들지 못한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-14",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "TCP와 UDP",
+      "prompt": "TCP(Transmission Control Protocol)와 UDP(User Datagram Protocol)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "UDP는 8바이트 크기의 헤더(header)를 포함한다.",
+        "TCP는 UDP보다 신뢰성 있는 연결형 서비스를 제공한다.",
+        "TCP 세그먼트(segment)의 헤더(header)는 체크섬(checksum) 항목을 포함하지 않는다.",
+        "UDP는 흐름제어와 혼잡제어 기능을 수행하지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TCP(Transmission Control Protocol)"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "UDP(User Datagram "
+            },
+            {
+              "type": "text",
+              "text": "Protocol)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UDP"
+              },
+              {
+                "type": "text",
+                "text": "는 8바이트 크기의 헤더("
+              },
+              {
+                "type": "text",
+                "text": "header)"
+              },
+              {
+                "type": "text",
+                "text": "를 포함한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TCP"
+              },
+              {
+                "type": "text",
+                "text": "는 "
+              },
+              {
+                "type": "text",
+                "text": "UDP"
+              },
+              {
+                "type": "text",
+                "text": "보다 신뢰성 있는 연결형 서비스를 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TCP "
+              },
+              {
+                "type": "text",
+                "text": "세그먼트("
+              },
+              {
+                "type": "text",
+                "text": "segment)"
+              },
+              {
+                "type": "text",
+                "text": "의 헤더("
+              },
+              {
+                "type": "text",
+                "text": "header)"
+              },
+              {
+                "type": "text",
+                "text": "는 체크섬("
+              },
+              {
+                "type": "text",
+                "text": "checksum) "
+              },
+              {
+                "type": "text",
+                "text": "항목을 포함하지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UDP"
+              },
+              {
+                "type": "text",
+                "text": "는 흐름제어와 혼잡제어 기능을 수행하지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TCP(Transmission Control Protocol)와 UDP(User Datagram Protocol)에 대한 설명으로 옳지 않은 것은?\n①UDP는 8바이트 크기의 헤더(header)를 포함한다.\n②TCP는 UDP보다 신뢰성 있는 연결형 서비스를 제공한다.\n③TCP 세그먼트(segment)의 헤더(header)는 체크섬(checksum) 항목을 포함하지 않는다.\n④UDP는 흐름제어와 혼잡제어 기능을 수행하지 않는다.",
+      "answer": 2,
+      "explanation": "TCP 헤더에는 16비트 체크섬이 있어 헤더와 데이터의 오류를 확인한다.",
+      "choiceNotes": [
+        "포트 두 개, 길이, 체크섬이 각각 2바이트다.",
+        "연결을 맺고 확인응답과 재전송으로 신뢰성을 지킨다.",
+        "있는 항목을 포함하지 않는다고 적었다.",
+        "데이터그램을 보내기만 하고 속도를 조절하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-15",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "증폭기의 베이스 전압",
+      "prompt": "다음 증폭기의 교류 등가 회로에서 베이스 전압 Vb [mV]는? (단, 교류 에미터 저항 r′e ＝ 10 [Ω], βac ＝ 100, Vin ＝ 20 [mV], RS ＝ 10 [kΩ], R1 ＝ 20 [kΩ], R2 ＝ 40 [kΩ], RE ＝ 390 [Ω], RC ＝ 10 [kΩ]이다)\n증폭기의 교류 등가 회로. 신호원 Vin이 RS를 지나 베이스에 연결되고, 베이스와 접지 사이에 R₁과 R₂가 병렬로 있다. 베이스 전압은 Vb이다. 이미터는 RE로, 컬렉터는 RC로 접지에 이어진다.",
+      "options": [
+        "0.149",
+        "7.27",
+        "10",
+        "16"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 증폭기의 교류 등가 회로에서 베이스 전압 "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V_{rm b}"
+            },
+            {
+              "type": "text",
+              "text": "b",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mV]"
+            },
+            {
+              "type": "text",
+              "text": "는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 교류 에미터 저항 "
+            },
+            {
+              "type": "text",
+              "text": "r′",
+              "sourceScript": "{r prime} _{rm e}"
+            },
+            {
+              "type": "text",
+              "text": "e",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "β",
+              "sourceScript": "beta_{rm ac}"
+            },
+            {
+              "type": "text",
+              "text": "ac",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "100, "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V_{rm i n}"
+            },
+            {
+              "type": "text",
+              "text": "in",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mV], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{rm S}"
+            },
+            {
+              "type": "text",
+              "text": "S",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_1"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_2"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "40"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{rm E}"
+            },
+            {
+              "type": "text",
+              "text": "E",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "390"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{rm C}"
+            },
+            {
+              "type": "text",
+              "text": "C",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/d6ce19cd3bf1d2cd08e34ceaf17d3494558d51d3da6555848abb4b566992835f.webp",
+              "alt": "증폭기의 교류 등가 회로. 신호원 Vin이 RS를 지나 베이스에 연결되고, 베이스와 접지 사이에 R₁과 R₂가 병렬로 있다. 베이스 전압은 Vb이다. 이미터는 RE로, 컬렉터는 RC로 접지에 이어진다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.149"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7.27"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/d6ce19cd3bf1d2cd08e34ceaf17d3494558d51d3da6555848abb4b566992835f.webp",
+          "alt": "증폭기의 교류 등가 회로. 신호원 Vin이 RS를 지나 베이스에 연결되고, 베이스와 접지 사이에 R₁과 R₂가 병렬로 있다. 베이스 전압은 Vb이다. 이미터는 RE로, 컬렉터는 RC로 접지에 이어진다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 증폭기의 교류 등가 회로에서 베이스 전압 Vb [mV]는? (단, 교류 에미터 저항 r′e ＝ 10 [Ω], βac ＝ 100, Vin ＝ 20 [mV], RS ＝ 10 [kΩ], R1 ＝ 20 [kΩ], R2 ＝ 40 [kΩ], RE ＝ 390 [Ω], RC ＝ 10 [kΩ]이다)\n증폭기의 교류 등가 회로. 신호원 Vin이 RS를 지나 베이스에 연결되고, 베이스와 접지 사이에 R₁과 R₂가 병렬로 있다. 베이스 전압은 Vb이다. 이미터는 RE로, 컬렉터는 RC로 접지에 이어진다.\n①0.149\n②7.27\n③10\n④16",
+      "answer": 2,
+      "explanation": "베이스의 입력저항은 100 × (10 ＋ 390) ＝ 40 kΩ이다. 20, 40, 40 kΩ의 병렬은 10 kΩ이므로 20 × 10 ÷ (10 ＋ 10) ＝ 10 mV다.",
+      "choiceNotes": [
+        "이미터 저항에 β를 곱하지 않고 작은 저항으로 분압한 값에 가깝다.",
+        "병렬 저항을 10 kΩ보다 작게 계산한 값이다.",
+        "전원저항과 입력저항이 같아 전압이 절반으로 나뉜다.",
+        "입력저항이 40 kΩ일 때의 값으로 바이어스 저항을 빠뜨렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-16",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "공통 컬렉터 증폭기",
+      "prompt": "다음 증폭기 회로에서 전류이득은? (단, 교류 에미터 저항 r′e ＝ 0 [Ω], 전압이득 Av≃1, βac ＝ 200, VCC ＝ 10 [V], R1 ＝ 100 [kΩ], R2 ＝ 100 [kΩ], RE ＝ 1 [kΩ]이다)\n트랜지스터 증폭기 회로. 컬렉터는 +VCC에 연결된다. Vin은 커패시터 C₁을 지나 베이스에 들어가고, 베이스는 R₁로 전원에, R₂로 접지에 이어진다. 이미터는 RE로 접지에 이어지고 이미터에서 Vout이 나온다.",
+      "options": [
+        "20",
+        "40",
+        "60",
+        "80"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 증폭기 회로에서 전류이득은? (단, 교류 에미터 저항 "
+            },
+            {
+              "type": "text",
+              "text": "r′",
+              "sourceScript": "{r prime}_{rm e}"
+            },
+            {
+              "type": "text",
+              "text": "e",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "0"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "전압이득 "
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sourceScript": "A _{ v it}  SIMEQ 1"
+            },
+            {
+              "type": "text",
+              "text": "v",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "≃1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "β",
+              "sourceScript": "beta_{rm ac}"
+            },
+            {
+              "type": "text",
+              "text": "ac",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "200, "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V_{rm CC}"
+            },
+            {
+              "type": "text",
+              "text": "CC",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_1"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_2"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "], "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{rm E}"
+            },
+            {
+              "type": "text",
+              "text": "E",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/62c1f2b0621a7832f203a5f181d6da35316cf6c57d29ca8d1ee7c12fbb5d331e.webp",
+              "alt": "트랜지스터 증폭기 회로. 컬렉터는 +VCC에 연결된다. Vin은 커패시터 C₁을 지나 베이스에 들어가고, 베이스는 R₁로 전원에, R₂로 접지에 이어진다. 이미터는 RE로 접지에 이어지고 이미터에서 Vout이 나온다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "60"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "80"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/62c1f2b0621a7832f203a5f181d6da35316cf6c57d29ca8d1ee7c12fbb5d331e.webp",
+          "alt": "트랜지스터 증폭기 회로. 컬렉터는 +VCC에 연결된다. Vin은 커패시터 C₁을 지나 베이스에 들어가고, 베이스는 R₁로 전원에, R₂로 접지에 이어진다. 이미터는 RE로 접지에 이어지고 이미터에서 Vout이 나온다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 증폭기 회로에서 전류이득은? (단, 교류 에미터 저항 r′e ＝ 0 [Ω], 전압이득 Av≃1, βac ＝ 200, VCC ＝ 10 [V], R1 ＝ 100 [kΩ], R2 ＝ 100 [kΩ], RE ＝ 1 [kΩ]이다)\n트랜지스터 증폭기 회로. 컬렉터는 +VCC에 연결된다. Vin은 커패시터 C₁을 지나 베이스에 들어가고, 베이스는 R₁로 전원에, R₂로 접지에 이어진다. 이미터는 RE로 접지에 이어지고 이미터에서 Vout이 나온다.\n①20\n②40\n③60\n④80",
+      "answer": 1,
+      "explanation": "베이스의 입력저항은 200 × 1 ＝ 200 kΩ이고 100 kΩ 두 개와 병렬이면 40 kΩ이다. 전압이득이 1이면 전류이득은 입력저항 ÷ 이미터 저항 ＝ 40이다.",
+      "choiceNotes": [
+        "입력저항이 20 kΩ일 때의 값이다.",
+        "40 kΩ을 1 kΩ으로 나눈 값이다.",
+        "입력저항이 60 kΩ일 때의 값이다.",
+        "입력저항이 80 kΩ일 때의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-17",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "오실로스코프와 각 주파수",
+      "prompt": "시간축의 한 칸을 5 [μs]로 설정한 오실로스코프로 측정된 정현파(sinusoidal wave) 전압 신호가 오실로스코프 시간축의 네 칸에 걸쳐 반 주기를 형성하였다. 측정된 정현파 전압 신호의 각 주파수(angular frequency) [rad/s]는?",
+      "options": [
+        "5 × 104",
+        "1 × 105",
+        "5π × 104",
+        "π × 105"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "시간축의 한 칸을 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "s]"
+            },
+            {
+              "type": "text",
+              "text": "로 설정한 오실로스코프로 측정된 "
+            },
+            {
+              "type": "text",
+              "text": "정현파("
+            },
+            {
+              "type": "text",
+              "text": "sinusoidal wave) "
+            },
+            {
+              "type": "text",
+              "text": "전압 신호가 오실로스코프 시간축의 "
+            },
+            {
+              "type": "text",
+              "text": "네 칸에 걸쳐 반 주기를 형성하였다. 측정된 정현파 전압 신호의 "
+            },
+            {
+              "type": "text",
+              "text": "각 주파수("
+            },
+            {
+              "type": "text",
+              "text": "angular frequency)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rad/s]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5 × 10",
+                "sourceScript": "5 times 10^4"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1 × 10",
+                "sourceScript": "1times10^5"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5π × 10",
+                "sourceScript": "5pi times 10^4"
+              },
+              {
+                "type": "text",
+                "text": "4",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "π × 10",
+                "sourceScript": "pi times 10^5"
+              },
+              {
+                "type": "text",
+                "text": "5",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "시간축의 한 칸을 5 [μs]로 설정한 오실로스코프로 측정된 정현파(sinusoidal wave) 전압 신호가 오실로스코프 시간축의 네 칸에 걸쳐 반 주기를 형성하였다. 측정된 정현파 전압 신호의 각 주파수(angular frequency) [rad/s]는?\n①5 × 104\n②1 × 105\n③5π × 104\n④π × 105",
+      "answer": 2,
+      "explanation": "반 주기가 4 × 5 ＝ 20 μs이므로 주기는 40 μs다. 각 주파수는 2π ÷ (40 × 10⁻⁶) ＝ 5π × 10⁴ rad/s다.",
+      "choiceNotes": [
+        "π를 곱하지 않은 값이다.",
+        "π가 없고 주기도 맞지 않는 값이다.",
+        "2π를 주기 40 μs로 나눈 값이다.",
+        "반 주기 20 μs를 한 주기로 본 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-18",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "버터워스 필터",
+      "prompt": "다음 회로의 임계주파수 fc [Hz]와 근사 버터워스(Butterworth) 특성을 갖기 위한 R4 [kΩ]는? (단, R1 ＝ R2, C1 ＝ C2, R3 ＝ 1 [kΩ]이다)\n능동 필터 회로. Vin이 R₁과 R₂를 차례로 지나 연산증폭기의 비반전 입력에 들어간다. R₁과 R₂ 사이는 C₁로 출력에, 비반전 입력은 C₂로 접지에 이어진다. 반전 입력은 R₄로 출력 Vout에, R₃으로 접지에 이어진다.\nfc    R4",
+      "options": [
+        "1/(2π√(R_1R_2C_1C_2))  0.586",
+        "1/(2π√(R_1R_2C_1C_2))  1.414",
+        "1/(2πR1R2C1C2)  0.586",
+        "1/(2πR1R2C1C2)  1.414"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 회로의 임계주파수 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f_{ c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "와 근사 버터워스("
+            },
+            {
+              "type": "text",
+              "text": "Butterworth) "
+            },
+            {
+              "type": "text",
+              "text": "특성을 갖기 위한 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_4"
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R _{1}"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{2}"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "C",
+              "sourceScript": "C_{1}"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "C",
+              "sourceScript": "C_{2}"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_3"
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/c07b0ba9d64d06478a3a0ffc3abb18a563ae169c01fdd7d645c7543caa853ab7.webp",
+              "alt": "능동 필터 회로. Vin이 R₁과 R₂를 차례로 지나 연산증폭기의 비반전 입력에 들어간다. R₁과 R₂ 사이는 C₁로 출력에, 비반전 입력은 C₂로 접지에 이어진다. 반전 입력은 R₄로 출력 Vout에, R₃으로 접지에 이어진다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f_c"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_4"
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "1/(2 pi  sqrt {R _{1} R _{2} C _{1} C _{2}} )",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "1"
+                  ],
+                  [
+                    "mo",
+                    "/"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "C"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "C"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "1/(2π√(R_1R_2C_1C_2))"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.586",
+                "sourceScript": "0.586"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "1/(2 pi  sqrt {R _{1} R _{2} C _{1} C _{2}} )",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "1"
+                  ],
+                  [
+                    "mo",
+                    "/"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "C"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "C"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "1/(2π√(R_1R_2C_1C_2))"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.414",
+                "sourceScript": "1.414"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1/(2πR",
+                "sourceScript": "1/(2 pi R _{1} R _{2} C _{1} C _{2} )"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "R"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.586",
+                "sourceScript": "0.586"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1/(2πR",
+                "sourceScript": "1/(2 pi R _{1} R _{2} C _{1} C _{2} )"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "R"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.414",
+                "sourceScript": "1.414"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/c07b0ba9d64d06478a3a0ffc3abb18a563ae169c01fdd7d645c7543caa853ab7.webp",
+          "alt": "능동 필터 회로. Vin이 R₁과 R₂를 차례로 지나 연산증폭기의 비반전 입력에 들어간다. R₁과 R₂ 사이는 C₁로 출력에, 비반전 입력은 C₂로 접지에 이어진다. 반전 입력은 R₄로 출력 Vout에, R₃으로 접지에 이어진다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 회로의 임계주파수 fc [Hz]와 근사 버터워스(Butterworth) 특성을 갖기 위한 R4 [kΩ]는? (단, R1 ＝ R2, C1 ＝ C2, R3 ＝ 1 [kΩ]이다)\n능동 필터 회로. Vin이 R₁과 R₂를 차례로 지나 연산증폭기의 비반전 입력에 들어간다. R₁과 R₂ 사이는 C₁로 출력에, 비반전 입력은 C₂로 접지에 이어진다. 반전 입력은 R₄로 출력 Vout에, R₃으로 접지에 이어진다.\nfc    R4\n①1/(2π√(R_1R_2C_1C_2))  0.586\n②1/(2π√(R_1R_2C_1C_2))  1.414\n③1/(2πR1R2C1C2)  0.586\n④1/(2πR1R2C1C2)  1.414",
+      "answer": 0,
+      "explanation": "2차 저역통과 필터의 임계주파수는 1/(2π√(R₁R₂C₁C₂))다. 버터워스 특성에는 이득 1.586이 필요하므로 R₄/R₃ ＝ 0.586이고 R₄는 0.586 kΩ이다.",
+      "choiceNotes": [
+        "임계주파수의 식과 저항의 비가 모두 맞는다.",
+        "1.414는 감쇠계수로 저항의 비가 아니다.",
+        "제곱근이 빠져 주파수의 단위가 되지 않는다.",
+        "제곱근이 빠졌고 저항값도 감쇠계수로 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-19",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "리미터 회로",
+      "prompt": "다음은 양(＋)의 리미터(limiter)와 음(－)의 리미터를 혼합한 회로이다. 입력신호(Vin)를 인가했을 때, 출력신호(Vout)에 표시된 A [V]와 B [V]의 값은? (단, 다이오드의 순방향 전압 강하는 0.7 [V]이고 저항 성분은 무시한다)\n입력 Vin에 1 [kΩ]이 직렬로 연결되고 출력 단자 사이에 두 가지가 병렬로 있다. 첫째는 아래로 향하는 다이오드 D₁과 위쪽이 양극인 6 [V] 전지, 둘째는 위로 향하는 다이오드 D₂와 아래쪽이 양극인 6 [V] 전지이다. 입력 파형은 최댓값 +12 [V], 최솟값 －12 [V]인 정현파이고, 출력 파형은 위쪽이 A, 아래쪽이 B에서 평평하게 잘려 있다.\nA    B",
+      "options": [
+        "5.3  －5.3",
+        "5.7  －5.7",
+        "6.7  －6.7",
+        "7.3  －7.3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 양("
+            },
+            {
+              "type": "text",
+              "text": "＋)"
+            },
+            {
+              "type": "text",
+              "text": "의 리미터("
+            },
+            {
+              "type": "text",
+              "text": "limiter)"
+            },
+            {
+              "type": "text",
+              "text": "와 음("
+            },
+            {
+              "type": "text",
+              "text": "－)"
+            },
+            {
+              "type": "text",
+              "text": "의 리미터를 혼합한 "
+            },
+            {
+              "type": "text",
+              "text": "회로이다. 입력신호("
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V_{rm i n}"
+            },
+            {
+              "type": "text",
+              "text": "in",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")를 인가했을 때, 출력신호("
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V_{rm out}"
+            },
+            {
+              "type": "text",
+              "text": "out",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")에 표시된 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "의 값은? (단, 다이오드의 순방향 전압 강하는 "
+            },
+            {
+              "type": "text",
+              "text": "0.7"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이고 저항 성분은 무시한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/electronics/4783bfc0a8ea3f42f4a8f99abcdab0c573bf9aefb18fb115ee8ffb69f1a82ecd.webp",
+              "alt": "입력 Vin에 1 [kΩ]이 직렬로 연결되고 출력 단자 사이에 두 가지가 병렬로 있다. 첫째는 아래로 향하는 다이오드 D₁과 위쪽이 양극인 6 [V] 전지, 둘째는 위로 향하는 다이오드 D₂와 아래쪽이 양극인 6 [V] 전지이다. 입력 파형은 최댓값 +12 [V], 최솟값 －12 [V]인 정현파이고, 출력 파형은 위쪽이 A, 아래쪽이 B에서 평평하게 잘려 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "A",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5.3"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－5.3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5.7"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－5.7"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6.7"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－6.7"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7.3"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－7.3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/electronics/4783bfc0a8ea3f42f4a8f99abcdab0c573bf9aefb18fb115ee8ffb69f1a82ecd.webp",
+          "alt": "입력 Vin에 1 [kΩ]이 직렬로 연결되고 출력 단자 사이에 두 가지가 병렬로 있다. 첫째는 아래로 향하는 다이오드 D₁과 위쪽이 양극인 6 [V] 전지, 둘째는 위로 향하는 다이오드 D₂와 아래쪽이 양극인 6 [V] 전지이다. 입력 파형은 최댓값 +12 [V], 최솟값 －12 [V]인 정현파이고, 출력 파형은 위쪽이 A, 아래쪽이 B에서 평평하게 잘려 있다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음은 양(＋)의 리미터(limiter)와 음(－)의 리미터를 혼합한 회로이다. 입력신호(Vin)를 인가했을 때, 출력신호(Vout)에 표시된 A [V]와 B [V]의 값은? (단, 다이오드의 순방향 전압 강하는 0.7 [V]이고 저항 성분은 무시한다)\n입력 Vin에 1 [kΩ]이 직렬로 연결되고 출력 단자 사이에 두 가지가 병렬로 있다. 첫째는 아래로 향하는 다이오드 D₁과 위쪽이 양극인 6 [V] 전지, 둘째는 위로 향하는 다이오드 D₂와 아래쪽이 양극인 6 [V] 전지이다. 입력 파형은 최댓값 +12 [V], 최솟값 －12 [V]인 정현파이고, 출력 파형은 위쪽이 A, 아래쪽이 B에서 평평하게 잘려 있다.\nA    B\n①5.3  －5.3\n②5.7  －5.7\n③6.7  －6.7\n④7.3  －7.3",
+      "answer": 2,
+      "explanation": "양의 반주기에는 D₁이 6 ＋ 0.7 ＝ 6.7 V에서 켜지고, 음의 반주기에는 D₂가 －6.7 V에서 켜진다. 출력은 그 사이로 제한된다.",
+      "choiceNotes": [
+        "전지의 전압에서 다이오드의 전압을 뺀 값이다.",
+        "전지의 전압보다 작은 값이라 다이오드가 아직 켜지지 않는다.",
+        "전지의 전압에 다이오드의 순방향 전압을 더한 값이다.",
+        "다이오드의 전압을 두 번 가까이 더한 값이라 회로와 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-electronics-20",
+      "subjectId": "electronics",
+      "kind": "official",
+      "unit": "전압 조정기",
+      "prompt": "전압 조정기(voltage regulator)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "전압 조정기는 입력전압이나 부하가 변동할 때 출력전압을 거의 일정하게 유지시킨다.",
+        "선형 전압 조정기의 두 가지 기본형은 직렬형과 병렬형이다.",
+        "폴드－백 전류 제한(fold-back current limiting)은 전류가 많이 흐르는 전압 조정기에서 주로 사용되는 방법이다.",
+        "부하전압 변동률은 입력전압의 변화량에 대한 출력전압 변화량의 백분율로 정의한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전압 조정기("
+            },
+            {
+              "type": "text",
+              "text": "voltage regulator)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전압 조정기는 입력전압이나 부하가 변동할 때 출력전압을 "
+              },
+              {
+                "type": "text",
+                "text": "거의 일정하게 유지시킨다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선형 전압 조정기의 두 가지 기본형은 직렬형과 병렬형이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "폴드"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "백 전류 제한("
+              },
+              {
+                "type": "text",
+                "text": "fold-back current limiting)"
+              },
+              {
+                "type": "text",
+                "text": "은 전류가 "
+              },
+              {
+                "type": "text",
+                "text": "많이 흐르는 전압 조정기에서 주로 사용되는 방법이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부하전압 변동률은 입력전압의 변화량에 대한 출력전압 변화량의 "
+              },
+              {
+                "type": "text",
+                "text": "백분율로 정의한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전압 조정기(voltage regulator)에 대한 설명으로 옳지 않은 것은?\n①전압 조정기는 입력전압이나 부하가 변동할 때 출력전압을 거의 일정하게 유지시킨다.\n②선형 전압 조정기의 두 가지 기본형은 직렬형과 병렬형이다.\n③폴드－백 전류 제한(fold-back current limiting)은 전류가 많이 흐르는 전압 조정기에서 주로 사용되는 방법이다.\n④부하전압 변동률은 입력전압의 변화량에 대한 출력전압 변화량의 백분율로 정의한다.",
+      "answer": 3,
+      "explanation": "부하전압 변동률은 부하전류가 바뀔 때 출력전압이 얼마나 변하는지를 나타낸다. 입력전압의 변화에 대한 비율은 입력전압 변동률이다.",
+      "choiceNotes": [
+        "출력전압을 일정하게 지키는 것이 조정기의 역할이다.",
+        "제어 소자를 부하와 직렬 또는 병렬로 놓는다.",
+        "과부하 때 전류를 줄여 소자의 발열을 막는다.",
+        "입력전압 변동률의 정의를 부하전압 변동률에 붙였다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d.hwp",
+        "sha256": "c35b5d872469f02923d94a19cf863f7ea17fb6c013a5a4216308565e1510aa5d",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}
