@@ -3683,3 +3683,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 화학공학일반](mobile/content/reviews/nine-local-2021-chemicalengineering.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,479개 수록.
 
 [지방직 화학](mobile/content/reviews/nine-local-2021-chemistry.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,499개 수록.
+
+[지방직 컴퓨터일반](mobile/content/reviews/nine-local-2021-computer.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,519개 수록.
