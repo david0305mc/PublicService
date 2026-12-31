@@ -2026,3 +2026,9 @@
 - [2021-06-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963)와 [2021-06-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2021-chemicalengineering.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
 - 앱 mobile-91b470ad3a8ea46cc67a, 기존 17,252문항 원장 유지, 총 17,272문항. 9급 누적 12,373개. Python 155개, Node 5개, Flutter 1055개(360 폭 포함), 이미지 4,529개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,681개 번호에 무효 문항 포함. 다음은 2021 지방직 화학 A책형 1번.
+
+### 2021년 지방직 화학 A책형
+
+- [2021-06-05 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963)와 [2021-06-14 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2021-chemistry.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 4개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-c2511c136c75329ae8eb, 기존 17,272문항 원장 유지, 총 17,292문항. 9급 누적 12,393개. Python 155개, Node 5개, Flutter 1056개(360 폭 포함), 이미지 4,533개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,661개 번호에 무효 문항 포함. 다음은 2021 지방직 컴퓨터일반 A책형 1번.
