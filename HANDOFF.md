@@ -1095,3 +1095,9 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2023-chemistry.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 4개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 순서도·단위 세포·구조식 4개, 표 2개를 인쇄면과 대조. 1·4·6·7·8·14·15·16번 검산. 18번 ②의 인쇄 분수는 한 줄 분수로 옮김
 - 앱 mobile-929784af6598a34c8f6e, 기존 14,180문항 원장 유지, 총 14,200문항. 9급 누적 9,301개. Python 137개, Node 5개, Flutter 787개(360 폭 포함), 이미지 4,100개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,259개 번호에 무효 문항 포함. 다음은 2023 지방직 화학공학일반 B책형 1번, 이어 환경공학개론.
+
+### 2023년 지방직 화학공학일반 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2023-chemicalengineering.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 17번 흐름도 확인. 1·5·9·11~17번 검산. 14번 농도비의 인쇄 분수는 한 줄 분수로 옮김
+- 앱 mobile-f30c9e03ba7c1c866a8d, 기존 14,200문항 원장 유지, 총 14,220문항. 9급 누적 9,321개. Python 137개, Node 5개, Flutter 788개(360 폭 포함), 이미지 4,101개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,239개 번호에 무효 문항 포함. 다음은 2023 지방직 환경공학개론 B책형 1번, 이어 회계학.
