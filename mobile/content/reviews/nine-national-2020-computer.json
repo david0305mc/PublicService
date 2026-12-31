@@ -1,0 +1,478 @@
+{
+  "year": 2020,
+  "examType": "national",
+  "examId": "national-9-2020",
+  "examDate": "2020-07-11",
+  "answerPublished": "2020-07-20",
+  "booklet": "가",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782",
+  "format": "hwp",
+  "sourceFile": "data/originals/archives/f73728a3f480b5ea1738bb271dd57cd255163d6ff097c20efa01272d41675c66/9a5a63d9003622c02b4c44df15a1cfb58dccb160ba8442f1ce23b1d5bd8a92d0.hwp",
+  "sourceSha256": "9a5a63d9003622c02b4c44df15a1cfb58dccb160ba8442f1ce23b1d5bd8a92d0",
+  "stagingFile": "data/staging/9a5a63d9003622c02b4c44df15a1cfb58dccb160ba8442f1ce23b1d5bd8a92d0/questions.json",
+  "stagingSha256": "7a9948b9c312b07ad7600476c1c64dd2d86c887bb9dce57f559371c13b2b6aca",
+  "subjectName": "컴퓨터일반",
+  "subjectId": "computer",
+  "catalogUrl": "https://www.data.go.kr/data/15168062/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "answerFile": "public/exams/national-2020-answers.pdf",
+  "answerSha256": "2714eb5588be49bff4f015c77eaf0902bb5eae8f3bae1e086e53b92764f7468e",
+  "answerPage": 3,
+  "answers": [
+    1,
+    3,
+    3,
+    2,
+    3,
+    4,
+    4,
+    1,
+    3,
+    4,
+    2,
+    4,
+    2,
+    4,
+    2,
+    1,
+    4,
+    1,
+    3,
+    2
+  ],
+  "checkedAt": "2026-12-31",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "layout": {
+    "figures": [],
+    "native": 3,
+    "replacements": [
+      {
+        "number": 14,
+        "target": 0,
+        "paragraph": 1,
+        "source": "#include <stdio.h>\nint main(void)\n{\n    int array[] = {100, 200, 300, 400, 500};\n    int *ptr;\n    ptr = array;\n    printf(\"%d\\n\", *(ptr+3) + 100);\n}",
+        "text": "#include <stdio.h>\nint main(void)\n{\n    int array[] = {100, 200, 300, 400, 500};\n    int *ptr;\n    ptr = array;\n    printf(\"%d\\n\", *(ptr+3) + 100);\n}"
+      },
+      {
+        "number": 15,
+        "target": 0,
+        "paragraph": 0,
+        "source": "다음 프로그램은 연결 리스트를 만들기 위한 코드의 일부분이다.\nstruct node {\n    int number;\n    struct node *link;\n};\nstruct node first;\nstruct node second;\nstruct node tmp;\n아래 그림과 같이 두 개의 노드 first, second가 연결되었다고 가정하고, 위의 코드를 참조하여 노드 tmp를 노드 first와 노드 second 사이에 삽입하고자 할 때, 프로그램 코드로 옳은 것은?",
+        "text": "다음 프로그램은 연결 리스트를 만들기 위한 코드의 일부분이다.\nstruct node {\n    int number;\n    struct node *link;\n};\nstruct node first;\nstruct node second;\nstruct node tmp;\n아래 그림과 같이 두 개의 노드 first, second가 연결되었다고 가정하고, 위의 코드를 참조하여 노드 tmp를 노드 first와 노드 second 사이에 삽입하고자 할 때, 프로그램 코드로 옳은 것은?"
+      },
+      {
+        "number": 16,
+        "target": 0,
+        "paragraph": 1,
+        "source": "#include <stdio.h>\nint main()\n{\n    int a, b;\n    a = b = 1;\n\n    if (a = 2)\n        b = a + 1;\n    else if (a == 1)\n        b = b + 1;\n    else\n        b = 10;\n\n    printf(“%d, %d\\n”, a, b);\n}",
+        "text": "#include <stdio.h>\nint main()\n{\n    int a, b;\n    a = b = 1;\n\n    if (a = 2)\n        b = a + 1;\n    else if (a == 1)\n        b = b + 1;\n    else\n        b = 10;\n\n    printf(“%d, %d\\n”, a, b);\n}"
+      },
+      {
+        "number": 15,
+        "target": 1,
+        "paragraph": 0,
+        "source": "tmp.link = &first;\nfirst.link = &tmp;",
+        "text": "tmp.link = &first;\nfirst.link = &tmp;"
+      },
+      {
+        "number": 15,
+        "target": 2,
+        "paragraph": 0,
+        "source": "tmp.link = first.link;\nfirst.link = &tmp;",
+        "text": "tmp.link = first.link;\nfirst.link = &tmp;"
+      },
+      {
+        "number": 15,
+        "target": 3,
+        "paragraph": 0,
+        "source": "tmp.link = &second;\nfirst.link = second.link;",
+        "text": "tmp.link = &second;\nfirst.link = second.link;"
+      },
+      {
+        "number": 15,
+        "target": 4,
+        "paragraph": 0,
+        "source": "tmp.link = NULL;\nsecond.link = &tmp;",
+        "text": "tmp.link = NULL;\nsecond.link = &tmp;"
+      },
+      {
+        "number": 20,
+        "target": 1,
+        "paragraph": 0,
+        "source": "SELECT deptno, position, AVG(salary)\nFROM PROFESSOR\nGROUP BY deptno;",
+        "text": "SELECT deptno, position, AVG(salary)\nFROM PROFESSOR\nGROUP BY deptno;"
+      },
+      {
+        "number": 20,
+        "target": 2,
+        "paragraph": 0,
+        "source": "(SELECT studno, name\nFROM STUDENT\nWHERE deptno = 101)\nUNION\n(SELECT profno, name\nFROM PROFESSOR\nWHERE deptno = 101);",
+        "text": "(SELECT studno, name\nFROM STUDENT\nWHERE deptno = 101)\nUNION\n(SELECT profno, name\nFROM PROFESSOR\nWHERE deptno = 101);"
+      },
+      {
+        "number": 20,
+        "target": 3,
+        "paragraph": 0,
+        "source": "SELECT grade, COUNT(*), AVG(height)\nFROM STUDENT\nWHERE COUNT(*) > 2\nGROUP BY grade;",
+        "text": "SELECT grade, COUNT(*), AVG(height)\nFROM STUDENT\nWHERE COUNT(*) > 2\nGROUP BY grade;"
+      },
+      {
+        "number": 20,
+        "target": 4,
+        "paragraph": 0,
+        "source": "SELECT name, grade, height\nFROM STUDENT\nWHERE height > (SELECT height, grade\nFROM STUDENT\nWHERE name = ‘홍길동’);",
+        "text": "SELECT name, grade, height\nFROM STUDENT\nWHERE height > (SELECT height, grade\nFROM STUDENT\nWHERE name = ‘홍길동’);"
+      }
+    ],
+    "tables": [
+      {
+        "number": 20,
+        "paragraph": 1,
+        "parts": [
+          "STUDENT",
+          {
+            "caption": "STUDENT",
+            "rows": [
+              [
+                "칼럼 이름",
+                "데이터 타입",
+                "키 타입",
+                "설명"
+              ],
+              [
+                "studno",
+                "숫자",
+                "기본키",
+                "학번"
+              ],
+              [
+                "name",
+                "문자열",
+                "",
+                "이름"
+              ],
+              [
+                "grade",
+                "숫자",
+                "",
+                "학년"
+              ],
+              [
+                "height",
+                "숫자",
+                "",
+                "키"
+              ],
+              [
+                "deptno",
+                "숫자",
+                "",
+                "학과 번호"
+              ]
+            ]
+          },
+          "PROFESSOR",
+          {
+            "caption": "PROFESSOR",
+            "rows": [
+              [
+                "칼럼 이름",
+                "데이터 타입",
+                "키 타입",
+                "설명"
+              ],
+              [
+                "profno",
+                "숫자",
+                "기본키",
+                "번호"
+              ],
+              [
+                "name",
+                "문자열",
+                "",
+                "이름"
+              ],
+              [
+                "position",
+                "문자열",
+                "",
+                "직급"
+              ],
+              [
+                "salary",
+                "숫자",
+                "",
+                "급여"
+              ],
+              [
+                "deptno",
+                "숫자",
+                "",
+                "학과 번호"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "drawings": {
+      "pdfFile": "data/originals/archives/01910224f77e9faa39af24534d3b22a605314f89c1a00e1321883c69e81249a3/32922f345d333371700a4988a9ae3c0bc0eae3cf1c77fcda7909d07cbd4e6156.pdf",
+      "pdfSha256": "32922f345d333371700a4988a9ae3c0bc0eae3cf1c77fcda7909d07cbd4e6156",
+      "scale": 3,
+      "regions": [
+        {
+          "number": 15,
+          "target": "prompt",
+          "page": 2,
+          "pixels": [
+            989,
+            1789,
+            1743,
+            1968
+          ],
+          "pixelSha256": "77fb88db55408507c08977226399560c35aa5c5fa1968ffc767a077f179acbdf",
+          "alt": "두 노드의 연결 그림. 두 칸으로 된 first 노드의 오른쪽 칸에서 나온 화살표가 두 칸으로 된 second 노드를 가리키고, second 노드의 오른쪽 칸은 NULL이다.",
+          "replaces": true
+        },
+        {
+          "number": 17,
+          "target": "prompt",
+          "page": 3,
+          "pixels": [
+            304,
+            1368,
+            698,
+            1692
+          ],
+          "pixelSha256": "cff9f0b5e536a4930acf14ab75ee0684455559957cf22be21fb6957612d5b393",
+          "alt": "이진 트리 그림. 루트 A의 왼쪽 자식은 B, 오른쪽 자식은 C이다. B의 왼쪽 자식은 D, 오른쪽 자식은 E이고 E의 왼쪽 자식은 G이다. C는 오른쪽 자식 F만 있다."
+        }
+      ]
+    }
+  },
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "펄스부호변조",
+      "summary": "PCM은 아날로그 신호를 표본화하고, 값을 정해진 단계로 양자화한 뒤 2진 부호로 바꾸는 부호화를 거친다. 분절화는 이 과정에 들지 않는다.",
+      "choiceNotes": [
+        "데이터를 작은 단위로 나누는 분절화는 PCM의 단계가 아니다.",
+        "일정한 시간 간격으로 아날로그 신호의 값을 뽑는 단계이다.",
+        "양자화한 값을 0과 1의 부호로 나타내는 단계이다.",
+        "표본의 크기를 정해진 대푯값으로 바꾸는 단계이다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "DBMS의 장점",
+      "summary": "DBMS는 데이터의 중복을 줄여 같은 데이터의 값이 서로 달라지는 일을 막는다. 중복을 허용해 일관성을 유지한다는 ③이 틀리다.",
+      "choiceNotes": [
+        "데이터의 구조가 바뀌어도 응용프로그램이 받는 영향을 줄인다.",
+        "병행제어를 통해 여러 사용자가 함께 데이터를 사용할 수 있다.",
+        "중복이 많으면 갱신할 때 값이 어긋나 일관성을 해칠 수 있다.",
+        "제약조건과 접근권한으로 올바른 값과 보안을 유지한다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "CPU 레지스터",
+      "summary": "MAR은 읽거나 쓸 기억장치의 주소를 담는다. 가장 최근에 인출한 명령어를 담는 것은 명령 레지스터(IR)이므로 ③이 틀리다.",
+      "choiceNotes": [
+        "누산기는 연산에 쓰는 값과 중간결과를 잠시 저장한다.",
+        "프로그램 카운터는 다음에 가져올 명령어의 위치를 가리킨다.",
+        "명령어가 아니라 접근할 기억장치의 주소를 보관한다.",
+        "MBR은 기억장치와 CPU 사이를 오가는 데이터를 잠시 담는다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "프로토타이핑 모델",
+      "summary": "원형 모델은 요구사항을 분석해 시제품을 설계하고 개발한 뒤 고객에게 평가받는다. 평가 의견으로 시제품을 다듬고 나서 완제품을 만든다.",
+      "choiceNotes": [
+        "아직 개발하지 않은 시제품을 고객이 평가할 수 없다.",
+        "설계, 개발, 평가, 정제의 순서가 맞는다.",
+        "시제품을 설계하고 개발하기 전에 고객의 평가가 먼저 나온다.",
+        "시제품의 설계보다 개발이 먼저 나와 순서가 바뀌었다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "네트워크 토폴로지",
+      "summary": "트리형은 상위 허브를 거쳐 여러 장치가 연결된다. 허브에 문제가 생기면 그 아래의 장치들이 통신하지 못하므로 전체에 영향이 없다는 ③이 틀리다.",
+      "choiceNotes": [
+        "하나의 공통 회선에 장치를 붙이므로 설치가 간단하고 케이블이 적게 든다.",
+        "이웃한 두 연결 사이에 장치를 넣거나 빼는 방식으로 구성을 바꿀 수 있다고 본 설명이다.",
+        "허브의 고장은 그 허브에 연결된 하위 장치들의 통신을 끊는다.",
+        "장치마다 중앙에 따로 연결되어 고장 난 장치를 찾기 쉽다."
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "RAID",
+      "summary": "RAID 5는 디스크마다 하나의 패리티 정보를 블록 단위로 분산해 저장한다. 이중 분산 패리티를 쓰는 것은 RAID 6이므로 ④가 틀리다.",
+      "choiceNotes": [
+        "RAID 1은 같은 데이터를 다른 디스크에 그대로 복제하는 미러링이다.",
+        "RAID 2는 비트 단위로 나누어 저장하고 해밍코드로 오류를 고친다.",
+        "RAID 4는 블록 단위로 저장하고 패리티를 한 디스크에 모아 둔다.",
+        "패리티를 이중으로 분산하는 방식은 RAID 6이다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "다중 스레드",
+      "summary": "같은 프로세스의 스레드는 메모리와 자원을 공유한다. 한 스레드가 잘못된 메모리 접근 등을 일으키면 프로세스 전체가 종료될 수 있으므로 ④가 틀리다.",
+      "choiceNotes": [
+        "긴 작업을 하는 동안에도 다른 스레드가 사용자 입력에 응답할 수 있다.",
+        "코드와 데이터, 열린 파일 등을 프로세스 안에서 함께 쓴다.",
+        "주소공간을 공유하므로 프로세스 사이보다 생성과 교환의 부담이 작다.",
+        "자원을 함께 쓰기 때문에 한 스레드의 문제가 다른 스레드로 번질 수 있다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "OSI 모델",
+      "summary": "송신 측과 수신 측 사이의 연결 설정, 오류 복구와 흐름 제어는 전송 계층의 역할이다. 네트워크 계층은 주소 지정과 경로 선택을 맡으므로 ①이 틀리다.",
+      "choiceNotes": [
+        "종단 간의 신뢰성 있는 전송을 맡는 전송 계층의 설명이다.",
+        "네트워크 계층의 데이터를 프레임으로 만들어 물리 계층에 넘긴다.",
+        "응용 프로세스 사이의 대화를 시작하고 유지하고 끝낸다.",
+        "문자 부호의 변환, 암호화, 압축 등을 맡는다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "캐시 교체 알고리즘",
+      "summary": "LFU는 블록의 참조 횟수를 세어 가장 적게 참조된 블록을 교체한다. 가장 많이 참조된 블록이라고 한 ③이 틀리다.",
+      "choiceNotes": [
+        "최근 사용시점을 보고 가장 오래 쓰이지 않은 블록을 내보낸다.",
+        "캐시에 들어온 순서대로 먼저 들어온 블록을 내보낸다.",
+        "많이 참조된 블록은 남겨 두고 적게 참조된 블록을 교체한다.",
+        "사용기록을 따지지 않고 교체할 블록을 무작위로 고른다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "진법 변환",
+      "summary": "8진수의 각 자리를 3비트로 바꾸면 001 010 011.011 010 001이다. 소수점을 기준으로 4비트씩 묶으면 0101 0011.0110 1000 1000이므로 16진수로 53.688이다.",
+      "choiceNotes": [
+        "소수 부분 0110 1000 1000을 35로 잘못 바꾼 값이다.",
+        "소수 부분 321을 진법에 맞게 바꾸지 않고 그대로 옮긴 값이다.",
+        "마지막 비트 1을 0으로 채워 1000으로 묶지 않고 1로 본 값이다.",
+        "소수 부분의 마지막 묶음 뒤에 0을 채워 바르게 바꾼 값이다."
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "암호화 기술",
+      "summary": "공개키 암호는 큰 수의 거듭제곱 같은 복잡한 연산을 사용해 비밀키 암호보다 처리속도가 느리다.",
+      "choiceNotes": [
+        "공개키 암호는 암호화와 복호화에 서로 다른 공개키와 개인키를 쓴다.",
+        "비밀키 암호보다 계산이 복잡해 많은 데이터의 암호화에 느리다.",
+        "DES는 대표적인 비밀키 암호이며 공개키 암호의 예로는 RSA가 있다.",
+        "비밀키 암호는 같은 키를 사용하는 대칭 암호화이다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "문맥교환",
+      "summary": "실행하던 프로세스의 레지스터 값과 상태를 저장하고 다음 프로세스의 저장된 상태를 불러오는 작업을 문맥교환이라 한다.",
+      "choiceNotes": [
+        "세마포어는 공유자원에 접근하는 프로세스를 동기화하는 변수이다.",
+        "모니터는 공유자원과 이를 다루는 절차를 묶어 동기화하는 구조이다.",
+        "상호배제는 한 번에 한 프로세스만 임계구역에 들어가게 하는 것이다.",
+        "CPU가 처리할 프로세스를 바꿀 때 상태를 저장하고 복구하는 작업이다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "클라우드 서비스 모델",
+      "summary": "PaaS는 응용프로그램을 만들고 실행하는 데 필요한 개발환경과 SDK 등의 플랫폼을 제공한다.",
+      "choiceNotes": [
+        "DNS는 도메인 이름을 IP 주소로 바꾸는 시스템이다.",
+        "개발도구와 실행환경을 서비스로 빌려 쓰는 모델이다.",
+        "SaaS는 이미 만들어진 응용 소프트웨어를 제공한다.",
+        "IaaS는 서버나 저장장치 같은 기반 자원을 제공한다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "C 언어 포인터",
+      "summary": "ptr은 배열의 첫 요소를 가리키므로 *(ptr＋3)은 네 번째 요소인 400이다. 여기에 100을 더해 500이 출력된다.",
+      "choiceNotes": [
+        "첫 요소 100에 100을 더한 값이며 포인터의 이동을 반영하지 않았다.",
+        "두 번째 요소 200에 100을 더한 값이다.",
+        "세 번째 요소 300에 100을 더하거나 더하기 전의 네 번째 값을 읽은 것이다.",
+        "네 번째 요소 400에 100을 더한 결과이다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "연결 리스트",
+      "summary": "먼저 tmp.link에 first.link가 가리키던 second의 주소를 넣는다. 그다음 first.link를 tmp의 주소로 바꾸면 first, tmp, second의 순서로 이어진다.",
+      "choiceNotes": [
+        "tmp가 first를 가리켜 두 노드가 서로 가리키고 second와의 연결이 끊긴다.",
+        "기존 연결을 tmp에 옮긴 뒤 first가 tmp를 가리키게 한다.",
+        "first.link에 NULL이 들어가 first 뒤의 연결이 끊긴다.",
+        "second가 tmp를 가리키게 되어 tmp가 두 노드 사이가 아니라 맨 뒤에 붙는다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "C 언어 조건문",
+      "summary": "if (a ＝ 2)는 비교가 아니라 a에 2를 넣는 대입이다. 대입식의 값 2는 참이므로 b＝a＋1이 실행되어 a는 2, b는 3이 된다.",
+      "choiceNotes": [
+        "a에 2가 대입되고 첫 번째 조건문이 실행된 결과이다.",
+        "b＝b＋1은 else if에 있어 첫 조건이 참이면 실행되지 않는다.",
+        "a ＝ 2를 비교로 보아 거짓이라고 처리한 결과이다.",
+        "첫 조건이 참이므로 else의 b＝10은 실행되지 않는다."
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "이진 트리 순회",
+      "summary": "후위 순회는 왼쪽, 오른쪽, 뿌리의 순서로 방문한다. 이 트리는 D, G, E, B, F, C, A의 순서이므로 다섯 번째 노드는 F이다.",
+      "choiceNotes": [
+        "뿌리 노드 A는 후위 순회에서 마지막인 일곱 번째에 방문한다.",
+        "C는 자식 F를 방문한 뒤 여섯 번째에 방문한다.",
+        "D는 가장 왼쪽의 단말 노드이므로 첫 번째에 방문한다.",
+        "왼쪽 부분트리의 네 노드를 방문한 뒤 다섯 번째에 방문한다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "프로세스 스케줄링",
+      "summary": "FCFS는 먼저 온 프로세스를 끝날 때까지 실행하는 비선점 방식이다. 긴 작업이 앞에 있으면 응답이 늦어 대화식 시스템에 알맞지 않으므로 ①이 틀리다.",
+      "choiceNotes": [
+        "비선점 방식인 것은 맞지만 빠른 응답이 필요한 대화식 시스템에는 부적합하다.",
+        "짧은 작업을 먼저 처리해 여러 작업의 평균 대기시간을 줄인다.",
+        "모든 프로세스에 같은 시간할당량을 차례로 주는 선점형 방식이다.",
+        "프로세스를 종류나 우선순위에 따라 여러 준비 큐로 나누어 관리한다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "TCP/IP",
+      "summary": "UDP는 연결을 맺지 않고 데이터그램을 보내는 전송 계층의 프로토콜이다. 도착 확인이나 재전송을 보장하지 않는 대신 부담이 작다.",
+      "choiceNotes": [
+        "TCP/IP에는 세션 계층이 따로 없고 경로 설정을 맡는 인터넷 계층이 빠졌다.",
+        "ICMP는 데이터링크 계층이 아니라 인터넷 계층에서 쓰인다.",
+        "전송 계층의 비연결형 프로토콜이라는 설명과 맞는다.",
+        "목적지까지 경로를 정해 데이터를 보내는 것은 인터넷 계층의 역할이다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "SQL",
+      "summary": "UNION은 두 질의 결과의 열 수와 자료형이 맞으면 합칠 수 있다. 두 SELECT가 모두 숫자와 문자열의 두 열을 반환하므로 오류 없이 동작한다.",
+      "choiceNotes": [
+        "GROUP BY에 없는 position을 집계함수 없이 SELECT에 쓰면 오류가 난다.",
+        "숫자 열과 문자열 열의 수와 순서가 서로 맞는다.",
+        "집계함수의 조건은 WHERE가 아니라 GROUP BY 뒤의 HAVING에 써야 한다.",
+        "한 값과 비교하는 부질의가 height와 grade의 두 열을 반환해 오류가 난다."
+      ]
+    }
+  ]
+}
