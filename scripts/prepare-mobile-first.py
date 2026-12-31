@@ -88,9 +88,6 @@ def hwp_text(data):
 def verify_parallel_text(path, pdf, subject, *, suffix=None):
     # The portal supplies HWPX. Pin the official PDF separately and match each
     # page against the corresponding HWPX, ignoring layout and typeset symbols.
-    def letters(text):
-        return re.sub('[^가-힣a-zA-Z0-9]', '', text)
-
     with zipfile.ZipFile(path) as archive:
         def matches(item):
             name = item.encode('cp437').decode('cp949')
@@ -104,6 +101,14 @@ def verify_parallel_text(path, pdf, subject, *, suffix=None):
                 text = letters(''.join(''.join(el.itertext()) for k in z.namelist()
                                        if re.fullmatch(r'Contents/section\d+.xml', k)
                                        for el in ET.fromstring(z.read(k)).iter() if el.tag.endswith('}t')))
+    same_text(text, pdf)
+
+
+def letters(text):
+    return re.sub('[^가-힣a-zA-Z0-9]', '', text)
+
+
+def same_text(text, pdf):
     with fitz.open(pdf) as doc:
         for p in doc:
             content = letters(p.get_text())
@@ -183,7 +188,7 @@ def validate_regional_sources(r, spec):
                     answerPublished=meta['answerPublished'], booklet=meta['booklet'],
                     sourceUrl=NOTICE+str(meta['problemPost']), answerSourceUrl=NOTICE+str(meta['finalPost']),
                     catalogUrl=meta['catalogUrl'], termsNote=meta['termsNote'], format='pdf',
-                    archiveSha256=meta['catalogSha256'], publicSha256=meta['archiveSha256'],
+                    archiveSha256=meta['archiveSha256' if year == 2022 else 'catalogSha256'], publicSha256=meta['archiveSha256'],
                     answerSha256=meta['answerSha256'], sourceSha256=meta['papers'][title],
                     expertReviewed=False, currentStandardReviewed=False)
     for key, value in expected.items():
@@ -191,8 +196,12 @@ def validate_regional_sources(r, spec):
             raise ValueError('지역인재 출처 불일치 '+key)
     for part in ('public', 'answer'):
         evidence(r, part)
-    verify_parallel_text(evidence(r, 'archive'), evidence(r, 'source'), title,
-                         suffix=('-' if year == 2025 else ' ') + f"{title}-{r['booklet']}." + ('hwp' if year == 2023 else 'hwpx'))
+    if year == 2022:
+        # The ministry's bundle holds the original HWP next to the noticed PDF.
+        same_text(letters(hwp_text(evidence(r, 'hwp').read_bytes())), evidence(r, 'source'))
+    else:
+        verify_parallel_text(evidence(r, 'archive'), evidence(r, 'source'), title,
+                             suffix=('-' if year == 2025 else ' ') + f"{title}-{r['booklet']}." + ('hwp' if year == 2023 else 'hwpx'))
     # Reopen the pinned notice ZIP and key, including the actual PDF heading.
     sheet, = [row for row in regional_rows(year) if row[0] == title]
     if (r['booklet'], r['answerPage'], r['answers']) != (sheet[1], sheet[2], [a for a, in sheet[3]]):
@@ -201,7 +210,7 @@ def validate_regional_sources(r, spec):
 
 def validate(r):
     spec = paper_spec(r['examType'], r['subjectId'])
-    if r['examType'] == 'regional9' and r['year'] in (2023, 2024, 2025):
+    if r['examType'] == 'regional9' and r['year'] in (2022, 2023, 2024, 2025):
         validate_regional_sources(r, spec)
     else:
         validate_2026_sources(r)

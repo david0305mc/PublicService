@@ -103,12 +103,13 @@ void main() {
           (2023, 'history'),
           (2023, 'english'),
           (2023, 'korean'),
+          (2022, 'korean'),
         ]),
       );
       for (final p in papers) {
         expect(p.source, 'regional9');
         expect(p.questions, hasLength(20));
-        expect(p.booklet, p.year == 2024 ? '나' : '가');
+        expect(p.booklet, p.year == 2024 || p.year == 2022 ? '나' : '가');
         for (final q in p.questions) {
           expect(q.options, hasLength(4));
           expect(q.data['choiceNotes'], hasLength(4));

@@ -1308,6 +1308,19 @@ class ReviewedNineHistory(unittest.TestCase):
             with self.subTest(bad), self.assertRaises(ValueError):
                 builder['build'](dict(review, layout=dict(review['layout'], figures=bad)))
 
+    def test_2022_regional_korean(self):
+        r = read('mobile/content/reviews/nine-regional9-2022-korean.json')
+        rows = read('mobile/content/nine-history/regional9-2022-korean.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [2, 3, 4, 1, 2, 1, 1, 3, 3, 2, 4, 1, 2, 3, 1, 4, 4, 2, 4, 4])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [])
+        self.assertTrue(all(row['booklet'] == '나' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertIn('『서포만필』', rows[6]['prompt'])
+        self.assertIn('(가)이다', rows[14]['prompt'])
+        for edited in (dict(r, hwpSha256='a'*64), dict(r, termsNote='')):
+            with self.assertRaises(ValueError):
+                builder['build'](edited)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
