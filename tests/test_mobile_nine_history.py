@@ -926,6 +926,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('d축', rows[18]['media'][0]['alt'])
         self.assertIn('S₃', rows[19]['media'][0]['alt'])
 
+    def test_2024_local_electrical(self):
+        rows = read('mobile/content/nine-history/local-2024-electrical.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 1, 4, 3, 2, 2, 4, 3, 3, 4, 3, 3, 3, 1, 4, 1, 2, 3, 2, 1])
+        self.assertEqual(sum(len(q['media']) for q in rows), 12)
+        self.assertIn('25t−30°', rows[0]['prompt'])
+        self.assertIn('t≥0', rows[2]['prompt'])
+        self.assertEqual(rows[7]['options'][2], '20√(2)cos(120πt-36.9°)')
+        self.assertIn('cos(θ−φ)', rows[8]['options'][2])
+        self.assertEqual(rows[18]['options'][1], f'{3 * 7**2 * 10:,}')
+        self.assertIn('3i₀', rows[19]['media'][0]['alt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

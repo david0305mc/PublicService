@@ -613,6 +613,11 @@ def table(xml, accounting=False, algorithms=False):
         return dict(type='table', caption='치수 구분(mm)과 공차 등급별 공차(μm)',
                     rows=[['치수 구분', *cells[1][1:]],
                           *[[' '.join(row[:2]), *row[2:]] for row in cells[2:]]])
+    if scripts == ['v(t)=10+5cos(25t+30 `° )', 'i(t)=30+20cos(25t-30` ° )']:
+        return dict(type='text', text='v(t)＝10＋5cos(25t＋30°), i(t)＝30＋20cos(25t−30°)')
+    if len(scripts) == 1 and scripts[0].startswith('q(t)= {cases'):
+        assert ''.join(scripts[0].replace('`', '').split()) == 'q(t)={cases{0&(t<0)#30te^{0.1t}&(tGEQ0)}}'
+        return dict(type='text', text='q(t)＝0  (t＜0)\nq(t)＝30t e^(0.1t)  (t≥0)')
     if scripts == ['{2G_{a}} over {U`}']:
         assert '표준연벌채량' in xml
         return dict(type='text', text='표준연벌채량 ＝ 2Gₐ / U')
@@ -1530,6 +1535,25 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         line.append(dict(type='text', text=value, sourceScript=script))
                         continue
                     display = display.replace('–', '-')
+                if image.get('local_electrical_2024'):
+                    code = ''.join(script.replace(chr(96), '').split())
+                    if 'vec{' in code or 'dot{' in code or 'eff' in code:
+                        values = {
+                            '{vec{E}}=3{hat{a_{x}}}+2{hat{a_{y}}}+1{hat{a_{z}}}': 'E⃗＝3â_x＋2â_y＋1â_z',
+                            '{vec{r}}=-3{hat{a_{x}}}': 'r⃗＝−3â_x',
+                            '{vec{H}}=xyz{hat{a_{x}}}': 'H⃗＝xyz â_x', '{vec{J}}': 'J⃗',
+                            '{dot{rmI}}': 'İ', '{dot{rmV}}': 'V̇', 'rmZ={dot{rmV}}over{dot{rmI}}': 'Z＝V̇ / İ',
+                            'V_{effit}ANGLEtheta': 'Veff∠θ', 'I_{eff}ANGLEphi': 'Ieff∠φ',
+                            'V_{eff}': 'Veff', 'I_{eff}': 'Ieff',
+                            '{V_{eff}I_{eff}}over{2}ANGLE(theta-phi)': '(Veff Ieff / 2)∠(θ−φ)',
+                            '{V_{eff}I_{eff}}over{2}': 'Veff Ieff / 2',
+                            'V_{eff}I_{eff}cos(theta-phi)': 'Veff Ieff cos(θ−φ)'}
+                        for part in re.split('(eff|_[xyz])', values[code]):
+                            if part:
+                                line.append(dict(type='text', text=part.lstrip('_'), sourceScript=script,
+                                                 sub=part == 'eff' or part.startswith('_')))
+                        continue
+                    display = display.replace('triangle', 'DELTA')
                 if image.get('local_electrical'):
                     code = ''.join(script.replace('`', '').split())
                     if 'dot' in code or 'TRIANGLE' in code:
@@ -1897,6 +1921,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_design_2024'] = folder == 'images/local/2024/design/'
     paths['chemical_2024'] = folder == 'images/national/2024/chemicalengineering/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
+    paths['local_electrical_2024'] = folder == 'images/local/2024/electrical/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['statistics_2024'] = folder == 'images/national/2024/statisticsintro/'
     paths['electrical_2024'] = folder == 'images/national/2024/electrical/'
@@ -2031,6 +2056,19 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['local_chemical_engineering']:
             paths['alt'] = {5: '다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계',
                             14: '속도구배와 전단응력의 관계를 나타낸 그래프 A~D'}.get(n)
+        if paths['local_electrical_2024']:
+            paths['alt'] = {2: '3 A 전류원 양단에 10 Ω 두 개, 상단 5 Ω 뒤에 10 Ω 한 개와 직렬 5 Ω 두 개가 병렬인 회로',
+                            5: '거리 d만큼 떨어진 두 평행도선 A와 B, A의 전류는 +z 방향',
+                            6: '원환 자성체에 500회 감은 코일과 0.3 A 전류 방향',
+                            7: '두 정현파의 영점 사이 각 θ와 가로축상의 구간 A',
+                            8: '실수부 4, 허수부 3, 위상각 36.9°의 임피던스',
+                            11: '왼쪽 3 A 전류원, 오른쪽 20 V 전압원, 각 10 Ω인 저항 세 개와 오른쪽 방향 전류 I',
+                            14: '10 Ω과 j10 Ω의 병렬회로 및 R과 jX의 직렬 등가회로',
+                            15: '길이 L, 간격 d인 평행판 사이가 진공인 경우와 오른쪽 절반을 유전체로 채운 경우',
+                            16: '스위치가 a에서 b로 이동하는 R, 0.1 mH, 4 μF 직렬회로',
+                            17: 'a단자에 R이 있고 삼각형의 두 변이 10 Ω, b와 c 사이가 30 Ω인 회로',
+                            18: '12 V 전원, 20 Ω, 스위치 뒤에 40 Ω과 10 Ω 및 100 μF의 직렬 가지가 병렬인 회로',
+                            20: '10 A와 3i₀ 전류원은 위쪽, 두 5 Ω 중 왼쪽 저항의 i₀는 아래쪽인 병렬회로'}.get(n)
         if paths['local_electrical']:
             paths['alt'] = {2: '전압원과 전류원이 있는 저항 회로', 3: '커패시터의 두 연결 방식',
                             5: '교류 전원과 부하', 6: '단자 a와 b 사이의 회로', 7: 'Y 결선된 3상 부하',

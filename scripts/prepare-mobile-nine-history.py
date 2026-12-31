@@ -119,6 +119,19 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2024, 'electrical'): [
+            ('BinData/image2.tif', '2ba737ed7ccda95b26ed4a3445183b1e1c44e796ae05223f0782376bf3434a3a', 2, 'prompt'),
+            ('BinData/image3.tif', '92a3b1899a7cede25752e63e75999089990e4511c0db882f5881d32192e9b4e8', 5, 'prompt'),
+            ('BinData/image4.tif', '00b752049d63bfc46bfa5f3efccbd693ce44a4a9df612b18666e512bb1467575', 6, 'prompt'),
+            ('BinData/image5.tif', '21ffd87019c77ee07055f83c8958b046ad61b9c8ff467ed5196b3e2df098768a', 7, 'prompt'),
+            ('BinData/image6.tif', 'a6ee8c9b8e83e0e3ed6d6c20b507303a09bfce98618efcb99765540f56e5ef6e', 8, 'prompt'),
+            ('BinData/image7.tif', '9e5001904b8f86eabaf6ce83291088232f459651c219c9687446d1ed2afa6ca3', 11, 'prompt'),
+            ('BinData/image8.tif', 'ed3c7a2b0624e7f5e465f4a5f25d6be28ec404c9cc998ece2137ef1888fba88e', 14, 'prompt'),
+            ('BinData/image9.tif', 'a9b169633231c14bbe478ccf6c0914b635953b11dcd1354149ebc2e4f4143d03', 15, 'prompt'),
+            ('BinData/image10.tif', 'c5a137ac8baa28f0bcfef896c01dfaf2adf047a6169f76c3332f7e1af8d000b9', 16, 'prompt'),
+            ('BinData/image11.tif', 'b40b59e786f5ffc58dd4b78776dcaec9584bce287c84b18c811df57c1cd2e938', 17, 'prompt'),
+            ('BinData/image12.tif', 'bd81d5e384cb777790915f19d561591232871988f809f494392c6ab3741aabd9', 18, 'prompt'),
+            ('BinData/image13.tif', 'bb818687d20ff048f0067dee69a2a4c9f9cca41c2f7d7cf3c95d15f75754c195', 20, 'prompt')],
         ('local', 2024, 'machines'): [
             ('BinData/image2.tif', '83718d28750ee6ee062c5fb33bb85246ca55ea3377293f150d8855ddac98c903', 13, 'prompt'),
             ('BinData/image3.tif', 'f6a4e5dbeff9d1912fab205f862061703ac5324bbcac38b900860a846f3e0aca', 19, 'prompt'),
