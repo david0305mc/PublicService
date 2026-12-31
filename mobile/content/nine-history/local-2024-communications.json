@@ -1,0 +1,4765 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-local-communications-01",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "기본 주기",
+      "prompt": "연속 시간 신호 x(t)=2cos(2t)+sin(4t)의 기본 주기는?",
+      "options": [
+        "π",
+        "2π",
+        "3π",
+        "4π"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "연속 시간 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "x(t)=2cos(2t)+sin(4t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mi",
+                  "sin"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "4"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "x(t)=2cos(2t)+sin(4t)"
+            },
+            {
+              "type": "text",
+              "text": "의 기본 주기는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "pi ",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "π"
+                  ]
+                ],
+                "label": "π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2 pi ",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ]
+                ],
+                "label": "2π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "3 pi ",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "3"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ]
+                ],
+                "label": "3π"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "4 pi ",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "4"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ]
+                ],
+                "label": "4π"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "연속 시간 신호 x(t)=2cos(2t)+sin(4t)의 기본 주기는?\n①π\n②2π\n③3π\n④4π",
+      "answer": 0,
+      "explanation": "두 성분의 주기는 π와 π/2이다. 둘이 동시에 한 주기를 마치는 가장 짧은 시간은 π다.",
+      "choiceNotes": [
+        "첫 성분 한 주기와 둘째 성분 두 주기가 맞는다.",
+        "기본 주기의 두 배다.",
+        "첫 성분이 세 번 반복된다.",
+        "네 번 반복되므로 최소 주기가 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-02",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "오일러 공식",
+      "prompt": "주기가 T인 연속 시간 신호 x(t)=(e^(-j(2π)/(T)t)-e^(j(2π)/(T)t))/(j2)와 동일한 신호는? (단, j=√(-1)이다)",
+      "options": [
+        "cos((2π)/(T)t)",
+        "-cos((2π)/(T)t)",
+        "sin((2π)/(T)t)",
+        "-sin((2π)/(T)t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "주기가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "T``",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "T"
+                ]
+              ],
+              "label": "T"
+            },
+            {
+              "type": "text",
+              "text": "인 연속 시간 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "x(t)= {e ^{-j {2 pi } over {T} t} -e ^{j {2 pi } over {T} t}} over {j2}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msup",
+                      [
+                        "mi",
+                        "e"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mo",
+                          "-"
+                        ],
+                        [
+                          "mi",
+                          "j"
+                        ],
+                        [
+                          "mfrac",
+                          [
+                            "mrow",
+                            [
+                              "mn",
+                              "2"
+                            ],
+                            [
+                              "mi",
+                              "π"
+                            ]
+                          ],
+                          [
+                            "mrow",
+                            [
+                              "mi",
+                              "T"
+                            ]
+                          ]
+                        ],
+                        [
+                          "mi",
+                          "t"
+                        ]
+                      ]
+                    ],
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "msup",
+                      [
+                        "mi",
+                        "e"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "j"
+                        ],
+                        [
+                          "mfrac",
+                          [
+                            "mrow",
+                            [
+                              "mn",
+                              "2"
+                            ],
+                            [
+                              "mi",
+                              "π"
+                            ]
+                          ],
+                          [
+                            "mrow",
+                            [
+                              "mi",
+                              "T"
+                            ]
+                          ]
+                        ],
+                        [
+                          "mi",
+                          "t"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "j"
+                    ],
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "x(t)=(e^(-j(2π)/(T)t)-e^(j(2π)/(T)t))/(j2)"
+            },
+            {
+              "type": "text",
+              "text": "와 동일한 신호는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "j`= sqrt {-1}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "j"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "j=√(-1)"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "cos LEFT ( {2 pi } over {T} t RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "T"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "cos((2π)/(T)t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "-cos LEFT ( {2 pi } over {T} t RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "T"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "-cos((2π)/(T)t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sin LEFT ( {2 pi } over {T} t RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "sin"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "T"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "sin((2π)/(T)t)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "-sin LEFT ( {2 pi } over {T} t RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mi",
+                    "sin"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "T"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "-sin((2π)/(T)t)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주기가 T인 연속 시간 신호 x(t)=(e^(-j(2π)/(T)t)-e^(j(2π)/(T)t))/(j2)와 동일한 신호는? (단, j=√(-1)이다)\n①cos((2π)/(T)t)\n②-cos((2π)/(T)t)\n③sin((2π)/(T)t)\n④-sin((2π)/(T)t)",
+      "answer": 3,
+      "explanation": "θ＝2πt/T로 놓으면 e⁻ʲθ−eʲθ＝−2j sinθ다. 분모 2j로 나눈다.",
+      "choiceNotes": [
+        "코사인은 두 지수함수의 합으로 얻는다.",
+        "음의 코사인도 두 항의 부호가 같다.",
+        "지수함수의 뺄셈 순서가 반대다.",
+        "음의 지수 항을 먼저 놓아 −sinθ가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-03",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "계층별 주소",
+      "prompt": "OSI 7계층 모델에서 노드(node)의 데이터 링크 계층(layer) 간 통신을 위해 식별자(identifier)로 사용하는 주소(address)의 명칭은?",
+      "options": [
+        "MAC",
+        "Port",
+        "IP",
+        "ISP"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "OSI 7계층 모델에서 노드(node)의 데이터 링크 계층(layer) 간 "
+            },
+            {
+              "type": "text",
+              "text": "통신을 위해 식별자(identifier)로 사용하는 주소(address)의 명칭은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  MAC"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Port"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  IP"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ISP"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "OSI 7계층 모델에서 노드(node)의 데이터 링크 계층(layer) 간 통신을 위해 식별자(identifier)로 사용하는 주소(address)의 명칭은?\n①MAC\n②Port\n③IP\n④ISP",
+      "answer": 0,
+      "explanation": "같은 링크에서 프레임의 송수신 인터페이스를 구별하는 주소가 MAC 주소다.",
+      "choiceNotes": [
+        "데이터 링크 계층의 식별자다.",
+        "포트는 전송 계층에서 서비스를 구별한다.",
+        "IP는 네트워크 계층 주소다.",
+        "인터넷 서비스 제공자를 뜻한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-04",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "푸리에 계수의 합",
+      "prompt": "연속 시간 신호 x(t)=cos(4πt)ㆍcos(6πt)를 푸리에 급수로 표현할 때 나타나는 모든 푸리에 계수의 총합은?",
+      "options": [
+        "(1)/(4)",
+        "(1)/(2)",
+        "1",
+        "2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  연속 시간 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "x(t)=cos(4 pi t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "4"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "x(t)=cos(4πt)"
+            },
+            {
+              "type": "text",
+              "text": "ㆍ"
+            },
+            {
+              "type": "equation",
+              "sourceScript": " cos(6 pi t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "6"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "cos(6πt)"
+            },
+            {
+              "type": "text",
+              "text": "를 푸리에 급수로 표현할 때 나타나는 모든 푸리에 계수의 총합은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {4}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(4)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "1",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "1"
+                  ]
+                ],
+                "label": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "2"
+                  ]
+                ],
+                "label": "2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "연속 시간 신호 x(t)=cos(4πt)ㆍcos(6πt)를 푸리에 급수로 표현할 때 나타나는 모든 푸리에 계수의 총합은?\n①(1)/(4)\n②(1)/(2)\n③1\n④2",
+      "answer": 2,
+      "explanation": "복소 푸리에 급수에 t＝0을 넣으면 지수항이 모두 1이다. 따라서 계수의 합은 x(0)＝1이다.",
+      "choiceNotes": [
+        "양·음 주파수 네 항 중 한 항의 계수다.",
+        "한 주파수 쌍의 계수만 더했다.",
+        "cos0을 두 번 곱하면 1이다.",
+        "곱을 합으로 바꿀 때 1/2이 붙는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-05",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "위상 편이 변조",
+      "prompt": "디지털 변조 방식에서 성상도(constellation)상의 심벌 신호점들은 원점에서의 거리가 모두 1이고, 인접한 두 신호점 간의 위상 차이가 모두 (π)/(8)일 때, 심벌당 비트의 수는?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  디지털 변조 방식에서 성상도(constellation)상의 심벌 신호점들은 원점에서의 거리가 모두 1이고, 인접한 두 신호점 간의 위상 차이가 모두 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{pi } over {8}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "π"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "8"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(π)/(8)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 심벌당 비트의 수는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  8"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "디지털 변조 방식에서 성상도(constellation)상의 심벌 신호점들은 원점에서의 거리가 모두 1이고, 인접한 두 신호점 간의 위상 차이가 모두 (π)/(8)일 때, 심벌당 비트의 수는?\n①2\n②4\n③6\n④8",
+      "answer": 1,
+      "explanation": "한 바퀴 2π를 π/8씩 나누면 16점이다. 심벌당 log₂16＝4비트를 실을 수 있다.",
+      "choiceNotes": [
+        "2비트면 4점뿐이다.",
+        "16가지 서로 다른 위상을 표시한다.",
+        "6비트면 64점이 필요하다.",
+        "8비트는 256점을 구별한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-06",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "양측파대 반송파억압",
+      "prompt": "반송파 A_(c)cos(2πf_(c)t)에 임의의 메시지 신호 m(t)를 양측파대 반송파억압(double-sideband, suppressed-carrier) 방식으로 AM 변조한 신호의 표현은?",
+      "options": [
+        "A_(c)cos(2πf_(c)t+m(t))",
+        "A_(c)cos(2πf_(c)m(t))",
+        "A_(c)m(t)cos(2πf_(c)t)+A_(c)sin(2πf_(c)t+m(t))",
+        "A_(c)m(t)cos(2πf_(c)t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "반송파 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "A _{c`} cos(2 pi f _{c`} t)",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "A"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "A_(c)cos(2πf_(c)t)"
+            },
+            {
+              "type": "text",
+              "text": "에 임의의 메시지 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "m(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 양측파대 "
+            },
+            {
+              "type": "text",
+              "text": "반송파억압(double-sideband, suppressed-carrier) 방식으로 AM 변조한 신호의 표현은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "A _{c} `cos(2 pi f _{c} `t+m(t))",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "A"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "m"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "A_(c)cos(2πf_(c)t+m(t))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "A _{c} `cos(2 pi f _{c`} m(t))",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "A"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "m"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "A_(c)cos(2πf_(c)m(t))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "A _{c} `m(t)cos(2 pi f _{c} `t)+A _{c} `sin(2 pi f _{c} `t+m(t))",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "A"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "m"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "A"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "sin"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "m"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "A_(c)m(t)cos(2πf_(c)t)+A_(c)sin(2πf_(c)t+m(t))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "A _{c} `m(t)cos(2 pi f _{c} `t)",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "A"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "m"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mi",
+                    "cos"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mi",
+                    "π"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "A_(c)m(t)cos(2πf_(c)t)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "반송파 A_(c)cos(2πf_(c)t)에 임의의 메시지 신호 m(t)를 양측파대 반송파억압(double-sideband, suppressed-carrier) 방식으로 AM 변조한 신호의 표현은?\n①A_(c)cos(2πf_(c)t+m(t))\n②A_(c)cos(2πf_(c)m(t))\n③A_(c)m(t)cos(2πf_(c)t)+A_(c)sin(2πf_(c)t+m(t))\n④A_(c)m(t)cos(2πf_(c)t)",
+      "answer": 3,
+      "explanation": "메시지와 반송파를 곱하면 메시지 스펙트럼이 반송파 양쪽으로 이동한다. 독립된 반송파 항은 더하지 않는다.",
+      "choiceNotes": [
+        "위상에 메시지를 더한 위상 변조다.",
+        "시간 변수 대신 메시지가 코사인 안에 있다.",
+        "요구한 곱 이외에 별도 사인 항이 있다.",
+        "코사인 진폭에 m(t)를 곱한 형태다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-07",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "채널 용량",
+      "prompt": "가산적 백색 가우시안 잡음 채널에서 섀넌의 용량 정리(Shannon capacity theorem, Hartley-Shannon theorem)로 계산한 채널용량이 20 [kbps]일 때의 채널 잡음전력이 3 [μW], 신호 전력이 9 [μW]라면, 최소 전송 채널 대역폭[kHz]은?",
+      "options": [
+        "5",
+        "10",
+        "20",
+        "40"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "가산적 백색 가우시안 잡음 채널에서 섀넌의 용량 정리(Shannon "
+            },
+            {
+              "type": "text",
+              "text": "capacity theorem, Hartley-Shannon theorem)로 계산한 채널용량이 20 [kbps]일 때의 채널 잡음전력이 3 ["
+            },
+            {
+              "type": "equation",
+              "sourceScript": "mu",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "μ"
+                ]
+              ],
+              "label": "μ"
+            },
+            {
+              "type": "text",
+              "text": "W], 신호 전력이 9 ["
+            },
+            {
+              "type": "equation",
+              "sourceScript": "mu",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "μ"
+                ]
+              ],
+              "label": "μ"
+            },
+            {
+              "type": "text",
+              "text": "W]라면, "
+            },
+            {
+              "type": "text",
+              "text": "최소 전송 채널 대역폭[kHz]은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  20"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  40"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "가산적 백색 가우시안 잡음 채널에서 섀넌의 용량 정리(Shannon capacity theorem, Hartley-Shannon theorem)로 계산한 채널용량이 20 [kbps]일 때의 채널 잡음전력이 3 [μW], 신호 전력이 9 [μW]라면, 최소 전송 채널 대역폭[kHz]은?\n①5\n②10\n③20\n④40",
+      "answer": 1,
+      "explanation": "신호 대 잡음비는 9/3＝3이다. C＝B log₂(1＋3)＝2B에 20kbps를 대입한다.",
+      "choiceNotes": [
+        "5kHz에서는 10kbps에 그친다.",
+        "10kHz에서 20kbps가 된다.",
+        "40kbps까지 가능해 최소값을 넘는다.",
+        "용량이 80kbps가 되는 대역폭이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-08",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "반파장 다이폴",
+      "prompt": "자유공간에서 반송파 주파수가 150 [MHz]인 방송 신호를 이상적인 반파장 다이폴 안테나로 수신할 때, 이 안테나의 전체 길이[m]는? (단, 전파의 전파 속도 c ＝ 3 × 108 [m/s]이다)",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  자유공간에서 반송파 주파수가 150 [MHz]인 방송 신호를 이상적인 반파장 다이폴 안테나로 수신할 때, 이 안테나의 전체 길이[m]는? (단, 전파의 전파 속도 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "c",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "c"
+                ]
+              ],
+              "label": "c"
+            },
+            {
+              "type": "text",
+              "text": " ＝ 3 × 10"
+            },
+            {
+              "type": "text",
+              "text": "8",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " [m/s]이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자유공간에서 반송파 주파수가 150 [MHz]인 방송 신호를 이상적인 반파장 다이폴 안테나로 수신할 때, 이 안테나의 전체 길이[m]는? (단, 전파의 전파 속도 c ＝ 3 × 108 [m/s]이다)\n①1\n②2\n③3\n④4",
+      "answer": 0,
+      "explanation": "파장은 전파 속도를 주파수로 나눈 3×10⁸/(150×10⁶)＝2m다. 양쪽 소자의 길이를 합하면 반 파장이다.",
+      "choiceNotes": [
+        "두 소자가 각각 0.5m다.",
+        "한 파장 전체 길이다.",
+        "파장의 1.5배다.",
+        "두 파장을 합친 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-09",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "IPv6 기본 헤더",
+      "prompt": "IPv6에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "Unicast, Multicast, Anycast 통신 방식을 모두 지원한다.",
+        "주소는 길이가 128비트이고 16진수 형식으로 표현된다.",
+        "기본 헤더의 크기는 최소 40바이트이고 가변될 수 있다.",
+        "기본 헤더에는 오류 검출이 가능한 Header Checksum Field가 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  IPv6에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Unicast, Multicast, Anycast 통신 방식을 모두 지원한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  주소는 길이가 128비트이고 16진수 형식으로 표현된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  기본 헤더의 크기는 최소 40바이트이고 가변될 수 있다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  기본 헤더에는 오류 검출이 가능한 Header Checksum Field가 없다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "IPv6에 대한 설명으로 옳지 않은 것은?\n①Unicast, Multicast, Anycast 통신 방식을 모두 지원한다.\n②주소는 길이가 128비트이고 16진수 형식으로 표현된다.\n③기본 헤더의 크기는 최소 40바이트이고 가변될 수 있다.\n④기본 헤더에는 오류 검출이 가능한 Header Checksum Field가 없다.",
+      "answer": 2,
+      "explanation": "IPv6의 기본 헤더는 40바이트로 고정된다. 추가 기능은 확장 헤더로 처리한다.",
+      "choiceNotes": [
+        "세 주소 유형을 지원한다.",
+        "128비트를 16진수 묶음으로 표시한다.",
+        "길이가 달라질 수 있는 부분을 기본 헤더에 포함해 설명했다.",
+        "IPv4의 헤더 검사합 필드가 빠졌다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-10",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "표본화 정리",
+      "prompt": "연속 시간 신호 x(t)=2sin(200πt)-4cos(400πt+π)를 4초 동안 표본화 정리(sampling theorem)에 따른 최소 표본화 주파수로 표본화하고, 표본당 8비트가 되도록 양자화와 부호화 과정을 거쳐 그 결과를 저장하였을 때, 저장된 표본의 개수는?",
+      "options": [
+        "3,200",
+        "1,600",
+        "800",
+        "400"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  연속 시간 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "x(t)=2sin(200 pi t)-4cos(400 pi t+ pi )",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "mi",
+                  "sin"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "200"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "-"
+                ],
+                [
+                  "mn",
+                  "4"
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "400"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "x(t)=2sin(200πt)-4cos(400πt+π)"
+            },
+            {
+              "type": "text",
+              "text": "를 4초 동안 "
+            },
+            {
+              "type": "text",
+              "text": "표본화 정리(sampling theorem)에 따른 최소 표본화 주파수로 "
+            },
+            {
+              "type": "text",
+              "text": "표본화하고, 표본당 8비트가 되도록 양자화와 부호화 과정을 거쳐 그 결과를 저장하였을 때, 저장된 표본의 개수는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3,200"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1,600"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  800"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  400"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "연속 시간 신호 x(t)=2sin(200πt)-4cos(400πt+π)를 4초 동안 표본화 정리(sampling theorem)에 따른 최소 표본화 주파수로 표본화하고, 표본당 8비트가 되도록 양자화와 부호화 과정을 거쳐 그 결과를 저장하였을 때, 저장된 표본의 개수는?\n①3,200\n②1,600\n③800\n④400",
+      "answer": 1,
+      "explanation": "각주파수를 2π로 나누면 100Hz와 200Hz다. 최고 주파수의 두 배인 초당 400개를 4초 동안 저장한다.",
+      "choiceNotes": [
+        "초당 800개를 취한 경우다.",
+        "400×4＝1,600개이며 비트 수는 별도다.",
+        "최고 주파수만큼만 표본화했다.",
+        "1초분 표본 개수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-11",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "상관계수",
+      "prompt": "랜덤 변수 X와 Y 간의 상관계수(correlation coefficient) ρ에 대한 설명으로 옳지 않은 것은? (단, C_(XY)는 X와 Y의 공분산(covariance), σ_(X)^(2)은 X의 분산이다)",
+      "options": [
+        "|ρ|≤1이다.",
+        "X와 Y가 서로 독립이면 ρ=0이다.",
+        "Y=aX (a ≠ 0)일 때, ρ는 1 혹은 －1이다.",
+        "ρ=(C_(XY))/(σ_(X)^(2)σ_(Y)^(2))이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "랜덤 변수 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "X`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "X"
+                ]
+              ],
+              "label": "X"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "Y",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "Y"
+                ]
+              ],
+              "label": "Y"
+            },
+            {
+              "type": "text",
+              "text": " 간의 상관계수(correlation coefficient) "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "rho ",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "ρ"
+                ]
+              ],
+              "label": "ρ"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은? (단, "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "C _{XY}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "C"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "X"
+                    ],
+                    [
+                      "mi",
+                      "Y"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "C_(XY)"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "X`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "X"
+                ]
+              ],
+              "label": "X"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "Y`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "Y"
+                ]
+              ],
+              "label": "Y"
+            },
+            {
+              "type": "text",
+              "text": "의 공분산(covariance), "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "sigma  _{X}^{2}",
+              "math": [
+                "mrow",
+                [
+                  "msup",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "σ"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "X"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "σ_(X)^(2)"
+            },
+            {
+              "type": "text",
+              "text": "은 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "X`",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "X"
+                ]
+              ],
+              "label": "X"
+            },
+            {
+              "type": "text",
+              "text": "의 분산이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "LEFT | rho  RIGHT | LEQ 1",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "|"
+                  ],
+                  [
+                    "mi",
+                    "ρ"
+                  ],
+                  [
+                    "mo",
+                    "|"
+                  ],
+                  [
+                    "mo",
+                    "≤"
+                  ],
+                  [
+                    "mn",
+                    "1"
+                  ]
+                ],
+                "label": "|ρ|≤1"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "X`",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "X"
+                  ]
+                ],
+                "label": "X"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "Y`",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Y"
+                  ]
+                ],
+                "label": "Y"
+              },
+              {
+                "type": "text",
+                "text": "가 서로 독립이면 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rho =0",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ρ"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mn",
+                    "0"
+                  ]
+                ],
+                "label": "ρ=0"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "Y=aX",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Y"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mi",
+                    "a"
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ]
+                ],
+                "label": "Y=aX"
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "text",
+                "text": "a ≠ 0",
+                "sourceScript": "a != 0"
+              },
+              {
+                "type": "text",
+                "text": ")일 때, "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rho ",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ρ"
+                  ]
+                ],
+                "label": "ρ"
+              },
+              {
+                "type": "text",
+                "text": "는 1 혹은 －1이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rho = {C _{XY}} over {sigma  _{X``}^{2} sigma  _{Y}^{2}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "ρ"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "C"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "X"
+                          ],
+                          [
+                            "mi",
+                            "Y"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "msub",
+                          [
+                            "mi",
+                            "σ"
+                          ],
+                          [
+                            "mrow",
+                            [
+                              "mi",
+                              "X"
+                            ]
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "msup",
+                        [
+                          "msub",
+                          [
+                            "mi",
+                            "σ"
+                          ],
+                          [
+                            "mrow",
+                            [
+                              "mi",
+                              "Y"
+                            ]
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "ρ=(C_(XY))/(σ_(X)^(2)σ_(Y)^(2))"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "랜덤 변수 X와 Y 간의 상관계수(correlation coefficient) ρ에 대한 설명으로 옳지 않은 것은? (단, C_(XY)는 X와 Y의 공분산(covariance), σ_(X)^(2)은 X의 분산이다)\n①|ρ|≤1이다.\n②X와 Y가 서로 독립이면 ρ=0이다.\n③Y=aX (a ≠ 0)일 때, ρ는 1 혹은 －1이다.\n④ρ=(C_(XY))/(σ_(X)^(2)σ_(Y)^(2))이다.",
+      "answer": 3,
+      "explanation": "상관계수는 공분산을 두 표준편차의 곱으로 나눈 값이다. 각 분산이 양수인 경우를 전제한다.",
+      "choiceNotes": [
+        "코시·슈바르츠 부등식으로 절댓값은 1 이하다.",
+        "독립이면 곱의 기댓값이 각 기댓값의 곱이 된다.",
+        "비례상수의 부호에 따라 완전 양·음의 상관이 된다.",
+        "분모를 표준편차 대신 분산의 곱으로 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-12",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "전달함수",
+      "prompt": "저역통과 여파기(low pass filter)의 시스템 전달 함수가 H(f)이고 입력신호 x(t)와 출력신호 y(t)의 주파수 스펙트럼이 각각 X(f)와 Y(f)일 때, 이 여파기에 대한 설명으로 옳은 것은? (단, ‘*’는 컨벌류션(convolution) 연산을 의미한다)",
+      "options": [
+        "Y(f)=X(f)*H(f)이다.",
+        "x(t)가 단위 임펄스 신호일 때, Y(f)는 전달함수와 동일하다.",
+        "(|H(f_(c))|^(2))/(|H(f)|_(max)^(2))=(1)/(√(2))일 때, 이 여파기의 ‘3 dB 주파수 대역폭’은 f_(c)이다.",
+        "이상적인 저역통과 여파기의 경우, 통과 대역 내의 위상 응답은 상수이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  저역통과 여파기(low pass filter)의 시스템 전달 함수가 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "H`(f)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "H"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "f"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "H(f)"
+            },
+            {
+              "type": "text",
+              "text": "이고 입력신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "x(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "와 출력신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "y(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "y"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "y(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 주파수 스펙트럼이 각각 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "X`(f)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "X"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "f"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "X(f)"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "Y`(f)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "Y"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "f"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "Y(f)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 이 여파기에 대한 설명으로 옳은 것은? (단, ‘"
+            },
+            {
+              "type": "equation",
+              "sourceScript": "*",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "*"
+                ]
+              ],
+              "label": "*"
+            },
+            {
+              "type": "text",
+              "text": "’는 "
+            },
+            {
+              "type": "text",
+              "text": "컨벌류션(convolution) 연산을 의미한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "Y`(f)=X`(f)*H`(f)",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Y"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "*"
+                  ],
+                  [
+                    "mi",
+                    "H"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "Y(f)=X(f)*H(f)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "x(t)",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "x"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "t"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "x(t)"
+              },
+              {
+                "type": "text",
+                "text": "가 단위 임펄스 신호일 때, "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "Y`(f)",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Y"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "Y(f)"
+              },
+              {
+                "type": "text",
+                "text": "는 전달함수와 동일하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{LEFT | H`(f _{c} ) RIGHT | ^{2}} over {LEFT | H`(f) RIGHT | _{max}^{2}} `= {`1} over {sqrt {2}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "|"
+                      ],
+                      [
+                        "mi",
+                        "H"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "f"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "c"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mo",
+                          "|"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "|"
+                      ],
+                      [
+                        "mi",
+                        "H"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mi",
+                        "f"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "msub",
+                          [
+                            "mo",
+                            "|"
+                          ],
+                          [
+                            "mrow",
+                            [
+                              "mi",
+                              "max"
+                            ]
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msqrt",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(|H(f_(c))|^(2))/(|H(f)|_(max)^(2))=(1)/(√(2))"
+              },
+              {
+                "type": "text",
+                "text": "일 때, 이 여파기의 ‘3 dB 주파수 대역폭’은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "f _{c}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "f_(c)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  이상적인 저역통과 여파기의 경우, 통과 대역 내의 위상 응답은 상수이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "저역통과 여파기(low pass filter)의 시스템 전달 함수가 H(f)이고 입력신호 x(t)와 출력신호 y(t)의 주파수 스펙트럼이 각각 X(f)와 Y(f)일 때, 이 여파기에 대한 설명으로 옳은 것은? (단, ‘*’는 컨벌류션(convolution) 연산을 의미한다)\n①Y(f)=X(f)*H(f)이다.\n②x(t)가 단위 임펄스 신호일 때, Y(f)는 전달함수와 동일하다.\n③(|H(f_(c))|^(2))/(|H(f)|_(max)^(2))=(1)/(√(2))일 때, 이 여파기의 ‘3 dB 주파수 대역폭’은 f_(c)이다.\n④이상적인 저역통과 여파기의 경우, 통과 대역 내의 위상 응답은 상수이다.",
+      "answer": 1,
+      "explanation": "선형 시불변 시스템의 출력 스펙트럼은 X(f)H(f)다. 단위 임펄스의 스펙트럼은 모든 주파수에서 1이다.",
+      "choiceNotes": [
+        "시간 영역의 컨벌루션은 주파수 영역의 곱이다.",
+        "입력 스펙트럼이 1이므로 출력은 H(f)다.",
+        "3dB 지점에서 크기 제곱의 비는 1/2이다.",
+        "왜곡 없는 일정 시간 지연도 위상은 주파수에 선형으로 변한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-13",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "확산대역",
+      "prompt": "확산대역(spread spectrum) 통신 시스템에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "정보 데이터의 전송에 요구되는 최소 대역폭보다 더 넓은 대역폭을 사용한다.",
+        "정보 데이터와 무관한 의사 랜덤 부호열에 의해 대역이 확산되는 시스템이다.",
+        "송신기에서 대역 확산에 사용된 부호열과 동기가 일치하는 동일한 부호열을 사용하여 수신기에서 역확산을 수행하는 시스템이다.",
+        "협대역 FM 변조된 신호를 대역이 확산되도록 광대역 FM 신호로 변환하는 시스템도 포함된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "확산대역(spread spectrum) 통신 시스템에 대한 설명으로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정보 데이터의 전송에 요구되는 최소 대역폭보다 더 넓은 대역폭을 "
+              },
+              {
+                "type": "text",
+                "text": "사용한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정보 데이터와 무관한 의사 랜덤 부호열에 의해 대역이 확산되는 "
+              },
+              {
+                "type": "text",
+                "text": "시스템이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "송신기에서 대역 확산에 사용된 부호열과 동기가 일치하는 동일한 "
+              },
+              {
+                "type": "text",
+                "text": "부호열을 사용하여 수신기에서 역확산을 수행하는 시스템이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "협대역 FM 변조된 신호를 대역이 확산되도록 광대역 FM 신호로 "
+              },
+              {
+                "type": "text",
+                "text": "변환하는 시스템도 포함된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "확산대역(spread spectrum) 통신 시스템에 대한 설명으로 옳지 않은 것은?\n①정보 데이터의 전송에 요구되는 최소 대역폭보다 더 넓은 대역폭을 사용한다.\n②정보 데이터와 무관한 의사 랜덤 부호열에 의해 대역이 확산되는 시스템이다.\n③송신기에서 대역 확산에 사용된 부호열과 동기가 일치하는 동일한 부호열을 사용하여 수신기에서 역확산을 수행하는 시스템이다.\n④협대역 FM 변조된 신호를 대역이 확산되도록 광대역 FM 신호로 변환하는 시스템도 포함된다.",
+      "answer": 3,
+      "explanation": "정보와 독립인 부호로 대역을 넓히고 수신 측에서 같은 부호로 역확산하는 것이 핵심이다.",
+      "choiceNotes": [
+        "정보 자체에 필요한 대역보다 넓게 보낸다.",
+        "별도의 의사 랜덤 부호가 확산을 결정한다.",
+        "부호와 타이밍을 맞춰 원 신호를 복원한다.",
+        "FM 편이를 키워 대역만 넓혀서는 별도 부호에 의한 확산이 성립하지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-14",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "그레이 매핑",
+      "prompt": "인접한 두 비트열 간에 그레이 매핑(Gray mapping/labeling/coding)이 적용된 비트열 심벌 집합 {(001), (A), (100), (101)}에서, 각 심벌 원소가 이 배열 순서에 따라 일직선상에 같은 간격으로 모두 배치될 때, (A) 심벌에 사용 가능한 비트열은?",
+      "options": [
+        "000",
+        "011",
+        "010",
+        "111"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "인접한 두 비트열 간에 그레이 매핑(Gray mapping/labeling/coding)이 "
+            },
+            {
+              "type": "text",
+              "text": "적용된 비트열 심벌 집합 {(001), (A), (100), (101)}에서, 각 심벌 "
+            },
+            {
+              "type": "text",
+              "text": "원소가 이 배열 순서에 따라 일직선상에 같은 간격으로 모두 배치될 "
+            },
+            {
+              "type": "text",
+              "text": "때, (A) 심벌에 사용 가능한 비트열은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  011"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  010"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  111"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "인접한 두 비트열 간에 그레이 매핑(Gray mapping/labeling/coding)이 적용된 비트열 심벌 집합 {(001), (A), (100), (101)}에서, 각 심벌 원소가 이 배열 순서에 따라 일직선상에 같은 간격으로 모두 배치될 때, (A) 심벌에 사용 가능한 비트열은?\n①000\n②011\n③010\n④111",
+      "answer": 0,
+      "explanation": "빈칸은 001과 100 양쪽에서 각각 한 비트만 달라야 한다. 각 후보의 대응 자리를 비교한다.",
+      "choiceNotes": [
+        "001의 끝과 100의 첫 자리만 바꾸면 각각 000이 된다.",
+        "100과 세 자리가 다르다.",
+        "001과 두 자리가 다르다.",
+        "001에서 앞 두 자리를 바꿔야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-15",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "QPSK 최소 거리",
+      "prompt": "QPSK 성상도에서 심벌 신호점 위치 좌표가 { (1/√2, 1/√2), (−1/√2, 1/√2), (−1/√2, −1/√2), (1/√2, −1/√2) }일 때, 인접한 두 신호점 간의 최소 거리는? (단, 심벌 에너지 E_(s) ＝ 1이다)",
+      "options": [
+        "√((1)/(2))",
+        "1",
+        "√(2)",
+        "2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  QPSK 성상도에서 심벌 신호점 위치 좌표가 "
+            },
+            {
+              "type": "text",
+              "text": "{ (1/√2, 1/√2), "
+            },
+            {
+              "type": "text",
+              "text": "(−1/√2, 1/√2), "
+            },
+            {
+              "type": "text",
+              "text": "(−1/√2, −1/√2), "
+            },
+            {
+              "type": "text",
+              "text": "(1/√2, −1/√2) }"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 인접한 두 신호점 간의 최소 거리는? (단, 심벌 에너지 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "E _{s}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "E"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "s"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "E_(s)"
+            },
+            {
+              "type": "text",
+              "text": " ＝ 1이다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {{1} over {2}}",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mfrac",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "√((1)/(2))"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "1",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "1"
+                  ]
+                ],
+                "label": "1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "√(2)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "2"
+                  ]
+                ],
+                "label": "2"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "QPSK 성상도에서 심벌 신호점 위치 좌표가 { (1/√2, 1/√2), (−1/√2, 1/√2), (−1/√2, −1/√2), (1/√2, −1/√2) }일 때, 인접한 두 신호점 간의 최소 거리는? (단, 심벌 에너지 E_(s) ＝ 1이다)\n①√((1)/(2))\n②1\n③√(2)\n④2",
+      "answer": 2,
+      "explanation": "이웃 점은 한 좌표가 같고 다른 좌표가 −1/√2에서 1/√2로 바뀐다. 차는 2/√2＝√2다.",
+      "choiceNotes": [
+        "한 좌표의 절댓값이다.",
+        "원점에서 각 점까지의 거리다.",
+        "정사각형 한 변의 길이다.",
+        "서로 마주 보는 두 점 사이 거리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-16",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "저궤도 위성",
+      "prompt": "저궤도(LEO) 위성에 대한 설명으로 옳은 것은?",
+      "options": [
+        "위성 궤도는 적도 상공의 원형 궤도이다.",
+        "위성이 지구를 공전하는 속도는 지구의 자전속도와 같다.",
+        "정지궤도 위성에 비해 신호 전파 지연(propagation delay) 시간이 더 길다.",
+        "지구국에서 동일한 전력으로 신호를 송출하고 위성에서 수신할 때, 저궤도 위성의 수신신호세기는 정지궤도 위성보다 더 크다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  저궤도(LEO) 위성에 대한 설명으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  위성 궤도는 적도 상공의 원형 궤도이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  위성이 지구를 공전하는 속도는 지구의 자전속도와 같다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정지궤도 위성에 비해 신호 전파 지연(propagation delay) 시간이 "
+              },
+              {
+                "type": "text",
+                "text": "더 길다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지구국에서 동일한 전력으로 신호를 송출하고 위성에서 수신할 때, "
+              },
+              {
+                "type": "text",
+                "text": "저궤도 위성의 수신신호세기는 정지궤도 위성보다 더 크다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "저궤도(LEO) 위성에 대한 설명으로 옳은 것은?\n①위성 궤도는 적도 상공의 원형 궤도이다.\n②위성이 지구를 공전하는 속도는 지구의 자전속도와 같다.\n③정지궤도 위성에 비해 신호 전파 지연(propagation delay) 시간이 더 길다.\n④지구국에서 동일한 전력으로 신호를 송출하고 위성에서 수신할 때, 저궤도 위성의 수신신호세기는 정지궤도 위성보다 더 크다.",
+      "answer": 3,
+      "explanation": "같은 주파수와 안테나 이득 등 동일한 조건에서 전파 경로가 짧으면 자유공간 손실이 작다.",
+      "choiceNotes": [
+        "저궤도에는 극궤도 등도 있다.",
+        "공전 주기가 지구 자전 주기보다 짧다.",
+        "전파 거리가 짧아 지연도 작다.",
+        "송신전력이 같으면 경로 손실이 작은 저궤도에서 더 강하게 받는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-17",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "정보원 엔트로피",
+      "prompt": "총 4개의 정보원 심벌로 구성된 집합에서 각 심벌의 발생확률이 모두 동일할 때, 엔트로피[bit/symbol]는?",
+      "options": [
+        "0.5",
+        "1",
+        "2",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "총 4개의 정보원 심벌로 구성된 집합에서 각 심벌의 발생확률이 "
+            },
+            {
+              "type": "text",
+              "text": "모두 동일할 때, 엔트로피[bit/symbol]는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0.5"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "총 4개의 정보원 심벌로 구성된 집합에서 각 심벌의 발생확률이 모두 동일할 때, 엔트로피[bit/symbol]는?\n①0.5\n②1\n③2\n④4",
+      "answer": 2,
+      "explanation": "등확률 심벌이 네 개면 각각 확률은 1/4이다. 평균 정보량은 −log₂(1/4)이다.",
+      "choiceNotes": [
+        "한 심벌이 합에 기여하는 값이다.",
+        "등확률 두 심벌일 때의 값이다.",
+        "네 항 0.5씩 더해 2비트다.",
+        "심벌 개수에 로그를 취해야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-18",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "선 부호",
+      "prompt": "기저대역 전송을 위한 선 부호(line code)의 설명으로 옳은 것은?",
+      "options": [
+        "맨체스터 부호는 타이밍 동기화 정보를 추출할 수 있지만, 단극성(unipolar) NRZ 부호보다 점유 주파수 대역폭이 넓다.",
+        "단극성 NRZ 부호는 극성(polar) RZ 부호보다 점유 주파수 대역폭이 2배 넓다.",
+        "NRZ 부호는 비트 펄스 지속 시간(bit pulse duration) 동안에 펄스 전압의 부호를 1회 이상 반전시킨다.",
+        "단극성(unipolar)과 극성(polar)의 선 부호 모두 직류 성분을 포함하지 않는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  기저대역 전송을 위한 선 부호(line code)의 설명으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "맨체스터 부호는 타이밍 동기화 정보를 추출할 수 있지만, "
+              },
+              {
+                "type": "text",
+                "text": "단극성(unipolar) NRZ 부호보다 점유 주파수 대역폭이 넓다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단극성 NRZ 부호는 극성(polar) RZ 부호보다 점유 주파수 "
+              },
+              {
+                "type": "text",
+                "text": "대역폭이 2배 넓다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  NRZ 부호는 비트 펄스 지속 시간(bit pulse duration) 동안에 펄스 전압의 부호를 1회 이상 반전시킨다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단극성(unipolar)과 극성(polar)의 선 부호 모두 직류 성분을 "
+              },
+              {
+                "type": "text",
+                "text": "포함하지 않는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "기저대역 전송을 위한 선 부호(line code)의 설명으로 옳은 것은?\n①맨체스터 부호는 타이밍 동기화 정보를 추출할 수 있지만, 단극성(unipolar) NRZ 부호보다 점유 주파수 대역폭이 넓다.\n②단극성 NRZ 부호는 극성(polar) RZ 부호보다 점유 주파수 대역폭이 2배 넓다.\n③NRZ 부호는 비트 펄스 지속 시간(bit pulse duration) 동안에 펄스 전압의 부호를 1회 이상 반전시킨다.\n④단극성(unipolar)과 극성(polar)의 선 부호 모두 직류 성분을 포함하지 않는다.",
+      "answer": 0,
+      "explanation": "맨체스터 부호는 매 비트 중앙의 전이로 클록을 복원한다. 반 비트 단위로 신호가 바뀌어 NRZ보다 대역이 넓다.",
+      "choiceNotes": [
+        "동기 추출의 이점과 대역폭 증가를 함께 설명한다.",
+        "반 비트 폭의 RZ 쪽이 더 넓다.",
+        "NRZ는 한 비트 동안 레벨을 유지할 수 있다.",
+        "단극성 신호는 평균이 0이 아닐 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-19",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "OFDM 전송률",
+      "prompt": "부반송파들이 모두 16-QAM으로 변조된 OFDM(orthogonal frequency division multiplexing) 시스템에서 IDFT(inverse discrete Fourier transform)를 통해 생성된 OFDM 심벌의 길이는 8 [μs]이고 전체 대역폭은 10 [MHz]이다. 통신 채널의 최대 경로 시간 지연은 2 [μs]이고 OFDM 심벌 앞에 이 지연만큼의 순환전치(cyclic prefix)를 붙여서 전송할 때, 최대 전송속도[Mbps]는?",
+      "options": [
+        "26",
+        "32",
+        "40",
+        "48"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "부반송파들이 모두 16-QAM으로 변조된 OFDM(orthogonal frequency "
+            },
+            {
+              "type": "text",
+              "text": "division multiplexing) 시스템에서 IDFT(inverse discrete Fourier "
+            },
+            {
+              "type": "text",
+              "text": "transform)를 통해 생성된 OFDM 심벌의 길이는 8 ["
+            },
+            {
+              "type": "equation",
+              "sourceScript": "mu ",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "μ"
+                ]
+              ],
+              "label": "μ"
+            },
+            {
+              "type": "text",
+              "text": "s]이고 전체 "
+            },
+            {
+              "type": "text",
+              "text": "대역폭은 10 [MHz]이다. 통신 채널의 최대 경로 시간 지연은 "
+            },
+            {
+              "type": "text",
+              "text": "2 ["
+            },
+            {
+              "type": "equation",
+              "sourceScript": "mu ",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "μ"
+                ]
+              ],
+              "label": "μ"
+            },
+            {
+              "type": "text",
+              "text": "s]이고 OFDM 심벌 앞에 이 지연만큼의 순환전치(cyclic prefix)를 "
+            },
+            {
+              "type": "text",
+              "text": "붙여서 전송할 때, 최대 전송속도[Mbps]는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  26"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  32"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  40"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  48"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "부반송파들이 모두 16-QAM으로 변조된 OFDM(orthogonal frequency division multiplexing) 시스템에서 IDFT(inverse discrete Fourier transform)를 통해 생성된 OFDM 심벌의 길이는 8 [μs]이고 전체 대역폭은 10 [MHz]이다. 통신 채널의 최대 경로 시간 지연은 2 [μs]이고 OFDM 심벌 앞에 이 지연만큼의 순환전치(cyclic prefix)를 붙여서 전송할 때, 최대 전송속도[Mbps]는?\n①26\n②32\n③40\n④48",
+      "answer": 1,
+      "explanation": "부반송파 간격은 1/8μs＝125kHz다. 10MHz에 80개를 배치하고 각각 4비트를 보내면 320비트다. 순환전치를 포함한 시간은 10μs다.",
+      "choiceNotes": [
+        "10μs에 260비트로 계산한 값이다.",
+        "320비트를 10μs로 나누면 32Mbps다.",
+        "순환전치 시간을 빼고 계산한 값이다.",
+        "주어진 시간에 480비트를 보낼 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-communications-20",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "카슨의 법칙",
+      "prompt": "메시지 신호 m(t) ＝ 20cos(200×10^(3)πt)에 의해 최대 주파수 편이(deviation) Δf ＝ 500 [kHz]가 되도록 광대역 FM(wideband frequency modulation) 변조된 신호의 근사 대역폭[MHz]은? (단, 반송파의 주파수는 f_(c) ＝ 100 [MHz]이고, 카슨의 법칙(Carson’s law)을 이용하여 계산한다)",
+      "options": [
+        "0.6",
+        "1.2",
+        "1.8",
+        "2.4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  메시지 신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "m(t)",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "m(t)"
+            },
+            {
+              "type": "text",
+              "text": " ＝ "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "20cos(200 TIMES 10 ^{3} pi t)",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "20"
+                ],
+                [
+                  "mi",
+                  "cos"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "200"
+                ],
+                [
+                  "mo",
+                  "×"
+                ],
+                [
+                  "msup",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ],
+                [
+                  "mi",
+                  "π"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "20cos(200×10^(3)πt)"
+            },
+            {
+              "type": "text",
+              "text": "에 의해 최대 주파수 편이"
+            },
+            {
+              "type": "text",
+              "text": "(deviation) "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "TRIANGLE f",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "Δ"
+                ],
+                [
+                  "mi",
+                  "f"
+                ]
+              ],
+              "label": "Δf"
+            },
+            {
+              "type": "text",
+              "text": " ＝ 500 [kHz]가 되도록 광대역 FM(wideband "
+            },
+            {
+              "type": "text",
+              "text": "frequency modulation) 변조된 신호의 근사 대역폭[MHz]은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "반송파의 주파수는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "f _{c",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "c"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "f_(c)"
+            },
+            {
+              "type": "text",
+              "text": " ＝ 100 [MHz]이고, 카슨의 법칙(Carson’s law)을 "
+            },
+            {
+              "type": "text",
+              "text": "이용하여 계산한다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  0.6"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1.8"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2.4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "메시지 신호 m(t) ＝ 20cos(200×10^(3)πt)에 의해 최대 주파수 편이(deviation) Δf ＝ 500 [kHz]가 되도록 광대역 FM(wideband frequency modulation) 변조된 신호의 근사 대역폭[MHz]은? (단, 반송파의 주파수는 f_(c) ＝ 100 [MHz]이고, 카슨의 법칙(Carson’s law)을 이용하여 계산한다)\n①0.6\n②1.2\n③1.8\n④2.4",
+      "answer": 1,
+      "explanation": "메시지의 주파수는 200×10³π를 2π로 나눈 100kHz다. 근사 대역폭은 2(500＋100)kHz다.",
+      "choiceNotes": [
+        "한쪽 폭만 계산했다.",
+        "1,200kHz를 MHz로 환산한 값이다.",
+        "반폭을 900kHz로 과대평가했다.",
+        "양쪽을 포함한 폭에 다시 2를 곱했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c.hwpx",
+        "sha256": "06da0c82c7ff097a487a509ea2c8dc09e07043dbf33575c0d83a1fa6c402d84c",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}

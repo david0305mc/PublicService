@@ -1654,6 +1654,13 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                               '도수율 `TIMES` 연천인율': '도수율 × 연천인율'}
                     line.append(dict(type='text', text=labels[script], sourceScript=script))
                     continue
+                if image.get('com_2024'):
+                    if script == 'a != 0':
+                        line.append(dict(type='text', text='a ≠ 0', sourceScript=script))
+                        continue
+                    display = display.replace('aX', 'a X')
+                    if script == 'f _{c':
+                        display += '}'
                 if image.get('machine_2024') and 'sin LEFT' in display:
                     # In item 7 the four grouping braces before sine lack their final close.
                     assert display.count('{') == display.count('}') + 1 and display.endswith('RIGHT ]')
@@ -1733,6 +1740,15 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     fraction = '/'.join(''.join(c.itertext()) for c in cells)
                     assert fraction in ('1/3', '2/3', '3/2')
                     line.append(dict(type='text', text=fraction))
+                elif image.get('com_2024'):
+                    # Item 15 splits the constellation across four single-cell frames.
+                    a, b = [''.join(x.text.split()) for x in ET.fromstring(xml).iterfind('.//{*}script')]
+                    f = '{1}over{sqrt{2}}'
+                    coords = {('LEFT{LEFT('+f, f+'RIGHT)'): '{ (1/√2, 1/√2), ',
+                              ('LEFT.LEFT(-'+f, f+'RIGHT)'): '(−1/√2, 1/√2), ',
+                              ('LEFT(-'+f, '-'+f+'RIGHT)'): '(−1/√2, −1/√2), ',
+                              ('LEFT('+f, '-'+f+'RIGHT)RIGHT}'): '(1/√2, −1/√2) }'}
+                    line.append(dict(type='text', text=coords[a, b]))
                 elif image.get('electrical_2025'):
                     # Two stacked single cells share the printed fraction bar.
                     cells = ET.fromstring(xml).findall('./{*}tr/{*}tc')
@@ -1928,6 +1944,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['wireless_2024'] = folder == 'images/national/2024/wireless/'
     paths['safety_2024'] = folder == 'images/national/2024/safety/'
     paths['algo_2024'] = folder == 'images/national/2024/algorithms/'
+    paths['com_2024'] = folder == 'images/local/2024/communications/'
     paths['machine_2024'] = folder == 'images/national/2024/machine/'
     paths['industrial_2024'] = industrial_2024
     paths['industrial_2025'] = folder == 'images/national/2025/industrialchemistry/'
@@ -1970,7 +1987,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',
-                 native_math=beam or folder in ('images/national/2024/structure/', 'images/local/2024/structure/') or folder == 'images/local/2025/communications/' or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
+                 native_math=beam or folder in ('images/national/2024/structure/', 'images/local/2024/structure/') or folder in ('images/local/2024/communications/', 'images/local/2025/communications/') or folder == 'images/local/2025/structure/' or forestry or r['subjectId'] in MATH_SUBJECTS, chemical=r['subjectId'] in CHEMICAL_SUBJECTS,
                  chemistry=r['subjectId'] == 'chemistry', accounting=r['subjectId'] in ('accounting', 'accountingprinciples'))
     included = [q for q in draft['questions'] if q['number'] not in pending]
     assert len(included) == len(r['solutions'])

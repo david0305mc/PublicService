@@ -1001,6 +1001,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('기지점 B Y(E)', rows[19]['prompt'])
         self.assertEqual(rows[19]['options'][3], '315°')
 
+    def test_2024_local_communications(self):
+        rows = read('mobile/content/nine-history/local-2024-communications.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 4, 1, 3, 2, 4, 2, 1, 3, 2, 4, 2, 4, 1, 3, 4, 3, 1, 2, 2])
+        self.assertIn('a ≠ 0', rows[10]['options'][2])
+        self.assertIn('X(f)*H(f)', rows[11]['options'][0])
+        self.assertIn('{ (1/√2, 1/√2), (−1/√2, 1/√2), (−1/√2, −1/√2), (1/√2, −1/√2) }', rows[14]['prompt'])
+        self.assertIn('Δf', rows[19]['prompt'])
+        self.assertIn('f_(c)', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
