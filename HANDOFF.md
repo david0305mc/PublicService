@@ -1521,3 +1521,9 @@
 - [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2022-wireless.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 계산 9문항 검산, 단위와 지수 대조
 - 앱 mobile-a2dfd78c7b65d9de4650, 기존 15,600문항 원장 유지, 총 15,620문항. 9급 누적 10,721개. Python 147개, Node 5개, Flutter 915개(360 폭 포함), 이미지 4,242개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 839개 번호에 무효 문항 포함. 다음은 2022 국가직 경제학개론 가책형 1번.
+
+### 2022년 국가직 경제학개론 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2022-economicsintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 2개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 그림 2개와 성장회계 식을 인쇄면대로 복원. 계산 8문항 검산
+- 앱 mobile-ef7b7fc17044717e992b, 기존 15,620문항 원장 유지, 총 15,640문항. 9급 누적 10,741개. Python 147개, Node 5개, Flutter 916개(360 폭 포함), 이미지 4,244개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 819개 번호에 무효 문항 포함. 다음은 2022 국가직 공업화학 가책형 1번.
