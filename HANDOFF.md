@@ -903,3 +903,10 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-cadastralcomputing.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. [지적원도 작업기준](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000191851), [운영규정](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000206334), [세계측지계 변환규정](https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000200212), [기본공간정보](https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000239484), 시험일 공간정보관리법 제2·76조의2~4 참조. 17번 분수와 18번 3×3 입력 격자 두 개 및 선택지 격자 네 개 복원, 셀별 XOR 검산.
 - 앱 mobile-d6e51bb149804a5ef0a8, 기존 13,560문항 원장 유지, 총 13,580문항. 9급 누적 8,681개. Python 124개, Node 5개, Flutter 553개(360 폭 포함), 이미지 3,965개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,879개 번호에 무효 문항 포함. 다음은 2024 지방직 지적측량 C책형 1번, 이어 통신이론.
+
+### 2024년 지방직 지적측량 C책형
+
+- [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2024-cadastralsurvey.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 시험일 공간정보관리법 제2·23·73조, [시행령 별표 2](https://www.law.go.kr/LSW/flDownload.do?flSeq=166005101), 지적측량 시행규칙 제2·4·15·17·18조, 지적재조사법 제2·3·5·10·14조, [GNSS 측량규정](https://www.law.go.kr/LSW/flDownload.do?flSeq=155838899) 등 참조. 17번 TIFF와 WebP 대조, 7번 59.98m·16번 90m·19번 배분량 0.4mm·20번 315° 검산.
+- 앱 mobile-dab82a288af257336160, 기존 13,580문항 원장 유지, 총 13,600문항. 9급 누적 8,701개. Python 125개, Node 5개, Flutter 564개(360 폭 포함), 이미지 3,966개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,859개 번호에 무효 문항 포함. 다음은 2024 지방직 통신이론 C책형 1번, 이어 화학.
+- 스테이징한 전체 트리의 깨끗한 체크아웃에서 앱을 생성하고 원장·이력·앱 인덱스 일치를 확인했다.

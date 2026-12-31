@@ -990,6 +990,17 @@ class ReviewedNineHistory(unittest.TestCase):
         answers = [t['rows'] for option in q['content']['options'] for line in option for t in line if t['type'] == 'table']
         self.assertEqual([i for i, grid in enumerate(answers) if grid == expected], [q['answer']])
 
+    def test_2024_local_cadastralsurvey(self):
+        rows = read('mobile/content/nine-history/local-2024-cadastralsurvey.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [3, 4, 3, 1, 4, 1, 2, 3, 2, 4, 1, 3, 2, 3, 2, 1, 2, 4, 1, 4])
+        self.assertIn('59.98', rows[6]['options'][1])
+        self.assertIn('θ', rows[16]['prompt'])
+        self.assertNotIn('theta', rows[16]['prompt'])
+        self.assertEqual(rows[18]['options'][0].split(), ['1.0', 'mm이하', '0.4', 'mm'])
+        self.assertIn('A̅B̅', rows[19]['prompt'])
+        self.assertIn('기지점 B Y(E)', rows[19]['prompt'])
+        self.assertEqual(rows[19]['options'][3], '315°')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

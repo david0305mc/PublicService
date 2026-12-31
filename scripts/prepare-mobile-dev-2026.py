@@ -677,6 +677,10 @@ def table(xml, accounting=False, algorithms=False):
         assert 'S1S2, S1S3' in rows[0][0]
         return dict(type='text', text=rows[0][0].replace('S1S2, S1S3', 'S₁S₂, S₁S₃'))
     header = [v.strip() for v in rows[0]]
+    if header == ['기지점 A', '기지점 B']:
+        assert list(map(len, rows)) == [2, 4, 4]
+        return dict(type='table', caption='기지점 좌표',
+                    rows=[[header[i // 2]+' '+v for i, v in enumerate(rows[1])], rows[2]])
     if header in (['', '본표제', '전사'], ['저자', '저작']) or header[:1] == ['245']:
         caption = {'': '본표제 전사', '저자': '저자와 저작', '245': '서지 레코드'}[rows[0][0]]
         return dict(type='table', caption=caption, rows=rows)
@@ -2131,6 +2135,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = '사용자 패스워드와 (가)를 합쳐 (나)에 입력한 뒤 암호화된 패스워드를 (다)에 저장하는 흐름'
         if folder == 'images/national/2024/landscape/' and n == 11:
             paths['alt'] = '오른쪽 위로 뻗은 가지의 아래에 A, 그보다 바깥쪽 위에 B가 있다. 줄기와 가지가 만나는 위쪽 선이 ㉠, 아래쪽의 부푼 부분이 ㉡이다.'
+        if folder == 'images/local/2024/cadastralsurvey/' and n == 17:
+            paths['alt'] = '원점의 북·동 좌표축과 P점에서 도북 방향을 기준으로 왼쪽 진북 방향까지 표시한 각 θ'
         if folder == 'images/local/2024/forest/' and n == 9:
             paths['alt'] = '40·60·80년생 상층목 아래 작은 나무들이 여러 줄기로 모여 있고 하층 줄기에 가로선이 표시된 중림'
         if folder == 'images/local/2024/machines/':
@@ -2370,6 +2376,10 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             for option, description in zip(options, labels[n]):
                 figure, = [t for line in option for t in line if t['type'] == 'image']
                 figure['alt'] = description
+        if folder == 'images/local/2024/cadastralsurvey/' and n in (17, 20):
+            key, symbol = ('theta', 'θ') if n == 17 else ('{bar{rmAB}}', 'A̅B̅')
+            mark, = [t for line in prompt for t in line if t.get('text') == key]
+            mark['text'] = symbol
         if folder == 'images/local/2024/cadastralcomputing/' and n == 17:
             for option in options:
                 frac, = [t for line in option for t in line if t['type'] == 'table']
