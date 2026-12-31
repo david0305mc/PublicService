@@ -96,7 +96,8 @@ void main() {
   });
   test('reformatted police papers identify the reading copy', () {
     final paper = sheets.singleWhere(
-      (g) => g['paperUrl'].toString().contains('QANdx=140237&') &&
+      (g) =>
+          g['paperUrl'].toString().contains('QANdx=140237&') &&
           g['subject'] == '헌법',
     );
     expect(paper['solutionCount'], 20);
@@ -171,5 +172,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('헌법 답안지'), findsOneWidget);
     expect(find.text('응답 0/20'), findsOneWidget);
+  });
+
+  testWidgets('catalog falls back to a year the chosen agency has', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(home: PaperCatalog(papers: Future.value(sheets))),
+    );
+    await tester.pumpAndSettle();
+    for (final (label, exam) in [
+      ('계리직', '2026 우정9급(계리) 가책형'),
+      ('기상직', '2026 기상직 7급 공채 제2차 나책형'),
+      ('고졸 경채', '2026 지방직 9급 고졸 경채 A책형'),
+      ('소방', '2026 소방'),
+    ]) {
+      await tester.tap(find.text('경찰'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2023'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(exam), findsWidgets);
+      expect(tester.takeException(), isNull);
+    }
   });
 }

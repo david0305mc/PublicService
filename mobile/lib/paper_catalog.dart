@@ -114,13 +114,23 @@ class _PaperCatalogState extends State<PaperCatalog> {
                     '경찰청': '경찰',
                     '소방청': '소방',
                     '국사편찬위원회': '한능검',
+                    '우정사업본부': '계리직',
+                    '기상청': '기상직',
+                    '인사혁신처': '고졸 경채',
                   }.entries)
                     ChoiceChip(
                       label: Text(a.value),
                       selected: agency == a.key,
                       onSelected: (_) => setState(() {
                         agency = a.key;
-                        if (agency == '소방청') year = '2026';
+                        final own = snapshot.data!
+                            .where((g) => g['agency'] == agency)
+                            .map(
+                              (g) => (g['examDate'] as String).substring(0, 4),
+                            )
+                            .toSet();
+                        // Some agencies only have sheets for the latest year.
+                        if (!own.contains(year)) year = own.first;
                       }),
                     ),
                 ],

@@ -11,9 +11,9 @@ void main() {
         if (paperIds.contains(g['guideId'])) g['guideId'] as String: g,
     };
   });
-  test('2026 final keys cover 476 distinct questions', () {
-    expect(guides.length, 12);
-    expect(guides.values.expand((g) => g['items'] as List).length, 476);
+  test('2026 final keys cover 889 distinct questions', () {
+    expect(guides.length, 32);
+    expect(guides.values.expand((g) => g['items'] as List).length, 889);
     for (final g in guides.values) {
       for (final q in g['items']) {
         expect(q['answer'], inInclusiveRange(1, q['notes'].length as int));
@@ -49,6 +49,24 @@ void main() {
       expect(find.text('응답 0/${items.length}'), findsOneWidget);
     });
   }
+  test('postal, weather and high school sheets keep every number', () {
+    const agencies = {'우정사업본부': (4, 80), '기상청': (5, 113), '인사혁신처': (11, 220)};
+    for (final MapEntry(key: agency, value: (papers, count))
+        in agencies.entries) {
+      final own = guides.values.where((g) => g['agency'] == agency);
+      expect(own.length, papers);
+      expect(own.expand((g) => g['items'] as List).length, count);
+      for (final g in own) {
+        final numbers = [
+          for (final q in [...g['items'], ...g['pending']]) q['number'] as int,
+        ]..sort();
+        expect(numbers, List.generate(numbers.length, (i) => i + 1));
+        expect(numbers.length, g['exam'].contains('7급') ? 25 : 20);
+      }
+    }
+    expect(guides['kma7dynamics']!['pending'].single['number'], 13);
+    expect(guides['kma7physical']!['pending'].single['number'], 7);
+  });
   testWidgets('public fire law uses the mapped order', (tester) async {
     await tester.pumpWidget(
       MaterialApp(home: PaperSheet(guide: guides['firelaw']!, public: true)),
