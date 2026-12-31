@@ -199,7 +199,14 @@ extension _ReviewViews on _HomeState {
       scrollDirection: Axis.horizontal,
       child: Row(children: children),
     );
-    return CustomScrollView(
+    final split = _twoPanes(context) && plan.pool.isNotEmpty;
+    final focus = split
+        ? plan.pool.firstWhere(
+            (q) => q.id == tabletReviewId,
+            orElse: () => plan.pool.first,
+          )
+        : null;
+    final list = CustomScrollView(
       controller: r.scroll,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
@@ -346,10 +353,64 @@ extension _ReviewViews on _HomeState {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           sliver: SliverList.builder(
             itemCount: plan.pool.length,
-            itemBuilder: (_, i) => reviewRow(plan, plan.pool[i]),
+            itemBuilder: (_, i) =>
+                reviewRow(plan, plan.pool[i], focused: plan.pool[i] == focus),
           ),
         ),
       ],
+    );
+    if (focus == null) return list;
+    return _TabletPair(
+      left: list,
+      right: KeyedSubtree(
+        key: ValueKey(focus.id),
+        child: _QuestionTextGate(
+          bank: c.bank,
+          questions: [focus],
+          title: '문제 미리보기',
+          builder: (_) => ListView(
+            primary: false,
+            padding: const EdgeInsets.all(16),
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      '문제 미리보기',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ),
+                  FilledButton.icon(
+                    icon: const Icon(Icons.play_arrow),
+                    onPressed: c.busy
+                        ? null
+                        : () => begin([focus], label: '복습', mode: 'review'),
+                    label: const Text('문제 풀기'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                focus.label,
+                style: const TextStyle(
+                  color: pine,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 12),
+              panel(PaperHtml(focus.presentation.stem)),
+              _AnswerChoices(
+                question: focus,
+                selected: null,
+                keyPrefix: 'preview',
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -601,7 +662,7 @@ extension _ReviewViews on _HomeState {
     );
   }
 
-  Widget reviewRow(_ReviewPlan plan, Question q) {
+  Widget reviewRow(_ReviewPlan plan, Question q, {bool focused = false}) {
     final starred = plan.stars.contains(q.id);
     final mistakes = plan.errors[q.id] ?? 0;
     final last = plan.last(q);
@@ -618,10 +679,15 @@ extension _ReviewViews on _HomeState {
         : ('복습', pine);
     void start() => begin([q], label: '복습', mode: 'review');
     return Card(
+      color: focused ? const Color(0xffe2f6ee) : null,
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: c.busy ? null : start,
+        onTap: c.busy
+            ? null
+            : _twoPanes(context)
+            ? () => updateView(() => tabletReviewId = q.id)
+            : start,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 4, 10, 8),
           child: Column(

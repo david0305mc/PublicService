@@ -406,6 +406,116 @@ class _TimedExamViewState extends State<_TimedExamView>
       final paused = m['runningSince'] == null;
       final remaining = mockRemaining(m, DateTime.now());
       final locked = paused || remaining == 0 || c.busy || finishing;
+      final split = !paused && _twoPanes(context);
+      final stem = <Widget>[
+        if (!paused) ...[
+          const SizedBox(height: 18),
+          Text('${c.bank.subjectName(q.subject)} · 원문 ${q.data['number']}번'),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: PaperHtml(q.presentation.stem),
+            ),
+          ),
+        ],
+      ];
+      final answers = ListView(
+        controller: scroll,
+        padding: const EdgeInsets.all(20),
+        children: [
+          if (paused)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: FilledButton(
+                onPressed: c.busy ? null : () => act(() => c.resumeMock()),
+                child: const Text('모의고사 재개'),
+              ),
+            ),
+          if (!paused) ...[
+            if (!split) ...stem,
+            _AnswerChoices(
+              question: q,
+              selected: m['answers'][q.id] as int?,
+              keyPrefix: 'mock-option',
+              onSelect: locked ? null : (i) => act(() => c.chooseMockAnswer(i)),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton(
+                  onPressed: locked
+                      ? null
+                      : () => act(() => c.chooseMockAnswer(null)),
+                  child: const Text('답안 지우기'),
+                ),
+                TextButton.icon(
+                  onPressed: locked ? null : () => act(c.flagMock),
+                  icon: Icon(
+                    (m['flags'] as List).contains(q.id)
+                        ? Icons.flag
+                        : Icons.flag_outlined,
+                  ),
+                  label: const Text('다시 볼 문항'),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: locked || index == 0
+                    ? null
+                    : () => act(() async {
+                        await c.moveMock(index - 1);
+                        if (scroll.hasClients) scroll.jumpTo(0);
+                      }),
+                child: const Text('이전 문항'),
+              ),
+              OutlinedButton(
+                onPressed: locked || index + 1 >= m['ids'].length
+                    ? null
+                    : () => act(() async {
+                        await c.moveMock(index + 1);
+                        if (scroll.hasClients) scroll.jumpTo(0);
+                      }),
+                child: const Text('다음 문항'),
+              ),
+            ],
+          ),
+          ExpansionTile(
+            title: const Text('전체 답안 보기'),
+            subtitle: const Text('● 답안 저장 · ⚑ 다시 볼 문항'),
+            children: [
+              Wrap(
+                spacing: 4,
+                runSpacing: 4,
+                children: [
+                  for (var i = 0; i < m['ids'].length; i++)
+                    OutlinedButton(
+                      onPressed: locked
+                          ? null
+                          : () => act(() async {
+                              await c.moveMock(i);
+                              if (scroll.hasClients) scroll.jumpTo(0);
+                            }),
+                      child: Text(
+                        '${i + 1}${m['answers'].containsKey(m['ids'][i]) ? ' ●' : ''}${m['flags'].contains(m['ids'][i]) ? ' ⚑' : ''}',
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: c.busy || finishing ? null : submit,
+            child: const Text('모의고사 제출'),
+          ),
+        ],
+      );
       return Scaffold(
         appBar: AppBar(
           title: Text(
@@ -453,116 +563,17 @@ class _TimedExamViewState extends State<_TimedExamView>
                 ),
               ),
               Expanded(
-                child: ListView(
-                  controller: scroll,
-                  padding: const EdgeInsets.all(20),
-                  children: [
-                    if (paused)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: FilledButton(
-                          onPressed: c.busy
-                              ? null
-                              : () => act(() => c.resumeMock()),
-                          child: const Text('모의고사 재개'),
+                child: split
+                    ? _TabletPair(
+                        left: ListView(
+                          key: ValueKey(q.id),
+                          primary: false,
+                          padding: const EdgeInsets.all(20),
+                          children: stem,
                         ),
-                      ),
-                    if (!paused) ...[
-                      const SizedBox(height: 18),
-                      Text(
-                        '${c.bank.subjectName(q.subject)} · 원문 ${q.data['number']}번',
-                      ),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: PaperHtml(q.presentation.stem),
-                        ),
-                      ),
-                      _AnswerChoices(
-                        question: q,
-                        selected: m['answers'][q.id] as int?,
-                        keyPrefix: 'mock-option',
-                        onSelect: locked
-                            ? null
-                            : (i) => act(() => c.chooseMockAnswer(i)),
-                      ),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          TextButton(
-                            onPressed: locked
-                                ? null
-                                : () => act(() => c.chooseMockAnswer(null)),
-                            child: const Text('답안 지우기'),
-                          ),
-                          TextButton.icon(
-                            onPressed: locked ? null : () => act(c.flagMock),
-                            icon: Icon(
-                              (m['flags'] as List).contains(q.id)
-                                  ? Icons.flag
-                                  : Icons.flag_outlined,
-                            ),
-                            label: const Text('다시 볼 문항'),
-                          ),
-                        ],
-                      ),
-                    ],
-                    const SizedBox(height: 16),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        OutlinedButton(
-                          onPressed: locked || index == 0
-                              ? null
-                              : () => act(() async {
-                                  await c.moveMock(index - 1);
-                                  if (scroll.hasClients) scroll.jumpTo(0);
-                                }),
-                          child: const Text('이전 문항'),
-                        ),
-                        OutlinedButton(
-                          onPressed: locked || index + 1 >= m['ids'].length
-                              ? null
-                              : () => act(() async {
-                                  await c.moveMock(index + 1);
-                                  if (scroll.hasClients) scroll.jumpTo(0);
-                                }),
-                          child: const Text('다음 문항'),
-                        ),
-                      ],
-                    ),
-                    ExpansionTile(
-                      title: const Text('전체 답안 보기'),
-                      subtitle: const Text('● 답안 저장 · ⚑ 다시 볼 문항'),
-                      children: [
-                        Wrap(
-                          spacing: 4,
-                          runSpacing: 4,
-                          children: [
-                            for (var i = 0; i < m['ids'].length; i++)
-                              OutlinedButton(
-                                onPressed: locked
-                                    ? null
-                                    : () => act(() async {
-                                        await c.moveMock(i);
-                                        if (scroll.hasClients) scroll.jumpTo(0);
-                                      }),
-                                child: Text(
-                                  '${i + 1}${m['answers'].containsKey(m['ids'][i]) ? ' ●' : ''}${m['flags'].contains(m['ids'][i]) ? ' ⚑' : ''}',
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: c.busy || finishing ? null : submit,
-                      child: const Text('모의고사 제출'),
-                    ),
-                  ],
-                ),
+                        right: answers,
+                      )
+                    : answers,
               ),
             ],
           ),

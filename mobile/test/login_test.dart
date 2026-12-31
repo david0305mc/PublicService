@@ -149,6 +149,9 @@ void main() {
   testWidgets(
     'my page reopens provider selection and guest returns without replacing the home',
     (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final c = await StudyController.load(MemoryStorage(), bank);
       await c.skipExamIntro();
       await tester.pumpWidget(GongbuApp(controller: c));

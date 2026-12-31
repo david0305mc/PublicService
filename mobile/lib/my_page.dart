@@ -73,255 +73,267 @@ extension _MyPage on _HomeState {
         ),
       ),
     );
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
-      children: [
-        Card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (guest) ...[
-                const ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Color(0xffe0efe8),
-                    child: Icon(Icons.person_outline, color: pine),
-                  ),
-                  title: Text(
-                    '게스트로 학습 중',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                  ),
-                  subtitle: Text('이 기기에만 저장 중'),
+    final accountCards = <Widget>[
+      Card(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (guest) ...[
+              const ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: Color(0xffe0efe8),
+                  child: Icon(Icons.person_outline, color: pine),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    sync?.enabled == true
-                        ? '로그인하면 핵심 기록이 자동으로 동기화돼요.'
-                        : '앱을 삭제하거나 기기를 잃어버리면 기록을 복구할 수 없어요.',
-                    style: const TextStyle(fontSize: 13, height: 1.5),
-                  ),
+                title: Text(
+                  '게스트로 학습 중',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
-              ] else
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: google || (sync?.active ?? false)
-                      ? GoogleAccountCard(controller: c)
-                      : const SignedOutAccountCard(),
+                subtitle: Text('이 기기에만 저장 중'),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  sync?.enabled == true
+                      ? '로그인하면 핵심 기록이 자동으로 동기화돼요.'
+                      : '앱을 삭제하거나 기기를 잃어버리면 기록을 복구할 수 없어요.',
+                  style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
-              if (!(sync?.active ?? false) && !google)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                  child: OutlinedButton.icon(
-                    onPressed: c.busy
-                        ? null
-                        : () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (routeContext) => LoginScreen(
-                                controller: c,
-                                onGoogleConnected: () {
-                                  if (routeContext.mounted) {
-                                    Navigator.of(routeContext).pop();
-                                  }
-                                },
-                                onGuest: () async {
-                                  await c.continueAsGuest();
-                                  if (routeContext.mounted) {
-                                    Navigator.of(routeContext).pop();
-                                  }
-                                },
-                              ),
-                            ),
-                          ),
-                    icon: const Icon(Icons.login),
-                    label: const Text('로그인 방법 보기'),
-                  ),
-                ),
-              if (c.state['mobileBeforeMerge'] != null)
-                TextButton(
+              ),
+            ] else
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: google || (sync?.active ?? false)
+                    ? GoogleAccountCard(controller: c)
+                    : const SignedOutAccountCard(),
+              ),
+            if (!(sync?.active ?? false) && !google)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: OutlinedButton.icon(
                   onPressed: c.busy
                       ? null
-                      : () async {
-                          final confirmed = await showDialog<bool>(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('합치기 전 기록으로 돌아갈까요?'),
-                              content: Text(
-                                '합친 뒤 추가한 기록도 바뀝니다.${c.account == null ? '' : ' 로그인한 계정과 다른 기기에도 반영됩니다.'}',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () =>
-                                      Navigator.pop(context, false),
-                                  child: const Text('취소'),
-                                ),
-                                FilledButton(
-                                  onPressed: () => Navigator.pop(context, true),
-                                  child: const Text('되돌리기'),
-                                ),
-                              ],
+                      : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (routeContext) => LoginScreen(
+                              controller: c,
+                              onGoogleConnected: () {
+                                if (routeContext.mounted) {
+                                  Navigator.of(routeContext).pop();
+                                }
+                              },
+                              onGuest: () async {
+                                await c.continueAsGuest();
+                                if (routeContext.mounted) {
+                                  Navigator.of(routeContext).pop();
+                                }
+                              },
                             ),
-                          );
-                          if (confirmed == true) {
-                            await perform(c.undoMerge);
-                          }
-                        },
-                  child: const Text('합치기 전 기록으로 되돌리기'),
-                ),
-
-              const Divider(height: 12, indent: 16, endIndent: 16),
-              ListTile(
-                leading: const Icon(Icons.flag_outlined, color: pine),
-                title: Text(
-                  c.examTitle,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                trailing: const Text(
-                  '시험 변경 ›',
-                  style: TextStyle(color: pine, fontWeight: FontWeight.bold),
-                ),
-                onTap: c.busy ? null : chooseExamV2,
-              ),
-            ],
-          ),
-        ),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    const SizedBox(width: 6),
-                    const Expanded(
-                      child: Text(
-                        '학습 요약',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 18,
+                          ),
                         ),
-                      ),
-                    ),
-                    TextButton(onPressed: showStats, child: const Text('자세히')),
-                  ],
+                  icon: const Icon(Icons.login),
+                  label: const Text('로그인 방법 보기'),
                 ),
-                Row(
-                  children: [
-                    metric(
-                      '학습 문항',
-                      '${c.progress.length}개',
-                      Icons.task_alt,
-                      showStats,
-                    ),
-                    metric(
-                      '정답률',
-                      totals.all.accuracy,
-                      Icons.track_changes,
-                      showStats,
-                    ),
-                    metric(
-                      '연속 학습',
-                      '${totals.streak}일',
-                      Icons.local_fire_department_rounded,
-                      showStats,
-                      color: const Color(0xffda5e22),
-                    ),
-                  ],
-                ),
-                const Divider(height: 10),
-                Row(
-                  children: [
-                    metric(
-                      '내 책장',
-                      '${c.savedPapers.length}권',
-                      Icons.menu_book_outlined,
-                      () => updateView(() {
-                        shelf.reset();
-                        scope = ExamScope.all;
-                        tab = 2;
-                      }),
-                    ),
-                    metric(
-                      '오답',
-                      '${wrong.length}개',
-                      Icons.edit_note,
-                      () => openMistakes(),
-                      color: const Color(0xffbb493c),
-                    ),
-                    metric(
-                      '누적 포인트',
-                      '${c.points}P',
-                      Icons.stars_rounded,
-                      showStats,
-                      color: const Color(0xffce870b),
-                    ),
-                  ],
-                ),
-              ],
+              ),
+            if (c.state['mobileBeforeMerge'] != null)
+              TextButton(
+                onPressed: c.busy
+                    ? null
+                    : () async {
+                        final confirmed = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('합치기 전 기록으로 돌아갈까요?'),
+                            content: Text(
+                              '합친 뒤 추가한 기록도 바뀝니다.${c.account == null ? '' : ' 로그인한 계정과 다른 기기에도 반영됩니다.'}',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: const Text('취소'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(context, true),
+                                child: const Text('되돌리기'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (confirmed == true) {
+                          await perform(c.undoMerge);
+                        }
+                      },
+                child: const Text('합치기 전 기록으로 되돌리기'),
+              ),
+
+            const Divider(height: 12, indent: 16, endIndent: 16),
+            ListTile(
+              leading: const Icon(Icons.flag_outlined, color: pine),
+              title: Text(
+                c.examTitle,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              trailing: const Text(
+                '시험 변경 ›',
+                style: TextStyle(color: pine, fontWeight: FontWeight.bold),
+              ),
+              onTap: c.busy ? null : chooseExamV2,
             ),
-          ),
+          ],
         ),
-        _Calendar(days),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.insights, color: pine),
-            title: const Text('과목별 분석'),
-            subtitle: const Text('취약 과목부터 오답 복습하기'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: showStats,
-          ),
-        ),
-        Card(
+      ),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
           child: Column(
             children: [
-              ListTile(
-                leading: const Icon(Icons.track_changes),
-                title: const Text('하루 목표'),
-                trailing: Text(
-                  "${c.state['settings']['dailyGoal']}문항  ›",
-                  style: const TextStyle(
-                    color: pine,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                onTap: chooseGoal,
-              ),
-              const ExpansionTile(
-                leading: Icon(Icons.privacy_tip_outlined),
-                title: Text('개인정보 및 기록 관리'),
-                childrenPadding: EdgeInsets.all(12),
-                children: [PrivacyLinks()],
-              ),
-              ExpansionTile(
-                leading: Badge(
-                  isLabelVisible: updates?.showNotice ?? false,
-                  child: const Icon(Icons.info_outline),
-                ),
-                title: const Text('앱 및 자료 안내'),
-                subtitle: updates?.showNotice == true
-                    ? const Text('새 버전이 있어요')
-                    : null,
-                childrenPadding: const EdgeInsets.all(16),
+              Row(
                 children: [
-                  if (updates != null) const AppUpdateSettings(),
-                  const Text(
-                    '스마트 기출은 정부 기관의 공식 앱이 아닙니다.\n기출 원문·공식 최종정답과 자체 해설을 구분합니다. 자체 해설은 전문 감수 완료를 뜻하지 않습니다.\n일부 문자 전사 문항은 표·그림 확인에 공식 원본이 필요합니다. 원본 링크는 온라인에서 열립니다.\n한능검 자료의 상업 이용 권한 확인은 미완료입니다.',
-                    style: TextStyle(height: 1.7),
+                  const SizedBox(width: 6),
+                  const Expanded(
+                    child: Text(
+                      '학습 요약',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    '자료 ${c.bank.version}',
-                    style: const TextStyle(fontSize: 12),
+                  TextButton(onPressed: showStats, child: const Text('자세히')),
+                ],
+              ),
+              Row(
+                children: [
+                  metric(
+                    '학습 문항',
+                    '${c.progress.length}개',
+                    Icons.task_alt,
+                    showStats,
+                  ),
+                  metric(
+                    '정답률',
+                    totals.all.accuracy,
+                    Icons.track_changes,
+                    showStats,
+                  ),
+                  metric(
+                    '연속 학습',
+                    '${totals.streak}일',
+                    Icons.local_fire_department_rounded,
+                    showStats,
+                    color: const Color(0xffda5e22),
+                  ),
+                ],
+              ),
+              const Divider(height: 10),
+              Row(
+                children: [
+                  metric(
+                    '내 책장',
+                    '${c.savedPapers.length}권',
+                    Icons.menu_book_outlined,
+                    () => updateView(() {
+                      shelf.reset();
+                      scope = ExamScope.all;
+                      tab = 2;
+                    }),
+                  ),
+                  metric(
+                    '오답',
+                    '${wrong.length}개',
+                    Icons.edit_note,
+                    () => openMistakes(),
+                    color: const Color(0xffbb493c),
+                  ),
+                  metric(
+                    '누적 포인트',
+                    '${c.points}P',
+                    Icons.stars_rounded,
+                    showStats,
+                    color: const Color(0xffce870b),
                   ),
                 ],
               ),
             ],
           ),
         ),
-      ],
+      ),
+    ];
+    final calendar = _Calendar(days);
+    final insights = <Widget>[
+      calendar,
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.insights, color: pine),
+          title: const Text('과목별 분석'),
+          subtitle: const Text('취약 과목부터 오답 복습하기'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: showStats,
+        ),
+      ),
+    ];
+    final preferences = <Widget>[
+      Card(
+        child: Column(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.track_changes),
+              title: const Text('하루 목표'),
+              trailing: Text(
+                "${c.state['settings']['dailyGoal']}문항  ›",
+                style: const TextStyle(
+                  color: pine,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              onTap: chooseGoal,
+            ),
+            const ExpansionTile(
+              leading: Icon(Icons.privacy_tip_outlined),
+              title: Text('개인정보 및 기록 관리'),
+              childrenPadding: EdgeInsets.all(12),
+              children: [PrivacyLinks()],
+            ),
+            ExpansionTile(
+              leading: Badge(
+                isLabelVisible: updates?.showNotice ?? false,
+                child: const Icon(Icons.info_outline),
+              ),
+              title: const Text('앱 및 자료 안내'),
+              subtitle: updates?.showNotice == true
+                  ? const Text('새 버전이 있어요')
+                  : null,
+              childrenPadding: const EdgeInsets.all(16),
+              children: [
+                if (updates != null) const AppUpdateSettings(),
+                const Text(
+                  '스마트 기출은 정부 기관의 공식 앱이 아닙니다.\n기출 원문·공식 최종정답과 자체 해설을 구분합니다. 자체 해설은 전문 감수 완료를 뜻하지 않습니다.\n일부 문자 전사 문항은 표·그림 확인에 공식 원본이 필요합니다. 원본 링크는 온라인에서 열립니다.\n한능검 자료의 상업 이용 권한 확인은 미완료입니다.',
+                  style: TextStyle(height: 1.7),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '자료 ${c.bank.version}',
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ];
+    Widget list(List<Widget> children) => ListView(
+      padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
+      children: children,
     );
+    if (_twoPanes(context) && tab == 4) {
+      return _TabletPair(
+        left: list([...accountCards, ...preferences]),
+        right: stats(calendar: calendar),
+      );
+    }
+    return list([...accountCards, ...insights, ...preferences]);
   }
 
-  Widget stats() {
+  Widget stats({Widget? calendar}) {
     final now = DateTime.now();
     var all = !c.hasExam;
     return StatefulBuilder(
@@ -360,28 +372,31 @@ extension _MyPage on _HomeState {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  panel(
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
+                  if (calendar != null)
+                    calendar
+                  else
+                    panel(
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
-                        ),
-                        Text(
-                          '오늘 +${c.pointsOn(dayKey(now))}P · 지난주 ${c.pointsLastWeek(now)}P',
-                        ),
-                        const SizedBox(height: 6),
-                        const Text(
-                          '정답은 문항당 하루 1P씩 쌓여요. 매주 월요일에 주간 집계가 시작돼요.',
-                          style: TextStyle(fontSize: 13),
-                        ),
-                      ],
+                          Text(
+                            '오늘 +${c.pointsOn(dayKey(now))}P · 지난주 ${c.pointsLastWeek(now)}P',
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            '정답은 문항당 하루 1P씩 쌓여요. 매주 월요일에 주간 집계가 시작돼요.',
+                            style: TextStyle(fontSize: 13),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   sectionV2('과목별 분석'),
                   if (c.hasExam)
                     Wrap(
@@ -440,7 +455,7 @@ extension _MyPage on _HomeState {
                 onTap: r.mistakes == 0
                     ? null
                     : () {
-                        Navigator.pop(page);
+                        if (calendar == null) Navigator.pop(page);
                         openMistakes(subject: r.id, all: all);
                       },
               ),

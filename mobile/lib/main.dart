@@ -24,6 +24,7 @@ import 'app_update.dart';
 part 'exam_picker.dart';
 part 'home_views.dart';
 part 'my_page.dart';
+part 'tablet_views.dart';
 part 'catalog_views.dart';
 part 'shelf_views.dart';
 part 'review_views.dart';
@@ -322,6 +323,7 @@ class _HomeState extends State<Home> {
   // The library and the question finder share one scope.
   ExamScope scope = ExamScope.mine;
   final shelf = _ShelfOptions();
+  String? tabletPaperId, tabletReviewId;
   late String examKey;
   void updateView(VoidCallback action) => setState(action);
   @override
@@ -488,6 +490,47 @@ class _HomeState extends State<Home> {
             MediaQuery.textScalerOf(context).scale(1) <
         340;
     final status = storageLabel(context, c);
+    final tablet = _isTablet(context);
+    void selectTab(int value) => setState(() {
+      if (tab == 2 && value != 2) shelf.endEdit();
+      tab = value;
+    });
+    final destinations = <NavigationDestination>[
+      NavigationDestination(
+        icon: Icon(Icons.home_outlined),
+        selectedIcon: Icon(Icons.home_rounded),
+        label: '홈',
+      ),
+      NavigationDestination(
+        icon: Icon(Icons.manage_search_outlined),
+        selectedIcon: Icon(Icons.manage_search_rounded),
+        label: '기출문제',
+      ),
+      NavigationDestination(
+        icon: countedIcon(Icons.collections_bookmark_outlined, unfinished),
+        selectedIcon: countedIcon(Icons.collections_bookmark, unfinished),
+        label: '내 책장',
+      ),
+      NavigationDestination(
+        icon: countedIcon(Icons.history_rounded, reviewToday.length),
+        label: '복습',
+      ),
+      NavigationDestination(
+        icon: Icon(Icons.person_outline),
+        selectedIcon: Icon(Icons.person),
+        label: '마이페이지',
+      ),
+    ];
+    final content = IndexedStack(
+      index: tab,
+      children: [
+        dashboardV2(reviewToday, due.length - reviewToday.length),
+        libraryV2(),
+        shelfV2(saved),
+        review(),
+        settings(),
+      ],
+    );
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 12,
@@ -570,56 +613,55 @@ class _HomeState extends State<Home> {
       ),
       body: SafeArea(
         top: false,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 800),
-            child: IndexedStack(
-              index: tab,
-              children: [
-                dashboardV2(reviewToday, due.length - reviewToday.length),
-                libraryV2(),
-                shelfV2(saved),
-                review(),
-                settings(),
-              ],
+        child: tablet
+            ? Row(
+                children: [
+                  NavigationRail(
+                    scrollable: true,
+                    groupAlignment: -0.9,
+                    selectedIndex: tab,
+                    onDestinationSelected: selectTab,
+                    labelType: NavigationRailLabelType.all,
+                    indicatorColor: const Color(0xffd8f3e8),
+                    destinations: [
+                      for (final d in destinations)
+                        NavigationRailDestination(
+                          icon: d.icon,
+                          selectedIcon: d.selectedIcon,
+                          label: Text(
+                            d.label,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const VerticalDivider(width: 1),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1440),
+                        child: content,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 800),
+                  child: content,
+                ),
+              ),
+      ),
+      bottomNavigationBar: tablet
+          ? null
+          : NavigationBar(
+              selectedIndex: tab,
+              onDestinationSelected: selectTab,
+              destinations: destinations,
             ),
-          ),
-        ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: tab,
-        onDestinationSelected: (value) => setState(() {
-          if (tab == 2 && value != 2) shelf.endEdit();
-          tab = value;
-        }),
-        destinations: [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: '홈',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.manage_search_outlined),
-            selectedIcon: Icon(Icons.manage_search_rounded),
-            label: '기출문제',
-          ),
-          NavigationDestination(
-            icon: countedIcon(Icons.collections_bookmark_outlined, unfinished),
-            selectedIcon: countedIcon(Icons.collections_bookmark, unfinished),
-            label: '내 책장',
-          ),
-          NavigationDestination(
-            icon: countedIcon(Icons.history_rounded, reviewToday.length),
-            label: '복습',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: '마이페이지',
-          ),
-        ],
-      ),
     );
   }
 
@@ -1123,6 +1165,167 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
         if (!graded && q.key.isNotEmpty && foreground) questionClock.start();
       }
       final answer = graded ? saved['answer'] as int : selected;
+      final prompt = <Widget>[
+        LinearProgressIndicator(
+          value: (index + 1) / current['ids'].length,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          q.official ? '공식 기출 · ${q.label}' : '스마트 기출 자체 예제 · 실제 기출이 아닙니다',
+          style: const TextStyle(color: pine, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '책형 ${q.data['booklet'] ?? '—'} · ${q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
+          style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
+        ),
+        const SizedBox(height: 20),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: PaperHtml(q.presentation.stem),
+          ),
+        ),
+        if (q.official && !q.structured)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: Text(
+              '표·그림·기호가 필요한 경우 아래 공식 원본에서 확인해 주세요.',
+              style: TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+          ),
+      ];
+      final responses = <Widget>[
+        _AnswerChoices(
+          question: q,
+          selected: answer,
+          correct: graded ? q.key : null,
+          onSelect: graded || q.key.isEmpty || c.busy
+              ? null
+              : (i) => setState(() => selected = i),
+        ),
+        if (!graded && q.key.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          const Text('얼마나 확신하나요?'),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final entry in {
+                'sure': '확실해요',
+                'unsure': '헷갈려요',
+                'unknown': '모르겠어요',
+              }.entries)
+                ChoiceChip(
+                  label: Text(entry.value),
+                  selected: confidence == entry.key,
+                  onSelected: c.busy
+                      ? null
+                      : (_) => setState(() => confidence = entry.key),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: selected == null || c.busy
+                ? null
+                : () => submitAnswer(q),
+            child: Text(c.busy ? '기록 저장 중…' : '채점하기'),
+          ),
+        ],
+        if (graded || q.key.isEmpty) ...[
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    q.key.isEmpty
+                        ? '정답 없음 · 채점 제외'
+                        : saved['correct'] == true
+                        ? '정답이에요!'
+                        : '다시 익혀볼까요?',
+                    style: const TextStyle(
+                      fontSize: 23,
+                      fontWeight: FontWeight.w800,
+                      color: pine,
+                    ),
+                  ),
+                  if (graded && saved['correct'] == true) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      c.earnedPoint(saved as Map)
+                          ? '학습 포인트 +1P'
+                          : '이 문제의 오늘 포인트는 이미 받았어요',
+                      style: const TextStyle(
+                        color: pine,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Text(
+                    '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
+                  ),
+                  const Divider(height: 30),
+                  _Explanation(q),
+                ],
+              ),
+            ),
+          ),
+          FilledButton(
+            onPressed: c.busy
+                ? null
+                : () => perform(() async {
+                    final result = index + 1 == current['ids'].length
+                        ? _PracticeResult(c.sessionQuestions, current)
+                        : null;
+                    await c.next();
+                    completed = result;
+                    clockQuestionId = null;
+                    questionClock.stop();
+                    if (mounted) {
+                      setState(() {
+                        selected = null;
+                        confidence = 'sure';
+                      });
+                      if (scroll.hasClients) scroll.jumpTo(0);
+                    }
+                  }),
+            child: Text(
+              index + 1 == current['ids'].length ? '학습 마치기' : '다음 문제',
+            ),
+          ),
+        ],
+      ];
+      final sources = <Widget>[
+        const SizedBox(height: 20),
+        Text(
+          '출처: ${q.data['source'] ?? '스마트 기출'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
+          style: const TextStyle(fontSize: 12),
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () =>
+                  perform(() => openSource(q.data['sourceUrl'] as String?)),
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('문제 원본'),
+            ),
+            TextButton.icon(
+              onPressed: () => perform(
+                () => openSource(q.data['answerSourceUrl'] as String?),
+              ),
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('공식 최종정답'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+      ];
       return Scaffold(
         appBar: AppBar(
           title: Text(
@@ -1153,175 +1356,40 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 800),
-              child: ListView(
-                controller: scroll,
-                padding: const EdgeInsets.all(20),
-                children: [
-                  LinearProgressIndicator(
-                    value: (index + 1) / current['ids'].length,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    q.official
-                        ? '공식 기출 · ${q.label}'
-                        : '스마트 기출 자체 예제 · 실제 기출이 아닙니다',
-                    style: const TextStyle(
-                      color: pine,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '책형 ${q.data['booklet'] ?? '—'} · ${q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
-                    style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
-                  ),
-                  const SizedBox(height: 20),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: PaperHtml(q.presentation.stem),
-                    ),
-                  ),
-                  if (q.official && !q.structured)
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        '표·그림·기호가 필요한 경우 아래 공식 원본에서 확인해 주세요.',
-                        style: TextStyle(fontSize: 12, color: Colors.black54),
-                      ),
-                    ),
-                  _AnswerChoices(
-                    question: q,
-                    selected: answer,
-                    correct: graded ? q.key : null,
-                    onSelect: graded || q.key.isEmpty || c.busy
-                        ? null
-                        : (i) => setState(() => selected = i),
-                  ),
-                  if (!graded && q.key.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    const Text('얼마나 확신하나요?'),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final entry in {
-                          'sure': '확실해요',
-                          'unsure': '헷갈려요',
-                          'unknown': '모르겠어요',
-                        }.entries)
-                          ChoiceChip(
-                            label: Text(entry.value),
-                            selected: confidence == entry.key,
-                            onSelected: c.busy
-                                ? null
-                                : (_) => setState(() => confidence = entry.key),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: selected == null || c.busy
-                          ? null
-                          : () => submitAnswer(q),
-                      child: Text(c.busy ? '기록 저장 중…' : '채점하기'),
-                    ),
-                  ],
-                  if (graded || q.key.isEmpty) ...[
-                    const SizedBox(height: 16),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              q.key.isEmpty
-                                  ? '정답 없음 · 채점 제외'
-                                  : saved['correct'] == true
-                                  ? '정답이에요!'
-                                  : '다시 익혀볼까요?',
-                              style: const TextStyle(
-                                fontSize: 23,
-                                fontWeight: FontWeight.w800,
-                                color: pine,
-                              ),
-                            ),
-                            if (graded && saved['correct'] == true) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                c.earnedPoint(saved as Map)
-                                    ? '학습 포인트 +1P'
-                                    : '이 문제의 오늘 포인트는 이미 받았어요',
-                                style: const TextStyle(
-                                  color: pine,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                            const SizedBox(height: 8),
-                            Text(
-                              '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
-                            ),
-                            const Divider(height: 30),
-                            _Explanation(q),
-                          ],
-                        ),
-                      ),
-                    ),
-                    FilledButton(
-                      onPressed: c.busy
-                          ? null
-                          : () => perform(() async {
-                              final result = index + 1 == current['ids'].length
-                                  ? _PracticeResult(c.sessionQuestions, current)
-                                  : null;
-                              await c.next();
-                              completed = result;
-                              clockQuestionId = null;
-                              questionClock.stop();
-                              if (mounted) {
-                                setState(() {
-                                  selected = null;
-                                  confidence = 'sure';
-                                });
-                                if (scroll.hasClients) scroll.jumpTo(0);
-                              }
-                            }),
-                      child: Text(
-                        index + 1 == current['ids'].length ? '학습 마치기' : '다음 문제',
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  Text(
-                    '출처: ${q.data['source'] ?? '스마트 기출'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      TextButton.icon(
-                        onPressed: () => perform(
-                          () => openSource(q.data['sourceUrl'] as String?),
-                        ),
-                        icon: const Icon(Icons.open_in_new, size: 16),
-                        label: const Text('문제 원본'),
-                      ),
-                      TextButton.icon(
-                        onPressed: () => perform(
-                          () =>
-                              openSource(q.data['answerSourceUrl'] as String?),
-                        ),
-                        icon: const Icon(Icons.open_in_new, size: 16),
-                        label: const Text('공식 최종정답'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                ],
+              constraints: BoxConstraints(
+                maxWidth: _twoPanes(context) ? 1440 : 800,
               ),
+              child: _twoPanes(context)
+                  ? _TabletPair(
+                      left: ListView(
+                        key: ValueKey('stem-${q.id}'),
+                        primary: false,
+                        padding: const EdgeInsets.all(20),
+                        children: [...prompt, ...sources],
+                      ),
+                      right: ListView(
+                        controller: scroll,
+                        padding: const EdgeInsets.all(20),
+                        children: [
+                          Text(
+                            graded ? '선택지와 해설' : '답안 선택',
+                            style: const TextStyle(
+                              color: pine,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          ...responses,
+                          const SizedBox(height: 24),
+                        ],
+                      ),
+                    )
+                  : ListView(
+                      controller: scroll,
+                      padding: const EdgeInsets.all(20),
+                      children: [...prompt, ...responses, ...sources],
+                    ),
             ),
           ),
         ),

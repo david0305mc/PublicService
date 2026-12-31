@@ -208,7 +208,12 @@ extension _CatalogViews on _HomeState {
       builder: (context, box) {
         final width = box.maxWidth;
         final large = catalogLayout == _Layout.large;
-        final columns = large
+        final tabletWidth = width / scale.clamp(1, 2);
+        final columns = _isTablet(context) && tabletWidth >= 470
+            ? (large
+                  ? (tabletWidth / 195).floor().clamp(2, 6)
+                  : (tabletWidth / 112).round().clamp(5, 10))
+            : large
             ? (width < 360 ? 1 : 2)
             : switch (width / scale.clamp(1, 2)) {
                 >= 740 => 6,

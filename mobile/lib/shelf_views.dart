@@ -122,10 +122,7 @@ extension _ShelfViews on _HomeState {
       ),
       onSelected: (action) => action(),
       itemBuilder: (_) => [
-        PopupMenuItem(
-          value: () => paperDetailsV2(p),
-          child: const Text('상세 보기'),
-        ),
+        PopupMenuItem(value: () => inspectShelf(p), child: const Text('상세 보기')),
         PopupMenuItem(
           value: () => perform(() => c.pinPaper(p, !pinned)),
           child: Text(pinned ? '고정 해제' : '상단 고정'),
@@ -158,7 +155,17 @@ extension _ShelfViews on _HomeState {
     return total == 0 ? 0 : c.paperDone(p) / total;
   }
 
-  Widget shelfRow(StudyPaper p) {
+  void inspectShelf(StudyPaper p) {
+    if (shelf.editing) {
+      selectShelf(p);
+    } else if (_twoPanes(context)) {
+      updateView(() => tabletPaperId = p.id);
+    } else {
+      paperDetailsV2(p);
+    }
+  }
+
+  Widget shelfRow(StudyPaper p, {bool focused = false}) {
     final done = c.paperDone(p), total = c.paperTotal(p);
     final wrong = c.paperMistakes(p);
     final completed = total > 0 && done >= total;
@@ -174,10 +181,10 @@ extension _ShelfViews on _HomeState {
     final selected = shelf.selected.contains(p.id);
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
-      color: selected ? const Color(0xFFE2F6EE) : null,
+      color: selected || focused ? const Color(0xFFE2F6EE) : null,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => shelf.editing ? selectShelf(p) : paperDetailsV2(p),
+        onTap: () => inspectShelf(p),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
           child: Row(
@@ -491,7 +498,14 @@ extension _ShelfViews on _HomeState {
       ),
     );
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-    return LayoutBuilder(
+    final split = _twoPanes(context) && !shelf.editing && papers.isNotEmpty;
+    final focus = split
+        ? papers.firstWhere(
+            (p) => p.id == tabletPaperId,
+            orElse: () => papers.first,
+          )
+        : null;
+    final list = LayoutBuilder(
       builder: (_, box) => CustomScrollView(
         key: const PageStorageKey("shelf"),
         controller: shelf.scroll,
@@ -644,8 +658,7 @@ extension _ShelfViews on _HomeState {
                       final p = papers[i];
                       return compactCover(
                         p,
-                        () =>
-                            shelf.editing ? selectShelf(p) : paperDetailsV2(p),
+                        () => inspectShelf(p),
                         shelfMenu(p, cover: true),
                         '${c.paperDone(p)}/${c.paperTotal(p)}',
                         '${states[p]} · ${(shelfRatio(p) * 100).floor()}%',
@@ -654,10 +667,20 @@ extension _ShelfViews on _HomeState {
                   )
                 : SliverList.builder(
                     itemCount: papers.length,
-                    itemBuilder: (_, i) => shelfRow(papers[i]),
+                    itemBuilder: (_, i) =>
+                        shelfRow(papers[i], focused: papers[i] == focus),
                   ),
           ),
         ],
+      ),
+    );
+    if (focus == null) return list;
+    return _TabletPair(
+      left: list,
+      right: Card(
+        key: ValueKey(focus.id),
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: paperDetailBody(focus),
       ),
     );
   }

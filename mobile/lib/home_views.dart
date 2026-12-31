@@ -343,288 +343,299 @@ extension _HomeLibraryViews on _HomeState {
       revisions.reset();
       tab = 3;
     });
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-      children: [
-        Container(
-          padding: const EdgeInsets.fromLTRB(18, 6, 18, 12),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF177761), Color(0xFF084C43)],
-            ),
-            borderRadius: BorderRadius.circular(24),
+    final primary = <Widget>[
+      Container(
+        padding: const EdgeInsets.fromLTRB(18, 6, 18, 12),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF177761), Color(0xFF084C43)],
           ),
-          child: Column(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    today >= goal ? '오늘 목표 달성' : '오늘의 학습 목표',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: mint,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: '하루 목표 설정',
+                  onPressed: c.busy ? null : chooseGoal,
+                  icon: const Icon(
+                    Icons.settings_outlined,
+                    color: Colors.white,
+                    size: 21,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '$today',
+                          style: const TextStyle(
+                            fontSize: 34,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        TextSpan(text: ' / $goal 문제'),
+                      ],
+                    ),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    semanticsLabel: '목표 $goal문제 중 $today문제 풀이',
+                  ),
+                ),
+                Text(
+                  '${(progress * 100).floor()}%',
+                  style: const TextStyle(
+                    color: mint,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: progress,
+              minHeight: 7,
+              borderRadius: BorderRadius.circular(8),
+              color: mint,
+              backgroundColor: Colors.white24,
+              stopIndicatorRadius: 0,
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: mint,
+                foregroundColor: const Color(0xFF093F34),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 12,
+                ),
+              ),
+              onPressed: c.busy ? null : quickV2,
+              icon: const Icon(Icons.bolt_rounded),
+              label: const Text(
+                '바로 $quickCount문제 풀기',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Row(
+              spacing: 10,
+              children: [
+                Expanded(
+                  child: secondary('한 과목만', () => quickV2(oneSubject: true)),
+                ),
+                Expanded(child: secondary('문제 고르기', library)),
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      homeStats(now),
+      if (current != null) ...[
+        const SizedBox(height: 12),
+        Card(
+          margin: EdgeInsets.zero,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: c.busy
+                ? null
+                : resume
+                ? openReader
+                : library,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (otherExam)
+                    Text(
+                      '다른 시험 · ${currentQuestion.data['examName'] ?? c.bank.subjectName(currentQuestion.subject)}',
+                      style: const TextStyle(color: pine, height: 1.5),
+                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          current['label'] as String? ?? '지난 문제 풀이',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      if (resume)
+                        const Text(
+                          '이어 풀기',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: pine,
+                          ),
+                        ),
+                      const Icon(Icons.chevron_right_rounded, color: pine),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    resume
+                        ? '${(current['answers'] as Map).length}/${current['ids'].length}문제 풀이 · ${current['index'] + 1}번 문항'
+                        : '자료가 변경됐어요. 시험지에서 새로 시작해 주세요.',
+                    style: const TextStyle(
+                      color: Color(0xFF52665F),
+                      fontSize: 13,
+                    ),
+                  ),
+                  if (resume) ...[
+                    const SizedBox(height: 8),
+                    LinearProgressIndicator(
+                      value:
+                          (current['answers'] as Map).length /
+                          (current['ids'] as List).length,
+                      minHeight: 5,
+                      borderRadius: BorderRadius.circular(5),
+                      color: pine,
+                      backgroundColor: const Color(0xFFE2EFE9),
+                      stopIndicatorRadius: 0,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+      const SizedBox(height: 12),
+      if (!showMocks)
+        examTile
+      else if (large || MediaQuery.sizeOf(context).width < 350)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [examTile, mockTile],
+        )
+      else
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              Expanded(child: examTile),
+              Expanded(child: mockTile),
+            ],
+          ),
+        ),
+    ];
+    final secondaryCards = <Widget>[
+      if (review.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: TextButton.icon(
+            onPressed: showReview,
+            icon: const Icon(Icons.done_all_rounded, size: 19),
+            label: Text(otherDue > 0 ? '내 시험은 밀린 복습이 없어요' : '오늘은 밀린 복습이 없어요'),
+          ),
+        )
+      else ...[
+        sectionV2('오늘의 복습', action: '전체 보기', onTap: showReview),
+        panel(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      today >= goal ? '오늘 목표 달성' : '오늘의 학습 목표',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: mint,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: '하루 목표 설정',
-                    onPressed: c.busy ? null : chooseGoal,
-                    icon: const Icon(
-                      Icons.settings_outlined,
-                      color: Colors.white,
-                      size: 21,
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: '$today',
-                            style: const TextStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          TextSpan(text: ' / $goal 문제'),
-                        ],
-                      ),
-                      style: const TextStyle(
-                        fontSize: 17,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      semanticsLabel: '목표 $goal문제 중 $today문제 풀이',
-                    ),
-                  ),
-                  Text(
-                    '${(progress * 100).floor()}%',
-                    style: const TextStyle(
-                      color: mint,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
+              Text(
+                '오늘 복습 ${review.length}문제',
+                style: const TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: progress,
-                minHeight: 7,
-                borderRadius: BorderRadius.circular(8),
-                color: mint,
-                backgroundColor: Colors.white24,
-                stopIndicatorRadius: 0,
+              Text(
+                '${batch.length}문제부터 가볍게${minutes == null ? '' : ' · 예상 약 $minutes분'}',
+                style: const TextStyle(height: 1.7),
               ),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: mint,
-                  foregroundColor: const Color(0xFF093F34),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 12,
+              if (minutes == null)
+                const Text(
+                  '풀이 시간이 쌓이면 나에게 맞는 예상 시간을 알려드려요.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.black54,
+                    height: 1.6,
                   ),
                 ),
-                onPressed: c.busy ? null : quickV2,
-                icon: const Icon(Icons.bolt_rounded),
-                label: const Text(
-                  '바로 $quickCount문제 풀기',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Row(
-                spacing: 10,
-                children: [
-                  Expanded(
-                    child: secondary('한 과목만', () => quickV2(oneSubject: true)),
-                  ),
-                  Expanded(child: secondary('문제 고르기', library)),
-                ],
+              const SizedBox(height: 14),
+              FilledButton(
+                onPressed: c.busy || batch.isEmpty
+                    ? null
+                    : () => begin(batch, label: '오늘 복습', mode: 'review'),
+                child: const Text('오늘 복습 시작'),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        homeStats(now),
-        if (current != null) ...[
-          const SizedBox(height: 12),
-          Card(
-            margin: EdgeInsets.zero,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: c.busy
-                  ? null
-                  : resume
-                  ? openReader
-                  : library,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (otherExam)
-                      Text(
-                        '다른 시험 · ${currentQuestion.data['examName'] ?? c.bank.subjectName(currentQuestion.subject)}',
-                        style: const TextStyle(color: pine, height: 1.5),
-                      ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            current['label'] as String? ?? '지난 문제 풀이',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        if (resume)
-                          const Text(
-                            '이어 풀기',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: pine,
-                            ),
-                          ),
-                        const Icon(Icons.chevron_right_rounded, color: pine),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      resume
-                          ? '${(current['answers'] as Map).length}/${current['ids'].length}문제 풀이 · ${current['index'] + 1}번 문항'
-                          : '자료가 변경됐어요. 시험지에서 새로 시작해 주세요.',
-                      style: const TextStyle(
-                        color: Color(0xFF52665F),
-                        fontSize: 13,
-                      ),
-                    ),
-                    if (resume) ...[
-                      const SizedBox(height: 8),
-                      LinearProgressIndicator(
-                        value:
-                            (current['answers'] as Map).length /
-                            (current['ids'] as List).length,
-                        minHeight: 5,
-                        borderRadius: BorderRadius.circular(5),
-                        color: pine,
-                        backgroundColor: const Color(0xFFE2EFE9),
-                        stopIndicatorRadius: 0,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-        const SizedBox(height: 12),
-        if (!showMocks)
-          examTile
-        else if (large || MediaQuery.sizeOf(context).width < 350)
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [examTile, mockTile],
-          )
-        else
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                Expanded(child: examTile),
-                Expanded(child: mockTile),
-              ],
-            ),
-          ),
-        if (review.isEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: TextButton.icon(
-              onPressed: showReview,
-              icon: const Icon(Icons.done_all_rounded, size: 19),
-              label: Text(otherDue > 0 ? '내 시험은 밀린 복습이 없어요' : '오늘은 밀린 복습이 없어요'),
-            ),
-          )
-        else ...[
-          sectionV2('오늘의 복습', action: '전체 보기', onTap: showReview),
-          panel(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  '오늘 복습 ${review.length}문제',
-                  style: const TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '${batch.length}문제부터 가볍게${minutes == null ? '' : ' · 예상 약 $minutes분'}',
-                  style: const TextStyle(height: 1.7),
-                ),
-                if (minutes == null)
-                  const Text(
-                    '풀이 시간이 쌓이면 나에게 맞는 예상 시간을 알려드려요.',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.black54,
-                      height: 1.6,
-                    ),
-                  ),
-                const SizedBox(height: 14),
-                FilledButton(
-                  onPressed: c.busy || batch.isEmpty
-                      ? null
-                      : () => begin(batch, label: '오늘 복습', mode: 'review'),
-                  child: const Text('오늘 복습 시작'),
-                ),
-              ],
-            ),
-          ),
-        ],
-        if (otherDue > 0)
-          TextButton(
-            onPressed: () => updateView(() {
-              revisions.reset(all: true);
-              tab = 3;
-            }),
-            child: Text('다른 시험 복습 $otherDue문제 보기'),
-          ),
-        sectionV2(
-          '최근 학습자료',
-          action: '내 책장',
-          onTap: () => updateView(() => tab = 2),
-        ),
-        if (recent.isEmpty)
-          panel(
-            const Text(
-              '아직 학습한 시험지가 없어요. 기출문제에서 첫 시험지를 골라보세요.',
-              style: TextStyle(height: 1.7),
-            ),
-          ),
-        ...recent.take(3).map(paperRowV2),
-        const SizedBox(height: 18),
-        const Text(
-          '문제·해설·포함된 도면은 오프라인에서도 열 수 있어요. 공식 원본 링크에는 인터넷이 필요합니다.',
-          style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.7),
-        ),
       ],
+      if (otherDue > 0)
+        TextButton(
+          onPressed: () => updateView(() {
+            revisions.reset(all: true);
+            tab = 3;
+          }),
+          child: Text('다른 시험 복습 $otherDue문제 보기'),
+        ),
+      sectionV2(
+        '최근 학습자료',
+        action: '내 책장',
+        onTap: () => updateView(() => tab = 2),
+      ),
+      if (recent.isEmpty)
+        panel(
+          const Text(
+            '아직 학습한 시험지가 없어요. 기출문제에서 첫 시험지를 골라보세요.',
+            style: TextStyle(height: 1.7),
+          ),
+        ),
+      ...recent.take(3).map(paperRowV2),
+      if (_twoPanes(context) && recent.isEmpty && c.savedPapers.isNotEmpty) ...[
+        sectionV2('내 책장'),
+        ...c.savedPapers.take(3).map(paperRowV2),
+      ],
+      const SizedBox(height: 18),
+      const Text(
+        '문제·해설·포함된 도면은 오프라인에서도 열 수 있어요. 공식 원본 링크에는 인터넷이 필요합니다.',
+        style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.7),
+      ),
+    ];
+    Widget feed(List<Widget> children) => ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+      children: children,
     );
+    if (_twoPanes(context)) {
+      return _TabletPair(left: feed(primary), right: feed(secondaryCards));
+    }
+    return feed([...primary, ...secondaryCards]);
   }
 
   Future<void> openFinder() async {
@@ -717,88 +728,101 @@ extension _HomeLibraryViews on _HomeState {
   Future<void> paperDetailsV2(StudyPaper paper) => showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (sheet) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              paper.title,
-              style: const TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.w800,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '공식 기출 · 책형 ${paper.booklet} · ${paper.coverageLabel}',
-              style: const TextStyle(color: Colors.black54, height: 1.7),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              '${c.paperStatus(paper)} · ${c.paperDone(paper)}/${c.paperTotal(paper)}문제 풀이 · 오답 ${c.paperWrong(paper)}개',
-            ),
-            const SizedBox(height: 20),
-            FilledButton.icon(
-              onPressed: c.busy
-                  ? null
-                  : () {
-                      Navigator.pop(sheet);
-                      startPaperV2(paper);
-                    },
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(
-                c.paperCheckpoint(paper) == null ? '학습 시작' : '이 시험지 이어 풀기',
-              ),
-            ),
-            OutlinedButton.icon(
-              onPressed: c.busy
-                  ? null
-                  : () {
-                      Navigator.pop(sheet);
-                      togglePaperV2(paper);
-                    },
-              icon: Icon(
-                c.paperSaved(paper)
-                    ? Icons.bookmark_remove_outlined
-                    : Icons.bookmark_add_outlined,
-              ),
-              label: Text(c.paperSaved(paper) ? '내 책장에서 제외' : '내 책장에 담기'),
-            ),
-            if (c.paperDone(paper) > 0)
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(sheet);
-                  startPaperV2(paper, restart: true);
+    builder: (sheet) => SafeArea(child: paperDetailBody(paper, sheet: sheet)),
+  );
+
+  Widget paperDetailBody(
+    StudyPaper paper, {
+    BuildContext? sheet,
+  }) => SingleChildScrollView(
+    padding: const EdgeInsets.all(24),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (sheet == null) ...[
+          const Text(
+            '시험지 상세',
+            style: TextStyle(color: pine, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 18),
+          Center(
+            child: SizedBox(width: 148, child: _PaperCover(paper: paper)),
+          ),
+          const SizedBox(height: 20),
+        ],
+        Text(
+          paper.title,
+          style: const TextStyle(
+            fontSize: 23,
+            fontWeight: FontWeight.w800,
+            height: 1.4,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '공식 기출 · 책형 ${paper.booklet} · ${paper.coverageLabel}',
+          style: const TextStyle(color: Colors.black54, height: 1.7),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          '${c.paperStatus(paper)} · ${c.paperDone(paper)}/${c.paperTotal(paper)}문제 풀이 · 오답 ${c.paperWrong(paper)}개',
+        ),
+        const SizedBox(height: 20),
+        FilledButton.icon(
+          onPressed: c.busy
+              ? null
+              : () {
+                  if (sheet != null) Navigator.pop(sheet);
+                  startPaperV2(paper);
                 },
-                child: const Text('처음부터 다시 풀기'),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(
+            c.paperCheckpoint(paper) == null ? '학습 시작' : '이 시험지 이어 풀기',
+          ),
+        ),
+        OutlinedButton.icon(
+          onPressed: c.busy
+              ? null
+              : () {
+                  if (sheet != null) Navigator.pop(sheet);
+                  togglePaperV2(paper);
+                },
+          icon: Icon(
+            c.paperSaved(paper)
+                ? Icons.bookmark_remove_outlined
+                : Icons.bookmark_add_outlined,
+          ),
+          label: Text(c.paperSaved(paper) ? '내 책장에서 제외' : '내 책장에 담기'),
+        ),
+        if (c.paperDone(paper) > 0)
+          TextButton(
+            onPressed: () {
+              if (sheet != null) Navigator.pop(sheet);
+              startPaperV2(paper, restart: true);
+            },
+            child: const Text('처음부터 다시 풀기'),
+          ),
+        Wrap(
+          spacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () => perform(
+                () => openSource(paper.first.data['sourceUrl'] as String?),
               ),
-            Wrap(
-              spacing: 8,
-              children: [
-                TextButton.icon(
-                  onPressed: () => perform(
-                    () => openSource(paper.first.data['sourceUrl'] as String?),
-                  ),
-                  icon: const Icon(Icons.open_in_new, size: 16),
-                  label: const Text('공식 문제 원본'),
-                ),
-                TextButton(
-                  onPressed: () => perform(
-                    () => openSource(
-                      paper.first.data['answerSourceUrl'] as String?,
-                    ),
-                  ),
-                  child: const Text('공식 최종정답'),
-                ),
-              ],
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('공식 문제 원본'),
+            ),
+            TextButton(
+              onPressed: () => perform(
+                () =>
+                    openSource(paper.first.data['answerSourceUrl'] as String?),
+              ),
+              child: const Text('공식 최종정답'),
             ),
           ],
         ),
-      ),
+      ],
     ),
   );
 
