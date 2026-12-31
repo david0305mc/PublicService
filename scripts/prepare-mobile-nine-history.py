@@ -152,6 +152,10 @@ def build(r, *, check=True):
         ('national', 2024, 'systemsecurity'): [4, 16, 18, 20],
         # The final key says "정답 없음", so the question cannot be graded.
         ('national', 2022, 'electrical'): [8],
+        # Rules cited by these questions could not be read in the version in force.
+        ('local', 2022, 'landscape'): [7],
+        ('local', 2022, 'libraryorganization'): [5, 8, 9],
+        ('local', 2022, 'structure'): [13, 17],
     }.get((exam, year, subject), [])
     require([p['number'] for p in r.get('pending', [])] == pending, '보류 번호')
     for item in r.get('pending', []):
@@ -498,7 +502,9 @@ def build(r, *, check=True):
         # Newer ledgers keep their figure list beside the rest of the review.
         require(not expected, '그림 목록 중복')
         expected = [tuple(item) for item in layout.get('figures', [])]
-    require(placements == expected, '그림 대조 필요')
+    # The extraction groups repeated pictures by file; the ledger lists them as printed.
+    order = {item: i for i, item in reversed(list(enumerate(placements)))}
+    require(placements == sorted(expected, key=lambda item: order.get(item, -1)), '그림 대조 필요')
     if (exam, year, subject) == ('national', 2025, 'algorithms'):
         # The initial heap is inside a nested table, absent from imageCandidates.
         expected.insert(2, ('BinData/image4.tif', '1b9283c14ca6a94319bc710b35463e485fb73a1d84e654fc2db0adcc929840ff', 16, 'prompt'))

@@ -1932,12 +1932,12 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         expected = ['option-boundary-review-required:6']
     if journals:
         expected = ['option-boundary-review-required:1', 'option-boundary-review-required:10']
-    joined = r.get('layout', {}).get('joined', [])
-    if joined or r.get('layout', {}).get('choices'):
+    joined, embedded = (r.get('layout', {}).get(k, []) for k in ('joined', 'embedded'))
+    if joined or embedded or r.get('layout', {}).get('choices'):
         assert not expected
         expected = ['question-boundary-review-required'] if joined else []
         expected += [f"option-boundary-review-required:{n}" for n in
-                     sorted(c['number'] for c in [*joined, *r['layout'].get('choices', [])])]
+                     sorted(embedded + [c['number'] for c in [*joined, *r['layout'].get('choices', [])]])]
     assert draft == read(r['stagingFile']) and draft['issues'] == expected
     draft['questions'] = join_numbered(draft['questions'], joined)
     assert [q['number'] for q in draft['questions']] == NUMBERS

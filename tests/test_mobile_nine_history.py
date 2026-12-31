@@ -1115,7 +1115,7 @@ class ReviewedNineHistory(unittest.TestCase):
                 for q in rows:
                     self.assertTrue(all(o.strip() for o in q['options']) and len(set(q['options'])) == 4)
                     # Leftover equation markup. The printed English word "form" is not markup.
-                    self.assertNotRegex(q['text'], r'[_^]\{|(?<!\bfo)(?<!\bte)rm |itrm|[\ue000-\uf8ff]')
+                    self.assertNotRegex(q['text'], r'[_^]\{|(?<!\b[Ff]o)(?<!\bwo)(?<![Tt]e)rm |itrm|[\ue000-\uf8ff]')
                     self.assertTrue(q['choiceNotes'][q['answer']].strip())
 
     def test_layout_checks(self):
@@ -1227,6 +1227,18 @@ class ReviewedNineHistory(unittest.TestCase):
             files = terms['files'].get(f"{s['examType']}-{s['year']}")
             if files and s['examType'] == 'national' and s['path'].endswith('.hwp'):
                 self.assertIn(s['sha256'], [f['sha256'] for f in files])
+
+    def test_choices_left_in_prompt(self):
+        split = scope_layout.split_embedded
+        text = lambda *v: [dict(type='text', text=t) for t in v]
+        q = dict(number=14, promptBlocks=[text('물음'), text('① ', '가', '② ', '나')],
+                 options=[dict(number=n, blocks=[text(m)]) for n, m in ((3, '③ 다'), (4, '④ 라'))])
+        done = split(q)
+        self.assertEqual([[t['text'] for t in b] for b in done['promptBlocks']], [['물음'], []])
+        self.assertEqual([o['number'] for o in done['options']], [1, 2, 3, 4])
+        self.assertEqual([t['text'] for t in done['options'][1]['blocks'][0]], ['② ', '나'])
+        with self.assertRaises(ValueError):
+            split(dict(q, promptBlocks=[text('물음'), text('① ', '가')]))
 
     def test_printed_question_label(self):
         layout = scope_layout.Layout(dict(layout={}), {'0': {}}, {})

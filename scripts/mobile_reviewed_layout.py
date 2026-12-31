@@ -9,6 +9,7 @@ recorded in the ledger's "layout" object, then checked against the source:
   tables        printed rows replacing one paragraph; no character may be lost
   lines         printed line breaks of a boxed paragraph
   choices       printed heading and four choices that the source keeps in one table
+  embedded      questions whose first choices were left at the end of the prompt
   replacements  small source repairs such as a fraction drawn with cell borders
   native        number of drawn objects checked by eye because extraction skips them
   alts          image descriptions in reading order, by question number
@@ -175,10 +176,21 @@ def join_numbered(questions, joined):
     return result
 
 
+def split_embedded(q):
+    """Move the choices printed before the first extracted one out of the last prompt paragraph."""
+    marks = '①②③④'[:4-len(q['options'])]
+    *before, last = q['promptBlocks']
+    spots = [i for i, t in enumerate(last) if t.get('text', '').strip()[:1] in tuple(marks)]
+    if not marks or [last[i]['text'].strip()[0] for i in spots] != list(marks):
+        raise ValueError(f"{q['number']}번 본문 속 선지 확인 필요")
+    options = [dict(number=n, blocks=[last[a:b]]) for n, (a, b) in enumerate(zip(spots, spots[1:]+[None]), 1)]
+    return dict(q, promptBlocks=before + [last[:spots[0]]], options=options + q['options'])
+
+
 class Layout:
     def __init__(self, review, styles, paths):
         self.data = review['layout']
-        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices', 'joined'}
+        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices', 'joined', 'embedded'}
         if unknown:
             raise ValueError(f'배치 항목 확인 필요 {unknown}')
         self.styles, self.paths = styles, paths
@@ -234,6 +246,8 @@ class Layout:
 
     def question(self, q, plain):
         n = q['number']
+        if n in self.data.get('embedded', []):
+            q = split_embedded(q)
         # Papers up to 2022 print the number as "문 1.".
         first = ''.join(t.get('text', '') for t in q['promptBlocks'][0]).replace('\t', '  ')
         label = re.match(rf'\s*(문 +{n}\.)', first)
