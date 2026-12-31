@@ -3601,3 +3601,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 회계학](mobile/content/reviews/nine-national-2021-accounting.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 660개 수록.
 
 [국가직 회계원리](mobile/content/reviews/nine-national-2021-accountingprinciples.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 680개 수록.
+
+[국가직 화학공학일반](mobile/content/reviews/nine-national-2021-chemicalengineering.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 700개 수록.
