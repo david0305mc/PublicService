@@ -756,3 +756,8 @@
 - [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2024-chemicalengineering.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 3쪽과 HWP 수식 100개, 9·10·13·20번 그림 4개 대조. 평균속도 윗줄과 평형 별표, 구배·엔탈피 기호 및 빈 첨자 처리 확인. 6번 침강속도 0.002 cm/s, 9번 두 경막 저항, 10번 압력강하, 16번 −800 kJ, 17번 몰분율과 상대휘발도, 20번 열전도도 구간 재계산. [미시간대 건조기 자료](https://encyclopedia.che.engin.umich.edu/Dryers/), [프린스턴 확산 강의](https://cefrc.princeton.edu/sites/g/files/toruqf1071/files/Files/2013%20Lecture%20Notes/Matalon/Notes-Lecture-2.pdf) 참고.
 - 앱 mobile-5504c73b1d49485def5d, 기존 13,120문항 원장 유지, 총 13,140문항. 9급 누적 8,241개. Python 101개, Node 44개, Flutter 351개, 이미지 3,912개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,319개 번호에 무효 문항 포함. 다음은 2024 국가직 형법·형법총론·형사소송법·형사소송법개론의 판례 적용 공통 안내 복원, 이어 회계원리.
+
+### 2024년 국가직 형사법 4과목 공통 안내
+
+- [문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461) 형법·형법총론·형사소송법·형사소송법개론 각 HWP 머리말과 대조해 단독 풀이 80문항에 판례 적용 안내를 복원했다. 4과목 독립 재추출과 문항별 한 번 표시 확인. 안내 외에는 원문·선지·해설·정답 동일.
+- 앱 mobile-1f21c14f1394622cf26f 13,140문항 ID와 채점 해시·버전 전부 유지. 본문 버전만 80개 증가. Python 102개, Node 44개, Flutter 352개와 이미지 3,912개, 웹 고정 4,291개 검사 및 깨끗한 체크아웃 재생성 통과. 다음은 2024 국가직 회계원리 가책형 1번부터, 이어 회계학.

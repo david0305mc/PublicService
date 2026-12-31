@@ -767,6 +767,12 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('ΔH', rows[15]['prompt'])
         self.assertIn('βT', rows[18]['prompt'])
 
+    def test_2024_criminal_paper_instructions(self):
+        for subject in ('criminal', 'criminalgeneral', 'procedure', 'procedureintro'):
+            path = f'mobile/content/nine-history/national-2024-{subject}.json'
+            for q in read(path)['questions']:
+                self.assertEqual(q['paperInstructions'], '지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
