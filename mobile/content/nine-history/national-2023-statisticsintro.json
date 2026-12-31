@@ -1,0 +1,6852 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2023-national-statisticsintro-01",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "줄기-잎 그림의 비교",
+      "prompt": "두 자료 A, B의 줄기－잎 그림에 대한 설명으로 옳지 않은 것은?\nA\n줄기 잎\n0 9\n1 5 8\n2 4 4 4 8 8 8\n3 2 5\n4 1\nB\n줄기 잎\n5 9\n6 5 8\n7 4 4 4 8 8 8\n8 2 5\n9 1",
+      "options": [
+        "변동계수는 서로 같다.",
+        "범위는 서로 같다.",
+        "사분위수범위는 서로 같다.",
+        "표준편차는 서로 같다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 자료 "
+            },
+            {
+              "type": "text",
+              "text": "A, B"
+            },
+            {
+              "type": "text",
+              "text": "의 줄기"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "잎 그림에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "A"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "자료 A의 줄기와 잎",
+              "rows": [
+                [
+                  "줄기",
+                  "잎"
+                ],
+                [
+                  "0",
+                  "9"
+                ],
+                [
+                  "1",
+                  "5 8"
+                ],
+                [
+                  "2",
+                  "4 4 4 8 8 8"
+                ],
+                [
+                  "3",
+                  "2 5"
+                ],
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "B"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "자료 B의 줄기와 잎",
+              "rows": [
+                [
+                  "줄기",
+                  "잎"
+                ],
+                [
+                  "5",
+                  "9"
+                ],
+                [
+                  "6",
+                  "5 8"
+                ],
+                [
+                  "7",
+                  "4 4 4 8 8 8"
+                ],
+                [
+                  "8",
+                  "2 5"
+                ],
+                [
+                  "9",
+                  "1"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "변동계수는 서로 같다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "범위는 서로 같다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사분위수범위는 서로 같다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "표준편차는 서로 같다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 자료 A, B의 줄기－잎 그림에 대한 설명으로 옳지 않은 것은?\nA\n줄기 잎\n0 9\n1 5 8\n2 4 4 4 8 8 8\n3 2 5\n4 1\nB\n줄기 잎\n5 9\n6 5 8\n7 4 4 4 8 8 8\n8 2 5\n9 1\n①변동계수는 서로 같다.\n②범위는 서로 같다.\n③사분위수범위는 서로 같다.\n④표준편차는 서로 같다.",
+      "answer": 0,
+      "explanation": "B의 모든 값은 A의 값보다 50씩 크다. 위치만 옮겨도 범위와 표준편차는 같지만 평균이 달라져 변동계수(표준편차/평균)는 달라진다.",
+      "choiceNotes": [
+        "표준편차는 같고 평균은 B가 50 크므로 변동계수가 서로 다르다.",
+        "A는 41 - 9, B는 91 - 59로 모두 32다.",
+        "두 사분위수에 모두 50이 더해져 차이는 그대로다.",
+        "모든 값에 같은 수를 더해도 흩어진 정도는 바뀌지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-02",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "이산형 결합확률분포",
+      "prompt": "두 확률변수 X와 Y의 결합확률분포가 다음과 같을 때, 이에 대한 설명으로 옳은 것은?\nY ＼ X 0 2\n0 1/8 1/8\n2 3/8 3/8",
+      "options": [
+        "E(X)=(3)/(4)",
+        "Var(X)=(1)/(2)",
+        "E(X+Y)=(3)/(2)",
+        "P(X+Y=2)=(1)/(2)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X``"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y``"
+            },
+            {
+              "type": "text",
+              "text": "의 결합확률분포가 다음과 같을 때, 이에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "X와 Y의 결합확률분포(가로 X, 세로 Y)",
+              "rows": [
+                [
+                  "Y ＼ X",
+                  "0",
+                  "2"
+                ],
+                [
+                  "0",
+                  "1/8",
+                  "1/8"
+                ],
+                [
+                  "2",
+                  "3/8",
+                  "3/8"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "E`(X`)= {3} over {4}",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "E"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "E(X)=(3)/(4)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "Var(X`)= {1} over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Var"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "Var(X)=(1)/(2)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "E`(X+Y`)= {3} over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "E"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "Y"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "E(X+Y)=(3)/(2)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "P`(X+Y=2)= {1} over {2}",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "Y"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "="
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "P(X+Y=2)=(1)/(2)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 확률변수 X와 Y의 결합확률분포가 다음과 같을 때, 이에 대한 설명으로 옳은 것은?\nY ＼ X 0 2\n0 1/8 1/8\n2 3/8 3/8\n①E(X)=(3)/(4)\n②Var(X)=(1)/(2)\n③E(X+Y)=(3)/(2)\n④P(X+Y=2)=(1)/(2)",
+      "answer": 3,
+      "explanation": "X + Y = 2인 경우는 (0, 2)와 (2, 0)이다. 확률은 3/8 + 1/8 = 1/2이다.",
+      "choiceNotes": [
+        "P(X = 2) = 1/2이므로 E(X) = 1이다.",
+        "E(X²) = 2이고 E(X) = 1이므로 Var(X) = 1이다.",
+        "E(Y) = 2 × 3/4 = 3/2이므로 E(X + Y) = 1 + 3/2 = 5/2다.",
+        "합이 2가 되는 두 칸의 확률을 더한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-03",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "정규분포의 대칭성",
+      "prompt": "정규분포를 따르는 확률변수 X에 대하여 P (X ≤ 2) = 0.2이고 P (X ≤ 12) = 0.8일 때, P (2 ≤ X ≤ 7)의 값은?",
+      "options": [
+        "0.35",
+        "0.3",
+        "0.25",
+        "0.2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정규분포를 따르는 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X``"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 "
+            },
+            {
+              "type": "text",
+              "text": "P (X ≤ 2) = 0.2",
+              "sourceScript": "P`(X LEQ 2)=0.2"
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "P (X ≤ 12) = 0.8",
+              "sourceScript": "P`(X LEQ 12)=0.8"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "text",
+              "text": "P (2 ≤ X ≤ 7)",
+              "sourceScript": "P`(2 LEQ X LEQ 7)"
+            },
+            {
+              "type": "text",
+              "text": "의 값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.35",
+                "sourceScript": "0.35"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.3",
+                "sourceScript": "0.3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.25",
+                "sourceScript": "0.25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.2",
+                "sourceScript": "0.2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정규분포를 따르는 확률변수 X에 대하여 P (X ≤ 2) = 0.2이고 P (X ≤ 12) = 0.8일 때, P (2 ≤ X ≤ 7)의 값은?\n①0.35\n②0.3\n③0.25\n④0.2",
+      "answer": 1,
+      "explanation": "P(X ≤ 2) = 0.2이고 P(X ≥ 12) = 0.2이므로 평균은 가운데인 7이다. P(2 ≤ X ≤ 7) = 0.5 - 0.2 = 0.3이다.",
+      "choiceNotes": [
+        "평균까지의 확률 0.5에서 0.15를 뺀 값이다.",
+        "평균 왼쪽의 확률 0.5에서 꼬리 확률 0.2를 뺀 값이다.",
+        "평균 왼쪽의 확률 0.5를 반으로 나눈 값이며 꼬리 확률 0.2를 쓰지 않았다.",
+        "구간의 확률이 아니라 X ≤ 2인 꼬리 확률이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-04",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "독립인 베르누이 분포",
+      "prompt": "두 확률변수 X와 Y가 각각 성공의 확률이 0.3과 0.7인 베르누이 분포를 따르고 서로 독립일 때, P (X ≠ Y )의 값은?",
+      "options": [
+        "0.09",
+        "0.21",
+        "0.49",
+        "0.58"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X``"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y``"
+            },
+            {
+              "type": "text",
+              "text": "가 각각 성공의 확률이 "
+            },
+            {
+              "type": "text",
+              "text": "0.3",
+              "sourceScript": "0.3"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "0.7",
+              "sourceScript": "0.7"
+            },
+            {
+              "type": "text",
+              "text": "인 베르누이 "
+            },
+            {
+              "type": "text",
+              "text": "분포를 따르고 서로 독립일 때, "
+            },
+            {
+              "type": "text",
+              "text": "P (X ≠ Y )",
+              "sourceScript": "P`(X != Y`)"
+            },
+            {
+              "type": "text",
+              "text": "의 값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.09",
+                "sourceScript": "0.09"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.21",
+                "sourceScript": "0.21"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.49",
+                "sourceScript": "0.49"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.58",
+                "sourceScript": "0.58"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 확률변수 X와 Y가 각각 성공의 확률이 0.3과 0.7인 베르누이 분포를 따르고 서로 독립일 때, P (X ≠ Y )의 값은?\n①0.09\n②0.21\n③0.49\n④0.58",
+      "answer": 3,
+      "explanation": "X ≠ Y인 확률은 P(X=1, Y=0) + P(X=0, Y=1) = 0.3 × 0.3 + 0.7 × 0.7 = 0.58이다.",
+      "choiceNotes": [
+        "X = 1, Y = 0인 경우만 계산한 값이다.",
+        "X = 1, Y = 1인 경우의 확률이다.",
+        "X = 0, Y = 1인 경우만 계산한 값이다.",
+        "서로 다른 값이 나오는 두 경우를 모두 더한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-05",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "분할표의 기대도수",
+      "prompt": "어느 회사에서 경력에 따라 연봉에 차이가 있는지 알아보기 위해 1년 미만, 1년 이상 3년 미만, 3년 이상의 경력을 가진 직원을 각각 100명씩 임의추출하여 연봉(단위:  만 원)을 조사한 결과 다음과 같은 분할표를 얻었다.\n경력 ＼ 연봉 3,000 미만 3,000 이상 4,000 미만 4,000 이상 5,000 미만 5,000 이상\n1년 미만 30 50 20 0\n1년 이상 3년 미만 20 30 40 10\n3년 이상 10 10 30 50\n“경력에 따른 연봉에 차이는 없다.”라는 가정하에서 구한 기대도수에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "기대도수와 관측도수 차의 절댓값의 최솟값은 0이다.",
+        "기대도수와 관측도수 차의 절댓값의 최댓값은 30이다.",
+        "기대도수의 최솟값은 10이다.",
+        "기대도수의 최댓값은 30이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어느 회사에서 경력에 따라 연봉에 차이가 있는지 알아보기 위해 "
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sourceScript": "1"
+            },
+            {
+              "type": "text",
+              "text": "년 미만, "
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sourceScript": "1"
+            },
+            {
+              "type": "text",
+              "text": "년 이상 "
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sourceScript": "3"
+            },
+            {
+              "type": "text",
+              "text": "년 미만, "
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sourceScript": "3"
+            },
+            {
+              "type": "text",
+              "text": "년 이상의 경력을 가진 직원을 "
+            },
+            {
+              "type": "text",
+              "text": "각각 "
+            },
+            {
+              "type": "text",
+              "text": "100",
+              "sourceScript": "100"
+            },
+            {
+              "type": "text",
+              "text": "명씩 임의추출하여 연봉(단위:"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "만 원)을 조사한 결과 다음과 "
+            },
+            {
+              "type": "text",
+              "text": "같은 분할표를 얻었다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "경력별 연봉 분포(단위: 만 원)",
+              "rows": [
+                [
+                  "경력 ＼ 연봉",
+                  "3,000 미만",
+                  "3,000 이상 4,000 미만",
+                  "4,000 이상 5,000 미만",
+                  "5,000 이상"
+                ],
+                [
+                  "1년 미만",
+                  "30",
+                  "50",
+                  "20",
+                  "0"
+                ],
+                [
+                  "1년 이상 3년 미만",
+                  "20",
+                  "30",
+                  "40",
+                  "10"
+                ],
+                [
+                  "3년 이상",
+                  "10",
+                  "10",
+                  "30",
+                  "50"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "“"
+            },
+            {
+              "type": "text",
+              "text": "경력에 따른 연봉에 차이는 없다."
+            },
+            {
+              "type": "text",
+              "text": "”"
+            },
+            {
+              "type": "text",
+              "text": "라는 가정하에서 구한 기대도수에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기대도수와 관측도수 차의 절댓값의 최솟값은 "
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sourceScript": "0"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기대도수와 관측도수 차의 절댓값의 최댓값은 "
+              },
+              {
+                "type": "text",
+                "text": "30",
+                "sourceScript": "30"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기대도수의 최솟값은 "
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "sourceScript": "10"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기대도수의 최댓값은 "
+              },
+              {
+                "type": "text",
+                "text": "30",
+                "sourceScript": "30"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "어느 회사에서 경력에 따라 연봉에 차이가 있는지 알아보기 위해 1년 미만, 1년 이상 3년 미만, 3년 이상의 경력을 가진 직원을 각각 100명씩 임의추출하여 연봉(단위:  만 원)을 조사한 결과 다음과 같은 분할표를 얻었다.\n경력 ＼ 연봉 3,000 미만 3,000 이상 4,000 미만 4,000 이상 5,000 미만 5,000 이상\n1년 미만 30 50 20 0\n1년 이상 3년 미만 20 30 40 10\n3년 이상 10 10 30 50\n“경력에 따른 연봉에 차이는 없다.”라는 가정하에서 구한 기대도수에 대한 설명으로 옳지 않은 것은?\n①기대도수와 관측도수 차의 절댓값의 최솟값은 0이다.\n②기대도수와 관측도수 차의 절댓값의 최댓값은 30이다.\n③기대도수의 최솟값은 10이다.\n④기대도수의 최댓값은 30이다.",
+      "answer": 2,
+      "explanation": "열의 합은 60, 90, 90, 60이고 각 행은 100명씩이다. 기대도수는 각 행에서 20, 30, 30, 20이므로 최솟값은 10이 아니라 20이다.",
+      "choiceNotes": [
+        "1년 이상 3년 미만의 첫째와 둘째 칸은 관측도수와 기대도수가 같다.",
+        "3년 이상, 5,000 이상 칸의 차이가 50 - 20 = 30이다.",
+        "열의 합 60을 세 행으로 나눈 가장 작은 값은 20이다.",
+        "열의 합 90을 세 행으로 나눈 가장 큰 값은 30이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-06",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "두 분산의 비 검정",
+      "prompt": "정규분포를 따르는 두 모집단 N (μX, σX2)과 N (μY, σY2)에서 각각 독립표본 X1,X2, ..., X5와 Y1,Y2, ..., Y6을 임의추출하여 구한 표본분산을 순서대로 24와 9라고 하자. 확률변수 W는 분자와 분모의 자유도가 각각 4와 5인 F분포를 따를 때, 가설 H_0:(σ_X^(2))/(σ_Y^(2))=1 대 H_1:(σ_X^(2))/(σ_Y^(2))>1에 대한 검정에서 유의확률과 같은 것은?",
+      "options": [
+        "P(W≥(3)/(8))",
+        "P(W≥(8)/(3))",
+        "P(W≥(15)/(32))",
+        "P(W≥(32)/(15))"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정규분포를 따르는 두 모집단 "
+            },
+            {
+              "type": "text",
+              "text": "N (μ",
+              "sourceScript": "N`( mu  _{X} ,` sigma  _{X}^{2} )"
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", σ"
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "N (μ",
+              "sourceScript": "N`( mu  _{Y} ,` sigma  _{Y}^{2} )"
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", σ"
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "에서 각각 "
+            },
+            {
+              "type": "text",
+              "text": "독립표본 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X _{1} ,X _{2} ,`...,`X _{5}"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ",X"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", ..., X"
+            },
+            {
+              "type": "text",
+              "text": "5",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y _{1} ,Y _{2} ,`...,`Y _{6}"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ",Y"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", ..., Y"
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "을 임의추출하여 구한 표본"
+            },
+            {
+              "type": "text",
+              "text": "분산을 순서대로 "
+            },
+            {
+              "type": "text",
+              "text": "24",
+              "sourceScript": "24"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "9",
+              "sourceScript": "``9"
+            },
+            {
+              "type": "text",
+              "text": "라고 하자"
+            },
+            {
+              "type": "text",
+              "text": ". 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "W",
+              "sourceScript": "W``"
+            },
+            {
+              "type": "text",
+              "text": "는 분자와 분모의 "
+            },
+            {
+              "type": "text",
+              "text": "자유도가 각각 "
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sourceScript": "4"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "5",
+              "sourceScript": "5"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "sourceScript": "F``"
+            },
+            {
+              "type": "text",
+              "text": "분포를 따를 때, 가설 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "H _{0} : {sigma  _{X}^{2}} over {sigma  _{Y}^{2}} =1",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "H"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "0"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ":"
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msup",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "σ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "X"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msup",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "σ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "Y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mn",
+                  "1"
+                ]
+              ],
+              "label": "H_0:(σ_X^(2))/(σ_Y^(2))=1"
+            },
+            {
+              "type": "text",
+              "text": " 대 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "H _{1} : {sigma  _{X}^{2}} over {sigma  _{Y}^{2}} >1",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "H"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ":"
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "msup",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "σ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "X"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msup",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "σ"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "Y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ">"
+                ],
+                [
+                  "mn",
+                  "1"
+                ]
+              ],
+              "label": "H_1:(σ_X^(2))/(σ_Y^(2))>1"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 검정에서 유의확률과 같은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "P`` LEFT ( W` GEQ  {3} over {8} RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "W"
+                  ],
+                  [
+                    "mo",
+                    "≥"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "8"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "P(W≥(3)/(8))"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "P`` LEFT ( W` GEQ  {8} over {3} RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "W"
+                  ],
+                  [
+                    "mo",
+                    "≥"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "8"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "P(W≥(8)/(3))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "P`` LEFT ( W` GEQ  {15} over {32} RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "W"
+                  ],
+                  [
+                    "mo",
+                    "≥"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "15"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "32"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "P(W≥(15)/(32))"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "P`` LEFT ( W` GEQ  {32} over {15} RIGHT )",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "P"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "W"
+                  ],
+                  [
+                    "mo",
+                    "≥"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "32"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "15"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ]
+                ],
+                "label": "P(W≥(32)/(15))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정규분포를 따르는 두 모집단 N (μX, σX2)과 N (μY, σY2)에서 각각 독립표본 X1,X2, ..., X5와 Y1,Y2, ..., Y6을 임의추출하여 구한 표본분산을 순서대로 24와 9라고 하자. 확률변수 W는 분자와 분모의 자유도가 각각 4와 5인 F분포를 따를 때, 가설 H_0:(σ_X^(2))/(σ_Y^(2))=1 대 H_1:(σ_X^(2))/(σ_Y^(2))>1에 대한 검정에서 유의확률과 같은 것은?\n①P(W≥(3)/(8))\n②P(W≥(8)/(3))\n③P(W≥(15)/(32))\n④P(W≥(32)/(15))",
+      "answer": 1,
+      "explanation": "검정통계량은 S_X²/S_Y² = 24/9 = 8/3이다. 대립가설이 X의 분산이 더 크다는 것이므로 유의확률은 오른쪽 꼬리 P(W ≥ 8/3)이다.",
+      "choiceNotes": [
+        "분자와 분모를 바꾼 값이다.",
+        "관측한 분산비보다 크거나 같을 확률이다.",
+        "이미 자유도로 나눈 표본분산을 다시 잘못 나누고 비도 뒤집은 값이다.",
+        "표본분산을 각각 자유도로 한 번 더 나누거나 곱하여 비를 바꾼 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-07",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "두 모평균 차의 신뢰구간",
+      "prompt": "고혈압 환자 20명 중에서 임의추출한 10명으로 이루어진 집단 A에는 신약을 처방하고 나머지 10명으로 이루어진 집단 B에는 기존 약을 처방한 뒤 4주 후에 혈압을 측정하였다. 다음은 두 집단의 혈압이 각각 동일한 분산을 갖는 정규분포를 따른다고 가정하고 분석한 결과이다.\n공통분산의 추정량의 자유도는 k이고 t0.025(k) = 2.1이라고 할 때, 두 집단의 평균 혈압 차에 대한 95% 신뢰구간은 (−12.2, −3.8)이다.\n공통분산의 추정량을 Sp2이라고 할 때, k와 Sp2의 값을 바르게 연결한 것은? (단, tα(k)는 자유도가 k인 t분포의 제100 × (1−α) 백분위수이다)\nk    Sp2",
+      "options": [
+        "9  10",
+        "9  20",
+        "18  10",
+        "18  20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "고혈압 환자 "
+            },
+            {
+              "type": "text",
+              "text": "20",
+              "sourceScript": "20"
+            },
+            {
+              "type": "text",
+              "text": "명 중에서 임의추출한 "
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sourceScript": "10"
+            },
+            {
+              "type": "text",
+              "text": "명으로 이루어진 집단 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "에는 "
+            },
+            {
+              "type": "text",
+              "text": "신약을 처방하고 나머지 "
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sourceScript": "10"
+            },
+            {
+              "type": "text",
+              "text": "명으로 이루어진 집단 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "에는 기존 약을 "
+            },
+            {
+              "type": "text",
+              "text": "처방한 뒤 "
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sourceScript": "4"
+            },
+            {
+              "type": "text",
+              "text": "주 후에 혈압을 측정하였다. 다음은 두 집단의 혈압이 "
+            },
+            {
+              "type": "text",
+              "text": "각각 동일한 분산을 갖는 정규분포를 따른다고 가정하고 분석한 "
+            },
+            {
+              "type": "text",
+              "text": "결과이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "공통분산의 추정량의 자유도는 "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t _{0.025} (k)=2.1"
+            },
+            {
+              "type": "text",
+              "text": "0.025",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(k) = 2.1"
+            },
+            {
+              "type": "text",
+              "text": "이라고 "
+            },
+            {
+              "type": "text",
+              "text": "할 때, 두 집단의 평균 혈압 차에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "95%",
+              "sourceScript": "95%"
+            },
+            {
+              "type": "text",
+              "text": " 신뢰구간은 "
+            },
+            {
+              "type": "text",
+              "text": "(−12.2, −3.8)",
+              "sourceScript": "(-12.2,`-3.8)"
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "공통분산의 추정량을 "
+            },
+            {
+              "type": "text",
+              "text": "S",
+              "sourceScript": "S_p^2 "
+            },
+            {
+              "type": "text",
+              "text": "p",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "이라고 할 때, "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "S",
+              "sourceScript": "S_p^2 "
+            },
+            {
+              "type": "text",
+              "text": "p",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "의 값을 바르게 "
+            },
+            {
+              "type": "text",
+              "text": "연결한 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t _{alpha } (k)"
+            },
+            {
+              "type": "text",
+              "text": "α",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(k)"
+            },
+            {
+              "type": "text",
+              "text": "는 자유도가 "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": "분포의 제"
+            },
+            {
+              "type": "text",
+              "text": "100 × (1−α)",
+              "sourceScript": "100 times (1-alpha)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "백분위수이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "S",
+              "sourceScript": "S_p^2 "
+            },
+            {
+              "type": "text",
+              "text": "p",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "9",
+                "sourceScript": "9"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "sourceScript": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "9",
+                "sourceScript": "9"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20",
+                "sourceScript": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "18",
+                "sourceScript": "18"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "sourceScript": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "18",
+                "sourceScript": "18"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20",
+                "sourceScript": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "고혈압 환자 20명 중에서 임의추출한 10명으로 이루어진 집단 A에는 신약을 처방하고 나머지 10명으로 이루어진 집단 B에는 기존 약을 처방한 뒤 4주 후에 혈압을 측정하였다. 다음은 두 집단의 혈압이 각각 동일한 분산을 갖는 정규분포를 따른다고 가정하고 분석한 결과이다.\n공통분산의 추정량의 자유도는 k이고 t0.025(k) = 2.1이라고 할 때, 두 집단의 평균 혈압 차에 대한 95% 신뢰구간은 (−12.2, −3.8)이다.\n공통분산의 추정량을 Sp2이라고 할 때, k와 Sp2의 값을 바르게 연결한 것은? (단, tα(k)는 자유도가 k인 t분포의 제100 × (1−α) 백분위수이다)\nk    Sp2\n①9  10\n②9  20\n③18  10\n④18  20",
+      "answer": 3,
+      "explanation": "자유도는 10 + 10 - 2 = 18이다. 구간의 반폭 4.2 = 2.1 × √(S_p²(1/10 + 1/10))에서 √(S_p²/5) = 2이므로 S_p² = 20이다.",
+      "choiceNotes": [
+        "자유도는 한 집단의 9가 아니며 분산도 20이어야 한다.",
+        "분산은 맞지만 두 집단의 자유도를 더하지 않았다.",
+        "자유도는 맞지만 분산이 10이면 구간의 반폭이 약 3.0이 되어 4.2와 맞지 않는다.",
+        "자유도와 신뢰구간의 반폭을 모두 만족한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-08",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "단순회귀의 기울기",
+      "prompt": "자료 (xi, yi) (i = 1,2,…,6)에 단순선형회귀모형 yi = β0+β1xi+εi를 최소제곱법으로 적합하여 다음 값을 얻었다.\n∑i=16 (yi − ŷi)2 = 150, ∑i=16 (yi − ȳ)2 = 270, ∑i=16 (xi − x̄)2 = 30\nx와 y의 표본상관계수가 음수일 때, β1의 추정값은? (단, ŷi는 yi의 적합값이다)",
+      "options": [
+        "2",
+        "−2",
+        "√(5)",
+        "-√(5)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "자료 "
+            },
+            {
+              "type": "text",
+              "text": "(x",
+              "sourceScript": "(x _{i},`y_i )"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", y"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(i = 1,2,…,6)",
+              "sourceScript": "(i=1,2, LDOTS ,6)"
+            },
+            {
+              "type": "text",
+              "text": "에 단순선형회귀모형 "
+            },
+            {
+              "type": "text",
+              "text": "y",
+              "sourceScript": "y _{i} = beta  _{0} + beta  _{1} x _{i} + epsilon  _{i}"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " = β"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "+β"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "x"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "+ε"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "를 "
+            },
+            {
+              "type": "text",
+              "text": "최소제곱법으로 적합하여 다음 값을 얻었다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "∑",
+              "sourceScript": "sum _{i=1} ^{6} (y _{i} - {hat{y _{i}}} ) ^{2} =150"
+            },
+            {
+              "type": "text",
+              "text": "i=1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " (y"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " − ŷ"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " = 150"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "∑",
+              "sourceScript": "sum _{i=1} ^{6} (y _{i} - {bar{y}} ) ^{2} =270"
+            },
+            {
+              "type": "text",
+              "text": "i=1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " (y"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " − ȳ)"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " = 270"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "∑",
+              "sourceScript": "sum _{i=1} ^{6} (x _{i} - {bar{x}} ) ^{2`} =30"
+            },
+            {
+              "type": "text",
+              "text": "i=1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " (x"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " − x̄)"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " = 30"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "y",
+              "sourceScript": "y"
+            },
+            {
+              "type": "text",
+              "text": "의 표본상관계수가 음수일 때, "
+            },
+            {
+              "type": "text",
+              "text": "β",
+              "sourceScript": "beta_1"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 추정값은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "ŷ",
+              "sourceScript": "hat y_i"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "y",
+              "sourceScript": "y_i"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "적합값이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sourceScript": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "−2",
+                "sourceScript": "-2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {5}",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "√(5)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "- sqrt {5}",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "-√(5)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자료 (xi, yi) (i = 1,2,…,6)에 단순선형회귀모형 yi = β0+β1xi+εi를 최소제곱법으로 적합하여 다음 값을 얻었다.\n∑i=16 (yi − ŷi)2 = 150, ∑i=16 (yi − ȳ)2 = 270, ∑i=16 (xi − x̄)2 = 30\nx와 y의 표본상관계수가 음수일 때, β1의 추정값은? (단, ŷi는 yi의 적합값이다)\n①2\n②−2\n③√(5)\n④-√(5)",
+      "answer": 1,
+      "explanation": "회귀제곱합은 270 - 150 = 120이다. 120 = b² × 30에서 b² = 4이고 상관계수가 음수이므로 기울기는 -2다.",
+      "choiceNotes": [
+        "크기는 맞지만 상관계수와 기울기의 부호는 같아야 한다.",
+        "회귀제곱합과 음의 상관관계를 함께 만족한다.",
+        "잔차제곱합 150을 30으로 나누어 제곱근을 구한 값이다.",
+        "부호는 맞지만 회귀제곱합 대신 잔차제곱합을 썼다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-09",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "집단을 합친 분산분석",
+      "prompt": "다음 표는 세 학생 집단 A, B, C의 시험성적을 비교하기 위해 각 집단에서 4명씩 임의추출하여 작성한 분산분석표의 일부이다.\n요인 제곱합 자유도 평균제곱 F－값\n처리 (가)   \n오차  (나)  \n계 (다) (라)\n집단 A와 B의 시험성적의 모평균이 동일하다고 가정하고 하나의 집단으로 묶어서 집단 C와 비교하기 위한 분산분석표를 다시 작성한다고 할 때, (가) ～ (라) 중에서 변하지 않는 것만을 모두 고르면?",
+      "options": [
+        "(가), (나)",
+        "(가), (다)",
+        "(나), (라)",
+        "(다), (라)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 표는 세 학생 집단 "
+            },
+            {
+              "type": "text",
+              "text": "A, B, C"
+            },
+            {
+              "type": "text",
+              "text": "의 시험성적을 비교하기 위해 각 "
+            },
+            {
+              "type": "text",
+              "text": "집단에서 "
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sourceScript": "4"
+            },
+            {
+              "type": "text",
+              "text": "명씩 임의추출하여 작성한 분산분석표의 일부이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "분산분석표",
+              "rows": [
+                [
+                  "요인",
+                  "제곱합",
+                  "자유도",
+                  "평균제곱",
+                  "F－값"
+                ],
+                [
+                  "처리",
+                  "(가)",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "오차",
+                  "",
+                  "(나)",
+                  "",
+                  ""
+                ],
+                [
+                  "계",
+                  "(다)",
+                  "(라)",
+                  "",
+                  ""
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "집단 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 시험성적의 모평균이 동일하다고 가정하고 하나의 "
+            },
+            {
+              "type": "text",
+              "text": "집단으로 묶어서 집단 "
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": "와 비교하기 위한 분산분석표를 다시 "
+            },
+            {
+              "type": "text",
+              "text": "작성한다고 할 때, (가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "～"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(라) 중에서 변하지 않는 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(가), (나)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(가), (다)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(나), (라)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(다), (라)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 표는 세 학생 집단 A, B, C의 시험성적을 비교하기 위해 각 집단에서 4명씩 임의추출하여 작성한 분산분석표의 일부이다.\n요인 제곱합 자유도 평균제곱 F－값\n처리 (가)   \n오차  (나)  \n계 (다) (라)\n집단 A와 B의 시험성적의 모평균이 동일하다고 가정하고 하나의 집단으로 묶어서 집단 C와 비교하기 위한 분산분석표를 다시 작성한다고 할 때, (가) ～ (라) 중에서 변하지 않는 것만을 모두 고르면?\n①(가), (나)\n②(가), (다)\n③(나), (라)\n④(다), (라)",
+      "answer": 3,
+      "explanation": "전체 자료와 전체평균은 그대로이므로 총제곱합과 전체 자유도는 변하지 않는다. (다)와 (라)만 그대로다.",
+      "choiceNotes": [
+        "집단 A와 B를 합치면 처리제곱합과 오차의 자유도가 모두 달라질 수 있다.",
+        "(다)는 그대로지만 처리제곱합인 (가)는 A와 B의 평균 차이만큼 달라질 수 있다.",
+        "(라)는 11로 같지만 오차의 자유도인 (나)는 9에서 10으로 바뀐다.",
+        "집단을 나누는 방법과 관계없는 두 값을 골랐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-10",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "포아송분포와 대기시간",
+      "prompt": "어느 영업사원에게 걸려오는 전화통화 수는 한 시간에 평균 6인 포아송분포를 따른다. 두 확률변수 U와 V는 각각 평균이 2와 6인 포아송분포를 따른다고 할 때, 오전 9시 이후 이 영업사원에게 처음 걸려오는 전화가 같은 날 오전 9시 20분 이후일 확률과 같은 것은?",
+      "options": [
+        "P (U = 0)",
+        "P (U = 1)",
+        "P (V = 0)",
+        "P (V = 1)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어느 영업사원에게 걸려오는 전화통화 수는 한 시간에 평균 "
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sourceScript": "6"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "포아송분포를 따른다. 두 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "U",
+              "sourceScript": "U``"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V``"
+            },
+            {
+              "type": "text",
+              "text": "는 각각 평균이 "
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sourceScript": "`2"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sourceScript": "6"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "포아송분포를 따른다고 할 때, 오전 "
+            },
+            {
+              "type": "text",
+              "text": "9",
+              "sourceScript": "9"
+            },
+            {
+              "type": "text",
+              "text": "시 이후 이 영업사원에게 처음 "
+            },
+            {
+              "type": "text",
+              "text": "걸려오는 전화가 같은 날 오전 "
+            },
+            {
+              "type": "text",
+              "text": "9",
+              "sourceScript": "9"
+            },
+            {
+              "type": "text",
+              "text": "시 "
+            },
+            {
+              "type": "text",
+              "text": "20",
+              "sourceScript": "20`"
+            },
+            {
+              "type": "text",
+              "text": "분 이후일 확률과 같은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "P (U = 0)",
+                "sourceScript": "P`(U=0)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "P (U = 1)",
+                "sourceScript": "P`(U=1)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "P (V = 0)",
+                "sourceScript": "P`(V=0)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "P (V = 1)",
+                "sourceScript": "P`(V=1)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "어느 영업사원에게 걸려오는 전화통화 수는 한 시간에 평균 6인 포아송분포를 따른다. 두 확률변수 U와 V는 각각 평균이 2와 6인 포아송분포를 따른다고 할 때, 오전 9시 이후 이 영업사원에게 처음 걸려오는 전화가 같은 날 오전 9시 20분 이후일 확률과 같은 것은?\n①P (U = 0)\n②P (U = 1)\n③P (V = 0)\n④P (V = 1)",
+      "answer": 0,
+      "explanation": "20분 동안 걸려오는 전화 수의 평균은 6 × 20/60 = 2다. 첫 전화가 9시 20분 이후라는 것은 이 20분 동안 한 통도 없다는 뜻이므로 P(U = 0)이다.",
+      "choiceNotes": [
+        "평균 2인 포아송분포에서 0번 일어날 확률이다.",
+        "20분 동안 정확히 한 통이 걸려올 확률이다.",
+        "한 시간 내내 전화가 오지 않을 확률이다.",
+        "한 시간 동안 정확히 한 통이 걸려올 확률이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-11",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "산포도의 측정 단위",
+      "prompt": "자료의 퍼진 정도를 나타내는 측도 중에서 원자료와 같은 측정 단위를 갖는 것만을 모두 고르면?\nㄱ.  표준편차 \nㄴ.  사분위수범위 \nㄷ.  분산 \nㄹ.  변동계수",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄹ",
+        "ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "자료의 퍼진 정도를 나타내는 측도 중에서 원자료와 같은 측정 단위를 "
+            },
+            {
+              "type": "text",
+              "text": "갖는 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "표준편차"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "사분위수범위"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "분산"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "변동계수"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자료의 퍼진 정도를 나타내는 측도 중에서 원자료와 같은 측정 단위를 갖는 것만을 모두 고르면?\nㄱ.  표준편차 \nㄴ.  사분위수범위 \nㄷ.  분산 \nㄹ.  변동계수\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄹ\n④ㄷ, ㄹ",
+      "answer": 0,
+      "explanation": "ㄱ과 ㄴ이 옳다. 표준편차와 사분위수범위는 원자료와 단위가 같다.",
+      "choiceNotes": [
+        "제곱근을 구한 표준편차와 두 자료값의 차인 사분위수범위를 골랐다.",
+        "분산은 편차를 제곱하므로 단위도 제곱이 된다.",
+        "변동계수는 표준편차를 평균으로 나누어 단위가 없다.",
+        "제곱 단위인 분산과 단위가 없는 변동계수를 골랐다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-12",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "독립시행의 확률",
+      "prompt": "동전 한 개를 연속해서 10번 던질 때, 처음 6번의 시행에서는 뒷면이 2번 나오고 나머지 4번의 시행에서는 앞면이 2번 나올 확률은?",
+      "options": [
+        "(15)/(2^(9))",
+        "(15)/(2^(10))",
+        "(45)/(2^(9))",
+        "(45)/(2^(10))"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동전 한 개를 연속해서 "
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sourceScript": "10"
+            },
+            {
+              "type": "text",
+              "text": "번 던질 때, 처음 "
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sourceScript": "6"
+            },
+            {
+              "type": "text",
+              "text": "번의 시행에서는 "
+            },
+            {
+              "type": "text",
+              "text": "뒷면이 "
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sourceScript": "2"
+            },
+            {
+              "type": "text",
+              "text": "번 나오고 나머지 "
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sourceScript": "4"
+            },
+            {
+              "type": "text",
+              "text": "번의 시행에서는 앞면이 "
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sourceScript": "2"
+            },
+            {
+              "type": "text",
+              "text": "번 나올 "
+            },
+            {
+              "type": "text",
+              "text": "확률은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{15} over {2 ^{9}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "15"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mn",
+                          "2"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "9"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(15)/(2^(9))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{15} over {2 ^{10}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "15"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mn",
+                          "2"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "10"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(15)/(2^(10))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{45} over {2 ^{9}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "45"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mn",
+                          "2"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "9"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(45)/(2^(9))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{45} over {2 ^{10}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "45"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mn",
+                          "2"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "10"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(45)/(2^(10))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동전 한 개를 연속해서 10번 던질 때, 처음 6번의 시행에서는 뒷면이 2번 나오고 나머지 4번의 시행에서는 앞면이 2번 나올 확률은?\n①(15)/(2^(9))\n②(15)/(2^(10))\n③(45)/(2^(9))\n④(45)/(2^(10))",
+      "answer": 2,
+      "explanation": "처음 6번에서 뒷면 2번인 경우는 6개 중 2개를 고르는 15가지, 나머지 4번에서 앞면 2번인 경우는 6가지다. 확률은 90/2¹⁰ = 45/2⁹이다.",
+      "choiceNotes": [
+        "앞의 15가지만 세고 분모를 2⁹으로 쓴 값이다.",
+        "나머지 네 번에서 생기는 6가지 경우를 빠뜨렸다.",
+        "두 구간의 경우의 수 15와 6을 곱해 약분한 값이다.",
+        "분자를 약분하면서 분모는 줄이지 않은 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-13",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "회귀모형의 결정계수",
+      "prompt": "다음 표는 단순선형회귀모형 yi = β0+β1xi+εi(i = 1,2,…,26)에 대한 분산분석표의 일부이다. 이 모형의 결정계수의 값은? (단, εi는 N (0, σ2)을 따르고 서로 독립이다)\n요인 제곱합 자유도 평균제곱 F－값\n회귀    5\n잔차 120   \n계  25",
+      "options": [
+        "(4)/(29)",
+        "(5)/(29)",
+        "(6)/(29)",
+        "(7)/(29)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 표는 단순선형회귀모형 "
+            },
+            {
+              "type": "text",
+              "text": "y",
+              "sourceScript": "y _{i} = beta  _{0} + beta  _{1} x _{i} + epsilon  _{i~} (i=1,2, LDOTS ,26)"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " = β"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "+β"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "x"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "+ε"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(i = 1,2,…,26)"
+            },
+            {
+              "type": "text",
+              "text": "에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 분산분석표의 일부이다. 이 모형의 결정계수의 값은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "ε",
+              "sourceScript": "epsilon  _{i}"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "N (0, σ",
+              "sourceScript": "N`(0,` sigma  ^{2} )"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "을 따르고 서로 독립이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "분산분석표",
+              "rows": [
+                [
+                  "요인",
+                  "제곱합",
+                  "자유도",
+                  "평균제곱",
+                  "F－값"
+                ],
+                [
+                  "회귀",
+                  "",
+                  "",
+                  "",
+                  "5"
+                ],
+                [
+                  "잔차",
+                  "120",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "계",
+                  "",
+                  "25",
+                  "",
+                  ""
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "4 over 29",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ],
+                    [
+                      "mn",
+                      "29"
+                    ]
+                  ]
+                ],
+                "label": "(4)/(29)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{5} over {29}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "29"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(5)/(29)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{6} over {29}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "6"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "29"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(6)/(29)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{7} over {29}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "7"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "29"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(7)/(29)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 표는 단순선형회귀모형 yi = β0+β1xi+εi(i = 1,2,…,26)에 대한 분산분석표의 일부이다. 이 모형의 결정계수의 값은? (단, εi는 N (0, σ2)을 따르고 서로 독립이다)\n요인 제곱합 자유도 평균제곱 F－값\n회귀    5\n잔차 120   \n계  25\n①(4)/(29)\n②(5)/(29)\n③(6)/(29)\n④(7)/(29)",
+      "answer": 1,
+      "explanation": "회귀 자유도는 1, 잔차 자유도는 24이므로 잔차평균제곱은 120/24 = 5다. F = 5에서 회귀제곱합은 25이고 결정계수는 25/(25 + 120) = 5/29다.",
+      "choiceNotes": [
+        "회귀제곱합을 20으로 잡았을 때의 값이다.",
+        "회귀제곱합 25를 총제곱합 145로 나눈 값이다.",
+        "회귀제곱합을 30으로 잡았을 때의 값이다.",
+        "회귀제곱합을 35로 잡았을 때의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-14",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "상관계수의 검정",
+      "prompt": "두 확률변수 X와 Y가 이변량 정규분포를 따르고 상관계수가 ρ일 때, 가설 H0:ρ = 0 대 H1:ρ > 0을 검정하고자 한다. 표본의 크기가 n이고 표본상관계수가 r일 때, 위 가설을 검정하기 위한 검정통계량 T=√(n-2)(r)/(√(1-r^(2)))는 H0하에서 자유도가 (n−2)인 t분포를 따른다고 한다. n = 11이고 r = 0.6일 때, 유의수준 5%에서 검정 방법에 대한 설명으로 옳은 것은? (단, tα(k)는 자유도가 k인 t분포의 제100 × (1−α) 백분위수를 나타낼 때, t0.025(9) = 2.26, t0.05(9) = 1.83이다)",
+      "options": [
+        "T의 값이 t0.025(9)보다 커서 귀무가설을 기각한다.",
+        "T의 값이 t0.025(9)보다 작아서 귀무가설을 기각하지 못한다.",
+        "T의 값이 t0.05(9)보다 커서 귀무가설을 기각한다.",
+        "T의 값이 t0.05(9)보다 작아서 귀무가설을 기각하지 못한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X```"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y```"
+            },
+            {
+              "type": "text",
+              "text": "가 이변량 정규분포를 따르고 상관계수가 "
+            },
+            {
+              "type": "text",
+              "text": "ρ",
+              "sourceScript": "rho"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "text",
+              "text": "가설 "
+            },
+            {
+              "type": "text",
+              "text": "H",
+              "sourceScript": "H _{0} : rho =0"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ":ρ = 0"
+            },
+            {
+              "type": "text",
+              "text": " 대 "
+            },
+            {
+              "type": "text",
+              "text": "H",
+              "sourceScript": "H _{1} : rho >0"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ":ρ > 0"
+            },
+            {
+              "type": "text",
+              "text": "을 검정하고자 한다. 표본의 크기가 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "이고 표본상관계수가 "
+            },
+            {
+              "type": "text",
+              "text": "r",
+              "sourceScript": "r"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 위 가설을 검정하기 위한 검정통계량 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "T= sqrt {n-2} ` {``r} over {sqrt {1-r ^{2}}}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "T"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "n"
+                    ],
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "mn",
+                      "2"
+                    ]
+                  ]
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "r"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msqrt",
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "1"
+                        ],
+                        [
+                          "mo",
+                          "-"
+                        ],
+                        [
+                          "msup",
+                          [
+                            "mi",
+                            "r"
+                          ],
+                          [
+                            "mrow",
+                            [
+                              "mn",
+                              "2"
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "label": "T=√(n-2)(r)/(√(1-r^(2)))"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "H",
+              "sourceScript": "H _{0}"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "하에서 자유도가 "
+            },
+            {
+              "type": "text",
+              "text": "(n−2)",
+              "sourceScript": "(n-2)"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": "분포를 "
+            },
+            {
+              "type": "text",
+              "text": "따른다고 한다. "
+            },
+            {
+              "type": "text",
+              "text": "n = 11",
+              "sourceScript": "n=11"
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "r = 0.6",
+              "sourceScript": "r=0.6"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 유의수준 "
+            },
+            {
+              "type": "text",
+              "text": "5%",
+              "sourceScript": "5%"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "text",
+              "text": "검정 방법에 대한 설명으로 옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t _{alpha } (k)"
+            },
+            {
+              "type": "text",
+              "text": "α",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(k)"
+            },
+            {
+              "type": "text",
+              "text": "는 자유도가 "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": "분포의 제"
+            },
+            {
+              "type": "text",
+              "text": "100 × (1−α)",
+              "sourceScript": "100 times (1-alpha)"
+            },
+            {
+              "type": "text",
+              "text": " 백분위수를 나타낼 때, "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t _{0.025} (9)=2.26"
+            },
+            {
+              "type": "text",
+              "text": "0.025",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(9) = 2.26"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t _{0.05} (9)=1.83"
+            },
+            {
+              "type": "text",
+              "text": "0.05",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(9) = 1.83"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T",
+                "sourceScript": "T`"
+              },
+              {
+                "type": "text",
+                "text": "의 값이 "
+              },
+              {
+                "type": "text",
+                "text": "t",
+                "sourceScript": "t _{0.025} (9)"
+              },
+              {
+                "type": "text",
+                "text": "0.025",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(9)"
+              },
+              {
+                "type": "text",
+                "text": "보다 커서 귀무가설을 기각한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T",
+                "sourceScript": "T`"
+              },
+              {
+                "type": "text",
+                "text": "의 값이 "
+              },
+              {
+                "type": "text",
+                "text": "t",
+                "sourceScript": "t _{0.025} (9)"
+              },
+              {
+                "type": "text",
+                "text": "0.025",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(9)"
+              },
+              {
+                "type": "text",
+                "text": "보다 작아서 귀무가설을 기각하지 못한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T",
+                "sourceScript": "T`"
+              },
+              {
+                "type": "text",
+                "text": "의 값이 "
+              },
+              {
+                "type": "text",
+                "text": "t",
+                "sourceScript": "t _{0.05} (9)"
+              },
+              {
+                "type": "text",
+                "text": "0.05",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(9)"
+              },
+              {
+                "type": "text",
+                "text": "보다 커서 귀무가설을 기각한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "T",
+                "sourceScript": "T`"
+              },
+              {
+                "type": "text",
+                "text": "의 값이 "
+              },
+              {
+                "type": "text",
+                "text": "t",
+                "sourceScript": "t _{0.05} (9)"
+              },
+              {
+                "type": "text",
+                "text": "0.05",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(9)"
+              },
+              {
+                "type": "text",
+                "text": "보다 작아서 귀무가설을 기각하지 못한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 확률변수 X와 Y가 이변량 정규분포를 따르고 상관계수가 ρ일 때, 가설 H0:ρ = 0 대 H1:ρ > 0을 검정하고자 한다. 표본의 크기가 n이고 표본상관계수가 r일 때, 위 가설을 검정하기 위한 검정통계량 T=√(n-2)(r)/(√(1-r^(2)))는 H0하에서 자유도가 (n−2)인 t분포를 따른다고 한다. n = 11이고 r = 0.6일 때, 유의수준 5%에서 검정 방법에 대한 설명으로 옳은 것은? (단, tα(k)는 자유도가 k인 t분포의 제100 × (1−α) 백분위수를 나타낼 때, t0.025(9) = 2.26, t0.05(9) = 1.83이다)\n①T의 값이 t0.025(9)보다 커서 귀무가설을 기각한다.\n②T의 값이 t0.025(9)보다 작아서 귀무가설을 기각하지 못한다.\n③T의 값이 t0.05(9)보다 커서 귀무가설을 기각한다.\n④T의 값이 t0.05(9)보다 작아서 귀무가설을 기각하지 못한다.",
+      "answer": 2,
+      "explanation": "T = √9 × 0.6/√(1 - 0.36) = 3 × 0.6/0.8 = 2.25다. 대립가설이 ρ > 0인 단측검정이므로 임계값 1.83과 비교하며, 2.25 > 1.83이어서 기각한다.",
+      "choiceNotes": [
+        "2.25는 2.26보다 작고, 2.26은 양측검정에 쓰는 임계값이다.",
+        "크기 비교는 맞지만 단측검정의 임계값을 쓰지 않았다.",
+        "단측 5%의 임계값보다 크므로 귀무가설을 기각한다.",
+        "2.25는 1.83보다 크므로 비교 결과가 반대다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-15",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "이원배치 분산분석",
+      "prompt": "수준 수가 4인 인자 A와 수준 수가 3인 인자 B의 각 수준조합에서 3회씩 반복 실험을 하였다. 다음 표는 인자 A와 B의 교호작용(interaction)이 유의하지 않아서 교호작용을 오차항에 포함한 후 작성한 분산분석표의 일부이다.\n요인 제곱합 자유도 평균제곱 F－값\n인자 A 54   \n인자 B 72   \n오차    \n계 396\n유의수준 5%에서 검정할 때, 인자 A와 B의 유의성에 대한 설명으로 옳은 것은? (단, Fα(k1, k2)는 분자와 분모의 자유도가 각각 k1, k2인 F분포의 제100 × (1−α) 백분위수를 나타낼 때, F0.05(2, 30) = 3.32, F0.05(3,30) = 2.92이다)",
+      "options": [
+        "인자 A, B는 모두 유의하다.",
+        "인자 A는 유의하고, 인자 B는 유의하지 않다.",
+        "인자 A는 유의하지 않고, 인자 B는 유의하다.",
+        "인자 A, B는 모두 유의하지 않다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "수준 수가 "
+            },
+            {
+              "type": "text",
+              "text": "4",
+              "sourceScript": "4"
+            },
+            {
+              "type": "text",
+              "text": "인 인자 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 수준 수가 "
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sourceScript": "3"
+            },
+            {
+              "type": "text",
+              "text": "인 인자 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 각 수준조합에서 "
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sourceScript": "3"
+            },
+            {
+              "type": "text",
+              "text": "회씩 반복 실험을 하였다. 다음 표는 인자 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 교호작용"
+            },
+            {
+              "type": "text",
+              "text": "(interaction)"
+            },
+            {
+              "type": "text",
+              "text": "이 유의하지 않아서 교호작용을 오차항에 포함한 후 "
+            },
+            {
+              "type": "text",
+              "text": "작성한 분산분석표의 일부이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "분산분석표",
+              "rows": [
+                [
+                  "요인",
+                  "제곱합",
+                  "자유도",
+                  "평균제곱",
+                  "F－값"
+                ],
+                [
+                  "인자 A",
+                  "54",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "인자 B",
+                  "72",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "오차",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "계",
+                  "396",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "유의수준 "
+            },
+            {
+              "type": "text",
+              "text": "5%",
+              "sourceScript": "5%"
+            },
+            {
+              "type": "text",
+              "text": "에서 검정할 때, 인자 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 유의성에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "sourceScript": "F_alpha (k_1 ,`k_2 )"
+            },
+            {
+              "type": "text",
+              "text": "α",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(k"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", k"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "는 분자와 분모의 자유도가 각각 "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k_1"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k_2"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "인 "
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "sourceScript": "F``"
+            },
+            {
+              "type": "text",
+              "text": "분포의 제"
+            },
+            {
+              "type": "text",
+              "text": "100 × (1−α)",
+              "sourceScript": "100 TIMES (1- alpha )"
+            },
+            {
+              "type": "text",
+              "text": " 백분위수를 나타낼 때, "
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "sourceScript": "F _{0.05} (2,`30)=3.32"
+            },
+            {
+              "type": "text",
+              "text": "0.05",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(2, 30) = 3.32"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "F",
+              "sourceScript": "F _{0.05} (3,30)=2.92"
+            },
+            {
+              "type": "text",
+              "text": "0.05",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(3,30) = 2.92"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인자 "
+              },
+              {
+                "type": "text",
+                "text": "A, B"
+              },
+              {
+                "type": "text",
+                "text": "는 모두 유의하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인자 "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "는 유의하고, 인자 "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": "는 유의하지 않다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인자 "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "는 유의하지 않고, 인자 "
+              },
+              {
+                "type": "text",
+                "text": "B"
+              },
+              {
+                "type": "text",
+                "text": "는 유의하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인자 "
+              },
+              {
+                "type": "text",
+                "text": "A, B"
+              },
+              {
+                "type": "text",
+                "text": "는 모두 유의하지 않다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "수준 수가 4인 인자 A와 수준 수가 3인 인자 B의 각 수준조합에서 3회씩 반복 실험을 하였다. 다음 표는 인자 A와 B의 교호작용(interaction)이 유의하지 않아서 교호작용을 오차항에 포함한 후 작성한 분산분석표의 일부이다.\n요인 제곱합 자유도 평균제곱 F－값\n인자 A 54   \n인자 B 72   \n오차    \n계 396\n유의수준 5%에서 검정할 때, 인자 A와 B의 유의성에 대한 설명으로 옳은 것은? (단, Fα(k1, k2)는 분자와 분모의 자유도가 각각 k1, k2인 F분포의 제100 × (1−α) 백분위수를 나타낼 때, F0.05(2, 30) = 3.32, F0.05(3,30) = 2.92이다)\n①인자 A, B는 모두 유의하다.\n②인자 A는 유의하고, 인자 B는 유의하지 않다.\n③인자 A는 유의하지 않고, 인자 B는 유의하다.\n④인자 A, B는 모두 유의하지 않다.",
+      "answer": 2,
+      "explanation": "오차제곱합은 396 - 54 - 72 = 270이고 자유도는 35 - 3 - 2 = 30이므로 평균제곱은 9다. F_A = 18/9 = 2 < 2.92, F_B = 36/9 = 4 > 3.32이므로 B만 유의하다.",
+      "choiceNotes": [
+        "인자 A의 F값 2는 임계값 2.92를 넘지 못한다.",
+        "두 인자의 판단을 서로 바꾸었다.",
+        "각 인자의 F값을 자유도에 맞는 임계값과 비교한 결과다.",
+        "인자 B의 F값 4는 임계값 3.32보다 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-16",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "정규분포의 누적분포함수",
+      "prompt": "다음은 평균은 같고 분산이 서로 다른 정규분포의 누적분포함수 F (x) (−∞ < x < ∞)의 그림이다. 분산이 가장 큰 것은?",
+      "options": [
+        "정규분포의 누적분포함수 F(x) 그래프. x = -1과 1 사이에서 매우 가파르게 올라간다.",
+        "정규분포의 누적분포함수 F(x) 그래프. x = -2와 2 사이에서 가파르게 올라간다.",
+        "정규분포의 누적분포함수 F(x) 그래프. x = -4부터 4 사이에 걸쳐 완만하게 올라간다.",
+        "정규분포의 누적분포함수 F(x) 그래프. 그림의 전체 구간에서 거의 직선에 가깝게 가장 완만하게 올라간다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 평균은 같고 분산이 서로 다른 정규분포의 누적분포함수 "
+            },
+            {
+              "type": "text",
+              "text": "F (x)",
+              "sourceScript": "F`(x)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(−∞ < x < ∞)",
+              "sourceScript": "(- INF<x<INF)"
+            },
+            {
+              "type": "text",
+              "text": "의 그림이다. 분산이 가장 큰 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2023/statisticsintro/44a9dd910cf1658c4e0fd8085d3a77bd2ec713c53b6b06a753aa48892087b041.webp",
+                "alt": "정규분포의 누적분포함수 F(x) 그래프. x = -1과 1 사이에서 매우 가파르게 올라간다."
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2023/statisticsintro/85e46020053290788355a2eece5e8874e2d7723b90b1b2ea8bf9a46b1097eac4.webp",
+                "alt": "정규분포의 누적분포함수 F(x) 그래프. x = -2와 2 사이에서 가파르게 올라간다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2023/statisticsintro/c229917513f6d3e087f943a9b17e9e68126dd37b13ab3fcab3619146c35e784c.webp",
+                "alt": "정규분포의 누적분포함수 F(x) 그래프. x = -4부터 4 사이에 걸쳐 완만하게 올라간다."
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/national/2023/statisticsintro/b76041b5954ab449f05b6170be7faba1bcaef985107dbe7a5e23081d8357fadb.webp",
+                "alt": "정규분포의 누적분포함수 F(x) 그래프. 그림의 전체 구간에서 거의 직선에 가깝게 가장 완만하게 올라간다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/statisticsintro/44a9dd910cf1658c4e0fd8085d3a77bd2ec713c53b6b06a753aa48892087b041.webp",
+          "alt": "정규분포의 누적분포함수 F(x) 그래프. x = -1과 1 사이에서 매우 가파르게 올라간다.",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2023/statisticsintro/85e46020053290788355a2eece5e8874e2d7723b90b1b2ea8bf9a46b1097eac4.webp",
+          "alt": "정규분포의 누적분포함수 F(x) 그래프. x = -2와 2 사이에서 가파르게 올라간다.",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2023/statisticsintro/c229917513f6d3e087f943a9b17e9e68126dd37b13ab3fcab3619146c35e784c.webp",
+          "alt": "정규분포의 누적분포함수 F(x) 그래프. x = -4부터 4 사이에 걸쳐 완만하게 올라간다.",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/national/2023/statisticsintro/b76041b5954ab449f05b6170be7faba1bcaef985107dbe7a5e23081d8357fadb.webp",
+          "alt": "정규분포의 누적분포함수 F(x) 그래프. 그림의 전체 구간에서 거의 직선에 가깝게 가장 완만하게 올라간다.",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "다음은 평균은 같고 분산이 서로 다른 정규분포의 누적분포함수 F (x) (−∞ < x < ∞)의 그림이다. 분산이 가장 큰 것은?\n①정규분포의 누적분포함수 F(x) 그래프. x = -1과 1 사이에서 매우 가파르게 올라간다.\n②정규분포의 누적분포함수 F(x) 그래프. x = -2와 2 사이에서 가파르게 올라간다.\n③정규분포의 누적분포함수 F(x) 그래프. x = -4부터 4 사이에 걸쳐 완만하게 올라간다.\n④정규분포의 누적분포함수 F(x) 그래프. 그림의 전체 구간에서 거의 직선에 가깝게 가장 완만하게 올라간다.",
+      "answer": 3,
+      "explanation": "분산이 클수록 확률이 넓게 퍼져 누적분포함수가 완만하게 올라간다. 네 그림 가운데 ④의 기울기가 가장 완만하다.",
+      "choiceNotes": [
+        "0 부근에서 가장 가파르게 올라가므로 분산이 가장 작다.",
+        "①보다 완만하지만 ③과 ④보다는 가파르다.",
+        "두 번째로 완만한 곡선이다.",
+        "넓은 구간에 걸쳐 거의 직선처럼 천천히 올라간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-17",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "최소제곱 회귀식",
+      "prompt": "자료 (xi, yi) (i = 1,2,…,10)로부터 다음 결과를 얻었을 때, 이 자료를 최소제곱법으로 적합한 단순선형회귀식은?\nx̄ = 2, ȳ = 3, r=(1)/(3), ∑i=110 (xi − x̄)2 = 1, ∑i=110 (yi − ȳ)2 = 36\n(단, r는 x와 y의 표본상관계수이다)",
+      "options": [
+        "ŷ = −1+2x",
+        "ŷ = −2+x",
+        "ŷ = −4+2x",
+        "ŷ = −4+x"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "자료 "
+            },
+            {
+              "type": "text",
+              "text": "(x",
+              "sourceScript": "(x _{i},`y_i )"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", y"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "(i = 1,2,…,10)",
+              "sourceScript": "(i=1,2, LDOTS ,10)"
+            },
+            {
+              "type": "text",
+              "text": "로부터 다음 결과를 얻었을 때, 이 자료를 "
+            },
+            {
+              "type": "text",
+              "text": "최소제곱법으로 적합한 "
+            },
+            {
+              "type": "text",
+              "text": "단순선형회귀식은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "x̄ = 2",
+              "sourceScript": "bar x =2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "ȳ = 3",
+              "sourceScript": "{bar{y}} =3"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "r= {1} over {3}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "r"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "r=(1)/(3)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "∑",
+              "sourceScript": "sum _{i=1} ^{10} (x _{i} `- {bar{`x}} ) ^{2} =1"
+            },
+            {
+              "type": "text",
+              "text": "i=1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " (x"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " − x̄)"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " = 1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "∑",
+              "sourceScript": "sum _{i=1} ^{10} (y _{i} `- {bar{`y}} ) ^{2} =36"
+            },
+            {
+              "type": "text",
+              "text": "i=1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "10",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " (y"
+            },
+            {
+              "type": "text",
+              "text": "i",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " − ȳ)"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " = 36"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "text",
+              "text": "r",
+              "sourceScript": "r"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "y",
+              "sourceScript": "y"
+            },
+            {
+              "type": "text",
+              "text": "의 표본상관계수이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ŷ = −1+2x",
+                "sourceScript": "{hat{y}} `=`-1+2x"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ŷ = −2+x",
+                "sourceScript": "{hat{y}} `=`-2+x"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ŷ = −4+2x",
+                "sourceScript": "{hat{y}} `=`-4+2x"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ŷ = −4+x",
+                "sourceScript": "{hat{y}} `=`-4+x"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자료 (xi, yi) (i = 1,2,…,10)로부터 다음 결과를 얻었을 때, 이 자료를 최소제곱법으로 적합한 단순선형회귀식은?\nx̄ = 2, ȳ = 3, r=(1)/(3), ∑i=110 (xi − x̄)2 = 1, ∑i=110 (yi − ȳ)2 = 36\n(단, r는 x와 y의 표본상관계수이다)\n①ŷ = −1+2x\n②ŷ = −2+x\n③ŷ = −4+2x\n④ŷ = −4+x",
+      "answer": 0,
+      "explanation": "기울기는 r√(S_yy/S_xx) = (1/3) × √36 = 2다. 절편은 3 - 2 × 2 = -1이므로 ŷ = -1 + 2x다.",
+      "choiceNotes": [
+        "기울기 2를 가지며 평균점 (2, 3)을 지난다.",
+        "x = 2에서 0이 되어 평균점 (2, 3)을 지나지 않고 기울기도 다르다.",
+        "기울기는 맞지만 x = 2에서 3이 아니라 0이 된다.",
+        "기울기와 절편이 모두 자료의 값과 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-18",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "신뢰구간과 가설검정",
+      "prompt": "어느 사과 농장에서 수확한 사과의 평균 무게 μ에 대한 가설 H0:μ = 350 대 H1:μ ≠ 350을 검정하려고 한다. 이 농장에서 수확한 사과 49개를 임의추출하여 구한 μ에 대한 95% 신뢰구간이 (349, 361)일 때, 이에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "유의수준 5%에서 검정할 때 H0을 기각할 수 없다.",
+        "유의수준 2%에서 검정할 때 H0을 기각할 수 없다.",
+        "위 가설에 대한 유의확률은 0.01보다 크다.",
+        "위 가설에 대한 유의확률은 0.03보다 작다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어느 사과 농장에서 수확한 사과의 평균 무게 "
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 가설 "
+            },
+            {
+              "type": "text",
+              "text": "H",
+              "sourceScript": "H _{0} : mu =350"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ":μ = 350"
+            },
+            {
+              "type": "text",
+              "text": " 대 "
+            },
+            {
+              "type": "text",
+              "text": "H",
+              "sourceScript": "H _{1} : mu  != 350"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ":μ ≠ 350"
+            },
+            {
+              "type": "text",
+              "text": "을 검정하려고 한다. 이 농장에서 "
+            },
+            {
+              "type": "text",
+              "text": "수확한 사과 "
+            },
+            {
+              "type": "text",
+              "text": "49",
+              "sourceScript": "49"
+            },
+            {
+              "type": "text",
+              "text": "개를 임의추출하여 구한 "
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "95%",
+              "sourceScript": "95%"
+            },
+            {
+              "type": "text",
+              "text": " 신뢰구간이 "
+            },
+            {
+              "type": "text",
+              "text": "(349, 361)",
+              "sourceScript": "(349,`361)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 이에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "유의수준 "
+              },
+              {
+                "type": "text",
+                "text": "5%",
+                "sourceScript": "5%"
+              },
+              {
+                "type": "text",
+                "text": "에서 검정할 때 "
+              },
+              {
+                "type": "text",
+                "text": "H",
+                "sourceScript": "H_0"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "을 기각할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "유의수준 "
+              },
+              {
+                "type": "text",
+                "text": "2%",
+                "sourceScript": "2%"
+              },
+              {
+                "type": "text",
+                "text": "에서 검정할 때 "
+              },
+              {
+                "type": "text",
+                "text": "H",
+                "sourceScript": "H_0"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "을 기각할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위 가설에 대한 유의확률은 "
+              },
+              {
+                "type": "text",
+                "text": "0.01",
+                "sourceScript": "0.01"
+              },
+              {
+                "type": "text",
+                "text": "보다 크다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위 가설에 대한 유의확률은 "
+              },
+              {
+                "type": "text",
+                "text": "0.03",
+                "sourceScript": "0.03"
+              },
+              {
+                "type": "text",
+                "text": "보다 작다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "어느 사과 농장에서 수확한 사과의 평균 무게 μ에 대한 가설 H0:μ = 350 대 H1:μ ≠ 350을 검정하려고 한다. 이 농장에서 수확한 사과 49개를 임의추출하여 구한 μ에 대한 95% 신뢰구간이 (349, 361)일 때, 이에 대한 설명으로 옳지 않은 것은?\n①유의수준 5%에서 검정할 때 H0을 기각할 수 없다.\n②유의수준 2%에서 검정할 때 H0을 기각할 수 없다.\n③위 가설에 대한 유의확률은 0.01보다 크다.\n④위 가설에 대한 유의확률은 0.03보다 작다.",
+      "answer": 3,
+      "explanation": "350이 95% 신뢰구간 (349, 361)에 들어 있으므로 유의수준 5%에서 기각되지 않는다. 유의확률은 0.05보다 크므로 0.03보다 작을 수 없다.",
+      "choiceNotes": [
+        "신뢰구간에 귀무가설의 값 350이 들어 있다.",
+        "5%에서도 기각하지 못하므로 더 엄격한 2%에서도 기각할 수 없다.",
+        "유의확률이 0.05보다 크므로 0.01보다도 크다.",
+        "신뢰구간에서 알 수 있는 유의확률의 범위와 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-19",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "표집방법과 비율의 추정",
+      "prompt": "알코올 중독자와 비중독자 간에 질병 A의 유병률이 차이가 있는지 알아보기 위해 어느 지역의 알코올 중독자와 비중독자 중에서 각각 76명과 109명을 임의추출하여 질병 A의 유무에 대한 다음과 같은 분할표를 얻었다.\n질병 A의 유무 ＼ 중독 여부 중독자 비중독자 계\n있음 53 28 81\n없음 23 81 104\n계 76 109 185\n분석 목적과 표집 과정을 고려할 때, 이 지역에 대한 설명으로 옳은 것은?",
+      "options": [
+        "알코올 중독자의 비율은 (76)/(185)으로 추정된다.",
+        "질병 A의 유병률은 (81)/(185)로 추정된다.",
+        "알코올 중독자 중에서 질병 A의 유병률은 (53)/(76)으로 추정된다.",
+        "질병 A의 유병자 중에서 알코올 중독자의 비율은 (53)/(81)으로 추정된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "알코올 중독자와 비중독자 간에 질병 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 유병률이 차이가 있는지 "
+            },
+            {
+              "type": "text",
+              "text": "알아보기 위해 어느 지역의 알코올 중독자와 비중독자 중에서 각각 "
+            },
+            {
+              "type": "text",
+              "text": "76",
+              "sourceScript": "76"
+            },
+            {
+              "type": "text",
+              "text": "명과 "
+            },
+            {
+              "type": "text",
+              "text": "109",
+              "sourceScript": "109"
+            },
+            {
+              "type": "text",
+              "text": "명을 임의추출하여 질병 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 유무에 대한 다음과 같은 "
+            },
+            {
+              "type": "text",
+              "text": "분할표를 얻었다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "중독 여부와 질병 A의 유무",
+              "rows": [
+                [
+                  "질병 A의 유무 ＼ 중독 여부",
+                  "중독자",
+                  "비중독자",
+                  "계"
+                ],
+                [
+                  "있음",
+                  "53",
+                  "28",
+                  "81"
+                ],
+                [
+                  "없음",
+                  "23",
+                  "81",
+                  "104"
+                ],
+                [
+                  "계",
+                  "76",
+                  "109",
+                  "185"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "분석 목적과 표집 과정을 고려할 때, 이 지역에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "알코올 중독자의 비율은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{76} over {185}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "76"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "185"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(76)/(185)"
+              },
+              {
+                "type": "text",
+                "text": "으로 추정된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "질병 "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "의 유병률은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{81} over {185}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "81"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "185"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(81)/(185)"
+              },
+              {
+                "type": "text",
+                "text": "로 추정된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "알코올 중독자 중에서 질병 "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "의 유병률은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{53} over {76}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "53"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "76"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(53)/(76)"
+              },
+              {
+                "type": "text",
+                "text": "으로 추정된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "질병 "
+              },
+              {
+                "type": "text",
+                "text": "A"
+              },
+              {
+                "type": "text",
+                "text": "의 유병자 중에서 알코올 중독자의 비율은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{53} over {81}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "53"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "81"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(53)/(81)"
+              },
+              {
+                "type": "text",
+                "text": "으로 "
+              },
+              {
+                "type": "text",
+                "text": "추정된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "알코올 중독자와 비중독자 간에 질병 A의 유병률이 차이가 있는지 알아보기 위해 어느 지역의 알코올 중독자와 비중독자 중에서 각각 76명과 109명을 임의추출하여 질병 A의 유무에 대한 다음과 같은 분할표를 얻었다.\n질병 A의 유무 ＼ 중독 여부 중독자 비중독자 계\n있음 53 28 81\n없음 23 81 104\n계 76 109 185\n분석 목적과 표집 과정을 고려할 때, 이 지역에 대한 설명으로 옳은 것은?\n①알코올 중독자의 비율은 (76)/(185)으로 추정된다.\n②질병 A의 유병률은 (81)/(185)로 추정된다.\n③알코올 중독자 중에서 질병 A의 유병률은 (53)/(76)으로 추정된다.\n④질병 A의 유병자 중에서 알코올 중독자의 비율은 (53)/(81)으로 추정된다.",
+      "answer": 2,
+      "explanation": "중독자 76명과 비중독자 109명을 따로 뽑았으므로 각 집단 안의 유병률만 바로 추정할 수 있다. 중독자의 유병률은 53/76이다.",
+      "choiceNotes": [
+        "76과 109는 조사자가 정한 인원이어서 지역의 중독자 비율을 보여 주지 않는다.",
+        "두 집단을 실제 인구비율대로 뽑지 않았으므로 지역 전체의 유병률이 아니다.",
+        "중독자 표본 76명 가운데 질병이 있는 53명의 비율이다.",
+        "유병자 81명의 구성도 조사자가 정한 두 집단의 인원에 따라 달라진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-statisticsintro-20",
+      "subjectId": "statisticsintro",
+      "kind": "official",
+      "unit": "모비율 추정의 표본크기",
+      "prompt": "어느 지역 남성의 흡연율 p를 추정하기 위해 이 지역 남성 n명을 임의추출하여 구한 흡연자의 표본비율을 p̂라고 하자. 정규근사를 이용할 때, 모든 p에 대하여 부등식 P(|p̂ − p| ≤ 0.098) ≥ 0.95를 만족하기 위한 n의 최솟값은? (단, 표준정규분포를 따르는 확률변수 Z에 대하여 P (Z ≥ 1.96) = 0.025이다)",
+      "options": [
+        "64",
+        "100",
+        "400",
+        "625"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "어느 지역 남성의 흡연율 "
+            },
+            {
+              "type": "text",
+              "text": "p",
+              "sourceScript": "p"
+            },
+            {
+              "type": "text",
+              "text": "를 추정하기 위해 이 지역 남성 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "명을 "
+            },
+            {
+              "type": "text",
+              "text": "임의추출하여 구한 흡연자의 표본비율을 "
+            },
+            {
+              "type": "text",
+              "text": "p̂",
+              "sourceScript": "hat p"
+            },
+            {
+              "type": "text",
+              "text": "라고 하자. 정규근사를 "
+            },
+            {
+              "type": "text",
+              "text": "이용할 때, 모든 "
+            },
+            {
+              "type": "text",
+              "text": "p",
+              "sourceScript": "p"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 부등식 "
+            },
+            {
+              "type": "text",
+              "text": "P(|p̂ − p| ≤ 0.098) ≥ 0.95",
+              "sourceScript": "P`` LEFT ( ` LEFT  ` {hat{p}} `-p` RIGHT  LEQ 0.098 RIGHT ) ` GEQ `0.95"
+            },
+            {
+              "type": "text",
+              "text": "를 "
+            },
+            {
+              "type": "text",
+              "text": "만족하기 위한 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "의 최솟값은? (단, 표준정규분포를 따르는 확률변수 "
+            },
+            {
+              "type": "text",
+              "text": "Z",
+              "sourceScript": "Z``"
+            },
+            {
+              "type": "text",
+              "text": "에 대하여 "
+            },
+            {
+              "type": "text",
+              "text": "P (Z ≥ 1.96) = 0.025",
+              "sourceScript": "P`(Z` GEQ 1.96)=0.025"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "64",
+                "sourceScript": "64"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100",
+                "sourceScript": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "400",
+                "sourceScript": "400"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "625",
+                "sourceScript": "625"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "어느 지역 남성의 흡연율 p를 추정하기 위해 이 지역 남성 n명을 임의추출하여 구한 흡연자의 표본비율을 p̂라고 하자. 정규근사를 이용할 때, 모든 p에 대하여 부등식 P(|p̂ − p| ≤ 0.098) ≥ 0.95를 만족하기 위한 n의 최솟값은? (단, 표준정규분포를 따르는 확률변수 Z에 대하여 P (Z ≥ 1.96) = 0.025이다)\n①64\n②100\n③400\n④625",
+      "answer": 1,
+      "explanation": "표준오차는 p = 0.5일 때 가장 크다. 1.96√(0.25/n) ≤ 0.098에서 √n ≥ 10이므로 n의 최솟값은 100이다.",
+      "choiceNotes": [
+        "최대 오차가 0.1225가 되어 조건을 넘는다.",
+        "모든 p에 대해 오차한계를 0.098 이하로 만드는 가장 작은 수다.",
+        "조건은 만족하지만 오차한계가 0.049이므로 필요한 최소 인원이 아니다.",
+        "조건은 만족하지만 필요한 100명보다 훨씬 많다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615.hwp",
+        "sha256": "2e8331729067d27565fc88c6354238df9eaf8a2ecb9908198f1f08146f365615",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}
