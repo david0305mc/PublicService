@@ -21,7 +21,11 @@ LEDGER = ROOT / 'mobile/content/app-images.json'
 COPIES = ROOT / 'mobile/content/app-images'
 GRAY, PHOTO, LARGE = 'gray-16-lossless', 'photo-q85', 'photo-1600-q80'
 # Photographs reviewed side by side. Lossless WebP suits them badly.
-LARGE_PHOTOS = {'ca56fdb65efdb0156793bc2090a9d7f1789b85e157cb43e252ead7b364edc3bb'}
+LARGE_PHOTOS = {
+    # 2024 local grade nine, construction 7 (exposed rafters).
+    'b5dd0e2d23177ede858ca3533a276f2f658bbc3afae275fdce99f1af8cbd892e',
+    'ca56fdb65efdb0156793bc2090a9d7f1789b85e157cb43e252ead7b364edc3bb',
+}
 LEVELS = [round(round(value / 17) * 17) for value in range(256)]
 
 

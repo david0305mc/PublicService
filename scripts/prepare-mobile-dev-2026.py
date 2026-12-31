@@ -1851,6 +1851,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         'images/national/2025/database/': '직원과 과제의 할당 관계',
         'images/national/2026/database/': '3단계 스키마와 사상 관계',
         'images/national/2026/network/': 'ESP 터널 모드의 헤더와 보호 범위 (가)~(다)',
+        'images/local/2024/construction/': '중앙의 보 위로 지붕 경사를 따라 서까래가 나란히 드러난 실내 천장',
         'images/local/2024/computer/': '선형 큐',
         'images/national/2026/security/': '블록 암호 복호화 원본 그림',
         'images/national/2025/computer/': '소켓 호출 순서',

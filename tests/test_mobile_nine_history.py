@@ -798,6 +798,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual([r[3] for r in costs[1:]], ['30,000', '1,000', '500', '300', '200', '40,000'])
         self.assertEqual([r[-1] for r in income[1:]], ['프로그램수익', '비배분수익', '비교환수익'])
 
+    def test_2024_local_construction(self):
+        rows = read('mobile/content/nine-history/local-2024-construction.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [3, 2, 4, 2, 1, 4, 1, 2, 4, 3, 2, 1, 2, 3, 4, 2, 1, 3, 4, 3])
+        self.assertEqual([q['number'] for q in rows if q['media']], [7])
+        self.assertIn('서까래', rows[6]['media'][0]['alt'])
+        self.assertIn('루이스', rows[16]['options'][0])
+        self.assertIn('페리', rows[16]['options'][3])
+        self.assertIn('ㄹ.', rows[18]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
