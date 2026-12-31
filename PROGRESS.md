@@ -3527,3 +3527,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 전기이론](mobile/content/reviews/nine-national-2022-electrical.json) 2022년 가책형 19문항과 선지 해설 76개를 추가했다. 5개년 8,920개 번호 중 8,200개 수록.
 
 [국가직 전자공학개론](mobile/content/reviews/nine-national-2022-electronics.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,220개 수록.
+
+[국가직 통계학개론](mobile/content/reviews/nine-national-2022-statisticsintro.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,240개 수록.
