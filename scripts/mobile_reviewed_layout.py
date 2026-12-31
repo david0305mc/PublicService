@@ -187,7 +187,7 @@ class Layout:
             line = []
             for t in paragraph:
                 if t['type'] == 'text':
-                    text = t['text'].replace('\t', '  ').replace('\U000f0854', '『').replace('\U000f0855', '』')
+                    text = t['text'].replace('\t', '  ').replace('\U000f0854', '『').replace('\U000f0855', '』').replace('\U000f081b', '|')
                     if re.search('[\ue000-\uf8ff\U000f0000-\U0010ffff]', text):
                         raise ValueError('전용 글자 확인 필요 ' + ascii(text))
                     line.append(dict(type='text', text=text, **self.styles[t['charStyle']]))
