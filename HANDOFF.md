@@ -2223,3 +2223,9 @@
 
 - 2020년까지 모두 넣으면 `index.json`이 5.54MB가 되어 생성이 멈춘다. 한 시험지의 모든 문항이 같은 표시값은 시험지에 한 번만 적어 4.93MB(18,888문항)로 줄였고, 사용자 승인으로 한도를 5MB에서 10MB로 올렸다. 앱 읽기 코드·문항 ID·채점 버전·기록은 그대로다. 근거는 [설계 문서](mobile/BANK_SPLIT_DESIGN.md).
 - 앱 전체 테스트 1,508개, Node 54개, 콘텐츠·웹 고정 검사 통과. 실제 휴대전화의 시작 시간은 재지 않았다.
+
+### 2020년 지방직 환경공학개론 B책형
+
+- [2020-06-13 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759)와 [2020-06-22 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2020-engineering.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-5f47bcdab6a552cdfea2, 기존 17,912문항 원장 유지, 총 17,932문항. 9급 누적 13,033개. Python 155개, Node 5개, Flutter 1088개(360 폭 포함), 이미지 4,601개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,021개 번호에 무효 문항 포함. 다음은 2020 지방직 식용작물 B책형 1번.
