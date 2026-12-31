@@ -151,6 +151,21 @@ void main() {
       }
     });
   }
+  test('2024 criminal papers show the case law instruction once', () {
+    for (final subject in [
+      'criminal',
+      'criminalgeneral',
+      'procedure',
+      'procedureintro',
+    ]) {
+      for (var n = 1; n <= 20; n++) {
+        final number = n.toString().padLeft(2, '0');
+        final q = bank.byId['official-2024-national-$subject-$number']!;
+        expect('판례에 의함'.allMatches(q.body), hasLength(1));
+      }
+    }
+  });
+
   test('2025 accounting papers show the original assumptions once', () {
     for (final paper in [
       'national-accountingprinciples',
