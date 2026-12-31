@@ -3783,3 +3783,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 건축계획](mobile/content/reviews/nine-national-2020-construction.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,479개 수록.
 
 [국가직 교정학개론](mobile/content/reviews/nine-national-2020-corrections.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,499개 수록.
+
+[국가직 직업상담심리학개론](mobile/content/reviews/nine-national-2020-counseling.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,519개 수록.
