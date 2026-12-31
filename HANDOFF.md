@@ -1233,3 +1233,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2023-database.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 표 8개와 SQL 줄바꿈, 우선순위 그래프를 인쇄면과 대조. 11·15·16·17번 결과 검산
 - 앱 mobile-3a72e2fe76338c384def, 기존 14,640문항 원장 유지, 총 14,660문항. 9급 누적 9,761개. Python 142개, Node 5개, Flutter 867개(360 폭 포함), 이미지 4,173개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,799개 번호에 무효 문항 포함. 다음은 2023 국가직 회계원리 나책형 1번.
+
+### 2023년 국가직 회계원리 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2023-accountingprinciples.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. T계정과 결산분개는 폰 화면에 맞춰 표와 한 줄 분개로 옮기고 금액을 대조. 계산 문항 검산
+- 앱 mobile-36e40004c264d717a16a, 기존 14,660문항 원장 유지, 총 14,680문항. 9급 누적 9,781개. Python 142개, Node 5개, Flutter 868개(360 폭 포함), 이미지 4,173개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,779개 번호에 무효 문항 포함. 다음은 2023 국가직 회계학 나책형 1번.
