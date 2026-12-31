@@ -3409,3 +3409,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 경제학개론](mobile/content/reviews/nine-national-2023-economicsintro.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,021개 수록.
 
 [국가직 네트워크보안](mobile/content/reviews/nine-national-2023-network.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,041개 수록.
+
+[국가직 정보시스템보안](mobile/content/reviews/nine-national-2023-systemsecurity.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,061개 수록.
