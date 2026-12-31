@@ -3813,3 +3813,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 조경계획및설계](mobile/content/reviews/nine-national-2020-landscapeplan.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,777개 수록.
 
 [국가직 기계일반](mobile/content/reviews/nine-national-2020-machine.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,797개 수록.
+
+[국가직 임업경영](mobile/content/reviews/nine-national-2020-management.json) 2020년 가책형 18문항과 선지 해설 72개를 추가했다. 2021·2020년 3,160개 번호 중 2,815개 수록.
