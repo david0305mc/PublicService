@@ -11,9 +11,9 @@ void main() {
         if (paperIds.contains(g['guideId'])) g['guideId'] as String: g,
     };
   });
-  test('2026 final keys cover 889 distinct questions', () {
-    expect(guides.length, 32);
-    expect(guides.values.expand((g) => g['items'] as List).length, 889);
+  test('2026 final keys cover 909 distinct questions', () {
+    expect(guides.length, 33);
+    expect(guides.values.expand((g) => g['items'] as List).length, 909);
     for (final g in guides.values) {
       for (final q in g['items']) {
         expect(q['answer'], inInclusiveRange(1, q['notes'].length as int));

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import zipfile
 from pathlib import Path
 
 import fitz
@@ -149,6 +150,50 @@ def history(source, file):
                 subjects={level: answers}, points=points, choices=5 if code == 1 else 4, **extra)
 
 
+def seoul():
+    """Grade-seven papers set by Seoul itself; the final notice confirmed every provisional key."""
+    review = json.loads((ROOT/'mobile/content/reviews/guide-localfinance.json').read_text())
+    guide = json.loads((ROOT/'mobile/content/guidebooks/localfinance.json').read_text())
+    files = {}
+    for name in ('archive', 'final', 'notice'):
+        source = review['originals'][0][name]
+        files[name] = ROOT/source['path']
+        if digest(files[name]) != source['sha256']:
+            raise ValueError(name)
+    notice = re.sub(r'<[^>]+>|\s', '', files['notice'].read_text())
+    if '78개과목,1,560개문항' not in notice or '정답가안을최종정답으로확정' not in notice:
+        raise ValueError('final notice')
+    keys = {}
+    with fitz.open(files['final']) as pdf:
+        for page in pdf:
+            for table in page.find_tables().tables:
+                for row in table.extract():
+                    cells = [re.sub(r'\s', '', c or '') for c in row]
+                    if len(cells) >= 22 and cells[1] == 'A':
+                        keys[cells[0]] = ''.join(cells[2:22])
+    if len(keys) != 78 or any(not re.fullmatch('[1-4]{20}', v) for v in keys.values()):
+        raise ValueError('Seoul keys')
+    subjects = {}
+    with zipfile.ZipFile(files['archive']) as archive:
+        for member in archive.infolist():
+            name = member.filename if member.flag_bits & 0x800 else member.filename.encode('cp437').decode('cp949')
+            name = re.sub(r'\s', '', name.removesuffix('.pdf'))
+            if '7급' not in name:
+                continue
+            # The papers are scans. Title, booklet A, question 20 and four choices were read on the page.
+            title = name.split('(')[0]
+            subjects[title] = keys[name]
+    if len(subjects) != 47:
+        raise ValueError('Seoul papers')
+    # This one already has a guidebook with its own answer sheet.
+    if subjects.pop('지방재정론') != review['answers']:
+        raise ValueError('지방재정론')
+    return dict(exam='2026년 제2회 서울시 7급 A책형', agency='서울특별시', examDate='2026-10-31',
+                answerPublished='2026-11-13', booklet='A', paperUrl=guide['links'][0]['url'],
+                keyUrl=guide['links'][1]['url'], paperSha256=digest(files['archive']),
+                answerSha256=digest(files['final']), subjects=dict(sorted(subjects.items())), choices=4)
+
+
 def build(source):
     sheets = []
     for year, pairs in POLICE.items():
@@ -159,7 +204,7 @@ def build(source):
                 sheets.append(history(source, file))
     if len(sheets) != 40:
         raise ValueError('missing papers')
-    return sheets
+    return [seoul(), *sheets]
 
 
 if __name__ == '__main__':
@@ -172,4 +217,4 @@ if __name__ == '__main__':
         TARGET.write_text(result)
     elif TARGET.read_text() != result:
         raise SystemExit('answer sheet mismatch')
-    print('40 official papers verified')
+    print('41 official papers verified')

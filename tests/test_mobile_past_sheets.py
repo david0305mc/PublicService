@@ -1,13 +1,25 @@
 import json
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import mobile_past_sheets as sheets
 
 CONTENT = Path(__file__).resolve().parents[1] / 'mobile/content'
 
 
 class PastSheets(unittest.TestCase):
     def setUp(self):
-        self.sheets = json.loads((CONTENT / 'past-sheets.json').read_text())
+        self.all = json.loads((CONTENT / 'past-sheets.json').read_text())
+        self.sheets = [s for s in self.all if s['agency'] != '서울특별시']
+
+    def test_seoul_keys_match_the_official_sheet(self):
+        sheet, = [s for s in self.all if s['agency'] == '서울특별시']
+        self.assertEqual(sheet, sheets.seoul())
+        self.assertEqual(len(sheet['subjects']), 46)
+        for answers in sheet['subjects'].values():
+            self.assertRegex(answers, '^[1-4]{20}$')
 
     def test_answer_keys(self):
         self.assertEqual(len(self.sheets), 40)

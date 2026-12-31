@@ -135,6 +135,67 @@
       ]
     },
     {
+      "number": 3,
+      "unit": "행정행위의 하자",
+      "summary": "①~③은 판례와 결론이 다르고 ④는 대법원 2011도11109의 판시와 같다. 하자가 무효에 이르려면 중대하고 명백해야 한다는 기준으로 나눈다. 다만 2022년 개정된 행정절차법 제24조 제1항은 당사자등이 동의한 경우 말고도 당사자가 전자문서로 처분을 신청한 경우에 전자문서 처분을 허용한다. ④의 동의 요건은 개정 전 조문을 다룬 판례의 표현이므로 현행 조문과 구별해 외운다.",
+      "choiceNotes": [
+        "2005두14363은 평가를 아예 거치지 않은 승인을 중대하고 명백한 하자로 보아 당연무효라고 했다. 평가 내용이 부실한 데 그친 경우와 구별한다.",
+        "2005다65500은 부담의 적법 여부를 처분 당시 법령으로 판단한다. 나중에 법령이 바뀌어 부관을 붙일 수 없게 되어도 이미 붙인 부담의 효력은 곧바로 사라지지 않는다.",
+        "92누9463은 위헌결정 전에는 법률의 위헌성이 객관적으로 명백하지 않다고 보았다. 특별한 사정이 없으면 취소사유에 그친다.",
+        "2011도11109는 행정절차법 제24조의 문서 방식과 전자문서 동의 요건을 어긴 처분을 원칙적으로 무효라고 했다. 현행법에서는 당사자가 전자문서로 신청한 경우 별도 동의가 없어도 된다."
+      ],
+      "indexSha256": "3eec9b9baddeb28a736c9a49d44fa7603b46f2b42e0522e95d3968707c21362f",
+      "prompt": "행정처분의 하자에 대한 설명으로 옳은 것은?",
+      "options": [
+        "환경영향평가를 거쳐야 할 대상사업에 대하여 환경영향평가를 거치지 아니하였음에도 승인 등 처분이 이루어진 경우, 그 행정처분은 위법하지만 당연무효로 볼 것은 아니다.",
+        "행정청이 수익적 행정처분을 하면서 부가한 부담의 위법 여부는 처분 당시 법령을 기준으로 판단하여야 하고, 처분 당시에는 적법했던 부담이 처분 후 부담의 전제가 된 주된 행정처분의 근거 법령이 개정됨으로써 더 이상 부관을 붙일 수 없게 되었다면 해당 부담은 곧바로 위법하게 되어 효력이 소멸하게 된다.",
+        "법률에 근거하여 행정처분이 발하여진 후에 헌법재판소가 그 행정처분의 근거가 된 법률을 위헌으로 결정하였다면 당해 행정처분은 법률의 근거가 없이 행하여진 것과 마찬가지가 되므로 당연무효에 해당한다.",
+        "행정청이 처분을 할 때 다른 법령 등에 특별한 규정이 없는 한 문서로 하여야 하고, 전자문서의 경우 당사자 등의 동의가 필요하며, 이를 위반하여 행하여진 처분은 원칙적으로 무효이다."
+      ],
+      "evidence": [
+        {
+          "label": "행정절차법 제24조",
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20220712&lsiSeq=239291",
+          "rawFile": "data/staging/law-review/6221b41020cf5b86d6a759dc2ec655d02efb5a2aa2e221cd2762a86288b6a699.html",
+          "sha256": "6221b41020cf5b86d6a759dc2ec655d02efb5a2aa2e221cd2762a86288b6a699",
+          "date": "2022-07-12",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "대법원 2011도11109",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=159471",
+          "rawFile": "data/staging/law-review/7230f0dc88ebbe246b15b382bdbc707147a73a08a22871b13bea53a000fad2a9.html",
+          "sha256": "7230f0dc88ebbe246b15b382bdbc707147a73a08a22871b13bea53a000fad2a9",
+          "date": "2011-11-10",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "대법원 2005두14363",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=193999",
+          "rawFile": "data/staging/law-review/c59906b4d4578d7e5ec9be846b377d7f7f890a8e139db980633bc1150431aa02.html",
+          "sha256": "c59906b4d4578d7e5ec9be846b377d7f7f890a8e139db980633bc1150431aa02",
+          "date": "2006-06-30",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "대법원 2005다65500",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=150191",
+          "rawFile": "data/staging/law-review/202768dab3bc4f56c576386d471c9fa8788136e05712ec3b9537dd115c90f744.html",
+          "sha256": "202768dab3bc4f56c576386d471c9fa8788136e05712ec3b9537dd115c90f744",
+          "date": "2009-02-12",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "대법원 92누9463",
+          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=110966",
+          "rawFile": "data/staging/law-review/6978ea0e7ffb345d12098596b13d92ba8e90e2c82d1f5c1a5c40bb5f80842837.html",
+          "sha256": "6978ea0e7ffb345d12098596b13d92ba8e90e2c82d1f5c1a5c40bb5f80842837",
+          "date": "1994-10-28",
+          "asOf": "2026-09-19"
+        }
+      ]
+    },
+    {
       "number": 4,
       "unit": "행정입법 통제",
       "summary": "행정소송법 제6조와 행정소송규칙 제2조의 통보처는 함께 적용된다.",
@@ -1093,6 +1154,17 @@
       "pixelSha256": "397a4e9e3a68454bff9dc21b2eb4da03c1fe2a8e7b8c4e41064efa135f939196"
     },
     {
+      "number": 3,
+      "page": 1,
+      "pixels": [
+        1101,
+        141,
+        2160,
+        1053
+      ],
+      "pixelSha256": "4566ace40e9581442947cbabbe53cf78ac6ab69e5dfc83531d5c52663d76d22b"
+    },
+    {
       "number": 4,
       "page": 1,
       "pixels": [
@@ -1335,47 +1407,7 @@
       "pixelSha256": "af2c1b8705ad881b5aed046aa27d71e2e83ce7e704660c019014295aa73ecdcf"
     }
   ],
-  "pending": [
-    {
-      "number": 3,
-      "officialAnswer": 4,
-      "reason": "공식 ④는 전자문서 처분에 동의가 필요하다고 서술한다. 시험일 행정절차법 제24조제1항제2호는 당사자가 전자문서로 처분을 신청한 경우도 별도 허용한다. 구법 판례와 개정 조문을 함께 반영할 수 있는지 보류한다.",
-      "evidence": [
-        {
-          "label": "행정절차법 제24조",
-          "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20220712&lsiSeq=239291",
-          "rawFile": "data/staging/law-review/6221b41020cf5b86d6a759dc2ec655d02efb5a2aa2e221cd2762a86288b6a699.html",
-          "sha256": "6221b41020cf5b86d6a759dc2ec655d02efb5a2aa2e221cd2762a86288b6a699",
-          "date": "2022-07-12",
-          "asOf": "2026-09-19"
-        },
-        {
-          "label": "대법원 2011도11109",
-          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=159471",
-          "rawFile": "data/staging/law-review/7230f0dc88ebbe246b15b382bdbc707147a73a08a22871b13bea53a000fad2a9.html",
-          "sha256": "7230f0dc88ebbe246b15b382bdbc707147a73a08a22871b13bea53a000fad2a9",
-          "date": "2011-11-10",
-          "asOf": "2026-09-19"
-        },
-        {
-          "label": "대법원 2005두14363",
-          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=193999",
-          "rawFile": "data/staging/law-review/c59906b4d4578d7e5ec9be846b377d7f7f890a8e139db980633bc1150431aa02.html",
-          "sha256": "c59906b4d4578d7e5ec9be846b377d7f7f890a8e139db980633bc1150431aa02",
-          "date": "2006-06-30",
-          "asOf": "2026-09-19"
-        },
-        {
-          "label": "대법원 2005다65500",
-          "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=150191",
-          "rawFile": "data/staging/law-review/202768dab3bc4f56c576386d471c9fa8788136e05712ec3b9537dd115c90f744.html",
-          "sha256": "202768dab3bc4f56c576386d471c9fa8788136e05712ec3b9537dd115c90f744",
-          "date": "2009-02-12",
-          "asOf": "2026-09-19"
-        }
-      ]
-    }
-  ],
+  "pending": [],
   "decisionFile": "data/originals/notices/d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117.html",
   "decisionSha256": "d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117",
   "attachmentsFile": "data/originals/notices/6a37fc6d7add9beffa706dce9fdc640632a9a88b40abc0157e8fc72c1cd8ea74.json",

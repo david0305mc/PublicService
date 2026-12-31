@@ -117,6 +117,7 @@ class _PaperCatalogState extends State<PaperCatalog> {
                     '우정사업본부': '계리직',
                     '기상청': '기상직',
                     '인사혁신처': '고졸 경채',
+                    '서울특별시': '서울시 7급',
                   }.entries)
                     ChoiceChip(
                       label: Text(a.value),

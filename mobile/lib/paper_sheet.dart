@@ -34,6 +34,7 @@ const paperIds = {
   'graduate-machines',
   'graduate-physics',
   'graduate-survey',
+  'localfinance',
 };
 
 class PaperButtons extends StatelessWidget {

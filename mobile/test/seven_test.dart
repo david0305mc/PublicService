@@ -165,11 +165,11 @@ void main() {
         );
         expect(paper.coverTitle, '국가직\n7급');
         expect(paper.booklet, '나');
-        final count = {'hydraulics', 'silviculture', 'publiclaw'}.contains(subject) ? 24 : 25;
+        final count = {'hydraulics', 'silviculture'}.contains(subject) ? 24 : 25;
         expect(paper.questions, hasLength(count));
         if (subject == 'publiclaw') {
           expect(paper.questions[1].id, 'official-2026-national7-publiclaw-02');
-          expect(paper.questions[2].id, 'official-2026-national7-publiclaw-04');
+          expect(paper.questions[2].id, 'official-2026-national7-publiclaw-03');
         }
         if (subject == 'silviculture') {
           expect(paper.questions[22].id, 'official-2026-national7-silviculture-23');

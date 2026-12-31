@@ -9,7 +9,9 @@ void main() {
     sheets = await loadPaperCatalog();
   });
   test('historic rows preserve answer numbers, weights and exclusions', () {
-    final old = sheets.where((g) => g['paperUrl'] != null);
+    final old = sheets.where(
+      (g) => g['paperUrl'] != null && g['agency'] != '서울특별시',
+    );
     expect(old.length, 56);
     expect(old.expand((g) => g['items'] as List).length, 2399);
     for (final g in old) {
@@ -32,6 +34,17 @@ void main() {
         expect(items.last['number'], 40);
       }
     }
+  });
+  test('Seoul grade seven sheets are graded without explanations', () {
+    final seoul = sheets.where((g) => g['agency'] == '서울특별시');
+    expect(seoul.length, 47);
+    expect(seoul.where((g) => g['guideId'] != null).single['subject'], '지방재정론');
+    for (final g in seoul) {
+      expect(g['items'], hasLength(20));
+      expect(g['pending'], isEmpty);
+    }
+    final sheet = seoul.singleWhere((g) => g['subject'] == '환경공학');
+    expect(sheet['hasSolutions'], isFalse);
   });
   test('all 2022 to 2025 history sheets include paginated explanations', () {
     final history = sheets.where(
@@ -190,6 +203,7 @@ void main() {
       ('기상직', '2026 기상직 7급 공채 제2차 나책형'),
       ('고졸 경채', '2026 지방직 9급 고졸 경채 A책형'),
       ('소방', '2026 소방'),
+      ('서울시 7급', '2026년 제2회 서울시 7급 A책형'),
     ]) {
       await tester.tap(find.text('경찰'));
       await tester.pumpAndSettle();
