@@ -3841,3 +3841,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 기계설계](mobile/content/reviews/nine-national-2020-design.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 3,055개 수록.
 
 [국가직 건축구조](mobile/content/reviews/nine-national-2020-structure.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 3,075개 수록.
+
+[국가직 전자공학개론](mobile/content/reviews/nine-national-2020-electronics.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 3,095개 수록.
