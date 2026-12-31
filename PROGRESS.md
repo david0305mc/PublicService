@@ -3739,3 +3739,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 건축계획](mobile/content/reviews/nine-local-2020-construction.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,039개 수록.
 
 [지방직 재배학개론](mobile/content/reviews/nine-local-2020-crop.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,059개 수록.
+
+[지방직 기계설계](mobile/content/reviews/nine-local-2020-design.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,079개 수록.

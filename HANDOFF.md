@@ -2200,3 +2200,9 @@
 - [2020-06-13 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759)와 [2020-06-22 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2020-crop.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
 - 앱 mobile-51fe5f9d729562f2669b, 기존 17,832문항 원장 유지, 총 17,852문항. 9급 누적 12,953개. Python 155개, Node 5개, Flutter 1084개(360 폭 포함), 이미지 4,582개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,101개 번호에 무효 문항 포함. 다음은 2020 지방직 기계설계 B책형 1번.
+
+### 2020년 지방직 기계설계 B책형
+
+- [2020-06-13 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759)와 [2020-06-22 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2020-design.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 5개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-14c3e1f5cc92f4cb73fe, 기존 17,852문항 원장 유지, 총 17,872문항. 9급 누적 12,973개. Python 155개, Node 5개, Flutter 1085개(360 폭 포함), 이미지 4,587개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,081개 번호에 무효 문항 포함. 다음은 2020 지방직 재난관리론 B책형 1번.
