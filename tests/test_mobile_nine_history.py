@@ -1120,7 +1120,9 @@ class ReviewedNineHistory(unittest.TestCase):
                 pending = [p['number'] for p in review.get('pending', [])]
                 self.assertEqual([q['number'] for q in rows], [n for n in range(1, 21) if n not in pending])
                 self.assertEqual([q['answer'] + 1 for q in rows], [review['answers'][q['number']-1] for q in rows])
-                figures = [n for _, _, n, _ in review['layout']['figures'] if n not in pending]
+                layout = review['layout']
+                figures = [n for _, _, n, _ in layout['figures'] if n not in [*pending, *layout.get('fragments', [])]]
+                figures += [g['number'] for g in layout.get('drawings', {}).get('regions', [])]
                 self.assertEqual(sorted(figures), [q['number'] for q in rows for _ in q['media']])
                 for q in rows:
                     self.assertTrue(all(o.strip() for o in q['options']) and len(set(q['options'])) == 4)
@@ -1312,6 +1314,29 @@ class ReviewedNineHistory(unittest.TestCase):
             scope['key_rows'] = rows
         self.assertEqual(built[8]['acceptedAnswers'], [first-1, other-1])
         self.assertEqual([q['number'] for q in built if 'acceptedAnswers' in q], [9])
+
+    def test_printed_structures(self):
+        # The HWP keeps only bare rings of these structures, so the printed page supplies the figures.
+        review = read('mobile/content/reviews/nine-national-2021-industrialchemistry.json')
+        rows, images = builder['build'](review)
+        self.assertEqual({q['number']: len(q['media']) for q in rows if q['media']}, {14: 1, 15: 5, 17: 1})
+        self.assertEqual(len({m['path'] for m in rows[14]['media']}), 5)
+        self.assertTrue(all(i['sourceFile'].endswith('.pdf') for i in images))
+        self.assertEqual(rows[14]['options'], [m['alt'] for m in rows[14]['media'][1:]])
+        self.assertIn(rows[13]['media'][0]['alt'], rows[13]['prompt'])
+        layout = review['layout']
+        first, *rest = layout['drawings']['regions']
+        for bad in (dict(fragments=[14, 15]), dict(fragments=[14, 15, 16, 17]), dict(drawings={}),
+                    dict(drawings=dict(layout['drawings'], pdfSha256='a'*64)),
+                    dict(drawings=dict(layout['drawings'], regions=rest)),
+                    dict(drawings=dict(layout['drawings'], regions=[first, first, *rest])),
+                    dict(drawings=dict(layout['drawings'], regions=[dict(first, alt=' '), *rest]))):
+            # An unlisted fragment was never saved as a reviewed picture, so its file is missing.
+            with self.subTest(list(bad)), self.assertRaises((ValueError, FileNotFoundError)):
+                builder['build'](dict(review, layout=dict(layout, **bad)))
+        with self.assertRaises(AssertionError):
+            builder['build'](dict(review, layout=dict(layout, drawings=dict(
+                layout['drawings'], regions=[dict(first, pixelSha256='a'*64), *rest]))))
 
     def test_repeated_picture(self):
         # The voting-mark figure of question 11 is one source file printed twice.

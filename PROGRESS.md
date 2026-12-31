@@ -3635,3 +3635,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 식용작물](mobile/content/reviews/nine-national-2021-food.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,000개 수록.
 
 [국가직 조림](mobile/content/reviews/nine-national-2021-forest.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,020개 수록.
+
+[국가직 공업화학](mobile/content/reviews/nine-national-2021-industrialchemistry.json) 2021년 나책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,040개 수록.

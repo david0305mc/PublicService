@@ -158,6 +158,8 @@ def build(r, *, check=True):
         ('national', 2022, 'electrical'): [8],
         # Rules cited by these questions could not be read in the version in force.
         ('national', 2021, 'structure'): [20],
+        ('national', 2020, 'management'): [4, 7],
+        ('national', 2020, 'landscape'): [14, 16],
         ('local', 2022, 'landscape'): [7],
         ('local', 2022, 'libraryorganization'): [5, 8, 9],
         ('local', 2022, 'structure'): [13, 17],
@@ -537,7 +539,9 @@ def build(r, *, check=True):
             ('BinData/image17.tif', '1a84c3299d2147948b33626ab0f9f194cf1c9a745375b989aa42eec11847f0e5', 14, 'prompt'),
             ('BinData/image18.tif', '46289eecbbc300f7a26024307d391f95ecef74dbf43552de9d41ae8222cb2444', 17, 'prompt')])
         expected.sort(key=lambda item: int(item[0][13:-4]))
-    expected = [entry for entry in expected if entry[2] not in pending]
+    fragments = (layout or {}).get('fragments', [])
+    require(set(fragments) <= {g['number'] for g in (layout or {}).get('drawings', {}).get('regions', [])}, '그림 조각')
+    expected = [entry for entry in expected if entry[2] not in [*pending, *fragments]]
     # Re-extract under an isolated root, never rewrite the shared staging area.
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         path = Path(tmp)/source['path']
@@ -623,7 +627,45 @@ def build(r, *, check=True):
         q['licenseUrl'] = r['catalogUrl']
         if q['number'] in accepted:
             q['acceptedAnswers'] = [v - 1 for v in accepted[q['number']]]
+    images = [*images, *add_drawings(r, rows, dev['plain'], dev['media_places'])]
     return rows, images
+
+
+def add_drawings(r, rows, plain, media_places):
+    """Add print crops for figures drawn inside the HWP, which its extraction cannot read."""
+    d = r.get('layout', {}).get('drawings')
+    if not d:
+        return []
+    entries = read('data/expansion/sources.json')['entries']
+    stem = lambda s: Path(s['archiveMember']).stem
+    pdf, = [s for s in entries if s['path'] == d['pdfFile']]
+    hwp, = [s for s in entries if s['path'] == r['sourceFile']]
+    require(pdf['sha256'] == d['pdfSha256'] and stem(pdf) == stem(hwp) and pdf['path'].endswith('.pdf')
+            and all(pdf[k] == hwp[k] for k in ('examType', 'year', 'sourceUrl')), '그림 원본 PDF')
+    verified(pdf['path'], pdf['sha256'])
+    regions = d['regions']
+    keys = [f"{g['number']}-{g['target']}" for g in regions]
+    require(len(set(keys)) == len(keys) and (len(regions) <= r['layout'].get('native', 0) or r['layout'].get('fragments')), '도형 수')
+    civil = runpy.run_path(str(ROOT/'scripts/prepare-mobile-civil-history.py'))
+    paths, assets = civil['render_regions'](
+        dict(r, drawingFile=pdf['path'], drawingSha=pdf['sha256'], pdfRenderScale=d['scale']),
+        [dict(g, nativeXmlSha256=k) for g, k in zip(regions, keys)], 'drawingFile', 'drawingSha')
+    for g, k in zip(regions, keys):
+        q, = [q for q in rows if q['number'] == g['number']]
+        image = dict(path=paths[k], alt=g['alt'])
+        require(g['alt'].strip(), '도형 설명')
+        if g['target'] == 'prompt':
+            at = g.get('afterParagraph', 0)+1
+            # "replaces" drops the paragraph whose words are printed again inside the crop.
+            q['content']['prompt'][at:at + bool(g.get('replaces'))] = [[dict(type='image', **image)]]
+            q['prompt'] = plain(q['content']['prompt'])
+        else:
+            # A structure drawn inside a choice: the crop replaces its printed words.
+            q['content']['options'][g['target']-1] = [[dict(type='image', **image)]]
+            q['options'][g['target']-1] = g['alt']
+        q['text'] = q['prompt'] + '\n' + '\n'.join(m + o for m, o in zip('①②③④', q['options']))
+        q['media'] = media_places(q['content']['prompt'], q['content']['options'])
+    return assets
 
 
 def write(path, data, check):

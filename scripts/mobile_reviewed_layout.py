@@ -11,6 +11,8 @@ recorded in the ledger's "layout" object, then checked against the source:
   choices       printed heading and four choices that the source keeps in one table
   embedded      questions whose first choices were left at the end of the prompt
   replacements  small source repairs such as a fraction drawn with cell borders
+  drawings      print crops of drawn figures, taken from the notice's PDF of the same paper
+  fragments     questions whose pictures are only pieces of a drawn figure, dropped for a print crop
   native        number of drawn objects checked by eye because extraction skips them
   alts          image descriptions in reading order, by question number
 
@@ -39,6 +41,20 @@ STACKED = {'over', 'atop', 'sqrt', 'root', 'sum', 'int', 'oint', 'prod', 'lim', 
 ACCENTS = {'bar': '\u0305', 'hat': '\u0302', 'dot': '\u0307', 'vec': '\u20d7', 'ddot': '\u0308', 'tilde': '\u0303'}
 PADDED = '=<>≤≥→⇌≠≈←↔⇒∝×÷'
 SPLIT = r'(?<![A-Za-z])(rm|it)(?=[A-Za-z0-9])'
+
+
+def without_pictures(q):
+    """Drop picture pieces, such as one ring of a structure, that a print crop replaces."""
+    found = []
+
+    def words(blocks):
+        found.extend(t for line in blocks for t in line if t['type'] == 'image')
+        return [[t for t in line if t['type'] != 'image'] for line in blocks]
+    q = dict(q, promptBlocks=words(q['promptBlocks']),
+             options=[dict(o, blocks=words(o['blocks'])) for o in q['options']])
+    if not found:
+        raise ValueError(f"{q['number']}번 그림 조각 확인 필요")
+    return q
 
 
 def inline(script):
@@ -190,7 +206,7 @@ def split_embedded(q):
 class Layout:
     def __init__(self, review, styles, paths):
         self.data = review['layout']
-        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices', 'joined', 'embedded'}
+        unknown = set(self.data) - {'figures', 'equations', 'tables', 'lines', 'replacements', 'alts', 'instructions', 'native', 'choices', 'joined', 'embedded', 'drawings', 'fragments'}
         if unknown:
             raise ValueError(f'배치 항목 확인 필요 {unknown}')
         self.styles, self.paths = styles, paths
@@ -250,6 +266,8 @@ class Layout:
         n = q['number']
         if n in self.data.get('embedded', []):
             q = split_embedded(q)
+        if n in self.data.get('fragments', []):
+            q = without_pictures(q)
         # Papers up to 2022 print the number as "문 1.".
         first = ''.join(t.get('text', '') for t in q['promptBlocks'][0]).replace('\t', '  ')
         label = re.match(rf'\s*(문 +{n}\.)', first)

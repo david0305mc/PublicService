@@ -1953,8 +1953,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         styles[style.get('id')] = marks
     figures = []
     pending = {p['number'] for p in r.get('pending', [])}
+    dropped = pending | set(r.get('layout', {}).get('fragments', []))
     for a in draft['imageCandidates']:
-        if a['placements'] and all(t['number'] in pending for t in a['placements']):
+        if a['placements'] and all(t['number'] in dropped for t in a['placements']):
             continue
         if binary:
             raw = (extract_root/a['originalFile']).read_bytes()
