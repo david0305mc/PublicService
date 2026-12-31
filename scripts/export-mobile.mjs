@@ -29,6 +29,10 @@ function tex(tree) {
   const [tag, ...children] = tree;
   if (['mi', 'mn', 'mo'].includes(tag)) {
     const value = children[0];
+    // Flutter Math needs the estimator accent attached to the entire symbol.
+    if (/^[α-ωA-Za-z]\u0302$/u.test(value)) {
+      return `\\hat{${tex([tag, value[0]])}}`;
+    }
     if (value === 'v̄') return '\\bar{v}';
     if (['sin', 'cos', 'tan', 'min', 'max'].includes(value)) return `{\\${value}}`;
     return `{${[...value].map(c => symbols[c] ? `\\${symbols[c]} ` : c === '°' ? '^{\\circ}' : c === '′' ? "'" : c === '_' ? '\\_' : c).join('')}}`;

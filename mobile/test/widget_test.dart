@@ -125,6 +125,12 @@ void main() {
         }
       }
       expect(formulas.length, greaterThan(200));
+      for (final symbol in [r'\mu', r'\beta']) {
+        expect(
+          formulas.any((tex) => tex.contains('\\hat{{$symbol }}')),
+          isTrue,
+        );
+      }
       final errors = <String>[];
       await tester.pumpWidget(
         MaterialApp(
