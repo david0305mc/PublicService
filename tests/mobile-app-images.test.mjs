@@ -48,12 +48,14 @@ test('stored copies match their ledger without changing paths or content version
   added.add('official-2026-national7-publiclaw-03');
   // 2026-12-31 explanation audit: only self-written explanations and choice notes were
   // reworded, never a prompt, option or key. The pin before that was 2daec9662dfe99e4b379.
+  // Choice notes for the older civil-service papers then came in through patches.json.
+  // The pin before those notes was 30d80e48edfdd6049a66.
   const late = 'images/national7/2026/publiclaw/47215c8bc365f125f16bf0219b9881c7ba5832f4b9439f54433845e8e8ccb1e4.webp';
   const original = hashes.filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original,
     source.images.filter(i => i.path !== late).slice(0, 3564)),
-    'mobile-30d80e48edfdd6049a66');
+    'mobile-7d42a3da04bb86215d46');
   assert.equal(source.version, version(source.curriculum, source.examRules, hashes));
   const total = list => list.reduce((sum, i) => sum + i.bytes, 0);
   assert.ok(total(images) < total(source.images) * .75);
