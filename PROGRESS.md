@@ -3349,3 +3349,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 임업경영](mobile/content/reviews/nine-local-2023-management.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,421개 수록.
 
 [지방직 재난관리론](mobile/content/reviews/nine-local-2023-disaster.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,441개 수록.
+
+[지방직 재배학개론](mobile/content/reviews/nine-local-2023-crop.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,461개 수록.
