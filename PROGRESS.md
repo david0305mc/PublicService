@@ -3487,3 +3487,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 정보시스템보안](mobile/content/reviews/nine-national-2022-systemsecurity.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,801개 수록.
 
 [국가직 컴퓨터일반](mobile/content/reviews/nine-national-2022-computer.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,821개 수록.
+
+[국가직 기계일반](mobile/content/reviews/nine-national-2022-machine.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,841개 수록.
