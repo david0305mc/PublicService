@@ -999,3 +999,9 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-design.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 7개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 그림 7개 확인. 6번 허용차 표의 위·아래 행 구분. 4번 200mm·6번 죔새 0.035/0.009mm·9번 0.4·10번 2.5·12번 40MPa·15번 1,291rpm·16번 500N·m·18번 3.2MPa·19번 44πkN 검산
 - 앱 mobile-16e86663e7d0f1018c45, 기존 13,860문항 원장 유지, 총 13,880문항. 9급 누적 8,981개. Python 137개, Node 5개, Flutter 771개(360 폭 포함), 이미지 4,049개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,579개 번호에 무효 문항 포함. 다음은 2023 지방직 기계일반 B책형 1번, 이어 식용작물.
+
+### 2023년 지방직 기계일반 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-machine.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 3번 마이크로미터 그림 확인. 1번 60MPa·3번 11.02mm·5번 2날·19번 25% 검산
+- 앱 mobile-e38d41c5584386b754ce, 기존 13,880문항 원장 유지, 총 13,900문항. 9급 누적 9,001개. Python 137개, Node 5개, Flutter 772개(360 폭 포함), 이미지 4,050개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,559개 번호에 무효 문항 포함. 다음은 2023 지방직 식용작물 B책형 1번, 이어 안전관리론.
