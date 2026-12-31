@@ -3755,3 +3755,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 공업화학](mobile/content/reviews/nine-local-2020-industrialchemistry.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,199개 수록.
 
 [지방직 자료조직개론](mobile/content/reviews/nine-local-2020-libraryorganization.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,219개 수록.
+
+[지방직 정보봉사개론](mobile/content/reviews/nine-local-2020-libraryreference.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,239개 수록.
