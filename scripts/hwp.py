@@ -3,7 +3,7 @@
 This adapter deliberately rejects password/distribution-protected documents.
 It never attempts decryption. Unsupported native objects require manual review.
 """
-import base64,hashlib,io,json,re,struct,subprocess,sys,zlib
+import hashlib,io,json,re,struct,subprocess,sys,zlib
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import olefile
@@ -14,6 +14,15 @@ except ImportError:from hwpx import split_questions,write_json
 VERSION=4
 
 def sha(data):return hashlib.sha256(data).hexdigest()
+
+def picture(source,name):
+    from hwp5.xmlmodel import Hwp5File
+    hwp=Hwp5File(str(source))
+    try:
+        stream=hwp['BinData'][name].open()
+        try:return stream.read()
+        finally:stream.close()
+    finally:hwp.close()
 
 def extract_hwp(source,root):
     data=source.read_bytes();fingerprint=sha(data);dest=root/'data/staging'/fingerprint;dest.mkdir(parents=True,exist_ok=True)
@@ -37,7 +46,9 @@ def extract_hwp(source,root):
                 if value&1023==88:
                     length=struct.unpack_from('<H',payload,4)[0]
                     equations.append(payload[6:6+length*2].decode('utf-16le'))
-    xml=subprocess.check_output([sys.executable,'-c','from hwp5.hwp5proc import main; main()','xml','--embedbin',str(source)],timeout=90)
+    # --embedbin copies the remaining base64 text for every 64 characters, so a few
+    # megabytes of pictures never finish. Read the same BinData streams directly.
+    xml=subprocess.check_output([sys.executable,'-c','from hwp5.hwp5proc import main; main()','xml',str(source)],timeout=90)
     (dest/'source.xml').write_bytes(xml)
     tree=ET.fromstring(xml);eqs=list(tree.iter('EqEdit'))
     assert len(eqs)==len(equations)
@@ -66,7 +77,7 @@ def extract_hwp(source,root):
                 native.append(dict(type='hwp-native-object',sourceXml=ET.tostring(node,encoding='unicode')));return []
             index=int(pic.get('bindata-id'));entry=bins[index-1]
             member='BinData/'+entry.get('storage-id')+'.'+entry.get('ext')
-            images[member]=base64.b64decode(entry.text)
+            images[member]=picture(source,Path(member).name)
             return [dict(type='image',imageId=member,sourceMember=member,status='unreviewed')]
         result=[]
         for child in node:result.extend(tokens(child))
