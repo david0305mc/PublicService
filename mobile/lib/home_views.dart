@@ -61,18 +61,7 @@ extension _HomeLibraryViews on _HomeState {
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
               ),
-              TextButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => Scaffold(
-                      appBar: AppBar(title: const Text('학습 기록')),
-                      body: stats(),
-                    ),
-                  ),
-                ),
-                child: const Text('자세히'),
-              ),
+              TextButton(onPressed: showStats, child: const Text('자세히')),
             ],
           ),
           Text(
@@ -153,18 +142,154 @@ extension _HomeLibraryViews on _HomeState {
     );
   }
 
-  Widget dashboardV2() {
+  void showStats() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => Scaffold(
+        appBar: AppBar(title: const Text('학습 기록')),
+        body: stats(),
+      ),
+    ),
+  );
+
+  Widget goalChoices({BuildContext? sheet}) => Wrap(
+    spacing: 8,
+    children: [
+      for (final value in [5, 10, 20, 30])
+        ChoiceChip(
+          label: Text('$value문항'),
+          selected: c.state['settings']['dailyGoal'] == value,
+          onSelected: c.busy
+              ? null
+              : (_) {
+                  if (sheet != null) Navigator.pop(sheet);
+                  if (c.state['settings']['dailyGoal'] == value) return;
+                  perform(
+                    () => c.change((s) {
+                      s['settings']['dailyGoal'] = value;
+                      s['edits']['setting:dailyGoal'] =
+                          DateTime.now().millisecondsSinceEpoch;
+                    }),
+                  );
+                },
+        ),
+    ],
+  );
+
+  void chooseGoal() => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (sheet) => SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              '하루 목표 설정',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 12),
+            goalChoices(sheet: sheet),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget homeStats(DateTime now) {
+    final attempts = c.attempts;
+    final correct = attempts.where((a) => a['correct'] == true).length;
+    final days = attempts.map((a) => a['day']).toSet();
+    // Keep yesterday's streak until the learner has missed a full day.
+    final end = days.contains(dayKey(now)) ? now.day : now.day - 1;
+    var streak = 0;
+    while (days.contains(dayKey(DateTime(now.year, now.month, end - streak)))) {
+      streak++;
+    }
+    Widget metric(IconData icon, Color color, String label, String value) =>
+        Expanded(
+          child: Column(
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 19, color: color),
+                    const SizedBox(width: 4),
+                    Text(
+                      value,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                        color: ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF52665F)),
+              ),
+            ],
+          ),
+        );
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: showStats,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+          child: Row(
+            children: [
+              metric(
+                Icons.local_fire_department_rounded,
+                const Color(0xFFDA5E22),
+                '연속 학습',
+                '$streak일',
+              ),
+              metric(
+                Icons.track_changes_rounded,
+                pine,
+                '정답률',
+                attempts.isEmpty
+                    ? '—'
+                    : '${(100 * correct / attempts.length).round()}%',
+              ),
+              metric(
+                Icons.stars_rounded,
+                const Color(0xFFCE870B),
+                '이번 주',
+                '${c.pointsInWeek(now)}P',
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: Colors.black45,
+                size: 18,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget dashboardV2(List<Question> review, int otherDue) {
+    final now = DateTime.now();
+    final day = dayKey(now);
     final today = c.attempts
-        .where((a) => a['day'] == dayKey(DateTime.now()))
+        .where((a) => a['day'] == day)
         .map((a) => a['questionId'])
         .toSet()
         .length;
-    final now = DateTime.now();
-    final todayPoints = c.pointsOn(dayKey(now));
     final goal = c.state['settings']['dailyGoal'] as int;
-    final allDue = c.dueQuestions();
-    final review = allDue.where(c.matchesMyExam).toList();
-    final otherDue = allDue.length - review.length;
+    final progress = (today / goal).clamp(0.0, 1.0);
     final batch = review.take(goal).toList();
     final minutes = c.reviewMinutes(batch.length);
     final current = c.session;
@@ -199,37 +324,47 @@ extension _HomeLibraryViews on _HomeState {
       child: InkWell(
         onTap: action,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   CircleAvatar(
-                    radius: 20,
+                    radius: 15,
                     backgroundColor: background,
-                    child: Icon(icon, color: foreground, size: 23),
+                    child: Icon(icon, color: foreground, size: 18),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(
+                      icon == Icons.flag_rounded ? '내 시험' : '모의고사',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF52665F),
+                      ),
+                    ),
+                  ),
                   const Icon(
                     Icons.chevron_right_rounded,
                     color: Color(0xFF62766F),
-                    size: 20,
+                    size: 18,
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(
                 title,
                 style: const TextStyle(
                   fontWeight: FontWeight.w800,
-                  fontSize: 17,
+                  fontSize: 16,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               Text(
                 hint,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF52665F)),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF52665F)),
               ),
             ],
           ),
@@ -261,18 +396,34 @@ extension _HomeLibraryViews on _HomeState {
         MaterialPageRoute<void>(builder: (_) => MockLobby(controller: c)),
       ),
     );
+    Widget secondary(String label, VoidCallback action) => OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Colors.white,
+        backgroundColor: Colors.white.withValues(alpha: .08),
+        side: const BorderSide(color: Colors.white54),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+        minimumSize: const Size(0, 40),
+      ),
+      onPressed: c.busy ? null : action,
+      child: Text(label, textAlign: TextAlign.center),
+    );
+    void showReview() => updateView(() {
+      reviewFilter = 'due';
+      reviewOthers = false;
+      tab = 3;
+    });
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 28),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+          padding: const EdgeInsets.fromLTRB(18, 6, 18, 12),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [Color(0xFF177761), Color(0xFF084C43)],
             ),
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -280,127 +431,175 @@ extension _HomeLibraryViews on _HomeState {
               Row(
                 children: [
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          today >= goal ? '오늘 목표 달성' : '오늘의 학습 목표',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: mint,
-                            fontSize: 15,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: '$today',
-                                style: const TextStyle(
-                                  fontSize: 40,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              TextSpan(text: ' / $goal 문제'),
-                            ],
-                          ),
-                          style: const TextStyle(
-                            fontSize: 18,
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          semanticsLabel: '목표 $goal문제 중 $today문제 풀이',
-                        ),
-                      ],
+                    child: Text(
+                      today >= goal ? '오늘 목표 달성' : '오늘의 학습 목표',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: mint,
+                        fontSize: 15,
+                      ),
                     ),
                   ),
-                  if (!large) const StudyMark(size: 86),
+                  IconButton(
+                    tooltip: '하루 목표 설정',
+                    onPressed: c.busy ? null : chooseGoal,
+                    icon: const Icon(
+                      Icons.settings_outlined,
+                      color: Colors.white,
+                      size: 21,
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '$today',
+                            style: const TextStyle(
+                              fontSize: 34,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          TextSpan(text: ' / $goal 문제'),
+                        ],
+                      ),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      semanticsLabel: '목표 $goal문제 중 $today문제 풀이',
+                    ),
+                  ),
+                  Text(
+                    '${(progress * 100).floor()}%',
+                    style: const TextStyle(
+                      color: mint,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
               LinearProgressIndicator(
-                value: (today / goal).clamp(0, 1),
-                minHeight: 8,
+                value: progress,
+                minHeight: 7,
                 borderRadius: BorderRadius.circular(8),
                 color: mint,
                 backgroundColor: Colors.white24,
                 stopIndicatorRadius: 0,
               ),
               const SizedBox(height: 12),
-              Text(
-                '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '오늘 +${todayPoints}P · 지난주 ${c.pointsLastWeek(now)}P',
-                style: const TextStyle(color: Color(0xFFDBF5E9)),
-              ),
-              const SizedBox(height: 18),
-              if (current != null) ...[
-                if (otherExam)
-                  Text(
-                    '다른 시험 · ${currentQuestion.data['examName'] ?? c.bank.subjectName(currentQuestion.subject)}',
-                    style: const TextStyle(color: mint, height: 1.5),
-                  ),
-                Text(
-                  current['label'] as String? ?? '지난 문제 풀이',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  resume
-                      ? '${(current['answers'] as Map).length}/${current['ids'].length}문제 풀이 · ${current['index'] + 1}번 문항'
-                      : '자료가 변경됐어요. 시험지에서 새로 시작해 주세요.',
-                  style: const TextStyle(color: Color(0xFFDBF5E9), height: 1.5),
-                ),
-                const SizedBox(height: 14),
-              ],
               FilledButton.icon(
                 style: FilledButton.styleFrom(
                   backgroundColor: mint,
                   foregroundColor: const Color(0xFF093F34),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 12,
+                  ),
                 ),
-                onPressed: c.busy
-                    ? null
-                    : resume
-                    ? openReader
-                    : quickV2,
-                icon: Icon(
-                  resume ? Icons.play_arrow_rounded : Icons.bolt_rounded,
+                onPressed: c.busy ? null : quickV2,
+                icon: const Icon(Icons.bolt_rounded),
+                label: const Text(
+                  '바로 $quickCount문제 풀기',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
                 ),
-                label: Text(resume ? '이어 풀기' : '바로 $quickCount문제 풀기'),
               ),
-              const SizedBox(height: 6),
-              Wrap(
-                alignment: WrapAlignment.center,
+              const SizedBox(height: 4),
+              Row(
+                spacing: 10,
                 children: [
-                  for (final (label, action) in [
-                    if (resume) ('바로 $quickCount문제 풀기', quickV2),
-                    ('한 과목만', () => quickV2(oneSubject: true)),
-                    if (!resume) ('문제 고르기', library),
-                  ])
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: c.busy ? null : action,
-                      child: Text(label),
-                    ),
+                  Expanded(
+                    child: secondary('한 과목만', () => quickV2(oneSubject: true)),
+                  ),
+                  Expanded(child: secondary('문제 고르기', library)),
                 ],
               ),
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
+        homeStats(now),
+        if (current != null) ...[
+          const SizedBox(height: 12),
+          Card(
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: c.busy
+                  ? null
+                  : resume
+                  ? openReader
+                  : library,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (otherExam)
+                      Text(
+                        '다른 시험 · ${currentQuestion.data['examName'] ?? c.bank.subjectName(currentQuestion.subject)}',
+                        style: const TextStyle(color: pine, height: 1.5),
+                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            current['label'] as String? ?? '지난 문제 풀이',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        if (resume)
+                          const Text(
+                            '이어 풀기',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: pine,
+                            ),
+                          ),
+                        const Icon(Icons.chevron_right_rounded, color: pine),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      resume
+                          ? '${(current['answers'] as Map).length}/${current['ids'].length}문제 풀이 · ${current['index'] + 1}번 문항'
+                          : '자료가 변경됐어요. 시험지에서 새로 시작해 주세요.',
+                      style: const TextStyle(
+                        color: Color(0xFF52665F),
+                        fontSize: 13,
+                      ),
+                    ),
+                    if (resume) ...[
+                      const SizedBox(height: 8),
+                      LinearProgressIndicator(
+                        value:
+                            (current['answers'] as Map).length /
+                            (current['ids'] as List).length,
+                        minHeight: 5,
+                        borderRadius: BorderRadius.circular(5),
+                        color: pine,
+                        backgroundColor: const Color(0xFFE2EFE9),
+                        stopIndicatorRadius: 0,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+        const SizedBox(height: 12),
         if (!showMocks)
           examTile
         else if (large || MediaQuery.sizeOf(context).width < 350)
@@ -420,51 +619,17 @@ extension _HomeLibraryViews on _HomeState {
               ],
             ),
           ),
-        sectionV2(
-          '오늘의 복습',
-          action: '전체 보기',
-          onTap: () => updateView(() {
-            reviewFilter = 'due';
-            reviewOthers = false;
-            tab = 3;
-          }),
-        ),
         if (review.isEmpty)
-          panel(
-            const Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor: Color(0xFFDAF7E8),
-                  child: Icon(Icons.done_all_rounded, color: pine),
-                ),
-                SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '오늘은 밀린 복습이 없어요',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        '복습할 문제가 생기면 여기에 표시돼요.',
-                        style: TextStyle(
-                          color: Color(0xFF52665F),
-                          fontSize: 13,
-                          height: 1.5,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: TextButton.icon(
+              onPressed: showReview,
+              icon: const Icon(Icons.done_all_rounded, size: 19),
+              label: Text(otherDue > 0 ? '내 시험은 밀린 복습이 없어요' : '오늘은 밀린 복습이 없어요'),
             ),
           )
-        else
+        else ...[
+          sectionV2('오늘의 복습', action: '전체 보기', onTap: showReview),
           panel(
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -500,6 +665,7 @@ extension _HomeLibraryViews on _HomeState {
               ],
             ),
           ),
+        ],
         if (otherDue > 0)
           TextButton(
             onPressed: () => updateView(() {
@@ -522,13 +688,6 @@ extension _HomeLibraryViews on _HomeState {
             ),
           ),
         ...recent.take(3).map(paperRowV2),
-        const SizedBox(height: 8),
-        if (resume)
-          FilledButton.icon(
-            onPressed: library,
-            icon: const Icon(Icons.manage_search),
-            label: const Text('문제 고르기'),
-          ),
         const SizedBox(height: 18),
         const Text(
           '문제·해설·포함된 도면은 오프라인에서도 열 수 있어요. 공식 원본 링크에는 인터넷이 필요합니다.',
@@ -767,9 +926,8 @@ extension _HomeLibraryViews on _HomeState {
     ),
   );
 
-  Widget shelfV2() {
+  Widget shelfV2(List<StudyPaper> saved) {
     bool mine(StudyPaper p) => c.matchesMyExam(p.first);
-    final saved = c.savedPapers;
     final all = saved.where(mine).toList();
     final filtered = saved.where(
       (p) => shelfFilter == 'all' || c.paperStatus(p) == shelfFilter,

@@ -468,64 +468,89 @@ class _HomeState extends State<Home> {
       .where((q) => c.progress[q.id]?['correct'] == false)
       .toList();
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: c,
-    builder: (context, _) => Scaffold(
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: c, builder: (context, _) => homeScaffold());
+
+  Widget homeScaffold() {
+    final due = c.dueQuestions();
+    final reviewToday = due.where(c.matchesMyExam).toList();
+    final saved = c.savedPapers;
+    final unfinished = saved
+        .where((p) => c.matchesMyExam(p.first) && c.paperCheckpoint(p) != null)
+        .length;
+    Widget countedIcon(IconData icon, int count) =>
+        count == 0 ? Icon(icon) : Badge.count(count: count, child: Icon(icon));
+    final compact =
+        MediaQuery.sizeOf(context).width /
+            MediaQuery.textScalerOf(context).scale(1) <
+        340;
+    final status = storageLabel(context, c);
+    return Scaffold(
       appBar: AppBar(
+        titleSpacing: 12,
         title: tab == 1
             ? catalogTitle()
-            : Text(
-                ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
         actions: tab == 1
             ? [if (!searching) catalogShortcuts(), catalogSearchButton()]
             : [
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child:
-                      MediaQuery.sizeOf(context).width < 480 ||
-                          MediaQuery.textScalerOf(context).scale(1) > 1.2
-                      ? SizedBox(
-                          width: 86,
-                          child: Text(
-                            storageLabel(context, c),
-                            style: const TextStyle(fontSize: 11, color: pine),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        )
-                      : Chip(
-                          avatar: const Icon(
-                            Icons.offline_bolt_outlined,
-                            size: 17,
+                Tooltip(
+                  message: '$status · 마이페이지',
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: () => setState(() => tab = 4),
+                    child: SizedBox(
+                      height: 48,
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.person_outline,
+                            size: 19,
                             color: pine,
                           ),
-                          label: Text(
-                            storageLabel(context, c),
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
+                          if (!compact) ...[
+                            const SizedBox(width: 4),
+                            Text(
+                              status,
+                              style: const TextStyle(fontSize: 12, color: pine),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: TextButton.icon(
+                  padding: const EdgeInsets.only(left: 10, right: 12),
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFFECEF),
+                      foregroundColor: const Color(0xFFA02B49),
+                      side: const BorderSide(color: Color(0xFFF0ABB9)),
+                      minimumSize: const Size(0, 38),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      textStyle: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) =>
                             SupportPage(purchase: SupportScope.of(context)),
                       ),
                     ),
-                    icon: const Icon(
-                      Icons.favorite_outline,
-                      color: Color(0xFFB74C45),
-                      size: 18,
-                    ),
-                    label: const Text('후원'),
+                    icon: const Icon(Icons.favorite_rounded, size: 17),
+                    label: Text(compact ? '후원' : '후원하기'),
                   ),
                 ),
               ],
@@ -539,10 +564,10 @@ class _HomeState extends State<Home> {
             child: IndexedStack(
               index: tab,
               children: [
-                dashboardV2(),
+                dashboardV2(reviewToday, due.length - reviewToday.length),
                 libraryV2(),
-                shelfV2(),
-                review(),
+                shelfV2(saved),
+                review(due),
                 settings(),
               ],
             ),
@@ -552,7 +577,7 @@ class _HomeState extends State<Home> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
         onDestinationSelected: (value) => setState(() => tab = value),
-        destinations: const [
+        destinations: [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home_rounded),
@@ -564,11 +589,14 @@ class _HomeState extends State<Home> {
             label: '기출문제',
           ),
           NavigationDestination(
-            icon: Icon(Icons.collections_bookmark_outlined),
-            selectedIcon: Icon(Icons.collections_bookmark),
+            icon: countedIcon(Icons.collections_bookmark_outlined, unfinished),
+            selectedIcon: countedIcon(Icons.collections_bookmark, unfinished),
             label: '내 책장',
           ),
-          NavigationDestination(icon: Icon(Icons.history_rounded), label: '복습'),
+          NavigationDestination(
+            icon: countedIcon(Icons.history_rounded, reviewToday.length),
+            label: '복습',
+          ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person),
@@ -576,8 +604,9 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-    ),
-  );
+    );
+  }
+
   Widget heading(String eyebrow, String title, String description) => Padding(
     padding: const EdgeInsets.only(bottom: 24),
     child: Column(
@@ -776,11 +805,11 @@ class _HomeState extends State<Home> {
       onTap: c.busy ? null : () => begin([q]),
     ),
   );
-  Widget review() {
+  Widget review(List<Question> due) {
     // Every list is split the same way, so hidden records are always counted.
     final all = {
       'wrong': wrong,
-      'due': c.dueQuestions(),
+      'due': due,
       'star': c.bank.questions
           .where((q) => c.bookmarks.contains(q.id))
           .toList(),
@@ -896,7 +925,9 @@ class _HomeState extends State<Home> {
                 ),
               ),
               const SizedBox(height: 4),
-              Text('지난주 ${c.pointsLastWeek(now)}P'),
+              Text(
+                '오늘 +${c.pointsOn(dayKey(now))}P · 지난주 ${c.pointsLastWeek(now)}P',
+              ),
               const SizedBox(height: 4),
               const Text(
                 '정답을 맞히면 1P, 같은 문제는 하루에 한 번만 쌓여요. 주간 포인트는 월요일에 새로 시작하고 누적 포인트는 계속 쌓여요.',
@@ -1091,25 +1122,7 @@ class _HomeState extends State<Home> {
               '하루 목표',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final value in [5, 10, 20, 30])
-                  ChoiceChip(
-                    label: Text('$value문항'),
-                    selected: c.state['settings']['dailyGoal'] == value,
-                    onSelected: c.busy
-                        ? null
-                        : (_) => perform(
-                            () => c.change((s) {
-                              s['settings']['dailyGoal'] = value;
-                              s['edits']['setting:dailyGoal'] =
-                                  DateTime.now().millisecondsSinceEpoch;
-                            }),
-                          ),
-                  ),
-              ],
-            ),
+            goalChoices(),
           ],
         ),
       ),

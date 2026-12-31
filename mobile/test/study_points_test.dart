@@ -93,6 +93,55 @@ void main() {
     },
   );
 
+  testWidgets(
+    'home goal, calendar streak, record details and account shortcut',
+    (tester) async {
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      final now = DateTime.now();
+      await solve(c, true, DateTime(now.year, now.month, now.day - 4));
+      await solve(c, false, DateTime(now.year, now.month, now.day - 2));
+      await solve(c, true, DateTime(now.year, now.month, now.day - 1));
+      await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
+      await tester.pumpAndSettle();
+      expect(find.text('2일'), findsOneWidget);
+      expect(find.text('후원하기'), findsOneWidget);
+      await solve(c, false, now);
+      await tester.pumpAndSettle();
+      expect(find.text('3일'), findsOneWidget);
+      expect(find.text('50%'), findsOneWidget);
+      expect(find.text('10%'), findsOneWidget);
+      await tester.tap(find.byTooltip('하루 목표 설정'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, '5문항'));
+      await tester.pumpAndSettle();
+      expect(find.text('20%'), findsOneWidget);
+      expect(
+        (await StudyController.load(
+          storage,
+          bank,
+        )).state['settings']['dailyGoal'],
+        5,
+      );
+      expect(c.marks.containsKey('setting:dailyGoal'), isTrue);
+      await tester.tap(find.text('연속 학습'));
+      await tester.pumpAndSettle();
+      expect(find.text('학습 기록'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('게스트 · 기기 저장'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        4,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('home and grading show points on a narrow phone', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -104,8 +153,9 @@ void main() {
     await solve(c, true, DateTime.now());
     await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
     await tester.pumpAndSettle();
-    expect(find.text('포인트 이번 주 1P · 누적 1P'), findsOneWidget);
-    expect(find.text('오늘 +1P · 지난주 0P'), findsOneWidget);
+    expect(find.text('1P'), findsOneWidget);
+    expect(find.text('1일'), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
 
     Future<void> expectReader(String text) async {
       await tester.ensureVisible(find.text('이어 풀기'));
@@ -126,8 +176,9 @@ void main() {
     await solve(c, true, DateTime.now());
     await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
     await tester.pumpAndSettle();
-    expect(find.text('포인트 이번 주 1P · 누적 1P'), findsOneWidget);
-    expect(find.text('오늘 +1P · 지난주 0P'), findsOneWidget);
+    expect(find.text('1P'), findsOneWidget);
+    expect(find.text('1일'), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
     await expectReader('이 문제의 오늘 포인트는 이미 받았어요');
 
     await tester.pumpWidget(const SizedBox());
@@ -140,7 +191,7 @@ void main() {
     await tester.tap(find.text('자세히'));
     await tester.pumpAndSettle();
     expect(find.text('포인트 이번 주 1P · 누적 1P'), findsOneWidget);
-    expect(find.text('지난주 0P'), findsOneWidget);
+    expect(find.text('오늘 +1P · 지난주 0P'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
