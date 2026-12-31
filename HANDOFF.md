@@ -2212,3 +2212,9 @@
 - [2020-06-13 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759)와 [2020-06-22 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2020-disaster.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-b806f0e2c0060b693496, 기존 17,872문항 원장 유지, 총 17,892문항. 9급 누적 12,993개. Python 155개, Node 5개, Flutter 1086개(360 폭 포함), 이미지 4,587개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,061개 번호에 무효 문항 포함. 다음은 2020 지방직 전기이론 B책형 1번.
+
+### 2020년 지방직 전기이론 B책형
+
+- [2020-06-13 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759)와 [2020-06-22 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2020-electrical.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 14개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-e936a751c49633cf5da7, 기존 17,892문항 원장 유지, 총 17,912문항. 9급 누적 13,013개. Python 155개, Node 5개, Flutter 1087개(360 폭 포함), 이미지 4,601개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 1,041개 번호에 무효 문항 포함. 다음은 2020 지방직 환경공학개론 B책형 1번.
