@@ -1029,6 +1029,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('표면에서의 대류 열전달 / 물체 내부에서의 전도 열전달', rows[18]['prompt'])
         self.assertIn('세공입구', rows[19]['prompt'])
 
+    def test_2024_local_engineering(self):
+        rows = read('mobile/content/nine-history/local-2024-engineering.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 3, 1, 3, 4, 2, 2, 1, 1, 1, 2, 2, 1, 3, 3, 4, 2, 4, 4, 2])
+        self.assertIn('비점오염원', rows[0]['prompt'])
+        self.assertIn('0.21', rows[13]['prompt'])
+        self.assertIn('5.0', rows[16]['options'][1])
+        self.assertIn('이하', rows[16]['options'][1])
+        self.assertIn('Halon-1301', rows[17]['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
