@@ -2463,3 +2463,9 @@
 - [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2020-security.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-6093d353d0fa761651c0, 기존 18,688문항 원장 유지, 총 18,708문항. 9급 누적 13,809개. Python 155개, Node 5개, Flutter 1127개(360 폭 포함), 이미지 4,630개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 245개 번호에 무효 문항 포함. 다음은 2020 국가직 통계학개론 가책형 1번.
+
+### 2020년 국가직 통계학개론 가책형
+
+- [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2020-statisticsintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 2개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-7b69d889fda3063297bf, 기존 18,708문항 원장 유지, 총 18,728문항. 9급 누적 13,829개. Python 155개, Node 5개, Flutter 1128개(360 폭 포함), 이미지 4,632개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 225개 번호에 무효 문항 포함. 다음은 2020 국가직 정보시스템보안 가책형 1번.

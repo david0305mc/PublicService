@@ -3825,3 +3825,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 안전관리론](mobile/content/reviews/nine-national-2020-safety.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,895개 수록.
 
 [국가직 정보보호론](mobile/content/reviews/nine-national-2020-security.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,915개 수록.
+
+[국가직 통계학개론](mobile/content/reviews/nine-national-2020-statisticsintro.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,935개 수록.
