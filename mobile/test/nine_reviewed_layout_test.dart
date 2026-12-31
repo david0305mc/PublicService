@@ -18,8 +18,9 @@ void main() {
     bank = await QuestionBank.loadAll();
   });
   final reviews = [
-    for (final file
-        in Directory('content/reviews').listSync().whereType<File>())
+    for (final file in Directory(
+      'content/reviews',
+    ).listSync().whereType<File>())
       if (RegExp(r'nine-(national|local)-\d{4}-\w+\.json$').hasMatch(file.path))
         jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
   ].where((r) => r['layout'] != null).toList();
@@ -38,8 +39,16 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final counts = <int, int>{};
-      for (final figure in r['layout']['figures'] as List) {
-        counts.update(figure[2] as int, (v) => v + 1, ifAbsent: () => 1);
+      // Print crops stand in for drawn figures and for bare HWP fragments.
+      final layout = r['layout'];
+      final fragments = layout['fragments'] ?? [];
+      for (final number in [
+        for (final figure in layout['figures'] as List)
+          if (!fragments.contains(figure[2])) figure[2] as int,
+        for (final region in layout['drawings']?['regions'] ?? [])
+          region['number'] as int,
+      ]) {
+        counts.update(number, (v) => v + 1, ifAbsent: () => 1);
       }
       for (final n in numbers) {
         final id = 'official-$name-${n.toString().padLeft(2, '0')}';
@@ -71,9 +80,10 @@ void main() {
           expect(find.byType(Image), figures, reason: id);
           // A formula that cannot be drawn falls back to its spoken label.
           expect(
-            find.byType(Math).evaluate().where(
-              (e) => (e.widget as Math).parseError != null,
-            ),
+            find
+                .byType(Math)
+                .evaluate()
+                .where((e) => (e.widget as Math).parseError != null),
             isEmpty,
             reason: id,
           );
