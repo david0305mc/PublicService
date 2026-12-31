@@ -941,3 +941,10 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2024-accounting.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 보고기간·한국채택국제회계기준 공통 전제, 5·15·17번 표와 공란 대조. [지방자치단체 회계기준에 관한 규칙](https://www.law.go.kr/법령/지방자치단체회계기준에관한규칙), [IFRS 9](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/), [IAS 36](https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/) 참조. 13번 자본 3,004,000원·17번 영업권 13,000원 검산. 지방직 C책형 미수록분 완료.
 - 앱 mobile-a2c33b3354732081cf9a, 기존 13,680문항 원장 유지, 총 13,700문항. 9급 누적 8,801개. Python 130개, Node 5개, Flutter 664개(360 폭 포함), 이미지 3,967개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,759개 번호에 무효 문항 포함. 다음은 2024 지방직 완료. 다음 시작점은 2024 지역인재 국어 나책형 1번, 이어 영어·한국사.
+
+### 2024년 지역인재 국어 나책형
+
+- [2024-08-31 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4583)와 [2024-09-10 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4590) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2024-korean.json) 대조. 공식 ZIP·PDF·HWPX와 최종정답 해시, 병행 본문과 개별 지면 픽셀 대조. 20문항과 선지 해설 80개 수록. 공공데이터포털 15127682 이용허락범위 제한 없음. 4쪽 전체와 나책형 최종정답 확인. 2·3번 밑줄, 10번 한자, 15번 보고서와 20번 시의 행갈이를 원본 지면으로 보존.
+- 앱 mobile-b18f0d1545649df1e64c, 기존 13,700문항 원장 유지, 총 13,720문항. 9급 누적 8,821개. Python 131개, Node 5개, Flutter 684개(360 폭 포함), 이미지 3,987개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,739개 번호에 무효 문항 포함. 다음은 2024 지역인재 영어 나책형 1번, 이어 한국사.
+- 스테이징한 전체 트리의 깨끗한 체크아웃에서 앱을 생성하고 원장·이력·앱 인덱스 일치를 확인했다.

@@ -620,6 +620,42 @@ void main() {
     });
   }
 
+  for (final (id, count) in [
+    for (var n = 1; n <= 20; n++)
+      ('regional9-korean-${n.toString().padLeft(2, '0')}', 1),
+  ]) {
+    testWidgets('2024 $id images at phone width', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.byId['official-2024-$id']!;
+      await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+      for (final media in q.authored['media']) {
+        final path = media['path'];
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage('assets/bank/$path'),
+            tester.element(find.byType(Scaffold)),
+          ),
+        );
+      }
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(count));
+      for (final element in find.byType(Image).evaluate()) {
+        final bounds = tester.getRect(find.byElementPredicate((e) => e == element));
+        expect(bounds.width, lessThanOrEqualTo(360));
+        expect(bounds.height, greaterThan(0));
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final number in ['07', '14', '18']) {
     testWidgets('2024 construction $number at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

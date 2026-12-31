@@ -156,7 +156,7 @@ def validate_regional_sources(r, spec):
     for part in ('public', 'answer'):
         evidence(r, part)
     verify_parallel_text(evidence(r, 'archive'), evidence(r, 'source'), title,
-                         suffix=f"-{title}-{r['booklet']}.hwpx")
+                         suffix=(' ' if year == 2024 else '-') + f"{title}-{r['booklet']}.hwpx")
     # Reopen the pinned notice ZIP and key, including the actual PDF heading.
     sheet, = [row for row in regional_rows(year) if row[0] == title]
     if (r['booklet'], r['answerPage'], r['answers']) != (sheet[1], sheet[2], [a for a, in sheet[3]]):
@@ -165,7 +165,7 @@ def validate_regional_sources(r, spec):
 
 def validate(r):
     spec = paper_spec(r['examType'], r['subjectId'])
-    if r['examType'] == 'regional9' and r['year'] == 2025:
+    if r['examType'] == 'regional9' and r['year'] in (2024, 2025):
         validate_regional_sources(r, spec)
     else:
         validate_2026_sources(r)

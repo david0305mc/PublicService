@@ -1048,6 +1048,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('매출총이익률 60%', rows[14]['prompt'])
         self.assertIn('54,000', rows[16]['prompt'])
 
+    def test_2024_regional_korean(self):
+        r = read('mobile/content/reviews/nine-regional9-2024-korean.json')
+        rows = read('mobile/content/nine-history/regional9-2024-korean.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [1, 2, 3, 3, 2, 3, 1, 2, 4, 4, 1, 1, 3, 4, 3, 2, 4, 4, 2, 4])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [])
+        self.assertTrue(all(row['booklet'] == '나' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertIn('入場', rows[9]['options'][3])
+        self.assertIn('공공기관', rows[14]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
