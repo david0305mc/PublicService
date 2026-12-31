@@ -1,0 +1,4246 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-national-computer-01",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "DRAM과 SRAM",
+      "prompt": "대표적인 반도체 메모리인 DRAM과 SRAM에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "DRAM은 휘발성이지만 SRAM은 비휘발성이어서 전원이 공급되지 않아도 기억을 유지할 수 있다.",
+        "DRAM은 축전기(Capacitor)의 충전상태로 비트를 저장한다.",
+        "SRAM은 주로 캐시 메모리로 사용된다.",
+        "일반적으로 SRAM의 접근속도가 DRAM보다 빠르다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "대표적인 반도체 메모리인 "
+            },
+            {
+              "type": "text",
+              "text": "DRAM"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "SRAM"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DRAM"
+              },
+              {
+                "type": "text",
+                "text": "은 휘발성이지만 "
+              },
+              {
+                "type": "text",
+                "text": "SRAM"
+              },
+              {
+                "type": "text",
+                "text": "은 비휘발성이어서 전원이 "
+              },
+              {
+                "type": "text",
+                "text": "공급되지 않아도 기억을 유지할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DRAM"
+              },
+              {
+                "type": "text",
+                "text": "은 축전기("
+              },
+              {
+                "type": "text",
+                "text": "Capacitor)"
+              },
+              {
+                "type": "text",
+                "text": "의 충전상태로 비트를 저장한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SRAM"
+              },
+              {
+                "type": "text",
+                "text": "은 주로 캐시 메모리로 사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "일반적으로 "
+              },
+              {
+                "type": "text",
+                "text": "SRAM"
+              },
+              {
+                "type": "text",
+                "text": "의 접근속도가 "
+              },
+              {
+                "type": "text",
+                "text": "DRAM"
+              },
+              {
+                "type": "text",
+                "text": "보다 빠르다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "대표적인 반도체 메모리인 DRAM과 SRAM에 대한 설명으로 옳지 않은 것은?\n①DRAM은 휘발성이지만 SRAM은 비휘발성이어서 전원이 공급되지 않아도 기억을 유지할 수 있다.\n②DRAM은 축전기(Capacitor)의 충전상태로 비트를 저장한다.\n③SRAM은 주로 캐시 메모리로 사용된다.\n④일반적으로 SRAM의 접근속도가 DRAM보다 빠르다.",
+      "answer": 0,
+      "explanation": "두 메모리는 모두 전원이 끊기면 내용을 잃는 휘발성 메모리다. SRAM은 재충전이 필요 없을 뿐 전원 없이 기억을 유지하지는 못한다.",
+      "choiceNotes": [
+        "SRAM을 비휘발성 메모리로 잘못 설명했다.",
+        "축전기의 전하가 새므로 주기적으로 재충전해야 한다.",
+        "속도가 빨라 CPU 가까이의 캐시에 알맞다.",
+        "플립플롭의 상태를 바로 읽으므로 축전기 방식보다 빠르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-02",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "정렬의 최악 시간복잡도",
+      "prompt": "정렬 알고리즘 중 최악의 경우를 가정할 때 시간복잡도가 다른 것은?",
+      "options": [
+        "삽입 정렬(Insertion sort)",
+        "쉘 정렬(Shell sort)",
+        "버블 정렬(Bubble sort)",
+        "힙 정렬(Heap sort)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정렬 알고리즘 중 최악의 경우를 가정할 때 시간복잡도가 다른 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "삽입 정렬("
+              },
+              {
+                "type": "text",
+                "text": "Insertion sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "쉘 정렬("
+              },
+              {
+                "type": "text",
+                "text": "Shell sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "버블 정렬("
+              },
+              {
+                "type": "text",
+                "text": "Bubble sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "힙 정렬("
+              },
+              {
+                "type": "text",
+                "text": "Heap sort)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정렬 알고리즘 중 최악의 경우를 가정할 때 시간복잡도가 다른 것은?\n①삽입 정렬(Insertion sort)\n②쉘 정렬(Shell sort)\n③버블 정렬(Bubble sort)\n④힙 정렬(Heap sort)",
+      "answer": 3,
+      "explanation": "힙 정렬은 최악의 경우에도 힙의 높이만큼만 비교하므로 O(n log n)이다. 나머지 세 정렬은 최악의 경우 O(n²)이다.",
+      "choiceNotes": [
+        "역순 자료에서는 매번 앞의 모든 자료를 옮겨 O(n²)이다.",
+        "기본 간격을 반씩 줄이는 방식의 최악은 O(n²)이다.",
+        "이웃한 자료를 끝까지 비교하고 바꾸어 O(n²)이다.",
+        "n개의 자료를 높이 log n인 힙에서 꺼내 O(n log n)이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-03",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "기계 학습의 분류",
+      "prompt": "기계 학습에서 지도 학습과 비지도 학습에 대한 설명으로 옳은 것은?",
+      "options": [
+        "지도 학습의 대표적인 기법에는 군집화가 있다.",
+        "비지도 학습의 기법에는 분류와 회귀분석 등이 있다.",
+        "지도 학습은 학습 알고리즘이 수행한 행동에 대해 보상을 받는 학습 방식이다.",
+        "비지도 학습은 정답이 없는 데이터를 보고 유용한 패턴을 추출하는 학습 방식이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "기계 학습에서 지도 학습과 비지도 학습에 대한 설명으로 옳은 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지도 학습의 대표적인 기법에는 군집화가 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비지도 학습의 기법에는 분류와 회귀분석 등이 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지도 학습은 학습 알고리즘이 수행한 행동에 대해 보상을 "
+              },
+              {
+                "type": "text",
+                "text": "받는 학습 방식이다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비지도 학습은 정답이 없는 데이터를 보고 유용한 패턴을 "
+              },
+              {
+                "type": "text",
+                "text": "추출하는 학습 방식이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "기계 학습에서 지도 학습과 비지도 학습에 대한 설명으로 옳은 것은?\n①지도 학습의 대표적인 기법에는 군집화가 있다.\n②비지도 학습의 기법에는 분류와 회귀분석 등이 있다.\n③지도 학습은 학습 알고리즘이 수행한 행동에 대해 보상을 받는 학습 방식이다.\n④비지도 학습은 정답이 없는 데이터를 보고 유용한 패턴을 추출하는 학습 방식이다.",
+      "answer": 3,
+      "explanation": "비지도 학습은 정답 표시가 없는 자료에서 군집이나 구조를 찾아낸다. 군집화와 차원 축소가 대표적인 기법이다.",
+      "choiceNotes": [
+        "군집화는 정답이 없는 비지도 학습의 기법이다.",
+        "분류와 회귀분석은 정답을 주고 배우는 지도 학습이다.",
+        "행동에 대한 보상으로 배우는 것은 강화 학습이다.",
+        "정답 없이 자료의 패턴을 찾는다는 뜻이 맞다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-04",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "RFID",
+      "prompt": "무선주파수를 이용하며 반도체 칩이 내장된 태그와 리더기로 구성된 인식시스템은?",
+      "options": [
+        "RFID",
+        "WAN",
+        "Bluetooth",
+        "ZigBee"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "무선주파수를 이용하며 반도체 칩이 내장된 태그와 리더기로 "
+            },
+            {
+              "type": "text",
+              "text": "구성된 인식시스템은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RFID"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "WAN"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Bluetooth "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ZigBee"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "무선주파수를 이용하며 반도체 칩이 내장된 태그와 리더기로 구성된 인식시스템은?\n①RFID\n②WAN\n③Bluetooth\n④ZigBee",
+      "answer": 0,
+      "explanation": "RFID는 태그의 반도체 칩에 담긴 정보를 리더기가 무선주파수로 읽는 인식 기술이다. 접촉하지 않고도 여러 물건을 인식할 수 있다.",
+      "choiceNotes": [
+        "태그와 리더기로 이루어진 무선 인식시스템이다.",
+        "멀리 떨어진 지역들을 잇는 넓은 통신망이다.",
+        "가까운 기기 사이를 잇는 근거리 무선통신이다.",
+        "전력을 적게 쓰는 센서망에 주로 쓰는 통신규격이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-05",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "클라우드 서비스 모델",
+      "prompt": "클라우드 컴퓨팅에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "클라우드 컴퓨팅은 기업의 IT 요구를 매우 경제적이고, 신뢰성 있게 충족시킬 수 있는 수단이 된다.",
+        "클라우드 컴퓨팅 서비스 모델에는 IaaS, PaaS, SaaS가 있다.",
+        "클라우드 컴퓨팅을 이용하는 방식에는 사설 클라우드, 공용 클라우드, 하이브리드 클라우드가 있다.",
+        "IaaS를 통해 사용자는 소프트웨어 설치 및 유지보수에 대한 비용을 절감할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "클라우드 컴퓨팅에 대한 설명으로 옳지 않은 것은? "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "클라우드 컴퓨팅은 기업의 "
+              },
+              {
+                "type": "text",
+                "text": "IT "
+              },
+              {
+                "type": "text",
+                "text": "요구를 매우 경제적이고, "
+              },
+              {
+                "type": "text",
+                "text": "신뢰성 있게 충족시킬 수 있는 수단이 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "클라우드 컴퓨팅 서비스 모델에는 "
+              },
+              {
+                "type": "text",
+                "text": "IaaS, PaaS, SaaS"
+              },
+              {
+                "type": "text",
+                "text": "가 "
+              },
+              {
+                "type": "text",
+                "text": "있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "클라우드 컴퓨팅을 이용하는 방식에는 사설 클라우드, 공용 "
+              },
+              {
+                "type": "text",
+                "text": "클라우드, 하이브리드 클라우드가 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IaaS"
+              },
+              {
+                "type": "text",
+                "text": "를 통해 사용자는 소프트웨어 설치 및 유지보수에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "비용을 절감할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "클라우드 컴퓨팅에 대한 설명으로 옳지 않은 것은?\n①클라우드 컴퓨팅은 기업의 IT 요구를 매우 경제적이고, 신뢰성 있게 충족시킬 수 있는 수단이 된다.\n②클라우드 컴퓨팅 서비스 모델에는 IaaS, PaaS, SaaS가 있다.\n③클라우드 컴퓨팅을 이용하는 방식에는 사설 클라우드, 공용 클라우드, 하이브리드 클라우드가 있다.\n④IaaS를 통해 사용자는 소프트웨어 설치 및 유지보수에 대한 비용을 절감할 수 있다.",
+      "answer": 3,
+      "explanation": "IaaS는 서버와 저장장치 같은 기반을 빌려준다. 소프트웨어의 설치와 유지보수까지 맡겨 비용을 줄이는 모델은 SaaS다.",
+      "choiceNotes": [
+        "필요한 만큼 빌려 써서 초기 투자를 줄일 수 있다.",
+        "기반, 플랫폼, 소프트웨어를 제공하는 세 모델이다.",
+        "이용 대상과 구축 방식에 따라 나눈 형태다.",
+        "SaaS의 장점을 IaaS의 장점으로 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-06",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "매개변수 전달",
+      "prompt": "C 언어에서 함수 호출 시 매개변수 전달 방법에는 값에 의한 호출(Call by Value)과 참조에 의한 호출(Call by Reference)이 있다. C 프로그램 코드가 다음과 같을 때 설명으로 옳지 않은 것은?\nint get_average(int score[], int n) {    \nint i, sum;   \nfor(i = 0; i < n; i++)      \nsum += score[i];    \nreturn sum / n;  \n}  \nvoid main(void) {    \nint score[3] = { 1, 2, 5 };    \nprintf(“%d\\n”, get_average(score, 3));  \n}",
+      "options": [
+        "전달할 데이터의 양이 많을 경우에는 참조에 의한 호출이 효율적이다.",
+        "값에 의한 호출로 전달된 데이터는 호출된 함수에서 값을 변경하더라도 함수 종료 후 해당 함수를 호출한 상위 함수에 반영되지 않는다.",
+        "값에 의한 호출은 함수 호출 시 데이터 복사가 발생한다.",
+        "위의 프로그램에서 함수 get_average()를 호출하는 데 사용한 매개변수 score는 값에 의한 호출로 처리된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "C "
+            },
+            {
+              "type": "text",
+              "text": "언어에서 함수 호출 시 매개변수 전달 방법에는 값에 의한 "
+            },
+            {
+              "type": "text",
+              "text": "호출("
+            },
+            {
+              "type": "text",
+              "text": "Call by Value)"
+            },
+            {
+              "type": "text",
+              "text": "과 참조에 의한 호출("
+            },
+            {
+              "type": "text",
+              "text": "Call by Reference)"
+            },
+            {
+              "type": "text",
+              "text": "이 "
+            },
+            {
+              "type": "text",
+              "text": "있다. "
+            },
+            {
+              "type": "text",
+              "text": "C "
+            },
+            {
+              "type": "text",
+              "text": "프로그램 코드가 다음과 같을 때 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "int get_average(int score[], int n) { "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nint i, sum;"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nfor(i = 0; i < n; i++) "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nsum += score[i]; "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nreturn sum / n; "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n} "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nvoid main(void) { "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nint score[3] = { 1, 2, 5 }; "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nprintf("
+            },
+            {
+              "type": "text",
+              "text": "“%"
+            },
+            {
+              "type": "text",
+              "text": "d\\n"
+            },
+            {
+              "type": "text",
+              "text": "”, "
+            },
+            {
+              "type": "text",
+              "text": "get_average(score, 3)); "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n} "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전달할 데이터의 양이 많을 경우에는 참조에 의한 호출이 "
+              },
+              {
+                "type": "text",
+                "text": "효율적이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "값에 의한 호출로 전달된 데이터는 호출된 함수에서 값을 "
+              },
+              {
+                "type": "text",
+                "text": "변경하더라도 함수 종료 후 해당 함수를 호출한 상위 함수에 "
+              },
+              {
+                "type": "text",
+                "text": "반영되지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "값에 의한 호출은 함수 호출 시 데이터 복사가 발생한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위의 프로그램에서 함수 "
+              },
+              {
+                "type": "text",
+                "text": "get_average()"
+              },
+              {
+                "type": "text",
+                "text": "를 호출하는 데 사용한 "
+              },
+              {
+                "type": "text",
+                "text": "매개변수 "
+              },
+              {
+                "type": "text",
+                "text": "score"
+              },
+              {
+                "type": "text",
+                "text": "는 값에 의한 호출로 처리된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "C 언어에서 함수 호출 시 매개변수 전달 방법에는 값에 의한 호출(Call by Value)과 참조에 의한 호출(Call by Reference)이 있다. C 프로그램 코드가 다음과 같을 때 설명으로 옳지 않은 것은?\nint get_average(int score[], int n) {    \nint i, sum;   \nfor(i = 0; i < n; i++)      \nsum += score[i];    \nreturn sum / n;  \n}  \nvoid main(void) {    \nint score[3] = { 1, 2, 5 };    \nprintf(“%d\\n”, get_average(score, 3));  \n}\n①전달할 데이터의 양이 많을 경우에는 참조에 의한 호출이 효율적이다.\n②값에 의한 호출로 전달된 데이터는 호출된 함수에서 값을 변경하더라도 함수 종료 후 해당 함수를 호출한 상위 함수에 반영되지 않는다.\n③값에 의한 호출은 함수 호출 시 데이터 복사가 발생한다.\n④위의 프로그램에서 함수 get_average()를 호출하는 데 사용한 매개변수 score는 값에 의한 호출로 처리된다.",
+      "answer": 3,
+      "explanation": "C에서 배열 이름을 인수로 넘기면 첫 원소의 주소가 전달된다. score는 배열 전체가 복사되지 않으므로 이 문제의 구분에서는 참조에 의한 호출로 처리된다.",
+      "choiceNotes": [
+        "큰 자료를 복사하지 않고 주소만 넘기기 때문이다.",
+        "함수 안의 매개변수는 원래 값의 사본이다.",
+        "실인수의 값을 형식매개변수에 복사하여 넘긴다.",
+        "주소가 전달되는 배열을 값의 복사로 처리한다고 했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-07",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "배열과 포인터",
+      "prompt": "다음 C 프로그램에서 밑줄 친 코드의 실행 결과와 동일한 결과를 출력하는 코드로 옳은 것만을 모두 고르면?\n#include <stdio.h> \nint main() \n{   \nint ary[5] = {10, 11, 12, 13, 14};   \nint *ap;   \nap = ary;   \nprintf(“%d”, ary[1]);   \nreturn 0; \n}\nㄱ. printf(\"%d\", ary+1); \nㄴ. printf(\"%d\", *ap+1); \nㄷ. printf(\"%d\", *ary+1); \nㄹ. printf(\"%d\", *ap++);",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ",
+        "ㄷ, ㄹ",
+        "ㄴ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 "
+            },
+            {
+              "type": "text",
+              "text": "C "
+            },
+            {
+              "type": "text",
+              "text": "프로그램에서 밑줄 친 코드의 실행 결과와 동일한 결과를 "
+            },
+            {
+              "type": "text",
+              "text": "출력하는 코드로 옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "#include <stdio.h>"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nint main()"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n{"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nint ary[5] = {10, 11, 12, 13, 14};"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nint *ap;"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nap = ary;"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nprintf(",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "“%",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "d",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "”, ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "ary[1]);",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "\nreturn 0;"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ. "
+            },
+            {
+              "type": "text",
+              "text": "printf(\"%d\", ary+1);"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ. "
+            },
+            {
+              "type": "text",
+              "text": "printf(\"%d\", *ap+1);"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ. "
+            },
+            {
+              "type": "text",
+              "text": "printf(\"%d\", *ary+1);"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄹ. "
+            },
+            {
+              "type": "text",
+              "text": "printf(\"%d\", *ap++);"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 C 프로그램에서 밑줄 친 코드의 실행 결과와 동일한 결과를 출력하는 코드로 옳은 것만을 모두 고르면?\n#include <stdio.h> \nint main() \n{   \nint ary[5] = {10, 11, 12, 13, 14};   \nint *ap;   \nap = ary;   \nprintf(“%d”, ary[1]);   \nreturn 0; \n}\nㄱ. printf(\"%d\", ary+1); \nㄴ. printf(\"%d\", *ap+1); \nㄷ. printf(\"%d\", *ary+1); \nㄹ. printf(\"%d\", *ap++);\n①ㄱ, ㄴ\n②ㄴ, ㄷ\n③ㄷ, ㄹ\n④ㄴ, ㄷ, ㄹ",
+      "answer": 1,
+      "explanation": "ary[1]은 11이다. *ap+1과 *ary+1은 모두 첫 값 10에 1을 더해 11이므로 ㄴ과 ㄷ이 같다. *ap++는 10을 출력한 뒤 포인터를 옮긴다.",
+      "choiceNotes": [
+        "ㄱ의 ary+1은 값이 아니라 둘째 원소의 주소다.",
+        "10 + 1 = 11이 되는 두 코드를 골랐다.",
+        "ㄹ은 증가 전의 *ap인 10을 출력한다.",
+        "ㄴ과 ㄷ은 맞지만 10을 출력하는 ㄹ이 들어갔다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-08",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "통신 방식의 분류",
+      "prompt": "자료 흐름의 방향과 동시성 여부에 따라 분류한 통신 방식 중 다음에서 설명하는 통신 방식으로 옳은 것은? (단, DTE(Data Terminal Equipment)는 컴퓨터, 휴대폰, 단말기 등과 같이 통신망에서 네트워크의 끝에 연결된 장치들을 총칭하는 용어이다)\n통신하는 두 DTE가 시간적으로 교대로 데이터를 교환하는 방식의 통신으로, 한 DTE가 명령을 전송하면 다른 DTE가 이를 처리하여 그에 대한 응답을 전송하는 트랜잭션(Transaction) 처리 시스템에서 볼 수 있다.",
+      "options": [
+        "단방향 통신",
+        "반이중 통신",
+        "전이중 통신",
+        "원거리 통신"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "자료 흐름의 방향과 동시성 여부에 따라 분류한 통신 방식 중 "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 통신 방식으로 옳은 것은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "text",
+              "text": "DTE(Data "
+            },
+            {
+              "type": "text",
+              "text": "Terminal Equipment)"
+            },
+            {
+              "type": "text",
+              "text": "는 컴퓨터, 휴대폰, 단말기 등과 같이 "
+            },
+            {
+              "type": "text",
+              "text": "통신망에서 네트워크의 끝에 연결된 장치들을 총칭하는 용어이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "통신하는 두 "
+            },
+            {
+              "type": "text",
+              "text": "DTE"
+            },
+            {
+              "type": "text",
+              "text": "가 시간적으로 교대로 데이터를 교환하는 "
+            },
+            {
+              "type": "text",
+              "text": "방식의 통신으로, 한 "
+            },
+            {
+              "type": "text",
+              "text": "DTE"
+            },
+            {
+              "type": "text",
+              "text": "가 명령을 전송하면 다른 "
+            },
+            {
+              "type": "text",
+              "text": "DTE"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "text",
+              "text": "이를 처리하여 그에 대한 응답을 전송하는 트랜잭션"
+            },
+            {
+              "type": "text",
+              "text": "(Transaction) "
+            },
+            {
+              "type": "text",
+              "text": "처리 시스템에서 볼 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단방향 통신"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반이중 통신"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전이중 통신"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "원거리 통신"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자료 흐름의 방향과 동시성 여부에 따라 분류한 통신 방식 중 다음에서 설명하는 통신 방식으로 옳은 것은? (단, DTE(Data Terminal Equipment)는 컴퓨터, 휴대폰, 단말기 등과 같이 통신망에서 네트워크의 끝에 연결된 장치들을 총칭하는 용어이다)\n통신하는 두 DTE가 시간적으로 교대로 데이터를 교환하는 방식의 통신으로, 한 DTE가 명령을 전송하면 다른 DTE가 이를 처리하여 그에 대한 응답을 전송하는 트랜잭션(Transaction) 처리 시스템에서 볼 수 있다.\n①단방향 통신\n②반이중 통신\n③전이중 통신\n④원거리 통신",
+      "answer": 1,
+      "explanation": "반이중 통신은 양쪽이 모두 보낼 수 있지만 같은 때에는 한쪽만 보낸다. 요청과 응답을 번갈아 주고받는 처리에 맞는다.",
+      "choiceNotes": [
+        "한쪽으로만 데이터가 흘러 응답을 보낼 수 없다.",
+        "시간을 나누어 교대로 주고받는다는 설명과 같다.",
+        "두 장치가 동시에 데이터를 보낼 수 있다.",
+        "거리에 따른 이름이어서 방향과 동시성의 분류가 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-09",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "라우팅 테이블",
+      "prompt": "다음 라우팅 테이블에 대한 설명으로 옳지 않은 것은?\n목적지 네트워크 서브넷마스크 인터페이스\n128.50.30.0 255.255.254.0 R1\n128.50.28.0 255.255.255.0 R2\nDefault  R3",
+      "options": [
+        "목적지 IP 주소가 128.50.30.92인 패킷과 128.50.31.92인 패킷은 서로 다른 인터페이스로 전달된다.",
+        "128.50.28.0 네트워크에 대한 브로드캐스트 주소는 128.50.28.255다.",
+        "서브넷마스크 255.255.254.0은 CIDR 표기에 의해 /23으로 표현된다.",
+        "이 라우터는 목적지 IP 주소가 128.50.28.9인 패킷을 R2로 전달한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 라우팅 테이블에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "라우팅 테이블",
+              "rows": [
+                [
+                  "목적지 네트워크",
+                  "서브넷마스크",
+                  "인터페이스"
+                ],
+                [
+                  "128.50.30.0",
+                  "255.255.254.0",
+                  "R1"
+                ],
+                [
+                  "128.50.28.0",
+                  "255.255.255.0",
+                  "R2"
+                ],
+                [
+                  "Default",
+                  "",
+                  "R3"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "목적지 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "주소가 128.50.30.92인 패킷과 128.50.31.92인 "
+              },
+              {
+                "type": "text",
+                "text": "패킷은 서로 다른 인터페이스로 전달된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "128.50.28.0 네트워크에 대한 브로드캐스트 주소는 128.50."
+              },
+              {
+                "type": "text",
+                "text": "28.255다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "서브넷마스크 255.255.254.0은 "
+              },
+              {
+                "type": "text",
+                "text": "CIDR "
+              },
+              {
+                "type": "text",
+                "text": "표기에 의해 /23으로 "
+              },
+              {
+                "type": "text",
+                "text": "표현된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이 라우터는 목적지 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "주소가 128.50.28.9인 패킷을 "
+              },
+              {
+                "type": "text",
+                "text": "R2"
+              },
+              {
+                "type": "text",
+                "text": "로 "
+              },
+              {
+                "type": "text",
+                "text": "전달한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 라우팅 테이블에 대한 설명으로 옳지 않은 것은?\n목적지 네트워크 서브넷마스크 인터페이스\n128.50.30.0 255.255.254.0 R1\n128.50.28.0 255.255.255.0 R2\nDefault  R3\n①목적지 IP 주소가 128.50.30.92인 패킷과 128.50.31.92인 패킷은 서로 다른 인터페이스로 전달된다.\n②128.50.28.0 네트워크에 대한 브로드캐스트 주소는 128.50.28.255다.\n③서브넷마스크 255.255.254.0은 CIDR 표기에 의해 /23으로 표현된다.\n④이 라우터는 목적지 IP 주소가 128.50.28.9인 패킷을 R2로 전달한다.",
+      "answer": 0,
+      "explanation": "255.255.254.0은 셋째 자리의 마지막 비트를 호스트로 쓴다. 128.50.30.0/23은 128.50.31.255까지 포함하므로 두 패킷은 모두 R1로 나간다.",
+      "choiceNotes": [
+        "둘 다 같은 /23 네트워크에 속해 인터페이스가 같다.",
+        "마스크 255.255.255.0에서 호스트 부분이 모두 1인 주소다.",
+        "8 + 8 + 7 = 23개의 네트워크 비트가 있다.",
+        "128.50.28.0/24에 속하므로 R2로 나간다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-10",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "개념 스키마",
+      "prompt": "3단계 데이터베이스 구조에서 개념 스키마에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  데이터베이스를 운영하는 기관에 소속되어 있는 모든 응용시스템 또는 사용자들이 필요로 하는 데이터를 통합하여 정의한 조직 전체 데이터베이스의 논리 구조를 말한다. \nㄴ.  개념 스키마와 외부 스키마 사이에는 논리적 데이터 독립성이 있어야 한다. \nㄷ.  데이터베이스 내에는 하나의 개념 스키마만 존재한다. \nㄹ.  데이터에 대한 접근권한, 제약조건 등에 대한 정의도 포함한다.",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ, ㄹ",
+        "ㄱ, ㄴ, ㄷ, ㄹ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "3단계 데이터베이스 구조에서 개념 스키마에 대한 설명으로 옳은 "
+            },
+            {
+              "type": "text",
+              "text": "것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "데이터베이스를 운영하는 기관에 소속되어 있는 모든 "
+            },
+            {
+              "type": "text",
+              "text": "응용시스템 또는 사용자들이 필요로 하는 데이터를 "
+            },
+            {
+              "type": "text",
+              "text": "통합하여 정의한 조직 전체 데이터베이스의 논리 구조를 "
+            },
+            {
+              "type": "text",
+              "text": "말한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "개념 스키마와 외부 스키마 사이에는 논리적 데이터 "
+            },
+            {
+              "type": "text",
+              "text": "독립성이 있어야 한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "데이터베이스 내에는 하나의 개념 스키마만 존재한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄹ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "데이터에 대한 접근권한, 제약조건 등에 대한 정의도 "
+            },
+            {
+              "type": "text",
+              "text": "포함한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ, ㄹ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "3단계 데이터베이스 구조에서 개념 스키마에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  데이터베이스를 운영하는 기관에 소속되어 있는 모든 응용시스템 또는 사용자들이 필요로 하는 데이터를 통합하여 정의한 조직 전체 데이터베이스의 논리 구조를 말한다. \nㄴ.  개념 스키마와 외부 스키마 사이에는 논리적 데이터 독립성이 있어야 한다. \nㄷ.  데이터베이스 내에는 하나의 개념 스키마만 존재한다. \nㄹ.  데이터에 대한 접근권한, 제약조건 등에 대한 정의도 포함한다.\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ, ㄹ\n④ㄱ, ㄴ, ㄷ, ㄹ",
+      "answer": 3,
+      "explanation": "개념 스키마는 조직 전체의 데이터를 통합한 논리 구조로 데이터베이스마다 하나만 있다. 접근권한과 제약조건도 정의하며 외부 스키마와의 사이에 논리적 독립성이 있다.",
+      "choiceNotes": [
+        "하나만 있다는 ㄷ과 제약조건에 관한 ㄹ이 빠졌다.",
+        "논리적 독립성 ㄴ과 제약조건 ㄹ이 빠졌다.",
+        "조직 전체의 논리 구조라는 정의 ㄱ이 빠졌다.",
+        "네 설명이 모두 개념 스키마의 특징이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-11",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "TCP 기반 응용 프로토콜",
+      "prompt": "TCP(Transmission Control Protocol) 기반 응용 프로토콜에 해당하지 않는 것은?",
+      "options": [
+        "Telnet",
+        "FTP",
+        "SMTP",
+        "SNMP"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TCP(Transmission Control Protocol) "
+            },
+            {
+              "type": "text",
+              "text": "기반 응용 프로토콜에 "
+            },
+            {
+              "type": "text",
+              "text": "해당하지 않는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Telnet"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FTP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SMTP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SNMP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TCP(Transmission Control Protocol) 기반 응용 프로토콜에 해당하지 않는 것은?\n①Telnet\n②FTP\n③SMTP\n④SNMP",
+      "answer": 3,
+      "explanation": "SNMP는 장비의 상태를 짧은 메시지로 주고받으며 UDP를 사용한다. 나머지는 순서와 전달이 보장되는 TCP를 쓴다.",
+      "choiceNotes": [
+        "TCP 23번 포트로 원격 단말 접속을 제공한다.",
+        "TCP 21번으로 제어하고 데이터 연결도 TCP로 맺는다.",
+        "TCP 25번 포트로 메일을 보낸다.",
+        "UDP 161번과 162번을 쓰는 망 관리 프로토콜이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-12",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "프로세스 제어블록",
+      "prompt": "운영체제에서 프로세스의 정보를 관리하는 프로세스 제어블록(Process Control Block)의 포함 요소로 옳지 않은 것은?",
+      "options": [
+        "프로세스 식별자",
+        "인터럽트 정보",
+        "프로세스의 우선순위",
+        "프로세스의 상태"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "운영체제에서 프로세스의 정보를 관리하는 프로세스 제어블록"
+            },
+            {
+              "type": "text",
+              "text": "(Process Control Block)"
+            },
+            {
+              "type": "text",
+              "text": "의 포함 요소로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "프로세스 식별자"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인터럽트 정보"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "프로세스의 우선순위"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "프로세스의 상태"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "운영체제에서 프로세스의 정보를 관리하는 프로세스 제어블록(Process Control Block)의 포함 요소로 옳지 않은 것은?\n①프로세스 식별자\n②인터럽트 정보\n③프로세스의 우선순위\n④프로세스의 상태",
+      "answer": 1,
+      "explanation": "PCB에는 프로세스의 식별자, 상태, 우선순위, 프로그램 카운터, 레지스터 값이 들어간다. 인터럽트의 처리 정보는 시스템의 인터럽트 벡터가 관리한다.",
+      "choiceNotes": [
+        "프로세스를 서로 구별하는 고유 번호다.",
+        "개별 프로세스가 아니라 시스템이 따로 관리하는 정보다.",
+        "스케줄러가 다음 프로세스를 고를 때 쓰는 정보다.",
+        "준비, 실행, 대기 가운데 현재 상태를 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-13",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "SSD의 특징",
+      "prompt": "SSD(Solid-State Drive)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "반도체 기억장치 칩들을 이용하여 구성된 저장장치이다.",
+        "하드디스크에 비해 저장용량 대비 가격이 비싸다.",
+        "기계적 장치를 사용하여 하드디스크보다 데이터 입출력 속도가 빠르다.",
+        "하드디스크를 대체하려고 개발한 저장장치로서 플래시 메모리로 구성된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SSD(Solid-State Drive)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반도체 기억장치 칩들을 이용하여 구성된 저장장치이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하드디스크에 비해 저장용량 대비 가격이 비싸다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기계적 장치를 사용하여 하드디스크보다 데이터 입출력 속도가 "
+              },
+              {
+                "type": "text",
+                "text": "빠르다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하드디스크를 대체하려고 개발한 저장장치로서 플래시 메모리로 "
+              },
+              {
+                "type": "text",
+                "text": "구성된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SSD(Solid-State Drive)에 대한 설명으로 옳지 않은 것은?\n①반도체 기억장치 칩들을 이용하여 구성된 저장장치이다.\n②하드디스크에 비해 저장용량 대비 가격이 비싸다.\n③기계적 장치를 사용하여 하드디스크보다 데이터 입출력 속도가 빠르다.\n④하드디스크를 대체하려고 개발한 저장장치로서 플래시 메모리로 구성된다.",
+      "answer": 2,
+      "explanation": "SSD는 회전하는 원판이나 움직이는 헤드 없이 플래시 메모리에 전기적으로 읽고 쓴다. 그래서 하드디스크보다 빠르고 소음도 적다.",
+      "choiceNotes": [
+        "여러 개의 플래시 메모리 칩으로 자료를 저장한다.",
+        "같은 용량을 놓고 보면 하드디스크보다 값이 비싸다.",
+        "기계적 장치가 없다는 가장 큰 특징과 반대로 적었다.",
+        "플래시 메모리를 써서 디스크의 자리를 대신한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-14",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "수식의 표기 변환",
+      "prompt": "다음 후위 표기 식을 전위 표기 식으로 변환하였을 때 옳은 것은?\n3 1 4 1 － * ＋",
+      "options": [
+        "3 ＋ 1 * 4 － 1",
+        "4 － 1 * 1 ＋ 3",
+        "＋ 3 * 1 － 4 1",
+        "＋ 3 － 4 1 * 1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 후위 표기 식을 전위 표기 식으로 변환하였을 때 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "3 1 4 1 － * ＋"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3 ＋ 1 * 4 － 1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4 － 1 * 1 ＋ 3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "＋ 3 * 1 － 4 1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "＋ 3 － 4 1 * 1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 후위 표기 식을 전위 표기 식으로 변환하였을 때 옳은 것은?\n3 1 4 1 － * ＋\n①3 ＋ 1 * 4 － 1\n②4 － 1 * 1 ＋ 3\n③＋ 3 * 1 － 4 1\n④＋ 3 － 4 1 * 1",
+      "answer": 2,
+      "explanation": "후위식의 4 1 −는 4 − 1이고, 여기에 앞의 1을 곱한 뒤 3을 더한다. 중위식 3 + 1 * (4 − 1)을 전위식으로 쓰면 + 3 * 1 − 4 1이다.",
+      "choiceNotes": [
+        "연산자가 피연산자 사이에 있어 전위 표기가 아니다.",
+        "중위 표기이고 연산의 순서도 원래 식과 다르다.",
+        "연산자를 앞에 두고 덧셈, 곱셈, 뺄셈을 바르게 묶었다.",
+        "3 − 4 1을 먼저 묶게 되어 원래 식과 구조가 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-15",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "세마포어",
+      "prompt": "운영체제의 세마포어(Semaphore)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "프로세스 간 상호배제(Mutual Exclusion)의 원리를 보장하는 데 사용된다.",
+        "여러 개의 프로세스가 동시에 그 값을 수정하지 못한다.",
+        "세마포어에 대한 연산은 수행 중에 인터럽트 될 수 있다.",
+        "세마포어는 플래그 변수와 그 변수를 검사하거나 증감시키는 연산들로 정의된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "운영체제의 세마포어("
+            },
+            {
+              "type": "text",
+              "text": "Semaphore)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "프로세스 간 상호배제("
+              },
+              {
+                "type": "text",
+                "text": "Mutual Exclusion)"
+              },
+              {
+                "type": "text",
+                "text": "의 원리를 보장하는 데 "
+              },
+              {
+                "type": "text",
+                "text": "사용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "여러 개의 프로세스가 동시에 그 값을 수정하지 못한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "세마포어에 대한 연산은 수행 중에 인터럽트 될 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "세마포어는 플래그 변수와 그 변수를 검사하거나 증감시키는 "
+              },
+              {
+                "type": "text",
+                "text": "연산들로 정의된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "운영체제의 세마포어(Semaphore)에 대한 설명으로 옳지 않은 것은?\n①프로세스 간 상호배제(Mutual Exclusion)의 원리를 보장하는 데 사용된다.\n②여러 개의 프로세스가 동시에 그 값을 수정하지 못한다.\n③세마포어에 대한 연산은 수행 중에 인터럽트 될 수 있다.\n④세마포어는 플래그 변수와 그 변수를 검사하거나 증감시키는 연산들로 정의된다.",
+      "answer": 2,
+      "explanation": "세마포어의 P와 V 연산은 나누어지지 않는 원자적 연산이어야 한다. 중간에 끊기면 두 프로세스가 같은 값을 보고 함께 들어갈 수 있다.",
+      "choiceNotes": [
+        "임계구역에 한 프로세스만 들어가게 할 수 있다.",
+        "값을 바꾸는 연산은 한 번에 한 프로세스만 수행한다.",
+        "원자성이 필요하므로 수행 중에 인터럽트되어서는 안 된다.",
+        "정수 변수와 이를 다루는 P, V 연산으로 이루어진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-16",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "소프트웨어 품질 표준",
+      "prompt": "소프트웨어에 대한 ISO/IEC 품질 표준 중에서 프로세스 품질 표준으로 옳은 것은?",
+      "options": [
+        "ISO/IEC 12119",
+        "ISO/IEC 12207",
+        "ISO/IEC 14598",
+        "ISO/IEC 25010"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "소프트웨어에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "ISO/IEC "
+            },
+            {
+              "type": "text",
+              "text": "품질 표준 중에서 프로세스 품질 "
+            },
+            {
+              "type": "text",
+              "text": "표준으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ISO/IEC 12119"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ISO/IEC 12207"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ISO/IEC 14598"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ISO/IEC 25010"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "소프트웨어에 대한 ISO/IEC 품질 표준 중에서 프로세스 품질 표준으로 옳은 것은?\n①ISO/IEC 12119\n②ISO/IEC 12207\n③ISO/IEC 14598\n④ISO/IEC 25010",
+      "answer": 1,
+      "explanation": "ISO/IEC 12207은 소프트웨어의 획득부터 폐기까지 생명주기 프로세스를 정한 표준이다. 다른 셋은 제품의 품질이나 평가에 관한 표준이다.",
+      "choiceNotes": [
+        "패키지 소프트웨어의 품질 요구사항과 시험을 정했다.",
+        "소프트웨어 생명주기의 프로세스를 다룬다.",
+        "소프트웨어 제품을 평가하는 절차를 정했다.",
+        "제품 품질의 특성과 사용 품질의 모델을 정했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-17",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "블록체인",
+      "prompt": "블록체인(Block Chain)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "블록에는 트랜잭션(Transaction)이 저장되어 있다.",
+        "스마트 컨트랙트(Smart Contract)는 실세계의 계약이 블록체인에서 이루어질 수 있도록 하는 기술이다.",
+        "중앙 서버를 통해 전파된 블록은 네트워크에 참가한 개별 노드에서 유효성을 검증받은 후, 중앙 서버로 다시 전송된다.",
+        "블록체인은 공개범위에 따라 Public 블록체인과 Private 블록체인으로 나눌 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "블록체인("
+            },
+            {
+              "type": "text",
+              "text": "Block Chain)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "블록에는 트랜잭션("
+              },
+              {
+                "type": "text",
+                "text": "Transaction)"
+              },
+              {
+                "type": "text",
+                "text": "이 저장되어 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스마트 컨트랙트("
+              },
+              {
+                "type": "text",
+                "text": "Smart Contract)"
+              },
+              {
+                "type": "text",
+                "text": "는 실세계의 계약이 "
+              },
+              {
+                "type": "text",
+                "text": "블록체인에서 이루어질 수 있도록 하는 기술이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "중앙 서버를 통해 전파된 블록은 네트워크에 참가한 개별 "
+              },
+              {
+                "type": "text",
+                "text": "노드에서 유효성을 검증받은 후, 중앙 서버로 다시 전송된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "블록체인은 공개범위에 따라 "
+              },
+              {
+                "type": "text",
+                "text": "Public "
+              },
+              {
+                "type": "text",
+                "text": "블록체인과 "
+              },
+              {
+                "type": "text",
+                "text": "Private "
+              },
+              {
+                "type": "text",
+                "text": "블록체인으로 나눌 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "블록체인(Block Chain)에 대한 설명으로 옳지 않은 것은?\n①블록에는 트랜잭션(Transaction)이 저장되어 있다.\n②스마트 컨트랙트(Smart Contract)는 실세계의 계약이 블록체인에서 이루어질 수 있도록 하는 기술이다.\n③중앙 서버를 통해 전파된 블록은 네트워크에 참가한 개별 노드에서 유효성을 검증받은 후, 중앙 서버로 다시 전송된다.\n④블록체인은 공개범위에 따라 Public 블록체인과 Private 블록체인으로 나눌 수 있다.",
+      "answer": 2,
+      "explanation": "블록체인은 중앙 서버 없이 참여한 노드들이 블록을 서로 전파하고 검증한다. 검증된 블록은 각 노드가 가진 체인에 연결된다.",
+      "choiceNotes": [
+        "거래 기록을 모아 블록에 담고 해시로 이어 간다.",
+        "정한 조건이 맞으면 계약의 내용이 자동으로 실행된다.",
+        "중앙 서버가 블록을 전파하고 되돌려 받는 구조로 설명했다.",
+        "누구나 참여하는지 허락이 필요한지에 따라 나눈다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-18",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "관계대수의 셀렉트",
+      "prompt": "아래의 고객 릴레이션에서 등급이 gold이고 나이가 25 이상인 고객들을 검색하기 위해 기술한 관계대수 표현으로 옳은 것은?\n<고객 릴레이션>\n고객\n고객아이디 이름 나이 등급 직업\nhohoho 이순신 29 gold 교사\ngrace 홍길동 24 gold 학생\nmango 삼돌이 27 silver 학생\njuce 갑순이 31 gold 공무원\norange 강감찬 23 silver 군인\n<검색결과>\n고객아이디 이름 나이 등급 직업\nhohoho 이순신 29 gold 교사\njuce 갑순이 31 gold 공무원",
+      "options": [
+        "σ고객(등급 ＝ ‘gold’∧나이≥25)",
+        "σ등급=‘gold’∧나이≥25(고객)",
+        "π고객(등급 ＝ ‘gold’∧나이≥25)",
+        "π등급=‘gold’∧나이≥25(고객)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "아래의 고객 릴레이션에서 등급이 "
+            },
+            {
+              "type": "text",
+              "text": "gold"
+            },
+            {
+              "type": "text",
+              "text": "이고 나이가 25 이상인 "
+            },
+            {
+              "type": "text",
+              "text": "고객들을 검색하기 위해 기술한 관계대수 표현으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "<고객 릴레이션>"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "고객"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "고객 릴레이션",
+              "rows": [
+                [
+                  "고객아이디",
+                  "이름",
+                  "나이",
+                  "등급",
+                  "직업"
+                ],
+                [
+                  "hohoho",
+                  "이순신",
+                  "29",
+                  "gold",
+                  "교사"
+                ],
+                [
+                  "grace",
+                  "홍길동",
+                  "24",
+                  "gold",
+                  "학생"
+                ],
+                [
+                  "mango",
+                  "삼돌이",
+                  "27",
+                  "silver",
+                  "학생"
+                ],
+                [
+                  "juce",
+                  "갑순이",
+                  "31",
+                  "gold",
+                  "공무원"
+                ],
+                [
+                  "orange",
+                  "강감찬",
+                  "23",
+                  "silver",
+                  "군인"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "<검색결과>"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "검색결과",
+              "rows": [
+                [
+                  "고객아이디",
+                  "이름",
+                  "나이",
+                  "등급",
+                  "직업"
+                ],
+                [
+                  "hohoho",
+                  "이순신",
+                  "29",
+                  "gold",
+                  "교사"
+                ],
+                [
+                  "juce",
+                  "갑순이",
+                  "31",
+                  "gold",
+                  "공무원"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "σ",
+                "sourceScript": "sigma"
+              },
+              {
+                "type": "text",
+                "text": "고객",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(등급"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "gold"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "∧",
+                "sourceScript": "LAND"
+              },
+              {
+                "type": "text",
+                "text": "나이"
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sourceScript": "GEQ"
+              },
+              {
+                "type": "text",
+                "text": "25) "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "σ",
+                "sourceScript": "sigma"
+              },
+              {
+                "type": "text",
+                "text": "등급",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "=",
+                "sub": true,
+                "sourceScript": "`_=`"
+              },
+              {
+                "type": "text",
+                "text": "‘",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "gold",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "’",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "∧",
+                "sub": true,
+                "sourceScript": "`_{LAND}"
+              },
+              {
+                "type": "text",
+                "text": "나이",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sub": true,
+                "sourceScript": "`_GEQ"
+              },
+              {
+                "type": "text",
+                "text": "25",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(고객)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "π",
+                "sourceScript": "pi"
+              },
+              {
+                "type": "text",
+                "text": "고객",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(등급"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "gold"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "∧",
+                "sourceScript": "LAND"
+              },
+              {
+                "type": "text",
+                "text": "나이"
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sourceScript": "GEQ"
+              },
+              {
+                "type": "text",
+                "text": "25)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "π",
+                "sourceScript": "pi"
+              },
+              {
+                "type": "text",
+                "text": "등급",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "=",
+                "sub": true,
+                "sourceScript": "`_=`"
+              },
+              {
+                "type": "text",
+                "text": "‘",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "gold",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "’",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "∧",
+                "sub": true,
+                "sourceScript": "`_{LAND}"
+              },
+              {
+                "type": "text",
+                "text": "나이",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "≥",
+                "sub": true,
+                "sourceScript": "`_GEQ"
+              },
+              {
+                "type": "text",
+                "text": "25",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(고객)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "아래의 고객 릴레이션에서 등급이 gold이고 나이가 25 이상인 고객들을 검색하기 위해 기술한 관계대수 표현으로 옳은 것은?\n<고객 릴레이션>\n고객\n고객아이디 이름 나이 등급 직업\nhohoho 이순신 29 gold 교사\ngrace 홍길동 24 gold 학생\nmango 삼돌이 27 silver 학생\njuce 갑순이 31 gold 공무원\norange 강감찬 23 silver 군인\n<검색결과>\n고객아이디 이름 나이 등급 직업\nhohoho 이순신 29 gold 교사\njuce 갑순이 31 gold 공무원\n①σ고객(등급 ＝ ‘gold’∧나이≥25)\n②σ등급=‘gold’∧나이≥25(고객)\n③π고객(등급 ＝ ‘gold’∧나이≥25)\n④π등급=‘gold’∧나이≥25(고객)",
+      "answer": 1,
+      "explanation": "조건에 맞는 행을 고르는 연산은 σ이며 조건을 아래첨자로, 릴레이션을 괄호 안에 쓴다. 두 조건을 모두 만족해야 하므로 ∧로 묶는다.",
+      "choiceNotes": [
+        "조건과 릴레이션 이름의 자리가 뒤바뀌었다.",
+        "등급과 나이의 조건으로 고객 릴레이션의 행을 고른다.",
+        "π는 열을 고르는 연산이고 자리도 뒤바뀌었다.",
+        "프로젝트 연산에는 조건이 아니라 열 이름을 적는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-19",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "어드레싱 모드",
+      "prompt": "(가)에 들어갈 어드레싱 모드로 옳은 것은?\n(가) 는 명령어가 피연산자의 주소를 가지고 있는 레지스터를 지정한다. 즉, 선택된 레지스터는 피연산자 그 자체가 아니라 피연산자의 주소이다. 일반적으로 이 모드를 사용할 때에 프로그래머는 이전의 명령어에서 레지스터가 피연산자의 주소를 가졌는지를 확인해 보아야 한다.",
+      "options": [
+        "레지스터 간접 모드(Register Indirect mode)",
+        "레지스터 모드(Register mode)",
+        "간접 주소 모드(Indirect Addressing mode)",
+        "인덱스 어드레싱 모드(Indexed Addressing mode)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "(가)에 들어갈 어드레싱 모드로 옳은 것은? "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "는 명령어가 피연산자의 주소를 가지고 있는 "
+            },
+            {
+              "type": "text",
+              "text": "레지스터를 지정한다. 즉, 선택된 레지스터는 피연산자 "
+            },
+            {
+              "type": "text",
+              "text": "그 자체가 아니라 피연산자의 주소이다. 일반적으로 이 "
+            },
+            {
+              "type": "text",
+              "text": "모드를 사용할 때에 프로그래머는 이전의 명령어에서 "
+            },
+            {
+              "type": "text",
+              "text": "레지스터가 피연산자의 주소를 가졌는지를 확인해 보아야 한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "레지스터 간접 모드("
+              },
+              {
+                "type": "text",
+                "text": "Register Indirect mode)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "레지스터 모드("
+              },
+              {
+                "type": "text",
+                "text": "Register mode)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "간접 주소 모드("
+              },
+              {
+                "type": "text",
+                "text": "Indirect Addressing mode)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인덱스 어드레싱 모드("
+              },
+              {
+                "type": "text",
+                "text": "Indexed Addressing mode)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(가)에 들어갈 어드레싱 모드로 옳은 것은?\n(가) 는 명령어가 피연산자의 주소를 가지고 있는 레지스터를 지정한다. 즉, 선택된 레지스터는 피연산자 그 자체가 아니라 피연산자의 주소이다. 일반적으로 이 모드를 사용할 때에 프로그래머는 이전의 명령어에서 레지스터가 피연산자의 주소를 가졌는지를 확인해 보아야 한다.\n①레지스터 간접 모드(Register Indirect mode)\n②레지스터 모드(Register mode)\n③간접 주소 모드(Indirect Addressing mode)\n④인덱스 어드레싱 모드(Indexed Addressing mode)",
+      "answer": 0,
+      "explanation": "명령어가 가리킨 레지스터에 피연산자가 아니라 그 주소가 들어 있으면 레지스터 간접 모드다. 레지스터를 읽은 뒤 메모리에 한 번 더 접근한다.",
+      "choiceNotes": [
+        "레지스터 안의 주소로 피연산자를 찾는다는 설명과 같다.",
+        "레지스터 안에 피연산자 자체가 들어 있는 방식이다.",
+        "명령어가 가리킨 메모리 안에 유효 주소가 들어 있다.",
+        "인덱스 레지스터의 값과 명령어의 주소를 더한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-computer-20",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "SSTF 디스크 스케줄링",
+      "prompt": "디스크 큐에 다음과 같이 I/O 요청이 들어와 있다. 최소탐색시간우선(SSTF) 스케줄링 적용 시 발생하는 총 헤드 이동 거리는? (단, 추가 I/O 요청은 없다고 가정한다. 디스크 헤드는 0부터 150까지 이동 가능하며, 현재 위치는 50이다)\n큐: 80, 20, 100, 30, 70, 130, 40",
+      "options": [
+        "100",
+        "140",
+        "180",
+        "430"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "디스크 큐에 다음과 같이 "
+            },
+            {
+              "type": "text",
+              "text": "I/O "
+            },
+            {
+              "type": "text",
+              "text": "요청이 들어와 있다. 최소탐색시간"
+            },
+            {
+              "type": "text",
+              "text": "우선("
+            },
+            {
+              "type": "text",
+              "text": "SSTF) "
+            },
+            {
+              "type": "text",
+              "text": "스케줄링 적용 시 발생하는 총 헤드 이동 거리는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 추가 "
+            },
+            {
+              "type": "text",
+              "text": "I/O "
+            },
+            {
+              "type": "text",
+              "text": "요청은 없다고 가정한다. 디스크 헤드는 0부터 "
+            },
+            {
+              "type": "text",
+              "text": "150까지 이동 가능하며, 현재 위치는 50이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "큐: 80, 20, 100, 30, 70, 130, 40"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "140"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "180"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "430"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "디스크 큐에 다음과 같이 I/O 요청이 들어와 있다. 최소탐색시간우선(SSTF) 스케줄링 적용 시 발생하는 총 헤드 이동 거리는? (단, 추가 I/O 요청은 없다고 가정한다. 디스크 헤드는 0부터 150까지 이동 가능하며, 현재 위치는 50이다)\n큐: 80, 20, 100, 30, 70, 130, 40\n①100\n②140\n③180\n④430",
+      "answer": 1,
+      "explanation": "현재 위치에서 가장 가까운 곳부터 50 → 40 → 30 → 20 → 70 → 80 → 100 → 130으로 간다. 이동 거리는 30 + 110 = 140이다.",
+      "choiceNotes": [
+        "20에서 130까지 되돌아가는 거리 110만으로도 100을 넘는다.",
+        "50에서 20까지 30, 20에서 130까지 110을 더한 값이다.",
+        "실제 구간 10 + 10 + 10 + 50 + 10 + 20 + 30의 합과 맞지 않는다.",
+        "요청 순서대로 움직인 30 + 60 + 80 + 70 + 40 + 60 + 90 = 430이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa.hwp",
+        "sha256": "b31acc73ac9188bb03b0896d1b81b5e6b7a858cd0d5cd745ca6c04602c438dfa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}
