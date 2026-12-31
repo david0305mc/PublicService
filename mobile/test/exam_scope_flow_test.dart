@@ -206,6 +206,86 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('shelf searches, switches covers and edits without losing work', (
+    tester,
+  ) async {
+    final c = await twoExams();
+    await open(tester, c, scale: 1, height: 1400);
+    await tab(tester, 2);
+    expect(find.text('풀이 중 2'), findsOneWidget);
+    final paper = c.savedPapers.last;
+    final checkpoint = c.paperCheckpoint(paper)!;
+    final added = c.addedAt(paper);
+    await tap(tester, find.byTooltip('책장 검색'));
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await tester.pumpAndSettle();
+    expect(find.text('조건에 맞는 시험지가 없어요'), findsOneWidget);
+    await tap(tester, find.text('필터 초기화'));
+    await tap(tester, find.byTooltip('책장 표지 보기'));
+    expect(find.byType(SliverGrid), findsOneWidget);
+    await tap(tester, find.byTooltip('책장 목록 보기'));
+    await tap(tester, find.byTooltip('시험지 메뉴').last);
+    await tap(tester, find.text('상단 고정'));
+    expect(c.paperPinned(paper), isTrue);
+    expect(c.addedAt(paper), added);
+    await tap(tester, find.text('편집'));
+    await tap(tester, find.text('전체 선택'));
+    await tap(tester, find.text('선택 제외'));
+    await tap(tester, find.widgetWithText(TextButton, '취소').last);
+    expect(c.savedPapers, hasLength(2));
+    await tap(tester, find.text('선택 제외'));
+    await tap(tester, find.text('제외하기'));
+    expect(c.savedPapers, isEmpty);
+    expect(c.paperCheckpoint(paper), checkpoint);
+    expect(c.paperMistakes(paper), [paper.first]);
+    expect(c.attempts, hasLength(2));
+    expect(find.text('기출문제 찾아보기'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('shelf quick start, pin persistence and saved order', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final c = await StudyController.load(storage, bank);
+    final p = paper('mechanics', 'local');
+    await c.savePaper(p, true);
+    final added = c.addedAt(p);
+    await c.pinPaper(p, true);
+    await open(tester, c, scale: 1);
+    await tab(tester, 2);
+    await tap(tester, find.text('학습 시작'));
+    expect(c.session!['paperId'], p.id);
+    final loaded = await StudyController.load(storage, bank);
+    expect(loaded.paperPinned(p), isTrue);
+    expect(loaded.addedAt(p), added);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('shelf hides completed papers and retries only wrong answers', (
+    tester,
+  ) async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    final p = paper('mechanics', 'local');
+    await c.openPaper(p);
+    for (final q in p.questions) {
+      final answer = q == p.first
+          ? [0, 1, 2, 3].firstWhere((v) => !q.key.contains(v))
+          : q.key.first;
+      await c.answer(q, answer, 'sure');
+      await c.next();
+    }
+    await open(tester, c, scale: 1);
+    await tab(tester, 2);
+    expect(find.text('완료 1'), findsOneWidget);
+    await tap(tester, find.byTooltip('완료 숨기기'));
+    expect(find.text(p.title), findsNothing);
+    await tap(tester, find.byTooltip('완료 표시'));
+    await tap(tester, find.text('오답 풀기'));
+    expect(c.sessionQuestions, [p.first]);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('shelf and review count the other exam and open it', (
     tester,
   ) async {
@@ -216,13 +296,14 @@ void main() {
     final realtor = bank.papers.firstWhere((p) => p.source == 'realtor-stage1');
     await open(tester, c, height: 2000);
     await tab(tester, 2);
-    expect(find.text('전체 1'), findsOneWidget);
+    expect(find.text('전체 2'), findsOneWidget);
     expect(find.text(civil.title), findsOneWidget);
-    expect(find.text(realtor.title), findsNothing);
-    await tap(tester, find.text('다른 시험 1권 보기'));
     expect(find.text(realtor.title), findsOneWidget);
-    await tap(tester, find.text('다른 시험 접기'));
+    await tap(tester, find.widgetWithText(ChoiceChip, '내 시험'));
+    expect(find.text('전체 1'), findsOneWidget);
     expect(find.text(realtor.title), findsNothing);
+    await tap(tester, find.widgetWithText(ChoiceChip, '모든 시험'));
+    expect(find.text(realtor.title), findsOneWidget);
 
     await tab(tester, 3);
     for (final label in ['오답', '오늘 복습', '즐겨찾기']) {

@@ -5,7 +5,7 @@ enum _Layout { compact, large, list }
 enum _Facet { category, exam, source, track, subject, year }
 
 extension _CatalogViews on _HomeState {
-  Widget catalogTitle() => AnimatedSwitcher(
+  Widget catalogTitle({required bool isShelf}) => AnimatedSwitcher(
     duration: const Duration(milliseconds: 180),
     transitionBuilder: (child, animation) => SizeTransition(
       axis: Axis.horizontal,
@@ -17,21 +17,23 @@ extension _CatalogViews on _HomeState {
       alignment: Alignment.centerRight,
       children: [...previous, ?current],
     ),
-    child: searching
+    child: (isShelf ? shelf.searching : searching)
         ? TextField(
-            controller: librarySearch,
+            controller: isShelf ? shelf.search : librarySearch,
             autofocus: true,
             decoration: const InputDecoration(
               hintText: '시험명, 과목, 연도',
               border: InputBorder.none,
             ),
-            onChanged: (_) => updateView(() {}),
+            onChanged: (_) => updateView(() {
+              if (isShelf) shelf.top();
+            }),
           )
-        : const Align(
+        : Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              '기출문제',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              isShelf ? '내 책장' : '기출문제',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
           ),
   );
@@ -340,6 +342,16 @@ extension _CatalogViews on _HomeState {
         onTap: open,
       );
     }
+    return compactCover(p, open, bookmark, progress, p.cardLabel);
+  }
+
+  Widget compactCover(
+    StudyPaper p,
+    VoidCallback open,
+    Widget bookmark,
+    String progress,
+    String caption,
+  ) {
     Widget line(String text, double size, {bool bold = false}) => FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(
@@ -406,7 +418,7 @@ extension _CatalogViews on _HomeState {
           ),
           const SizedBox(height: 4),
           Text(
-            p.cardLabel,
+            caption,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontSize: 11, color: Colors.black54),

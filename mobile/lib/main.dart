@@ -27,6 +27,7 @@ import 'app_update.dart';
 part 'exam_picker.dart';
 part 'home_views.dart';
 part 'catalog_views.dart';
+part 'shelf_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
 part 'question_text.dart';
@@ -322,9 +323,8 @@ class _HomeState extends State<Home> {
   // The library and the question finder share one scope.
   ExamScope scope = ExamScope.mine;
   bool reviewOthers = false;
-  bool shelfOthers = false;
+  final shelf = _ShelfOptions();
   late String examKey;
-  String shelfFilter = 'all';
   int reviewBatch = 10;
   void updateView(VoidCallback action) => setState(action);
   @override
@@ -346,7 +346,7 @@ class _HomeState extends State<Home> {
     examKey = currentExamKey;
     scope = ExamScope.mine;
     reviewOthers = false;
-    shelfOthers = false;
+    shelf.reset();
     clearFilters();
     searching = false;
     librarySearch.clear();
@@ -362,6 +362,8 @@ class _HomeState extends State<Home> {
   @override
   void dispose() {
     c.removeListener(followExam);
+    shelf.search.dispose();
+    shelf.scroll.dispose();
     catalogScroll.dispose();
     librarySearch.dispose();
     textSearch.dispose();
@@ -476,7 +478,9 @@ class _HomeState extends State<Home> {
     final reviewToday = due.where(c.matchesMyExam).toList();
     final saved = c.savedPapers;
     final unfinished = saved
-        .where((p) => c.matchesMyExam(p.first) && c.paperCheckpoint(p) != null)
+        .where(
+          (p) => c.paperCheckpoint(p) != null && c.paperStatus(p) == '풀이 중',
+        )
         .length;
     Widget countedIcon(IconData icon, int count) =>
         count == 0 ? Icon(icon) : Badge.count(count: count, child: Icon(icon));
@@ -488,8 +492,10 @@ class _HomeState extends State<Home> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 12,
-        title: tab == 1
-            ? catalogTitle()
+        title: tab == 2 && shelf.editing
+            ? Text('${shelf.selected.length}권 선택')
+            : tab == 1 || tab == 2
+            ? catalogTitle(isShelf: tab == 2)
             : FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -500,7 +506,9 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
-        actions: tab == 1
+        actions: tab == 2
+            ? shelfActions(saved)
+            : tab == 1
             ? [if (!searching) catalogShortcuts(), catalogSearchButton()]
             : [
                 Tooltip(
@@ -576,7 +584,10 @@ class _HomeState extends State<Home> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
-        onDestinationSelected: (value) => setState(() => tab = value),
+        onDestinationSelected: (value) => setState(() {
+          if (tab == 2 && value != 2) shelf.endEdit();
+          tab = value;
+        }),
         destinations: [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

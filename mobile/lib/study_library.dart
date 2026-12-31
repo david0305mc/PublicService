@@ -80,6 +80,7 @@ class StudyPaper {
       ? '${questions.length}문항 일부 수록 · 나머지 검토 중'
       : '${questions.length}문항 수록';
   String get title => '$year년 $examName $subjectName';
+
   /// The library card shows only the cover, so this, the subject, year and
   /// [cardLabel] together must tell every paper apart.
   String get coverTitle => source == 'hann'
@@ -257,6 +258,13 @@ extension LibraryStudy on StudyController {
 
   int paperTotal(StudyPaper paper) =>
       paper.questions.where((q) => q.key.isNotEmpty).length;
+  List<Question> paperMistakes(StudyPaper paper) {
+    final grades = _paperGrades(paper);
+    return paper.questions
+        .where((q) => q.key.isNotEmpty && grades[q.id]?['correct'] == false)
+        .toList();
+  }
+
   int paperWrong(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
@@ -380,12 +388,47 @@ extension LibraryStudy on StudyController {
     });
   }
 
-  Future<void> savePaper(StudyPaper paper, bool saved) => change((s) {
-    s['mobileLibrary'][paper.id] = {
-      'saved': saved,
-      'updatedAt': DateTime.now().millisecondsSinceEpoch,
-    };
+  bool paperPinned(StudyPaper paper) =>
+      state['mobileLibrary'][paper.id]?['pinned'] == true;
+  int addedAt(StudyPaper paper) {
+    final entry = state['mobileLibrary'][paper.id];
+    return entry?['addedAt'] is int
+        ? entry['addedAt'] as int
+        : entry?['updatedAt'] as int? ?? 0;
+  }
+
+  // Pinning is a device preference. It must not change the sync timestamp.
+  Future<void> pinPaper(StudyPaper paper, bool pinned) => change((s) {
+    final entry = s['mobileLibrary'][paper.id];
+    if (entry?['saved'] == true) entry['pinned'] = pinned;
   });
+
+  Future<void> removePapers(Iterable<StudyPaper> papers) => change((s) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final paper in papers) {
+      s['mobileLibrary'][paper.id] = {'saved': false, 'updatedAt': now};
+    }
+  });
+
+  Future<void> savePaper(StudyPaper paper, bool saved) => saved
+      ? change((s) {
+          _rememberPaper(s, paper);
+        })
+      : removePapers([paper]);
+
+  void _rememberPaper(Map<String, dynamic> s, StudyPaper paper) {
+    final old = s['mobileLibrary'][paper.id];
+    final now = DateTime.now().millisecondsSinceEpoch;
+    s['mobileLibrary'][paper.id] = {
+      'saved': true,
+      'updatedAt': now,
+      'addedAt': old?['saved'] == true
+          ? old['addedAt'] ?? old['updatedAt']
+          : now,
+      if (old?['saved'] == true && old['pinned'] == true) 'pinned': true,
+    };
+  }
+
   Future<void> openPaper(StudyPaper paper, {bool restart = false}) => change((
     s,
   ) {
@@ -404,10 +447,7 @@ extension LibraryStudy on StudyController {
           };
     current['updatedAt'] = DateTime.now().millisecondsSinceEpoch;
     s['mobileSession'] = current;
-    s['mobileLibrary'][paper.id] = {
-      'saved': true,
-      'updatedAt': DateTime.now().millisecondsSinceEpoch,
-    };
+    _rememberPaper(s, paper);
     archivePaperSession(s);
   }, needs: paper.questions);
   Future<void> markBackupCreated({DateTime? now}) async {

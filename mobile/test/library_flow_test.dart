@@ -173,7 +173,12 @@ void main() {
       await capture(tester, boundary, 'bookshelf');
       await tester.tap(title);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('학습 시작'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text('학습 시작'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(c.session!['paperId'], paper.id);
       await c.answer(
