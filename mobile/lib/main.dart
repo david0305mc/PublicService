@@ -26,6 +26,7 @@ import 'privacy_links.dart';
 import 'app_update.dart';
 part 'exam_picker.dart';
 part 'home_views.dart';
+part 'catalog_views.dart';
 part 'mock_views.dart';
 part 'practice_views.dart';
 part 'question_text.dart';
@@ -308,7 +309,10 @@ class _HomeState extends State<Home> {
   String? subject;
   int? year;
   String? exam;
-  String query = '';
+  final catalogScroll = ScrollController();
+  final catalogFilters = <_Facet, String>{};
+  bool searching = false;
+  _Layout catalogLayout = _Layout.compact;
   String questionQuery = '';
   final librarySearch = TextEditingController();
   late final textSearch = _TextSearch(c.bank);
@@ -344,11 +348,12 @@ class _HomeState extends State<Home> {
     reviewOthers = false;
     shelfOthers = false;
     clearFilters();
-    query = '';
+    searching = false;
     librarySearch.clear();
   }
 
   void clearFilters() {
+    catalogFilters.clear();
     subject = null;
     year = null;
     exam = null;
@@ -357,6 +362,7 @@ class _HomeState extends State<Home> {
   @override
   void dispose() {
     c.removeListener(followExam);
+    catalogScroll.dispose();
     librarySearch.dispose();
     textSearch.dispose();
     super.dispose();
@@ -466,56 +472,63 @@ class _HomeState extends State<Home> {
     listenable: c,
     builder: (context, _) => Scaffold(
       appBar: AppBar(
-        title: Text(
-          ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 4),
-            child:
-                MediaQuery.sizeOf(context).width < 480 ||
-                    MediaQuery.textScalerOf(context).scale(1) > 1.2
-                ? SizedBox(
-                    width: 86,
-                    child: Text(
-                      storageLabel(context, c),
-                      style: const TextStyle(fontSize: 11, color: pine),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  )
-                : Chip(
-                    avatar: const Icon(
-                      Icons.offline_bolt_outlined,
-                      size: 17,
-                      color: pine,
-                    ),
-                    label: Text(
-                      storageLabel(context, c),
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: TextButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      SupportPage(purchase: SupportScope.of(context)),
+        title: tab == 1
+            ? catalogTitle()
+            : Text(
+                ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              icon: const Icon(
-                Icons.favorite_outline,
-                color: Color(0xFFB74C45),
-                size: 18,
-              ),
-              label: const Text('후원'),
-            ),
-          ),
-        ],
+        actions: tab == 1
+            ? [if (!searching) catalogShortcuts(), catalogSearchButton()]
+            : [
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child:
+                      MediaQuery.sizeOf(context).width < 480 ||
+                          MediaQuery.textScalerOf(context).scale(1) > 1.2
+                      ? SizedBox(
+                          width: 86,
+                          child: Text(
+                            storageLabel(context, c),
+                            style: const TextStyle(fontSize: 11, color: pine),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        )
+                      : Chip(
+                          avatar: const Icon(
+                            Icons.offline_bolt_outlined,
+                            size: 17,
+                            color: pine,
+                          ),
+                          label: Text(
+                            storageLabel(context, c),
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            SupportPage(purchase: SupportScope.of(context)),
+                      ),
+                    ),
+                    icon: const Icon(
+                      Icons.favorite_outline,
+                      color: Color(0xFFB74C45),
+                      size: 18,
+                    ),
+                    label: const Text('후원'),
+                  ),
+                ),
+              ],
       ),
       body: SafeArea(
         top: false,

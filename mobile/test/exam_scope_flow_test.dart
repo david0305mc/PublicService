@@ -61,6 +61,62 @@ void main() {
     return c;
   }
 
+  testWidgets('catalog adapts to width and keeps selections while browsing', (
+    tester,
+  ) async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await open(tester, c, scale: 1);
+    await tab(tester, 1);
+    int columns() =>
+        (tester.widget<SliverGrid>(find.byType(SliverGrid).first).gridDelegate
+                as SliverGridDelegateWithFixedCrossAxisCount)
+            .crossAxisCount;
+    for (final (width, count) in [(360, 3), (760, 6), (600, 5), (412, 4)]) {
+      tester.view.physicalSize = Size(width.toDouble(), 900);
+      await tester.pumpAndSettle();
+      expect(columns(), count);
+    }
+    Future<void> pick(String value) =>
+        tap(tester, find.widgetWithText(ChoiceChip, value));
+    await pick('공무원');
+    await pick('9급');
+    await pick('국가직');
+    await pick('일반토목');
+    await pick('응용역학개론');
+    await tap(tester, find.byTooltip('시험지 검색'));
+    await tester.enterText(find.byType(TextField), 'no-match');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('조건에 맞는 수록'), findsOneWidget);
+    await tap(tester, find.byTooltip('검색 닫기'));
+    await tab(tester, 0);
+    await tab(tester, 1);
+    expect(chosen(tester, '일반토목'), isTrue);
+    expect(
+      find.text(
+        total(
+          bank.papers.where(
+            (p) => p.source == 'national' && p.subject == 'mechanics',
+          ),
+        ),
+      ),
+      findsOneWidget,
+    );
+    await tap(tester, find.byTooltip('큰 표지'));
+    expect(columns(), 2);
+    await tap(tester, find.byTooltip('목록'));
+    expect(find.byType(SliverGrid), findsNothing);
+    await pick('자격증');
+    expect(find.widgetWithText(ChoiceChip, '국가직'), findsNothing);
+    await pick('한능검');
+    expect(
+      find.text(total(bank.papers.where((p) => p.source == 'hann'))),
+      findsOneWidget,
+    );
+    await tap(tester, find.byTooltip('필터 초기화'));
+    expect(find.text(total(bank.papers)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('library narrows to my exam and widens on request', (
     tester,
   ) async {
@@ -76,25 +132,22 @@ void main() {
     await tap(tester, find.widgetWithText(ChoiceChip, '모든 시험'));
     expect(find.text(total(bank.papers)), findsOneWidget);
 
+    await tap(tester, find.widgetWithText(ChoiceChip, '2026년'));
+    await tap(tester, find.byTooltip('시험지 검색'));
     await tester.enterText(find.byType(TextField), '응용역학');
     await tester.pumpAndSettle();
-    await tap(tester, find.text('필터'));
-    await tap(tester, find.text('전체 연도'));
-    await tap(tester, find.text('2026년').last);
-    await tap(tester, find.text('필터 적용'));
-    expect(find.text('필터 적용 중'), findsOneWidget);
+    expect(chosen(tester, '2026년'), isTrue);
 
     // Another exam, here from a restored backup, starts from its own papers.
     final other = await StudyController.load(MemoryStorage(), bank);
     await other.configureExam('realtor-stage2', ['realtor-stage2']);
     await c.restore(other.export());
     await tester.pumpAndSettle();
-    // Applying the filter left the list scrolled past the exam choices.
     await tester.drag(find.byType(CustomScrollView), const Offset(0, 2000));
     await tester.pumpAndSettle();
     expect(chosen(tester, '내 시험 · 공인중개사 2차'), isTrue);
     expect(find.widgetWithText(ChoiceChip, '자격증 전체'), findsOneWidget);
-    expect(find.text('필터 적용 중'), findsNothing);
+    expect(find.byTooltip('검색 닫기'), findsNothing);
     expect(find.text('응용역학'), findsNothing);
     expect(find.text(total(c.myPapers)), findsOneWidget);
     expect(find.text('공식 문제지와 함께 보는 기출 해설집'), findsNothing);

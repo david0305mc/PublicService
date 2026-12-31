@@ -538,125 +538,6 @@ extension _HomeLibraryViews on _HomeState {
     );
   }
 
-  List<StudyPaper> get libraryPapersV2 => c.bank.papers
-      .where(
-        (paper) =>
-            c.inExamScope(paper.first, scope) &&
-            (subject == null || paper.subject == subject) &&
-            (year == null || paper.year == year) &&
-            (exam == null || paper.source == exam) &&
-            (query.isEmpty ||
-                '${paper.title} ${paper.booklet}'.toLowerCase().contains(
-                  query.toLowerCase(),
-                )),
-      )
-      .toList();
-
-  Future<void> libraryFiltersV2() async {
-    var nextSubject = subject;
-    var nextYear = year;
-    var nextExam = exam;
-    final pool = c.bank.papers
-        .where((p) => c.inExamScope(p.first, scope))
-        .toList();
-    final subjects = pool.map((p) => p.subject).toSet().toList();
-    final years = pool.map((p) => p.year).toSet().toList()
-      ..sort((a, b) => b.compareTo(a));
-    final sources = pool.map((p) => p.source).toSet().toList();
-    if (!subjects.contains(nextSubject)) nextSubject = null;
-    if (!years.contains(nextYear)) nextYear = null;
-    if (!sources.contains(nextExam)) nextExam = null;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (sheet) => StatefulBuilder(
-        builder: (sheet, change) => SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text(
-                  '시험지 필터',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 20),
-                DropdownButtonFormField<String>(
-                  initialValue: nextSubject ?? '',
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: '과목'),
-                  items: [
-                    const DropdownMenuItem(value: '', child: Text('전체 과목')),
-                    ...subjects.map(
-                      (id) => DropdownMenuItem(
-                        value: id,
-                        child: Text(c.bank.subjectName(id)),
-                      ),
-                    ),
-                  ],
-                  onChanged: (v) =>
-                      change(() => nextSubject = v == '' ? null : v),
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<int>(
-                  initialValue: nextYear ?? 0,
-                  decoration: const InputDecoration(labelText: '출제 연도'),
-                  items: [
-                    const DropdownMenuItem(value: 0, child: Text('전체 연도')),
-                    ...years.map(
-                      (y) => DropdownMenuItem(value: y, child: Text('$y년')),
-                    ),
-                  ],
-                  onChanged: (v) => change(() => nextYear = v == 0 ? null : v),
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: nextExam ?? '',
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: '시행처'),
-                  items: [
-                    const DropdownMenuItem(value: '', child: Text('전체 시행처')),
-                    ...sources.map(
-                      (id) => DropdownMenuItem(
-                        value: id,
-                        child: Text(sourceLabelV2(id)),
-                      ),
-                    ),
-                  ],
-                  onChanged: (v) => change(() => nextExam = v == '' ? null : v),
-                ),
-                const SizedBox(height: 20),
-                FilledButton(
-                  onPressed: () {
-                    updateView(() {
-                      subject = nextSubject;
-                      year = nextYear;
-                      exam = nextExam;
-                    });
-                    Navigator.pop(sheet);
-                  },
-                  child: const Text('필터 적용'),
-                ),
-                TextButton(
-                  onPressed: () {
-                    updateView(() {
-                      subject = null;
-                      year = null;
-                      exam = null;
-                    });
-                    Navigator.pop(sheet);
-                  },
-                  child: const Text('필터 초기화'),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Future<void> openFinder() async {
     // The search field opens empty, so the last query must not linger.
     questionQuery = '';
@@ -701,157 +582,6 @@ extension _HomeLibraryViews on _HomeState {
         ),
     ],
   );
-
-  Widget libraryV2() {
-    final papers = libraryPapersV2;
-    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // Keep room for the cover title, subject, year and save action.
-        final columns = switch (constraints.maxWidth) {
-          >= 650 => 3,
-          < 360 => 1,
-          _ => 2,
-        };
-        final width =
-            (constraints.maxWidth - 40 - 14 * (columns - 1)) / columns;
-        return CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text(
-                      '필요한 기출을 내 책장에 담아보세요.',
-                      style: TextStyle(color: Colors.black54, height: 1.6),
-                    ),
-                    const SizedBox(height: 14),
-                    if (c.hasExam)
-                      scopeChips(updateView)
-                    else if (c.bank.tracks.isNotEmpty)
-                      OutlinedButton.icon(
-                        onPressed: c.busy ? null : chooseExamV2,
-                        icon: const Icon(Icons.flag_outlined),
-                        label: const Text('내 시험을 골라 맞는 자료만 보기'),
-                      ),
-                    if (scope == ExamScope.all ||
-                        c.examTrack?['id'] == 'driving-ko')
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          icon: const Icon(Icons.directions_car_outlined),
-                          label: const Text('운전면허 유형별 추가 연습'),
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (_) => const DrivingPractice(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (scope == ExamScope.all ||
-                        c.examCategory != ExamCategory.certificate)
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          icon: const Icon(Icons.menu_book_outlined),
-                          label: const Text('공식 문제지와 함께 보는 기출 해설집'),
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (_) => const ExamGuides(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: librarySearch,
-                      decoration: const InputDecoration(
-                        hintText: '시험명·과목 검색',
-                        prefixIcon: Icon(Icons.search),
-                      ),
-                      onChanged: (v) => updateView(() => query = v.trim()),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '총 ${papers.length}권 · ${papers.fold<int>(0, (n, p) => n + p.questions.length)}문항',
-                            style: const TextStyle(
-                              color: Colors.black54,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                        TextButton.icon(
-                          onPressed: libraryFiltersV2,
-                          icon: const Icon(Icons.tune, size: 18),
-                          label: Text(
-                            subject != null || year != null || exam != null
-                                ? '필터 적용 중'
-                                : '필터',
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (papers.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 32),
-                        child: Text(
-                          '조건에 맞는 수록 시험지가 없어요. 필터나 시험 범위를 바꿔보세요.',
-                          style: TextStyle(height: 1.8),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverGrid(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final paper = papers[index];
-                  return _PaperTile(
-                    paper: paper,
-                    controller: c,
-                    onOpen: () => paperDetailsV2(paper),
-                    onSave: () => togglePaperV2(paper),
-                  );
-                }, childCount: papers.length),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: columns,
-                  crossAxisSpacing: 14,
-                  mainAxisSpacing: 12,
-                  mainAxisExtent: width / _PaperCover.ratio + 10 + 54 * scale,
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                child: Column(
-                  children: [
-                    const Text(
-                      '실제로 수록된 공식 기출 시험지만 표시합니다.',
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
-                    ),
-                    TextButton(
-                      onPressed: openFinder,
-                      child: const Text('예제·즐겨찾기 문항으로 찾아보기'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
 
   Future<void> togglePaperV2(StudyPaper paper) async {
     final saved = c.paperSaved(paper);
@@ -1137,6 +867,14 @@ String sourceLabelV2(String source) =>
     }[source] ??
     source;
 
+Color coverColor(StudyPaper paper) => paper.source == 'national'
+    ? pine
+    : paper.source == 'local'
+    ? const Color(0xFF90552A)
+    : paper.source == 'hann'
+    ? const Color(0xFF20616D)
+    : const Color(0xFF71609A);
+
 class _PaperCover extends StatelessWidget {
   static const ratio = .8;
   const _PaperCover({
@@ -1151,13 +889,7 @@ class _PaperCover extends StatelessWidget {
   final bool saved;
   @override
   Widget build(BuildContext context) {
-    final color = paper.source == 'national'
-        ? pine
-        : paper.source == 'local'
-        ? const Color(0xFF90552A)
-        : paper.source == 'hann'
-        ? const Color(0xFF20616D)
-        : const Color(0xFF71609A);
+    final color = coverColor(paper);
     return AspectRatio(
       aspectRatio: compact ? .9 : ratio,
       child: Container(

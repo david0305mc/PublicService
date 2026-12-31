@@ -155,6 +155,8 @@ void main() {
       final title = find.byWidgetPredicate(
         (w) => w is Text && w.data == paper.title,
       );
+      await tester.tap(find.byTooltip('시험지 검색'));
+      await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), paper.title);
       await tester.pumpAndSettle();
       // The card says it once, on the cover.

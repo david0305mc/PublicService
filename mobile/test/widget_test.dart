@@ -174,7 +174,7 @@ void main() {
       expect(find.text('스마트 기출'), findsOneWidget);
       await tester.tap(find.text('기출문제'));
       await tester.pumpAndSettle();
-      expect(find.text('필요한 기출을 내 책장에 담아보세요.'), findsOneWidget);
+      expect(find.byTooltip('시험지 검색'), findsOneWidget);
       expect(tester.takeException(), isNull);
       final q = bank.questions.firstWhere(
         (q) => q.id == 'official-2024-national-mechanics-01',
