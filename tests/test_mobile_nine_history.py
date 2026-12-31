@@ -1112,7 +1112,8 @@ class ReviewedNineHistory(unittest.TestCase):
                 self.assertEqual(sorted(figures), [q['number'] for q in rows for _ in q['media']])
                 for q in rows:
                     self.assertTrue(all(o.strip() for o in q['options']) and len(set(q['options'])) == 4)
-                    self.assertNotRegex(q['text'], r'[_^]\{|rm |itrm|[\ue000-\uf8ff]')
+                    # Leftover equation markup. The printed English word "form" is not markup.
+                    self.assertNotRegex(q['text'], r'[_^]\{|(?<!\bfo)rm |itrm|[\ue000-\uf8ff]')
                     self.assertTrue(q['choiceNotes'][q['answer']].strip())
 
     def test_layout_checks(self):
@@ -1206,6 +1207,31 @@ class ReviewedNineHistory(unittest.TestCase):
                 builder['notice_terms']({**terms, 'record': {**terms['record'], k: v}}, r, source)
         with self.assertRaises(ValueError):
             builder['notice_terms'](terms, r, {**source, 'archiveSha256': 'a'*64})
+
+    def test_accepted_answers(self):
+        # A final key with two right choices must be kept whole, never cut to one.
+        review = read('mobile/content/reviews/nine-national-2025-machine.json')
+        scope = builder['build'].__globals__
+        rows = scope['key_rows']
+        first = review['answers'][8]
+        other = first % 4 + 1
+        both = (first, other)
+
+        def patched(exam, year):
+            for name, book, page, values in rows(exam, year):
+                if (name, book, page) == (review['subjectName'], review['booklet'], review['answerPage']):
+                    values = [both if i == 8 else v for i, v in enumerate(values)]
+                yield name, book, page, values
+        scope['key_rows'] = patched
+        try:
+            built, _ = builder['build'](dict(review, accepted={'9': list(both)}))
+            for bad in ({}, {'9': [first]}, {'9': [other, first]}, {'8': list(both)}):
+                with self.subTest(bad), self.assertRaises(ValueError):
+                    builder['build'](dict(review, accepted=bad))
+        finally:
+            scope['key_rows'] = rows
+        self.assertEqual(built[8]['acceptedAnswers'], [first-1, other-1])
+        self.assertEqual([q['number'] for q in built if 'acceptedAnswers' in q], [9])
 
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')

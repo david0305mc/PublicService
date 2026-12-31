@@ -1191,3 +1191,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-landscape.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 9번 표 두 개와 식재 품 계산을 인쇄면과 대조. 건설산업기본법 시행령 별표 4, 표준시방서, 어도·생태통로 지침은 원문 미개봉
 - 앱 mobile-2b020586bb37aaaad747, 기존 14,500문항 원장 유지, 총 14,520문항. 9급 누적 9,621개. Python 141개, Node 5개, Flutter 860개(360 폭 포함), 이미지 4,167개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,939개 번호에 무효 문항 포함. 다음은 2023 국가직 직업상담심리학개론 나책형 1번.
+
+### 2023년 국가직 직업상담심리학개론 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-counseling.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 이론별 단계와 용어를 원문 선지와 대조
+- 앱 mobile-1b83f92c30c80b89ec6f, 기존 14,520문항 원장 유지, 총 14,540문항. 9급 누적 9,641개. Python 142개, Node 5개, Flutter 861개(360 폭 포함), 이미지 4,167개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,919개 번호에 무효 문항 포함. 다음은 2023 국가직 경제학개론 나책형 1번.
