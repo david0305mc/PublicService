@@ -1,0 +1,5312 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-local-communications-01",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "포락선 검파기",
+      "prompt": "주파수가 fm인 정현파 메시지 신호와 fc인 반송파를 이용하여 진폭 변조된 신호 xAM(t)가 이상적인 포락선 검파기(envelope detector)에 인가되어 나온 출력은? (단, fc ≫ fm이다)\nxAM(t) =A[1+cos(2πfmt)]cos(2πfct)",
+      "options": [
+        "A[1+cos(2πfm t)]",
+        "A[1+cos(2πfct)]",
+        "A[1+cos(2π(fc+fm)t)]",
+        "A[1+cos(2π(fc−fm)t)]"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "주파수가 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{m}"
+            },
+            {
+              "type": "text",
+              "text": "m",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "인 정현파 메시지 신호와 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "인 반송파를 이용하여 "
+            },
+            {
+              "type": "text",
+              "text": "진폭 변조된 신호 "
+            },
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x_{AM}(t)"
+            },
+            {
+              "type": "text",
+              "text": "AM",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(t)"
+            },
+            {
+              "type": "text",
+              "text": "가 이상적인 포락선 검파기("
+            },
+            {
+              "type": "text",
+              "text": "envelope "
+            },
+            {
+              "type": "text",
+              "text": "detector)"
+            },
+            {
+              "type": "text",
+              "text": "에 인가되어 나온 출력은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{c} >>f _{m}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " ≫ f"
+            },
+            {
+              "type": "text",
+              "text": "m",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x_{AM}(t)="
+            },
+            {
+              "type": "text",
+              "text": "AM",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(t) ="
+            },
+            {
+              "type": "text",
+              "text": "A[1+cos(2πf",
+              "sourceScript": "A[1+cos(2 pi f _{m`} t)]"
+            },
+            {
+              "type": "text",
+              "text": "m",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "t)]"
+            },
+            {
+              "type": "text",
+              "text": "cos(2πf",
+              "sourceScript": "cos(2 pi f _{c`} t)"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "t)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A[1+cos(2πf",
+                "sourceScript": "A[1+cos(2 pi f _{m} `t)]"
+              },
+              {
+                "type": "text",
+                "text": "m",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " t)]"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A[1+cos(2πf",
+                "sourceScript": "A[1+cos(2 pi f _{c`} t)]"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "t)]"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A[1+cos(2π(f",
+                "sourceScript": "A[1+cos LEFT ( 2 pi (f _{c} +f _{m} )t RIGHT ) ]"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "+f"
+              },
+              {
+                "type": "text",
+                "text": "m",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")t)]"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "A[1+cos(2π(f",
+                "sourceScript": "A[1+cos LEFT ( 2 pi (f _{c} -f _{m} )t RIGHT ) ]"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "−f"
+              },
+              {
+                "type": "text",
+                "text": "m",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")t)]"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주파수가 fm인 정현파 메시지 신호와 fc인 반송파를 이용하여 진폭 변조된 신호 xAM(t)가 이상적인 포락선 검파기(envelope detector)에 인가되어 나온 출력은? (단, fc ≫ fm이다)\nxAM(t) =A[1+cos(2πfmt)]cos(2πfct)\n①A[1+cos(2πfm t)]\n②A[1+cos(2πfct)]\n③A[1+cos(2π(fc+fm)t)]\n④A[1+cos(2π(fc−fm)t)]",
+      "answer": 0,
+      "explanation": "포락선 검파기는 반송파를 없애고 진폭의 변화만 꺼낸다. 반송파 앞에 곱해진 A[1 ＋ cos(2πfₘt)]가 진폭이고 항상 0 이상이다.",
+      "choiceNotes": [
+        "반송파에 곱해진 진폭 성분과 같다.",
+        "메시지의 주파수가 있어야 할 자리에 반송파의 주파수가 들어갔다.",
+        "합의 주파수는 변조된 신호의 위쪽 측파대에 나타난다.",
+        "차의 주파수는 변조된 신호의 아래쪽 측파대에 나타난다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-02",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "해밍 거리",
+      "prompt": "{0001011, 1001101, 1000110, 0111101}의 부호어(codeword) 중 1개를 선택하여 송신한 경우, 전송 도중 오류가 발생하여 수신된 부호어가 (1101011)이다. 이 경우 수신 부호어와 해밍 거리(Hamming distance)가 가장 작은 부호어는?",
+      "options": [
+        "0001011",
+        "1001101",
+        "1000110",
+        "0111101"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "{0001011, 1001101, 1000110, 0111101}"
+            },
+            {
+              "type": "text",
+              "text": "의 부호어("
+            },
+            {
+              "type": "text",
+              "text": "codeword) "
+            },
+            {
+              "type": "text",
+              "text": "중 "
+            },
+            {
+              "type": "text",
+              "text": "1개를 선택하여 송신한 경우, 전송 도중 오류가 발생하여 수신된 "
+            },
+            {
+              "type": "text",
+              "text": "부호어가 (1101011)이다. 이 경우 수신 부호어와 해밍 거리"
+            },
+            {
+              "type": "text",
+              "text": "(Hamming distance)"
+            },
+            {
+              "type": "text",
+              "text": "가 가장 작은 부호어는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0001011"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1001101"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1000110"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0111101"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "{0001011, 1001101, 1000110, 0111101}의 부호어(codeword) 중 1개를 선택하여 송신한 경우, 전송 도중 오류가 발생하여 수신된 부호어가 (1101011)이다. 이 경우 수신 부호어와 해밍 거리(Hamming distance)가 가장 작은 부호어는?\n①0001011\n②1001101\n③1000110\n④0111101",
+      "answer": 0,
+      "explanation": "해밍 거리는 같은 자리에서 서로 다른 비트의 수다. 1101011과 0001011은 앞의 두 자리만 달라 거리가 2로 가장 작다.",
+      "choiceNotes": [
+        "1번째와 2번째 비트가 달라 거리가 2다.",
+        "2번째, 5번째, 6번째 비트가 달라 거리가 3이다.",
+        "2번째, 4번째, 5번째, 7번째 비트가 달라 거리가 4다.",
+        "1번째, 3번째, 5번째, 6번째 비트가 달라 거리가 4다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-03",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "수신 신호 대 잡음비",
+      "prompt": "이동통신 기지국 안테나에서 송신된 신호 전력이 10 [kW]이고, 이 신호가 전송 경로 손실이 100 [dB]인 채널을 통하여 단말기 안테나에 수신되었다. 단말기 수신 안테나에서 측정된 신호 대 잡음 전력비는? (단, 수신 안테나의 수신 주파수 대역폭은 10 [MHz], 정규화된 잡음 전력 스펙트럼 밀도 N0 = 10−15 [W/Hz]이다)",
+      "options": [
+        "10",
+        "20",
+        "100",
+        "200"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "이동통신 기지국 안테나에서 송신된 신호 전력이 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kW]"
+            },
+            {
+              "type": "text",
+              "text": "이고, "
+            },
+            {
+              "type": "text",
+              "text": "이 신호가 전송 경로 손실이 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[dB]"
+            },
+            {
+              "type": "text",
+              "text": "인 채널을 통하여 단말기 "
+            },
+            {
+              "type": "text",
+              "text": "안테나에 수신되었다. 단말기 수신 안테나에서 측정된 신호 대 잡음 "
+            },
+            {
+              "type": "text",
+              "text": "전력비는? (단, 수신 안테나의 수신 주파수 대역폭은 10"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[MHz], "
+            },
+            {
+              "type": "text",
+              "text": "정규화된 잡음 전력 스펙트럼 밀도 "
+            },
+            {
+              "type": "text",
+              "text": "N",
+              "sourceScript": "N _{0} =10 ^{-15}"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " = 10"
+            },
+            {
+              "type": "text",
+              "text": "−15",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W/Hz]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "이동통신 기지국 안테나에서 송신된 신호 전력이 10 [kW]이고, 이 신호가 전송 경로 손실이 100 [dB]인 채널을 통하여 단말기 안테나에 수신되었다. 단말기 수신 안테나에서 측정된 신호 대 잡음 전력비는? (단, 수신 안테나의 수신 주파수 대역폭은 10 [MHz], 정규화된 잡음 전력 스펙트럼 밀도 N0 = 10−15 [W/Hz]이다)\n①10\n②20\n③100\n④200",
+      "answer": 2,
+      "explanation": "100 dB는 10¹⁰배의 손실이므로 수신전력은 10⁴ ÷ 10¹⁰ ＝ 10⁻⁶ W다. 잡음전력은 10⁻¹⁵ × 10⁷ ＝ 10⁻⁸ W이고 비는 100이다.",
+      "choiceNotes": [
+        "옳은 비의 10분의 1이다.",
+        "데시벨로 나타낸 값 20 dB의 숫자다.",
+        "수신전력을 잡음전력으로 나눈 값이다.",
+        "옳은 비의 2배다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-04",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "채널 용량",
+      "prompt": "임의의 가산적 백색 가우시안 잡음(AWGN, Additive White Gaussian Noise) 채널에 대하여 대역폭이 250 [kHz], 수신된 신호 전력이 62 [μW], 잡음 전력이 2 [μW]일 때, 채널 용량[kbps]은?",
+      "options": [
+        "1,000",
+        "1,250",
+        "1,350",
+        "1,500"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "임의의 가산적 백색 가우시안 잡음("
+            },
+            {
+              "type": "text",
+              "text": "AWGN, Additive White "
+            },
+            {
+              "type": "text",
+              "text": "Gaussian Noise) "
+            },
+            {
+              "type": "text",
+              "text": "채널에 대하여 대역폭이 250"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kHz], "
+            },
+            {
+              "type": "text",
+              "text": "수신된 "
+            },
+            {
+              "type": "text",
+              "text": "신호 전력이 62"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "W], "
+            },
+            {
+              "type": "text",
+              "text": "잡음 전력이 2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "W]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 채널 용량"
+            },
+            {
+              "type": "text",
+              "text": "[kbps]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,250"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,350"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,500"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "임의의 가산적 백색 가우시안 잡음(AWGN, Additive White Gaussian Noise) 채널에 대하여 대역폭이 250 [kHz], 수신된 신호 전력이 62 [μW], 잡음 전력이 2 [μW]일 때, 채널 용량[kbps]은?\n①1,000\n②1,250\n③1,350\n④1,500",
+      "answer": 1,
+      "explanation": "신호 대 잡음비는 62 ÷ 2 ＝ 31이다. 250 × log₂(1 ＋ 31) ＝ 250 × 5 ＝ 1,250 kbps다.",
+      "choiceNotes": [
+        "log₂의 값을 4로 본 결과다.",
+        "log₂32 ＝ 5를 곱한 값이다.",
+        "log₂의 값이 5.4여야 하므로 SNR 31과 맞지 않는다.",
+        "log₂의 값이 6이어야 하므로 SNR이 63일 때다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-05",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "잡음 지수",
+      "prompt": "증폭기의 입력단에서 신호와 잡음 전력이 각각 100 [μW], 1 [μW]일 때, 출력단에서 측정된 신호와 잡음 전력은 각각 200 [mW], 4 [mW]이다. 이때 증폭기의 잡음 지수(noise figure)는?",
+      "options": [
+        "0.25",
+        "0.5",
+        "2.0",
+        "4.0"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "증폭기의 입력단에서 신호와 잡음 전력이 각각 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "W], 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu"
+            },
+            {
+              "type": "text",
+              "text": "W]"
+            },
+            {
+              "type": "text",
+              "text": "일 "
+            },
+            {
+              "type": "text",
+              "text": "때, 출력단에서 측정된 신호와 잡음 전력은 각각 200"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mW], "
+            },
+            {
+              "type": "text",
+              "text": "4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mW]"
+            },
+            {
+              "type": "text",
+              "text": "이다. 이때 증폭기의 잡음 지수("
+            },
+            {
+              "type": "text",
+              "text": "noise figure)"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "증폭기의 입력단에서 신호와 잡음 전력이 각각 100 [μW], 1 [μW]일 때, 출력단에서 측정된 신호와 잡음 전력은 각각 200 [mW], 4 [mW]이다. 이때 증폭기의 잡음 지수(noise figure)는?\n①0.25\n②0.5\n③2.0\n④4.0",
+      "answer": 2,
+      "explanation": "입력의 신호 대 잡음비는 100이고 출력은 200 ÷ 4 ＝ 50이다. 잡음 지수는 100 ÷ 50 ＝ 2다.",
+      "choiceNotes": [
+        "증폭기는 잡음을 더하므로 잡음 지수가 1보다 작을 수 없다.",
+        "출력의 비를 입력의 비로 나누어 거꾸로 계산했다.",
+        "입력의 비를 출력의 비로 나눈 값이다.",
+        "출력의 신호 대 잡음비가 25일 때의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-06",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "주파수 변조 신호",
+      "prompt": "정현파 메시지 신호가 주파수 변조된 신호 xFM(t)에 대한 설명으로 옳지 않은 것은?\nxFM(t) ＝ 10cos{2π[(91.9 × 106)t ＋ 16sin(2π(4 × 103)t)]}",
+      "options": [
+        "변조지수는 16이다.",
+        "반송파의 진폭은 10이다.",
+        "반송파의 주파수는 91.9 [MHz]이다.",
+        "메시지 신호의 주파수는 4 [kHz]이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정현파 메시지 신호가 주파수 변조된 신호 "
+            },
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x _{FM} (t)"
+            },
+            {
+              "type": "text",
+              "text": "FM",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(t)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x _{FM} (t)"
+            },
+            {
+              "type": "text",
+              "text": "FM",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(t)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10cos{2"
+            },
+            {
+              "type": "text",
+              "text": "π",
+              "sourceScript": "pi"
+            },
+            {
+              "type": "text",
+              "text": "[(91.9"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "×"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": "6",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＋"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "16sin(2"
+            },
+            {
+              "type": "text",
+              "text": "π",
+              "sourceScript": "pi"
+            },
+            {
+              "type": "text",
+              "text": "(4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "×"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "10"
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": ")]}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "변조지수는 16이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반송파의 진폭은 10이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반송파의 주파수는 91.9"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[MHz]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "메시지 신호의 주파수는 4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[kHz]"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정현파 메시지 신호가 주파수 변조된 신호 xFM(t)에 대한 설명으로 옳지 않은 것은?\nxFM(t) ＝ 10cos{2π[(91.9 × 106)t ＋ 16sin(2π(4 × 103)t)]}\n①변조지수는 16이다.\n②반송파의 진폭은 10이다.\n③반송파의 주파수는 91.9 [MHz]이다.\n④메시지 신호의 주파수는 4 [kHz]이다.",
+      "answer": 0,
+      "explanation": "각도 안의 메시지 항은 2π × 16 × sin(2π × 4,000t)다. 변조지수는 사인 앞의 전체 계수인 32π이며 16이 아니다.",
+      "choiceNotes": [
+        "괄호 밖의 2π를 곱하지 않은 값이다.",
+        "코사인 앞의 계수 10이 진폭이다.",
+        "t에 곱해진 91.9 × 10⁶ Hz가 반송파의 주파수다.",
+        "사인 안의 4 × 10³ Hz가 메시지의 주파수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-07",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "PCM의 전송률",
+      "prompt": "최대 주파수가 4 [kHz]인 아날로그 기저대역(baseband) 신호를 PCM(Pulse Code Modulation) 디지털 신호로 변환할 때, 나이퀴스트 율(Nyquist rate)의 1.5배 속도로 표본화(sampling)하고 양자화(quantization)를 거쳐 각 표본당 8비트로 부호화한다. 변환된 PCM 디지털 신호를 왜곡 없이 실시간으로 전송하는데 필요한 신호 전송로의 최소 전송률[kbps]은?",
+      "options": [
+        "32",
+        "64",
+        "96",
+        "128"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "최대 주파수가 4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kHz]"
+            },
+            {
+              "type": "text",
+              "text": "인 아날로그 기저대역("
+            },
+            {
+              "type": "text",
+              "text": "baseband) "
+            },
+            {
+              "type": "text",
+              "text": "신호를 "
+            },
+            {
+              "type": "text",
+              "text": "PCM(Pulse Code Modulation) "
+            },
+            {
+              "type": "text",
+              "text": "디지털 신호로 변환할 때, "
+            },
+            {
+              "type": "text",
+              "text": "나이퀴스트 율("
+            },
+            {
+              "type": "text",
+              "text": "Nyquist rate)"
+            },
+            {
+              "type": "text",
+              "text": "의 1.5배 속도로 표본화("
+            },
+            {
+              "type": "text",
+              "text": "sampling)"
+            },
+            {
+              "type": "text",
+              "text": "하고 "
+            },
+            {
+              "type": "text",
+              "text": "양자화("
+            },
+            {
+              "type": "text",
+              "text": "quantization)"
+            },
+            {
+              "type": "text",
+              "text": "를 거쳐 각 표본당 8비트로 부호화한다. "
+            },
+            {
+              "type": "text",
+              "text": "변환된 "
+            },
+            {
+              "type": "text",
+              "text": "PCM "
+            },
+            {
+              "type": "text",
+              "text": "디지털 신호를 왜곡 없이 실시간으로 전송하는데 "
+            },
+            {
+              "type": "text",
+              "text": "필요한 신호 전송로의 최소 전송률"
+            },
+            {
+              "type": "text",
+              "text": "[kbps]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "32"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "64"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "96"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "128"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "최대 주파수가 4 [kHz]인 아날로그 기저대역(baseband) 신호를 PCM(Pulse Code Modulation) 디지털 신호로 변환할 때, 나이퀴스트 율(Nyquist rate)의 1.5배 속도로 표본화(sampling)하고 양자화(quantization)를 거쳐 각 표본당 8비트로 부호화한다. 변환된 PCM 디지털 신호를 왜곡 없이 실시간으로 전송하는데 필요한 신호 전송로의 최소 전송률[kbps]은?\n①32\n②64\n③96\n④128",
+      "answer": 2,
+      "explanation": "나이퀴스트 율은 2 × 4 ＝ 8 kHz이고 1.5배는 12 kHz다. 표본당 8비트이므로 12 × 8 ＝ 96 kbps다.",
+      "choiceNotes": [
+        "최대 주파수 4 kHz에 8비트를 곱한 값이다.",
+        "1.5배를 하지 않은 나이퀴스트 율로 계산한 값이다.",
+        "초당 12,000개의 표본에 8비트씩 준 값이다.",
+        "나이퀴스트 율의 2배로 표본화한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-08",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "푸리에 변환의 주파수 이동",
+      "prompt": "시간 t 영역에서 주파수 대역폭이 B인 임의의 기저대역 신호 x(t)를 푸리에 변환(Fourier transform)한 결과가 X (f)일 때, 복소(complex) 신호 y(t)=x(t){e^(j2πf_ct)+e^(-j2πf_ct)}를 푸리에 변환한 결과인 Y (f)의 표현으로 옳은 것은? (단, f는 주파수를 의미하고, B ≪ fc이다)",
+      "options": [
+        "(1)/(2){X(f-f_c)+X(f+f_c)}",
+        "(1)/(2){X(f-f_c)-X(f+f_c)}",
+        "X (f−fc)+X (f+fc)",
+        "X (f−fc)−X (f+fc)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "시간 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": " 영역에서 주파수 대역폭이 "
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "sourceScript": "B`"
+            },
+            {
+              "type": "text",
+              "text": "인 임의의 기저대역 신호 "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 푸리에 변환("
+            },
+            {
+              "type": "text",
+              "text": "Fourier transform)"
+            },
+            {
+              "type": "text",
+              "text": "한 결과가 "
+            },
+            {
+              "type": "text",
+              "text": "X (f)",
+              "sourceScript": "X`( f)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "text",
+              "text": "복소("
+            },
+            {
+              "type": "text",
+              "text": "complex) "
+            },
+            {
+              "type": "text",
+              "text": "신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "y(t)=x(t) LEFT { e ^{j` 2pif  _{c} `t} +e ^{-j`2pif  _{c`} t} RIGHT }",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "y"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "{"
+                ],
+                [
+                  "msup",
+                  [
+                    "mi",
+                    "e"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "j"
+                    ],
+                    [
+                      "mn",
+                      "2"
+                    ],
+                    [
+                      "mi",
+                      "π"
+                    ],
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "f"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "c"
+                        ]
+                      ]
+                    ],
+                    [
+                      "mi",
+                      "t"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "msup",
+                  [
+                    "mi",
+                    "e"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "mi",
+                      "j"
+                    ],
+                    [
+                      "mn",
+                      "2"
+                    ],
+                    [
+                      "mi",
+                      "π"
+                    ],
+                    [
+                      "msub",
+                      [
+                        "mi",
+                        "f"
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mi",
+                          "c"
+                        ]
+                      ]
+                    ],
+                    [
+                      "mi",
+                      "t"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  "}"
+                ]
+              ],
+              "label": "y(t)=x(t){e^(j2πf_ct)+e^(-j2πf_ct)}"
+            },
+            {
+              "type": "text",
+              "text": "를 푸리에 "
+            },
+            {
+              "type": "text",
+              "text": "변환한 결과인 "
+            },
+            {
+              "type": "text",
+              "text": "Y (f)",
+              "sourceScript": "Y`( f)"
+            },
+            {
+              "type": "text",
+              "text": "의 표현으로 옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f"
+            },
+            {
+              "type": "text",
+              "text": "는 주파수를 "
+            },
+            {
+              "type": "text",
+              "text": "의미하고, "
+            },
+            {
+              "type": "text",
+              "text": "B ≪ f",
+              "sourceScript": "B << f _{c}"
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2} LEFT { X`(f-f _{c} )+X`(f+f _{c} ) RIGHT }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "{"
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "}"
+                  ]
+                ],
+                "label": "(1)/(2){X(f-f_c)+X(f+f_c)}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {2} LEFT { X`(f-f _{c} )-X`(f+f _{c} ) RIGHT }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "{"
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mi",
+                    "X"
+                  ],
+                  [
+                    "mo",
+                    "("
+                  ],
+                  [
+                    "mi",
+                    "f"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "c"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    ")"
+                  ],
+                  [
+                    "mo",
+                    "}"
+                  ]
+                ],
+                "label": "(1)/(2){X(f-f_c)-X(f+f_c)}"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X (f−f",
+                "sourceScript": "X`(f-f _{c} )+X`(f+f _{c} )"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")+X (f+f"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X (f−f",
+                "sourceScript": "X`(f-f _{c} )-X`(f+f _{c} )"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")−X (f+f"
+              },
+              {
+                "type": "text",
+                "text": "c",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": ")"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "시간 t 영역에서 주파수 대역폭이 B인 임의의 기저대역 신호 x(t)를 푸리에 변환(Fourier transform)한 결과가 X (f)일 때, 복소(complex) 신호 y(t)=x(t){e^(j2πf_ct)+e^(-j2πf_ct)}를 푸리에 변환한 결과인 Y (f)의 표현으로 옳은 것은? (단, f는 주파수를 의미하고, B ≪ fc이다)\n①(1)/(2){X(f-f_c)+X(f+f_c)}\n②(1)/(2){X(f-f_c)-X(f+f_c)}\n③X (f−fc)+X (f+fc)\n④X (f−fc)−X (f+fc)",
+      "answer": 2,
+      "explanation": "e^(j2πfc·t)를 곱하면 스펙트럼이 fc만큼 오른쪽으로, e^(－j2πfc·t)를 곱하면 왼쪽으로 옮겨 간다. 두 항이 그대로 더해지므로 X(f － fc) ＋ X(f ＋ fc)다.",
+      "choiceNotes": [
+        "1/2이 붙는 것은 cos(2πfc·t)를 곱했을 때다.",
+        "두 항의 합을 차로 적고 1/2도 붙였다.",
+        "두 방향으로 옮긴 스펙트럼을 그대로 더했다.",
+        "두 지수항을 뺐을 때 얻는 결과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-09",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "주기 신호의 직류 성분",
+      "prompt": "시간 t 영역에서 그림의 주기 신호 x(t)를 주파수 영역으로 변환했을 때, 주파수 영역에서 나타나는 직류 성분의 크기로 옳은 것은?\n주기 신호 x(t)의 그래프. 0에서 0.5초까지 5, 0.5에서 1.0초까지 －5이고 같은 모양이 양쪽으로 되풀이된다.",
+      "options": [
+        "－2.5",
+        "0.0",
+        "2.5",
+        "5.0"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "시간 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": " 영역에서 그림의 주기 신호 "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 주파수 영역으로 "
+            },
+            {
+              "type": "text",
+              "text": "변환했을 때, 주파수 영역에서 나타나는 직류 성분의 크기로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/communications/9dd513b80df18686df8cd66ccf8ded0e2f2a7551b0f7ab8bc6e396016daf0c07.webp",
+              "alt": "주기 신호 x(t)의 그래프. 0에서 0.5초까지 5, 0.5에서 1.0초까지 －5이고 같은 모양이 양쪽으로 되풀이된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－2.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5.0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/communications/9dd513b80df18686df8cd66ccf8ded0e2f2a7551b0f7ab8bc6e396016daf0c07.webp",
+          "alt": "주기 신호 x(t)의 그래프. 0에서 0.5초까지 5, 0.5에서 1.0초까지 －5이고 같은 모양이 양쪽으로 되풀이된다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "시간 t 영역에서 그림의 주기 신호 x(t)를 주파수 영역으로 변환했을 때, 주파수 영역에서 나타나는 직류 성분의 크기로 옳은 것은?\n주기 신호 x(t)의 그래프. 0에서 0.5초까지 5, 0.5에서 1.0초까지 －5이고 같은 모양이 양쪽으로 되풀이된다.\n①－2.5\n②0.0\n③2.5\n④5.0",
+      "answer": 1,
+      "explanation": "직류 성분은 한 주기의 평균값이다. 주기 1초 가운데 0.5초는 5, 0.5초는 －5이므로 평균은 0이다.",
+      "choiceNotes": [
+        "－5인 시간이 5인 시간보다 길어야 나오는 값이다.",
+        "위와 아래의 넓이가 같아 서로 지워진다.",
+        "5인 시간이 －5인 시간보다 길어야 나오는 값이다.",
+        "신호의 최댓값으로 평균값이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-10",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "선형 블록 부호",
+      "prompt": "k개의 이진 정보 비트 블록을 이용하여 n개의 이진 비트 블록으로 이루어진 부호어를 생성하는 (n, k) 이진 선형 블록 부호(binary block code)로 채널 부호화(channel coding)할 때, 이 부호에 대한 설명으로 옳지 않은 것은? (단, n > k이다)",
+      "options": [
+        "부호율은 (k)/(n)이다.",
+        "부호어의 고정된 위치에 k개 비트가 정보 비트 블록과 항상 일치하는 경우 조직적인 부호화(systematic coding)라 한다.",
+        "최소 해밍 거리가 3인 (7, 4) 이진 선형 블록 부호는 1비트의 오류를 정정할 수 있다.",
+        "수신된 부호어에서 최소 해밍 거리 이상의 오류가 발생한 경우, 항상 오류 발생 여부를 정확히 판정할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": "개의 이진 정보 비트 블록을 이용하여 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "개의 이진 비트 블록으로 "
+            },
+            {
+              "type": "text",
+              "text": "이루어진 부호어를 생성하는 ("
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "k",
+              "sourceScript": "k"
+            },
+            {
+              "type": "text",
+              "text": ") 이진 선형 블록 부호("
+            },
+            {
+              "type": "text",
+              "text": "binary "
+            },
+            {
+              "type": "text",
+              "text": "block code)"
+            },
+            {
+              "type": "text",
+              "text": "로 채널 부호화("
+            },
+            {
+              "type": "text",
+              "text": "channel coding)"
+            },
+            {
+              "type": "text",
+              "text": "할 때, 이 부호에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "n > k",
+              "sourceScript": "n>k`"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부호율은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{k} over {n}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "k"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "n"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(k)/(n)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부호어의 고정된 위치에 "
+              },
+              {
+                "type": "text",
+                "text": "k",
+                "sourceScript": "k"
+              },
+              {
+                "type": "text",
+                "text": "개 비트가 정보 비트 블록과 항상 "
+              },
+              {
+                "type": "text",
+                "text": "일치하는 경우 조직적인 부호화("
+              },
+              {
+                "type": "text",
+                "text": "systematic coding)"
+              },
+              {
+                "type": "text",
+                "text": "라 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "최소 해밍 거리가 3인 (7, 4) 이진 선형 블록 부호는 1비트의 "
+              },
+              {
+                "type": "text",
+                "text": "오류를 정정할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수신된 부호어에서 최소 해밍 거리 이상의 오류가 발생한 경우, "
+              },
+              {
+                "type": "text",
+                "text": "항상 오류 발생 여부를 정확히 판정할 수 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "k개의 이진 정보 비트 블록을 이용하여 n개의 이진 비트 블록으로 이루어진 부호어를 생성하는 (n, k) 이진 선형 블록 부호(binary block code)로 채널 부호화(channel coding)할 때, 이 부호에 대한 설명으로 옳지 않은 것은? (단, n > k이다)\n①부호율은 (k)/(n)이다.\n②부호어의 고정된 위치에 k개 비트가 정보 비트 블록과 항상 일치하는 경우 조직적인 부호화(systematic coding)라 한다.\n③최소 해밍 거리가 3인 (7, 4) 이진 선형 블록 부호는 1비트의 오류를 정정할 수 있다.\n④수신된 부호어에서 최소 해밍 거리 이상의 오류가 발생한 경우, 항상 오류 발생 여부를 정확히 판정할 수 있다.",
+      "answer": 3,
+      "explanation": "최소 해밍 거리만큼의 오류가 나면 한 부호어가 다른 부호어로 바뀔 수 있다. 이때는 오류가 없는 것처럼 보이므로 항상 검출할 수는 없다.",
+      "choiceNotes": [
+        "부호어 n비트 가운데 정보가 k비트라는 비율이다.",
+        "정보 비트가 부호어의 정해진 자리에 그대로 들어간다.",
+        "거리 3이면 (3 － 1) ÷ 2 ＝ 1비트를 정정한다.",
+        "확실히 검출할 수 있는 오류는 최소 거리보다 1개 적은 수까지다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-11",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "QAM의 전송시간",
+      "prompt": "16 [Mbits] 크기의 음성 파일을 16-QAM(Quadrature Amplitude Modulation)으로 변조하여 초당 1 [Msymbols]의 속도로 전송할 때, 이 파일을 모두 전송하는데 걸리는 시간[sec]은? (단, 전송 오류는 없다고 가정한다)",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "16"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Mbits] "
+            },
+            {
+              "type": "text",
+              "text": "크기의 음성 파일을 16-"
+            },
+            {
+              "type": "text",
+              "text": "QAM(Quadrature Amplitude "
+            },
+            {
+              "type": "text",
+              "text": "Modulation)"
+            },
+            {
+              "type": "text",
+              "text": "으로 변조하여 초당 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Msymbols]"
+            },
+            {
+              "type": "text",
+              "text": "의 속도로 전송할 "
+            },
+            {
+              "type": "text",
+              "text": "때, 이 파일을 모두 전송하는데 걸리는 시간"
+            },
+            {
+              "type": "text",
+              "text": "[sec]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 전송 "
+            },
+            {
+              "type": "text",
+              "text": "오류는 없다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "16 [Mbits] 크기의 음성 파일을 16-QAM(Quadrature Amplitude Modulation)으로 변조하여 초당 1 [Msymbols]의 속도로 전송할 때, 이 파일을 모두 전송하는데 걸리는 시간[sec]은? (단, 전송 오류는 없다고 가정한다)\n①2\n②4\n③8\n④16",
+      "answer": 1,
+      "explanation": "16－QAM은 심볼마다 4비트를 보낸다. 초당 4 Mbits를 보내므로 16 ÷ 4 ＝ 4초가 걸린다.",
+      "choiceNotes": [
+        "초당 8 Mbits를 보낼 때의 시간이다.",
+        "전체 비트를 비트 전송률로 나눈 값이다.",
+        "심볼마다 2비트를 보낸다고 본 값이다.",
+        "심볼마다 1비트를 보낸다고 본 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-12",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "자기 상관 함수",
+      "prompt": "시간 t 영역에서 각 주파수가 ω0이고 임의의 위상 θ를 갖는 신호 x(t) = 2 sin (ω0 t + θ )의 자기 상관 함수(autocorrelation function)는? (단, τ는 자기 자신과 지연된 신호 사이의 시간 차이를 의미한다)",
+      "options": [
+        "2sin(ω0τ)",
+        "2cos(ω0τ)",
+        "sin(ω0τ)",
+        "cos(ω0τ)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "시간 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": " 영역에서 각 주파수가 "
+            },
+            {
+              "type": "text",
+              "text": "ω",
+              "sourceScript": "omega  _{0}"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "이고 임의의 위상 "
+            },
+            {
+              "type": "text",
+              "text": "θ",
+              "sourceScript": "theta "
+            },
+            {
+              "type": "text",
+              "text": "를 갖는 "
+            },
+            {
+              "type": "text",
+              "text": "신호 "
+            },
+            {
+              "type": "text",
+              "text": "x(t) = 2 sin (ω",
+              "sourceScript": "x(t)`=`2`sin`( omega  _{0} `t`+` theta `)"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " t + θ )"
+            },
+            {
+              "type": "text",
+              "text": "의 자기 상관 함수("
+            },
+            {
+              "type": "text",
+              "text": "autocorrelation "
+            },
+            {
+              "type": "text",
+              "text": "function)"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "τ",
+              "sourceScript": "tau "
+            },
+            {
+              "type": "text",
+              "text": "는 자기 자신과 지연된 신호 사이의 시간 "
+            },
+            {
+              "type": "text",
+              "text": "차이를 의미한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2sin(ω",
+                "sourceScript": "2sin( omega  _{0} tau )"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "τ)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2cos(ω",
+                "sourceScript": "2cos( omega  _{0} tau )"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "τ)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "sin(ω",
+                "sourceScript": "sin( omega  _{0} tau )"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "τ)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "cos(ω",
+                "sourceScript": "cos( omega  _{0} tau )"
+              },
+              {
+                "type": "text",
+                "text": "0",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "τ)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "시간 t 영역에서 각 주파수가 ω0이고 임의의 위상 θ를 갖는 신호 x(t) = 2 sin (ω0 t + θ )의 자기 상관 함수(autocorrelation function)는? (단, τ는 자기 자신과 지연된 신호 사이의 시간 차이를 의미한다)\n①2sin(ω0τ)\n②2cos(ω0τ)\n③sin(ω0τ)\n④cos(ω0τ)",
+      "answer": 1,
+      "explanation": "진폭이 A인 정현파의 자기 상관 함수는 (A²/2)cos(ω₀τ)이고 위상과 관계없다. A ＝ 2이므로 2cos(ω₀τ)다.",
+      "choiceNotes": [
+        "τ가 0일 때 0이 되어 신호의 평균전력 2와 맞지 않는다.",
+        "τ가 0일 때 평균전력 2가 된다.",
+        "진폭과 함수의 꼴이 모두 맞지 않는다.",
+        "진폭의 제곱의 절반이 2인데 1로 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-13",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "정합필터의 출력",
+      "prompt": "x(t)는 시간 t 영역 신호이고, 정합필터(matched filter)의 전달함수가 h(t) = x(T − t)일 때, 0 ≤ t < T에서 정합필터의 출력은?\nx(t) = { 2 (0 ≤ t < T), 0 (otherwise) }",
+      "options": [
+        "2t",
+        "2(T − t)",
+        "4(2T − t)",
+        "4t"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "는 시간 "
+            },
+            {
+              "type": "text",
+              "text": "t",
+              "sourceScript": "t"
+            },
+            {
+              "type": "text",
+              "text": " 영역 신호이고, 정합필터("
+            },
+            {
+              "type": "text",
+              "text": "matched filter)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "전달함수가 "
+            },
+            {
+              "type": "text",
+              "text": "h(t) = x(T − t)",
+              "sourceScript": "h(t)=x(T`-`t)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "text",
+              "text": "0 ≤ t < T",
+              "sourceScript": "0 LEQ t<T`"
+            },
+            {
+              "type": "text",
+              "text": "에서 정합필터의 "
+            },
+            {
+              "type": "text",
+              "text": "출력은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "x(t) = { 2 (0 ≤ t < T), 0 (otherwise) }",
+              "sourceScript": "x(t)= {cases{``2,````````&0 LEQ t<T#&#``0,&rm otherwise}} it"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2t",
+                "sourceScript": "2t"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2(T − t)",
+                "sourceScript": "2(T`-`t)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4(2T − t)",
+                "sourceScript": "4(2T`-`t)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4t",
+                "sourceScript": "4t"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "x(t)는 시간 t 영역 신호이고, 정합필터(matched filter)의 전달함수가 h(t) = x(T − t)일 때, 0 ≤ t < T에서 정합필터의 출력은?\nx(t) = { 2 (0 ≤ t < T), 0 (otherwise) }\n①2t\n②2(T − t)\n③4(2T − t)\n④4t",
+      "answer": 3,
+      "explanation": "h(t)도 0에서 T까지 값이 2인 구형파다. 0 ≤ t < T에서 두 파형이 겹치는 길이는 t이므로 출력은 2 × 2 × t ＝ 4t다.",
+      "choiceNotes": [
+        "두 진폭 가운데 하나만 곱한 값이다.",
+        "겹침이 시간에 따라 줄어드는 꼴이라 이 구간과 맞지 않는다.",
+        "T를 지난 뒤 출력이 줄어드는 구간의 식이다.",
+        "겹치는 구간의 적분값과 같다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-14",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "OFDM",
+      "prompt": "직교 주파수 분할 다중화(OFDM, Orthogonal Frequency Division Multiplexing)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "동일 주파수 대역폭을 사용할 때, OFDM은 FDM(Frequency Division Multiplexing)과 비교하여 주파수 스펙트럼 사용 효율이 높다.",
+        "부반송파 개수가 증가할수록 PAPR(Peak-to-Average-Power-Ratio)도 커진다.",
+        "OFDM 심볼 사이에 보호 구간(guard interval)을 두고 전송하면 ISI(Inter-Symbol Interference) 문제를 완화한다.",
+        "OFDM은 FFT(Fast Fourier Transform)를 이용하여 복조하므로 반송파 주파수 오차에 따른 수신 성능 변화가 없다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "직교 주파수 분할 다중화("
+            },
+            {
+              "type": "text",
+              "text": "OFDM, Orthogonal Frequency Division "
+            },
+            {
+              "type": "text",
+              "text": "Multiplexing)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동일 주파수 대역폭을 사용할 때, "
+              },
+              {
+                "type": "text",
+                "text": "OFDM"
+              },
+              {
+                "type": "text",
+                "text": "은 "
+              },
+              {
+                "type": "text",
+                "text": "FDM(Frequency "
+              },
+              {
+                "type": "text",
+                "text": "Division Multiplexing)"
+              },
+              {
+                "type": "text",
+                "text": "과 비교하여 주파수 스펙트럼 사용 "
+              },
+              {
+                "type": "text",
+                "text": "효율이 높다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부반송파 개수가 증가할수록 "
+              },
+              {
+                "type": "text",
+                "text": "PAPR(Peak-to-Average-"
+              },
+              {
+                "type": "text",
+                "text": "Power-Ratio)"
+              },
+              {
+                "type": "text",
+                "text": "도 커진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "OFDM "
+              },
+              {
+                "type": "text",
+                "text": "심볼 사이에 보호 구간("
+              },
+              {
+                "type": "text",
+                "text": "guard interval)"
+              },
+              {
+                "type": "text",
+                "text": "을 두고 "
+              },
+              {
+                "type": "text",
+                "text": "전송하면 "
+              },
+              {
+                "type": "text",
+                "text": "ISI(Inter-Symbol Interference) "
+              },
+              {
+                "type": "text",
+                "text": "문제를 완화한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "OFDM"
+              },
+              {
+                "type": "text",
+                "text": "은 "
+              },
+              {
+                "type": "text",
+                "text": "FFT(Fast Fourier Transform)"
+              },
+              {
+                "type": "text",
+                "text": "를 이용하여 복조하므로 "
+              },
+              {
+                "type": "text",
+                "text": "반송파 주파수 오차에 따른 수신 성능 변화가 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직교 주파수 분할 다중화(OFDM, Orthogonal Frequency Division Multiplexing)에 대한 설명으로 옳지 않은 것은?\n①동일 주파수 대역폭을 사용할 때, OFDM은 FDM(Frequency Division Multiplexing)과 비교하여 주파수 스펙트럼 사용 효율이 높다.\n②부반송파 개수가 증가할수록 PAPR(Peak-to-Average-Power-Ratio)도 커진다.\n③OFDM 심볼 사이에 보호 구간(guard interval)을 두고 전송하면 ISI(Inter-Symbol Interference) 문제를 완화한다.\n④OFDM은 FFT(Fast Fourier Transform)를 이용하여 복조하므로 반송파 주파수 오차에 따른 수신 성능 변화가 없다.",
+      "answer": 3,
+      "explanation": "OFDM은 부반송파가 서로 직교해야 하므로 반송파 주파수 오차에 민감하다. 오차가 있으면 부반송파끼리 간섭해 성능이 떨어진다.",
+      "choiceNotes": [
+        "부반송파의 스펙트럼을 겹쳐 놓아 대역을 아낀다.",
+        "많은 부반송파가 같은 위상으로 더해질 때 순간전력이 커진다.",
+        "앞 심볼의 지연된 신호가 보호 구간 안에서 끝난다.",
+        "주파수 오차의 영향이 없다는 설명이 약점과 반대다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-15",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "주파수 재사용",
+      "prompt": "셀룰러 이동통신 시스템에서 주파수 배치가 같은 클러스터들이 서로 중첩되지 않도록 반복 배치되는 주파수 재사용 기술에 대한 설명으로 옳지 않은 것은?\n○  서로 다른 주파수를 사용하고 크기가 같은 N개의 정육각형 셀들이 서로 중첩되지 않게 배치된 집합을 클러스터(cluster)라 한다. \n○  주파수 재사용 계수(frequency reuse factor)는 (1)/(N)이다. \n○  1개의 클러스터 내부에서 제공하는 통화용량은 일정하다.",
+      "options": [
+        "주파수 재사용 계수가 작아질수록 동일 채널 신호 간섭이 감소한다.",
+        "주파수 재사용 계수가 커질수록 서비스 가능한 총 통화용량은 증가한다.",
+        "FDMA 또는 TDMA를 이용한 셀룰러 이동통신 시스템에서는 주파수 재사용 기술을 적용할 수 없다.",
+        "CDMA를 이용한 셀룰러 이동통신 시스템에서 주파수 재사용 계수는 1이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "셀룰러 이동통신 시스템에서 주파수 배치가 같은 클러스터들이 "
+            },
+            {
+              "type": "text",
+              "text": "서로 중첩되지 않도록 반복 배치되는 주파수 재사용 기술에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "서로 다른 주파수를 사용하고 크기가 같은 "
+            },
+            {
+              "type": "text",
+              "text": "N",
+              "sourceScript": "N`"
+            },
+            {
+              "type": "text",
+              "text": "개의 "
+            },
+            {
+              "type": "text",
+              "text": "정육각형 셀들이 서로 중첩되지 않게 배치된 집합을 "
+            },
+            {
+              "type": "text",
+              "text": "클러스터("
+            },
+            {
+              "type": "text",
+              "text": "cluster)"
+            },
+            {
+              "type": "text",
+              "text": "라 한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "주파수 재사용 계수("
+            },
+            {
+              "type": "text",
+              "text": "frequency reuse factor)"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{1} over {N`}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "N"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(1)/(N)"
+            },
+            {
+              "type": "text",
+              "text": "이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "1개의 클러스터 내부에서 제공하는 통화용량은 일정하다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주파수 재사용 계수가 작아질수록 동일 채널 신호 간섭이 "
+              },
+              {
+                "type": "text",
+                "text": "감소한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주파수 재사용 계수가 커질수록 서비스 가능한 총 통화용량은 "
+              },
+              {
+                "type": "text",
+                "text": "증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FDMA "
+              },
+              {
+                "type": "text",
+                "text": "또는 "
+              },
+              {
+                "type": "text",
+                "text": "TDMA"
+              },
+              {
+                "type": "text",
+                "text": "를 이용한 셀룰러 이동통신 시스템에서는 "
+              },
+              {
+                "type": "text",
+                "text": "주파수 재사용 기술을 적용할 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "CDMA"
+              },
+              {
+                "type": "text",
+                "text": "를 이용한 셀룰러 이동통신 시스템에서"
+              },
+              {
+                "type": "text",
+                "text": " 주파수 재사용 "
+              },
+              {
+                "type": "text",
+                "text": "계수는 1이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "셀룰러 이동통신 시스템에서 주파수 배치가 같은 클러스터들이 서로 중첩되지 않도록 반복 배치되는 주파수 재사용 기술에 대한 설명으로 옳지 않은 것은?\n○  서로 다른 주파수를 사용하고 크기가 같은 N개의 정육각형 셀들이 서로 중첩되지 않게 배치된 집합을 클러스터(cluster)라 한다. \n○  주파수 재사용 계수(frequency reuse factor)는 (1)/(N)이다. \n○  1개의 클러스터 내부에서 제공하는 통화용량은 일정하다.\n①주파수 재사용 계수가 작아질수록 동일 채널 신호 간섭이 감소한다.\n②주파수 재사용 계수가 커질수록 서비스 가능한 총 통화용량은 증가한다.\n③FDMA 또는 TDMA를 이용한 셀룰러 이동통신 시스템에서는 주파수 재사용 기술을 적용할 수 없다.\n④CDMA를 이용한 셀룰러 이동통신 시스템에서 주파수 재사용 계수는 1이다.",
+      "answer": 2,
+      "explanation": "FDMA와 TDMA 시스템은 셀마다 다른 주파수 묶음을 나누어 주고 떨어진 셀에서 다시 쓴다. 주파수 재사용은 이런 시스템의 기본 기술이다.",
+      "choiceNotes": [
+        "N이 커지면 같은 주파수를 쓰는 셀이 멀어져 간섭이 줄어든다.",
+        "N이 작아지면 클러스터를 더 많이 반복할 수 있어 용량이 늘어난다.",
+        "적용할 수 없다는 설명이 셀룰러 시스템의 구성과 반대다.",
+        "부호로 사용자를 구분하므로 모든 셀이 같은 주파수를 쓴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-16",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "엔트로피",
+      "prompt": "엔트로피(entropy)에 대한 설명으로 옳지 않은 것은? (단, H (X )와 H (Y )는 각각 확률 변수 X와 Y의 엔트로피이고, H (X,Y )는 결합 엔트로피, H(X|Y)는 조건부 엔트로피이다)",
+      "options": [
+        "H(X,Y) = H(X)+H(Y|X)",
+        "H(X) < H(X|Y)",
+        "H (X )는 0 이상의 값을 갖는다.",
+        "X, Y가 서로 독립인 경우, H (X,Y ) = H (X )+H (Y )이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "엔트로피("
+            },
+            {
+              "type": "text",
+              "text": "entropy)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "H (X )",
+              "sourceScript": "H`(X`)"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "H (Y )",
+              "sourceScript": "H`(Y`)"
+            },
+            {
+              "type": "text",
+              "text": "는 각각 확률 변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X`"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y`"
+            },
+            {
+              "type": "text",
+              "text": "의 엔트로피이고, "
+            },
+            {
+              "type": "text",
+              "text": "H (X,Y )",
+              "sourceScript": "H`(X,Y`)"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "결합 엔트로피, "
+            },
+            {
+              "type": "text",
+              "text": "H(X|Y)",
+              "sourceScript": "H`(X vert Y`)"
+            },
+            {
+              "type": "text",
+              "text": "는 조건부 엔트로피이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "H(X,Y) = H(X)+H(Y|X)",
+                "sourceScript": "H`(X,Y`)=H`(X`)+H`(Y vert X`)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "H(X) < H(X|Y)",
+                "sourceScript": "H`(X`)<H`(X vert Y`)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "H (X )",
+                "sourceScript": "H`(X`)"
+              },
+              {
+                "type": "text",
+                "text": "는 0 이상의 값을 갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "Y",
+                "sourceScript": "Y`"
+              },
+              {
+                "type": "text",
+                "text": "가 서로 독립인 경우, "
+              },
+              {
+                "type": "text",
+                "text": "H (X,Y ) = H (X )+H (Y )",
+                "sourceScript": "H`(X,Y`)=H`(X`)+H`(Y`)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "엔트로피(entropy)에 대한 설명으로 옳지 않은 것은? (단, H (X )와 H (Y )는 각각 확률 변수 X와 Y의 엔트로피이고, H (X,Y )는 결합 엔트로피, H(X|Y)는 조건부 엔트로피이다)\n①H(X,Y) = H(X)+H(Y|X)\n②H(X) < H(X|Y)\n③H (X )는 0 이상의 값을 갖는다.\n④X, Y가 서로 독립인 경우, H (X,Y ) = H (X )+H (Y )이다.",
+      "answer": 1,
+      "explanation": "Y를 알면 X의 불확실성은 줄거나 그대로다. 그러므로 H(X)는 H(X∣Y)보다 크거나 같다.",
+      "choiceNotes": [
+        "결합 엔트로피를 차례로 나누는 연쇄 법칙이다.",
+        "조건을 알 때 불확실성이 커진다고 적어 부등호가 반대다.",
+        "확률이 1 이하이므로 정보량은 음수가 되지 않는다.",
+        "독립이면 H(Y∣X) ＝ H(Y)가 되어 단순한 합이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-17",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "QAM의 평균 에너지",
+      "prompt": "8-QAM 신호 성상도(signal constellation)에 나타나는 신호점 위치의 좌표가 {(1, 1), (−1, 1), (−1, −1), (1, −1), (1+√(3), 0), (0, 1+√(3)), (-1-√(3), 0), (0, -1-√(3))}일 때, 심볼당 평균 에너지는?",
+      "options": [
+        "2",
+        "2+√(3)",
+        "3",
+        "3+√(3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "8-QAM "
+            },
+            {
+              "type": "text",
+              "text": "신호 성상도("
+            },
+            {
+              "type": "text",
+              "text": "signal constellation)"
+            },
+            {
+              "type": "text",
+              "text": "에 나타나는 신호점 "
+            },
+            {
+              "type": "text",
+              "text": "위치의 좌표가 "
+            },
+            {
+              "type": "text",
+              "text": "{("
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sourceScript": "1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sourceScript": "1"
+            },
+            {
+              "type": "text",
+              "text": "), ("
+            },
+            {
+              "type": "text",
+              "text": "−1",
+              "sourceScript": "-1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sourceScript": "1"
+            },
+            {
+              "type": "text",
+              "text": "), ("
+            },
+            {
+              "type": "text",
+              "text": "−1",
+              "sourceScript": "-1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "−1",
+              "sourceScript": "-1"
+            },
+            {
+              "type": "text",
+              "text": "), ("
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sourceScript": "1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "−1",
+              "sourceScript": "-1"
+            },
+            {
+              "type": "text",
+              "text": "), "
+            },
+            {
+              "type": "text",
+              "text": "("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "1+ sqrt {3}",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "1"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "1+√(3)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sourceScript": "0"
+            },
+            {
+              "type": "text",
+              "text": "), ("
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sourceScript": "0"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "1+ sqrt {3} ",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "1"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "1+√(3)"
+            },
+            {
+              "type": "text",
+              "text": "), ("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "-1- sqrt {3} ",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "-"
+                ],
+                [
+                  "mn",
+                  "1"
+                ],
+                [
+                  "mo",
+                  "-"
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "-1-√(3)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sourceScript": "0"
+            },
+            {
+              "type": "text",
+              "text": "), ("
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sourceScript": "0"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "-1- sqrt {3}",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "-"
+                ],
+                [
+                  "mn",
+                  "1"
+                ],
+                [
+                  "mo",
+                  "-"
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "-1-√(3)"
+            },
+            {
+              "type": "text",
+              "text": ")}"
+            },
+            {
+              "type": "text",
+              "text": "일 "
+            },
+            {
+              "type": "text",
+              "text": "때, 심볼당 평균 에너지는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2",
+                "sourceScript": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "2+ sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "2"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "2+√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sourceScript": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "3+sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "3"
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "3+√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "8-QAM 신호 성상도(signal constellation)에 나타나는 신호점 위치의 좌표가 {(1, 1), (−1, 1), (−1, −1), (1, −1), (1+√(3), 0), (0, 1+√(3)), (-1-√(3), 0), (0, -1-√(3))}일 때, 심볼당 평균 에너지는?\n①2\n②2+√(3)\n③3\n④3+√(3)",
+      "answer": 3,
+      "explanation": "안쪽 네 점의 에너지는 1² ＋ 1² ＝ 2이고, 바깥 네 점은 (1 ＋ √3)² ＝ 4 ＋ 2√3이다. 평균은 (2 ＋ 4 ＋ 2√3) ÷ 2 ＝ 3 ＋ √3이다.",
+      "choiceNotes": [
+        "안쪽 네 점만의 에너지다.",
+        "바깥 네 점의 에너지의 절반이다.",
+        "√3이 들어간 항을 빠뜨렸다.",
+        "두 묶음의 에너지를 평균한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-18",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "정지궤도 위성",
+      "prompt": "정지궤도 위성의 운용과 통신 서비스에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "위성과 지구국 통신에서 신호 전파 시간 지연은 발생하지 않는다.",
+        "지구국에 의한 위성 추적이 단순하다.",
+        "위성과 지구국 통신에서 송신된 신호와 수신된 신호 간의 도플러 편이(Doppler shift)가 거의 나타나지 않는다.",
+        "120도 간격으로 분리된 3개의 위성을 사용하여 북극과 남극을 제외하고 지구 전체를 서비스할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정지궤도 위성의 운용과 통신 서비스에 대한 설명으로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성과 지구국 통신에서 신호 전파 시간 지연은 발생하지 "
+              },
+              {
+                "type": "text",
+                "text": "않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지구국에 의한 위성 추적이 단순하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성과 지구국 통신에서 송신된 신호와 수신된 신호 간의 "
+              },
+              {
+                "type": "text",
+                "text": "도플러 편이("
+              },
+              {
+                "type": "text",
+                "text": "Doppler shift)"
+              },
+              {
+                "type": "text",
+                "text": "가 거의 나타나지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "120도 간격으로 분리된 3개의 위성을 사용하여 북극과 남극을 "
+              },
+              {
+                "type": "text",
+                "text": "제외하고 지구 전체를 서비스할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정지궤도 위성의 운용과 통신 서비스에 대한 설명으로 옳지 않은 것은?\n①위성과 지구국 통신에서 신호 전파 시간 지연은 발생하지 않는다.\n②지구국에 의한 위성 추적이 단순하다.\n③위성과 지구국 통신에서 송신된 신호와 수신된 신호 간의 도플러 편이(Doppler shift)가 거의 나타나지 않는다.\n④120도 간격으로 분리된 3개의 위성을 사용하여 북극과 남극을 제외하고 지구 전체를 서비스할 수 있다.",
+      "answer": 0,
+      "explanation": "정지궤도는 지상 약 36,000 km에 있어 전파가 한 번 다녀오는 데 약 0.24초가 걸린다. 전파 지연이 큰 것이 약점이다.",
+      "choiceNotes": [
+        "지연이 발생하지 않는다는 설명이 큰 약점과 반대다.",
+        "위성이 하늘의 한 점에 머물러 안테나를 거의 고정한다.",
+        "지구국과 위성 사이의 거리가 거의 변하지 않는다.",
+        "한 위성이 지구 표면의 3분의 1가량을 내려다본다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-19",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "섀넌의 용량 정리",
+      "prompt": "섀넌의 용량 정리(Shannon capacity theorem)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "오류가 없는 통신을 위하여 정보 전송률은 채널 용량보다 커야 한다.",
+        "신호 대 잡음 전력비가 증가하면 채널 용량도 증가한다.",
+        "AWGN 채널에서 채널 용량을 추정할 수 있다.",
+        "채널 대역폭을 증가시키면 수신 신호 대 잡음 전력비는 감소한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "섀넌의 용량 정리("
+            },
+            {
+              "type": "text",
+              "text": "Shannon capacity theorem)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "오류가 없는 통신을 위하여 정보 전송률은 채널 용량보다 "
+              },
+              {
+                "type": "text",
+                "text": "커야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "신호 대 잡음 전력비가 증가하면 채널 용량도 증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "AWGN "
+              },
+              {
+                "type": "text",
+                "text": "채널에서 채널 용량을 추정할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "채널 대역폭을 증가시키면 수신 신호 대 잡음 전력비는 감소한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "섀넌의 용량 정리(Shannon capacity theorem)에 대한 설명으로 옳지 않은 것은?\n①오류가 없는 통신을 위하여 정보 전송률은 채널 용량보다 커야 한다.\n②신호 대 잡음 전력비가 증가하면 채널 용량도 증가한다.\n③AWGN 채널에서 채널 용량을 추정할 수 있다.\n④채널 대역폭을 증가시키면 수신 신호 대 잡음 전력비는 감소한다.",
+      "answer": 0,
+      "explanation": "정보 전송률이 채널 용량보다 작으면 오류를 얼마든지 줄이는 부호가 있다. 용량보다 크면 오류를 피할 수 없다.",
+      "choiceNotes": [
+        "전송률이 용량보다 커야 한다고 반대로 적었다.",
+        "용량 B log₂(1 ＋ S/N)은 S/N과 함께 커진다.",
+        "대역폭과 신호 대 잡음비를 넣어 계산할 수 있다.",
+        "대역폭이 넓을수록 들어오는 잡음전력이 많아진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-local-communications-20",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "8－PSK의 성상도",
+      "prompt": "신호 성상도에 대한 설명으로 옳지 않은 것은? (단, E는 심볼 에너지이다)\nφ₁축과 φ₂축 위에 그린 반지름 √E의 원. 원 위에 45°마다 점이 여덟 개 있다. φ₁축의 양의 방향부터 시계 반대 방향으로 111, 110, 100, 101, 001, 000, 010, 011이 표시되어 있다.",
+      "options": [
+        "8-PSK(Phase Shift Keying)의 신호 성상도이다.",
+        "각 심볼은 그레이(Gray) 부호화가 적용되어 있다.",
+        "심볼의 동위상(in-phase)과 직교위상(quadrature) 성분을 각각 제곱하여 더하면 E가 된다.",
+        "이진 PSK에 비해 전송 대역폭은 절반이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "신호 성상도에 대한 설명으로 옳지 않은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "E",
+              "sourceScript": "E`"
+            },
+            {
+              "type": "text",
+              "text": "는 심볼 "
+            },
+            {
+              "type": "text",
+              "text": "에너지이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2022/communications/e6f202d12bc8cfeb04b561fe10ff0ca0dd26441a9756f93bd1d31a31563790c7.webp",
+              "alt": "φ₁축과 φ₂축 위에 그린 반지름 √E의 원. 원 위에 45°마다 점이 여덟 개 있다. φ₁축의 양의 방향부터 시계 반대 방향으로 111, 110, 100, 101, 001, 000, 010, 011이 표시되어 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8-PSK(Phase Shift Keying)"
+              },
+              {
+                "type": "text",
+                "text": "의 신호 성상도이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "각 심볼은 그레이("
+              },
+              {
+                "type": "text",
+                "text": "Gray) "
+              },
+              {
+                "type": "text",
+                "text": "부호화가 적용되어 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "심볼의 동위상("
+              },
+              {
+                "type": "text",
+                "text": "in-phase)"
+              },
+              {
+                "type": "text",
+                "text": "과 직교위상("
+              },
+              {
+                "type": "text",
+                "text": "quadrature) "
+              },
+              {
+                "type": "text",
+                "text": "성분을 "
+              },
+              {
+                "type": "text",
+                "text": "각각 제곱하여 더하면 "
+              },
+              {
+                "type": "text",
+                "text": "E",
+                "sourceScript": "E`"
+              },
+              {
+                "type": "text",
+                "text": "가 된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이진 "
+              },
+              {
+                "type": "text",
+                "text": "PSK"
+              },
+              {
+                "type": "text",
+                "text": "에 비해 전송 대역폭은 절반이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2022/communications/e6f202d12bc8cfeb04b561fe10ff0ca0dd26441a9756f93bd1d31a31563790c7.webp",
+          "alt": "φ₁축과 φ₂축 위에 그린 반지름 √E의 원. 원 위에 45°마다 점이 여덟 개 있다. φ₁축의 양의 방향부터 시계 반대 방향으로 111, 110, 100, 101, 001, 000, 010, 011이 표시되어 있다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "신호 성상도에 대한 설명으로 옳지 않은 것은? (단, E는 심볼 에너지이다)\nφ₁축과 φ₂축 위에 그린 반지름 √E의 원. 원 위에 45°마다 점이 여덟 개 있다. φ₁축의 양의 방향부터 시계 반대 방향으로 111, 110, 100, 101, 001, 000, 010, 011이 표시되어 있다.\n①8-PSK(Phase Shift Keying)의 신호 성상도이다.\n②각 심볼은 그레이(Gray) 부호화가 적용되어 있다.\n③심볼의 동위상(in-phase)과 직교위상(quadrature) 성분을 각각 제곱하여 더하면 E가 된다.\n④이진 PSK에 비해 전송 대역폭은 절반이다.",
+      "answer": 3,
+      "explanation": "8－PSK는 심볼마다 3비트를 보내므로 같은 비트 전송률에서 대역폭은 이진 PSK의 1/3이다. 1/2은 4－PSK일 때다.",
+      "choiceNotes": [
+        "같은 크기로 45°마다 놓인 여덟 점이다.",
+        "이웃한 심볼끼리 비트가 하나씩만 다르다.",
+        "모든 점이 원점에서 √E만큼 떨어져 있다.",
+        "심볼당 3비트인데 2비트일 때의 비율을 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "A",
+      "examDate": "2022-06-18",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2022",
+      "answerPublished": "2022-06-27",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145",
+      "sourceSha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+      "answerSha256": "f1a46c0d191557fed99aedbbc131d0de16f1cb98e143d28f2e87f83ad3b52799",
+      "original": {
+        "file": "data/originals/archives/55a39a94f9f43756d6e46fc59905e0147b43ccd895516cf5f3c5d5c8d91aec86/b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454.hwp",
+        "sha256": "b94e7cd1c90921ecfecce34be88862243ed6a8b050d3c76cee1599830e12b454",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}
