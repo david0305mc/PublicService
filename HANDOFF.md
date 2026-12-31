@@ -1041,3 +1041,9 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2023-libraryreference.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 10번 흐름도, 14번 시소러스, 17번 분할표를 인쇄면과 대조. 17번 재현율 10 %, 누락률 90 %, 잡음률 80 %, 부적합률 20 % 검산. 1번 정보서비스 이론가의 연결은 원저를 열지 않고 교과 지식과 공식 정답으로 확인
 - 앱 mobile-5f0e1e20df7b416704d0, 기존 14,000문항 원장 유지, 총 14,020문항. 9급 누적 9,121개. Python 137개, Node 5개, Flutter 778개(360 폭 포함), 이미지 4,051개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,439개 번호에 무효 문항 포함. 다음은 2023 지방직 조림 B책형 1번, 이어 지방세법.
+
+### 2023년 지방직 조림 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2023-forest.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 3개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 자동 대조와 4·14·19번 그림을 인쇄면과 대조. 18번 분해상수와 분해시간의 반비례 관계 유도 확인
+- 앱 mobile-62181ad092206a276d86, 기존 14,020문항 원장 유지, 총 14,040문항. 9급 누적 9,141개. Python 137개, Node 5개, Flutter 779개(360 폭 포함), 이미지 4,054개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,419개 번호에 무효 문항 포함. 다음은 2023 지방직 지방세법 B책형 1번, 이어 전기기기.
