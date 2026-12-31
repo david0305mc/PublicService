@@ -517,11 +517,13 @@ def build(r, *, check=True):
         rows, images = dev['hwpx_paper'](
             dict(r, solutions=[dict(s, formula='') for s in r['solutions']]),
             '국가직' if exam == 'national' else '지방직', extract_root=Path(tmp), check_images=check)
-    require(len(images) == len(expected) and len(rows) == 20 - len(pending), '내용 확인 필요')
-    require([(a['sourceMember'], a['sha256']) for a in images] ==
-            [item[:2] for item in expected], '원본 그림 순서')
+    # One source file can be printed more than once, as with a repeated voting mark.
+    files = list(dict.fromkeys(item[:2] for item in expected))
+    require(len(images) == len(files) and len(rows) == 20 - len(pending), '내용 확인 필요')
+    require([(a['sourceMember'], a['sha256']) for a in images] == files, '원본 그림 순서')
+    paths = {(a['sourceMember'], a['sha256']): a['path'] for a in images}
     require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==
-            [(n, target, a['path']) for (_, _, n, target), a in zip(expected, images)], '그림 위치')
+            [(n, target, paths[member, sha]) for member, sha, n, target in expected], '그림 위치')
     instructions = None
     if year in (2024, 2025) and subject in ('accountingprinciples', 'accounting'):
         instructions = ('본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 '

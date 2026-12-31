@@ -1269,3 +1269,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2023-procedureintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 5~20번은 형사소송법과 같은 문항이라 같은 해설. 판결문 원문은 따로 열지 않음
 - 앱 mobile-af5d3e6dfc02a726d931, 기존 14,760문항 원장 유지, 총 14,780문항. 9급 누적 9,881개. Python 142개, Node 5개, Flutter 873개(360 폭 포함), 이미지 4,173개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,679개 번호에 무효 문항 포함. 다음은 2023 국가직 건축구조 나책형 1번.
+
+### 2023년 국가직 공직선거법 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2023-election.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 2개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 공직선거법 관련 조문을 시험일 원문과 대조. 11번 기표 모양 그림 확인. 형사 4과목의 핵심 판례 20여 건도 법제처 판결문 원문과 대조해 결론이 일치함을 확인
+- 앱 mobile-3bafb4e3d1bdd612a263, 기존 14,780문항 원장 유지, 총 14,800문항. 9급 누적 9,901개. Python 143개, Node 5개, Flutter 874개(360 폭 포함), 이미지 4,174개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,659개 번호에 무효 문항 포함. 다음은 2023 국가직 관세법개론 나책형 1번.

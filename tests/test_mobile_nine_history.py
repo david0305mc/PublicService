@@ -1233,6 +1233,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(built[8]['acceptedAnswers'], [first-1, other-1])
         self.assertEqual([q['number'] for q in built if 'acceptedAnswers' in q], [9])
 
+    def test_repeated_picture(self):
+        # The voting-mark figure of question 11 is one source file printed twice.
+        review = read('mobile/content/reviews/nine-national-2023-election.json')
+        built, _ = builder['build'](review)
+        media = [m['path'] for m in built[10]['media']]
+        self.assertEqual((len(media), len(set(media))), (2, 1))
+        first = review['layout']['figures'][0]
+        for bad in ([first], [first]*3, [first, [*first[:2], 12, 'prompt']], [first, [first[0], 'a'*64, 11, 'prompt']]):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                builder['build'](dict(review, layout=dict(review['layout'], figures=bad)))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
