@@ -3749,3 +3749,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 환경공학개론](mobile/content/reviews/nine-local-2020-engineering.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,139개 수록.
 
 [지방직 식용작물](mobile/content/reviews/nine-local-2020-food.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,159개 수록.
+
+[지방직 조림](mobile/content/reviews/nine-local-2020-forest.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,179개 수록.
