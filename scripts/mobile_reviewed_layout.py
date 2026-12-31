@@ -17,7 +17,7 @@ Unknown equation commands and unused ledger entries are errors.
 import re
 import unicodedata
 
-from hwp_math import SYMBOLS, convert
+from hwp_math import SYMBOLS, convert, printed_braces
 
 WORDS = {'rarrow': '→', 'RARROW': '⇒', 'larrow': '←', 'EXARROW': '⇌', 'lrarrow': '↔', 'uarrow': '↑',
          'darrow': '↓', 'TIMES': '×', 'times': '×', 'DIV': '÷', 'div': '÷', 'LEQ': '≤', 'leq': '≤', 'le': '≤',
@@ -42,7 +42,8 @@ SPLIT = r'(?<![A-Za-z])(rm|it)(?=[A-Za-z0-9])'
 def inline(script):
     """Convert a one-line HWP formula to styled text tokens, or fail."""
     # HWP reads the font commands even when the following letters are attached.
-    script = re.sub(SPLIT, r'\1 ', script, flags=re.I)
+    source = re.sub(SPLIT, r'\1 ', script, flags=re.I)
+    script = printed_braces(source)
     words = re.findall(r'"[^"]*"|[A-Za-z]+|\d+(?:[.,]\d+)*|->|<=|>=|!=|\s+|.', script)
     out, index = [], 0
 
@@ -95,7 +96,7 @@ def inline(script):
             else:
                 put(word, level)
         elif word != "'":
-            put({'-': '−', '－': '−', '＝': '=', '＋': '+'}.get(word, word), level)
+            put({'-': '−', '－': '−', '＝': '=', '＋': '+', '⦃': '{', '⦄': '}'}.get(word, word), level)
 
     def step(level):
         nonlocal index
@@ -124,8 +125,8 @@ def inline(script):
         if text:
             tokens.append(dict(type='text', text=text, **({level: True} if level else {})))
     if not tokens:
-        raise ValueError('빈 수식: ' + script)
-    tokens[0]['sourceScript'] = script
+        raise ValueError('빈 수식: ' + source)
+    tokens[0]['sourceScript'] = source
     return tokens
 
 

@@ -21,10 +21,19 @@ for _source in ('bold{rmM_A','rm bold{i','rm bold{j','rm bold{k',
     SOURCE_REPAIRS[_source] = _source + '}'
 
 
+def printed_braces(script):
+    """LEFT { and RIGHT } print a brace; a bare { only groups an argument."""
+    script = re.sub(r'(?i)(?<![a-z])left\s*\{', '⦃', script)
+    script = re.sub(r'(?i)(?<![a-z])right\s*\}', '⦄', script)
+    if script.count('⦃') != script.count('⦄'):
+        raise ValueError('Unmatched printed brace: ' + script)
+    return script
+
+
 def convert(script, *, words=False):
     """Set words only for reviewed ledgers whose multi-letter names print as words."""
     named = words
-    script = SOURCE_REPAIRS.get(script, script)
+    script = printed_braces(SOURCE_REPAIRS.get(script, script))
     # HWP equation revision 1.3 p.12: apostrophe is a quarter-space,
     # not a derivative/prime. Preserve the original script in learning records.
     script = script.replace("'", ' ')
@@ -81,6 +90,8 @@ def convert(script, *, words=False):
             value = ['mn', t]
         elif re.fullmatch('[A-Za-z]+', t):
             value = ['mi', t]
+        elif t in '⦃⦄':
+            value = ['mo', '{' if t == '⦃' else '}']
         elif t in '+-=<>():/.,[]°·×|*':
             value = ['mo', t]
         else:

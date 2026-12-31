@@ -35,7 +35,7 @@ function tex(tree) {
     }
     if (value === 'v̄') return '\\bar{v}';
     if (['sin', 'cos', 'tan', 'min', 'max'].includes(value)) return `{\\${value}}`;
-    return `{${[...value].map(c => symbols[c] ? `\\${symbols[c]} ` : c === '°' ? '^{\\circ}' : c === '′' ? "'" : c === '_' ? '\\_' : c).join('')}}`;
+    return `{${[...value].map(c => symbols[c] ? `\\${symbols[c]} ` : c === '°' ? '^{\\circ}' : c === '′' ? "'" : c === '_' || c === '{' || c === '}' ? `\\${c}` : c).join('')}}`;
   }
   const [a, b] = children.map(tex);
   if (tag === 'mrow') return children.map(tex).join('');

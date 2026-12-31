@@ -1122,7 +1122,10 @@ class ReviewedNineHistory(unittest.TestCase):
                            + t['text'] for t in layout['inline'](script))
         self.assertEqual(show('rm TRIANGLE  it S`+` rm TRIANGLE  it S _{rm surr it} `>`0'), 'ΔS + ΔS_surr > 0')
         self.assertEqual(show('rmZn(its)`rarrow {} {} `rmZn ^{2+} (itaq)`+rm2e ^{-}'), 'Zn(s) → Zn^2+(aq) +2e^−')
-        for script in ('{1} over {2}', 'sqrt {2}', 'V _{CH _{4}}', '{a', 'Rarrow', '{bar{AB}}'):
+        self.assertEqual(show('it R LEFT { (1+p) ^{n} -1 RIGHT }'), 'R{(1+p)^n−1}')
+        token, = layout['stacked']('{R LEFT { (1+p) ^{nm} -1 RIGHT }} over {(1+p) ^{m} -1}', '')
+        self.assertEqual(token['label'], '(R{(1+p)^(nm)-1})/((1+p)^(m)-1)')
+        for script in ('LEFT { a', '{1} over {2}', 'sqrt {2}', 'V _{CH _{4}}', '{a', 'Rarrow', '{bar{AB}}'):
             with self.assertRaises(ValueError, msg=script):
                 layout['inline'](script)
         paths, styles = {}, {'0': {}}
