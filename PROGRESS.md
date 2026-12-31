@@ -3581,3 +3581,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 전자공학개론](mobile/content/reviews/nine-local-2022-electronics.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,734개 수록.
 
 [지방직 통신이론](mobile/content/reviews/nine-local-2022-communications.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,754개 수록.
+
+[지방직 화학](mobile/content/reviews/nine-local-2022-chemistry.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,774개 수록.
