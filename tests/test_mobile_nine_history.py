@@ -834,6 +834,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('여자 100명', rows[17]['prompt'])
         self.assertIn('여자 10명', rows[17]['prompt'])
 
+    def test_2024_local_design(self):
+        rows = read('mobile/content/nine-history/local-2024-design.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [3, 4, 2, 1, 2, 1, 2, 3, 2, 1, 1, 3, 4, 1, 2, 3, 4, 1, 3, 4])
+        self.assertEqual(rows[4]['options'][1], '(2T)/(bld)')
+        self.assertEqual(rows[13]['options'][0], 'π+2sin^(-1)((D_(1)+D_(2))/(2C))')
+        self.assertEqual(rows[16]['options'][3], 'root_3(400)')
+        self.assertEqual(rows[19]['options'][3], '(T_(1))/(cosα)')
+        self.assertEqual(len(rows[19]['media']), 1)
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

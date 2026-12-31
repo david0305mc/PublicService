@@ -1430,6 +1430,9 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if script == 'rmmm':
                     line.append(dict(type='text', text='mm', sourceScript=script))
                     continue
+                if image.get('local_design_2024'):
+                    display = display.replace('hld', 'h l d').replace('bld', 'b l d')
+                    display = display.replace('LEFT', '').replace('RIGHT', '')
                 if image.get('local_structure_2024'):
                     display = display.replace('LITER', 'ell').replace('liter', 'ell')
                 if image.get('structure_2024'):
@@ -1850,6 +1853,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_communications'] = folder == 'images/local/2025/communications/'
     paths['local_structure_2024'] = folder == 'images/local/2024/structure/'
     paths['local_industrial_2024'] = folder == 'images/local/2024/industrialchemistry/'
+    paths['local_design_2024'] = folder == 'images/local/2024/design/'
     paths['chemical_2024'] = folder == 'images/national/2024/chemicalengineering/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
@@ -2035,6 +2039,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                 8: '사이클로헥사논을 LDA 1당량, THF, −78 ℃ 조건에서 리튬 에놀레이트로 만든 뒤 CH₃I와 반응시켜 (가)를 얻는 과정',
                 13: '중합 전 A－B 12개, 중합 후 A－B－A－B 4개와 A－B 4개',
             }.get(n)
+        if paths['local_design_2024']:
+            paths['alt'] = '유니버설 조인트로 연결되어 각도 α를 이루는 구동축과 종동축' if n == 20 else None
         if paths['chemical_2024']:
             paths['alt'] = {
                 9: '기체 벌크의 yA에서 계면의 yA,i까지 감소하고 액체 쪽은 계면의 xA,i에서 벌크의 xA로 감소하는 몰분율 곡선',
