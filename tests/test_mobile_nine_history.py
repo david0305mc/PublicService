@@ -1128,6 +1128,9 @@ class ReviewedNineHistory(unittest.TestCase):
         for script in ('LEFT { a', '{1} over {2}', 'sqrt {2}', 'V _{CH _{4}}', '{a', 'Rarrow', '{bar{AB}}'):
             with self.assertRaises(ValueError, msg=script):
                 layout['inline'](script)
+        for script in ('DELTAH', 'DELTAS'):
+            with self.assertRaises(ValueError, msg=script):
+                layout['inline'](script)
         for script in ('vec{ED}', '{bar{AB}} over {2}', 'cases{1#2}'):
             with self.assertRaises(ValueError, msg=script):
                 layout['stacked'](script, '')

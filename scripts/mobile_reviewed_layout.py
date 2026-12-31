@@ -94,6 +94,9 @@ def inline(script):
                 put(WORDS[word], level)
             elif word.lower() in {k.lower() for k in WORDS if len(k) > 3}:
                 raise ValueError('수식 명령 확인 필요: ' + word)
+            elif re.match('DELTA|OMEGA|SIGMA|LAMBDA|THETA|GAMMA', word):
+                # HWP printed these as Greek letters only when it separated them itself.
+                raise ValueError('붙은 그리스 문자 확인 필요: ' + word)
             else:
                 put(word, level)
         elif word != "'":

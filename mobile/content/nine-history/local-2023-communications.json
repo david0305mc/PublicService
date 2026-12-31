@@ -1,0 +1,4747 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2023-local-communications-01",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "선형 시스템과 주파수",
+      "prompt": "입력신호 x(t)에 대한 시스템의 출력이 y(t) = 2x(t)일 때, x(t)의 스펙트럼이 갖는 주파수 f의 범위[Hz]가 −W ≤ f ≤ W일 경우, y(t)의 스펙트럼이 갖는 주파수 범위[Hz]는? (단, W ≠ 0이다)",
+      "options": [
+        "−W ≤ f ≤ W",
+        "−2W ≤ f ≤ 2W",
+        "−3W ≤ f ≤ 3W",
+        "−4W ≤ f ≤ 4W"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "입력신호 "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 시스템의 출력이 "
+            },
+            {
+              "type": "text",
+              "text": "y(t) = 2x(t)",
+              "sourceScript": "y(t)=2x(t)"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "스펙트럼이 갖는 주파수 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f"
+            },
+            {
+              "type": "text",
+              "text": "의 범위"
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "text",
+              "text": "−W ≤ f ≤ W",
+              "sourceScript": "-W LEQ f LEQ W`"
+            },
+            {
+              "type": "text",
+              "text": "일 경우, "
+            },
+            {
+              "type": "text",
+              "text": "y(t)",
+              "sourceScript": "y(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 스펙트럼이 갖는 주파수 범위"
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "W ≠ 0",
+              "sourceScript": "W != 0"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "−W ≤ f ≤ W",
+                "sourceScript": "-W LEQ f LEQ W"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "−2W ≤ f ≤ 2W",
+                "sourceScript": "-2W LEQ f LEQ 2W"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "−3W ≤ f ≤ 3W",
+                "sourceScript": "-3W LEQ f LEQ 3W"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "−4W ≤ f ≤ 4W",
+                "sourceScript": "-4W LEQ f LEQ 4W"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "입력신호 x(t)에 대한 시스템의 출력이 y(t) = 2x(t)일 때, x(t)의 스펙트럼이 갖는 주파수 f의 범위[Hz]가 −W ≤ f ≤ W일 경우, y(t)의 스펙트럼이 갖는 주파수 범위[Hz]는? (단, W ≠ 0이다)\n①−W ≤ f ≤ W\n②−2W ≤ f ≤ 2W\n③−3W ≤ f ≤ 3W\n④−4W ≤ f ≤ 4W",
+      "answer": 0,
+      "explanation": "y(t) = 2x(t)는 시간축을 바꾸지 않고 크기만 두 배로 하는 선형 시스템이다. 푸리에 변환도 Y(f) = 2X(f)가 되므로 주파수 범위는 그대로이다.",
+      "choiceNotes": [
+        "스펙트럼의 크기만 두 배가 되고 0이 아닌 구간은 −W에서 W로 같다.",
+        "주파수 범위가 두 배가 되는 것은 x(2t)처럼 시간축을 줄이거나 x²(t)처럼 제곱할 때이다.",
+        "x³(t)처럼 세제곱하는 비선형 시스템에서 나타나는 범위이다.",
+        "크기에 2를 곱하는 것만으로는 새로운 주파수 성분이 생기지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 1,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-02",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "임펄스와의 컨볼루션",
+      "prompt": "신호 x(t) = u(t+1)−u(t−1)를 임펄스 응답이 h(t) = δ(t+2)+δ(t−2)인 선형 시불변 시스템에 입력하였을 때, 출력신호 y(t) = x(t)∗h(t)는? (단, u(t)는 단위 계단 함수, δ(t)는 단위 임펄스 함수, ∗는 컨볼루션 연산이다)",
+      "options": [
+        "y(t)의 그래프. −1에서 1까지 크기가 2이고 나머지는 0인 직사각형 펄스",
+        "y(t)의 그래프. −3에서 −1까지와 1에서 3까지 크기가 1이고 나머지는 0인 두 직사각형 펄스",
+        "y(t)의 그래프. 1에서 3까지 크기가 1이고 나머지는 0인 직사각형 펄스",
+        "y(t)의 그래프. −3에서 −1까지 크기가 1이고 나머지는 0인 직사각형 펄스"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "신호 "
+            },
+            {
+              "type": "text",
+              "text": "x(t) = u(t+1)−u(t−1)",
+              "sourceScript": "x(t)=u(t+1)-u(t-1)"
+            },
+            {
+              "type": "text",
+              "text": "를 임펄스 응답이 "
+            },
+            {
+              "type": "text",
+              "text": "h(t) = δ(t+2)",
+              "sourceScript": "h(t)= delta (t+2)"
+            },
+            {
+              "type": "text",
+              "text": "+δ(t−2)",
+              "sourceScript": "+delta (t-2)"
+            },
+            {
+              "type": "text",
+              "text": "인 선형 시불변 시스템에 입력하였을 때, 출력신호 "
+            },
+            {
+              "type": "text",
+              "text": "y(t) = x(t)∗h(t)",
+              "sourceScript": "y(t)=x(t) AST h(t)"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "u(t)",
+              "sourceScript": "u(t)"
+            },
+            {
+              "type": "text",
+              "text": "는 단위 계단 함수, "
+            },
+            {
+              "type": "text",
+              "text": "δ(t)",
+              "sourceScript": "delta (t)"
+            },
+            {
+              "type": "text",
+              "text": "는 단위 "
+            },
+            {
+              "type": "text",
+              "text": "임펄스 함수, "
+            },
+            {
+              "type": "text",
+              "text": "∗",
+              "sourceScript": "AST "
+            },
+            {
+              "type": "text",
+              "text": "는 컨볼루션 연산이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2023/communications/6d7e1b401f041fc4dc5bf3cb4c3bc8d80daa0eb1062b84a55e955a3a3b8734f5.webp",
+                "alt": "y(t)의 그래프. −1에서 1까지 크기가 2이고 나머지는 0인 직사각형 펄스"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2023/communications/c7942a638b29ff585ac13e1407d63038045354a0ee0d486bc7294f0590b08a0e.webp",
+                "alt": "y(t)의 그래프. −3에서 −1까지와 1에서 3까지 크기가 1이고 나머지는 0인 두 직사각형 펄스"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2023/communications/742830b2c62a8e87ee07d39023fd8953bd21ad5f8d2caf0a5f835c9d95da390d.webp",
+                "alt": "y(t)의 그래프. 1에서 3까지 크기가 1이고 나머지는 0인 직사각형 펄스"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "image",
+                "path": "images/local/2023/communications/2aa0f6f5fffa99b248559e4efb8940a2a20105d272161f3caaba6a2970001488.webp",
+                "alt": "y(t)의 그래프. −3에서 −1까지 크기가 1이고 나머지는 0인 직사각형 펄스"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2023/communications/6d7e1b401f041fc4dc5bf3cb4c3bc8d80daa0eb1062b84a55e955a3a3b8734f5.webp",
+          "alt": "y(t)의 그래프. −1에서 1까지 크기가 2이고 나머지는 0인 직사각형 펄스",
+          "target": "option",
+          "optionIndex": 0,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2023/communications/c7942a638b29ff585ac13e1407d63038045354a0ee0d486bc7294f0590b08a0e.webp",
+          "alt": "y(t)의 그래프. −3에서 −1까지와 1에서 3까지 크기가 1이고 나머지는 0인 두 직사각형 펄스",
+          "target": "option",
+          "optionIndex": 1,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2023/communications/742830b2c62a8e87ee07d39023fd8953bd21ad5f8d2caf0a5f835c9d95da390d.webp",
+          "alt": "y(t)의 그래프. 1에서 3까지 크기가 1이고 나머지는 0인 직사각형 펄스",
+          "target": "option",
+          "optionIndex": 2,
+          "afterParagraph": 0
+        },
+        {
+          "path": "images/local/2023/communications/2aa0f6f5fffa99b248559e4efb8940a2a20105d272161f3caaba6a2970001488.webp",
+          "alt": "y(t)의 그래프. −3에서 −1까지 크기가 1이고 나머지는 0인 직사각형 펄스",
+          "target": "option",
+          "optionIndex": 3,
+          "afterParagraph": 0
+        }
+      ],
+      "text": "신호 x(t) = u(t+1)−u(t−1)를 임펄스 응답이 h(t) = δ(t+2)+δ(t−2)인 선형 시불변 시스템에 입력하였을 때, 출력신호 y(t) = x(t)∗h(t)는? (단, u(t)는 단위 계단 함수, δ(t)는 단위 임펄스 함수, ∗는 컨볼루션 연산이다)\n①y(t)의 그래프. −1에서 1까지 크기가 2이고 나머지는 0인 직사각형 펄스\n②y(t)의 그래프. −3에서 −1까지와 1에서 3까지 크기가 1이고 나머지는 0인 두 직사각형 펄스\n③y(t)의 그래프. 1에서 3까지 크기가 1이고 나머지는 0인 직사각형 펄스\n④y(t)의 그래프. −3에서 −1까지 크기가 1이고 나머지는 0인 직사각형 펄스",
+      "answer": 1,
+      "explanation": "δ(t − t₀)와 컨볼루션하면 신호가 t₀만큼 이동한다. x(t)는 −1에서 1까지 1인 펄스이므로 y(t) = x(t + 2) + x(t − 2)는 −3에서 −1, 1에서 3까지 1인 두 펄스이다.",
+      "choiceNotes": [
+        "두 펄스가 이동하지 않고 원래 자리에서 겹쳐 더해진 그림이다.",
+        "왼쪽과 오른쪽으로 2씩 이동한 두 펄스가 모두 있으므로 맞다.",
+        "오른쪽으로 이동한 x(t − 2)만 그리고 δ(t + 2)의 응답을 빠뜨렸다.",
+        "왼쪽으로 이동한 x(t + 2)만 그리고 δ(t − 2)의 응답을 빠뜨렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 2,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-03",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "이산신호의 rms 값",
+      "prompt": "이산(discrete) 신호 {14,2√(10),14,12}의 rms(root mean square) 값은?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "이산("
+            },
+            {
+              "type": "text",
+              "text": "discrete) "
+            },
+            {
+              "type": "text",
+              "text": "신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "LEFT { 14,`2 sqrt {10} ,`14,`12 RIGHT }",
+              "math": [
+                "mrow",
+                [
+                  "mo",
+                  "{"
+                ],
+                [
+                  "mn",
+                  "14"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mn",
+                  "2"
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "10"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mn",
+                  "14"
+                ],
+                [
+                  "mo",
+                  ","
+                ],
+                [
+                  "mn",
+                  "12"
+                ],
+                [
+                  "mo",
+                  "}"
+                ]
+              ],
+              "label": "{14,2√(10),14,12}"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "rms(root mean square) "
+            },
+            {
+              "type": "text",
+              "text": "값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "11"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "12"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "13"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "이산(discrete) 신호 {14,2√(10),14,12}의 rms(root mean square) 값은?\n①10\n②11\n③12\n④13",
+      "answer": 2,
+      "explanation": "각 값의 제곱은 196, 40, 196, 144이고 합은 576이다. 평균은 576/4 = 144이므로 rms 값은 √144 = 12이다.",
+      "choiceNotes": [
+        "rms가 10이면 제곱의 합이 400이어야 한다.",
+        "rms가 11이면 제곱의 합이 484여야 한다.",
+        "제곱의 평균 144의 제곱근이므로 맞다.",
+        "rms가 13이면 제곱의 합이 676이어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 3,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-04",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "디지털 변조 방식",
+      "prompt": "디지털 데이터 {0, 1, 1, 0, 1}를 심볼당 1비트로 전송하기 위해 그림과 같이 변조하였을 때, 사용된 변조 방식은? (단, T는 심볼 길이이다)\n가로축이 시간 t인 파형. T마다 나눈 다섯 구간에 0, 1, 1, 0, 1이 적혀 있다. 모든 구간의 진폭과 진동수는 같다. 0 구간은 위로 올라가며 시작하고 1 구간은 아래로 내려가며 시작하여 T, 3T, 4T에서 파형이 뒤집힌다.",
+      "options": [
+        "ASK",
+        "FSK",
+        "PSK",
+        "OOK"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "디지털 데이터 "
+            },
+            {
+              "type": "text",
+              "text": "{0, 1, 1, 0, 1}",
+              "sourceScript": "LEFT { 0,`1,`1,`0,`1 RIGHT }"
+            },
+            {
+              "type": "text",
+              "text": "를 심볼당 1비트로 전송하기 위해 "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같이 변조하였을 때, 사용된 변조 방식은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "T",
+              "sourceScript": "T`"
+            },
+            {
+              "type": "text",
+              "text": "는 심볼 "
+            },
+            {
+              "type": "text",
+              "text": "길이이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2023/communications/427b4a5d3d21c156b0764ab3f8090d6120b410496febd25b5c5b24974817c4fb.webp",
+              "alt": "가로축이 시간 t인 파형. T마다 나눈 다섯 구간에 0, 1, 1, 0, 1이 적혀 있다. 모든 구간의 진폭과 진동수는 같다. 0 구간은 위로 올라가며 시작하고 1 구간은 아래로 내려가며 시작하여 T, 3T, 4T에서 파형이 뒤집힌다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ASK"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FSK"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PSK"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "OOK"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2023/communications/427b4a5d3d21c156b0764ab3f8090d6120b410496febd25b5c5b24974817c4fb.webp",
+          "alt": "가로축이 시간 t인 파형. T마다 나눈 다섯 구간에 0, 1, 1, 0, 1이 적혀 있다. 모든 구간의 진폭과 진동수는 같다. 0 구간은 위로 올라가며 시작하고 1 구간은 아래로 내려가며 시작하여 T, 3T, 4T에서 파형이 뒤집힌다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "디지털 데이터 {0, 1, 1, 0, 1}를 심볼당 1비트로 전송하기 위해 그림과 같이 변조하였을 때, 사용된 변조 방식은? (단, T는 심볼 길이이다)\n가로축이 시간 t인 파형. T마다 나눈 다섯 구간에 0, 1, 1, 0, 1이 적혀 있다. 모든 구간의 진폭과 진동수는 같다. 0 구간은 위로 올라가며 시작하고 1 구간은 아래로 내려가며 시작하여 T, 3T, 4T에서 파형이 뒤집힌다.\n①ASK\n②FSK\n③PSK\n④OOK",
+      "answer": 2,
+      "explanation": "그림에서 진폭과 주파수는 모든 구간에서 같고, 비트가 0에서 1 또는 1에서 0으로 바뀌는 T, 3T, 4T에서 파형의 위상이 뒤집힌다. 위상으로 데이터를 구별하는 PSK이다.",
+      "choiceNotes": [
+        "ASK라면 0과 1에서 파형의 진폭이 달라져야 한다.",
+        "FSK라면 0과 1에서 한 심볼 안의 진동 횟수가 달라져야 한다.",
+        "비트가 바뀌는 곳에서만 위상이 반전되므로 맞다.",
+        "OOK라면 0인 구간에서 반송파가 나오지 않아야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 4,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-05",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "이산 복소지수신호의 주기",
+      "prompt": "정수 n에서만 값을 갖는 이산(discrete) 신호 x[n]=e^(j(7π)/(3)n)의 주기(period)는?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정수 "
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sourceScript": "n"
+            },
+            {
+              "type": "text",
+              "text": "에서만 값을 갖는 이산("
+            },
+            {
+              "type": "text",
+              "text": "discrete) "
+            },
+            {
+              "type": "text",
+              "text": "신호 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "x[n] = e^{ j {7 pi} over {3} n }",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  "["
+                ],
+                [
+                  "mi",
+                  "n"
+                ],
+                [
+                  "mo",
+                  "]"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "msup",
+                  [
+                    "mi",
+                    "e"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "j"
+                    ],
+                    [
+                      "mfrac",
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "7"
+                        ],
+                        [
+                          "mi",
+                          "π"
+                        ]
+                      ],
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "3"
+                        ]
+                      ]
+                    ],
+                    [
+                      "mi",
+                      "n"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "x[n]=e^(j(7π)/(3)n)"
+            },
+            {
+              "type": "text",
+              "text": "의 주기"
+            },
+            {
+              "type": "text",
+              "text": "(period)"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정수 n에서만 값을 갖는 이산(discrete) 신호 x[n]=e^(j(7π)/(3)n)의 주기(period)는?\n①3\n②4\n③5\n④6",
+      "answer": 3,
+      "explanation": "주기 N은 (7π/3)N이 2π의 정수배가 되는 가장 작은 양의 정수이다. (7/6)N이 정수여야 하므로 N = 6이다.",
+      "choiceNotes": [
+        "(7π/3)×3 = 7π는 2π의 정수배가 아니다.",
+        "(7π/3)×4 = 28π/3은 2π의 정수배가 아니다.",
+        "(7π/3)×5 = 35π/3은 2π의 정수배가 아니다.",
+        "(7π/3)×6 = 14π = 2π×7이므로 6이 기본주기이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 5,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-06",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "표본화된 신호의 스펙트럼",
+      "prompt": "주파수가 1 [Hz]인 연속 코사인 신호를 4 [Hz]의 주파수로 샘플링했을 때, 샘플링된 신호의 주파수 스펙트럼 성분에 포함되지 않는 주파수[Hz]는?",
+      "options": [
+        "－1",
+        "1",
+        "2",
+        "3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "주파수가 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "인 연속 코사인 신호를 4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "의 주파수로 샘플링했을 "
+            },
+            {
+              "type": "text",
+              "text": "때, 샘플링된 신호의 주파수 스펙트럼 성분에 포함되지 않는 주파수"
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주파수가 1 [Hz]인 연속 코사인 신호를 4 [Hz]의 주파수로 샘플링했을 때, 샘플링된 신호의 주파수 스펙트럼 성분에 포함되지 않는 주파수[Hz]는?\n①－1\n②1\n③2\n④3",
+      "answer": 2,
+      "explanation": "1 Hz 코사인은 ±1 Hz에 성분이 있다. 4 Hz로 표본화하면 4 Hz마다 반복되어 4k ± 1 Hz, 곧 ±1, ±3, ±5 Hz 등에 성분이 생긴다. 2 Hz는 들어가지 않는다.",
+      "choiceNotes": [
+        "원래 코사인의 음의 주파수 성분이다.",
+        "원래 코사인의 양의 주파수 성분이다.",
+        "4k ± 1은 항상 홀수이므로 2 Hz에는 성분이 없다.",
+        "4 − 1 = 3 Hz에 반복된 성분이 생긴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 6,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-07",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "이상적인 필터",
+      "prompt": "필터에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "이상적인 저역통과 필터는 인과(causal) 시스템이므로 실현 가능하다.",
+        "주파수 선택 필터는 저역통과, 고역통과, 대역통과, 대역차단 필터 등으로 분류된다.",
+        "시간지연된 임펄스 응답을 갖는 이상적인 저역통과 필터의 위상 응답은 통과대역 내의 주파수에 따라 선형적으로 변한다.",
+        "이상적인 필터는 통과대역에서 진폭 응답은 0이 아닌 상수 값을 갖고, 억제 대역에서는 이득이 0이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "필터에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이상적인 저역통과 필터는 인과("
+              },
+              {
+                "type": "text",
+                "text": "causal) "
+              },
+              {
+                "type": "text",
+                "text": "시스템이므로 실현 "
+              },
+              {
+                "type": "text",
+                "text": "가능하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주파수 선택 필터는 저역통과, 고역통과, 대역통과, 대역차단 "
+              },
+              {
+                "type": "text",
+                "text": "필터 등으로 분류된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "시간지연된 임펄스 응답을 갖는 "
+              },
+              {
+                "type": "text",
+                "text": "이상적인 저역통과 필터의 위상 "
+              },
+              {
+                "type": "text",
+                "text": "응답은 통과대역 내의 주파수에 따라 선형적으로 변한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이상적인 필터는 통과대역에서 진폭 응답은 0이 아닌 상수 "
+              },
+              {
+                "type": "text",
+                "text": "값을 갖고, 억제 대역에서는 이득이 0이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "필터에 대한 설명으로 옳지 않은 것은?\n①이상적인 저역통과 필터는 인과(causal) 시스템이므로 실현 가능하다.\n②주파수 선택 필터는 저역통과, 고역통과, 대역통과, 대역차단 필터 등으로 분류된다.\n③시간지연된 임펄스 응답을 갖는 이상적인 저역통과 필터의 위상 응답은 통과대역 내의 주파수에 따라 선형적으로 변한다.\n④이상적인 필터는 통과대역에서 진폭 응답은 0이 아닌 상수 값을 갖고, 억제 대역에서는 이득이 0이다.",
+      "answer": 0,
+      "explanation": "이상적인 저역통과 필터의 임펄스 응답은 싱크 함수로 t < 0에서도 0이 아니다. 입력이 들어오기 전에 출력이 나와야 하는 비인과 시스템이므로 그대로 실현할 수 없다.",
+      "choiceNotes": [
+        "임펄스 응답이 음의 시간에도 존재하여 인과 시스템이 아니므로 틀리다.",
+        "어느 주파수 대역을 통과시키고 막는지에 따라 네 종류로 나눈다.",
+        "시간지연 t₀는 위상 −2πft₀로 나타나므로 위상이 주파수에 비례한다.",
+        "통과대역은 일정한 이득, 억제대역은 0의 이득을 갖는 것이 이상적인 필터이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 7,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-08",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "균일분포와 기댓값",
+      "prompt": "서로 통계적 독립(statistically independence)인 두 랜덤변수 X와 Y가 각각 0 ≤ x ≤ 2와 1 ≤ y ≤ 5 범위에서 균일하고 그 이외에는 0인 확률밀도함수 fX(x), fY(y)를 가질 때, X와 Y에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "fX(x) = { 1/2 (0 ≤ x ≤ 2), 0 (otherwise) }, fY(y) = { 1/4 (1 ≤ y ≤ 5), 0 (otherwise) }이다.",
+        "X의 평균은 1이고, 분산은 (1)/(3)이다.",
+        "Y > 2인 확률은 (3)/(4)이다.",
+        "X+Y의 평균은 3이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "서로 통계적 독립("
+            },
+            {
+              "type": "text",
+              "text": "statistically independence)"
+            },
+            {
+              "type": "text",
+              "text": "인 두 랜덤변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X`"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y`"
+            },
+            {
+              "type": "text",
+              "text": "가 각각 "
+            },
+            {
+              "type": "text",
+              "text": "0 ≤ x ≤ 2",
+              "sourceScript": "0 LEQ x LEQ 2"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "1 ≤ y ≤ 5",
+              "sourceScript": "1 LEQ y LEQ 5"
+            },
+            {
+              "type": "text",
+              "text": " 범위에서 균일하고 그 이외에는 "
+            },
+            {
+              "type": "text",
+              "text": "0인 확률밀도함수 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{X} (x)"
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(x)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{Y} (y)"
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "(y)"
+            },
+            {
+              "type": "text",
+              "text": "를 가질 때, "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X`"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y`"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "f",
+                "sourceScript": "f _{X} (x)= {cases{{1} over {2} ,&`0 LEQ x LEQ 2#``0``,&` rm otherwise}} it"
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(x) = { 1/2 (0 ≤ x ≤ 2), 0 (otherwise) }"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "text",
+                "text": "f",
+                "sourceScript": "f _{Y} (y)= {cases{{1} over {4} ,&`1 LEQ y LEQ 5#``0``,&`rmotherwise}}"
+              },
+              {
+                "type": "text",
+                "text": "Y",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(y) = { 1/4 (1 ≤ y ≤ 5), 0 (otherwise) }"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X`"
+              },
+              {
+                "type": "text",
+                "text": "의 평균은 1이고, 분산은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(3)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Y > 2",
+                "sourceScript": "Y`>2"
+              },
+              {
+                "type": "text",
+                "text": "인 확률은 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{3} over {4}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(3)/(4)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X+Y",
+                "sourceScript": "X+Y`"
+              },
+              {
+                "type": "text",
+                "text": "의 평균은 "
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sourceScript": "3"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "서로 통계적 독립(statistically independence)인 두 랜덤변수 X와 Y가 각각 0 ≤ x ≤ 2와 1 ≤ y ≤ 5 범위에서 균일하고 그 이외에는 0인 확률밀도함수 fX(x), fY(y)를 가질 때, X와 Y에 대한 설명으로 옳지 않은 것은?\n①fX(x) = { 1/2 (0 ≤ x ≤ 2), 0 (otherwise) }, fY(y) = { 1/4 (1 ≤ y ≤ 5), 0 (otherwise) }이다.\n②X의 평균은 1이고, 분산은 (1)/(3)이다.\n③Y > 2인 확률은 (3)/(4)이다.\n④X+Y의 평균은 3이다.",
+      "answer": 3,
+      "explanation": "구간 [a, b]의 균일분포는 평균 (a + b)/2, 분산 (b − a)²/12이다. E[X] = 1, E[Y] = 3이므로 E[X + Y] = 1 + 3 = 4이다.",
+      "choiceNotes": [
+        "확률밀도는 구간 길이의 역수이므로 X는 1/2, Y는 1/4이다.",
+        "평균은 (0 + 2)/2 = 1이고 분산은 2²/12 = 1/3이다.",
+        "Y가 2보다 큰 구간의 길이는 3이고 전체 길이는 4이므로 3/4이다.",
+        "3은 Y만의 평균이며 X의 평균 1을 더해야 하므로 틀리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 8,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-09",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "상승 여현 펄스 정형",
+      "prompt": "롤오프(roll-off) 인수가 r인 상승 여현 펄스 정형(raised cosine pulse shaping) 필터에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "r이 커질수록 필터의 대역폭이 증가한다.",
+        "r이 작아질수록 필터의 스펙트럼 차단 특성이 완만해진다.",
+        "r이 커질수록 필터의 임펄스 응답(impulse response)의 부엽(sidelobe) 크기가 줄어든다.",
+        "r이 0일 때, 이상적인 싱크(sinc) 펄스 정현 필터와 같다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "롤오프("
+            },
+            {
+              "type": "text",
+              "text": "roll-off) "
+            },
+            {
+              "type": "text",
+              "text": "인수가 "
+            },
+            {
+              "type": "text",
+              "text": "r",
+              "sourceScript": "r"
+            },
+            {
+              "type": "text",
+              "text": "인 상승 여현 펄스 정형("
+            },
+            {
+              "type": "text",
+              "text": "raised cosine "
+            },
+            {
+              "type": "text",
+              "text": "pulse shaping) "
+            },
+            {
+              "type": "text",
+              "text": "필터에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "r",
+                "sourceScript": "r"
+              },
+              {
+                "type": "text",
+                "text": "이 커질수록 필터의 대역폭이 증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "r",
+                "sourceScript": "r"
+              },
+              {
+                "type": "text",
+                "text": "이 작아질수록 필터의 스펙트럼 차단 특성이 완만해진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "r",
+                "sourceScript": "r"
+              },
+              {
+                "type": "text",
+                "text": "이 커질수록 필터의 임펄스 응답("
+              },
+              {
+                "type": "text",
+                "text": "impulse response)"
+              },
+              {
+                "type": "text",
+                "text": "의 부엽"
+              },
+              {
+                "type": "text",
+                "text": "(sidelobe) "
+              },
+              {
+                "type": "text",
+                "text": "크기가 줄어든다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "r",
+                "sourceScript": "r"
+              },
+              {
+                "type": "text",
+                "text": "이 0일 때, 이상적인 싱크("
+              },
+              {
+                "type": "text",
+                "text": "sinc) "
+              },
+              {
+                "type": "text",
+                "text": "펄스 정현 필터와 같다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "롤오프(roll-off) 인수가 r인 상승 여현 펄스 정형(raised cosine pulse shaping) 필터에 대한 설명으로 옳지 않은 것은?\n①r이 커질수록 필터의 대역폭이 증가한다.\n②r이 작아질수록 필터의 스펙트럼 차단 특성이 완만해진다.\n③r이 커질수록 필터의 임펄스 응답(impulse response)의 부엽(sidelobe) 크기가 줄어든다.\n④r이 0일 때, 이상적인 싱크(sinc) 펄스 정현 필터와 같다.",
+      "answer": 1,
+      "explanation": "롤오프 인수 r이 작아지면 대역폭 (1 + r)/(2T)가 좁아지고 스펙트럼이 더 급하게 끊긴다. 차단 특성이 완만해지는 것은 r이 커질 때이다.",
+      "choiceNotes": [
+        "대역폭은 (1 + r)/(2T)이므로 r에 따라 늘어난다.",
+        "r이 작을수록 스펙트럼의 가장자리가 가팔라지므로 반대로 설명했다.",
+        "r이 크면 시간영역의 꼬리가 빨리 줄어 부엽이 작아진다.",
+        "r = 0이면 직사각형 스펙트럼이 되어 임펄스 응답이 싱크 함수이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 9,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-10",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "랜덤변수의 평균",
+      "prompt": "두 랜덤변수 X와 Y에 대한 설명으로 옳은 것은? (단, X와 Y 각각의 평균은 0이 아니다)",
+      "options": [
+        "X +Y의 평균은 X와 Y 각각의 평균의 합보다 항상 크다.",
+        "XY의 평균은 YX의 평균과 같지 않을 수 있다.",
+        "X와 Y가 모두 양의 값을 가질 경우 (X)/(Y)의 평균은 양수이다.",
+        "X와 Y의 공분산(covariance)은 XY의 평균과 동일하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 랜덤변수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X`"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y`"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳은 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X`"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y",
+              "sourceScript": "Y"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "각각의 평균은 "
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sourceScript": "0"
+            },
+            {
+              "type": "text",
+              "text": "이 아니다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X +Y",
+                "sourceScript": "X`+Y`"
+              },
+              {
+                "type": "text",
+                "text": "의 평균은 "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "text",
+                "text": "Y",
+                "sourceScript": "Y"
+              },
+              {
+                "type": "text",
+                "text": " 각각의 평균의 합보다 항상 크다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "XY",
+                "sourceScript": "XY`"
+              },
+              {
+                "type": "text",
+                "text": "의 평균은 "
+              },
+              {
+                "type": "text",
+                "text": "YX",
+                "sourceScript": "YX`"
+              },
+              {
+                "type": "text",
+                "text": "의 평균과 같지 않을 수 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X`"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "text",
+                "text": "Y",
+                "sourceScript": "Y`"
+              },
+              {
+                "type": "text",
+                "text": "가 모두 양의 값을 가질 경우 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{X} over {Y}`",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "X"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "Y"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(X)/(Y)"
+              },
+              {
+                "type": "text",
+                "text": "의 평균은 양수이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X`"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "text",
+                "text": "Y",
+                "sourceScript": "Y`"
+              },
+              {
+                "type": "text",
+                "text": "의 공분산("
+              },
+              {
+                "type": "text",
+                "text": "covariance)"
+              },
+              {
+                "type": "text",
+                "text": "은 "
+              },
+              {
+                "type": "text",
+                "text": "XY",
+                "sourceScript": "XY`"
+              },
+              {
+                "type": "text",
+                "text": "의 평균과 동일하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 랜덤변수 X와 Y에 대한 설명으로 옳은 것은? (단, X와 Y 각각의 평균은 0이 아니다)\n①X +Y의 평균은 X와 Y 각각의 평균의 합보다 항상 크다.\n②XY의 평균은 YX의 평균과 같지 않을 수 있다.\n③X와 Y가 모두 양의 값을 가질 경우 (X)/(Y)의 평균은 양수이다.\n④X와 Y의 공분산(covariance)은 XY의 평균과 동일하다.",
+      "answer": 2,
+      "explanation": "X와 Y가 항상 양수이면 X/Y도 항상 양수이다. 항상 양수인 값의 평균은 양수이다.",
+      "choiceNotes": [
+        "E[X + Y] = E[X] + E[Y]는 언제나 성립하므로 합보다 클 수 없다.",
+        "XY와 YX는 같은 값의 곱이므로 평균도 같다.",
+        "모든 경우의 X/Y가 0보다 크므로 그 평균도 0보다 크다.",
+        "공분산은 E[XY] − E[X]E[Y]이다. 두 평균이 0이 아니면 E[XY]와 같지 않다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 10,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-11",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "표본화 정리",
+      "prompt": "최대 주파수가 5 [kHz]로 대역 제한된 아날로그 신호를 표본화할 때, 원래의 신호로 정상 복원이 가능한 최대 표본화 주기[μsec]는?",
+      "options": [
+        "10",
+        "20",
+        "100",
+        "200"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "최대 주파수가 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[kHz]"
+            },
+            {
+              "type": "text",
+              "text": "로 대역 제한된 아날로그 신호를 표본화할 때, "
+            },
+            {
+              "type": "text",
+              "text": "원래의 신호로 정상 복원이 가능한 최대 표본화 주기"
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "μ",
+              "sourceScript": "mu "
+            },
+            {
+              "type": "text",
+              "text": "sec]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "최대 주파수가 5 [kHz]로 대역 제한된 아날로그 신호를 표본화할 때, 원래의 신호로 정상 복원이 가능한 최대 표본화 주기[μsec]는?\n①10\n②20\n③100\n④200",
+      "answer": 2,
+      "explanation": "최대 주파수의 두 배인 10 kHz 이상으로 표본화해야 복원할 수 있다. 최대 표본화 주기는 1/(10×10³) = 100 μsec이다.",
+      "choiceNotes": [
+        "100 kHz로 표본화하는 주기로, 복원은 되지만 최대 주기가 아니다.",
+        "50 kHz로 표본화하는 주기로, 복원은 되지만 최대 주기가 아니다.",
+        "나이퀴스트율 10 kHz의 역수이므로 맞다.",
+        "표본화 주파수가 5 kHz로 최대 주파수의 두 배에 못 미쳐 스펙트럼이 겹친다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 11,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-12",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "복소지수 푸리에 급수",
+      "prompt": "기본 주파수가 f0인 신호 x(t) = 2cos(2πf0t)−4sin(6πf0t)를 복소지수함수 형식의 푸리에 급수 x(t) = ∑n=−∞∞ Xnej2πnf₀t로 나타낼 때, 푸리에 계수 Xn에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "X1 = 1이다.",
+        "X3 = 2j이다.",
+        "∑n=−∞∞ Xn = 0이다.",
+        "모든 n에 대해 Xn+X−n은 실수이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "기본 주파수가 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f _{0}"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "인 신호 "
+            },
+            {
+              "type": "text",
+              "text": "x(t) = 2cos(2πf",
+              "sourceScript": "x(t)=2cos(2 pi f _{0`} t)-4sin(6 pi f _{0`} t)"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "t)−4sin(6πf"
+            },
+            {
+              "type": "text",
+              "text": "0",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "t)"
+            },
+            {
+              "type": "text",
+              "text": "를 "
+            },
+            {
+              "type": "text",
+              "text": "복소지수함수 형식의 푸리에 급수 "
+            },
+            {
+              "type": "text",
+              "text": "x(t) = ∑",
+              "sourceScript": "x(t)= sum _{n=- INF } ^{INF }X _{n} e ^{j2 pi nf _{0} t}"
+            },
+            {
+              "type": "text",
+              "text": "n=−∞",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "∞",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " X"
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "e"
+            },
+            {
+              "type": "text",
+              "text": "j2πnf₀t",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "로 나타낼 "
+            },
+            {
+              "type": "text",
+              "text": "때, 푸리에 계수 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X _{n}"
+            },
+            {
+              "type": "text",
+              "text": "n",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X _{1} =1"
+              },
+              {
+                "type": "text",
+                "text": "1",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " = 1"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X _{3} =2j"
+              },
+              {
+                "type": "text",
+                "text": "3",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " = 2j"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "∑",
+                "sourceScript": "sum _{n=- INF } ^{INF } X _{n} =0"
+              },
+              {
+                "type": "text",
+                "text": "n=−∞",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "∞",
+                "sup": true
+              },
+              {
+                "type": "text",
+                "text": " X"
+              },
+              {
+                "type": "text",
+                "text": "n",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": " = 0"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "모든 "
+              },
+              {
+                "type": "text",
+                "text": "n",
+                "sourceScript": "n"
+              },
+              {
+                "type": "text",
+                "text": "에 대해 "
+              },
+              {
+                "type": "text",
+                "text": "X",
+                "sourceScript": "X _{n} +X _{`-n}"
+              },
+              {
+                "type": "text",
+                "text": "n",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "+X"
+              },
+              {
+                "type": "text",
+                "text": "−n",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "은 실수이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "기본 주파수가 f0인 신호 x(t) = 2cos(2πf0t)−4sin(6πf0t)를 복소지수함수 형식의 푸리에 급수 x(t) = ∑n=−∞∞ Xnej2πnf₀t로 나타낼 때, 푸리에 계수 Xn에 대한 설명으로 옳지 않은 것은?\n①X1 = 1이다.\n②X3 = 2j이다.\n③∑n=−∞∞ Xn = 0이다.\n④모든 n에 대해 Xn+X−n은 실수이다.",
+      "answer": 2,
+      "explanation": "2cos(2πf₀t)에서 X₁ = X₋₁ = 1이다. −4sin(6πf₀t) = 2j(e^{j6πf₀t} − e^{−j6πf₀t})이므로 X₃ = 2j, X₋₃ = −2j이다. 모든 계수의 합은 x(0) = 2이다.",
+      "choiceNotes": [
+        "2cosθ = e^{jθ} + e^{−jθ}이므로 X₁ = 1이다.",
+        "−4/(2j) = 2j이므로 맞다.",
+        "1 + 1 + 2j − 2j = 2이므로 0이라는 설명이 틀리다.",
+        "실수 신호는 X₋ₙ이 Xₙ의 켤레이므로 둘의 합은 실수이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 12,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-13",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "WPAN 기술",
+      "prompt": "WPAN(Wireless Personal Area Network)에 포함되는 기술 또는 표준이 아닌 것은?",
+      "options": [
+        "Bluetooth",
+        "GSM",
+        "ZigBee",
+        "UWB"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "WPAN(Wireless Personal Area Network)"
+            },
+            {
+              "type": "text",
+              "text": "에 포함되는 기술 또는 "
+            },
+            {
+              "type": "text",
+              "text": "표준이 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Bluetooth"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "GSM"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ZigBee"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UWB"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "WPAN(Wireless Personal Area Network)에 포함되는 기술 또는 표준이 아닌 것은?\n①Bluetooth\n②GSM\n③ZigBee\n④UWB",
+      "answer": 1,
+      "explanation": "GSM은 넓은 지역을 셀로 나누어 서비스하는 2세대 이동통신 표준이다. 수 m에서 수십 m의 개인 영역을 잇는 WPAN이 아니다.",
+      "choiceNotes": [
+        "기기 사이를 짧은 거리에서 잇는 대표적인 WPAN 기술이다.",
+        "셀룰러 이동통신망의 표준이므로 WPAN에 들어가지 않는다.",
+        "저전력·저속의 센서와 제어 기기를 잇는 WPAN 기술이다.",
+        "매우 넓은 대역폭을 써서 가까운 거리에서 통신하는 WPAN 기술이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 13,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-14",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "네트워크의 물리적 접속 형태",
+      "prompt": "네트워크의 물리적 접속 형태에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "링형 － 각 장치는 바로 이웃하는 장치에만 연결되어 있다.",
+        "성형 － 한 링크의 장애가 전체 네트워크를 사용할 수 없게 하는 형태이다.",
+        "그물형 － 네트워크상의 모든 장치가 다른 장치에 대해 점대점 링크를 갖는다.",
+        "버스형 － 하나의 긴 케이블이 네트워크상의 모든 장치를 연결하는 백본 네트워크 역할을 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "네트워크의 물리적 접속 형태에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "링형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "각 장치는 바로 이웃하는 장치에만 연결되어 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "성형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "한 링크의 장애가 전체 네트워크를 사용할 수 없게 하는 "
+              },
+              {
+                "type": "text",
+                "text": "형태이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "그물형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "네트워크상의 모든 장치가 다른 장치에 대해 점대점 "
+              },
+              {
+                "type": "text",
+                "text": "링크를 갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "버스형"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "하나의 긴 케이블이 네트워크상의 모든 장치를 연결하는 "
+              },
+              {
+                "type": "text",
+                "text": "백본 네트워크 역할을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "네트워크의 물리적 접속 형태에 대한 설명으로 옳지 않은 것은?\n①링형 － 각 장치는 바로 이웃하는 장치에만 연결되어 있다.\n②성형 － 한 링크의 장애가 전체 네트워크를 사용할 수 없게 하는 형태이다.\n③그물형 － 네트워크상의 모든 장치가 다른 장치에 대해 점대점 링크를 갖는다.\n④버스형 － 하나의 긴 케이블이 네트워크상의 모든 장치를 연결하는 백본 네트워크 역할을 한다.",
+      "answer": 1,
+      "explanation": "성형에서는 각 장치가 중앙의 허브에 따로 연결된다. 한 링크가 끊어져도 그 장치만 쓸 수 없고 나머지는 통신할 수 있다. 허브가 고장 나야 전체가 멈춘다.",
+      "choiceNotes": [
+        "각 장치는 양옆의 두 장치와만 직접 연결되어 고리를 이룬다.",
+        "한 링크의 장애는 그 링크에 연결된 장치에만 영향을 주므로 틀리다.",
+        "모든 장치 쌍이 전용의 점대점 링크를 갖는 형태이다.",
+        "공유하는 긴 케이블에 여러 장치가 연결되는 형태이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 14,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-15",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "양자화 비트수와 SQNR",
+      "prompt": "균일 양자화기에서 양자화 비트수가 3비트 증가할 때, 양자화 구간 폭(quantization step size)과 신호 대 양자화 잡음비(SQNR, Signal to Quantization Noise Ratio)의 변화는? (단, 신호의 진폭 범위는 동일하다고 가정한다)\n양자화 구간 폭    신호 대 양자화 잡음비",
+      "options": [
+        "(1)/(3)배로 감소  약 12 [dB] 감소",
+        "(1)/(3)배로 감소  약 12 [dB] 증가",
+        "(1)/(8)배로 감소  약 18 [dB] 감소",
+        "(1)/(8)배로 감소  약 18 [dB] 증가"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "균일 "
+            },
+            {
+              "type": "text",
+              "text": "양자화기에서 양자화 비트수가 3비트 증가할 때, 양자화 "
+            },
+            {
+              "type": "text",
+              "text": "구간 폭("
+            },
+            {
+              "type": "text",
+              "text": "quantization step size)"
+            },
+            {
+              "type": "text",
+              "text": "과 신호 대 양자화 잡음비("
+            },
+            {
+              "type": "text",
+              "text": "SQNR, "
+            },
+            {
+              "type": "text",
+              "text": "Signal to Quantization Noise Ratio)"
+            },
+            {
+              "type": "text",
+              "text": "의 변화는? (단, 신호의 진폭 "
+            },
+            {
+              "type": "text",
+              "text": "범위는 동일하다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "양자화 구간 폭",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "신호 대 양자화 잡음비",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(3)"
+              },
+              {
+                "type": "text",
+                "text": "배로 감소"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 12"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[dB] "
+              },
+              {
+                "type": "text",
+                "text": "감소"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(3)"
+              },
+              {
+                "type": "text",
+                "text": "배로 감소"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 12"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[dB] "
+              },
+              {
+                "type": "text",
+                "text": "증가"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {8}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "8"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(8)"
+              },
+              {
+                "type": "text",
+                "text": "배로 감소"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 18"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[dB] "
+              },
+              {
+                "type": "text",
+                "text": "감소"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {8}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "8"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(8)"
+              },
+              {
+                "type": "text",
+                "text": "배로 감소"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "약 18"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "[dB] "
+              },
+              {
+                "type": "text",
+                "text": "증가"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "균일 양자화기에서 양자화 비트수가 3비트 증가할 때, 양자화 구간 폭(quantization step size)과 신호 대 양자화 잡음비(SQNR, Signal to Quantization Noise Ratio)의 변화는? (단, 신호의 진폭 범위는 동일하다고 가정한다)\n양자화 구간 폭    신호 대 양자화 잡음비\n①(1)/(3)배로 감소  약 12 [dB] 감소\n②(1)/(3)배로 감소  약 12 [dB] 증가\n③(1)/(8)배로 감소  약 18 [dB] 감소\n④(1)/(8)배로 감소  약 18 [dB] 증가",
+      "answer": 3,
+      "explanation": "n비트 양자화의 구간 폭은 전체 범위를 2ⁿ으로 나눈 값이다. 3비트가 늘면 1/2³ = 1/8배가 되고, SQNR은 비트마다 약 6 dB씩 모두 약 18 dB 증가한다.",
+      "choiceNotes": [
+        "비트수 3을 그대로 나눗수로 썼고, 잡음이 줄어드는데 SQNR이 감소한다고 했다.",
+        "구간 폭은 1/3배가 아니라 1/8배이고 증가량도 2비트에 해당하는 12 dB이다.",
+        "구간 폭은 맞지만 양자화 잡음이 줄어들므로 SQNR은 증가해야 한다.",
+        "구간 폭 1/8배와 6 dB × 3 = 18 dB 증가가 모두 맞다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 15,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-16",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "주파수 응답의 계산",
+      "prompt": "임펄스 응답이 h(t)인 선형 시불변 시스템에 x(t)를 입력하여 출력 y(t)를 얻었을 때, 주파수 응답 H (f)를 구하는 방법으로 옳은 것만을 모두 고르면? (단, X (f)와 Y (f)는 각각 x(t)와 y(t)의 푸리에 변환이고, X(f) ≠ 0이다)\nㄱ.  h(t)의 푸리에 변환을 구한다. \nㄴ.  (Y(f))/(X(f))를 구한다. \nㄷ.  입력을 x(t) = ej2πft로 하여 (y(t))/(x(t))를 구한다.",
+      "options": [
+        "ㄱ",
+        "ㄱ, ㄴ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "임펄스 응답이 "
+            },
+            {
+              "type": "text",
+              "text": "h(t)",
+              "sourceScript": "h(t)"
+            },
+            {
+              "type": "text",
+              "text": "인 선형 시불변 시스템에 "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 입력하여 "
+            },
+            {
+              "type": "text",
+              "text": "출력 "
+            },
+            {
+              "type": "text",
+              "text": "y(t)",
+              "sourceScript": "y(t)"
+            },
+            {
+              "type": "text",
+              "text": "를 얻었을 때, 주파수 응답 "
+            },
+            {
+              "type": "text",
+              "text": "H (f)",
+              "sourceScript": "H`(f)"
+            },
+            {
+              "type": "text",
+              "text": "를 구하는 방법으로 옳은 "
+            },
+            {
+              "type": "text",
+              "text": "것만을 모두 고르면? (단, "
+            },
+            {
+              "type": "text",
+              "text": "X (f)",
+              "sourceScript": "X`(f)"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "Y (f)",
+              "sourceScript": "Y`(f)"
+            },
+            {
+              "type": "text",
+              "text": "는 각각 "
+            },
+            {
+              "type": "text",
+              "text": "x(t)",
+              "sourceScript": "x(t)"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "y(t)",
+              "sourceScript": "y(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "푸리에 변환이고, "
+            },
+            {
+              "type": "text",
+              "text": "X(f) ≠ 0",
+              "sourceScript": "X(f) != 0"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "h(t)",
+              "sourceScript": "h(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 푸리에 변환을 구한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{Y(f)} over {X(f)}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "Y"
+                    ],
+                    [
+                      "mo",
+                      "("
+                    ],
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mo",
+                      ")"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "X"
+                    ],
+                    [
+                      "mo",
+                      "("
+                    ],
+                    [
+                      "mi",
+                      "f"
+                    ],
+                    [
+                      "mo",
+                      ")"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(Y(f))/(X(f))"
+            },
+            {
+              "type": "text",
+              "text": "를 구한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "입력을 "
+            },
+            {
+              "type": "text",
+              "text": "x(t) = e",
+              "sourceScript": "x(t)=e ^{j2 pi ft}"
+            },
+            {
+              "type": "text",
+              "text": "j2πft",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "로 하여 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{y(t)} over {x(t)}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "y"
+                    ],
+                    [
+                      "mo",
+                      "("
+                    ],
+                    [
+                      "mi",
+                      "t"
+                    ],
+                    [
+                      "mo",
+                      ")"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "x"
+                    ],
+                    [
+                      "mo",
+                      "("
+                    ],
+                    [
+                      "mi",
+                      "t"
+                    ],
+                    [
+                      "mo",
+                      ")"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(y(t))/(x(t))"
+            },
+            {
+              "type": "text",
+              "text": "를 구한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "임펄스 응답이 h(t)인 선형 시불변 시스템에 x(t)를 입력하여 출력 y(t)를 얻었을 때, 주파수 응답 H (f)를 구하는 방법으로 옳은 것만을 모두 고르면? (단, X (f)와 Y (f)는 각각 x(t)와 y(t)의 푸리에 변환이고, X(f) ≠ 0이다)\nㄱ.  h(t)의 푸리에 변환을 구한다. \nㄴ.  (Y(f))/(X(f))를 구한다. \nㄷ.  입력을 x(t) = ej2πft로 하여 (y(t))/(x(t))를 구한다.\n①ㄱ\n②ㄱ, ㄴ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 3,
+      "explanation": "선형 시불변 시스템에서 H(f)는 h(t)의 푸리에 변환이며, Y(f) = X(f)H(f)이므로 Y(f)/X(f)로도 구한다. 입력이 e^{j2πft}이면 출력은 H(f)e^{j2πft}이므로 y(t)/x(t)도 H(f)이다. 세 방법 모두 옳다.",
+      "choiceNotes": [
+        "ㄱ은 맞지만 입출력 스펙트럼의 비와 복소지수 입력을 쓰는 방법도 옳다.",
+        "ㄷ에서 복소지수함수는 시스템의 고유함수이므로 출력과 입력의 비가 H(f)가 된다.",
+        "ㄴ과 ㄷ은 맞지만 주파수 응답의 정의인 ㄱ이 빠졌다.",
+        "정의, 스펙트럼의 비, 복소지수 입력의 응답을 모두 고른 것이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 16,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-17",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "소스코딩",
+      "prompt": "디지털 데이터를 압축하여 전송량을 줄이는 기법이며, 디지털 통신에서 전송 매체의 한정된 대역폭 특성을 극복하거나 사용자 용량을 증가시킬 목적으로 사용하는 것은?",
+      "options": [
+        "인터리빙(interleaving)",
+        "라인코딩(line coding)",
+        "채널코딩(channel coding)",
+        "소스코딩(source coding)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "디지털 데이터를 압축하여 전송량을 줄이는 기법이며, 디지털 통신에서 "
+            },
+            {
+              "type": "text",
+              "text": "전송 매체의 한정된 대역폭 특성을 극복하거나 사용자 용량을 증가시킬 "
+            },
+            {
+              "type": "text",
+              "text": "목적으로 사용하는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인터리빙("
+              },
+              {
+                "type": "text",
+                "text": "interleaving)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "라인코딩("
+              },
+              {
+                "type": "text",
+                "text": "line coding)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "채널코딩("
+              },
+              {
+                "type": "text",
+                "text": "channel coding)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "소스코딩("
+              },
+              {
+                "type": "text",
+                "text": "source coding)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "디지털 데이터를 압축하여 전송량을 줄이는 기법이며, 디지털 통신에서 전송 매체의 한정된 대역폭 특성을 극복하거나 사용자 용량을 증가시킬 목적으로 사용하는 것은?\n①인터리빙(interleaving)\n②라인코딩(line coding)\n③채널코딩(channel coding)\n④소스코딩(source coding)",
+      "answer": 3,
+      "explanation": "소스코딩은 데이터의 중복을 없애 적은 비트로 나타내는 압축 기법이다. 전송량이 줄어 같은 대역폭으로 더 많은 사용자를 수용할 수 있다.",
+      "choiceNotes": [
+        "인터리빙은 비트의 순서를 섞어 몰려서 생기는 오류를 흩어 놓는다.",
+        "라인코딩은 비트를 기저대역의 전압 파형으로 바꾼다.",
+        "채널코딩은 오류를 찾거나 고치려고 비트를 더하므로 전송량이 늘어난다.",
+        "중복을 제거해 데이터를 압축한다는 설명과 일치한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 17,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-18",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "네트워크 공격 기법",
+      "prompt": "다음에서 설명하는 네트워크 공격 기법은?\n네트워크상에 비정상적인 대규모 접속을 발생시켜 과부하를 유발하여 시스템의 중요 자원을 점거하고 사용 불가능한 상태로 만드는 공격 기법으로 정보 보호의 목적 중 가용성에 대한 공격의 일종으로 볼 수 있다.",
+      "options": [
+        "분산 서비스 거부(DDoS)",
+        "스니핑(sniffing)",
+        "스푸핑(spoofing)",
+        "세션 하이재킹(session hijacking)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 네트워크 공격 기법은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "네트워크상에 비정상적인 대규모 접속을 발생시켜 과부하를 "
+            },
+            {
+              "type": "text",
+              "text": "유발하여 시스템의 중요 자원을 점거하고 사용 불가능한 상태로 "
+            },
+            {
+              "type": "text",
+              "text": "만드는 공격 기법으로 정보 보호의 목적 중 가용성에 대한 공격의 "
+            },
+            {
+              "type": "text",
+              "text": "일종으로 볼 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "분산 서비스 거부("
+              },
+              {
+                "type": "text",
+                "text": "DDoS)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스니핑("
+              },
+              {
+                "type": "text",
+                "text": "sniffing)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스푸핑("
+              },
+              {
+                "type": "text",
+                "text": "spoofing)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "세션 하이재킹("
+              },
+              {
+                "type": "text",
+                "text": "session hijacking)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 네트워크 공격 기법은?\n네트워크상에 비정상적인 대규모 접속을 발생시켜 과부하를 유발하여 시스템의 중요 자원을 점거하고 사용 불가능한 상태로 만드는 공격 기법으로 정보 보호의 목적 중 가용성에 대한 공격의 일종으로 볼 수 있다.\n①분산 서비스 거부(DDoS)\n②스니핑(sniffing)\n③스푸핑(spoofing)\n④세션 하이재킹(session hijacking)",
+      "answer": 0,
+      "explanation": "여러 곳에서 많은 접속을 한꺼번에 보내 시스템의 자원을 바닥내는 공격은 분산 서비스 거부 공격이다. 정당한 사용자가 서비스를 쓰지 못하게 하므로 가용성을 해친다.",
+      "choiceNotes": [
+        "대규모 접속으로 과부하를 일으켜 사용할 수 없게 한다는 설명과 일치한다.",
+        "스니핑은 오가는 데이터를 몰래 엿보는 공격으로 기밀성을 해친다.",
+        "스푸핑은 주소나 신원을 속여 다른 사용자인 것처럼 꾸미는 공격이다.",
+        "세션 하이재킹은 이미 연결된 다른 사람의 세션을 가로채는 공격이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 18,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-19",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "완전 그물형의 링크 수",
+      "prompt": "서로 일대일로 통신할 수 있는 10개의 기기가 있을 때, 모든 기기의 점대점 연결을 위해서 필요한 최소 링크 수는? (단, 각 링크는 전이중(full duplex) 모드를 지원한다고 가정한다)",
+      "options": [
+        "40",
+        "45",
+        "50",
+        "55"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "서로 일대일로 통신할 수 있는 10개의 기기가 있을 때, 모든 기기의 "
+            },
+            {
+              "type": "text",
+              "text": "점대점 연결을 위해서 필요한 최소 링크 수는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 각 링크는 전이중"
+            },
+            {
+              "type": "text",
+              "text": "(full duplex) "
+            },
+            {
+              "type": "text",
+              "text": "모드를 지원한다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "45"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "55"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "서로 일대일로 통신할 수 있는 10개의 기기가 있을 때, 모든 기기의 점대점 연결을 위해서 필요한 최소 링크 수는? (단, 각 링크는 전이중(full duplex) 모드를 지원한다고 가정한다)\n①40\n②45\n③50\n④55",
+      "answer": 1,
+      "explanation": "n개의 기기를 모두 점대점으로 이으려면 n(n − 1)/2개의 링크가 필요하다. n = 10이면 10×9/2 = 45개이다.",
+      "choiceNotes": [
+        "40개로는 두 기기의 조합 45쌍을 모두 이을 수 없다.",
+        "서로 다른 두 기기를 고르는 조합의 수와 같다.",
+        "n²/2로 계산한 값으로 자기 자신과의 연결까지 넣은 것이다.",
+        "n(n + 1)/2로 계산한 값으로 기기가 11개일 때의 링크 수이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 19,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-communications-20",
+      "subjectId": "communications",
+      "kind": "official",
+      "unit": "라인 코드의 선택 기준",
+      "prompt": "디지털 데이터의 기저대역 전송 시 사용되는 라인 코드 펄스 파형을 선택할 때, 고려해야 할 요소가 아닌 것은?",
+      "options": [
+        "비트 동기화",
+        "주파수 대역폭",
+        "에러 검출 용이성",
+        "대역통과 디지털변조 용이성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "디지털 데이터의 기저대역 전송 시 사용되는 라인 코드 펄스 파형을 "
+            },
+            {
+              "type": "text",
+              "text": "선택할 때, 고려해야 할 요소가 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비트 동기화"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "주파수 대역폭"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "에러 검출 용이성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "대역통과 디지털변조"
+              },
+              {
+                "type": "text",
+                "text": " 용이성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "디지털 데이터의 기저대역 전송 시 사용되는 라인 코드 펄스 파형을 선택할 때, 고려해야 할 요소가 아닌 것은?\n①비트 동기화\n②주파수 대역폭\n③에러 검출 용이성\n④대역통과 디지털변조 용이성",
+      "answer": 3,
+      "explanation": "라인 코드는 반송파를 쓰지 않고 기저대역에서 보내는 펄스 파형이다. 따라서 동기, 대역폭, 직류 성분, 오류 검출 등을 살피며 대역통과 변조가 쉬운지는 고려 대상이 아니다.",
+      "choiceNotes": [
+        "파형의 전이가 충분해야 수신기가 비트의 시각을 맞출 수 있다.",
+        "파형에 따라 차지하는 주파수 대역폭이 달라진다.",
+        "AMI처럼 규칙을 어긴 펄스를 보고 오류를 찾을 수 있는 코드가 있다.",
+        "기저대역 전송에서는 반송파를 변조하지 않으므로 답이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 20,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e.hwp",
+        "sha256": "a3ceb5cfeb2e981fda5379b1c07671f71a037dbd25bda507f7dd2b9b2f399a3e",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}
