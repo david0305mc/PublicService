@@ -984,6 +984,12 @@
 
 ### 2023년 지방직 공중보건 B책형
 
-- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-publichealth.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 전체를 자동 대조해 차이 없음. 먹는물 수질기준 별표 1, 정신건강복지법 제3조, 학교보건법 시행령 제23조, 국민건강증진법 시행령 제13조, 검역법 시행규칙의 접촉자 격리기간 참조. 법령은 시험일 당시 기준
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-publichealth.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 전체를 자동 대조해 차이 없음. 먹는물 수질기준 별표 1, 정신건강복지법 제3조, 학교보건법 시행령 제23조, 국민건강증진법 시행령 제13조, 검역법 시행규칙 제14조의3은 반영 뒤 국가법령정보센터에서 시험일 시행본을 열어 일치를 확인했다. 5번 먹는물 수질기준 별표 1의 수치는 별표 원문을 열지 못해 공식 정답과 교과 지식으로만 확인했다
 - 앱 mobile-54ab59c4efaab4f7dc84, 기존 13,820문항 원장 유지, 총 13,840문항. 9급 누적 8,941개. Python 137개, Node 5개, Flutter 769개(360 폭 포함), 이미지 4,042개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,619개 번호에 무효 문항 포함. 다음은 2023 지방직 보건행정 B책형 1번, 이어 기계설계.
+
+### 2023년 지방직 보건행정 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-health.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 전체를 자동 대조해 차이 없음. 의료법 제58조의2~제58조의5, 농어촌의료법 제16·17조와 시행령 제14조·시행규칙 제27조, 노인장기요양보험법 제7조, 국민연금법 제101조의 시험일 시행본 확인. 10번의 법률 이름에 '법'이 빠진 표기는 원문 그대로 보존
+- 앱 mobile-e496b311fe9219ab5985, 기존 13,840문항 원장 유지, 총 13,860문항. 9급 누적 8,961개. Python 137개, Node 5개, Flutter 770개(360 폭 포함), 이미지 4,042개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,599개 번호에 무효 문항 포함. 다음은 2023 지방직 기계설계 B책형 1번, 이어 기계일반.
