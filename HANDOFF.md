@@ -1359,3 +1359,9 @@
 - [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2022-construction.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 노인복지법·주택법 시행령·피난방화규칙 조문 대조. 편의증진법 시행규칙 별표 1은 열지 않음
 - 앱 mobile-750210f7e05bc8a27596, 기존 15,060문항 원장 유지, 총 15,080문항. 9급 누적 10,181개. Python 147개, Node 5개, Flutter 888개(360 폭 포함), 이미지 4,236개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,379개 번호에 무효 문항 포함. 다음은 2022 국가직 조경학 가책형 1번.
+
+### 2022년 국가직 조경학 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2022-landscape.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면 대조. 조경설계기준과 시방서 원문은 따로 열지 않음
+- 앱 mobile-c3befab4bde918f3e6fe, 기존 15,080문항 원장 유지, 총 15,100문항. 9급 누적 10,201개. Python 147개, Node 5개, Flutter 889개(360 폭 포함), 이미지 4,236개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,359개 번호에 무효 문항 포함. 다음은 2022 국가직 조경계획및설계 가책형 1번.
