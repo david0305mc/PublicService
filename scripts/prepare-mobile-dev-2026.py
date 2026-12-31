@@ -876,6 +876,16 @@ def industrial_formula(script):
 def chemical_box(xml, local_industrial=False):
     # One-cell source boxes also contain styled formula fragments and inline equations.
     root = ET.fromstring(xml)
+    if 'Prandtl' in xml and 'Biot' in xml:
+        # In local 2024 item 19, the three fractions use nested two-row tables.
+        fractions = root.findall('.//{*}tbl')
+        assert len(fractions) == 3
+        for fraction in fractions:
+            cells = fraction.findall('./{*}tr/{*}tc')
+            assert [c.get('borderFillIDRef') for c in cells] == ['13', '14']
+            value = ' / '.join(''.join(c.itertext()) for c in cells)
+            fraction.clear()
+            ET.SubElement(fraction, root.tag.rsplit('}', 1)[0] + '}t').text = value
     if '총 내부에너지 변화' in xml:
         rows = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
                 for tr in root.findall('./{*}tr')]

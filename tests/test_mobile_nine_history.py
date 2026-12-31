@@ -1021,6 +1021,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('비공유 전자쌍', rows[17]['media'][0]['alt'])
         self.assertIn('sp²', rows[17]['options'][3])
 
+    def test_2024_local_chemicalengineering(self):
+        rows = read('mobile/content/nine-history/local-2024-chemicalengineering.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [3, 1, 4, 2, 3, 2, 2, 2, 1, 4, 1, 2, 4, 3, 4, 4, 3, 4, 1, 3])
+        self.assertIn('운동량 확산도 / 열 확산도', rows[18]['prompt'])
+        self.assertIn('유체의 전도에 의한 열전달 / 유체의 대류에 의한 열전달', rows[18]['prompt'])
+        self.assertIn('표면에서의 대류 열전달 / 물체 내부에서의 전도 열전달', rows[18]['prompt'])
+        self.assertIn('세공입구', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
