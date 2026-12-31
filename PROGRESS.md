@@ -3387,3 +3387,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 건축계획](mobile/content/reviews/nine-national-2023-construction.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,801개 수록.
 
 [국가직 안전관리론](mobile/content/reviews/nine-national-2023-safety.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,821개 수록.
+
+[국가직 기계일반](mobile/content/reviews/nine-national-2023-machine.json) 2023년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,841개 수록.

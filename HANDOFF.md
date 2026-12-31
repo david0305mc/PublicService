@@ -1143,3 +1143,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2023-safety.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 시설물안전법 7조, 산업안전보건법 19조·시행령 42조, 다중이용업소법 5조, 소방시설법 2조, 식품안전기본법 6·7조, 소방기본법 16조의2·16조의3, 도로교통법 2조, 테러방지법 5조, 중대재해처벌법 2조는 시험일 원문 대조. 위험물 별표 1과 교통안전도 평가지수 별표는 원문 미개봉
 - 앱 mobile-903d8518de9b108b4974, 기존 14,340문항 원장 유지, 총 14,360문항. 9급 누적 9,461개. Python 141개, Node 5개, Flutter 852개(360 폭 포함), 이미지 4,167개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,099개 번호에 무효 문항 포함. 다음은 2023 국가직 기계일반 나책형 1번.
+
+### 2023년 국가직 기계일반 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2023-machine.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 7번 적분, 3번 유효지름, 20번 출력식 검산
+- 앱 mobile-1cccdf89233846727c98, 기존 14,360문항 원장 유지, 총 14,380문항. 9급 누적 9,481개. Python 141개, Node 5개, Flutter 853개(360 폭 포함), 이미지 4,167개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,079개 번호에 무효 문항 포함. 다음은 2023 국가직 식용작물 나책형 1번.
