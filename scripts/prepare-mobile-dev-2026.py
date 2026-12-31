@@ -2131,6 +2131,8 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = '사용자 패스워드와 (가)를 합쳐 (나)에 입력한 뒤 암호화된 패스워드를 (다)에 저장하는 흐름'
         if folder == 'images/national/2024/landscape/' and n == 11:
             paths['alt'] = '오른쪽 위로 뻗은 가지의 아래에 A, 그보다 바깥쪽 위에 B가 있다. 줄기와 가지가 만나는 위쪽 선이 ㉠, 아래쪽의 부푼 부분이 ㉡이다.'
+        if folder == 'images/local/2024/forest/' and n == 9:
+            paths['alt'] = '40·60·80년생 상층목 아래 작은 나무들이 여러 줄기로 모여 있고 하층 줄기에 가로선이 표시된 중림'
         if folder == 'images/local/2024/machines/':
             paths['alt'] = {13: '정격속도 왼쪽 (가)에서 최대토크가 일정하고 오른쪽 (나)에서는 감소하는 속도별 토크 곡선',
                             19: '돌극 회전자의 d축과 q축, 회전자계 방향과 d축 사이의 각 δ',

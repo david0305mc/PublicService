@@ -960,6 +960,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('OWL', rows[17]['prompt'])
         self.assertIn('PLoS', rows[19]['options'][2])
 
+    def test_2024_local_forest(self):
+        rows = read('mobile/content/nine-history/local-2024-forest.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 2, 3, 1, 2, 1, 3, 4, 3, 2, 4, 4, 1, 3, 1, 4, 1, 3, 4, 2])
+        self.assertIn('Pinus koraiensis', rows[0]['options'][1])
+        self.assertIn('프랑스법', rows[4]['prompt'])
+        self.assertEqual([q['number'] for q in rows if q['media']], [9])
+        self.assertIn('하층', rows[8]['media'][0]['alt'])
+        self.assertIn('1.5세대', rows[17]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -884,3 +884,10 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-libraryreference.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. [KERIS](https://www.keris.or.kr/whitePaper/2018_study/keris_2018_ko_sample.pdf#page=178), [WorldCat](https://www.oclc.org/en/worldcat/inside-worldcat.html), [IFLA 윤리강령](https://repository.ifla.org/bitstreams/d0f63f85-551f-429e-a723-225a44ec5bc1/download), [쿨타우 ISP](https://wp.comminfo.rutgers.edu/ckuhlthau/information-search-process/), [Crossref](https://support.crossref.org/hc/en-us/articles/214669823-Constructing-your-identifiers), [W3C OWL](https://www.w3.org/OWL/) 참조. 7·12번 대응표와 18번 영문 원문 유지.
 - 앱 mobile-2b7cdc6c2cf7c9c317bf, 기존 13,500문항 원장 유지, 총 13,520문항. 9급 누적 8,621개. Python 121개, Node 5개, Flutter 518개(360 폭 포함), 이미지 3,964개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,939개 번호에 무효 문항 포함. 다음은 2024 지방직 조림 C책형 1번, 이어 지방세법.
+
+### 2024년 지방직 조림 C책형
+
+- [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-forest.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 9번 중림의 상층목과 가로선이 있는 하층을 원본 TIFF와 대조하고 WebP 픽셀 일치 확인. [미국 농무부 백합나무 분포](https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_litu.pdf), [리기다소나무 구과](https://www.srs.fs.usda.gov/pubs/ja/2011/ja_2011_jenkins_001.pdf) 참조. 4·13번 수종별 부후·내화성은 출제 지문과 정답 기준의 자체 해설이며 현장 관리 지침으로 일반화하지 않는다.
+- 앱 mobile-7fdbab418521b4f82953, 기존 13,520문항 원장 유지, 총 13,540문항. 9급 누적 8,641개. Python 122개, Node 5개, Flutter 529개(360 폭 포함), 이미지 3,965개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,919개 번호에 무효 문항 포함. 다음은 2024 지방직 지방세법 C책형 1번, 이어 지적전산학개론.
+- 스테이징한 전체 트리의 깨끗한 체크아웃에서 앱을 생성하고 원장·이력·앱 인덱스 일치를 확인했다.
