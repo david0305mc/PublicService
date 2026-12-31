@@ -1641,3 +1641,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-security.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 19번은 공식 복수정답 ①·② 반영. 시험일 법령 조문 대조, 인증 고시 별표와 표준 원문은 따로 열지 않음
 - 앱 mobile-c91612ce5f665d60f72e, 기존 15,998문항 원장 유지, 총 16,018문항. 9급 누적 11,119개. Python 148개, Node 5개, Flutter 935개(360 폭 포함), 이미지 4,318개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 441개 번호에 무효 문항 포함. 다음은 2022 지방직 재난관리론 A책형 1번.
+
+### 2022년 지방직 재난관리론 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-disaster.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 재난 및 안전관리 기본법과 시행령 조문 대조. 시행령 별표 1의3 원문은 따로 열지 않음
+- 앱 mobile-d29c0604109475578316, 기존 16,018문항 원장 유지, 총 16,038문항. 9급 누적 11,139개. Python 148개, Node 5개, Flutter 936개(360 폭 포함), 이미지 4,318개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 421개 번호에 무효 문항 포함. 다음은 2022 지방직 기계일반 A책형 1번.
