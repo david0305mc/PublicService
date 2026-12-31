@@ -1,0 +1,3509 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-national-security-01",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "정보보호의 목표",
+      "prompt": "사용자의 신원을 검증하고 전송된 메시지의 출처를 확인하는 정보보호 개념은?",
+      "options": [
+        "무결성",
+        "기밀성",
+        "인증성",
+        "가용성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "사용자의 신원을 검증하고 전송된 메시지의 출처를 확인하는 "
+            },
+            {
+              "type": "text",
+              "text": "정보보호 개념은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "무결성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기밀성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "가용성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "사용자의 신원을 검증하고 전송된 메시지의 출처를 확인하는 정보보호 개념은?\n①무결성\n②기밀성\n③인증성\n④가용성",
+      "answer": 2,
+      "explanation": "인증성은 상대가 주장하는 신원이 맞는지, 메시지가 그 사람에게서 온 것인지 확인하는 성질이다.",
+      "choiceNotes": [
+        "데이터가 허락 없이 바뀌지 않았음을 보장한다.",
+        "허가받지 않은 사람이 내용을 알지 못하게 한다.",
+        "사용자의 신원과 메시지의 출처를 확인하는 개념이다.",
+        "필요한 때에 서비스와 정보를 쓸 수 있게 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-02",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "TCP의 특징",
+      "prompt": "TCP에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "비연결 지향 프로토콜이다.",
+        "3-Way Handshaking을 통해 서비스를 연결 설정한다.",
+        "포트 번호를 이용하여 서비스들을 구별하여 제공할 수 있다.",
+        "SYN Flooding 공격은 TCP 취약점에 대한 공격이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TCP"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비연결 지향 프로토콜이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3-Way Handshaking"
+              },
+              {
+                "type": "text",
+                "text": "을 통해 서비스를 연결 설정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "포트 번호를 이용하여 서비스들을 구별하여 제공할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SYN Flooding "
+              },
+              {
+                "type": "text",
+                "text": "공격은 "
+              },
+              {
+                "type": "text",
+                "text": "TCP "
+              },
+              {
+                "type": "text",
+                "text": "취약점에 대한 공격이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TCP에 대한 설명으로 옳지 않은 것은?\n①비연결 지향 프로토콜이다.\n②3-Way Handshaking을 통해 서비스를 연결 설정한다.\n③포트 번호를 이용하여 서비스들을 구별하여 제공할 수 있다.\n④SYN Flooding 공격은 TCP 취약점에 대한 공격이다.",
+      "answer": 0,
+      "explanation": "TCP는 데이터를 보내기 전에 연결을 맺는 연결 지향 프로토콜이다. 비연결 지향은 UDP의 특징이다.",
+      "choiceNotes": [
+        "3-Way Handshaking으로 연결을 맺는 TCP와 반대되는 성질이다.",
+        "SYN, SYN+ACK, ACK를 주고받아 연결을 맺는다.",
+        "포트 번호로 같은 호스트 안의 서비스를 구별한다.",
+        "반쯤 열린 연결을 쌓아 접속 대기열을 고갈시킨다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-03",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "암호 알고리즘의 분류",
+      "prompt": "암호 알고리즘에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "일반적으로 대칭키 암호 알고리즘은 비대칭키 암호 알고리즘에 비하여 빠르다.",
+        "대칭키 암호 알고리즘에는 Diffie-Hellman 알고리즘이 있다.",
+        "비대칭키 암호 알고리즘에는 타원 곡선 암호 알고리즘이 있다.",
+        "인증서는 비대칭키 암호 알고리즘에서 사용하는 공개키 정보를 포함하고 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "암호 알고리즘에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "일반적으로 대칭키 암호 알고리즘은 비대칭키 암호 알고리즘에 "
+              },
+              {
+                "type": "text",
+                "text": "비하여 빠르다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "대칭키 암호 알고리즘에는 "
+              },
+              {
+                "type": "text",
+                "text": "Diffie-Hellman "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비대칭키 암호 알고리즘에는 타원 곡선 암호 알고리즘이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증서는 비대칭키 암호 알고리즘에서 사용하는 공개키 정보를 "
+              },
+              {
+                "type": "text",
+                "text": "포함하고 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "암호 알고리즘에 대한 설명으로 옳지 않은 것은?\n①일반적으로 대칭키 암호 알고리즘은 비대칭키 암호 알고리즘에 비하여 빠르다.\n②대칭키 암호 알고리즘에는 Diffie-Hellman 알고리즘이 있다.\n③비대칭키 암호 알고리즘에는 타원 곡선 암호 알고리즘이 있다.\n④인증서는 비대칭키 암호 알고리즘에서 사용하는 공개키 정보를 포함하고 있다.",
+      "answer": 1,
+      "explanation": "Diffie-Hellman은 공개값을 주고받아 비밀키를 함께 만드는 공개키 방식이다. 대칭키 암호에는 AES, SEED, ARIA 등이 있다.",
+      "choiceNotes": [
+        "단순한 치환과 전치를 쓰므로 큰 수 연산보다 빠르다.",
+        "비대칭키 계열의 키 합의 방식을 대칭키로 분류했다.",
+        "타원곡선 이산대수 문제의 어려움을 이용한다.",
+        "소유자의 공개키를 인증기관이 서명해 보증한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-04",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "TCP 세션 하이재킹",
+      "prompt": "TCP 세션 하이재킹에 대한 설명으로 옳은 것은?",
+      "options": [
+        "서버와 클라이언트가 통신할 때 TCP의 시퀀스 넘버를 제어하는 데 문제점이 있음을 알고 이를 이용한 공격이다.",
+        "공격 대상이 반복적인 요구와 수정을 계속하여 시스템 자원을 고갈시킨다.",
+        "데이터의 길이에 대한 불명확한 정의를 악용한 덮어쓰기로 인해 발생한다.",
+        "사용자의 동의 없이 컴퓨터에 불법적으로 설치되어 문서나 그림 파일 등을 암호화한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TCP "
+            },
+            {
+              "type": "text",
+              "text": "세션 하이재킹에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "서버와 클라이언트가 통신할 때 "
+              },
+              {
+                "type": "text",
+                "text": "TCP"
+              },
+              {
+                "type": "text",
+                "text": "의 시퀀스 넘버를 "
+              },
+              {
+                "type": "text",
+                "text": "제어하는 데 문제점이 있음을 알고 이를 이용한 공격이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공격 대상이 반복적인 요구와 수정을 계속하여 시스템 자원을 "
+              },
+              {
+                "type": "text",
+                "text": "고갈시킨다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "데이터의 길이에 대한 불명확한 정의를 악용한 덮어쓰기로 "
+              },
+              {
+                "type": "text",
+                "text": "인해 발생한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자의 동의 없이 컴퓨터에 불법적으로 설치되어 문서나 "
+              },
+              {
+                "type": "text",
+                "text": "그림 파일 등을 암호화한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TCP 세션 하이재킹에 대한 설명으로 옳은 것은?\n①서버와 클라이언트가 통신할 때 TCP의 시퀀스 넘버를 제어하는 데 문제점이 있음을 알고 이를 이용한 공격이다.\n②공격 대상이 반복적인 요구와 수정을 계속하여 시스템 자원을 고갈시킨다.\n③데이터의 길이에 대한 불명확한 정의를 악용한 덮어쓰기로 인해 발생한다.\n④사용자의 동의 없이 컴퓨터에 불법적으로 설치되어 문서나 그림 파일 등을 암호화한다.",
+      "answer": 0,
+      "explanation": "세션 하이재킹은 TCP가 순서번호로 통신을 이어 가는 약점을 이용한다. 공격자는 번호를 맞추어 이미 인증된 연결에 끼어든다.",
+      "choiceNotes": [
+        "순서번호 제어의 약점을 노린다는 핵심이 들어맞는다.",
+        "자원을 고갈시키는 서비스 거부 공격의 설명이다.",
+        "입력 길이를 검사하지 않아 생기는 버퍼 오버플로의 설명이다.",
+        "파일을 암호화하고 돈을 요구하는 랜섬웨어의 설명이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-05",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "생체 인증의 오류율",
+      "prompt": "생체 인증 측정에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "FRR는 권한이 없는 사람이 인증을 시도했을 때 실패하는 비율이다.",
+        "생체 인식 시스템의 성능을 평가하는 지표로는 FAR, EER, FRR 등이 있다.",
+        "생체 인식 정보는 신체적 특징과 행동적 특징을 이용하는 것들로 분류한다.",
+        "FAR는 권한이 없는 사람이 인증을 시도했을 때 성공하는 비율이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "생체 인증 측정에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FRR"
+              },
+              {
+                "type": "text",
+                "text": "는 권한이 없는 사람이 인증을 시도했을 때 실패하는 "
+              },
+              {
+                "type": "text",
+                "text": "비율이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "생체 인식 시스템의 성능을 평가하는 지표로는 "
+              },
+              {
+                "type": "text",
+                "text": "FAR, EER, "
+              },
+              {
+                "type": "text",
+                "text": "FRR "
+              },
+              {
+                "type": "text",
+                "text": "등이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "생체 인식 정보는 신체적 특징과 행동적 특징을 이용하는 "
+              },
+              {
+                "type": "text",
+                "text": "것들로 분류한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FAR"
+              },
+              {
+                "type": "text",
+                "text": "는 권한이 없는 사람이 인증을 시도했을 때 성공하는 "
+              },
+              {
+                "type": "text",
+                "text": "비율이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "생체 인증 측정에 대한 설명으로 옳지 않은 것은?\n①FRR는 권한이 없는 사람이 인증을 시도했을 때 실패하는 비율이다.\n②생체 인식 시스템의 성능을 평가하는 지표로는 FAR, EER, FRR 등이 있다.\n③생체 인식 정보는 신체적 특징과 행동적 특징을 이용하는 것들로 분류한다.\n④FAR는 권한이 없는 사람이 인증을 시도했을 때 성공하는 비율이다.",
+      "answer": 0,
+      "explanation": "FRR은 정당한 사용자를 잘못 거부하는 비율이다. 권한이 없는 사람이 거부되는 것은 정상적인 동작이다.",
+      "choiceNotes": [
+        "거부된 대상을 정당한 사용자가 아닌 권한 없는 사람으로 바꾸었다.",
+        "EER은 FAR과 FRR이 같아지는 지점의 오류율이다.",
+        "지문·홍채는 신체적, 서명·걸음걸이는 행동적 특징이다.",
+        "침입자를 정당한 사용자로 잘못 받아들이는 비율이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-06",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "카운터 운영모드",
+      "prompt": "블록암호 카운터 운영모드에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "암호화와 복호화는 같은 구조로 구성되어 있다.",
+        "병렬로 처리할 수 있는 능력에 따라 처리속도가 결정된다.",
+        "카운터를 암호화하고 평문블록과 XOR하여 암호블록을 생성한다.",
+        "블록을 순차적으로 암호화․복호화 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "블록암호 카운터 운영모드에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "암호화와 복호화는 같은 구조로 구성되어 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "병렬로 처리할 수 있는 능력에 따라 처리속도가 결정된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "카운터를 암호화하고 평문블록과 "
+              },
+              {
+                "type": "text",
+                "text": "XOR"
+              },
+              {
+                "type": "text",
+                "text": "하여 암호블록을 생성"
+              },
+              {
+                "type": "text",
+                "text": "한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "블록을 순차적으로 암호화"
+              },
+              {
+                "type": "text",
+                "text": "․"
+              },
+              {
+                "type": "text",
+                "text": "복호화 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "블록암호 카운터 운영모드에 대한 설명으로 옳지 않은 것은?\n①암호화와 복호화는 같은 구조로 구성되어 있다.\n②병렬로 처리할 수 있는 능력에 따라 처리속도가 결정된다.\n③카운터를 암호화하고 평문블록과 XOR하여 암호블록을 생성한다.\n④블록을 순차적으로 암호화․복호화 한다.",
+      "answer": 3,
+      "explanation": "CTR 모드는 블록마다 다른 카운터를 암호화하므로 앞 블록을 기다릴 필요가 없다. 여러 블록을 동시에 암호화하거나 복호화할 수 있다.",
+      "choiceNotes": [
+        "둘 다 카운터를 암호화한 값과 XOR하므로 구조가 같다.",
+        "블록이 서로 독립적이라 병렬 처리량만큼 빨라진다.",
+        "키 스트림을 만들어 평문과 XOR하는 방식이다.",
+        "CBC 암호화처럼 앞 블록에 의존하는 것으로 설명했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-07",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "AES의 라운드 구조",
+      "prompt": "AES 알고리즘에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "대먼과 리즈먼이 제출한 Rijndael이 AES 알고리즘으로 선정되었다.",
+        "암호화 과정의 모든 라운드에서 SubBytes, ShiftRows, MixColumns, AddRoundKey 연산을 수행한다.",
+        "키의 길이는 128, 192, 256 bit의 크기를 사용한다.",
+        "입력 블록은 128 bit이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "AES "
+            },
+            {
+              "type": "text",
+              "text": "알고리즘에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "대먼과 리즈먼이 제출한 "
+              },
+              {
+                "type": "text",
+                "text": "Rijndael"
+              },
+              {
+                "type": "text",
+                "text": "이 "
+              },
+              {
+                "type": "text",
+                "text": "AES "
+              },
+              {
+                "type": "text",
+                "text": "알고리즘으로 "
+              },
+              {
+                "type": "text",
+                "text": "선정되었다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "암호화 과정의 모든 라운드에서 "
+              },
+              {
+                "type": "text",
+                "text": "SubBytes, ShiftRows, "
+              },
+              {
+                "type": "text",
+                "text": "MixColumns, AddRoundKey "
+              },
+              {
+                "type": "text",
+                "text": "연산을 수행한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "키의 길이는 128, 192, 256 "
+              },
+              {
+                "type": "text",
+                "text": "bit"
+              },
+              {
+                "type": "text",
+                "text": "의 크기를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입력 블록은 128 "
+              },
+              {
+                "type": "text",
+                "text": "bit"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "AES 알고리즘에 대한 설명으로 옳지 않은 것은?\n①대먼과 리즈먼이 제출한 Rijndael이 AES 알고리즘으로 선정되었다.\n②암호화 과정의 모든 라운드에서 SubBytes, ShiftRows, MixColumns, AddRoundKey 연산을 수행한다.\n③키의 길이는 128, 192, 256 bit의 크기를 사용한다.\n④입력 블록은 128 bit이다.",
+      "answer": 1,
+      "explanation": "AES의 마지막 라운드에는 MixColumns가 없다. 나머지 라운드에서는 SubBytes, ShiftRows, MixColumns, AddRoundKey를 차례로 수행한다.",
+      "choiceNotes": [
+        "공모에 나온 Rijndael이 2001년 표준으로 채택되었다.",
+        "마지막 라운드까지 MixColumns를 수행한다고 했다.",
+        "키 길이에 따라 10, 12, 14라운드를 수행한다.",
+        "키 길이와 관계없이 한 블록은 16바이트다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-08",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "비트코인의 머클 루트",
+      "prompt": "비트코인 블록 헤더의 구조에서 머클 루트에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "머클 트리 루트의 해시값이다.",
+        "머클 트리는 이진트리 형태이다.",
+        "SHA-256으로 해시값을 계산한다.",
+        "필드의 크기는 64바이트이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비트코인 블록 헤더의 구조에서 머클 루트에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "머클 트리 루트의 해시값이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "머클 트리는 이진트리 형태이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SHA-256"
+              },
+              {
+                "type": "text",
+                "text": "으로 해시값을 계산한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "필드의 크기는 64바이트이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비트코인 블록 헤더의 구조에서 머클 루트에 대한 설명으로 옳지 않은 것은?\n①머클 트리 루트의 해시값이다.\n②머클 트리는 이진트리 형태이다.\n③SHA-256으로 해시값을 계산한다.\n④필드의 크기는 64바이트이다.",
+      "answer": 3,
+      "explanation": "머클 루트는 SHA-256을 두 번 적용한 해시값이므로 256비트, 곧 32바이트다. 64바이트가 아니다.",
+      "choiceNotes": [
+        "거래들의 해시를 짝지어 올라간 맨 위의 값이다.",
+        "두 해시를 이어 한 상위 노드를 만드는 구조다.",
+        "거래와 중간 노드에 SHA-256을 두 번씩 적용한다.",
+        "SHA-256 출력 길이의 두 배를 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-09",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "SET의 구성과 절차",
+      "prompt": "SET에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "인터넷에서 신용카드를 지불수단으로 이용하기 위한 기술이다.",
+        "인증기관은 SET에 참여하는 모든 구성원의 정당성을 보장한다.",
+        "고객등록에서는 지불 게이트웨이를 통하여 고객의 등록과 인증서의 처리가 이루어진다.",
+        "상점등록에서는 인증 허가 기관에 등록하여 자신의 인증서를 만들어야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SET"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인터넷에서 신용카드를 지불수단으로 이용하기 위한 기술이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증기관은 "
+              },
+              {
+                "type": "text",
+                "text": "SET"
+              },
+              {
+                "type": "text",
+                "text": "에 참여하는 모든 구성원의 정당성을 보장한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "고객등록에서는 지불 게이트웨이를 통하여 고객의 등록과 "
+              },
+              {
+                "type": "text",
+                "text": "인증서의 처리가 이루어진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "상점등록에서는 인증 허가 기관에 등록하여 자신의 인증서를 "
+              },
+              {
+                "type": "text",
+                "text": "만들어야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SET에 대한 설명으로 옳지 않은 것은?\n①인터넷에서 신용카드를 지불수단으로 이용하기 위한 기술이다.\n②인증기관은 SET에 참여하는 모든 구성원의 정당성을 보장한다.\n③고객등록에서는 지불 게이트웨이를 통하여 고객의 등록과 인증서의 처리가 이루어진다.\n④상점등록에서는 인증 허가 기관에 등록하여 자신의 인증서를 만들어야 한다.",
+      "answer": 2,
+      "explanation": "SET에서 카드 소지자의 등록과 인증서 발급은 인증기관이 처리한다. 지불 게이트웨이는 상점의 지불 요청을 카드사 망으로 이어 준다.",
+      "choiceNotes": [
+        "인터넷의 신용카드 결제를 보호하려고 만든 규약이다.",
+        "고객, 상점, 지불 게이트웨이에 인증서를 발급해 신원을 보증한다.",
+        "고객등록을 맡는 인증기관의 자리에 지불 게이트웨이를 넣었다.",
+        "상점도 인증기관에 등록해 서명과 키 교환용 인증서를 받는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-10",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "개인정보 처리의 위탁",
+      "prompt": "｢개인정보 보호법｣ 제26조(업무위탁에 따른 개인정보의 처리 제한)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "위탁자가 재화 또는 서비스를 홍보하거나 판매를 권유하는 업무를 위탁하는 경우에는 대통령령으로 정하는 방법에 따라 위탁하는 업무의 내용과 수탁자를 정보주체에게 알려야 한다.",
+        "위탁자는 업무 위탁으로 인하여 정보주체의 개인정보가 분실ㆍ도난ㆍ유출ㆍ위조ㆍ변조 또는 훼손되지 아니하도록 수탁자를 교육하고, 처리 현황 점검 등 대통령령으로 정하는 바에 따라 수탁자가 개인정보를 안전하게 처리하는지를 감독하여야 한다.",
+        "수탁자는 개인정보처리자로부터 위탁받은 해당 업무 범위를 초과하여 개인정보를 이용하거나 제3자에게 제공할 수 있다.",
+        "수탁자가 위탁받은 업무와 관련하여 개인정보를 처리하는 과정에서 ｢개인정보 보호법｣을 위반하여 발생한 손해배상책임에 대하여 수탁자를 개인정보처리자의 소속 직원으로 본다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "개인정보 보호법"
+            },
+            {
+              "type": "text",
+              "text": "｣ "
+            },
+            {
+              "type": "text",
+              "text": "제26조(업무위탁에 따른 개인정보의 처리 제한)에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위탁자가 재화 또는 서비스를 홍보하거나 판매를 권유하는 "
+              },
+              {
+                "type": "text",
+                "text": "업무를 위탁하는 경우에는 대통령령으로 정하는 방법에 따라 "
+              },
+              {
+                "type": "text",
+                "text": "위탁하는 업무의 내용과 수탁자를 정보주체에게 알려야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위탁자는 업무 위탁으로 인하여 정보주체의 개인정보가 분실"
+              },
+              {
+                "type": "text",
+                "text": "ㆍ도난ㆍ유출ㆍ위조ㆍ변조 또는 훼손되지 아니하도록 수탁자를 "
+              },
+              {
+                "type": "text",
+                "text": "교육하고, 처리 현황 점검 등 대통령령으로 정하는 바에 따라 "
+              },
+              {
+                "type": "text",
+                "text": "수탁자가 개인정보를 안전하게 처리하는지를 감독하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수탁자는 개인정보처리자로부터 위탁받은 해당 업무 범위를 "
+              },
+              {
+                "type": "text",
+                "text": "초과하여 개인정보를 이용하거나 제3자에게 제공할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수탁자가 위탁받은 업무와 관련하여 개인정보를 처리하는 "
+              },
+              {
+                "type": "text",
+                "text": "과정에서 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "개인정보 보호법"
+              },
+              {
+                "type": "text",
+                "text": "｣"
+              },
+              {
+                "type": "text",
+                "text": "을 위반하여 발생한 손해배상책임에 "
+              },
+              {
+                "type": "text",
+                "text": "대하여 수탁자를 개인정보처리자의 소속 직원으로 본다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢개인정보 보호법｣ 제26조(업무위탁에 따른 개인정보의 처리 제한)에 대한 설명으로 옳지 않은 것은?\n①위탁자가 재화 또는 서비스를 홍보하거나 판매를 권유하는 업무를 위탁하는 경우에는 대통령령으로 정하는 방법에 따라 위탁하는 업무의 내용과 수탁자를 정보주체에게 알려야 한다.\n②위탁자는 업무 위탁으로 인하여 정보주체의 개인정보가 분실ㆍ도난ㆍ유출ㆍ위조ㆍ변조 또는 훼손되지 아니하도록 수탁자를 교육하고, 처리 현황 점검 등 대통령령으로 정하는 바에 따라 수탁자가 개인정보를 안전하게 처리하는지를 감독하여야 한다.\n③수탁자는 개인정보처리자로부터 위탁받은 해당 업무 범위를 초과하여 개인정보를 이용하거나 제3자에게 제공할 수 있다.\n④수탁자가 위탁받은 업무와 관련하여 개인정보를 처리하는 과정에서 ｢개인정보 보호법｣을 위반하여 발생한 손해배상책임에 대하여 수탁자를 개인정보처리자의 소속 직원으로 본다.",
+      "answer": 2,
+      "explanation": "개인정보 보호법 제26조 제5항은 수탁자가 위탁받은 업무 범위를 넘어 개인정보를 이용하거나 제3자에게 제공하지 못하게 한다.",
+      "choiceNotes": [
+        "제3항이 정한 홍보·판매 권유 업무의 통지의무다.",
+        "제4항이 정한 위탁자의 교육과 감독의무다.",
+        "제5항의 금지를 할 수 있다는 내용으로 뒤집었다.",
+        "제6항이 손해배상책임에 관하여 소속 직원으로 본다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-11",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "IPv6 주소",
+      "prompt": "IPv6에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "IP주소 부족 문제를 해결하기 위하여 등장하였다.",
+        "128 bit 주소공간을 제공한다.",
+        "유니캐스트는 단일 인터페이스를 정의한다.",
+        "목적지 주소는 유니캐스트, 애니캐스트, 브로드캐스트 주소로 구분된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "IPv6"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IP"
+              },
+              {
+                "type": "text",
+                "text": "주소 부족 문제를 해결하기 위하여 등장하였다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "128 bit "
+              },
+              {
+                "type": "text",
+                "text": "주소공간을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "유니캐스트는 단일 인터페이스를 정의한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "목적지 주소는 유니캐스트, 애니캐스트, 브로드캐스트 주소로 "
+              },
+              {
+                "type": "text",
+                "text": "구분된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "IPv6에 대한 설명으로 옳지 않은 것은?\n①IP주소 부족 문제를 해결하기 위하여 등장하였다.\n②128 bit 주소공간을 제공한다.\n③유니캐스트는 단일 인터페이스를 정의한다.\n④목적지 주소는 유니캐스트, 애니캐스트, 브로드캐스트 주소로 구분된다.",
+      "answer": 3,
+      "explanation": "IPv6 주소는 유니캐스트, 애니캐스트, 멀티캐스트로 나눈다. 브로드캐스트는 없애고 그 기능을 멀티캐스트로 대신한다.",
+      "choiceNotes": [
+        "32비트인 IPv4 주소가 모자라는 문제에서 나왔다.",
+        "2의 128제곱 개의 주소를 나타낼 수 있다.",
+        "패킷은 그 주소를 가진 한 인터페이스로 전달된다.",
+        "멀티캐스트의 자리에 IPv6에 없는 브로드캐스트를 넣었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-12",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "SSH의 프로토콜",
+      "prompt": "SSH를 구성하는 프로토콜에 대한 설명으로 옳은 것은?",
+      "options": [
+        "SSH는 보통 TCP상에서 수행되는 3개의 프로토콜로 구성된다.",
+        "연결 프로토콜은 서버에게 사용자를 인증한다.",
+        "전송계층 프로토콜은 SSH 연결을 사용하여 한 개의 논리적 통신 채널을 다중화한다.",
+        "사용자 인증 프로토콜은 전방향 안전성을 만족하는 서버인증만을 제공한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SSH"
+            },
+            {
+              "type": "text",
+              "text": "를 구성하는 프로토콜에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SSH"
+              },
+              {
+                "type": "text",
+                "text": "는 보통 "
+              },
+              {
+                "type": "text",
+                "text": "TCP"
+              },
+              {
+                "type": "text",
+                "text": "상에서 수행되는 3개의 프로토콜로 구성된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연결 프로토콜은 서버에게 사용자를 인증한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송계층 프로토콜은 "
+              },
+              {
+                "type": "text",
+                "text": "SSH "
+              },
+              {
+                "type": "text",
+                "text": "연결을 사용하여 한 개의 논리적 "
+              },
+              {
+                "type": "text",
+                "text": "통신 채널을 다중화한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자 인증 프로토콜은 전방향 안전성을 만족하는 서버인증만을 "
+              },
+              {
+                "type": "text",
+                "text": "제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SSH를 구성하는 프로토콜에 대한 설명으로 옳은 것은?\n①SSH는 보통 TCP상에서 수행되는 3개의 프로토콜로 구성된다.\n②연결 프로토콜은 서버에게 사용자를 인증한다.\n③전송계층 프로토콜은 SSH 연결을 사용하여 한 개의 논리적 통신 채널을 다중화한다.\n④사용자 인증 프로토콜은 전방향 안전성을 만족하는 서버인증만을 제공한다.",
+      "answer": 0,
+      "explanation": "SSH는 TCP 위에서 전송계층, 사용자 인증, 연결 프로토콜의 세 부분으로 이루어진다.",
+      "choiceNotes": [
+        "TCP 위에 놓인 세 프로토콜의 구성을 바르게 설명한다.",
+        "서버에게 사용자를 인증하는 것은 사용자 인증 프로토콜이다.",
+        "채널의 다중화는 연결 프로토콜이 맡는다.",
+        "서버인증과 전방향 안전성은 전송계층 프로토콜이 제공한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-13",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "보안 평가기준",
+      "prompt": "유럽의 국가들에 의해 제안된 것으로 자국의 정보보호 시스템을 평가하기 위하여 제정된 기준은?",
+      "options": [
+        "TCSEC",
+        "ITSEC",
+        "PIMS",
+        "ISMS-P"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "유럽의 국가들에 의해 제안된 것으로 자국의 정보보호 시스템을 "
+            },
+            {
+              "type": "text",
+              "text": "평가하기 위하여 제정된 기준은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TCSEC"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ITSEC"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PIMS"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ISMS-P"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "유럽의 국가들에 의해 제안된 것으로 자국의 정보보호 시스템을 평가하기 위하여 제정된 기준은?\n①TCSEC\n②ITSEC\n③PIMS\n④ISMS-P",
+      "answer": 1,
+      "explanation": "ITSEC은 영국, 프랑스, 독일, 네덜란드가 함께 만든 유럽의 평가기준이다. 뒤에 TCSEC 등과 합쳐져 공통평가기준으로 이어졌다.",
+      "choiceNotes": [
+        "미국 국방부가 만든 이른바 오렌지북이다.",
+        "유럽 국가들이 공동으로 만든 평가기준이다.",
+        "개인정보보호 관리체계를 뜻하는 제도다.",
+        "우리나라의 정보보호 및 개인정보보호 관리체계 인증이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-14",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "개인정보 보호 원칙",
+      "prompt": "｢개인정보 보호법｣ 제3조(개인정보 보호 원칙)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "개인정보의 처리 목적을 명확하게 하여야 하고 그 목적에 필요한 범위에서 최소한의 개인정보만을 적법하고 정당하게 수집하여야 한다.",
+        "개인정보의 처리 목적에 필요한 범위에서 개인정보의 정확성, 완전성 및 최신성이 보장되도록 하여야 한다.",
+        "개인정보 처리방침 등 개인정보의 처리에 관한 사항을 비공개로 하여야 하며, 열람청구권 등 정보주체의 권리를 보장하여야 한다.",
+        "개인정보를 익명 또는 가명으로 처리하여도 개인정보 수집목적을 달성할 수 있는 경우 익명처리가 가능한 경우에는 익명에 의하여, 익명처리로 목적을 달성할 수 없는 경우에는 가명에 의하여 처리될 수 있도록 하여야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "개인정보 보호법"
+            },
+            {
+              "type": "text",
+              "text": "｣ "
+            },
+            {
+              "type": "text",
+              "text": "제3조(개인정보 보호 원칙)에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은? "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "개인정보의 처리 목적을 명확하게 하여야 하고 그 목적에 "
+              },
+              {
+                "type": "text",
+                "text": "필요한 범위에서 최소한의 개인정보만을 적법하고 정당하게 "
+              },
+              {
+                "type": "text",
+                "text": "수집하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "개인정보의 처리 목적에 필요한 범위에서 개인정보의 정확성, "
+              },
+              {
+                "type": "text",
+                "text": "완전성 및 최신성이 보장되도록 하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "개인정보 처리방침 등 개인정보의 처리에 관한 사항을 비공개로 "
+              },
+              {
+                "type": "text",
+                "text": "하여야 하며, 열람청구권 등 정보주체의 권리를 보장하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "개인정보를 익명 또는 가명으로 처리하여도 개인정보 수집목적을 "
+              },
+              {
+                "type": "text",
+                "text": "달성할 수 있는 경우 익명처리가 가능한 경우에는 익명에 "
+              },
+              {
+                "type": "text",
+                "text": "의하여, 익명처리로 목적을 달성할 수 없는 경우에는 가명에 "
+              },
+              {
+                "type": "text",
+                "text": "의하여 처리될 수 있도록 하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢개인정보 보호법｣ 제3조(개인정보 보호 원칙)에 대한 설명으로 옳지 않은 것은?\n①개인정보의 처리 목적을 명확하게 하여야 하고 그 목적에 필요한 범위에서 최소한의 개인정보만을 적법하고 정당하게 수집하여야 한다.\n②개인정보의 처리 목적에 필요한 범위에서 개인정보의 정확성, 완전성 및 최신성이 보장되도록 하여야 한다.\n③개인정보 처리방침 등 개인정보의 처리에 관한 사항을 비공개로 하여야 하며, 열람청구권 등 정보주체의 권리를 보장하여야 한다.\n④개인정보를 익명 또는 가명으로 처리하여도 개인정보 수집목적을 달성할 수 있는 경우 익명처리가 가능한 경우에는 익명에 의하여, 익명처리로 목적을 달성할 수 없는 경우에는 가명에 의하여 처리될 수 있도록 하여야 한다.",
+      "answer": 2,
+      "explanation": "개인정보 보호법 제3조 제5항은 처리방침 등 처리에 관한 사항을 공개하도록 한다. 비공개로 하면 정보주체가 자신의 권리를 행사하기 어렵다.",
+      "choiceNotes": [
+        "제1항의 목적 명확화와 최소수집 원칙이다.",
+        "제3항의 정확성, 완전성, 최신성 보장이다.",
+        "공개하여야 할 처리방침을 비공개로 바꾸었다.",
+        "제7항의 익명처리 우선 원칙이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-15",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "ISO/IEC 27001의 통제영역",
+      "prompt": "ISO/IEC 27001의 통제영역에 해당하지 않은 것은?",
+      "options": [
+        "정보보호 조직",
+        "IT 재해복구",
+        "자산 관리",
+        "통신 보안"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ISO/IEC 27001"
+            },
+            {
+              "type": "text",
+              "text": "의 통제영역에 해당하지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정보보호 조직"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IT "
+              },
+              {
+                "type": "text",
+                "text": "재해복구"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "자산 관리"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "통신 보안"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "ISO/IEC 27001의 통제영역에 해당하지 않은 것은?\n①정보보호 조직\n②IT 재해복구\n③자산 관리\n④통신 보안",
+      "answer": 1,
+      "explanation": "시험 당시의 2013년판 부속서 A는 정보보호 조직, 자산 관리, 통신 보안 등 14개 영역을 두었다. 재해와 관련된 영역의 이름은 업무 연속성 관리의 정보보호 측면이다.",
+      "choiceNotes": [
+        "부속서 A.6에 있는 통제영역이다.",
+        "부속서 A에 이런 이름의 독립된 영역이 없다.",
+        "부속서 A.8에 있는 통제영역이다.",
+        "부속서 A.13에 있는 통제영역이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-16",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "접근제어 모델",
+      "prompt": "접근제어 모델에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "접근제어 모델은 강제적 접근제어, 임의적 접근제어, 역할기반 접근제어로 구분할 수 있다.",
+        "임의적 접근제어 모델에는 Biba 모델이 있다.",
+        "강제적 접근제어 모델에는 Bell-LaPadula 모델이 있다.",
+        "역할기반 접근제어 모델은 사용자의 역할에 권한을 부여한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "접근제어 모델에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "접근제어 모델은 강제적 접근제어, 임의적 접근제어, 역할기반 "
+              },
+              {
+                "type": "text",
+                "text": "접근제어로 구분할 수 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "임의적 접근제어 모델에는 "
+              },
+              {
+                "type": "text",
+                "text": "Biba "
+              },
+              {
+                "type": "text",
+                "text": "모델이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "강제적 접근제어 모델에는 "
+              },
+              {
+                "type": "text",
+                "text": "Bell-LaPadula "
+              },
+              {
+                "type": "text",
+                "text": "모델이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "역할기반 접근제어 모델은 사용자의 역할에 권한을 부여한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "접근제어 모델에 대한 설명으로 옳지 않은 것은?\n①접근제어 모델은 강제적 접근제어, 임의적 접근제어, 역할기반 접근제어로 구분할 수 있다.\n②임의적 접근제어 모델에는 Biba 모델이 있다.\n③강제적 접근제어 모델에는 Bell-LaPadula 모델이 있다.\n④역할기반 접근제어 모델은 사용자의 역할에 권한을 부여한다.",
+      "answer": 1,
+      "explanation": "Biba 모델은 주체와 객체의 무결성 등급을 비교하는 강제적 접근제어 모델이다. 소유자가 권한을 주는 임의적 접근제어와 다르다.",
+      "choiceNotes": [
+        "권한을 정하는 기준에 따른 대표적인 세 분류다.",
+        "등급에 따라 통제하는 모델을 임의적 접근제어에 넣었다.",
+        "기밀성 등급으로 읽기와 쓰기를 제한하는 모델이다.",
+        "직무에 맞춘 역할을 통해 권한을 얻게 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-17",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "운영체제의 기능",
+      "prompt": "운영체제에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "윈도 시스템에는 FAT, FAT32, NTFS가 있다.",
+        "메모리 관리는 프로그램이 메모리를 요청하면 적합성을 점검하고 적합하다면 메모리를 할당한다.",
+        "인터럽트는 작동 중인 컴퓨터에 예기치 않은 문제가 발생한 것이다.",
+        "파일 관리는 명령어들을 체계적이고 효율적으로 실행할 수 있도록 작업스케줄링하고 사용자의 작업 요청을 수용하거나 거부한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "운영체제에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "윈도 시스템에는 "
+              },
+              {
+                "type": "text",
+                "text": "FAT, FAT32, NTFS"
+              },
+              {
+                "type": "text",
+                "text": "가 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "메모리 관리는 프로그램이 메모리를 요청하면 적합성을 "
+              },
+              {
+                "type": "text",
+                "text": "점검하고 적합하다면 메모리를 할당한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인터럽트는 작동 중인 컴퓨터에 예기치 않은 문제가 발생한 "
+              },
+              {
+                "type": "text",
+                "text": "것이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "파일 관리는 명령어들을 체계적이고 효율적으로 실행할 수 "
+              },
+              {
+                "type": "text",
+                "text": "있도록 작업스케줄링하고 사용자의 작업 요청을 수용하거나 "
+              },
+              {
+                "type": "text",
+                "text": "거부한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "운영체제에 대한 설명으로 옳지 않은 것은?\n①윈도 시스템에는 FAT, FAT32, NTFS가 있다.\n②메모리 관리는 프로그램이 메모리를 요청하면 적합성을 점검하고 적합하다면 메모리를 할당한다.\n③인터럽트는 작동 중인 컴퓨터에 예기치 않은 문제가 발생한 것이다.\n④파일 관리는 명령어들을 체계적이고 효율적으로 실행할 수 있도록 작업스케줄링하고 사용자의 작업 요청을 수용하거나 거부한다.",
+      "answer": 3,
+      "explanation": "명령어를 작업스케줄링하고 작업 요청을 받아들이거나 거부하는 것은 프로세스 관리다. 파일 관리는 파일의 생성, 삭제, 접근권한과 저장공간을 다룬다.",
+      "choiceNotes": [
+        "윈도에서 쓰는 파일 시스템의 이름들이다.",
+        "요청한 크기와 여유 공간을 살펴 공간을 나누어 준다.",
+        "입출력 완료나 오류 같은 사건으로 실행 흐름을 잠시 넘긴다.",
+        "프로세스 관리의 일을 파일 관리의 기능으로 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-18",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "정보통신망법의 용어",
+      "prompt": "｢정보통신망 이용촉진 및 정보보호 등에 관한 법률｣의 용어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "“정보통신서비스 제공자”란 ｢전기통신사업법｣ 제2조제8호에 따른 전기통신사업자와 영리를 목적으로 전기통신사업자의 전기통신역무를 이용하여 정보를 제공하거나 정보의 제공을 매개하는 자를 말한다.",
+        "“통신과금서비스이용자”란 정보통신서비스 제공자가 제공하는 정보통신서비스를 이용하는 자를 말한다.",
+        "“전자문서”란 컴퓨터 등 정보처리능력을 가진 장치에 의하여 전자적인 형태로 작성되어 송수신되거나 저장된 문서형식의 자료로서 표준화된 것을 말한다.",
+        "해킹, 컴퓨터바이러스, 논리폭탄, 메일폭탄, 서비스거부 또는 고출력 전자기파 등의 방법으로 정보통신망 또는 이와 관련된 정보시스템을 공격하는 행위로 인하여 발생한 사태는 “침해사고”에 해당한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "정보통신망 이용촉진 및 정보보호 등에 관한 법률"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "의 용어에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "정보통신서비스 제공자"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "란 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "전기통신사업법"
+              },
+              {
+                "type": "text",
+                "text": "｣ "
+              },
+              {
+                "type": "text",
+                "text": "제2조제8호에 "
+              },
+              {
+                "type": "text",
+                "text": "따른 전기통신사업자와 영리를 목적으로 전기통신사업자의 "
+              },
+              {
+                "type": "text",
+                "text": "전기통신역무를 이용하여 정보를 제공하거나 정보의 제공을 "
+              },
+              {
+                "type": "text",
+                "text": "매개하는 자를 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "통신과금서비스이용자"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "란 정보통신서비스 제공자가 제공하는 "
+              },
+              {
+                "type": "text",
+                "text": "정보통신서비스를 이용하는 자를 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "전자문서"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "란 컴퓨터 등 정보처리능력을 가진 장치에 의하여 "
+              },
+              {
+                "type": "text",
+                "text": "전자적인 형태로 작성되어 송수신되거나 저장된 문서형식의 "
+              },
+              {
+                "type": "text",
+                "text": "자료로서 표준화된 것을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "해킹, 컴퓨터바이러스, 논리폭탄, 메일폭탄, 서비스거부 또는 "
+              },
+              {
+                "type": "text",
+                "text": "고출력 전자기파 등의 방법으로 정보통신망 또는 이와 관련된 "
+              },
+              {
+                "type": "text",
+                "text": "정보시스템을 공격하는 행위로 인하여 발생한 사태는 "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "침해사고"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "에 해당한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢정보통신망 이용촉진 및 정보보호 등에 관한 법률｣의 용어에 대한 설명으로 옳지 않은 것은?\n①“정보통신서비스 제공자”란 ｢전기통신사업법｣ 제2조제8호에 따른 전기통신사업자와 영리를 목적으로 전기통신사업자의 전기통신역무를 이용하여 정보를 제공하거나 정보의 제공을 매개하는 자를 말한다.\n②“통신과금서비스이용자”란 정보통신서비스 제공자가 제공하는 정보통신서비스를 이용하는 자를 말한다.\n③“전자문서”란 컴퓨터 등 정보처리능력을 가진 장치에 의하여 전자적인 형태로 작성되어 송수신되거나 저장된 문서형식의 자료로서 표준화된 것을 말한다.\n④해킹, 컴퓨터바이러스, 논리폭탄, 메일폭탄, 서비스거부 또는 고출력 전자기파 등의 방법으로 정보통신망 또는 이와 관련된 정보시스템을 공격하는 행위로 인하여 발생한 사태는 “침해사고”에 해당한다.",
+      "answer": 1,
+      "explanation": "통신과금서비스이용자는 통신과금서비스제공자로부터 그 서비스를 이용해 재화등을 구입하거나 이용하는 사람이다. 정보통신서비스 전체의 이용자와 다르다.",
+      "choiceNotes": [
+        "정보통신망법 제2조 제1항 제3호의 정의와 같다.",
+        "결제 대행을 이용한다는 요건 없이 일반 이용자의 뜻을 적었다.",
+        "같은 항 제5호의 정의와 같다.",
+        "같은 항 제7호의 침해사고에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-19",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "스니핑 공격",
+      "prompt": "스니핑 공격에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "스위치에서 ARP 스푸핑 기법을 이용하면 스니핑 공격이 불가능하다.",
+        "모니터링 포트를 이용하여 스니핑 공격을 한다.",
+        "스니핑 공격 방지책으로는 암호화하는 방법이 있다.",
+        "스위치 재밍을 이용하여 위조한 MAC 주소를 가진 패킷을 계속 전송하여 스니핑 공격을 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "스니핑 공격에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스위치에서 "
+              },
+              {
+                "type": "text",
+                "text": "ARP "
+              },
+              {
+                "type": "text",
+                "text": "스푸핑 기법을 이용하면 스니핑 공격이 "
+              },
+              {
+                "type": "text",
+                "text": "불가능하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "모니터링 포트를 이용하여 스니핑 공격을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스니핑 공격 방지책으로는 암호화하는 방법이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스위치 재밍을 이용하여 위조한 "
+              },
+              {
+                "type": "text",
+                "text": "MAC "
+              },
+              {
+                "type": "text",
+                "text": "주소를 가진 패킷을 "
+              },
+              {
+                "type": "text",
+                "text": "계속 전송하여 스니핑 공격을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "스니핑 공격에 대한 설명으로 옳지 않은 것은?\n①스위치에서 ARP 스푸핑 기법을 이용하면 스니핑 공격이 불가능하다.\n②모니터링 포트를 이용하여 스니핑 공격을 한다.\n③스니핑 공격 방지책으로는 암호화하는 방법이 있다.\n④스위치 재밍을 이용하여 위조한 MAC 주소를 가진 패킷을 계속 전송하여 스니핑 공격을 한다.",
+      "answer": 0,
+      "explanation": "스위치는 해당 포트로만 프레임을 보내지만, ARP 스푸핑으로 상대의 MAC 주소를 속이면 패킷이 공격자를 거쳐 간다. 따라서 스니핑이 가능하다.",
+      "choiceNotes": [
+        "ARP 스푸핑이 스위치 환경의 스니핑 수단이라는 점을 거꾸로 적었다.",
+        "포트 미러링으로 복사된 다른 포트의 트래픽을 엿볼 수 있다.",
+        "가로채더라도 내용을 알아볼 수 없게 하는 대책이다.",
+        "MAC 테이블을 넘치게 해 스위치가 허브처럼 보내도록 만든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-security-20",
+      "subjectId": "security",
+      "kind": "official",
+      "unit": "인증심사원의 자격관리",
+      "prompt": "｢정보보호 및 개인정보보호 관리체계 인증 등에 관한 고시｣에서 인증심사원에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "인증심사원의 자격 유효기간은 자격을 부여 받은 날부터 3년으로 한다.",
+        "인증심사 과정에서 취득한 정보 또는 서류를 관련 법령의 근거나 인증신청인의 동의 없이 누설 또는 유출하거나 업무목적 외에 이를 사용한 경우에는 인증심사원의 자격이 취소될 수 있다.",
+        "인증위원회는 자격 유효기간 동안 1회 이상의 인증심사를 참여한 인증심사원에 대하여 자격유지를 위해 자격 유효기간 만료 전까지 수료하여야하는 보수 교육시간 전부를 이수한 것으로 인정할 수 있다.",
+        "인증심사원의 등급별 자격요건 중 선임심사원은 심사원 자격취득자로서 정보보호 및 개인정보보호 관리체계 인증심사를 3회 이상 참여하고 심사일수의 합이 15일 이상인 자이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "정보보호 및 개인정보보호 관리체계 인증 등에 관한 고시"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "text",
+              "text": "인증심사원에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증심사원의 자격 유효기간은 자격을 부여 받은 날부터 "
+              },
+              {
+                "type": "text",
+                "text": "3년으로 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증심사 과정에서 취득한 정보 또는 서류를 관련 법령의 "
+              },
+              {
+                "type": "text",
+                "text": "근거나 인증신청인의 동의 없이 누설 또는 유출하거나 업무목적 "
+              },
+              {
+                "type": "text",
+                "text": "외에 이를 사용한 경우에는 인증심사원의 자격이 취소될 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증위원회는 자격 유효기간 동안 1회 이상의 인증심사를 "
+              },
+              {
+                "type": "text",
+                "text": "참여한 인증심사원에 대하여 자격유지를 위해 자격 유효기간 "
+              },
+              {
+                "type": "text",
+                "text": "만료 전까지 수료하여야하는 보수 교육시간 전부를 이수한 "
+              },
+              {
+                "type": "text",
+                "text": "것으로 인정할 수 있다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증심사원의 등급별 자격요건 중 선임심사원은 심사원 "
+              },
+              {
+                "type": "text",
+                "text": "자격취득자로서 정보보호 및 개인정보보호 관리체계 인증심사를 "
+              },
+              {
+                "type": "text",
+                "text": "3회 이상 참여하고 심사일수의 합이 15일 이상인 자이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢정보보호 및 개인정보보호 관리체계 인증 등에 관한 고시｣에서 인증심사원에 대한 설명으로 옳지 않은 것은?\n①인증심사원의 자격 유효기간은 자격을 부여 받은 날부터 3년으로 한다.\n②인증심사 과정에서 취득한 정보 또는 서류를 관련 법령의 근거나 인증신청인의 동의 없이 누설 또는 유출하거나 업무목적 외에 이를 사용한 경우에는 인증심사원의 자격이 취소될 수 있다.\n③인증위원회는 자격 유효기간 동안 1회 이상의 인증심사를 참여한 인증심사원에 대하여 자격유지를 위해 자격 유효기간 만료 전까지 수료하여야하는 보수 교육시간 전부를 이수한 것으로 인정할 수 있다.\n④인증심사원의 등급별 자격요건 중 선임심사원은 심사원 자격취득자로서 정보보호 및 개인정보보호 관리체계 인증심사를 3회 이상 참여하고 심사일수의 합이 15일 이상인 자이다.",
+      "answer": 2,
+      "explanation": "인증 고시 제15조는 인터넷진흥원이 인증심사 참여자에게 보수교육 시간의 일부를 이수한 것으로 인정할 수 있게 한다. 인정 주체와 범위가 모두 틀렸다.",
+      "choiceNotes": [
+        "제15조 제1항이 정한 유효기간과 같다.",
+        "비밀을 누설하거나 목적 외로 쓰면 자격취소 사유가 된다.",
+        "인터넷진흥원을 인증위원회로, 일부 시간을 전부로 바꾸었다.",
+        "별표 3에서 정한 선임심사원의 참여 횟수와 심사일수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7.hwp",
+        "sha256": "cc77cc434bcfd9f3eb82d40ab79785c2464c06c064e83229cfa3953c88d251b7",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}
