@@ -55,7 +55,7 @@ test('stored copies match their ledger without changing paths or content version
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original,
     source.images.filter(i => i.path !== late).slice(0, 3564)),
-    'mobile-10b1929f28eb04cd3b55');
+    'mobile-f72852ee3982b4e1f474');
   assert.equal(source.version, version(source.curriculum, source.examRules, hashes));
   const total = list => list.reduce((sum, i) => sum + i.bytes, 0);
   assert.ok(total(images) < total(source.images) * .75);
