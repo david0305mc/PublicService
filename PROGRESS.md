@@ -3331,3 +3331,7 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 건축계획](mobile/content/reviews/nine-local-2023-construction.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,241개 수록.
 
 [지방직 건축구조](mobile/content/reviews/nine-local-2023-structure.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,261개 수록.
+
+[지방직 공업화학](mobile/content/reviews/nine-local-2023-industrialchemistry.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,281개 수록.
+
+[지방직 공중보건](mobile/content/reviews/nine-local-2023-publichealth.json) 2023년 B책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 6,301개 수록.

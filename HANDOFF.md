@@ -975,3 +975,15 @@
 - [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-structure.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. KDS 14·41·11 공통조건, 6번 모멘트도 네 개, 10번 850㎟ 대조. 깨끗한 체크아웃 재생성 일치. 추가 시간 합계 22과목 440문항·선지 해설 1,760개·그림 113개, 시작 시점 원장 13,360건 유지. Flutter 분석 통과. 전체 검사 중 지역인재 목록 기대값을 2024 나책형까지 보완했다. 2024 국가직 기존 보류 13건 유지.
 - 앱 mobile-e188e2748e9c09167b1b, 기존 13,780문항 원장 유지, 총 13,800문항. 9급 누적 8,901개. Python 135개, Node 5개, Flutter 764개(360 폭 포함), 이미지 4,037개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,659개 번호에 무효 문항 포함. 다음은 2023 지방직 공업화학 B책형 1번, 이어 공중보건. 2023 국가직 개별 이용 조건 보류, 지방직 이후 지역인재와 2022년 순.
+
+### 2023년 지방직 공업화학 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-industrialchemistry.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 5개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 2쪽의 구조식, 3번 밑줄 친 원자, 6·11번 분수식 대조. 6번 40/3·11번 1/3·15번 1.24g/mL 검산.
+- 이 과목부터 수식·표·그림의 대조 내용을 검토 원장의 `layout`에 적고 [공통 처리](scripts/mobile_reviewed_layout.py)가 원본과 비교한다. 과목별 예외 코드와 Flutter 검사를 더하지 않아도 되며 [공통 화면 검사](mobile/test/nine_reviewed_layout_test.dart)가 360 폭에서 본문·선지·해설을 모두 그린다. 이전 작업에서 빠졌던 앱용 이미지 사본(2023 건축계획·건축구조, 2024 지적측량·지역인재)도 등록했다.
+- 총 13,820문항. 9급 누적 8,921개. Python 137개, Node 5개, Flutter 768개, 이미지 4,042개 및 웹 고정 4,291개 검사 통과. 반영 커밋은 fa3286f7이며 이 기록은 다음 커밋에 넣었다. 과목 내 보류 없음. 전문감수·현행 전수검토 미완료.
+
+### 2023년 지방직 공중보건 B책형
+
+- [2023-06-10 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321)와 [2023-06-19 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 1쪽, [검토 원장](mobile/content/reviews/nine-local-2023-publichealth.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 공식 PDF 본문 전체를 자동 대조해 차이 없음. 먹는물 수질기준 별표 1, 정신건강복지법 제3조, 학교보건법 시행령 제23조, 국민건강증진법 시행령 제13조, 검역법 시행규칙의 접촉자 격리기간 참조. 법령은 시험일 당시 기준
+- 앱 mobile-54ab59c4efaab4f7dc84, 기존 13,820문항 원장 유지, 총 13,840문항. 9급 누적 8,941개. Python 137개, Node 5개, Flutter 769개(360 폭 포함), 이미지 4,042개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,619개 번호에 무효 문항 포함. 다음은 2023 지방직 보건행정 B책형 1번, 이어 기계설계.
