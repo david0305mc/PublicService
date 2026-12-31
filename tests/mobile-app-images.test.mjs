@@ -40,10 +40,13 @@ test('stored copies match their ledger without changing paths or content version
       for (const q of (await read('nine-history/'+file)).questions) added.add(q.id);
     }
   }
+  // 2026-12-31: two withheld realtor questions were added, and only the paper review
+  // status of the 118 others in those two papers changed. The old pin was fb16ccab9cf70ce645a5.
+  for (const id of ['realtor-37-stage2-session2-24', 'realtor-35-stage2-session1-A-33']) added.add(id);
   const original = hashes.filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original, source.images.slice(0, 3564)),
-    'mobile-fb16ccab9cf70ce645a5');
+    'mobile-54e5e214da3a442898bf');
   assert.equal(source.version, version(source.curriculum, source.examRules, hashes));
   const total = list => list.reduce((sum, i) => sum + i.bytes, 0);
   assert.ok(total(images) < total(source.images) * .75);

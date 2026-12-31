@@ -59,10 +59,10 @@ void main() {
       expect(submitted.activeMock, isNull);
       expect(submitted.paperCheckpoint(current)!['index'], 1);
       expect(submitted.paperCheckpoint(older)!['index'], 1);
-      final incomplete = buildTimedExams(bank).singleWhere(
+      final previous = buildTimedExams(bank).singleWhere(
         (p) => p.questions.first.id.startsWith('realtor-35-stage2-session1-A-'),
       );
-      expect(incomplete.available, false);
+      expect(previous.available, true);
     },
   );
   testWidgets(

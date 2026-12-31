@@ -7,11 +7,11 @@ class Realtor2024BrokerTests(unittest.TestCase):
   self.r=m.common.read('mobile/content/reviews/2024-stage2-session1-a-review.json');self.k=m.common.read(self.r['keyFile']);self.q={q['number']:q for q in self.r['questions']if q['number']<=40}
  def text(self,n,law,article):
   e=next(e for e in self.q[n]['legalEvidence']if e['law']==law and e.get('article')==article);return re.sub(r'\s','',(ROOT/e['textFile']).read_text())
- def test_exact_official_keys_partial_subject_and_locked_paper(self):
-  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),79);rows=[q for q in rows if q['number']<=40];self.assertEqual(list(self.q),[n for n in range(1,41)if n!=33]);self.assertEqual(self.k['answers'][:40],[5,1,2,5,3,3,1,1,2,2,4,2,3,1,4,3,1,2,5,3,4,4,2,4,5,2,5,1,4,3,1,3,5,4,4,5,3,5,4,2]);self.assertEqual(self.r['pendingOriginalNumbers'],[33]);self.assertFalse(self.r['fullPaperReviewed'])
-  for q in rows:self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['subjectReviewStatus'],'partial-review-pending');self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
+ def test_exact_official_keys_complete_subject_and_paper(self):
+  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),80);rows=[q for q in rows if q['number']<=40];self.assertEqual(list(self.q),list(range(1,41)));self.assertEqual(self.k['answers'][:40],[5,1,2,5,3,3,1,1,2,2,4,2,3,1,4,3,1,2,5,3,4,4,2,4,5,2,5,1,4,3,1,3,5,4,4,5,3,5,4,2]);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertTrue(self.r['fullPaperReviewed'])
+  for q in rows:self.assertEqual(q['subjectId'],'realtor-broker');self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
  def test_independent_pdf_prompts_choices_and_page_seven_boundary(self):
-  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'\s','',unicodedata.normalize('NFKC',s));allrows=[*self.q.values(),*self.r['pendingQuestions']];self.assertEqual(len(allrows),40);self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[10,17,36])
+  doc=m.fitz.open(ROOT/self.r['sourceFile']);norm=lambda s:re.sub(r'\s','',unicodedata.normalize('NFKC',s));allrows=[*self.q.values()];self.assertEqual(len(allrows),40);self.assertEqual(self.r['visuallyInspectedPages'],list(range(1,13)));self.assertEqual([q['number']for q in self.q.values()if q.get('continuationBounds')],[10,17,36])
   for q in allrows:
    t='\n'.join(doc[x['page']-1].get_text(clip=m.fitz.Rect(x['bounds']),sort=True)for x in [dict(page=q['page'],bounds=q['bounds']),*q.get('continuationBounds',[])]);parts=re.split('[①②③④⑤]',t);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i+1))
@@ -32,9 +32,10 @@ class Realtor2024BrokerTests(unittest.TestCase):
   self.assertEqual(400000000+1*200000000,600000000);self.assertIn('분사무소마다2억원이상',self.text(31,'공인중개사의 매수신청대리인 등록 등에 관한 규칙','13'));self.assertIn('5년간',self.text(31,'공인중개사의 매수신청대리인 등록 등에 관한 규칙','15'))
   report=lambda deposit,rent:deposit>60000000 or rent>300000
   self.assertFalse(report(60000000,300000));self.assertTrue(report(50000000,400000));self.assertIn('6천만원을초과하거나',self.text(24,'부동산 거래신고 등에 관한 법률 시행령','4-3'));self.assertIn('보증금및차임의증감없이',self.text(24,'부동산 거래신고 등에 관한 법률 시행령','4-3'));self.assertIn('6억원이상',self.text(25,'부동산 거래신고 등에 관한 법률 시행령','별표 1'))
- def test_pending_33_does_not_claim_party_analysis_complete_and_new_tenant_cases_are_exact(self):
-  p=self.r['pendingQuestions'][0];self.assertEqual(p['number'],33);self.assertEqual(p['answer'],5);self.assertFalse(p['publishReady']);self.assertFalse(p['explanationSelfChecked']);self.assertFalse(p['legalBasisSelfChecked'])
-  self.assertIn('원임대인',p['pendingReason'])
+ def test_question33_states_the_unsettled_party_and_new_tenant_cases_are_exact(self):
+  p=self.q[33];self.assertEqual(p['answer'],5);self.assertTrue(p['publishReady']);self.assertTrue(p['legalBasisSelfChecked'])
+  self.assertIn('지상권자에게도 청구할 수 있는지를 정면으로 판단한 대법원 판례는 확인하지 못했다',p['explanation']);self.assertIn('제645조',p['explanation'])
+  self.assertIn('지상권자가 그 토지를 임대한 경우에 준용한다',(ROOT/next(e for e in p['legalEvidence'] if e['article']=='645')['textFile']).read_text())
   self.assertEqual([e['article'] for e in p['legalEvidence'] if e['law']=='민법'],['643','644','645','282','283'])
   self.assertEqual([e['caseNumber'] for e in p['legalEvidence'] if e.get('sourceType')=='court-decision'],
                    ['2013다48364,48371','2003다7685','2014다72449, 72456'])

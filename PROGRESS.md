@@ -3851,3 +3851,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 전기이론](mobile/content/reviews/nine-national-2020-electrical.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 3,155개 수록.
 
 2020년 국가직 9급 가책형 무선공학개론·전기기기·전기이론 60문항 수록을 마쳤다. 2020~2021년 국가직·지방직은 3,160개 번호 중 3,155개, 앱은 총 18,948문항(`mobile-c4ea1e28cab8ffd66a1e`)이다.
+
+2017~2026년 공인중개사 2,000문항 수록을 마쳤다. 보류하던 2024년 중개사법 33번과 2026년 2차 2교시 24번을 법 조문 근거로 추가했다. 앱 총 18,950문항이다. 근거와 한계는 [검토 기록](mobile/content/reviews/realtor-2026-session2-q24.md)과 HANDOFF.md에 있다.

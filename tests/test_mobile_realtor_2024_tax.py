@@ -13,10 +13,10 @@ class Realtor2024TaxTests(unittest.TestCase):
   for q in self.q.values():
    t='\n'.join(doc[x['page']-1].get_text(clip=m.fitz.Rect(x['bounds']),sort=True)for x in [dict(page=q['page'],bounds=q['bounds']),*q.get('continuationBounds',[])]);parts=re.split('[①②③④⑤]',t);self.assertEqual(len(parts),6,q['number']);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',parts[0])),norm(q['prompt']),q['number'])
    for i,(a,b)in enumerate(zip(parts[1:],q['options'])):self.assertEqual(norm(a),norm(b),(q['number'],i+1))
- def test_exact_official_final_keys_complete_fifty_minute_paper_and_pending_broker(self):
+ def test_exact_official_final_keys_complete_fifty_minute_paper_and_year(self):
   m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),40);self.assertTrue(self.r['fullPaperReviewed']);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertEqual(self.k['answerPage'],2);self.assertEqual(self.k['answers'],[3,3,1,5,2,4,1,4,5,2,5,5,2,5,1,4,3,5,2,3,3,4,1,2,4,5,3,5,2,3,1,1,1,3,2,3,3,4,2,4])
   for q in rows:self.assertEqual(q['subjectId'],'realtor-disclosure-tax');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
-  b=m.common.read('mobile/content/reviews/2024-stage2-session1-a-review.json');self.assertEqual(b['pendingOriginalNumbers'],[33]);self.assertFalse(b['pendingQuestions'][0]['publishReady']);self.assertEqual(b['pendingQuestions'][0]['answer'],5)
+  b=m.common.read('mobile/content/reviews/2024-stage2-session1-a-review.json');self.assertEqual(b['pendingOriginalNumbers'],[]);self.assertEqual(next(q for q in b['questions'] if q['number']==33)['answer'],5)
  def test_historical_evidence_raw_and_selection_hashes_are_preserved(self):
   seen=set()
   for q in self.q.values():

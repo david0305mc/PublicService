@@ -31,13 +31,16 @@ class Stage2ReviewTests(unittest.TestCase):
  def test_both_full_keys_required(self):
   for key in [dict(self.key,sessions=self.key['sessions'][:1]),dict(self.key,reviewStatus='ocr-only')]:
    with self.assertRaises(ValueError):m.validate(self.review,key)
- def test_second_session_keeps_uncertain_explanation_unpublished(self):
+ def test_second_session_is_complete_and_question24_discloses_the_contrary_decision(self):
   review=json.loads((ROOT/'mobile/content/reviews/2026-stage2-session2-review.json').read_text())
   m.validate(review,self.key)
-  self.assertEqual(review['pendingOriginalNumbers'],[24])
-  self.assertEqual(len(review['questions']),39)
-  self.assertEqual(review['pendingQuestions'][0]['answer'],3)
-  review['pendingQuestions'][0]['publishReady']=True
+  self.assertEqual(review['pendingOriginalNumbers'],[])
+  self.assertEqual(len(review['questions']),40)
+  q=review['questions'][23];self.assertEqual((q['number'],q['answer']),(24,3))
+  self.assertIn('2003라189',q['explanation']);self.assertIn('다른 결론',q['explanation'])
+  text=(ROOT/next(e for e in q['legalEvidence'] if e['law']=='부동산등기법' and e['article']=='3')['textFile']).read_text()
+  self.assertIn('처분의 제한',text);self.assertIn('8. 임차권',text)
+  q['publishReady']=False
   with self.assertRaises(ValueError):m.validate(review,self.key)
  def test_original_tax_tables_and_independent_calculations(self):
   review=json.loads((ROOT/'mobile/content/reviews/2026-stage2-session2-review.json').read_text())

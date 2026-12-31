@@ -14,7 +14,7 @@ class CoverageTests(unittest.TestCase):
         additions = sum(len(coverage.read(path)['questions']) for path in
                         (coverage.ROOT / 'mobile/content/nine-history').glob('*.json'))
         for row in (f'|9급|{6189+additions:,}|1,819|340|', '|한국사능력검정시험|100|100|250|',
-                    '|공인중개사|1,998|199|—|', '|경찰 순경 공채|0|0|100|',
+                    '|공인중개사|2,000|200|—|', '|경찰 순경 공채|0|0|100|',
                     '|소방 공채·경채|0|0|126|', '|운전면허 한국어|688|688|400|',
                     '|자료조직개론|—|20|—|', '|재배학개론|20|20|—|', '|조림|20|20|—|',
                     '|지방세법|—|19|—|', '|소방관계법규|25|40|없음|'):

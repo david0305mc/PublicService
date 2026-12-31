@@ -652,10 +652,20 @@ void main() {
     expect(first.available, true);
     expect(first.minutes, 100);
     final second = exams.firstWhere(
-      (p) => p.profile == 'realtor-stage2' && p.questions.length == 39,
+      (p) => p.profile == 'realtor-stage2' && p.questions.length == 40,
     );
-    expect(second.available, false);
+    expect(second.available, true);
     expect(second.minutes, 50);
+    final missing = TimedExam(
+      id: second.id,
+      title: second.title,
+      profile: second.profile,
+      minutes: 50,
+      expected: 40,
+      subjects: second.subjects,
+      questions: second.questions.take(39).toList(),
+    );
+    expect(missing.available, false);
     final duplicate = TimedExam(
       id: paper.id,
       title: paper.title,
@@ -935,7 +945,8 @@ void main() {
       await a.mergeBackup(b.export());
       expect(a.activeMock!['id'], before);
       expect(a.mockHistory, hasLength(2));
-      final shared = syncItems(a.state).keys.where((k) => k.startsWith('mock:'));
+      final shared = syncItems(a.state).keys
+          .where((k) => k.startsWith('mock:'));
       expect(shared, hasLength(2));
       expect(shared, isNot(contains('mock:$before')));
       final restored = await StudyController.load(MemoryStorage(), bank);

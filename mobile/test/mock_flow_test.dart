@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
 
+import 'incomplete_bank.dart';
 import 'study_test.dart' show MemoryStorage;
 
 void main() {
@@ -24,7 +25,8 @@ void main() {
     'home opens complete historical exams and keeps incomplete session2 locked',
     (tester) async {
       phone(tester);
-      final c = await StudyController.load(MemoryStorage(), bank);
+      final short = withhold(bank, 'realtor-37-stage2-session2-24');
+      final c = await StudyController.load(MemoryStorage(), short);
       await c.skipExamIntro();
       await tester.pumpWidget(GongbuApp(controller: c));
       await tester.pumpAndSettle();
@@ -32,7 +34,12 @@ void main() {
       await tester.tap(find.text('실전 모의고사'));
       await tester.pumpAndSettle();
       expect(find.text('실전 모의고사'), findsOneWidget);
-      final exams = buildTimedExams(bank);
+      expect(
+        buildTimedExams(bank)
+            .where((p) => p.profile == 'realtor-stage2' && !p.available),
+        isEmpty,
+      );
+      final exams = buildTimedExams(short);
       expect(
         exams.where(
           (p) =>

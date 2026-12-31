@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
 
+import 'incomplete_bank.dart';
 import 'study_test.dart' show MemoryStorage;
 
 void main() {
@@ -11,7 +12,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.loadAll();
   });
-  test('2024 final session saves submits and restores forty answers while broker33 stays withheld', () async {
+  test('2024 final session saves submits and restores forty answers and an incomplete first session stays locked', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
@@ -47,13 +48,18 @@ void main() {
     expect(restored.attempts, hasLength(41));
     expect(restored.attempts.every((a) => a['correct'] == true), true);
     expect(restored.paperCheckpoint(older)!['index'], 1);
-    final partial = buildTimedExams(bank).singleWhere(
-      (p) => p.questions.first.id.startsWith('realtor-35-stage2-session1-A-'),
-    );
+    bool firstSession(TimedExam p) =>
+        p.questions.first.id.startsWith('realtor-35-stage2-session1-A-');
+    final whole = buildTimedExams(bank).singleWhere(firstSession);
+    expect(whole.questions, hasLength(80));
+    expect(whole.available, true);
+    final short = withhold(bank, 'realtor-35-stage2-session1-A-33');
+    final locked = await StudyController.load(MemoryStorage(), short);
+    final partial = buildTimedExams(short).singleWhere(firstSession);
     expect(partial.questions, hasLength(79));
     expect(partial.available, false);
-    expect(bank.byId.containsKey('realtor-35-stage2-session1-A-33'), false);
-    await expectLater(restored.startMock(partial), throwsStateError);
+    await expectLater(locked.startMock(partial), throwsStateError);
+    expect(locked.activeMock, isNull);
     final first = buildTimedExams(bank).singleWhere(
       (p) => p.questions.first.id.startsWith('realtor-35-stage1-A-'),
     );

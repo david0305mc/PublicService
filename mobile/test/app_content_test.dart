@@ -176,9 +176,9 @@ void main() {
     final tax = c.myPapers.firstWhere(
       (p) => p.year == 2026 && p.subject == 'realtor-disclosure-tax',
     );
-    expect(tax.questions.length, 39);
-    expect(tax.partiallyReviewed, true);
-    expect(tax.questions.any((q) => q.data['number'] == 24), false);
+    expect(tax.questions.length, 40);
+    expect(tax.partiallyReviewed, false);
+    expect(bank.byId['realtor-37-stage2-session2-24']!.key, [2]);
     final table = bank.byId['realtor-37-stage2-session2-38']!;
     expect(
       (table.authored['content']['prompt'] as List)

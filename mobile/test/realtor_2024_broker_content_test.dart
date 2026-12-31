@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
 
+import 'incomplete_bank.dart';
 import 'study_test.dart' show MemoryStorage;
 
 void main() {
@@ -11,7 +12,7 @@ void main() {
   setUpAll(() async {
     bank = await QuestionBank.loadAll();
   });
-  test('2024 broker restores thirty nine answers and never unlocks a paper with pending33', () async {
+  test('2024 broker restores forty answers and never unlocks a paper missing a question', () async {
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
     await c.configureExam('realtor-stage2', ['realtor-stage2']);
@@ -21,9 +22,9 @@ void main() {
     final older = c.myPapers.singleWhere(
       (p) => p.year == 2023 && p.subject == 'realtor-broker',
     );
-    expect(current.questions, hasLength(39));
-    expect(current.partiallyReviewed, true);
-    expect(bank.byId.containsKey('realtor-35-stage2-session1-A-33'), false);
+    expect(current.questions, hasLength(40));
+    expect(current.partiallyReviewed, false);
+    expect(bank.byId['realtor-35-stage2-session1-A-33']!.key, [4]);
     expect(current.questions.last.data['number'], 40);
     await c.openPaper(older);
     await c.answer(older.first, older.first.key.first, 'sure');
@@ -40,19 +41,25 @@ void main() {
     final reopened = await StudyController.load(storage, bank);
     final restored = await StudyController.load(MemoryStorage(), bank);
     await restored.restore(reopened.export());
-    expect(restored.attempts, hasLength(40));
+    expect(restored.attempts, hasLength(41));
     expect(restored.attempts.every((a) => a['correct'] == true), true);
-    expect(restored.paperCheckpoint(current)!['index'], 38);
+    expect(restored.paperCheckpoint(current)!['index'], 39);
     expect(restored.paperCheckpoint(older)!['index'], 1);
     final exams = buildTimedExams(bank);
-    final partial = exams.singleWhere(
-      (p) => p.questions.first.id.startsWith('realtor-35-stage2-session1-A-'),
-    );
+    bool firstSession(TimedExam p) =>
+        p.questions.first.id.startsWith('realtor-35-stage2-session1-A-');
+    final whole = exams.singleWhere(firstSession);
+    expect(whole.questions, hasLength(80));
+    expect(whole.available, true);
+    final short = withhold(bank, 'realtor-35-stage2-session1-A-33');
+    final locked = await StudyController.load(MemoryStorage(), short);
+    final partial = buildTimedExams(short).singleWhere(firstSession);
     expect(partial.expected, 80);
     expect(partial.minutes, 100);
     expect(partial.questions, hasLength(79));
     expect(partial.available, false);
-    await expectLater(restored.startMock(partial), throwsStateError);
+    await expectLater(locked.startMock(partial), throwsStateError);
+    expect(locked.activeMock, isNull);
     expect(restored.activeMock, isNull);
     final complete = exams.singleWhere(
       (p) => p.questions.first.id.startsWith('realtor-34-stage2-session1-A-'),
@@ -73,7 +80,23 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      for (final n in [4, 8, 10, 13, 17, 20, 24, 25, 29, 31, 34, 36, 39, 40]) {
+      for (final n in [
+        4,
+        8,
+        10,
+        13,
+        17,
+        20,
+        24,
+        25,
+        29,
+        31,
+        33,
+        34,
+        36,
+        39,
+        40,
+      ]) {
         final q = bank
             .byId['realtor-35-stage2-session1-A-${n.toString().padLeft(2, '0')}']!;
         expect(q.body, isNot(contains('제2과목')));

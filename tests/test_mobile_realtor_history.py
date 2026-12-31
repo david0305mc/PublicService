@@ -221,8 +221,15 @@ class PendingRealtorTests(unittest.TestCase):
             review = m.common.read(f'mobile/content/reviews/{prefix}-review.json')
             key = m.common.read(review.get('keyFile', 'mobile/content/reviews/2026-stage2-key.json'))
             validate(review, key)
-            self.assertEqual(review['pendingOriginalNumbers'], [number])
-            draft = review['pendingQuestions'][0]
+            self.assertEqual(review['pendingOriginalNumbers'], [])
+            # Both papers are complete now; withhold one question again to test the rules.
+            row = next(q for q in review['questions'] if q['number'] == number)
+            draft = {**row, 'publishReady': False, 'pendingReason': '근거 확인 전',
+                     'legalBasisSelfChecked': False, 'choiceAnalysisSelfChecked': False,
+                     'explanationSelfChecked': False}
+            review = dict(review, questions=[q for q in review['questions'] if q is not row],
+                          pendingOriginalNumbers=[number], pendingQuestions=[draft], fullPaperReviewed=False)
+            validate(review, key)
             self.assertEqual(draft['answer'], answer)
             for field, value in [('answer', 1), ('publishReady', True), ('pendingReason', ' '),
                                  ('legalBasisSelfChecked', True), ('choiceAnalysisSelfChecked', True),

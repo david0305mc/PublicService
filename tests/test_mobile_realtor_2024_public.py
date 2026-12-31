@@ -13,10 +13,10 @@ class Realtor2024PublicTests(unittest.TestCase):
    t='\n'.join(doc[x['page']-1].get_text(clip=m.fitz.Rect(x['bounds']),sort=True)for x in [dict(page=q['page'],bounds=q['bounds']),*q.get('continuationBounds',[])]);head,tail=t.rsplit('①',1);parts=re.split('[②③④⑤]',tail);self.assertEqual(len(parts),5,n);self.assertEqual(norm(re.sub(r'^\s*\d+\.','',head)),norm(q['prompt']),n)
    for i,(a,b)in enumerate(zip(parts,q['options'])):self.assertEqual(norm(a),norm(b),(n,i+1))
   self.assertIn('①',self.q[67]['prompt']);self.assertLess(len(self.q[64]['options'][4]),30)
- def test_official_keys_partial_paper_and_pending_33_remain_separate(self):
-  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),79);self.assertEqual(self.k['answers'][40:],[1,2,4,5,2,3,2,5,3,2,4,3,2,5,1,4,3,4,5,4,5,1,2,2,4,1,3,1,2,1,3,1,5,3,5,3,4,5,5,4]);self.assertEqual(self.r['pendingOriginalNumbers'],[33]);self.assertEqual(self.k['answers'][32],5);self.assertFalse(self.r['fullPaperReviewed']);self.assertNotIn(33,[q['number']for q in rows])
+ def test_official_keys_and_complete_paper(self):
+  m.validate(self.r,self.k);_,rows=m.paper_rows(self.r);self.assertEqual(len(rows),80);self.assertEqual(self.k['answers'][40:],[1,2,4,5,2,3,2,5,3,2,4,3,2,5,1,4,3,4,5,4,5,1,2,2,4,1,3,1,2,1,3,1,5,3,5,3,4,5,5,4]);self.assertEqual(self.r['pendingOriginalNumbers'],[]);self.assertEqual(self.k['answers'][32],5);self.assertTrue(self.r['fullPaperReviewed']);self.assertIn(33,[q['number']for q in rows])
   for q in rows:
-   self.assertEqual(q['verification']['paperReviewStatus'],'partial-review-pending');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
+   self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
    if q['number']>40:self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed')
  def test_pre_exam_evidence_hashes_and_all_five_explanations(self):
   seen=set()

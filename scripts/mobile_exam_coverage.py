@@ -114,11 +114,11 @@ def report():
         pending = set()
         if limit == 40:
             review = read('mobile/content/reviews/2026-stage2-session2-review.json')
-            pending = numbered(review['pendingQuestions'], '공인중개사 보류')
+            pending = numbered(review.get('pendingQuestions', []), '공인중개사 보류')
             require(sorted(pending) == review['pendingOriginalNumbers'], '공인중개사 보류 번호')
             key = read('mobile/content/reviews/2026-stage2-key.json')
             session = next(k for k in key['sessions'] if k['session'] == review['session'])
-            for entry in review['pendingQuestions']:
+            for entry in review.get('pendingQuestions', []):
                 answer = session['answers'][entry['number'] - session['firstNumber']]
                 require(not entry['publishReady'] and entry['answer'] == answer, '공인중개사 보류 정답')
         partition(numbers, pending, set(range(1, limit + 1)), '공인중개사 ' + title)
@@ -167,7 +167,7 @@ def report():
     rows = [
         ('9급', *total(('national-9-', 'local-9-', 'regional9-')), counts(extras), '지방세법 17번'),
         ('한국사능력검정시험', *total('hann-'), sum(v for _, _, v in hann), '심화 3회분·기본 2회분은 해설만'),
-        ('공인중개사', *total('realtor-'), '—', '제37회 2차 2교시 24번'),
+        ('공인중개사', *total('realtor-'), '—', '제37회 2차 2교시 24번은 반대 하급심 결정 있음'),
         ('경찰 순경 공채', 0, 0, counts(POLICE), '1차 최종정답 공고 미확인'),
         ('소방 공채·경채', 0, 0, counts(FIRE), '경채 응급처치학개론 4개'),
         ('운전면허 한국어', *total('driving-'), counts(DRIVING), f'검토 의견 {len(reviewed)}개 포함, 보류 {len(missing)}개'),
