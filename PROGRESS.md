@@ -3803,3 +3803,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 식용작물](mobile/content/reviews/nine-national-2020-food.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,679개 수록.
 
 [국가직 조림](mobile/content/reviews/nine-national-2020-forest.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,699개 수록.
+
+[국가직 국제법개론](mobile/content/reviews/nine-national-2020-international.json) 2020년 가책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,719개 수록.
