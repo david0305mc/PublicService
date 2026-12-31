@@ -48,14 +48,14 @@ class Realtor2018Session2Tests(unittest.TestCase):
   text=self.evidence_text(26,'지방세법 시행령','116');self.assertIn('500만원을 초과하는 금액',text);self.assertIn('2개월',self.evidence_text(26,'지방세법','118'))
  def test_multi_answer_forest_question_does_not_drop_grandfather_condition(self):
   self.assertEqual(self.q[28]['answer'],[3,5]);text=self.evidence_text(28,'지방세법 시행령','102');self.assertIn('1989년 12월 31일 이전부터 소유',text)
-  self.assertIn('③ㆍ⑤',self.q[28]['explanation']);self.assertIn('1989년12월31일',self.q[28]['choiceNotes'][4]);self.assertIn('모든 개발제한구역 임야가 종합합산된다는 뜻도 아니다',self.q[28]['choiceNotes'][4])
+  self.assertIn('③ㆍ⑤',self.q[28]['explanation']);self.assertIn('1989년 12월 31일',self.q[28]['choiceNotes'][4]);self.assertIn('모든 개발제한구역 임야가 종합합산된다는 뜻도 아니다',self.q[28]['choiceNotes'][4])
  def test_purchase_cost_and_historical_high_price_calculations(self):
   q=self.q[30];self.assertEqual(sum([500000000,10000000,1000000]),511000000);self.assertEqual(q['numericCheck']['result'],511000000);self.assertEqual(q['answer'],5);self.assertIn('중복',q['explanation'])
   text=self.evidence_text(30,'지방세법 시행령','18');self.assertIn('채무인수액',text);self.assertIn('매각차손',text)
   taxable=Decimal(400000000)*(Decimal(1200000000)-Decimal(900000000))/Decimal(1200000000);self.assertEqual(taxable,100000000);self.assertEqual(self.q[34]['numericCheck']['result'],int(taxable));self.assertIn('9억원',self.q[34]['choiceNotes'][3]);self.assertIn('9억원',self.evidence_text(34,'소득세법 시행령','156'))
  def test_historical_home_transfer_and_refund_penalty_bases(self):
   text=self.evidence_text(38,'소득세법 시행령','155');self.assertIn('60세 미만인 경우를 포함',text);self.assertIn('합친 날부터 10년 이내',text);self.assertIn('혼인한 날부터 5년 이내',text)
-  text=self.evidence_text(35,'소득세법','114-2');self.assertIn('해당 건물 환산가액의 100분의 5',text);self.assertIn('산출세액의5%',self.q[35]['choiceNotes'][2])
+  text=self.evidence_text(35,'소득세법','114-2');self.assertIn('해당 건물 환산가액의 100분의 5',text);self.assertIn('산출세액의 5%',self.q[35]['choiceNotes'][2])
   self.assertIn('납세의무가 성립한 날',self.evidence_text(27,'국세기본법 시행령','12-3'))
  def test_registry_answers_have_precise_statute_and_pre_exam_case_support(self):
   self.assertIn('날인 또는 서명',self.evidence_text(14,'부동산등기규칙','57'));self.assertIn('대위하여',self.evidence_text(17,'부동산등기법','41'));self.assertIn('접수번호',self.evidence_text(17,'부동산등기법','61'));self.assertIn('주민등록번호',self.evidence_text(24,'부동산등기규칙','48'))

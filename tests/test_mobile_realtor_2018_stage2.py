@@ -42,7 +42,7 @@ class Realtor2018Stage2Tests(unittest.TestCase):
   for n,a,needles in [(26,'28',['12시간 이상 16시간 이하','28시간 이상 32시간 이하']),(34,'25',['2분의 1','6월을 초과할 수 없다']),(39,'51',['시ㆍ도지사','제2항제5호의2'])]:
    e=next(e for e in self.q[n]['legalEvidence']if e['article']==a);text=(ROOT/e['rawFile']).with_suffix('.txt').read_text()
    for needle in needles:self.assertIn(needle,text)
-  self.assertIn('1천분의4',self.q[25]['choiceNotes'][4]);self.assertIn('면책',self.q[20]['choiceNotes'][3]);self.assertIn('업무정지가1회',self.q[38]['choiceNotes'][3]);self.assertEqual(self.q[34]['answer'],1)
+  self.assertIn('1천분의4',self.q[25]['choiceNotes'][4]);self.assertIn('면책',self.q[20]['choiceNotes'][3]);self.assertIn('업무정지가 1회',self.q[38]['choiceNotes'][3]);self.assertEqual(self.q[34]['answer'],1)
  def test_pre_exam_cases_support_graves_direct_trades_and_farmland(self):
   for n,number,date,needle in [(15,'2013다17292','2017-01-19','존립 근거'),(22,'2016다261175','2017-07-11','우선변제권'),(28,'2005다32197','2005-10-07','횡령'),(30,'2016다259677','2017-02-03','단속규정'),(32,'2005다32159','2007-12-20','초과'),(40,'2014두36518','2018-07-11','매각허가요건')]:
    e=next(e for e in self.q[n]['legalEvidence']if e.get('caseNumber')==number);self.assertEqual(e['decisionDate'],date);self.assertIn(needle,(ROOT/e['rawFile']).with_suffix('.txt').read_text())

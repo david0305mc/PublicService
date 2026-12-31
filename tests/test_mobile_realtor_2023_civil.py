@@ -25,7 +25,7 @@ class Realtor2023CivilTests(unittest.TestCase):
    e=next(e for e in self.q[n]['legalEvidence']if e.get('sourceType')=='court-decision');self.assertIn(term,(ROOT/e['textFile']).read_text())
   self.assertIn('완전히',self.q[58]['choiceNotes'][2].replace('사용·수익권능을 완전히','완전히'))
  def test_high_deposit_indefinite_term_and_two_party_trust_are_distinguished(self):
-  self.assertEqual(1000000000+1000000*100,1100000000);q=self.q[79];self.assertEqual(q['answer'],1);self.assertIn('서울 한도9억원',q['explanation']);self.assertIn('기간 없는',q['explanation']);self.assertIn('일률 부정하지',q['choiceNotes'][4]);self.assertEqual(self.q[80]['answer'],2);self.assertIn('소유권이 신탁자에게 남아',self.q[80]['explanation'])
+  self.assertEqual(1000000000+1000000*100,1100000000);q=self.q[79];self.assertEqual(q['answer'],1);self.assertIn('서울 한도 9억원',q['explanation']);self.assertIn('기간 없는',q['explanation']);self.assertIn('일률 부정하지',q['choiceNotes'][4]);self.assertEqual(self.q[80]['answer'],2);self.assertIn('소유권이 신탁자에게 남아',self.q[80]['explanation'])
  def test_generated_civil_paper_complete_subject_and_partial_exam(self):
   _,rows=m.paper_rows(self.r);civil=[q for q in rows if q['number']>40];self.assertEqual(len(civil),40);self.assertEqual(len(rows),80)
   for q in civil:self.assertEqual(q['verification']['subjectReviewStatus'],'complete-self-reviewed');self.assertEqual(q['verification']['paperReviewStatus'],'complete-self-reviewed');self.assertFalse(q['verification']['expertReviewed']);self.assertFalse(q['verification']['currentStandardReviewed'])
