@@ -1743,3 +1743,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2022-accounting.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 계산 문항 전부 검산, 시험일 지방자치단체 회계기준 조문 대조. K-IFRS 원문은 따로 열지 않음
 - 앱 mobile-bf1cec88a2de02feb7ec, 기존 16,333문항 원장 유지, 총 16,353문항. 9급 누적 11,454개. Python 148개, Node 5개, Flutter 952개(360 폭 포함), 이미지 4,389개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 106개 번호에 무효 문항 포함. 다음은 2022 지방직 컴퓨터일반 A책형 1번.
+
+### 2022년 지방직 컴퓨터일반 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 3쪽, [검토 원장](mobile/content/reviews/nine-local-2022-computer.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-58ebf12e3e1dbe49e414, 기존 16,353문항 원장 유지, 총 16,373문항. 9급 누적 11,474개. Python 148개, Node 5개, Flutter 953개(360 폭 포함), 이미지 4,390개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 86개 번호에 무효 문항 포함. 다음은 2022 지역인재 국어 나책형 1번.
