@@ -613,6 +613,9 @@ def table(xml, accounting=False, algorithms=False):
         return dict(type='table', caption='치수 구분(mm)과 공차 등급별 공차(μm)',
                     rows=[['치수 구분', *cells[1][1:]],
                           *[[' '.join(row[:2]), *row[2:]] for row in cells[2:]]])
+    if scripts == ['{2G_{a}} over {U`}']:
+        assert '표준연벌채량' in xml
+        return dict(type='text', text='표준연벌채량 ＝ 2Gₐ / U')
     if scripts == ['C`D``', 'A`B']:
         cells = [[''.join(c.itertext()).strip() for c in tr.findall('./{*}tc')]
                  for tr in root.findall('./{*}tr')]
@@ -1887,7 +1890,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         'images/local/2025/security/': 'Base64 부호화 표',
     }.get(folder)
     rows = []
-    forestry = r['year'] == 2025 and r['subjectId'] == 'management'
+    forestry = r['subjectId'] == 'management' and (r['year'] == 2025 or folder == 'images/local/2024/management/')
     flags = dict(forestry=forestry, statistics=r['subjectId'] == 'statisticsintro',
                  algorithms=r['subjectId'] == 'algorithms',
                  database=r['subjectId'] == 'database', economics=r['subjectId'] == 'economicsintro',

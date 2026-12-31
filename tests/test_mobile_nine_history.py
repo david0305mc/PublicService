@@ -878,6 +878,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('양곡관리법', rows[16]['prompt'])
         self.assertIn('중요행사', rows[19]['prompt'])
 
+    def test_2024_local_management(self):
+        rows = read('mobile/content/nine-history/local-2024-management.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 2, 4, 4, 2, 2, 3, 1, 1, 1, 2, 3, 4, 3, 2, 4, 1, 3, 4, 2])
+        self.assertIn('⋯', rows[1]['options'][3])
+        self.assertNotIn('CDOTS', rows[1]['text'])
+        self.assertIn('2Gₐ / U', rows[2]['prompt'])
+        self.assertEqual(rows[16]['options'][0], 'X=A-B(1+5p)')
+        self.assertEqual(rows[15]['options'][rows[15]['answer']], f'{5 * (500 - 400) * 102 // (7 - 2):,}')
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
