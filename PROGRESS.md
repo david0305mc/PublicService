@@ -3769,3 +3769,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 안전관리론](mobile/content/reviews/nine-local-2020-safety.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,339개 수록.
 
 [지방직 정보보호론](mobile/content/reviews/nine-local-2020-security.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,359개 수록.
+
+[지방직 건축구조](mobile/content/reviews/nine-local-2020-structure.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,379개 수록.
