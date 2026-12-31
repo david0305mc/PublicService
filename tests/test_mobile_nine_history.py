@@ -1069,6 +1069,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('kept try hard', rows[8]['options'][3])
         self.assertTrue(all('a table for twelve' in q['prompt'] for q in rows[18:]))
 
+    def test_2024_regional_history(self):
+        r = read('mobile/content/reviews/nine-regional9-2024-history.json')
+        rows = read('mobile/content/nine-history/regional9-2024-history.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [3, 2, 1, 3, 4, 4, 1, 4, 1, 3, 4, 4, 4, 3, 2, 2, 3, 2, 1, 2])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [])
+        self.assertTrue(all(row['booklet'] == '나' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertIn('경천사지', rows[10]['prompt'])
+        self.assertIn('검모잠', rows[11]['prompt'])
+        self.assertIn('㉢ → 광주', rows[16]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

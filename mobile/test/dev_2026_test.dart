@@ -625,6 +625,8 @@ void main() {
       ('regional9-korean-${n.toString().padLeft(2, '0')}', 1),
     for (var n = 1; n <= 20; n++)
       ('regional9-english-${n.toString().padLeft(2, '0')}', 1),
+    for (var n = 1; n <= 20; n++)
+      ('regional9-history-${n.toString().padLeft(2, '0')}', 1),
   ]) {
     testWidgets('2024 $id images at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);
