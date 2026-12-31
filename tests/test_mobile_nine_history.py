@@ -757,6 +757,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('48시간', rows[5]['options'][2])
         self.assertIn('스토킹범죄', rows[19]['prompt'])
 
+    def test_2024_chemicalengineering_gradients(self):
+        rows = read('mobile/content/nine-history/national-2024-chemicalengineering.json')['questions']
+        self.assertEqual([q['number'] for q in rows if q['media']],
+                         [9, 10, 13, 20])
+        self.assertIn('y_(A)^(*)', rows[8]['options'][3])
+        self.assertIn('(12μv̄L)/(H^(2))', rows[9]['options'][3])
+        self.assertIn('∇w_(A)', rows[13]['options'][3])
+        self.assertIn('ΔH', rows[15]['prompt'])
+        self.assertIn('βT', rows[18]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

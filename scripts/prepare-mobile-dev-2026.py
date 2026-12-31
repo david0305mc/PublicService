@@ -1411,7 +1411,7 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                 if script == '{bar{AB`}}':
                     line.append(dict(type='text', text='¬(AB)', sourceScript=script))
                     continue
-                if native_math and '{bar{' in script:
+                if native_math and '{bar{' in script and not image.get('chemical_2024'):
                     # Complement bars apply to individual inputs in the Boolean expressions.
                     value = re.sub(r'\{bar\{([ABCD])\}\}', r'\1̅', script.replace('`', '').replace(' ', ''))
                     assert re.fullmatch(r'[ABCD̅+·]+', value)
@@ -1461,6 +1461,11 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         assert not re.search('[A-Z_{}]', value)
                         line.append(dict(type='text', text=value, sourceScript=script))
                         continue
+                if image.get('chemical_2024'):
+                    # Empty HWP spacing indices are invisible on the paper.
+                    display = display.replace('{}_{}', '').replace('^{}', '')
+                    display = display.replace('cD ', 'c D ').replace('betaT', 'beta T')
+                    display = display.replace('avg', 'a v g').replace('bar{v}', 'vbar')
                 if image.get('local_chemical_engineering'):
                     key = ''.join(script.replace('`', '').split())
                     value = {
@@ -1830,6 +1835,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['survey_2025'] = folder == 'images/local/2025/cadastralsurvey/'
     paths['structure_2024'] = folder == 'images/national/2024/structure/'
     paths['local_communications'] = folder == 'images/local/2025/communications/'
+    paths['chemical_2024'] = folder == 'images/national/2024/chemicalengineering/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['statistics_2024'] = folder == 'images/national/2024/statisticsintro/'
@@ -2001,6 +2007,13 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = '결정 단위세포의 A, B, X 배치'
         elif paths['chemistry_2025']:
             paths['alt'] = {10: 'k, k₁, k₋₁, k₂, k₃', 18: 'A(g) ＋ 2B(g) → C(g)'}.get(n)
+        if paths['chemical_2024']:
+            paths['alt'] = {
+                9: '기체 벌크의 yA에서 계면의 yA,i까지 감소하고 액체 쪽은 계면의 xA,i에서 벌크의 xA로 감소하는 몰분율 곡선',
+                10: '간격 H인 두 평판 사이로 유체가 오른쪽으로 흐른다. 왼쪽 a와 오른쪽 b의 거리는 L이다.',
+                13: '같은 높이의 두 수면에 힘이 아래로 작용한다. 왼쪽 지름은 40 cm, 오른쪽 지름은 20 cm이다.',
+                20: '왼쪽 실내 20 ℃에서 유리 표면 T₁과 T₂를 거쳐 오른쪽 실외 −10 ℃까지 온도가 내려간다.',
+            }.get(n)
         if paths['electrical_2024']:
             paths['alt'] = {
                 1: '36 V 전원과 병렬인 R 및 12 Ω. 왼쪽 전원으로 8 A가 흐르고 오른쪽 전원에서 10 Ω을 거쳐 왼쪽으로 13 A가 흐른다.',
