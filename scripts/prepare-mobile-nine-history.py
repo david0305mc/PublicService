@@ -119,6 +119,9 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2023, 'construction'): [
+            ('BinData/BIN0002.tif', '7c5deb44c74e942250b8a13cf4ee1e4c5f38fc6d151a180d0811b789271b8a97', 5, 'prompt'),
+            ('BinData/BIN0001.tif', '7dbed60786737cab7eba3f942143d050877baf35cb306db6d7e5f08670dd95c4', 14, 'prompt')],
         ('local', 2024, 'chemistry'): [
             ('BinData/image2.tif', '274b7aa6231868b2b561b4fb8b793f4a11c249cfa751e02d8067a896049fc730', 18, 'prompt')],
         ('local', 2024, 'cadastralsurvey'): [

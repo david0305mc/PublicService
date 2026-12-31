@@ -2311,6 +2311,9 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             paths['alt'] = {4: '중앙에 집중하중을 받는 단순보와 직사각형 단면',
                             6: '수평력과 수직력이 작용하는 트러스의 절점과 길이',
                             17: '집중하중과 등분포하중을 받는 겔버보와 힌지 D'}.get(n)
+        if folder == 'images/local/2023/construction/':
+            paths['alt'] = {5: '피벗 종축창의 평면도. 90°일 때와 그보다 덜 열었을 때의 양쪽 개방 거리를 각각 l/2, l′/2로 표시',
+                            14: '지붕 평면의 (가), 입면의 기둥 높이 차 (나), 기둥 하단 수평 거리 (다), 처마 끝 높이 차 (라)'}.get(n)
         if folder == 'images/national/2024/construction/':
             paths['alt'] = {7: 'A사무소와 B사무소의 엘리베이터 대면거리 (가)와 (나)',
                             14: '처마의 네 부재를 가리키는 (가)~(라)'}.get(n)

@@ -1080,6 +1080,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('검모잠', rows[11]['prompt'])
         self.assertIn('㉢ → 광주', rows[16]['prompt'])
 
+    def test_2023_local_construction(self):
+        rows = read('mobile/content/nine-history/local-2023-construction.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 1, 3, 2, 3, 4, 4, 3, 3, 4, 2, 2, 4, 1, 2, 2, 2, 4, 3, 1])
+        self.assertIn('l′/2', rows[4]['media'][0]['alt'])
+        self.assertIn("l'/2", rows[4]['options'][2])
+        self.assertIn('기둥', rows[13]['media'][0]['alt'])
+        self.assertIn('안허리곡', rows[13]['options'][0])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
