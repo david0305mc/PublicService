@@ -773,6 +773,16 @@ class ReviewedNineHistory(unittest.TestCase):
             for q in read(path)['questions']:
                 self.assertEqual(q['paperInstructions'], '지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함')
 
+    def test_2024_accounting_principles_columns(self):
+        rows = read('mobile/content/nine-history/national-2024-accountingprinciples.json')['questions']
+        self.assertTrue(all('한국채택국제회계기준' in q['paperInstructions'] for q in rows))
+        data = rows[12]['content']['prompt'][1][0]['rows']
+        self.assertEqual(data[3], ['○ 기초 매입채무', '￦50'])
+        self.assertEqual(data[-1], ['○ 당기 매입액 중 외상매입 비율', '60%'])
+        self.assertEqual(len(rows[15]['content']['prompt']), 5)
+        self.assertEqual(len(rows[18]['content']['prompt']), 5)
+        self.assertEqual(rows[19]['content']['prompt'][1][0]['rows'][-1], ['○ 기중 발생한 재평가잉여금', '￦50'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

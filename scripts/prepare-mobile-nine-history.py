@@ -20,6 +20,30 @@ def require(valid, label):
         raise ValueError(label)
 
 
+def accounting_2024(q, subject):
+    # The HWP stores the labels first and then all amounts, in a single paragraph.
+    n = q['number']
+    prompt = q['content']['prompt']
+    if n == 13 or (subject == 'accountingprinciples' and n == 20):
+        values = [t['text'].strip() for t in prompt[1] if t['text'].strip()]
+        size = 7 if n == 13 else 6
+        require(len(values) == 4 * size and values[:2*size:2] == ['○'] * size, '회계 항목 수')
+        rows = []
+        for i, name in enumerate(values[1:2*size:2]):
+            pos = 2 * (size + i)
+            a, b = values[pos:pos+2]
+            require(a == '￦' or b == '%', '금액 또는 비율')
+            rows.append(['○ ' + name, a + b])
+        prompt[1] = [dict(type='table', caption='재무 자료', rows=rows)]
+    elif (subject, n) in (('accountingprinciples', 16), ('accountingprinciples', 19)):
+        # Preserve the four separate bullet points in single-question practice.
+        items = dev['plain'](prompt[1:]).split('○')
+        require(len(items) == 5 and not items[0], '회계 조건')
+        prompt[1:] = [[dict(type='text', text='○ ' + item.strip())] for item in items[1:]]
+    q['prompt'] = dev['plain'](prompt)
+    q['text'] = q['prompt'] + '\n' + '\n'.join(m + o for m, o in zip('①②③④', q['options']))
+
+
 def build(r, *, check=True):
     exam, year, subject = r['examType'], r['year'], r['subjectId']
     if exam == 'regional9':
@@ -363,7 +387,7 @@ def build(r, *, check=True):
     require([(q['number'], m['target'], m['path']) for q in rows for m in q['media']] ==
             [(n, target, a['path']) for (_, _, n, target), a in zip(expected, images)], '그림 위치')
     instructions = None
-    if year == 2025 and subject in ('accountingprinciples', 'accounting'):
+    if (year == 2025 or (exam, year) == ('national', 2024)) and subject in ('accountingprinciples', 'accounting'):
         instructions = ('본 과목 풀이 시 기업의 보고기간(회계기간)은 매년 1월 1일부터 12월 31일까지이고 '
                         '기업은 계속해서 ｢한국채택국제회계기준｣을 적용해 오고 있다고 가정하며, '
                         '자료에서 제시하지 않은 사항(예: 법인세 효과 등)은 고려하지 않음')
@@ -396,6 +420,8 @@ def build(r, *, check=True):
     for q in rows:
         if instructions:
             q['paperInstructions'] = instructions
+        if (exam, year) == ('national', 2024) and subject in ('accountingprinciples', 'accounting'):
+            accounting_2024(q, subject)
         option = q['content']['options'][2]
         # The HWPX uses a horizontal cell border as the fraction bar.
         if (exam, year, subject, q['number']) == ('local', 2025, 'machine', 15):

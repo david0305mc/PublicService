@@ -761,3 +761,9 @@
 
 - [문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461) 형법·형법총론·형사소송법·형사소송법개론 각 HWP 머리말과 대조해 단독 풀이 80문항에 판례 적용 안내를 복원했다. 4과목 독립 재추출과 문항별 한 번 표시 확인. 안내 외에는 원문·선지·해설·정답 동일.
 - 앱 mobile-1f21c14f1394622cf26f 13,140문항 ID와 채점 해시·버전 전부 유지. 본문 버전만 80개 증가. Python 102개, Node 44개, Flutter 352개와 이미지 3,912개, 웹 고정 4,291개 검사 및 깨끗한 체크아웃 재생성 통과. 다음은 2024 국가직 회계원리 가책형 1번부터, 이어 회계학.
+
+### 2024년 국가직 회계원리 가책형
+
+- [2024-03-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461)와 [2024-04-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2024-accountingprinciples.json) 대조. 공식 ZIP·HWP와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공고 PDF 4쪽 대조. 보고기간·한국채택국제회계기준 가정과 13·20번 금액 대응, 16·19번 각 4개 조건을 원본에서 복원. [재무보고 개념체계](https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/conceptual-framework-for-financial-reporting.pdf), [재고자산](https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/), [충당부채](https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/), [수익 인식](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/) 등 대조. 어음할인 2,500원, 매입채무 지급액 80원, 수정 후 이익 4,900원, 기말 자산 1,050원 검산.
+- 앱 mobile-bccf73612b1f7c80e544, 기존 13,140문항 원장 유지, 총 13,160문항. 9급 누적 8,261개. Python 103개, Node 44개, Flutter 353개, 이미지 3,912개 및 웹 고정 4,291개 검사 통과. 360 폭 표시와 깨끗한 체크아웃의 동일 앱 생성을 확인했다.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,299개 번호에 무효 문항 포함. 다음은 2024 국가직 회계학 가책형 1번부터, 이어 지방직 건축계획.
