@@ -826,6 +826,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[12]['options'], ['1/3', '2/3', '3/2', '3'])
         self.assertIn('A－B 12개', rows[12]['media'][0]['alt'])
 
+    def test_2024_local_publichealth(self):
+        rows = read('mobile/content/nine-history/local-2024-publichealth.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [3, 3, 2, 2, 4, 1, 3, 1, 2, 1, 1, 2, 3, 3, 2, 4, 4, 2, 3, 4])
+        self.assertIn('따라 □개 등급', rows[16]['prompt'])
+        self.assertEqual(rows[16]['options'], ['5', '7', '10', '14'])
+        self.assertIn('여자 100명', rows[17]['prompt'])
+        self.assertIn('여자 10명', rows[17]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

@@ -634,6 +634,11 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if '장해보상일시금' in xml and '장해등급표' in xml:
+        blank, = root.iterfind('.//{*}tbl')
+        assert not ''.join(blank.itertext()).strip() and len(rows) == len(rows[0]) == 1
+        assert rows[0][0].count('따라 개 등급') == 1
+        return dict(type='text', text=rows[0][0].replace('따라 개 등급', '따라 □개 등급'))
     if '프로세스 로직이 실행되는 데 필요한' in xml:
         blank, = root.iterfind('.//{*}tbl')
         assert not ''.join(blank.itertext()).strip() and len(rows) == len(rows[0]) == 1
