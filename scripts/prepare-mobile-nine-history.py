@@ -119,6 +119,32 @@ def build(r, *, check=True):
     placements = [(a['sourceMember'], a['sha256'], t['number'], t['target'])
                   for a in read(r['stagingFile'])['imageCandidates'] for t in a['placements']]
     expected = {
+        ('local', 2024, 'electronics'): [
+            ('BinData/image2.tif', '4a47e5bde4c447b4d3c881ae3cadd5c36e205fb16c12b82800aac1e956e72678', 3, 'prompt'),
+            ('BinData/image3.tif', '47bc78e81cb160c0a41c289ad89dbbaa439b8726df121f2c53ca1f647b4a0342', 4, 'prompt'),
+            ('BinData/image4.tif', 'cd22861c8e1c89cc139e51a4af0b19038fb5fe812973caf3d3efc7510ecf56b5', 6, 'prompt'),
+            ('BinData/image5.tif', 'f503950c762c78ea4e1f2f1483614ebcfe1e013547df2aa612f17e4cf4e6e650', 7, 'prompt'),
+            ('BinData/image6.tif', 'd191bc075bbe357fc555d95e5c73aae69ae5010e1b61937ddd7aa9fec54007e3', 8, 'prompt'),
+            ('BinData/image7.tif', 'adee3601c24a3650171aea9876089376b80e5fbcfce48ccdae7975f45b0ff933', 9, 'prompt'),
+            ('BinData/image8.tif', '0ba82478ac64dee0ca405b48a42790ee92e088b81f778e7970bd82d60fdd892e', 11, 'prompt'),
+            ('BinData/image9.tif', '8710d0626f1977e2857735b57520581fabb8e646455450b79cc23849cd199295', 12, 'prompt'),
+            ('BinData/image10.tif', '5ac42f8794ab5d2c9590e6b380c320c51e20b5fc8a642e85226b033f0387e07a', 12, 'option'),
+            ('BinData/image11.tif', '43bc76621f4e33622116e547b91937e9345d8ca4e3f766b4537cecb115cab80f', 12, 'option'),
+            ('BinData/image12.tif', '0cbffd54aeb7e1986081609677d3433dcfeeb5eb12ac80700ae3e503d2cc07ce', 12, 'option'),
+            ('BinData/image13.tif', 'f803ef3adeb9bb2276a102853a5f05843b0d29bc8f1bb401344fdd4998dfe43d', 12, 'option'),
+            ('BinData/image14.tif', '9727a876d97022756ca4f604bea7d000e4369cdd9483859f27a805ccb2047373', 13, 'option'),
+            ('BinData/image15.tif', '64ff4c065ef866429d561b19d7b3cbd01dd09f0d97435feb9484318c7450d2a0', 13, 'option'),
+            ('BinData/image16.tif', '958834470406f3b3f0eda856f1e1a18c7460819f99ee82a063c11a0535c6f192', 13, 'option'),
+            ('BinData/image17.tif', 'fbf0d69acaf11e1209d45693c2cf82844941a1f0f023b4bca834a97ce6736aca', 13, 'option'),
+            ('BinData/image18.tif', 'bdf0792343ea6e25ee747e26da9b1518511718989b912e2ce21ce9796b0c2235', 14, 'prompt'),
+            ('BinData/image19.tif', 'e5ac7391ad3a6645868318654a241c6304d0c72fceb8fab9d679b3788be2d76e', 16, 'prompt'),
+            ('BinData/image20.tif', 'aa4aa1a273e0f89f18f85e408263f484b3db73cc6024f20a6fd10c284fe9fc71', 17, 'prompt'),
+            ('BinData/image21.tif', 'be1780a892426bf43f449021e64aecf991f8690539e5283f3f798bbae466c30c', 18, 'option'),
+            ('BinData/image22.tif', 'adfe68633db3024174352baa449aea9a32e3484e348c7f24bcbd1ed803baa7ba', 18, 'option'),
+            ('BinData/image23.tif', '094038abce1bbd04cc41b12414cdb8a14de87e8cca8900c300e2c39a3b73c94e', 18, 'option'),
+            ('BinData/image24.tif', '84a205e873f75a2dab663e04e438e66afc55c1771050b8b34f9532dda1cc9c96', 18, 'option'),
+            ('BinData/image25.tif', 'd454de40e819b0173f85f24a5810a7542e214bf70fa8b5268645a3aa8381077e', 19, 'prompt'),
+            ('BinData/image26.tif', 'dcf34a43f433107212a3249155e125290703d33a14387d20a9bcd79628520a63', 20, 'prompt')],
         ('local', 2024, 'electrical'): [
             ('BinData/image2.tif', '2ba737ed7ccda95b26ed4a3445183b1e1c44e796ae05223f0782376bf3434a3a', 2, 'prompt'),
             ('BinData/image3.tif', '92a3b1899a7cede25752e63e75999089990e4511c0db882f5881d32192e9b4e8', 5, 'prompt'),

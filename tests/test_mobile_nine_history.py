@@ -937,6 +937,19 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[18]['options'][1], f'{3 * 7**2 * 10:,}')
         self.assertIn('3i₀', rows[19]['media'][0]['alt'])
 
+    def test_2024_local_electronics(self):
+        rows = read('mobile/content/nine-history/local-2024-electronics.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 4, 2, 2, 4, 2, 2, 3, 1, 3, 3, 2, 1, 2, 1, 4, 1, 4, 3, 4])
+        self.assertEqual(sum(len(q['media']) for q in rows), 25)
+        for n in (12, 13, 18):
+            media = [m for m in rows[n - 1]['media'] if m['target'] == 'option']
+            self.assertEqual([m['optionIndex'] for m in media], list(range(4)))
+            self.assertEqual(len({m['alt'] for m in media}), 4)
+        self.assertIn('β/(β＋1)', rows[3]['prompt'])
+        self.assertIn('BC / A 0 1', rows[4]['prompt'])
+        self.assertIn('A̅B̅C', rows[12]['prompt'])
+        self.assertEqual(round(1e6 / (.01 * 2000 * 60)), int(rows[19]['options'][3]))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

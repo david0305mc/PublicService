@@ -618,6 +618,18 @@ def table(xml, accounting=False, algorithms=False):
     if len(scripts) == 1 and scripts[0].startswith('q(t)= {cases'):
         assert ''.join(scripts[0].replace('`', '').split()) == 'q(t)={cases{0&(t<0)#30te^{0.1t}&(tGEQ0)}}'
         return dict(type='text', text='q(t)＝0  (t＜0)\nq(t)＝30t e^(0.1t)  (t≥0)')
+    if scripts == ['{beta } over {beta +1']:
+        assert ',' in xml
+        return dict(type='text', text='β/(β＋1), ')
+    if scripts == ['A', 'BC']:
+        grid = [[''.join(c.itertext()) for c in tr.findall('./{*}tc')]
+                for tr in root.findall('./{*}tr')]
+        assert grid[0][1:] == ['0', '1'] and [r[0] for r in grid[1:]] == ['00', '01', '11', '10']
+        grid[0][0] = 'BC / A'
+        return dict(type='table', caption='카르노 맵 (행 BC, 열 A)', rows=grid)
+    if len(scripts) == 1 and scripts[0].startswith('F`=A`B`C'):
+        assert ''.join(scripts[0].replace('`', '').split()) == 'F=ABC+bar{A}BC+ABbar{C}+bar{A}bar{B}C'
+        return dict(type='text', text='F＝ABC＋A̅BC＋ABC̅＋A̅B̅C')
     if scripts == ['{2G_{a}} over {U`}']:
         assert '표준연벌채량' in xml
         return dict(type='text', text='표준연벌채량 ＝ 2Gₐ / U')
@@ -1453,8 +1465,8 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                     value = script.replace('{bar{A`B``}}', '¬(AB)').replace('`', '')
                     line.append(dict(type='text', text=value, sourceScript=script))
                     continue
-                if image.get('electronics_2025') and ' ANGLE ' in script:
-                    assert re.fullmatch(r'10? ANGLE -?\d+ *` *°', script)
+                if (image.get('electronics_2025') or image.get('local_electronics_2024')) and ' ANGLE ' in script:
+                    assert re.fullmatch(r'(?:0|10?) ANGLE -?\d+ *` *°', script)
                     value = script.replace(' ANGLE ', '∠').replace('`', '').replace(' ', '')
                     line.append(dict(type='text', text=value, sourceScript=script))
                     continue
@@ -1535,6 +1547,10 @@ def blocks(source, prefix, image, styles, *, forestry=False, statistics=False, n
                         line.append(dict(type='text', text=value, sourceScript=script))
                         continue
                     display = display.replace('–', '-')
+                if image.get('local_electronics_2024'):
+                    display = display.replace('wt', 'w t').replace('ON', 'O N').replace('CQ', 'C Q')
+                    if display == 'under{``R _{L}``':
+                        display += '}'
                 if image.get('local_electrical_2024'):
                     code = ''.join(script.replace(chr(96), '').split())
                     if 'vec{' in code or 'dot{' in code or 'eff' in code:
@@ -1921,6 +1937,7 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
     paths['local_design_2024'] = folder == 'images/local/2024/design/'
     paths['chemical_2024'] = folder == 'images/national/2024/chemicalengineering/'
     paths['local_chemical_engineering'] = folder == 'images/local/2025/chemicalengineering/'
+    paths['local_electronics_2024'] = folder == 'images/local/2024/electronics/'
     paths['local_electrical_2024'] = folder == 'images/local/2024/electrical/'
     paths['local_electrical'] = folder == 'images/local/2025/electrical/'
     paths['statistics_2024'] = folder == 'images/national/2024/statisticsintro/'
@@ -2056,6 +2073,20 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
         if paths['local_chemical_engineering']:
             paths['alt'] = {5: '다공성 촉매 입자에서 A가 B로 바뀌는 일곱 단계',
                             14: '속도구배와 전단응력의 관계를 나타낸 그래프 A~D'}.get(n)
+        if paths['local_electronics_2024']:
+            paths['alt'] = {3: '비반전 증폭기의 5 kΩ 귀환과 1 kΩ 접지 저항, 출력단의 두 3 kΩ 분압기',
+                            4: '베이스와 컬렉터로 들어가고 이미터로 나오는 세 전류',
+                            6: '0.5 V를 받는 전압 팔로어 뒤에 1 kΩ 입력과 2 kΩ 귀환의 반전 증폭기',
+                            7: '두 입력이 모두 양인 합산점과 순방향 A, 귀환 B',
+                            8: '컬렉터와 접지 사이 병렬 R과 L, 접지와 베이스 사이 (가), 컬렉터와 베이스 사이 (나)',
+                            9: 'A를 두 입력으로 받는 NOR와 B를 두 입력으로 받는 NAND의 출력을 NOR에 연결한 회로',
+                            11: '10 V에서 200 kΩ을 거쳐 베이스, 1 kΩ을 거쳐 컬렉터로 연결되고 이미터는 접지된 회로',
+                            12: '진폭 8 V 정현파와 다이오드 두 개, 1 kΩ 저항 세 개로 된 브리지의 중앙 저항 양단 출력',
+                            14: '2초에 10 V, 6초에 −10 V인 삼각파와 12 μF 입력, 50 kΩ 귀환의 연산증폭기',
+                            16: '2 mA 전류원과 3 V 전압원 사이의 부하 및 4, 6, 3 kΩ 저항망',
+                            17: '왼쪽 20 V와 4, 1 Ω, 가운데 아래 방향 3 A, 오른쪽 3, 5, 2 Ω 직렬 가지',
+                            19: '5 V와 접지 사이에 PMOS와 NMOS를 직렬로 연결하고 게이트를 공통 입력으로 사용',
+                            20: '다이오드 뒤에 C와 R을 병렬로 연결한 회로와 주기 T, 리플 전압이 표시된 출력'}.get(n)
         if paths['local_electrical_2024']:
             paths['alt'] = {2: '3 A 전류원 양단에 10 Ω 두 개, 상단 5 Ω 뒤에 10 Ω 한 개와 직렬 5 Ω 두 개가 병렬인 회로',
                             5: '거리 d만큼 떨어진 두 평행도선 A와 B, A의 전류는 +z 방향',
@@ -2326,6 +2357,17 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
                                   rows=[['기업 A ＼ 기업 B', 'H', 'L'],
                                         ['H', '(5, －1)', '(a, 0)'],
                                         ['L', '(6, 4)', '(10, 0)']])]
+        if paths['local_electronics_2024'] and n in (12, 13, 18):
+            labels = {
+                12: ('최댓값 8 V 전파 파형', '최댓값 4 V 전파 파형', '최댓값 8 V 반파 파형', '최댓값 4 V 반파 파형'),
+                13: ('A의 반전과 C, A와 B를 각각 AND한 뒤 OR', 'A와 B의 NAND, B와 C의 AND를 OR',
+                     'A의 반전과 C의 OR, A와 B의 AND를 NAND', 'A와 B의 반전, A와 C를 각각 AND한 뒤 OR'),
+                18: ('출력을 반전 입력에 직접 연결', '반전 입력에 5 kΩ, 출력에서 반전 입력으로 10 kΩ',
+                     '비반전 입력에 신호, 반전 입력에 출력 분압 연결', '반전 입력에 신호, 비반전 입력에 출력 분압 연결')
+            }
+            for option, description in zip(options, labels[n]):
+                figure, = [t for line in option for t in line if t['type'] == 'image']
+                figure['alt'] = description
         if folder == 'images/local/2025/libraryreference/' and n == 2:
             for mark, code, choice in zip('①②③④', ['BY NC SA', 'BY NC ND', 'BY SA', 'BY ND'], options):
                 icon, = [t for line in choice for t in line if t['type'] == 'image']
