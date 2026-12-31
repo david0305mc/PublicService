@@ -1184,6 +1184,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('④', rows[11]['prompt'])
         self.assertIn('The tension is gone.', rows[19]['prompt'])
 
+    def test_2023_regional_history(self):
+        r = read('mobile/content/reviews/nine-regional9-2023-history.json')
+        rows = read('mobile/content/nine-history/regional9-2023-history.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [3, 1, 2, 3, 3, 3, 4, 4, 3, 3, 4, 2, 4, 1, 2, 4, 4, 2, 4, 1])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [])
+        self.assertTrue(all(row['booklet'] == '가' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertIn('『속대전』', rows[4]['options'][1])
+        self.assertTrue(all('\uf000' not in row['text'] for row in rows))
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

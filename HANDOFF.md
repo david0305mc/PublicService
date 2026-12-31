@@ -1125,3 +1125,9 @@
 - [2023-08-26 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4357)와 [2023-09-04 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4361) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2023-english.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15127682 이용허락범위 제한 없음. 인쇄면 문항별 이미지와 앱 본문을 대조하고 공공데이터 HWP 본문과 공고 PDF를 자동 대조. 공통 지시문이 앞쪽에 인쇄된 11번은 지시문과 문항을 이어 붙임
 - 앱 mobile-ef9876d8740df4c6a6b7, 기존 14,280문항 원장 유지, 총 14,300문항. 9급 누적 9,401개. Python 139개, Node 5개, Flutter 830개(360 폭 포함), 이미지 4,146개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,159개 번호에 무효 문항 포함. 다음은 2023 지역인재 한국사 가책형 1번.
+
+### 2023년 지역인재 한국사 가책형
+
+- [2023-08-26 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4357)와 [2023-09-04 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4361) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2023-history.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15127682 이용허락범위 제한 없음. 인쇄면 문항별 이미지와 앱 본문을 대조하고 공공데이터 HWP 본문과 공고 PDF를 자동 대조. 연도와 제도는 교과 지식으로 확인했고 원사료는 따로 열지 않음
+- 앱 mobile-4704617c7f539a3d73d1, 기존 14,300문항 원장 유지, 총 14,320문항. 9급 누적 9,421개. Python 140개, Node 5개, Flutter 850개(360 폭 포함), 이미지 4,166개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,139개 번호에 무효 문항 포함. 다음은 2023 국가직 보류 자료의 이용 조건 재확인.
