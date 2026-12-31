@@ -77,6 +77,7 @@ assets/bank/
 - **시험지:** 위 필드와 `programId`, `profileId`, `source`, `examDate`, `answerPublished`, `license`, `licenseUrl`, 원본·정답 해시
 - **문항:** 위 필드와 `subjectNumber`, `gradingRevision`, `contentRevision`, `acceptedAnswers`, `voided`, `points`, `answerLabelsOnly`
 - **문항 표시값:** `structured`는 구조화 본문(`content`)이 있다는 뜻이다. `partialReview`는 검토 대기의 근거로, `subject`(과목) 또는 `paper`(시험지)다. 자료실은 두 값을 모두, 모의고사는 `subject`만 검토 대기로 본다.
+- **시험지 전체가 같은 표시값:** 한 시험지의 모든 문항이 `answerLabelsOnly`, `structured`, `partialReview` 중 같은 값을 가지면 시험지에 한 번만 적는다. 앱은 시험지 값을 문항에 합쳐 읽으므로 읽는 코드는 그대로다. 18,888문항 기준 목록이 5.54MB에서 4.93MB로 줄었다(2026-12-31). 한도를 10MB로 올린 뒤에도 앱 시작 때 읽는 양을 줄이려고 유지한다.
 - **순서:** `order`는 `[시험지 위치, 이어지는 문항 수]` 목록이다. 문항이 끊겨 있는 시험지 2개까지 기존 순서로 복원한다.
 - 개정 번호 1처럼 기본값인 항목은 생략한다. 읽을 때 기본값을 채운다.
 
@@ -143,7 +144,7 @@ class QuestionBank {
 2. 다시 합친 문항의 정답, 개정 번호, 본문, 해설이 분리 전과 모두 같다.
 3. 시험지와 모의고사의 ID와 문항 순서가 분리 전과 같다.
 4. 이전 버전의 기록과 백업으로 이어 풀기, 복습, 만료 모의고사 채점이 된다.
-5. 목록 파일이 5MB, 본문 파일 하나가 3MB를 넘으면 생성을 실패시킨다.
+5. 목록 파일이 10MB(2026-12-31 사용자 승인으로 5MB에서 상향), 본문 파일 하나가 3MB를 넘으면 생성을 실패시킨다.
 
 ## 작업 순서
 

@@ -52,6 +52,21 @@ test('grading revisions, multiple keys, voided items, samples and review badges 
   assert.ok(packs.has('packs/sample/korean.json'));
 });
 
+test('flags shared by a whole paper are stored once and mixed papers keep theirs per question', () => {
+  const pending = {verification: {subjectReviewStatus: 'partial-review-pending'}};
+  const flags = {answerLabelsOnly: true, content: {blocks: []}, ...pending};
+  const {source, index, packs} = parts([question('a', flags), question('b', flags),
+    question('c', {...local, ...flags}), question('d', local)]);
+  verifySplit(source, index, packs);
+  const [same, mixed] = index.papers;
+  assert.deepEqual([same.answerLabelsOnly, same.structured, same.partialReview], [true, true, 'subject']);
+  assert.ok(same.questions.every(q => !('answerLabelsOnly' in q || 'structured' in q || 'partialReview' in q)));
+  assert.ok(!('answerLabelsOnly' in mixed || 'structured' in mixed || 'partialReview' in mixed));
+  const rows = joinBank(index, packs);
+  assert.deepEqual(rows.map(q => q.answerLabelsOnly), [true, true, true, false]);
+  assert.deepEqual(rows.map(q => q.partialReview), ['subject', 'subject', 'subject', null]);
+});
+
 test('previews are cut by character and bodies stay out of the index', () => {
   const {index} = parts([question('a', {prompt: '😀'.repeat(100)})]);
   assert.equal(index.papers[0].questions[0].preview, '😀'.repeat(80));

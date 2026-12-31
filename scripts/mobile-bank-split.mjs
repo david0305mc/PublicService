@@ -6,7 +6,7 @@ import {isDeepStrictEqual} from 'node:util';
 
 export const SPLIT_SCHEMA = 2;
 export const PREVIEW_LENGTH = 80;
-export const MAX_INDEX_BYTES = 5 * 1024 * 1024;
+export const MAX_INDEX_BYTES = 10 * 1024 * 1024;
 export const MAX_PACK_BYTES = 3 * 1024 * 1024;
 
 // Identical for every question of one paper, so the index stores them once.
@@ -18,6 +18,8 @@ export const ROW_FIELDS = ['id', 'number', 'subjectNumber', 'unit', 'gradingRevi
 export const BODY_FIELDS = ['bodyHtml', 'optionsHtml', 'solutionHtml', 'explanation',
   'choiceNotes', 'review', 'prompt', 'text'];
 const DEFAULTS = {gradingRevision: 1, contentRevision: 1, answerLabelsOnly: false};
+// Flags that most papers set on every question; readers spread paper over row.
+const HOISTED_FIELDS = ['answerLabelsOnly', 'structured', 'partialReview'];
 const PENDING = 'partial-review-pending';
 
 // A null and a missing field mean the same thing to the app.
@@ -82,6 +84,12 @@ export function splitBank(bank) {
     const path = packPath(q);
     if (!packs.has(path)) packs.set(path, {schemaVersion: SPLIT_SCHEMA, contentVersion: bank.contentVersion, questions: {}});
     packs.get(path).questions[q.id] = pick(q, BODY_FIELDS);
+  }
+  for (const paper of papers) for (const field of HOISTED_FIELDS) {
+    const value = paper.questions[0][field];
+    if (value === undefined || paper.questions.some(row => row[field] !== value)) continue;
+    paper[field] = value;
+    for (const row of paper.questions) delete row[field];
   }
   return {
     index: {...catalog, schemaVersion: SPLIT_SCHEMA, order, papers},
