@@ -1,0 +1,3881 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2022-national-network-01",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "네트워크 명령어",
+      "prompt": "네트워크 명령어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "hostname:  컴퓨터 이름을 확인한다.",
+        "nslookup:  DNS를 통해 도메인 이름을 검색한다.",
+        "ipconfig:  인터페이스에 설정된 라우팅 테이블을 검색한다.",
+        "ping:  컴퓨터의 네트워크 상태를 점검한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "네트워크 명령어에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "hostname:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "컴퓨터 이름을 확인한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "nslookup:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "DNS"
+              },
+              {
+                "type": "text",
+                "text": "를 통해 도메인 이름을 검색한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ipconfig:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "인터페이스에 설정된 라우팅 테이블을 검색한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ping:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "컴퓨터의 네트워크 상태를 점검한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "네트워크 명령어에 대한 설명으로 옳지 않은 것은?\n①hostname:  컴퓨터 이름을 확인한다.\n②nslookup:  DNS를 통해 도메인 이름을 검색한다.\n③ipconfig:  인터페이스에 설정된 라우팅 테이블을 검색한다.\n④ping:  컴퓨터의 네트워크 상태를 점검한다.",
+      "answer": 2,
+      "explanation": "ipconfig는 IP 주소, 서브넷마스크, 기본 게이트웨이를 보여 준다. 라우팅 테이블은 route print나 netstat -r로 확인한다.",
+      "choiceNotes": [
+        "현재 컴퓨터에 붙은 호스트 이름을 출력한다.",
+        "DNS 서버에 물어 도메인 이름과 IP 주소를 찾는다.",
+        "인터페이스 설정을 보는 명령을 라우팅 테이블 조회로 설명했다.",
+        "ICMP Echo로 상대까지 연결되는지와 응답시간을 본다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 1,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-02",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "경로 추적 도구",
+      "prompt": "다음에서 설명하는 네트워크 도구는?\n○  IP 헤더에 있는 TTL의 특성을 이용한다. \n○  TTL 값은 IP 패킷이 전송될 수 있는 최대 hop 수이다. \n○  최종 목적지까지의 라우터에 대한 경로 및 응답속도를 표시해 준다. \n○  특정 사이트와의 접속이 느릴 경우 네트워크의 어느 구간에서 느린지 확인할 수 있다.",
+      "options": [
+        "wireshark",
+        "tcpdump",
+        "traceroute",
+        "netstat"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 네트워크 도구는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "IP "
+            },
+            {
+              "type": "text",
+              "text": "헤더에 있는 "
+            },
+            {
+              "type": "text",
+              "text": "TTL"
+            },
+            {
+              "type": "text",
+              "text": "의 특성을 이용한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "TTL "
+            },
+            {
+              "type": "text",
+              "text": "값은 "
+            },
+            {
+              "type": "text",
+              "text": "IP "
+            },
+            {
+              "type": "text",
+              "text": "패킷이 전송될 수 있는 최대 "
+            },
+            {
+              "type": "text",
+              "text": "hop "
+            },
+            {
+              "type": "text",
+              "text": "수이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "최종 목적지까지의 라우터에 대한 경로 및 응답속도를 "
+            },
+            {
+              "type": "text",
+              "text": "표시해 준다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "특정 사이트와의 접속이 느릴 경우 네트워크의 어느 "
+            },
+            {
+              "type": "text",
+              "text": "구간에서 느린지 확인할 수 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "wireshark"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "tcpdump"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "traceroute"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "netstat"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 네트워크 도구는?\n○  IP 헤더에 있는 TTL의 특성을 이용한다. \n○  TTL 값은 IP 패킷이 전송될 수 있는 최대 hop 수이다. \n○  최종 목적지까지의 라우터에 대한 경로 및 응답속도를 표시해 준다. \n○  특정 사이트와의 접속이 느릴 경우 네트워크의 어느 구간에서 느린지 확인할 수 있다.\n①wireshark\n②tcpdump\n③traceroute\n④netstat",
+      "answer": 2,
+      "explanation": "traceroute는 TTL을 1부터 하나씩 늘려 보낸다. TTL이 0이 된 지점의 라우터가 시간초과 메시지를 보내므로 경로와 구간별 응답시간을 알 수 있다.",
+      "choiceNotes": [
+        "패킷을 잡아 내용을 화면으로 분석하는 도구다.",
+        "명령줄에서 패킷을 잡아 출력하는 도구다.",
+        "TTL을 늘려 가며 거쳐 가는 라우터를 알아낸다.",
+        "현재 연결과 라우팅 테이블, 통계를 보여 준다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 2,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-03",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "공개키 암호화와 기밀성",
+      "prompt": "비대칭키 암호화 알고리즘에서 수신자의 공개키로 데이터를 암호화하여 전송할 때 얻을 수 있는 보안성은?",
+      "options": [
+        "가용성",
+        "인증",
+        "부인방지",
+        "기밀성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비대칭키 암호화 알고리즘에서 수신자의 공개키로 데이터를 "
+            },
+            {
+              "type": "text",
+              "text": "암호화하여 전송할 때 얻을 수 있는 보안성은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "가용성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "인증"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부인방지"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기밀성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비대칭키 암호화 알고리즘에서 수신자의 공개키로 데이터를 암호화하여 전송할 때 얻을 수 있는 보안성은?\n①가용성\n②인증\n③부인방지\n④기밀성",
+      "answer": 3,
+      "explanation": "수신자의 공개키로 암호화한 데이터는 수신자의 개인키로만 풀 수 있다. 다른 사람이 가로채도 내용을 알 수 없으므로 기밀성을 얻는다.",
+      "choiceNotes": [
+        "암호화는 서비스가 끊기지 않는 것까지 보장하지 못한다.",
+        "공개키는 누구나 쓸 수 있어 보낸 사람을 확인하지 못한다.",
+        "부인방지에는 송신자의 개인키로 만든 전자서명이 필요하다.",
+        "개인키를 가진 수신자만 읽을 수 있다는 성질이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 3,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-04",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "스텔스 스캔",
+      "prompt": "TCP 포트의 개방 여부를 확인하기 위한 스텔스 스캔으로 옳지 않은 것은?",
+      "options": [
+        "FIN 스캔",
+        "NULL 스캔",
+        "XMAS 스캔",
+        "TCP Open 스캔"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TCP "
+            },
+            {
+              "type": "text",
+              "text": "포트의 개방 여부를 확인하기 위한 스텔스 스캔으로 옳지 "
+            },
+            {
+              "type": "text",
+              "text": "않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FIN "
+              },
+              {
+                "type": "text",
+                "text": "스캔"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NULL "
+              },
+              {
+                "type": "text",
+                "text": "스캔"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "XMAS "
+              },
+              {
+                "type": "text",
+                "text": "스캔"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TCP Open "
+              },
+              {
+                "type": "text",
+                "text": "스캔"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TCP 포트의 개방 여부를 확인하기 위한 스텔스 스캔으로 옳지 않은 것은?\n①FIN 스캔\n②NULL 스캔\n③XMAS 스캔\n④TCP Open 스캔",
+      "answer": 3,
+      "explanation": "TCP Open 스캔은 3-Way Handshaking을 끝까지 맺으므로 대상의 연결 기록에 남는다. 스텔스 스캔은 완전한 연결을 맺지 않아 흔적을 줄인다.",
+      "choiceNotes": [
+        "FIN만 보내 닫힌 포트의 RST 응답을 살핀다.",
+        "플래그를 하나도 세우지 않은 패킷을 보낸다.",
+        "FIN, PSH, URG를 함께 세운 패킷을 보낸다.",
+        "정상 연결을 완료하므로 숨기는 방식이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 4,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-05",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "스위치 재밍",
+      "prompt": "스위치 재밍(switch jamming)에 대한 설명으로 옳은 것은?",
+      "options": [
+        "스위치 MAC 테이블의 저장 용량을 넘으면 더미 허브(dummy hub)처럼 브로드캐스트(broadcast) 한다.",
+        "방어대책은 게이트웨이 MAC 주소를 동적으로 설정한다.",
+        "공격자는 클라이언트가 DNS 서버로 전송하는 DNS Query 패킷을 중간에 가로챈다.",
+        "MAC flooding은 스위치에 이상이 있을 때 자동으로 모든 보안 기능을 차단하는 것이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "스위치 재밍("
+            },
+            {
+              "type": "text",
+              "text": "switch jamming)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스위치 "
+              },
+              {
+                "type": "text",
+                "text": "MAC "
+              },
+              {
+                "type": "text",
+                "text": "테이블의 저장 용량을 넘으면 더미 허브("
+              },
+              {
+                "type": "text",
+                "text": "dummy "
+              },
+              {
+                "type": "text",
+                "text": "hub)"
+              },
+              {
+                "type": "text",
+                "text": "처럼 브로드캐스트("
+              },
+              {
+                "type": "text",
+                "text": "broadcast) "
+              },
+              {
+                "type": "text",
+                "text": "한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "방어대책은 게이트웨이 "
+              },
+              {
+                "type": "text",
+                "text": "MAC "
+              },
+              {
+                "type": "text",
+                "text": "주소를 동적으로 설정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공격자는 클라이언트가 "
+              },
+              {
+                "type": "text",
+                "text": "DNS "
+              },
+              {
+                "type": "text",
+                "text": "서버로 전송하는 "
+              },
+              {
+                "type": "text",
+                "text": "DNS Query "
+              },
+              {
+                "type": "text",
+                "text": "패킷을 중간에 가로챈다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "MAC flooding"
+              },
+              {
+                "type": "text",
+                "text": "은 스위치에 이상이 있을 때 자동으로 모든 "
+              },
+              {
+                "type": "text",
+                "text": "보안 기능을 차단하는 것이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "스위치 재밍(switch jamming)에 대한 설명으로 옳은 것은?\n①스위치 MAC 테이블의 저장 용량을 넘으면 더미 허브(dummy hub)처럼 브로드캐스트(broadcast) 한다.\n②방어대책은 게이트웨이 MAC 주소를 동적으로 설정한다.\n③공격자는 클라이언트가 DNS 서버로 전송하는 DNS Query 패킷을 중간에 가로챈다.\n④MAC flooding은 스위치에 이상이 있을 때 자동으로 모든 보안 기능을 차단하는 것이다.",
+      "answer": 0,
+      "explanation": "위조한 MAC 주소를 대량으로 보내면 스위치의 MAC 테이블이 가득 찬다. 그러면 스위치가 프레임을 모든 포트로 보내 허브처럼 동작한다.",
+      "choiceNotes": [
+        "저장 용량을 넘은 뒤 모든 포트로 내보내는 현상과 같다.",
+        "게이트웨이 MAC의 정적 설정은 ARP 스푸핑의 대책이다.",
+        "DNS 요청을 가로채는 것은 DNS 스푸핑이다.",
+        "MAC flooding은 보안 기능이 아니라 테이블을 넘치게 하는 공격이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 5,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-06",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "netstat의 옵션",
+      "prompt": "윈도시스템에서 다음과 같이 이더넷 인터페이스의 송수신 패킷 정보를 얻기 위한 netstat 명령어의 옵션은?\n인터페이스 통계\n받음 보냄\n바이트 3879974308 172124956\n유니캐스트 패킷 1098604 985784\n비유니캐스트 패킷 11306144 94056\n버림 0 0\n오류 0 0\n알 수 없는 프로토콜 0",
+      "options": [
+        "netstat -an",
+        "netstat -e",
+        "netstat -r",
+        "netstat -s"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "윈도시스템에서 다음과 같이 이더넷 인터페이스의 송수신 패킷 "
+            },
+            {
+              "type": "text",
+              "text": "정보를 얻기 위한 "
+            },
+            {
+              "type": "text",
+              "text": "netstat "
+            },
+            {
+              "type": "text",
+              "text": "명령어의 옵션은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "인터페이스 통계"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "인터페이스 통계",
+              "rows": [
+                [
+                  "",
+                  "받음",
+                  "보냄"
+                ],
+                [
+                  "바이트",
+                  "3879974308",
+                  "172124956"
+                ],
+                [
+                  "유니캐스트 패킷",
+                  "1098604",
+                  "985784"
+                ],
+                [
+                  "비유니캐스트 패킷",
+                  "11306144",
+                  "94056"
+                ],
+                [
+                  "버림",
+                  "0",
+                  "0"
+                ],
+                [
+                  "오류",
+                  "0",
+                  "0"
+                ],
+                [
+                  "알 수 없는 프로토콜",
+                  "0",
+                  ""
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "netstat -an"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "netstat -e"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "netstat -r"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "netstat -s"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "윈도시스템에서 다음과 같이 이더넷 인터페이스의 송수신 패킷 정보를 얻기 위한 netstat 명령어의 옵션은?\n인터페이스 통계\n받음 보냄\n바이트 3879974308 172124956\n유니캐스트 패킷 1098604 985784\n비유니캐스트 패킷 11306144 94056\n버림 0 0\n오류 0 0\n알 수 없는 프로토콜 0\n①netstat -an\n②netstat -e\n③netstat -r\n④netstat -s",
+      "answer": 1,
+      "explanation": "netstat -e는 이더넷 인터페이스의 바이트, 유니캐스트 패킷, 버림, 오류의 송수신 통계를 보여 준다.",
+      "choiceNotes": [
+        "모든 연결과 대기 포트를 숫자 주소로 보여 준다.",
+        "이더넷 통계라는 표의 항목과 들어맞는다.",
+        "라우팅 테이블을 보여 주는 옵션이다.",
+        "IP, TCP, UDP 등 프로토콜별 통계를 보여 준다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 6,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-07",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "SSL의 구성 프로토콜",
+      "prompt": "SSL 프로토콜에 대한 설명으로 옳은 것은?",
+      "options": [
+        "ChangeCipherSpec 프로토콜은 오류와 비정상 상태를 알기 위해 사용한다.",
+        "Handshake 프로토콜은 대기와 활성 상태 사이에서 이동되는 값들의 처리 과정을 규정한다.",
+        "Record 프로토콜은 기밀성과 메시지 무결성을 제공한다.",
+        "Alert 프로토콜은 암호 그룹 협의와 클라이언트와 서버 간 인증 정보를 교환하기 위해 사용한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "SSL "
+            },
+            {
+              "type": "text",
+              "text": "프로토콜에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ChangeCipherSpec "
+              },
+              {
+                "type": "text",
+                "text": "프로토콜은 오류와 비정상 상태를 알기 "
+              },
+              {
+                "type": "text",
+                "text": "위해 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Handshake "
+              },
+              {
+                "type": "text",
+                "text": "프로토콜은 대기와 활성 상태 사이에서 이동되는 "
+              },
+              {
+                "type": "text",
+                "text": "값들의 처리 과정을 규정한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Record "
+              },
+              {
+                "type": "text",
+                "text": "프로토콜은 기밀성과 메시지 무결성을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Alert "
+              },
+              {
+                "type": "text",
+                "text": "프로토콜은 암호 그룹 협의와 클라이언트와 서버 간 "
+              },
+              {
+                "type": "text",
+                "text": "인증 정보를 교환하기 위해 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "SSL 프로토콜에 대한 설명으로 옳은 것은?\n①ChangeCipherSpec 프로토콜은 오류와 비정상 상태를 알기 위해 사용한다.\n②Handshake 프로토콜은 대기와 활성 상태 사이에서 이동되는 값들의 처리 과정을 규정한다.\n③Record 프로토콜은 기밀성과 메시지 무결성을 제공한다.\n④Alert 프로토콜은 암호 그룹 협의와 클라이언트와 서버 간 인증 정보를 교환하기 위해 사용한다.",
+      "answer": 2,
+      "explanation": "Record 프로토콜은 상위 데이터를 나누어 암호화하고 MAC을 붙인다. 이로써 기밀성과 메시지 무결성을 제공한다.",
+      "choiceNotes": [
+        "오류와 비정상 상태를 알리는 것은 Alert 프로토콜이다.",
+        "대기 상태를 활성 상태로 바꾸는 것은 ChangeCipherSpec 프로토콜이다.",
+        "암호화와 MAC을 실제로 적용하는 프로토콜의 기능이다.",
+        "암호 그룹의 협의와 인증은 Handshake 프로토콜이 맡는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 7,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-08",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "ESP 터널 모드의 암호화 범위",
+      "prompt": "IPSec의 ESP 터널 모드에서 암호화 범위로 옳은 것은?\n왼쪽부터 New IP Header, ESP Header, Original IP Header, TCP, Data, ESP Trailer, ESP ICV가 이어진 패킷. 네 화살표의 오른쪽 끝은 모두 ESP Trailer의 끝이다. ㉠은 New IP Header부터, ㉡은 ESP Header부터, ㉢은 Original IP Header부터, ㉣은 TCP부터 시작한다.",
+      "options": [
+        "㉠",
+        "㉡",
+        "㉢",
+        "㉣"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "IPSec"
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "ESP "
+            },
+            {
+              "type": "text",
+              "text": "터널 모드에서 암호화 범위로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2022/network/e505adc79be8e846ba0c0f97287713ba161d492097deed5f0fd2e31cf8b366b2.webp",
+              "alt": "왼쪽부터 New IP Header, ESP Header, Original IP Header, TCP, Data, ESP Trailer, ESP ICV가 이어진 패킷. 네 화살표의 오른쪽 끝은 모두 ESP Trailer의 끝이다. ㉠은 New IP Header부터, ㉡은 ESP Header부터, ㉢은 Original IP Header부터, ㉣은 TCP부터 시작한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "㉠"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "㉡"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "㉢"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "㉣"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2022/network/e505adc79be8e846ba0c0f97287713ba161d492097deed5f0fd2e31cf8b366b2.webp",
+          "alt": "왼쪽부터 New IP Header, ESP Header, Original IP Header, TCP, Data, ESP Trailer, ESP ICV가 이어진 패킷. 네 화살표의 오른쪽 끝은 모두 ESP Trailer의 끝이다. ㉠은 New IP Header부터, ㉡은 ESP Header부터, ㉢은 Original IP Header부터, ㉣은 TCP부터 시작한다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "IPSec의 ESP 터널 모드에서 암호화 범위로 옳은 것은?\n왼쪽부터 New IP Header, ESP Header, Original IP Header, TCP, Data, ESP Trailer, ESP ICV가 이어진 패킷. 네 화살표의 오른쪽 끝은 모두 ESP Trailer의 끝이다. ㉠은 New IP Header부터, ㉡은 ESP Header부터, ㉢은 Original IP Header부터, ㉣은 TCP부터 시작한다.\n①㉠\n②㉡\n③㉢\n④㉣",
+      "answer": 2,
+      "explanation": "터널 모드의 ESP는 원래 IP 패킷 전체와 ESP Trailer를 암호화한다. 새 IP 헤더와 ESP Header, 인증값 ICV는 암호화하지 않으므로 ㉢이다.",
+      "choiceNotes": [
+        "새 IP 헤더는 라우터가 읽어야 하므로 암호화하지 않는다.",
+        "ESP Header는 SPI와 순서번호를 담아 평문으로 보낸다.",
+        "원래 IP 헤더에서 ESP Trailer까지의 범위와 같다.",
+        "원래 IP 헤더가 빠져 전송 모드의 암호화 범위와 비슷하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 8,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-09",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "TLS의 의사난수 함수",
+      "prompt": "TLS에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "TLS는 SSL을 기반으로 만들어진 인터넷 표준이다.",
+        "TLS의 의사난수 함수(pseudorandom function)는 데이터 확장 함수(data-expansion function)를 활용한다.",
+        "TLS의 의사난수 함수는 비밀(secret), 식별용 라벨(label), 종자(seed)를 입력받는다.",
+        "TLS의 마스터 비밀(master secret) 생성을 위해 데이터 확장 함수는 사전 마스터 비밀(pre-master secret), ‘master secret’ 문자, 2개의 임의의 수를 입력받는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "TLS"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TLS"
+              },
+              {
+                "type": "text",
+                "text": "는 "
+              },
+              {
+                "type": "text",
+                "text": "SSL"
+              },
+              {
+                "type": "text",
+                "text": "을 기반으로 만들어진 인터넷 표준이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TLS"
+              },
+              {
+                "type": "text",
+                "text": "의 의사난수 함수("
+              },
+              {
+                "type": "text",
+                "text": "pseudorandom function)"
+              },
+              {
+                "type": "text",
+                "text": "는 데이터 확장 "
+              },
+              {
+                "type": "text",
+                "text": "함수("
+              },
+              {
+                "type": "text",
+                "text": "data-expansion function)"
+              },
+              {
+                "type": "text",
+                "text": "를 활용한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TLS"
+              },
+              {
+                "type": "text",
+                "text": "의 의사난수 함수는 비밀("
+              },
+              {
+                "type": "text",
+                "text": "secret), "
+              },
+              {
+                "type": "text",
+                "text": "식별용 라벨("
+              },
+              {
+                "type": "text",
+                "text": "label), "
+              },
+              {
+                "type": "text",
+                "text": "종자("
+              },
+              {
+                "type": "text",
+                "text": "seed)"
+              },
+              {
+                "type": "text",
+                "text": "를 입력받는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TLS"
+              },
+              {
+                "type": "text",
+                "text": "의 마스터 비밀("
+              },
+              {
+                "type": "text",
+                "text": "master secret) "
+              },
+              {
+                "type": "text",
+                "text": "생성을 위해 데이터 "
+              },
+              {
+                "type": "text",
+                "text": "확장 함수는 사전 마스터 비밀("
+              },
+              {
+                "type": "text",
+                "text": "pre-master secret), "
+              },
+              {
+                "type": "text",
+                "text": "‘"
+              },
+              {
+                "type": "text",
+                "text": "master "
+              },
+              {
+                "type": "text",
+                "text": "secret"
+              },
+              {
+                "type": "text",
+                "text": "’ "
+              },
+              {
+                "type": "text",
+                "text": "문자, 2개의 임의의 수를 입력받는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "TLS에 대한 설명으로 옳지 않은 것은?\n①TLS는 SSL을 기반으로 만들어진 인터넷 표준이다.\n②TLS의 의사난수 함수(pseudorandom function)는 데이터 확장 함수(data-expansion function)를 활용한다.\n③TLS의 의사난수 함수는 비밀(secret), 식별용 라벨(label), 종자(seed)를 입력받는다.\n④TLS의 마스터 비밀(master secret) 생성을 위해 데이터 확장 함수는 사전 마스터 비밀(pre-master secret), ‘master secret’ 문자, 2개의 임의의 수를 입력받는다.",
+      "answer": 3,
+      "explanation": "마스터 비밀은 PRF(사전 마스터 비밀, \"master secret\", 두 난수)로 만든다. 이 값들을 입력받는 주체는 데이터 확장 함수가 아니라 의사난수 함수다.",
+      "choiceNotes": [
+        "SSL 3.0을 바탕으로 IETF가 표준으로 만들었다.",
+        "PRF 안에서 HMAC을 되풀이하는 P_hash를 사용한다.",
+        "PRF(secret, label, seed)의 세 입력과 같다.",
+        "의사난수 함수의 입력을 그 내부의 데이터 확장 함수에 붙였다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 9,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-10",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "부채널 공격",
+      "prompt": "부채널 공격(side channel attack)에 대한 설명으로 옳은 것은?",
+      "options": [
+        "하드웨어적인 공격 기법이며, 전력분석, 시차분석, 전자파분석 등의 공격이 있다.",
+        "은닉 채널을 이용해 암호화 알고리즘이나 시스템 동작에서 발생하는 다양한 누수 정보를 획득한다.",
+        "역어셈블러, 디버거를 이용해 소프트웨어의 오류 및 결함을 찾아 악용하는 공격이다.",
+        "숨겨진 메시지를 사진이나 동영상 속에 부호화하는 스테가노그래피는 부채널 공격에 대응하기 위해 개발되었다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "부채널 공격("
+            },
+            {
+              "type": "text",
+              "text": "side channel attack)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "하드웨어적인 공격 기법이며, 전력분석, 시차분석, 전자파분석 "
+              },
+              {
+                "type": "text",
+                "text": "등의 공격이 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "은닉 채널을 이용해 암호화 알고리즘이나 시스템 동작에서 "
+              },
+              {
+                "type": "text",
+                "text": "발생하는 다양한 누수 정보를 획득한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "역어셈블러, 디버거를 이용해 소프트웨어의 오류 및 결함을 "
+              },
+              {
+                "type": "text",
+                "text": "찾아 악용하는 공격이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "숨겨진 메시지를 사진이나 동영상 속에 부호화하는 스테가노"
+              },
+              {
+                "type": "text",
+                "text": "그래피는 부채널 공격에 대응하기 위해 개발되었다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "부채널 공격(side channel attack)에 대한 설명으로 옳은 것은?\n①하드웨어적인 공격 기법이며, 전력분석, 시차분석, 전자파분석 등의 공격이 있다.\n②은닉 채널을 이용해 암호화 알고리즘이나 시스템 동작에서 발생하는 다양한 누수 정보를 획득한다.\n③역어셈블러, 디버거를 이용해 소프트웨어의 오류 및 결함을 찾아 악용하는 공격이다.\n④숨겨진 메시지를 사진이나 동영상 속에 부호화하는 스테가노그래피는 부채널 공격에 대응하기 위해 개발되었다.",
+      "answer": 0,
+      "explanation": "부채널 공격은 암호 장치가 동작할 때 새어 나오는 전력, 시간, 전자파를 재어 비밀키를 알아낸다. 알고리즘의 수학적 약점을 직접 푸는 공격이 아니다.",
+      "choiceNotes": [
+        "장치의 물리적 정보로 분석하는 대표적인 종류를 들었다.",
+        "누수 정보는 은닉 채널이 아니라 부채널에서 얻는다.",
+        "역어셈블러와 디버거를 쓰는 것은 소프트웨어 역공학이다.",
+        "스테가노그래피는 메시지의 존재를 숨기는 기술이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 10,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-11",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "디지털 포렌식의 원칙",
+      "prompt": "디지털 포렌식(digital forensic)에서 ‘증거가 위조되거나 변조되지 않았다’는 것을 증명하는 원칙은?",
+      "options": [
+        "무결성",
+        "신속성",
+        "재현성",
+        "정당성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "디지털 포렌식("
+            },
+            {
+              "type": "text",
+              "text": "digital forensic)"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "text",
+              "text": "‘"
+            },
+            {
+              "type": "text",
+              "text": "증거가 위조되거나 변조되지 "
+            },
+            {
+              "type": "text",
+              "text": "않았다"
+            },
+            {
+              "type": "text",
+              "text": "’"
+            },
+            {
+              "type": "text",
+              "text": "는 것을 증명하는 원칙은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "무결성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "신속성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "재현성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정당성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "디지털 포렌식(digital forensic)에서 ‘증거가 위조되거나 변조되지 않았다’는 것을 증명하는 원칙은?\n①무결성\n②신속성\n③재현성\n④정당성",
+      "answer": 0,
+      "explanation": "무결성의 원칙은 수집한 증거가 위조되거나 변조되지 않았음을 보이는 것이다. 보통 수집할 때와 분석할 때의 해시값을 비교한다.",
+      "choiceNotes": [
+        "원본과 같은 상태가 유지되었음을 증명하는 원칙이다.",
+        "휘발성 자료가 사라지기 전에 빠르게 수집하는 원칙이다.",
+        "같은 조건이면 같은 결과가 나와야 한다는 원칙이다.",
+        "적법한 절차로 얻은 증거여야 한다는 원칙이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 11,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-12",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "대칭키 암호",
+      "prompt": "대칭키 암호화 알고리즘으로 옳지 않은 것은?",
+      "options": [
+        "ARIA",
+        "SEED",
+        "DES",
+        "ECC"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "대칭키 암호화 알고리즘으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ARIA"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SEED"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DES"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ECC"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "대칭키 암호화 알고리즘으로 옳지 않은 것은?\n①ARIA\n②SEED\n③DES\n④ECC",
+      "answer": 3,
+      "explanation": "ECC는 타원곡선 이산대수 문제에 바탕을 둔 비대칭키 암호다. ARIA, SEED, DES는 같은 키로 암호화하고 복호화하는 블록암호다.",
+      "choiceNotes": [
+        "국내에서 만든 128비트 블록의 대칭키 암호다.",
+        "한국인터넷진흥원이 중심이 되어 만든 대칭키 블록암호다.",
+        "56비트 키를 쓰는 예전 미국 표준 대칭키 암호다.",
+        "공개키와 개인키를 따로 쓰므로 대칭키 암호가 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 12,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-13",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "기본 포트 번호",
+      "prompt": "네트워크 서비스의 기본 포트 번호로 옳지 않은 것은?",
+      "options": [
+        "SMTP(Simple Message Transfer Protocol):  25",
+        "DNS(Domain Name Service):  53",
+        "RPC(Remote Procedure Call):  111",
+        "SNMP(Simple Network Management Protocol):  143"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "네트워크 서비스의 기본 포트 번호로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SMTP(Simple Message Transfer Protocol):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "DNS(Domain Name Service):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "53"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RPC(Remote Procedure Call):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "111"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SNMP(Simple Network Management Protocol):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "143"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "네트워크 서비스의 기본 포트 번호로 옳지 않은 것은?\n①SMTP(Simple Message Transfer Protocol):  25\n②DNS(Domain Name Service):  53\n③RPC(Remote Procedure Call):  111\n④SNMP(Simple Network Management Protocol):  143",
+      "answer": 3,
+      "explanation": "SNMP는 UDP 161번을 쓰고 트랩은 162번을 쓴다. 143번은 메일을 읽는 IMAP의 포트다.",
+      "choiceNotes": [
+        "메일 서버 사이의 전송에 쓰는 포트다.",
+        "도메인 이름을 질의할 때 쓰는 포트다.",
+        "유닉스의 포트매퍼가 기다리는 포트다.",
+        "IMAP의 번호를 SNMP의 포트로 적었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 13,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-14",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "침입탐지 기법",
+      "prompt": "침입탐지시스템(intrusion detection system)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "침입탐지 유형에는 비정상행위 탐지(anomaly detection)와 오용 탐지(misuse detection) 등으로 구분된다.",
+        "비정상행위 탐지는 알려지지 않은 공격을 탐지하기에 효과적이지만 False Positive가 높아질 수 있다.",
+        "오용 탐지는 알려진 공격 패턴을 기반으로 공격을 탐지하므로 알려지지 않은 공격 탐지에는 효과적이지 못하다.",
+        "전문가 시스템 모델은 비정상행위 탐지에 널리 사용되는 기법이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "침입탐지시스템("
+            },
+            {
+              "type": "text",
+              "text": "intrusion detection system)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "침입탐지 유형에는 비정상행위 탐지("
+              },
+              {
+                "type": "text",
+                "text": "anomaly detection)"
+              },
+              {
+                "type": "text",
+                "text": "와 "
+              },
+              {
+                "type": "text",
+                "text": "오용 탐지("
+              },
+              {
+                "type": "text",
+                "text": "misuse detection) "
+              },
+              {
+                "type": "text",
+                "text": "등으로 구분된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비정상행위 탐지는 알려지지 않은 공격을 탐지하기에 효과적"
+              },
+              {
+                "type": "text",
+                "text": "이지만 "
+              },
+              {
+                "type": "text",
+                "text": "False Positive"
+              },
+              {
+                "type": "text",
+                "text": "가 높아질 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "오용 탐지는 알려진 공격 패턴을 기반으로 공격을 탐지하므로 "
+              },
+              {
+                "type": "text",
+                "text": "알려지지 않은 공격 탐지에는 효과적이지 못하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전문가 시스템 모델은 비정상행위 탐지에 널리 사용되는 "
+              },
+              {
+                "type": "text",
+                "text": "기법이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "침입탐지시스템(intrusion detection system)에 대한 설명으로 옳지 않은 것은?\n①침입탐지 유형에는 비정상행위 탐지(anomaly detection)와 오용 탐지(misuse detection) 등으로 구분된다.\n②비정상행위 탐지는 알려지지 않은 공격을 탐지하기에 효과적이지만 False Positive가 높아질 수 있다.\n③오용 탐지는 알려진 공격 패턴을 기반으로 공격을 탐지하므로 알려지지 않은 공격 탐지에는 효과적이지 못하다.\n④전문가 시스템 모델은 비정상행위 탐지에 널리 사용되는 기법이다.",
+      "answer": 3,
+      "explanation": "전문가 시스템은 알려진 공격을 규칙으로 저장해 비교하므로 오용 탐지에서 많이 쓴다. 비정상행위 탐지에는 통계적 방법이나 신경망 등을 쓴다.",
+      "choiceNotes": [
+        "탐지의 기준이 정상행위인지 공격패턴인지에 따른 구분이다.",
+        "평소와 다르기만 해도 경보가 울려 오탐이 늘 수 있다.",
+        "등록된 패턴과 비교하므로 새 공격은 놓치기 쉽다.",
+        "오용 탐지의 대표 기법을 비정상행위 탐지에 붙였다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 14,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-15",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "스머프 공격",
+      "prompt": "다음에서 설명하는 서비스 거부(denial of service) 공격은?\n○  ICMP 패킷과 네트워크에 존재하는 임의의 시스템을 이용해 패킷을 확장함으로써 서비스 거부 공격 수행 \n○  다이렉트 브로드캐스트(direct broadcast) 악용",
+      "options": [
+        "티어드롭 공격(teardrop attack)",
+        "스머프 공격(smurf attack)",
+        "죽음의 핑 공격(ping of death attack)",
+        "SYN 플러딩 공격(SYN flooding attack)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 서비스 거부("
+            },
+            {
+              "type": "text",
+              "text": "denial of service) "
+            },
+            {
+              "type": "text",
+              "text": "공격은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ICMP "
+            },
+            {
+              "type": "text",
+              "text": "패킷과 네트워크에 존재하는 임의의 시스템을 "
+            },
+            {
+              "type": "text",
+              "text": "이용해 패킷을 확장함으로써 서비스 거부 공격 수행"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n○"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "다이렉트 브로드캐스트("
+            },
+            {
+              "type": "text",
+              "text": "direct broadcast) "
+            },
+            {
+              "type": "text",
+              "text": "악용"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "티어드롭 공격("
+              },
+              {
+                "type": "text",
+                "text": "teardrop attack)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스머프 공격("
+              },
+              {
+                "type": "text",
+                "text": "smurf attack)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "죽음의 핑 공격("
+              },
+              {
+                "type": "text",
+                "text": "ping of death attack)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SYN "
+              },
+              {
+                "type": "text",
+                "text": "플러딩 공격("
+              },
+              {
+                "type": "text",
+                "text": "SYN flooding attack)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 서비스 거부(denial of service) 공격은?\n○  ICMP 패킷과 네트워크에 존재하는 임의의 시스템을 이용해 패킷을 확장함으로써 서비스 거부 공격 수행 \n○  다이렉트 브로드캐스트(direct broadcast) 악용\n①티어드롭 공격(teardrop attack)\n②스머프 공격(smurf attack)\n③죽음의 핑 공격(ping of death attack)\n④SYN 플러딩 공격(SYN flooding attack)",
+      "answer": 1,
+      "explanation": "스머프 공격은 출발지를 피해자의 주소로 속인 ICMP Echo Request를 브로드캐스트 주소로 보낸다. 네트워크의 여러 시스템이 피해자에게 한꺼번에 응답한다.",
+      "choiceNotes": [
+        "겹치거나 어긋난 IP 조각으로 재조립 오류를 일으킨다.",
+        "ICMP와 다이렉트 브로드캐스트로 응답을 증폭하는 공격이다.",
+        "허용 크기보다 큰 ICMP 패킷을 보내는 공격이다.",
+        "응답하지 않는 연결 요청으로 접속 대기열을 채운다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 15,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-16",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "TCP 세션 하이재킹의 절차",
+      "prompt": "공격자가 TCP 세션 하이재킹(session hijacking)을 위해 대상 호스트에 첫 번째로 보내는 TCP 패킷 플래그(flag)는?",
+      "options": [
+        "RST",
+        "FIN",
+        "ACK",
+        "SYN"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "공격자가 "
+            },
+            {
+              "type": "text",
+              "text": "TCP "
+            },
+            {
+              "type": "text",
+              "text": "세션 하이재킹("
+            },
+            {
+              "type": "text",
+              "text": "session hijacking)"
+            },
+            {
+              "type": "text",
+              "text": "을 위해 대상 "
+            },
+            {
+              "type": "text",
+              "text": "호스트에 첫 번째로 보내는 "
+            },
+            {
+              "type": "text",
+              "text": "TCP "
+            },
+            {
+              "type": "text",
+              "text": "패킷 플래그("
+            },
+            {
+              "type": "text",
+              "text": "flag)"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RST"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FIN"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ACK"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SYN"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "공격자가 TCP 세션 하이재킹(session hijacking)을 위해 대상 호스트에 첫 번째로 보내는 TCP 패킷 플래그(flag)는?\n①RST\n②FIN\n③ACK\n④SYN",
+      "answer": 0,
+      "explanation": "공격자는 먼저 RST를 보내 서버 쪽의 기존 연결을 끊는다. 이어 새로운 순서번호로 연결을 다시 맺어 클라이언트의 세션을 가로챈다.",
+      "choiceNotes": [
+        "서버의 연결을 즉시 닫아 순서번호를 바꿀 틈을 만든다.",
+        "FIN은 양쪽이 절차에 따라 연결을 끝낼 때 보낸다.",
+        "ACK만으로는 기존 연결을 끊지 못한다.",
+        "SYN은 RST로 연결을 끊은 다음 다시 맺을 때 보낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 16,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-17",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "ICMP의 기능",
+      "prompt": "ICMP에 대한 설명으로 옳은 것은?",
+      "options": [
+        "전송 계층에서의 오류 탐지를 위해 사용한다.",
+        "송신자의 패킷이 목적지에 도달하지 못했을 때 송신자는 ICMP Echo Reply 메시지를 수신한다.",
+        "TTL이 0이 되면 ICMP 시간초과(time exceeded) 오류 메시지가 발생한다.",
+        "UDP에 의해 전송된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "ICMP"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송 계층에서의 오류 탐지를 위해 사용한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "송신자의 패킷이 목적지에 도달하지 못했을 때 송신자는 "
+              },
+              {
+                "type": "text",
+                "text": "ICMP Echo Reply "
+              },
+              {
+                "type": "text",
+                "text": "메시지를 수신한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "TTL"
+              },
+              {
+                "type": "text",
+                "text": "이 0이 되면 "
+              },
+              {
+                "type": "text",
+                "text": "ICMP "
+              },
+              {
+                "type": "text",
+                "text": "시간초과("
+              },
+              {
+                "type": "text",
+                "text": "time exceeded) "
+              },
+              {
+                "type": "text",
+                "text": "오류 "
+              },
+              {
+                "type": "text",
+                "text": "메시지가 발생한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UDP"
+              },
+              {
+                "type": "text",
+                "text": "에 의해 전송된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "ICMP에 대한 설명으로 옳은 것은?\n①전송 계층에서의 오류 탐지를 위해 사용한다.\n②송신자의 패킷이 목적지에 도달하지 못했을 때 송신자는 ICMP Echo Reply 메시지를 수신한다.\n③TTL이 0이 되면 ICMP 시간초과(time exceeded) 오류 메시지가 발생한다.\n④UDP에 의해 전송된다.",
+      "answer": 2,
+      "explanation": "라우터는 TTL이 0이 된 패킷을 버리고 송신자에게 시간초과 메시지를 보낸다. ICMP는 IP의 오류 보고와 진단을 돕는다.",
+      "choiceNotes": [
+        "ICMP는 네트워크 계층에서 IP를 돕는 프로토콜이다.",
+        "목적지에 도달하지 못하면 Destination Unreachable 메시지가 온다.",
+        "TTL이 다한 패킷을 알리는 오류 메시지와 같다.",
+        "ICMP 메시지는 UDP가 아닌 IP 패킷에 실린다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 17,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-18",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "IKE 키 결정의 특징",
+      "prompt": "IKE 키 결정 알고리즘의 특징에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "방해 공격을 방지하기 위해 비표(nonce)를 사용한다.",
+        "두 당사자가 군(group)을 협상할 수 있다.",
+        "Diffie-Hellman 공개키 값의 교환이 가능하다.",
+        "중간자 공격을 방지하기 위해 Diffie-Hellman 교환을 인증한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "IKE "
+            },
+            {
+              "type": "text",
+              "text": "키 결정 알고리즘의 특징에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "방해 공격을 방지하기 위해 비표("
+              },
+              {
+                "type": "text",
+                "text": "nonce)"
+              },
+              {
+                "type": "text",
+                "text": "를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "두 당사자가 군("
+              },
+              {
+                "type": "text",
+                "text": "group)"
+              },
+              {
+                "type": "text",
+                "text": "을 협상할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Diffie-Hellman "
+              },
+              {
+                "type": "text",
+                "text": "공개키 값의 교환이 가능하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "중간자 공격을 방지하기 위해 "
+              },
+              {
+                "type": "text",
+                "text": "Diffie-Hellman "
+              },
+              {
+                "type": "text",
+                "text": "교환을 인증한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "IKE 키 결정 알고리즘의 특징에 대한 설명으로 옳지 않은 것은?\n①방해 공격을 방지하기 위해 비표(nonce)를 사용한다.\n②두 당사자가 군(group)을 협상할 수 있다.\n③Diffie-Hellman 공개키 값의 교환이 가능하다.\n④중간자 공격을 방지하기 위해 Diffie-Hellman 교환을 인증한다.",
+      "answer": 0,
+      "explanation": "방해(clogging) 공격은 쿠키를 주고받아 막는다. 비표는 이전 메시지를 다시 보내는 재전송 공격을 막기 위해 사용한다.",
+      "choiceNotes": [
+        "방해 공격의 대책인 쿠키를 비표로 바꾸었다.",
+        "키 교환에 쓸 Diffie-Hellman의 전역 매개변수를 정한다.",
+        "두 쪽의 공개값을 주고받아 같은 비밀을 만든다.",
+        "상대를 인증하지 않으면 중간자가 끼어들 수 있기 때문이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 18,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-19",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "보안 연관의 식별",
+      "prompt": "IPSec의 보안 연관(security association)을 식별하기 위한 매개변수로 옳지 않은 것은?",
+      "options": [
+        "보안 매개변수 색인(security parameters index)",
+        "발신지 IP 주소",
+        "수신지 IP 주소",
+        "보안 프로토콜 식별자(security protocol identifier)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "IPSec"
+            },
+            {
+              "type": "text",
+              "text": "의 보안 연관("
+            },
+            {
+              "type": "text",
+              "text": "security association)"
+            },
+            {
+              "type": "text",
+              "text": "을 식별하기 위한 "
+            },
+            {
+              "type": "text",
+              "text": "매개변수로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "보안 매개변수 색인("
+              },
+              {
+                "type": "text",
+                "text": "security parameters index)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "발신지 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "주소"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수신지 "
+              },
+              {
+                "type": "text",
+                "text": "IP "
+              },
+              {
+                "type": "text",
+                "text": "주소"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "보안 프로토콜 식별자("
+              },
+              {
+                "type": "text",
+                "text": "security protocol identifier)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "IPSec의 보안 연관(security association)을 식별하기 위한 매개변수로 옳지 않은 것은?\n①보안 매개변수 색인(security parameters index)\n②발신지 IP 주소\n③수신지 IP 주소\n④보안 프로토콜 식별자(security protocol identifier)",
+      "answer": 1,
+      "explanation": "보안 연관은 보안 매개변수 색인(SPI), 목적지 IP 주소, 보안 프로토콜 식별자의 세 값으로 구별한다. 발신지 주소는 들어가지 않는다.",
+      "choiceNotes": [
+        "수신 쪽에서 적용할 보안 연관을 가리키는 번호다.",
+        "세 식별 매개변수에 포함되지 않는 주소다.",
+        "보안 연관이 끝나는 상대를 나타낸다.",
+        "AH와 ESP 가운데 무엇을 쓰는지 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 19,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2022-national-network-20",
+      "subjectId": "network",
+      "kind": "official",
+      "unit": "악성코드의 종류",
+      "prompt": "다음의 설명에서 옳지 않은 것은?",
+      "options": [
+        "스턱스넷(stuxnet):  사용자가 키보드로 입력하는 내용을 몰래 가로채어 기록한다.",
+        "랜섬웨어(ransomware):  시스템의 폴더 또는 파일 등을 암호화하여 금전을 요구한다.",
+        "트로이 목마(trojan horse):  겉으로는 정상적인 프로그램으로 보이지만 악성코드가 숨겨져 있다.",
+        "스파이웨어(spyware):  사용자 정보를 무단으로 수집하여 동의 없이 다른 곳으로 보낸다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음의 설명에서 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스턱스넷("
+              },
+              {
+                "type": "text",
+                "text": "stuxnet):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "사용자가 키보드로 입력하는 내용을 "
+              },
+              {
+                "type": "text",
+                "text": "몰래 가로채어 기록한다. "
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "랜섬웨어("
+              },
+              {
+                "type": "text",
+                "text": "ransomware):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "시스템의 폴더 또는 파일 등을 "
+              },
+              {
+                "type": "text",
+                "text": "암호화하여 금전을 요구한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "트로이 목마("
+              },
+              {
+                "type": "text",
+                "text": "trojan horse):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "겉으로는 정상적인 프로그램으로 "
+              },
+              {
+                "type": "text",
+                "text": "보이지만 악성코드가 숨겨져 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스파이웨어("
+              },
+              {
+                "type": "text",
+                "text": "spyware):"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "사용자 정보를 무단으로 수집하여 "
+              },
+              {
+                "type": "text",
+                "text": "동의 없이 다른 곳으로 보낸다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음의 설명에서 옳지 않은 것은?\n①스턱스넷(stuxnet):  사용자가 키보드로 입력하는 내용을 몰래 가로채어 기록한다.\n②랜섬웨어(ransomware):  시스템의 폴더 또는 파일 등을 암호화하여 금전을 요구한다.\n③트로이 목마(trojan horse):  겉으로는 정상적인 프로그램으로 보이지만 악성코드가 숨겨져 있다.\n④스파이웨어(spyware):  사용자 정보를 무단으로 수집하여 동의 없이 다른 곳으로 보낸다.",
+      "answer": 0,
+      "explanation": "스턱스넷은 산업 제어시스템을 노려 설비의 동작을 방해한 웜이다. 키보드 입력을 훔쳐 기록하는 것은 키로거다.",
+      "choiceNotes": [
+        "키로거의 설명을 스턱스넷에 붙였다.",
+        "파일을 잠그고 풀어 주는 대가로 돈을 요구한다.",
+        "정상 프로그램인 척하여 사용자가 실행하게 한다.",
+        "동의 없이 이용자의 정보를 모아 밖으로 보낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2022,
+      "number": 20,
+      "booklet": "가",
+      "examDate": "2022-04-02",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2022",
+      "answerPublished": "2022-04-11",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112",
+      "sourceSha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+      "answerSha256": "16a8575a8ae9237515c85b8555a02f79d828d35d9dcd55bd058b90723fa5c51e",
+      "original": {
+        "file": "data/originals/archives/a8980f3993cbde2efdc0029c6059fb4ab64cd7fffae01d1221aaa5e7c7a716e2/bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0.hwp",
+        "sha256": "bad9be889fd976fe5baa1af79c1fa1441c4aef7c1e4dfd52d3ec761dfc7791e0",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 1,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}

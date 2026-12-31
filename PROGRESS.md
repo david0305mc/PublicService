@@ -3481,3 +3481,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [국가직 직업상담심리학개론](mobile/content/reviews/nine-national-2022-counseling.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,741개 수록.
 
 [국가직 정보보호론](mobile/content/reviews/nine-national-2022-security.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,761개 수록.
+
+[국가직 네트워크보안](mobile/content/reviews/nine-national-2022-network.json) 2022년 가책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 7,781개 수록.
