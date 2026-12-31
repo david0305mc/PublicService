@@ -1335,3 +1335,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-machines.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 2개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 그림 2개와 위상각 표기를 인쇄면과 대조. 계산 문항 전부 검산
 - 앱 mobile-4d816755e09c56d74941, 기존 14,980문항 원장 유지, 총 15,000문항. 9급 누적 10,101개. Python 147개, Node 5개, Flutter 884개(360 폭 포함), 이미지 4,199개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,459개 번호에 무효 문항 포함. 다음은 2023 국가직 전기이론 나책형 1번.
+
+### 2023년 국가직 전기이론 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2023-electrical.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 12개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 회로도 등 그림 12개와 두 줄로 인쇄된 16번 방정식을 인쇄면과 대조. 계산 문항 전부 검산
+- 앱 mobile-7642a0613c7e6c6de421, 기존 15,000문항 원장 유지, 총 15,020문항. 9급 누적 10,121개. Python 147개, Node 5개, Flutter 885개(360 폭 포함), 이미지 4,211개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,439개 번호에 무효 문항 포함. 다음은 2023 국가직 전자공학개론 나책형 1번.

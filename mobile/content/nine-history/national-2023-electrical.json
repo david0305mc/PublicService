@@ -1,0 +1,5600 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2023-national-electrical-01",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "전위와 전계",
+      "prompt": "직각좌표계(x, y, z)에서 전위 함수가 V = 6xy+4y2 [V]로 주어질 때, 좌표점(4, －1, 5) [m]에서 +x방향의 전계 세기[V/m]는?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "직각좌표계"
+            },
+            {
+              "type": "text",
+              "text": "(x, y, z)",
+              "sourceScript": "LEFT ( x,`y,`z RIGHT )"
+            },
+            {
+              "type": "text",
+              "text": "에서 전위 함수가 "
+            },
+            {
+              "type": "text",
+              "text": "V = 6xy+4y",
+              "sourceScript": "V``=`6xy+4y ^{2}"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "로 주어질 "
+            },
+            {
+              "type": "text",
+              "text": "때, 좌표점(4, "
+            },
+            {
+              "type": "text",
+              "text": "－1, 5)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[m]"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "text",
+              "text": "+x",
+              "sourceScript": "+x"
+            },
+            {
+              "type": "text",
+              "text": "방향의 전계 세기"
+            },
+            {
+              "type": "text",
+              "text": "[V/m]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "7"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "9"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직각좌표계(x, y, z)에서 전위 함수가 V = 6xy+4y2 [V]로 주어질 때, 좌표점(4, －1, 5) [m]에서 +x방향의 전계 세기[V/m]는?\n①6\n②7\n③8\n④9",
+      "answer": 0,
+      "explanation": "전계는 전위의 기울기에 음의 부호를 붙인 것이다. E_x = -∂V/∂x = -6y이고 y = -1이므로 6 V/m다.",
+      "choiceNotes": [
+        "전위를 x로 미분하고 음의 부호를 붙여 구한 값이다.",
+        "x성분에는 4y² 항이 들어가지 않으므로 6보다 커지지 않는다.",
+        "4y²을 y로 미분할 때의 계수를 잘못 넣은 값이다.",
+        "x성분의 식 -6y에 y = -1을 넣은 값과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 1,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-02",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "자성체와 자속밀도",
+      "prompt": "자성체에 자기장을 인가할 때, 내부 자속밀도가 큰 자성체부터 순서대로 바르게 나열한 것은?",
+      "options": [
+        "상자성체, 페리자성체, 반자성체",
+        "페리자성체, 반자성체, 상자성체",
+        "반자성체, 페리자성체, 상자성체",
+        "페리자성체, 상자성체, 반자성체"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "자성체에 자기장을 인가할 때, 내부 자속밀도가 큰 자성체부터 "
+            },
+            {
+              "type": "text",
+              "text": "순서대로 바르게 나열한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "상자성체, 페리자성체, 반자성체"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페리자성체, 반자성체, 상자성체"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반자성체, 페리자성체, 상자성체"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페리자성체, 상자성체, 반자성체"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "자성체에 자기장을 인가할 때, 내부 자속밀도가 큰 자성체부터 순서대로 바르게 나열한 것은?\n①상자성체, 페리자성체, 반자성체\n②페리자성체, 반자성체, 상자성체\n③반자성체, 페리자성체, 상자성체\n④페리자성체, 상자성체, 반자성체",
+      "answer": 3,
+      "explanation": "페리자성체는 비투자율이 1보다 훨씬 크고, 상자성체는 1보다 조금 크며, 반자성체는 1보다 조금 작다. 같은 자기장에서 자속밀도도 이 순서다.",
+      "choiceNotes": [
+        "페리자성체가 상자성체보다 자속을 훨씬 강하게 모은다.",
+        "반자성체는 자기장과 반대로 자화되어 자속밀도가 가장 작다.",
+        "가장 작은 반자성체를 맨 앞에 놓았다.",
+        "비투자율이 큰 것부터 바르게 나열했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 2,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-03",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "인덕터의 저장 에너지",
+      "prompt": "인덕턴스 20 [H]를 갖는 인덕터에 전류 5 [A]가 흐를 때, 저장된 자기에너지[J]는?",
+      "options": [
+        "100",
+        "125",
+        "250",
+        "500"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "인덕턴스 20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[H]"
+            },
+            {
+              "type": "text",
+              "text": "를 갖는 인덕터에 전류 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "가 흐를 때, 저장된 "
+            },
+            {
+              "type": "text",
+              "text": "자기에너지"
+            },
+            {
+              "type": "text",
+              "text": "[J]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "125"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "250"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "500"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "인덕턴스 20 [H]를 갖는 인덕터에 전류 5 [A]가 흐를 때, 저장된 자기에너지[J]는?\n①100\n②125\n③250\n④500",
+      "answer": 2,
+      "explanation": "인덕터의 에너지는 W = LI²/2다. 20 × 5²/2 = 250 J이다.",
+      "choiceNotes": [
+        "인덕턴스와 전류를 곱하기만 한 값이다.",
+        "저장 에너지를 다시 절반으로 줄인 값이다.",
+        "인덕턴스와 전류의 제곱을 곱해 2로 나눈 값이다.",
+        "식의 1/2을 빠뜨린 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 3,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-04",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "가우스 법칙",
+      "prompt": "임의의 닫힌 공간에서 외부로 나가는 전기선속과 공간 내부의 총전하량의 관계를 나타내는 것은?",
+      "options": [
+        "옴의 법칙",
+        "쿨롱의 법칙",
+        "가우스 법칙",
+        "패러데이 법칙"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "임의의 닫힌 공간에서 외부로"
+            },
+            {
+              "type": "text",
+              "text": " 나가는 전기선속과 공간 내부의 "
+            },
+            {
+              "type": "text",
+              "text": "총전하량의 관계를 나타내는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "옴의 법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "쿨롱의 법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "가우스 법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "패러데이 법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "임의의 닫힌 공간에서 외부로 나가는 전기선속과 공간 내부의 총전하량의 관계를 나타내는 것은?\n①옴의 법칙\n②쿨롱의 법칙\n③가우스 법칙\n④패러데이 법칙",
+      "answer": 2,
+      "explanation": "닫힌 면을 지나 밖으로 나가는 전기선속은 그 안의 총전하량과 같다. 이를 나타내는 것이 가우스 법칙이다.",
+      "choiceNotes": [
+        "저항에서 전압과 전류의 관계를 나타낸다.",
+        "두 점전하 사이에 작용하는 힘을 나타낸다.",
+        "닫힌 면의 전기선속과 내부 전하의 관계를 나타낸다.",
+        "자속의 변화로 생기는 유도기전력을 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 4,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-05",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "등가저항",
+      "prompt": "그림과 같은 회로의 단자 a와 b에서 바라본 등가저항 Req [kΩ]는?\n단자 a에서 2 kΩ을 거쳐 가운데 절점으로, 다시 2 kΩ을 거쳐 오른쪽 절점으로 이어진다. a와 오른쪽 절점 사이에는 1 kΩ이 따로 이어져 있다. 가운데 절점은 단자 b와 도선으로 이어지고, 오른쪽 절점과 b 사이에는 2 kΩ이 있다.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 회로의 단자 "
+            },
+            {
+              "type": "text",
+              "text": "a",
+              "sourceScript": "a"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "b",
+              "sourceScript": "b"
+            },
+            {
+              "type": "text",
+              "text": "에서 바라본 등가저항 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R _{eq}"
+            },
+            {
+              "type": "text",
+              "text": "eq",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[k"
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/ca043840ec6878ebe618f561f0a8d30c8a575bbe0b146c517309840f6b63a8be.webp",
+              "alt": "단자 a에서 2 kΩ을 거쳐 가운데 절점으로, 다시 2 kΩ을 거쳐 오른쪽 절점으로 이어진다. a와 오른쪽 절점 사이에는 1 kΩ이 따로 이어져 있다. 가운데 절점은 단자 b와 도선으로 이어지고, 오른쪽 절점과 b 사이에는 2 kΩ이 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/ca043840ec6878ebe618f561f0a8d30c8a575bbe0b146c517309840f6b63a8be.webp",
+          "alt": "단자 a에서 2 kΩ을 거쳐 가운데 절점으로, 다시 2 kΩ을 거쳐 오른쪽 절점으로 이어진다. a와 오른쪽 절점 사이에는 1 kΩ이 따로 이어져 있다. 가운데 절점은 단자 b와 도선으로 이어지고, 오른쪽 절점과 b 사이에는 2 kΩ이 있다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 회로의 단자 a와 b에서 바라본 등가저항 Req [kΩ]는?\n단자 a에서 2 kΩ을 거쳐 가운데 절점으로, 다시 2 kΩ을 거쳐 오른쪽 절점으로 이어진다. a와 오른쪽 절점 사이에는 1 kΩ이 따로 이어져 있다. 가운데 절점은 단자 b와 도선으로 이어지고, 오른쪽 절점과 b 사이에는 2 kΩ이 있다.\n①1\n②2\n③3\n④4",
+      "answer": 0,
+      "explanation": "가운데 절점은 b와 도선으로 이어져 있다. 오른쪽 두 개의 2 kΩ은 병렬로 1 kΩ이고 위쪽 1 kΩ과 직렬로 2 kΩ이 된다. 이것이 a와 b 사이의 2 kΩ과 병렬이므로 1 kΩ이다.",
+      "choiceNotes": [
+        "두 개의 2 kΩ 경로가 병렬로 이어진 값이다.",
+        "왼쪽의 2 kΩ 한 경로만 본 값이다.",
+        "위쪽 1 kΩ에 병렬이 아닌 2 kΩ을 더한 값이다.",
+        "두 경로의 2 kΩ을 직렬로 더한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 5,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-06",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "직렬회로의 인덕턴스",
+      "prompt": "그림의 R−L−C 직렬회로에서 인가한 전원전압 v(t)와 전류 i(t)의 페이저도가 다음과 같을 때, 인덕턴스 L [H]은? (단, 전원전압의 주파수는 f [Hz]이다)\n전원 v(t), 커패시터 C, 저항 R, 인덕터 L이 직렬로 이어진 회로와 페이저도. 전류 İ가 전압 V̇보다 45° 늦다.",
+      "options": [
+        "(R+(1)/(2πfC))/(2πf)",
+        "(R-(1)/(2πfC))/(2πf)",
+        "(-R+(1)/(2πfC))/(2πf)",
+        "(R+(1)/(2πfC))/(πf)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 "
+            },
+            {
+              "type": "text",
+              "text": "R−L−C",
+              "sourceScript": "R-L-C"
+            },
+            {
+              "type": "text",
+              "text": " 직렬회로에서 인가한 전원전압 "
+            },
+            {
+              "type": "text",
+              "text": "v(t)",
+              "sourceScript": "v(t)"
+            },
+            {
+              "type": "text",
+              "text": "와 전류 "
+            },
+            {
+              "type": "text",
+              "text": "i(t)",
+              "sourceScript": "i(t)"
+            },
+            {
+              "type": "text",
+              "text": "의 페이저도가 다음과 같을 때, 인덕턴스 "
+            },
+            {
+              "type": "text",
+              "text": "L",
+              "sourceScript": "L"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[H]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, 전원"
+            },
+            {
+              "type": "text",
+              "text": "전압의 주파수는 "
+            },
+            {
+              "type": "text",
+              "text": "f",
+              "sourceScript": "f"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[Hz]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/5c61171f621027e2ec7cfa3de5eae6f116fe0ea0a6b205b6ae28b4cee2e517dd.webp",
+              "alt": "전원 v(t), 커패시터 C, 저항 R, 인덕터 L이 직렬로 이어진 회로와 페이저도. 전류 İ가 전압 V̇보다 45° 늦다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{R+ {1} over {2 pi fC}} over {2 pi f}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "R"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mfrac",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ],
+                          [
+                            "mi",
+                            "π"
+                          ],
+                          [
+                            "mi",
+                            "f"
+                          ],
+                          [
+                            "mi",
+                            "C"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ],
+                      [
+                        "mi",
+                        "f"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(R+(1)/(2πfC))/(2πf)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{R- {1} over {2 pi fC}} over {2 pi f}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "R"
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mfrac",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ],
+                          [
+                            "mi",
+                            "π"
+                          ],
+                          [
+                            "mi",
+                            "f"
+                          ],
+                          [
+                            "mi",
+                            "C"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ],
+                      [
+                        "mi",
+                        "f"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(R-(1)/(2πfC))/(2πf)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{-R+ {1} over {2 pi fC}} over {2 pi f}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "R"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mfrac",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ],
+                          [
+                            "mi",
+                            "π"
+                          ],
+                          [
+                            "mi",
+                            "f"
+                          ],
+                          [
+                            "mi",
+                            "C"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "π"
+                      ],
+                      [
+                        "mi",
+                        "f"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(-R+(1)/(2πfC))/(2πf)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{R+ {1} over {2 pi fC}} over {pi f}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "R"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mfrac",
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "1"
+                          ]
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ],
+                          [
+                            "mi",
+                            "π"
+                          ],
+                          [
+                            "mi",
+                            "f"
+                          ],
+                          [
+                            "mi",
+                            "C"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ],
+                      [
+                        "mi",
+                        "f"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(R+(1)/(2πfC))/(πf)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/5c61171f621027e2ec7cfa3de5eae6f116fe0ea0a6b205b6ae28b4cee2e517dd.webp",
+          "alt": "전원 v(t), 커패시터 C, 저항 R, 인덕터 L이 직렬로 이어진 회로와 페이저도. 전류 İ가 전압 V̇보다 45° 늦다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 R−L−C 직렬회로에서 인가한 전원전압 v(t)와 전류 i(t)의 페이저도가 다음과 같을 때, 인덕턴스 L [H]은? (단, 전원전압의 주파수는 f [Hz]이다)\n전원 v(t), 커패시터 C, 저항 R, 인덕터 L이 직렬로 이어진 회로와 페이저도. 전류 İ가 전압 V̇보다 45° 늦다.\n①(R+(1)/(2πfC))/(2πf)\n②(R-(1)/(2πfC))/(2πf)\n③(-R+(1)/(2πfC))/(2πf)\n④(R+(1)/(2πfC))/(πf)",
+      "answer": 0,
+      "explanation": "전류가 전압보다 45° 늦으므로 X_L - X_C = R이다. 2πfL = R + 1/(2πfC)이므로 양변을 2πf로 나누면 된다.",
+      "choiceNotes": [
+        "유도성 회로에서 저항과 용량리액턴스를 더해 구한 식이다.",
+        "용량리액턴스를 빼서 X_L이 R보다 작아지는 식이다.",
+        "전류가 전압보다 45° 앞설 때의 식이다.",
+        "각주파수 2πf 대신 πf로 나누어 두 배가 된 식이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 6,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-07",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "평균전력과 위상차",
+      "prompt": "단상 교류회로에서 전압 v(t)=100sin(1000t+(π)/(3)) [V]를 부하에 인가하면, 전류 i(t) = 5 sin (1000t+θ) [A]가 흐른다. 부하의 평균전력이 125√(3) [W]일 때 θ [rad]로 가능한 것은?",
+      "options": [
+        "0",
+        "(π)/(6)",
+        "(π)/(4)",
+        "(π)/(3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "단상 교류회로에서 전압 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "v(t)`=`100`sin`(1000t+ {pi } over {3} )",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "v"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  ")"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mn",
+                  "100"
+                ],
+                [
+                  "mi",
+                  "sin"
+                ],
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mn",
+                  "1000"
+                ],
+                [
+                  "mi",
+                  "t"
+                ],
+                [
+                  "mo",
+                  "+"
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "π"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ],
+              "label": "v(t)=100sin(1000t+(π)/(3))"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "를 부하에 "
+            },
+            {
+              "type": "text",
+              "text": "인가하면, 전류 "
+            },
+            {
+              "type": "text",
+              "text": "i(t) = 5 sin (1000t+θ)",
+              "sourceScript": "i(t)`=`5`sin`(1000t+ theta )"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "가 흐른다. 부하의 "
+            },
+            {
+              "type": "text",
+              "text": "평균"
+            },
+            {
+              "type": "text",
+              "text": "전력이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "125` sqrt {3} `",
+              "math": [
+                "mrow",
+                [
+                  "mn",
+                  "125"
+                ],
+                [
+                  "msqrt",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "3"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "125√(3)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "일 때 "
+            },
+            {
+              "type": "text",
+              "text": "θ",
+              "sourceScript": "theta "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[rad]"
+            },
+            {
+              "type": "text",
+              "text": "로 가능한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{pi } over {6}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "6"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(π)/(6)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{pi } over {4}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(π)/(4)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{pi } over {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(π)/(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "단상 교류회로에서 전압 v(t)=100sin(1000t+(π)/(3)) [V]를 부하에 인가하면, 전류 i(t) = 5 sin (1000t+θ) [A]가 흐른다. 부하의 평균전력이 125√(3) [W]일 때 θ [rad]로 가능한 것은?\n①0\n②(π)/(6)\n③(π)/(4)\n④(π)/(3)",
+      "answer": 1,
+      "explanation": "평균전력은 (100 × 5/2)cos φ = 250cos φ이다. 125√3이 되려면 cos φ = √3/2, 위상차는 π/6이므로 θ = π/3 - π/6 = π/6이 가능하다.",
+      "choiceNotes": [
+        "위상차가 π/3이 되어 평균전력은 125 W다.",
+        "전압과의 위상차가 π/6이 되어 주어진 전력과 맞는다.",
+        "위상차가 π/12가 되어 전력이 더 크다.",
+        "전압과 같은 위상이므로 평균전력이 250 W다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 7,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-08",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "병렬 RLC 회로의 임계제동",
+      "prompt": "그림의 회로에서 스위치 S가 충분히 긴 시간 동안 닫혀 있다가 t = 0에서 개방되었다. t > 0에서 R−L−C 병렬회로가 임계제동이 되기 위한 저항 R [Ω]는?\n커패시터 100 μF, 인덕터 10 mH, 저항 10 Ω, 저항 R이 병렬로 이어지고, t = 0에서 열리는 스위치 S와 5 Ω을 거쳐 10 V 전원에 연결된 회로",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 스위치 "
+            },
+            {
+              "type": "text",
+              "text": "S"
+            },
+            {
+              "type": "text",
+              "text": "가 충분히 긴 시간 동안 닫혀 있다가 "
+            },
+            {
+              "type": "text",
+              "text": "t = 0",
+              "sourceScript": "t=0"
+            },
+            {
+              "type": "text",
+              "text": "에서 개방되었다. "
+            },
+            {
+              "type": "text",
+              "text": "t > 0",
+              "sourceScript": "t >0`"
+            },
+            {
+              "type": "text",
+              "text": "에서 "
+            },
+            {
+              "type": "text",
+              "text": "R−L−C",
+              "sourceScript": "R-L-C"
+            },
+            {
+              "type": "text",
+              "text": " 병렬회로가 임계제동이 "
+            },
+            {
+              "type": "text",
+              "text": "되기 위한 저항 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R _{}"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/68737b5839e353bee1ed769e389a14f1d453a033d2f015a0688cbd1c5cdef658.webp",
+              "alt": "커패시터 100 μF, 인덕터 10 mH, 저항 10 Ω, 저항 R이 병렬로 이어지고, t = 0에서 열리는 스위치 S와 5 Ω을 거쳐 10 V 전원에 연결된 회로"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/68737b5839e353bee1ed769e389a14f1d453a033d2f015a0688cbd1c5cdef658.webp",
+          "alt": "커패시터 100 μF, 인덕터 10 mH, 저항 10 Ω, 저항 R이 병렬로 이어지고, t = 0에서 열리는 스위치 S와 5 Ω을 거쳐 10 V 전원에 연결된 회로",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 스위치 S가 충분히 긴 시간 동안 닫혀 있다가 t = 0에서 개방되었다. t > 0에서 R−L−C 병렬회로가 임계제동이 되기 위한 저항 R [Ω]는?\n커패시터 100 μF, 인덕터 10 mH, 저항 10 Ω, 저항 R이 병렬로 이어지고, t = 0에서 열리는 스위치 S와 5 Ω을 거쳐 10 V 전원에 연결된 회로\n①4\n②6\n③8\n④10",
+      "answer": 3,
+      "explanation": "병렬회로의 임계저항은 (1/2)√(L/C) = (1/2)√(0.01/0.0001) = 5 Ω이다. 스위치가 열린 뒤 10 Ω과 R의 병렬합이 5 Ω이어야 하므로 R = 10 Ω이다.",
+      "choiceNotes": [
+        "10 Ω과의 병렬합이 약 2.9 Ω이어서 과제동이 된다.",
+        "10 Ω과의 병렬합이 3.75 Ω이어서 과제동이 된다.",
+        "10 Ω과의 병렬합이 약 4.4 Ω이어서 과제동이 된다.",
+        "10 Ω과 병렬로 이어 임계저항 5 Ω이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 8,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-09",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "절점 사이의 전압",
+      "prompt": "그림의 회로에서 절점 a와 b 사이의 전압 Vab가 4 [V]일 때, 절점 a와 c 사이의 전압 Vac [V]는?\n20 V 전원의 양극이 6 Ω을 거쳐 절점 a에 이어지고, a와 b 사이에 6 Ω이 있다. 전류원 I는 a에서 c로 흐르고, b와 c 사이에는 3 Ω이 있다. 전원의 음극은 b에 이어진다.",
+      "options": [
+        "－10",
+        "－2",
+        "1",
+        "3"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 절점 "
+            },
+            {
+              "type": "text",
+              "text": "a",
+              "sourceScript": "a"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "b",
+              "sourceScript": "b"
+            },
+            {
+              "type": "text",
+              "text": " 사이의 전압 "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V _{ab}"
+            },
+            {
+              "type": "text",
+              "text": "ab",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "가 4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 절점 "
+            },
+            {
+              "type": "text",
+              "text": "a",
+              "sourceScript": "a"
+            },
+            {
+              "type": "text",
+              "text": "와 "
+            },
+            {
+              "type": "text",
+              "text": "c",
+              "sourceScript": "c"
+            },
+            {
+              "type": "text",
+              "text": " 사이의 전압 "
+            },
+            {
+              "type": "text",
+              "text": "V",
+              "sourceScript": "V _{ac}"
+            },
+            {
+              "type": "text",
+              "text": "ac",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/b255a8242b023ed42bc59fcd979b91fd9bf05bc1399dbc658cc4c3fb172d939a.webp",
+              "alt": "20 V 전원의 양극이 6 Ω을 거쳐 절점 a에 이어지고, a와 b 사이에 6 Ω이 있다. 전류원 I는 a에서 c로 흐르고, b와 c 사이에는 3 Ω이 있다. 전원의 음극은 b에 이어진다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/b255a8242b023ed42bc59fcd979b91fd9bf05bc1399dbc658cc4c3fb172d939a.webp",
+          "alt": "20 V 전원의 양극이 6 Ω을 거쳐 절점 a에 이어지고, a와 b 사이에 6 Ω이 있다. 전류원 I는 a에서 c로 흐르고, b와 c 사이에는 3 Ω이 있다. 전원의 음극은 b에 이어진다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 절점 a와 b 사이의 전압 Vab가 4 [V]일 때, 절점 a와 c 사이의 전압 Vac [V]는?\n20 V 전원의 양극이 6 Ω을 거쳐 절점 a에 이어지고, a와 b 사이에 6 Ω이 있다. 전류원 I는 a에서 c로 흐르고, b와 c 사이에는 3 Ω이 있다. 전원의 음극은 b에 이어진다.\n①－10\n②－2\n③1\n④3",
+      "answer": 1,
+      "explanation": "왼쪽 6 Ω에는 (20 - 4)/6 = 8/3 A, 가운데 6 Ω에는 4/6 = 2/3 A가 흐르므로 I = 2 A다. 이 전류가 c에서 b로 3 Ω을 지나 V_cb = 6 V이고, V_ac = 4 - 6 = -2 V다.",
+      "choiceNotes": [
+        "V_ab와 V_cb를 모두 음수로 더한 값이다.",
+        "c점이 b점보다 6 V, a점보다 2 V 높다.",
+        "3 Ω 전압강하를 3 V로 본 값이다.",
+        "3 Ω 전압강하를 1 V로 본 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 9,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-10",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "코일의 저항과 리액턴스",
+      "prompt": "코일에 직류전압 100 [V]를 인가하면 500 [W]가 소비되고, 교류전압 150 [V]를 인가하면 720 [W]가 소비된다. 코일의 리액턴스[Ω]는? (단, 전압은 실횻값이다)",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "코일에 직류전압 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "를 인가하면 500"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "가 소비되고, 교류전압 "
+            },
+            {
+              "type": "text",
+              "text": "150"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "를 인가하면 720"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "가 소비된다. 코일의 리액턴스"
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "는? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 전압은 실횻값이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "15"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "코일에 직류전압 100 [V]를 인가하면 500 [W]가 소비되고, 교류전압 150 [V]를 인가하면 720 [W]가 소비된다. 코일의 리액턴스[Ω]는? (단, 전압은 실횻값이다)\n①10\n②15\n③20\n④25",
+      "answer": 1,
+      "explanation": "직류에서 R = 100²/500 = 20 Ω이다. 교류에서 I² = 720/20 = 36, I = 6 A이므로 Z = 25 Ω이고 X = √(25² - 20²) = 15 Ω이다.",
+      "choiceNotes": [
+        "저항 20 Ω과 합쳐도 임피던스가 25 Ω이 되지 않는다.",
+        "저항 20 Ω, 임피던스 25 Ω과 직각삼각형을 이루는 값이다.",
+        "직류시험으로 구한 저항이다.",
+        "교류시험으로 구한 임피던스다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 10,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-11",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "평형 3상 Δ 부하",
+      "prompt": "부하 임피던스 Ż가 6+j8 [Ω]인 평형 3상 교류회로에서 상전압 200 [V]를 전원으로 인가할 때, 부하에 흐르는 상전류 İ의 크기 [A]는? (단, 전압과 전류는 실횻값이다)\nΔ로 이어진 세 교류전원과 Δ로 이어진 세 부하 Ż가 세 도선으로 연결된 3상 회로. 한 부하에 흐르는 상전류가 İ다.",
+      "options": [
+        "10",
+        "10√(3)",
+        "20",
+        "20√(3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "부하 임피던스 "
+            },
+            {
+              "type": "text",
+              "text": "Ż",
+              "sourceScript": "dot{Z```}"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "text",
+              "text": "6+j8",
+              "sourceScript": "6+j8"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "인 평형 3상 교류회로에서 상전압 "
+            },
+            {
+              "type": "text",
+              "text": "200"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "를 전원으로 인가할 때, 부하에 흐르는 상전류 "
+            },
+            {
+              "type": "text",
+              "text": "İ",
+              "sourceScript": "dot{I````}"
+            },
+            {
+              "type": "text",
+              "text": "의 크기 "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, 전압과 전류는 실횻값이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/d5ecba3e0a5ceff3569d30733e2f54d2be542d8aa10e63494e8cafc2ff03d50a.webp",
+              "alt": "Δ로 이어진 세 교류전원과 Δ로 이어진 세 부하 Ż가 세 도선으로 연결된 3상 회로. 한 부하에 흐르는 상전류가 İ다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10",
+                "sourceScript": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "10 sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "10"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "10√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "20",
+                "sourceScript": "20"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "20 sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "20"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "20√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/d5ecba3e0a5ceff3569d30733e2f54d2be542d8aa10e63494e8cafc2ff03d50a.webp",
+          "alt": "Δ로 이어진 세 교류전원과 Δ로 이어진 세 부하 Ż가 세 도선으로 연결된 3상 회로. 한 부하에 흐르는 상전류가 İ다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "부하 임피던스 Ż가 6+j8 [Ω]인 평형 3상 교류회로에서 상전압 200 [V]를 전원으로 인가할 때, 부하에 흐르는 상전류 İ의 크기 [A]는? (단, 전압과 전류는 실횻값이다)\nΔ로 이어진 세 교류전원과 Δ로 이어진 세 부하 Ż가 세 도선으로 연결된 3상 회로. 한 부하에 흐르는 상전류가 İ다.\n①10\n②10√(3)\n③20\n④20√(3)",
+      "answer": 2,
+      "explanation": "전원과 부하가 모두 Δ로 이어져 부하의 상전압도 200 V다. Z의 크기 = √(6² + 8²) = 10 Ω이므로 상전류는 200/10 = 20 A다.",
+      "choiceNotes": [
+        "부하의 상전압을 100 V로 잡은 값이다.",
+        "선전류나 Y 결선의 √3 관계를 잘못 넣은 값이다.",
+        "상전압 200 V를 한 상의 임피던스로 나눈 값이다.",
+        "부하의 상전류가 아니라 선전류의 크기다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 11,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-12",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "평형 3상 Y 결선",
+      "prompt": "평형 3상 Y 결선 회로에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "선간전압의 크기는 상전압 크기의 √(3)배이다.",
+        "선간전압과 상전압은 동상이다.",
+        "선전류와 상전류의 크기가 같다.",
+        "선간전압 간의 위상차는 120 °이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "평형 3상 "
+            },
+            {
+              "type": "text",
+              "text": "Y "
+            },
+            {
+              "type": "text",
+              "text": "결선 회로에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선간전압의 크기는 상전압 크기의 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "√(3)"
+              },
+              {
+                "type": "text",
+                "text": "배이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선간전압과 상전압은 동상이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선전류와 상전류의 크기가 같다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선간전압 간의 위상차는 120"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "평형 3상 Y 결선 회로에 대한 설명으로 옳지 않은 것은?\n①선간전압의 크기는 상전압 크기의 √(3)배이다.\n②선간전압과 상전압은 동상이다.\n③선전류와 상전류의 크기가 같다.\n④선간전압 간의 위상차는 120 °이다.",
+      "answer": 1,
+      "explanation": "Y 결선의 선간전압은 두 상전압의 차이므로 상전압보다 크기가 √3배이고 위상도 30° 차이가 난다. 동상이라는 설명이 틀렸다.",
+      "choiceNotes": [
+        "120° 떨어진 두 상전압의 차를 구하면 √3배가 된다.",
+        "선간전압과 상전압 사이에는 30°의 위상차가 있다.",
+        "선과 상이 직렬로 이어져 같은 전류가 흐른다.",
+        "세 선간전압도 크기가 같고 서로 120°씩 떨어진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 12,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-13",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "전달함수",
+      "prompt": "선형 시불변 시스템의 입력이 e−tu(t)일 때 출력은 10e−tcos(2t) u(t)이다. 시스템의 전달함수는? (단, u(t)는 단위계단함수이고 시스템의 초기조건은 0이다)",
+      "options": [
+        "(5(s+1))/(s^(2)+2s+5)",
+        "(5(s+1)^(2))/(s^(2)+2s+5)",
+        "(10(s+1))/(s^(2)+2s+5)",
+        "(10(s+1)^(2))/(s^(2)+2s+5)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "선형 시불변 시스템의 입력이 "
+            },
+            {
+              "type": "text",
+              "text": "e",
+              "sourceScript": "e^{-t} u(t)"
+            },
+            {
+              "type": "text",
+              "text": "−t",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "u(t)"
+            },
+            {
+              "type": "text",
+              "text": "일 때 출력은 "
+            },
+            {
+              "type": "text",
+              "text": "10e",
+              "sourceScript": "10e ^{-t} cos(2t)`u(t)"
+            },
+            {
+              "type": "text",
+              "text": "−t",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "cos(2t) u(t)"
+            },
+            {
+              "type": "text",
+              "text": "이다. 시스템의 전달함수는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "u(t)",
+              "sourceScript": "u(t)"
+            },
+            {
+              "type": "text",
+              "text": "는 단위계단함수이고 시스템의 "
+            },
+            {
+              "type": "text",
+              "text": "초기조건은 0이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{5(s+1)} over {s ^{2} +2s+5}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "5"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "s"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(5(s+1))/(s^(2)+2s+5)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{5 (s+1)^2} over {s ^{2} + 2s +5}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "5"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mo",
+                          ")"
+                        ],
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "s"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(5(s+1)^(2))/(s^(2)+2s+5)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{10(s+1)} over {s ^{2} + 2s +5}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "10"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        ")"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "s"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(10(s+1))/(s^(2)+2s+5)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{10(s+1)^2} over {s ^{2} + 2s +5}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "10"
+                      ],
+                      [
+                        "mo",
+                        "("
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "msup",
+                        [
+                          "mo",
+                          ")"
+                        ],
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msup",
+                        [
+                          "mi",
+                          "s"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mn",
+                            "2"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "2"
+                      ],
+                      [
+                        "mi",
+                        "s"
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "5"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(10(s+1)^(2))/(s^(2)+2s+5)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "선형 시불변 시스템의 입력이 e−tu(t)일 때 출력은 10e−tcos(2t) u(t)이다. 시스템의 전달함수는? (단, u(t)는 단위계단함수이고 시스템의 초기조건은 0이다)\n①(5(s+1))/(s^(2)+2s+5)\n②(5(s+1)^(2))/(s^(2)+2s+5)\n③(10(s+1))/(s^(2)+2s+5)\n④(10(s+1)^(2))/(s^(2)+2s+5)",
+      "answer": 3,
+      "explanation": "입력의 변환은 1/(s + 1), 출력의 변환은 10(s + 1)/((s + 1)² + 4)다. 출력을 입력으로 나누면 10(s + 1)²/(s² + 2s + 5)이다.",
+      "choiceNotes": [
+        "출력의 크기를 절반으로 잡고 입력으로 나누지도 않았다.",
+        "식의 모양은 맞지만 출력의 계수 10이 5로 줄었다.",
+        "출력의 라플라스 변환이며 입력의 변환으로 나누지 않았다.",
+        "출력에 s + 1을 한 번 더 곱해 입력으로 나눈 결과다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 13,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-14",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "전압과 전류가 동상인 회로",
+      "prompt": "그림의 회로에서 교류전압 V̇s와 전류 İ가 동상일 때, 리액턴스 X [Ω]는?\n전원 V̇s에 4.5 Ω과 j0.5 Ω이 직렬로 이어지고, 이어서 1 Ω과 -jX Ω이 병렬로 연결된 회로. 전원에서 나가는 전류는 İ다.",
+      "options": [
+        "0.5",
+        "1",
+        "1.5",
+        "2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 교류전압 "
+            },
+            {
+              "type": "text",
+              "text": "V̇",
+              "sourceScript": "dot{V _{s}``}"
+            },
+            {
+              "type": "text",
+              "text": "s",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "와 전류 "
+            },
+            {
+              "type": "text",
+              "text": "İ",
+              "sourceScript": "dot{I````}"
+            },
+            {
+              "type": "text",
+              "text": "가 동상일 때, 리액턴스 "
+            },
+            {
+              "type": "text",
+              "text": "X",
+              "sourceScript": "X"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/65a1a75f17272e3cbbf4f37fad0d5af55190ca66d10e74e654664cf680f23116.webp",
+              "alt": "전원 V̇s에 4.5 Ω과 j0.5 Ω이 직렬로 이어지고, 이어서 1 Ω과 -jX Ω이 병렬로 연결된 회로. 전원에서 나가는 전류는 İ다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/65a1a75f17272e3cbbf4f37fad0d5af55190ca66d10e74e654664cf680f23116.webp",
+          "alt": "전원 V̇s에 4.5 Ω과 j0.5 Ω이 직렬로 이어지고, 이어서 1 Ω과 -jX Ω이 병렬로 연결된 회로. 전원에서 나가는 전류는 İ다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 교류전압 V̇s와 전류 İ가 동상일 때, 리액턴스 X [Ω]는?\n전원 V̇s에 4.5 Ω과 j0.5 Ω이 직렬로 이어지고, 이어서 1 Ω과 -jX Ω이 병렬로 연결된 회로. 전원에서 나가는 전류는 İ다.\n①0.5\n②1\n③1.5\n④2",
+      "answer": 1,
+      "explanation": "병렬부의 임피던스는 (X² - jX)/(1 + X²)이다. 전체 리액턴스가 0이 되려면 X/(1 + X²) = 0.5이므로 (X - 1)² = 0, X = 1 Ω이다.",
+      "choiceNotes": [
+        "병렬부의 허수부가 -0.4가 되어 0.5를 지우지 못한다.",
+        "병렬부의 허수부가 -0.5가 되어 직렬 리액턴스와 서로 지워진다.",
+        "병렬부의 허수부가 약 -0.46이 되어 0.5를 지우지 못한다.",
+        "병렬부의 허수부가 -0.4가 되어 0.5를 지우지 못한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 14,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-15",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "입체 회로의 전류",
+      "prompt": "그림의 회로에서 전류 I [A]는?\n직육면체 모양의 회로. 왼쪽 앞 모서리에 위로 향하는 3 A 전류원이 있다. 앞쪽 윗변에는 1 Ω 세 개가 차례로 있고 첫 저항의 전류가 I다. 앞쪽 윗변의 왼쪽 세 절점에서 뒤쪽 윗변으로 2 Ω이 하나씩 이어진다. 나머지 변은 모두 도선이다.",
+      "options": [
+        "0.5",
+        "1",
+        "1.5",
+        "2"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 전류 "
+            },
+            {
+              "type": "text",
+              "text": "I",
+              "sourceScript": "I"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/95db6d1a1d218116d1ce647f318fe59c81f00eec0f0de8f87f571e210ac0b549.webp",
+              "alt": "직육면체 모양의 회로. 왼쪽 앞 모서리에 위로 향하는 3 A 전류원이 있다. 앞쪽 윗변에는 1 Ω 세 개가 차례로 있고 첫 저항의 전류가 I다. 앞쪽 윗변의 왼쪽 세 절점에서 뒤쪽 윗변으로 2 Ω이 하나씩 이어진다. 나머지 변은 모두 도선이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/95db6d1a1d218116d1ce647f318fe59c81f00eec0f0de8f87f571e210ac0b549.webp",
+          "alt": "직육면체 모양의 회로. 왼쪽 앞 모서리에 위로 향하는 3 A 전류원이 있다. 앞쪽 윗변에는 1 Ω 세 개가 차례로 있고 첫 저항의 전류가 I다. 앞쪽 윗변의 왼쪽 세 절점에서 뒤쪽 윗변으로 2 Ω이 하나씩 이어진다. 나머지 변은 모두 도선이다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 전류 I [A]는?\n직육면체 모양의 회로. 왼쪽 앞 모서리에 위로 향하는 3 A 전류원이 있다. 앞쪽 윗변에는 1 Ω 세 개가 차례로 있고 첫 저항의 전류가 I다. 앞쪽 윗변의 왼쪽 세 절점에서 뒤쪽 윗변으로 2 Ω이 하나씩 이어진다. 나머지 변은 모두 도선이다.\n①0.5\n②1\n③1.5\n④2",
+      "answer": 3,
+      "explanation": "왼쪽 앞의 위 절점을 뺀 다른 위 절점은 모두 도선으로 아래쪽과 이어져 전위가 같다. 3 A가 2 Ω과 1 Ω으로만 나뉘므로 I = 3 × 2/(2 + 1) = 2 A다.",
+      "choiceNotes": [
+        "3 A의 6분의 1이어서 두 저항의 전류분배 비율과 맞지 않는다.",
+        "2 Ω에 흐르는 전류다.",
+        "3 A가 두 저항에 똑같이 나뉜다고 본 값이다.",
+        "전류분배법칙으로 구한 1 Ω의 전류다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 15,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-16",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "메시 방정식",
+      "prompt": "그림의 회로에서 전류 I1과 I2에 대한 방정식이 다음과 같을 때, a1+a2의 값은?\n왼쪽 메시는 15 V 전원과 20 Ω, 오른쪽 메시는 10 Ω과 위쪽이 음극인 5 V 전원으로 이루어지고, 두 메시가 5 Ω과 15 Ω의 직렬 가지를 함께 쓴다. 메시전류 I₁과 I₂는 시계방향이다.\na1I1 − 20I2 = 15\n−20I1 + a2I2 = 5",
+      "options": [
+        "40",
+        "50",
+        "60",
+        "70"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 전류 "
+            },
+            {
+              "type": "text",
+              "text": "I",
+              "sourceScript": "I _{1}"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "I",
+              "sourceScript": "I _{2}"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "에 대한 방정식이 다음과 같을 때, "
+            },
+            {
+              "type": "text",
+              "text": "a",
+              "sourceScript": "a _{1} +a _{2} `"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "+a"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "의 값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/b11acd1c7b9af49647153c435afafdbd8c9dc176b84924138cffa0b3516d36ea.webp",
+              "alt": "왼쪽 메시는 15 V 전원과 20 Ω, 오른쪽 메시는 10 Ω과 위쪽이 음극인 5 V 전원으로 이루어지고, 두 메시가 5 Ω과 15 Ω의 직렬 가지를 함께 쓴다. 메시전류 I₁과 I₂는 시계방향이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "a",
+              "sourceScript": "`````````a _{1} `I _{1} `-`20`I _{2}`=`15#\r\n-20`I _{1} ``+``a _{2} `I _{2}=`5"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "I"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " − 20I"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " = 15\n−20I"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " + a"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "I"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " = 5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "60"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "70"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/b11acd1c7b9af49647153c435afafdbd8c9dc176b84924138cffa0b3516d36ea.webp",
+          "alt": "왼쪽 메시는 15 V 전원과 20 Ω, 오른쪽 메시는 10 Ω과 위쪽이 음극인 5 V 전원으로 이루어지고, 두 메시가 5 Ω과 15 Ω의 직렬 가지를 함께 쓴다. 메시전류 I₁과 I₂는 시계방향이다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 전류 I1과 I2에 대한 방정식이 다음과 같을 때, a1+a2의 값은?\n왼쪽 메시는 15 V 전원과 20 Ω, 오른쪽 메시는 10 Ω과 위쪽이 음극인 5 V 전원으로 이루어지고, 두 메시가 5 Ω과 15 Ω의 직렬 가지를 함께 쓴다. 메시전류 I₁과 I₂는 시계방향이다.\na1I1 − 20I2 = 15\n−20I1 + a2I2 = 5\n①40\n②50\n③60\n④70",
+      "answer": 3,
+      "explanation": "왼쪽 메시의 자기저항은 20 + 5 + 15 = 40 Ω, 오른쪽 메시는 10 + 5 + 15 = 30 Ω이다. a₁ + a₂ = 40 + 30 = 70이다.",
+      "choiceNotes": [
+        "왼쪽 메시의 저항합만 적은 값이다.",
+        "두 메시가 함께 쓰는 20 Ω을 한 번만 더한 값이다.",
+        "두 메시의 저항합 가운데 10 Ω을 빠뜨린 값이다.",
+        "각 메시를 한 바퀴 돌며 만나는 저항을 모두 더한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 16,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-17",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "2전력계법",
+      "prompt": "그림의 3상 교류 시스템에서 부하에 소비되는 전력을 2－전력계법으로 측정한 값이 P1은 50 [W]이고 P2는 100 [W]일 때, 전체 피상전력[VA]은?\n세 도선이 3상 부하에 이어지고, 첫째 선과 셋째 선에 전력계 P₁과 P₂가 놓인 회로. 두 전력계의 전압코일은 둘째 선에 함께 이어진다.",
+      "options": [
+        "50",
+        "50√(3)",
+        "100√(3)",
+        "150√(3)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 3상 교류 시스템에서 부하에 소비되는 전력을 2"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "전력계법으로 "
+            },
+            {
+              "type": "text",
+              "text": "측정한 값이 "
+            },
+            {
+              "type": "text",
+              "text": "P",
+              "sourceScript": "P _{1}"
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "은 50"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "이고 "
+            },
+            {
+              "type": "text",
+              "text": "P",
+              "sourceScript": "P _{2}"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "는 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 전체 피상전력"
+            },
+            {
+              "type": "text",
+              "text": "[VA]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/22999bb3bab86b60113b946623f229f74d87c3808ae567698fa02ab0b3d3a0b5.webp",
+              "alt": "세 도선이 3상 부하에 이어지고, 첫째 선과 셋째 선에 전력계 P₁과 P₂가 놓인 회로. 두 전력계의 전압코일은 둘째 선에 함께 이어진다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50",
+                "sourceScript": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "50 sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "50"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "50√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "100 sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "100"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "100√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "150 sqrt {3}",
+                "math": [
+                  "mrow",
+                  [
+                    "mn",
+                    "150"
+                  ],
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "150√(3)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/22999bb3bab86b60113b946623f229f74d87c3808ae567698fa02ab0b3d3a0b5.webp",
+          "alt": "세 도선이 3상 부하에 이어지고, 첫째 선과 셋째 선에 전력계 P₁과 P₂가 놓인 회로. 두 전력계의 전압코일은 둘째 선에 함께 이어진다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 3상 교류 시스템에서 부하에 소비되는 전력을 2－전력계법으로 측정한 값이 P1은 50 [W]이고 P2는 100 [W]일 때, 전체 피상전력[VA]은?\n세 도선이 3상 부하에 이어지고, 첫째 선과 셋째 선에 전력계 P₁과 P₂가 놓인 회로. 두 전력계의 전압코일은 둘째 선에 함께 이어진다.\n①50\n②50√(3)\n③100√(3)\n④150√(3)",
+      "answer": 2,
+      "explanation": "유효전력은 P₁ + P₂ = 150 W, 무효전력은 √3(P₂ - P₁) = 50√3 VAR이다. 피상전력은 √(150² + (50√3)²) = √30,000 = 100√3 VA다.",
+      "choiceNotes": [
+        "두 전력계 값의 차이다.",
+        "무효전력의 크기다.",
+        "유효전력과 무효전력으로 구한 피상전력이다.",
+        "유효전력에 √3을 곱한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 17,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-18",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "역률과 직렬회로",
+      "prompt": "그림의 회로에서 전원이 공급하는 평균전력은 100 [W]이고 지상 역률이 (1)/(√(2))일 때, 저항 R [Ω]와 인덕턴스 L [mH]은? (단, v(t) =40cos(1000t) [V]이다)\n전원 v(t), 2 Ω, 1 mF, L mH, R Ω이 직렬로 이어진 회로\nR    L",
+      "options": [
+        "1  4",
+        "2  5",
+        "3  4",
+        "4  5"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 전원이 공급하는 평균전력은 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "이고 지상 "
+            },
+            {
+              "type": "text",
+              "text": "역률이 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "{1} over {sqrt {2}}",
+              "math": [
+                "mrow",
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "msqrt",
+                      [
+                        "mrow",
+                        [
+                          "mn",
+                          "2"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "label": "(1)/(√(2))"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 저항 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "["
+            },
+            {
+              "type": "text",
+              "text": "Ω"
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "와 인덕턴스 "
+            },
+            {
+              "type": "text",
+              "text": "L",
+              "sourceScript": "L"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[mH]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "v(t) =",
+              "sourceScript": "v(t)=`"
+            },
+            {
+              "type": "text",
+              "text": "40cos(1000t)",
+              "sourceScript": "40cos(1000t)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[V]"
+            },
+            {
+              "type": "text",
+              "text": "이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/eaaafab549cf710f95a067170837b38980f792451d8a46e7ee25751dc8264d90.webp",
+              "alt": "전원 v(t), 2 Ω, 1 mF, L mH, R Ω이 직렬로 이어진 회로"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "L",
+              "sourceScript": "L"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/eaaafab549cf710f95a067170837b38980f792451d8a46e7ee25751dc8264d90.webp",
+          "alt": "전원 v(t), 2 Ω, 1 mF, L mH, R Ω이 직렬로 이어진 회로",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 전원이 공급하는 평균전력은 100 [W]이고 지상 역률이 (1)/(√(2))일 때, 저항 R [Ω]와 인덕턴스 L [mH]은? (단, v(t) =40cos(1000t) [V]이다)\n전원 v(t), 2 Ω, 1 mF, L mH, R Ω이 직렬로 이어진 회로\nR    L\n①1  4\n②2  5\n③3  4\n④4  5",
+      "answer": 1,
+      "explanation": "전압의 실횻값은 40/√2 V이므로 I = 100/((40/√2) × (1/√2)) = 5 A다. 전체 저항은 100/25 = 4 Ω이어서 R = 2 Ω이다. X_L - 1 = 4에서 X_L = 5 Ω이고 L = 5 mH다.",
+      "choiceNotes": [
+        "전체 저항이 3 Ω, 전체 리액턴스가 3 Ω이 되어 전력이 100 W가 아니다.",
+        "전체 저항과 리액턴스가 모두 4 Ω이 되어 전력과 역률을 만족한다.",
+        "전체 저항은 5 Ω이고 리액턴스는 3 Ω이어서 역률이 맞지 않는다.",
+        "전체 저항은 6 Ω이고 리액턴스는 4 Ω이어서 역률이 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 18,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-19",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "솔레노이드의 인덕턴스",
+      "prompt": "그림과 같은 권선수 N, 반지름 r [cm], 길이 l [cm]을 갖는 원통 모양의 솔레노이드가 있다. 인덕턴스가 가장 큰 것은? (단, 솔레노이드의 내부 자기장은 균일하고 외부 자기장은 무시할 만큼 작다)\n길이 l, 반지름 r인 원통에 도선을 감은 솔레노이드\nN    r    l",
+      "options": [
+        "500  0.5  25",
+        "1,000  0.5  50",
+        "2,000  1.0  100",
+        "3,000  0.5  150"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 권선수 "
+            },
+            {
+              "type": "text",
+              "text": "N",
+              "sourceScript": "N"
+            },
+            {
+              "type": "text",
+              "text": ","
+            },
+            {
+              "type": "text",
+              "text": " 반지름 "
+            },
+            {
+              "type": "text",
+              "text": "r",
+              "sourceScript": "r"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[cm], "
+            },
+            {
+              "type": "text",
+              "text": "길이 "
+            },
+            {
+              "type": "text",
+              "text": "l",
+              "sourceScript": "l"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[cm]"
+            },
+            {
+              "type": "text",
+              "text": "을 갖는 "
+            },
+            {
+              "type": "text",
+              "text": "원통 모양의 솔레노이드가 있다. 인덕턴스가 가장 큰 것은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "솔레노이드의 내부 자기장은 균일하고 외부 자기장은 무시할 만큼 "
+            },
+            {
+              "type": "text",
+              "text": "작다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/8038803ce936b63b263277a4f90744121060d3e9d6114f8ebb2d6cf1c2d431f7.webp",
+              "alt": "길이 l, 반지름 r인 원통에 도선을 감은 솔레노이드"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "N",
+              "sourceScript": "N"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "r",
+              "sourceScript": "r"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "l",
+              "sourceScript": "l"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "500"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "25"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,000"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "50"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2,000"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1.0"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3,000"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "150"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/8038803ce936b63b263277a4f90744121060d3e9d6114f8ebb2d6cf1c2d431f7.webp",
+          "alt": "길이 l, 반지름 r인 원통에 도선을 감은 솔레노이드",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 권선수 N, 반지름 r [cm], 길이 l [cm]을 갖는 원통 모양의 솔레노이드가 있다. 인덕턴스가 가장 큰 것은? (단, 솔레노이드의 내부 자기장은 균일하고 외부 자기장은 무시할 만큼 작다)\n길이 l, 반지름 r인 원통에 도선을 감은 솔레노이드\nN    r    l\n①500  0.5  25\n②1,000  0.5  50\n③2,000  1.0  100\n④3,000  0.5  150",
+      "answer": 2,
+      "explanation": "인덕턴스는 μN²πr²/l이므로 N²r²/l에 비례한다. 차례로 2,500, 5,000, 40,000, 15,000이어서 ③이 가장 크다.",
+      "choiceNotes": [
+        "500² × 0.5²/25 = 2,500으로 가장 작다.",
+        "1,000² × 0.5²/50 = 5,000이다.",
+        "2,000² × 1²/100 = 40,000으로 가장 크다.",
+        "3,000² × 0.5²/150 = 15,000이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 19,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    },
+    {
+      "id": "official-2023-national-electrical-20",
+      "subjectId": "electrical",
+      "kind": "official",
+      "unit": "RLC 회로의 과도응답",
+      "prompt": "그림의 회로에서 스위치 S가 충분히 긴 시간 동안 닫혀 있다가 t = 0에서 개방되었다. t > 0일 때의 전류 i(t) [A]는?\n16 V 전원이 t = 0에서 열리는 스위치 S를 거쳐 두 가지에 이어진 회로. 한 가지는 32 Ω과 1/36 F의 직렬, 다른 가지는 8 Ω과 4 H의 직렬이며 둘째 가지에 흐르는 전류가 i(t)다.",
+      "options": [
+        "(1)/(4)e^(-t)+(7)/(4)e^(-9t)",
+        "(7)/(4)e^(-t)+(1)/(4)e^(-9t)",
+        "(9)/(4)e^(-t)-(1)/(4)e^(-9t)",
+        "-(1)/(4)e^(-t)+(9)/(4)e^(-9t)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 회로에서 스위치 "
+            },
+            {
+              "type": "text",
+              "text": "S"
+            },
+            {
+              "type": "text",
+              "text": "가 충분히 긴 시간 동안 닫혀 있다가 "
+            },
+            {
+              "type": "text",
+              "text": "t = 0",
+              "sourceScript": "t=0"
+            },
+            {
+              "type": "text",
+              "text": "에서 개방되었다. "
+            },
+            {
+              "type": "text",
+              "text": "t > 0",
+              "sourceScript": "t>0"
+            },
+            {
+              "type": "text",
+              "text": "일 때의 전류 "
+            },
+            {
+              "type": "text",
+              "text": "i(t)",
+              "sourceScript": "i(t)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "[A]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/national/2023/electrical/1965c90ff74eefa7e8cebe1eaa0b1c9ea270ae28fa4fcf27400843f37911e36b.webp",
+              "alt": "16 V 전원이 t = 0에서 열리는 스위치 S를 거쳐 두 가지에 이어진 회로. 한 가지는 32 Ω과 1/36 F의 직렬, 다른 가지는 8 Ω과 4 H의 직렬이며 둘째 가지에 흐르는 전류가 i(t)다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1} over {4} e ^{-t} + {7} over {4} e ^{-9t}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "7"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mn",
+                        "9"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1)/(4)e^(-t)+(7)/(4)e^(-9t)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{7} over {4} e ^{-t} + {1} over {4} e ^{-9t}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "7"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mn",
+                        "9"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(7)/(4)e^(-t)+(1)/(4)e^(-9t)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{9} over {4} e ^{-t} - {1} over {4} e ^{-9t}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "9"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mn",
+                        "9"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(9)/(4)e^(-t)-(1)/(4)e^(-9t)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "- {1} over {4} e ^{-t} + {9} over {4} e ^{-9t}",
+                "math": [
+                  "mrow",
+                  [
+                    "mo",
+                    "-"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ],
+                  [
+                    "mo",
+                    "+"
+                  ],
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "9"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ],
+                  [
+                    "msup",
+                    [
+                      "mi",
+                      "e"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "mn",
+                        "9"
+                      ],
+                      [
+                        "mi",
+                        "t"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "-(1)/(4)e^(-t)+(9)/(4)e^(-9t)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/national/2023/electrical/1965c90ff74eefa7e8cebe1eaa0b1c9ea270ae28fa4fcf27400843f37911e36b.webp",
+          "alt": "16 V 전원이 t = 0에서 열리는 스위치 S를 거쳐 두 가지에 이어진 회로. 한 가지는 32 Ω과 1/36 F의 직렬, 다른 가지는 8 Ω과 4 H의 직렬이며 둘째 가지에 흐르는 전류가 i(t)다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 회로에서 스위치 S가 충분히 긴 시간 동안 닫혀 있다가 t = 0에서 개방되었다. t > 0일 때의 전류 i(t) [A]는?\n16 V 전원이 t = 0에서 열리는 스위치 S를 거쳐 두 가지에 이어진 회로. 한 가지는 32 Ω과 1/36 F의 직렬, 다른 가지는 8 Ω과 4 H의 직렬이며 둘째 가지에 흐르는 전류가 i(t)다.\n①(1)/(4)e^(-t)+(7)/(4)e^(-9t)\n②(7)/(4)e^(-t)+(1)/(4)e^(-9t)\n③(9)/(4)e^(-t)-(1)/(4)e^(-9t)\n④-(1)/(4)e^(-t)+(9)/(4)e^(-9t)",
+      "answer": 0,
+      "explanation": "스위치가 열리기 전 i = 16/8 = 2 A, 커패시터 전압은 16 V다. 열린 뒤 4s² + 40s + 36 = 0에서 s = -1, -9이고 di/dt(0) = (16 - 40 × 2)/4 = -16이다. A + B = 2, A + 9B = 16이므로 A = 1/4, B = 7/4다.",
+      "choiceNotes": [
+        "처음 전류 2 A와 처음 기울기 -16 A/s를 모두 만족한다.",
+        "처음 전류는 2 A지만 처음 기울기가 -4 A/s가 된다.",
+        "처음 전류는 2 A지만 처음 기울기가 0이 된다.",
+        "처음 전류는 2 A지만 처음 기울기가 -20 A/s가 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 20,
+      "booklet": "나",
+      "examDate": "2023-04-08",
+      "examType": "national",
+      "examName": "국가직 9급",
+      "examId": "national-9-2023",
+      "answerPublished": "2023-04-17",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285",
+      "sourceSha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+      "answerSha256": "6879bf708fab024d590544bfef45f2c4f4a68db03802af2b42151d7535d6ce59",
+      "original": {
+        "file": "data/originals/archives/0b1e923cc9286dd4239e379f15a466e04c75ff51c4788cf49f2e341827b3af0e/7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa.hwp",
+        "sha256": "7bfcb865301ed4087627fff5a6c492316220f5813f41af9bc67a0b0022e812fa",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060915/fileData.do"
+    }
+  ]
+}
