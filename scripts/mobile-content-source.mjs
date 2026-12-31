@@ -33,7 +33,7 @@ export async function mobileContentSource({check=false}={}){
   if(!file.endsWith('.json'))continue;
   const records=approvedMobileAdditions(await read(archives+file));
   for(const q of records){
-   if(q.kind!=='official'||q.year<2022||q.year>2025||file!==[q.examType,q.year,q.subjectId].join('-')+'.json')
+   if(q.kind!=='official'||q.year<2020||q.year>2025||file!==[q.examType,q.year,q.subjectId].join('-')+'.json')
     throw Error('9급 과거 시험지와 문항 정보 불일치: '+q.id);
   }
   additions.push(...records);
