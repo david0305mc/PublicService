@@ -3759,3 +3759,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 정보봉사개론](mobile/content/reviews/nine-local-2020-libraryreference.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,239개 수록.
 
 [지방직 지방세법](mobile/content/reviews/nine-local-2020-localtax.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,259개 수록.
+
+[지방직 기계일반](mobile/content/reviews/nine-local-2020-machine.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,279개 수록.
