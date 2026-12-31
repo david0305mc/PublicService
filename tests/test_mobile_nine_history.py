@@ -843,6 +843,14 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[19]['options'][3], '(T_(1))/(cosα)')
         self.assertEqual(len(rows[19]['media']), 1)
 
+    def test_2024_local_machine(self):
+        rows = read('mobile/content/nine-history/local-2024-machine.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 2, 3, 1, 4, 4, 3, 1, 2, 2, 3, 1, 2, 2, 1, 1, 1, 2, 4, 4])
+        self.assertIn('축방향 거리', rows[4]['prompt'])
+        self.assertEqual(rows[5]['options'][3], '(tanλ)/(tan(λ+ρ))')
+        self.assertEqual(rows[16]['options'][0], '(π×D×N)/(1000)')
+        self.assertIn('카운터싱킹', rows[19]['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

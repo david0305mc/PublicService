@@ -3275,3 +3275,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 공중보건](mobile/content/reviews/nine-local-2024-publichealth.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,721개 수록.
 
 [지방직 기계설계](mobile/content/reviews/nine-local-2024-design.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,741개 수록.
+
+[지방직 기계일반](mobile/content/reviews/nine-local-2024-machine.json) 2024년 C책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 5,761개 수록.
