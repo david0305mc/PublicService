@@ -1918,3 +1918,9 @@
 - [2021-04-17 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931)와 [2021-04-26 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2021-landscapeplan.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-e2056fce832c6040bf62, 기존 16,893문항 원장 유지, 총 16,913문항. 9급 누적 12,014개. Python 155개, Node 5개, Flutter 1037개(360 폭 포함), 이미지 4,507개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 2,040개 번호에 무효 문항 포함. 다음은 2021 국가직 기계일반 나책형 1번.
+
+### 2021년 국가직 기계일반 나책형
+
+- [2021-04-17 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3931)와 [2021-04-26 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3934) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2021-machine.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 4개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 인쇄면의 글자·그림·수식 대조, 계산 문항 전부 검산
+- 앱 mobile-a85a1ec02a8b346e2c2b, 기존 16,913문항 원장 유지, 총 16,933문항. 9급 누적 12,034개. Python 155개, Node 5개, Flutter 1038개(360 폭 포함), 이미지 4,511개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 2,020개 번호에 무효 문항 포함. 다음은 2021 국가직 전기기기 나책형 1번.
