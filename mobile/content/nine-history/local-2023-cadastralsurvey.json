@@ -1,0 +1,4352 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2023-local-cadastralsurvey-01",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "직각좌표의 기준",
+      "prompt": "｢공간정보의 구축 및 관리 등에 관한 법률 시행령｣상 직각좌표의 기준으로 옳지 않은 것은?",
+      "options": [
+        "동부좌표계의 원점축척계수는 0.9996이다.",
+        "서부좌표계의 적용 구역은 동경 124 ° ～ 126 °이다.",
+        "동해좌표계의 원점의 경도는 동경 131 ° 00′이다.",
+        "중부좌표계의 투영원점의 가산 수치는 X(N) 600,000 m, Y(E) 200,000 m이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "공간정보의 구축 및 관리 등에 관한 법률 시행령"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 직각좌표의 "
+            },
+            {
+              "type": "text",
+              "text": "기준으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동부좌표계의 원점축척계수는 0.9996이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "서부좌표계의 적용 구역은 동경 124"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "～"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "126"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "동해좌표계의 원점의 경도는 동경 131"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "° 00"
+              },
+              {
+                "type": "text",
+                "text": "′"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "중부좌표계의 투영원점의 가산 수치는 "
+              },
+              {
+                "type": "text",
+                "text": "X(N) 600,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m, Y(E) "
+              },
+              {
+                "type": "text",
+                "text": "200,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢공간정보의 구축 및 관리 등에 관한 법률 시행령｣상 직각좌표의 기준으로 옳지 않은 것은?\n①동부좌표계의 원점축척계수는 0.9996이다.\n②서부좌표계의 적용 구역은 동경 124 ° ～ 126 °이다.\n③동해좌표계의 원점의 경도는 동경 131 ° 00′이다.\n④중부좌표계의 투영원점의 가산 수치는 X(N) 600,000 m, Y(E) 200,000 m이다.",
+      "answer": 0,
+      "explanation": "서부, 중부, 동부, 동해 좌표계의 원점축척계수는 모두 1.0000이다. 0.9996은 UTM 좌표계나 UTM-K의 중앙자오선에 쓰는 값이다.",
+      "choiceNotes": [
+        "동부좌표계의 원점축척계수는 1.0000이므로 틀리다.",
+        "서부좌표계의 원점은 동경 125°이고 그 양쪽 1°씩을 적용한다.",
+        "동해좌표계의 원점은 북위 38°, 동경 131°이다.",
+        "네 좌표계 모두 투영원점에 X 600,000 m, Y 200,000 m를 더한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 1,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-02",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "측량 용어의 정의",
+      "prompt": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 용어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "“기본측량”이란 모든 측량의 기초가 되는 공간정보를 제공하기 위하여 지적소관청이 실시하는 측량을 말한다.",
+        "“지적재조사측량”이란 ｢지적재조사에 관한 특별법｣에 따른 지적재조사사업에 따라 토지의 표시를 새로 정하기 위하여 실시하는 지적측량을 말한다.",
+        "“토지의 표시”란 지적공부에 토지의 소재ㆍ지번ㆍ지목ㆍ면적ㆍ경계 또는 좌표를 등록한 것을 말한다.",
+        "“경계점”이란 필지를 구획하는 선의 굴곡점으로서 지적도나 임야도에 도해 형태로 등록하거나 경계점좌표등록부에 좌표 형태로 등록하는 점을 말한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "공간정보의 구축 및 관리 등에 관한 법률"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 용어에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "기본측량"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 모든 측량의 기초가 되는 공간정보를 제공하기 "
+              },
+              {
+                "type": "text",
+                "text": "위하여 지적소관청이 실시하는 측량을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "지적재조사측량"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 "
+              },
+              {
+                "type": "text",
+                "text": "｢"
+              },
+              {
+                "type": "text",
+                "text": "지적재조사에 관한 특별법"
+              },
+              {
+                "type": "text",
+                "text": "｣"
+              },
+              {
+                "type": "text",
+                "text": "에 따른 지적"
+              },
+              {
+                "type": "text",
+                "text": "재조사사업에 따라 토지의 표시를 새로 정하기 위하여 실시하는 "
+              },
+              {
+                "type": "text",
+                "text": "지적측량을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "토지의 표시"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "란 지적공부에 토지의 소재ㆍ지번ㆍ지목ㆍ면적ㆍ경계 "
+              },
+              {
+                "type": "text",
+                "text": "또는 좌표를 등록한 것을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "경계점"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 필지를 구획하는 선의 굴곡점으로서 지적도나 "
+              },
+              {
+                "type": "text",
+                "text": "임야도에 도해 형태로 등록하거나 경계점좌표등록부에 좌표 "
+              },
+              {
+                "type": "text",
+                "text": "형태로 등록하는 점을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 용어에 대한 설명으로 옳지 않은 것은?\n①“기본측량”이란 모든 측량의 기초가 되는 공간정보를 제공하기 위하여 지적소관청이 실시하는 측량을 말한다.\n②“지적재조사측량”이란 ｢지적재조사에 관한 특별법｣에 따른 지적재조사사업에 따라 토지의 표시를 새로 정하기 위하여 실시하는 지적측량을 말한다.\n③“토지의 표시”란 지적공부에 토지의 소재ㆍ지번ㆍ지목ㆍ면적ㆍ경계 또는 좌표를 등록한 것을 말한다.\n④“경계점”이란 필지를 구획하는 선의 굴곡점으로서 지적도나 임야도에 도해 형태로 등록하거나 경계점좌표등록부에 좌표 형태로 등록하는 점을 말한다.",
+      "answer": 0,
+      "explanation": "공간정보관리법 제2조에 따르면 기본측량은 국토교통부장관이 실시하는 측량이다. 지적소관청은 지적공부를 관리하는 특별자치시장, 시장·군수·구청장이다.",
+      "choiceNotes": [
+        "실시 주체가 지적소관청이 아니라 국토교통부장관이므로 틀리다.",
+        "지적재조사사업에 따라 토지의 표시를 새로 정하는 지적측량으로 제4호의3의 정의와 같다.",
+        "토지의 표시에는 소재, 지번, 지목, 면적, 경계 또는 좌표가 들어간다.",
+        "굴곡점을 도해 또는 좌표 형태로 등록하는 점이라는 제25호의 정의와 같다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 2,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-03",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적도근점의 기초",
+      "prompt": "｢공간정보의 구축 및 관리 등에 관한 법률 시행령｣상 지적도근점을 정할 때 기초가 되는 기준점이 아닌 것은?",
+      "options": [
+        "지적삼각보조점",
+        "공공삼각점",
+        "국가기준점",
+        "다른 지적도근점"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "공간정보의 구축 및 관리 등에 관한 법률 시행령"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 지적도근점을 "
+            },
+            {
+              "type": "text",
+              "text": "정할 때 기초가 되는 기준점이 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각보조점"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공공삼각점"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "국가기준점"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다른 지적도근점"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢공간정보의 구축 및 관리 등에 관한 법률 시행령｣상 지적도근점을 정할 때 기초가 되는 기준점이 아닌 것은?\n①지적삼각보조점\n②공공삼각점\n③국가기준점\n④다른 지적도근점",
+      "answer": 1,
+      "explanation": "시행령 제8조는 지적도근점을 국가기준점, 지적삼각점, 지적삼각보조점 및 다른 지적도근점을 기초로 정한다고 규정한다. 공공삼각점은 여기에 없다.",
+      "choiceNotes": [
+        "지적삼각보조점은 지적도근점을 정하는 기초에 들어간다.",
+        "공공삼각점은 공공측량에서 쓰는 공공기준점이므로 답이다.",
+        "삼각점, 위성기준점 등의 국가기준점은 기초에 들어간다.",
+        "이미 정한 다른 지적도근점도 기초로 쓸 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 3,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-04",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적도면의 축척",
+      "prompt": "｢공간정보의 구축 및 관리 등에 관한 법률 시행규칙｣상 지적도면의 축척이 아닌 것은?",
+      "options": [
+        "1/2,400",
+        "1/3,000",
+        "1/5,000",
+        "1/6,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "공간정보의 구축 및 관리 등에 관한 법률 시행규칙"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 지적도면의 "
+            },
+            {
+              "type": "text",
+              "text": "축척이 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1/2,400"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1/3,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1/5,000"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1/6,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢공간정보의 구축 및 관리 등에 관한 법률 시행규칙｣상 지적도면의 축척이 아닌 것은?\n①1/2,400\n②1/3,000\n③1/5,000\n④1/6,000",
+      "answer": 2,
+      "explanation": "시행규칙 제69조 제6항에 따른 지적도의 축척은 1/500, 1/600, 1/1000, 1/1200, 1/2400, 1/3000, 1/6000이고 임야도는 1/3000, 1/6000이다. 1/5000은 없다.",
+      "choiceNotes": [
+        "지적도에 쓰는 축척이다.",
+        "지적도와 임야도에 모두 쓰는 축척이다.",
+        "1/5000은 국가기본도에 쓰는 축척이며 지적도면의 축척에는 없다.",
+        "지적도와 임야도에 모두 쓰는 축척이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 4,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-05",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "최확값",
+      "prompt": "O점에서 동일한 관측 장비로 각측량을 하여 다음과 같은 값을 얻었다. 이때 측정값과 측정횟수를 고려한 ∠AOB의 최확값은?\n꼭짓점 O에서 두 선이 갈라져 위쪽 끝이 A, 아래쪽 끝이 B인 각\n관측자 측정값 측정횟수\n갑 40° 25′20″ 2\n을 40° 25′23″ 5\n병 40° 25′25″ 3",
+      "options": [
+        "40 ° 25′21″",
+        "40 ° 25′22″",
+        "40 ° 25′23″",
+        "40 ° 25′24″"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "O"
+            },
+            {
+              "type": "text",
+              "text": "점에서 동일한 관측 장비로 각측량을 하여 다음과 같은 값을 "
+            },
+            {
+              "type": "text",
+              "text": "얻었다. 이때 측정값과 측정횟수를 고려한 "
+            },
+            {
+              "type": "text",
+              "text": "∠"
+            },
+            {
+              "type": "text",
+              "text": "AOB"
+            },
+            {
+              "type": "text",
+              "text": "의 최확값은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2023/cadastralsurvey/b3714818acaf4b33f08890f618bb96fa8bcf637447425313244c93927aa676c8.webp",
+              "alt": "꼭짓점 O에서 두 선이 갈라져 위쪽 끝이 A, 아래쪽 끝이 B인 각"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "관측 결과",
+              "rows": [
+                [
+                  "관측자",
+                  "측정값",
+                  "측정횟수"
+                ],
+                [
+                  "갑",
+                  "40° 25′20″",
+                  "2"
+                ],
+                [
+                  "을",
+                  "40° 25′23″",
+                  "5"
+                ],
+                [
+                  "병",
+                  "40° 25′25″",
+                  "3"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "° 25"
+              },
+              {
+                "type": "text",
+                "text": "′21″"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "° 25"
+              },
+              {
+                "type": "text",
+                "text": "′22″"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "° 25"
+              },
+              {
+                "type": "text",
+                "text": "′23″"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "40"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "° 25"
+              },
+              {
+                "type": "text",
+                "text": "′24″"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2023/cadastralsurvey/b3714818acaf4b33f08890f618bb96fa8bcf637447425313244c93927aa676c8.webp",
+          "alt": "꼭짓점 O에서 두 선이 갈라져 위쪽 끝이 A, 아래쪽 끝이 B인 각",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "O점에서 동일한 관측 장비로 각측량을 하여 다음과 같은 값을 얻었다. 이때 측정값과 측정횟수를 고려한 ∠AOB의 최확값은?\n꼭짓점 O에서 두 선이 갈라져 위쪽 끝이 A, 아래쪽 끝이 B인 각\n관측자 측정값 측정횟수\n갑 40° 25′20″ 2\n을 40° 25′23″ 5\n병 40° 25′25″ 3\n①40 ° 25′21″\n②40 ° 25′22″\n③40 ° 25′23″\n④40 ° 25′24″",
+      "answer": 2,
+      "explanation": "같은 장비로 잰 각의 경중률은 측정횟수에 비례한다. 초 단위만 계산하면 (20×2 + 23×5 + 25×3)/(2+5+3) = 230/10 = 23초이므로 최확값은 40°25′23″이다.",
+      "choiceNotes": [
+        "합계가 210이어야 나오는 값으로 실제 합계 230과 다르다.",
+        "횟수를 무시한 단순평균도 약 22.7초여서 이 값이 아니다.",
+        "측정횟수를 경중률로 하여 구한 가중평균과 일치한다.",
+        "합계가 240이어야 나오는 값으로 실제 합계 230과 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 5,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-06",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적삼각보조점측량",
+      "prompt": "｢지적측량 시행규칙｣상 지적삼각보조점측량의 방법으로 옳지 않은 것은?",
+      "options": [
+        "지적삼각보조점은 교회망 또는 교점다각망으로 구성하여야 한다.",
+        "지적삼각보조점성과 결정을 위한 관측 및 계산의 과정은 지적삼각보조점측량부에 적어야 한다.",
+        "지적삼각보조점은 측량지역별로 설치순서에 따라 일련번호를 부여하되, 영구표지를 설치하는 경우에는 시ㆍ군ㆍ구별로 일련번호를 부여한다.",
+        "전파기 또는 광파기측량방법에 따라 교회법으로 지적삼각보조점측량을 할 때에는 2점 이상의 기지점을 포함한 결합다각방식을 따른다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적측량 시행규칙"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 지적삼각보조점측량의 방법으로 옳지 않은 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각보조점은 교회망 또는 교점다각망으로 구성하여야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각보조점성과 결정을 위한 관측 및 계산의 과정은 지적삼각"
+              },
+              {
+                "type": "text",
+                "text": "보조점측량부에 적어야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각보조점은 측량지역별로 설치순서에 따라 일련번호를 "
+              },
+              {
+                "type": "text",
+                "text": "부여하되, 영구표지를 설치하는 경우에는 시ㆍ군ㆍ구별로 "
+              },
+              {
+                "type": "text",
+                "text": "일련번호를 부여한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전파기 또는 광파기측량방법에 따라 교회법으로 지적삼각보조점"
+              },
+              {
+                "type": "text",
+                "text": "측량을 할 때에는 2점 이상의 기지점을 포함한 결합다각방식을 "
+              },
+              {
+                "type": "text",
+                "text": "따른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적측량 시행규칙｣상 지적삼각보조점측량의 방법으로 옳지 않은 것은?\n①지적삼각보조점은 교회망 또는 교점다각망으로 구성하여야 한다.\n②지적삼각보조점성과 결정을 위한 관측 및 계산의 과정은 지적삼각보조점측량부에 적어야 한다.\n③지적삼각보조점은 측량지역별로 설치순서에 따라 일련번호를 부여하되, 영구표지를 설치하는 경우에는 시ㆍ군ㆍ구별로 일련번호를 부여한다.\n④전파기 또는 광파기측량방법에 따라 교회법으로 지적삼각보조점측량을 할 때에는 2점 이상의 기지점을 포함한 결합다각방식을 따른다.",
+      "answer": 3,
+      "explanation": "지적측량 시행규칙 제10조에서 결합다각방식을 따르는 것은 다각망도선법이며, 이때 기지점은 3점 이상이어야 한다. 교회법은 3방향의 교회에 따르는 것이 원칙이다.",
+      "choiceNotes": [
+        "제10조 제3항이 정한 망의 구성과 같다.",
+        "제10조 제6항이 정한 기록 방법과 같다.",
+        "제10조 제2항에 따른 번호 부여 방법이며 번호 앞에는 “보”자를 붙인다.",
+        "교회법과 다각망도선법을 섞었고 기지점의 수도 2점이 아니라 3점 이상이므로 틀리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 6,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-07",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적측량의 계산 방법",
+      "prompt": "｢지적측량 시행규칙｣상 지적측량의 계산 방법으로 옳은 것은?",
+      "options": [
+        "지적삼각점측량의 계산은 다각망도선법, 평균계산법 및 망평균계산법에 따른다.",
+        "지적삼각보조점측량의 계산은 교회법 및 망평균계산법에 따른다.",
+        "지적도근점측량의 계산은 도선법, 교회법 및 다각망도선법에 따른다.",
+        "세부측량의 계산은 도선법 및 망평균계산법에 따른다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적측량 시행규칙"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 지적측량의 계산 방법으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은"
+            },
+            {
+              "type": "text",
+              "text": " 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각점측량의 계산은 다각망도선법, 평균계산법 및 망평균"
+              },
+              {
+                "type": "text",
+                "text": "계산법에 따른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각보조점측량의 계산은 교회법 및 망평균계산법에 따른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적도근점측량의 계산은 도선법, 교회법 및 다각망도선법에 "
+              },
+              {
+                "type": "text",
+                "text": "따른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "세부"
+              },
+              {
+                "type": "text",
+                "text": "측량의 계산은 도선법 및 망평균계산법에 따른다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적측량 시행규칙｣상 지적측량의 계산 방법으로 옳은 것은?\n①지적삼각점측량의 계산은 다각망도선법, 평균계산법 및 망평균계산법에 따른다.\n②지적삼각보조점측량의 계산은 교회법 및 망평균계산법에 따른다.\n③지적도근점측량의 계산은 도선법, 교회법 및 다각망도선법에 따른다.\n④세부측량의 계산은 도선법 및 망평균계산법에 따른다.",
+      "answer": 2,
+      "explanation": "지적측량 시행규칙 제7조에 따라 지적도근점측량은 도선법, 교회법 및 다각망도선법으로 계산한다.",
+      "choiceNotes": [
+        "지적삼각점측량은 평균계산법이나 망평균계산법으로 계산하며 다각망도선법은 들어가지 않는다.",
+        "지적삼각보조점측량은 교회법 또는 다각망도선법으로 계산하며 망평균계산법은 들어가지 않는다.",
+        "도선법, 교회법, 다각망도선법의 세 방법이 규정과 일치한다.",
+        "망평균계산법은 지적삼각점측량의 계산 방법이며 세부측량에는 쓰지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 7,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-08",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적삼각점의 관측",
+      "prompt": "｢지적측량 시행규칙｣상 경위의측량방법에 따른 지적삼각점의 관측 및 계산의 기준으로 옳은 것은?",
+      "options": [
+        "관측은 20초독 이상의 경위의를 사용할 것",
+        "수평각의 측각공차에서 1측회 폐색은 ± 40초 이내로 할 것",
+        "수평각 관측은 3대회(윤곽도는 0도, 60도, 120도로 한다)의 배각법에 따를 것",
+        "연직각 관측은 각 측점에서 정반으로 각 2회 관측할 것"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적측량 시행규칙"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 경위의측량방법에 따른 지적삼각점의 관측 및 "
+            },
+            {
+              "type": "text",
+              "text": "계산의 기준으로 옳은 것은? "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "관측은 20초독 이상의 경위의를 사용할 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수평각의 측각공차에서 1측회 폐색은 "
+              },
+              {
+                "type": "text",
+                "text": "±"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "40초 이내로 할 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수평각 관측은 3대회(윤곽도는 0도, 60도, 120도로 한다)의 "
+              },
+              {
+                "type": "text",
+                "text": "배각법에 따를 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "연직각 관측은 각 측점에서 정반으로 각 2회 관측할 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적측량 시행규칙｣상 경위의측량방법에 따른 지적삼각점의 관측 및 계산의 기준으로 옳은 것은?\n①관측은 20초독 이상의 경위의를 사용할 것\n②수평각의 측각공차에서 1측회 폐색은 ± 40초 이내로 할 것\n③수평각 관측은 3대회(윤곽도는 0도, 60도, 120도로 한다)의 배각법에 따를 것\n④연직각 관측은 각 측점에서 정반으로 각 2회 관측할 것",
+      "answer": 3,
+      "explanation": "지적측량 시행규칙 제9조는 연직각을 각 측점에서 정반으로 각 2회 관측하도록 정한다. 최대치와 최소치의 교차가 30초 이내이면 평균치를 연직각으로 한다.",
+      "choiceNotes": [
+        "10초독 이상의 경위의를 써야 한다. 20초독 이상은 지적삼각보조점이나 지적도근점의 기준이다.",
+        "1측회 폐색의 측각공차는 ±30초 이내이다.",
+        "3대회의 배각법이 아니라 방향관측법에 따른다.",
+        "정반으로 각 2회 관측한다는 규정과 일치한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 8,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-09",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "방위각법의 오차 배분",
+      "prompt": "도선법에 따른 지적도근점의 각도관측에서 방위각법에 따라 관측한 결과 도선의 폐색오차가 －5분 발생하였을 때, 폐색변을 포함한 변의 수가 25개인 경우 15번째 변의 오차배분량은?",
+      "options": [
+        "2분",
+        "3분",
+        "－2분",
+        "－3분"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "도선법에 따른 지적도근점의 각도관측에서 방위각법에 따라 관측한 "
+            },
+            {
+              "type": "text",
+              "text": "결과 도선의 폐색오차가 "
+            },
+            {
+              "type": "text",
+              "text": "－5"
+            },
+            {
+              "type": "text",
+              "text": "분 발생하였을 때, 폐색변을 포함한 변의 "
+            },
+            {
+              "type": "text",
+              "text": "수가 25개인 경우 15번째 변의 오차배분량은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2분"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3분"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－2"
+              },
+              {
+                "type": "text",
+                "text": "분"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "－3"
+              },
+              {
+                "type": "text",
+                "text": "분"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "도선법에 따른 지적도근점의 각도관측에서 방위각법에 따라 관측한 결과 도선의 폐색오차가 －5분 발생하였을 때, 폐색변을 포함한 변의 수가 25개인 경우 15번째 변의 오차배분량은?\n①2분\n②3분\n③－2분\n④－3분",
+      "answer": 1,
+      "explanation": "방위각법에서는 오차를 변의 수에 비례하여 배분한다. 식은 Kₙ = −(e/S)×s이므로 −(−5/25)×15 = +3분이다.",
+      "choiceNotes": [
+        "10번째 변의 배분량인 −(−5/25)×10 = 2분이다.",
+        "15번째 변에 배분하는 값이며 폐색오차가 음수이므로 양수로 보정한다.",
+        "10번째 변의 크기인 데다 부호도 오차와 같은 음수로 잘못되었다.",
+        "크기는 맞지만 오차 −5분을 줄이려면 보정량은 양수여야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 9,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-10",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "방위각의 계산",
+      "prompt": "다음 그림에서 E⃗D⃗의 방위각은?\n측점 A, B, C, D, E를 차례로 이은 꺾은선. 북쪽 방향 N은 왼쪽 위를 향하고, A에서 N과 AB 사이의 각은 80°이다. B는 위로 솟은 꼭짓점으로 아래쪽 각이 120°, C는 아래 꼭짓점으로 위쪽 각이 85°, D는 위로 솟은 꼭짓점으로 아래쪽 각이 75°이다.",
+      "options": [
+        "0 °",
+        "150 °",
+        "180 °",
+        "330 °"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 그림에서 "
+            },
+            {
+              "type": "text",
+              "text": "E⃗D⃗",
+              "sourceScript": "rm{vec{ED}}"
+            },
+            {
+              "type": "text",
+              "text": "의 방위각은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2023/cadastralsurvey/05ffe3c1a3e0349c5daec8449d217806cb16f04fe9c367a7123fb8e1b5ea0f64.webp",
+              "alt": "측점 A, B, C, D, E를 차례로 이은 꺾은선. 북쪽 방향 N은 왼쪽 위를 향하고, A에서 N과 AB 사이의 각은 80°이다. B는 위로 솟은 꼭짓점으로 아래쪽 각이 120°, C는 아래 꼭짓점으로 위쪽 각이 85°, D는 위로 솟은 꼭짓점으로 아래쪽 각이 75°이다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "150"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "180"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "330"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "°"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2023/cadastralsurvey/05ffe3c1a3e0349c5daec8449d217806cb16f04fe9c367a7123fb8e1b5ea0f64.webp",
+          "alt": "측점 A, B, C, D, E를 차례로 이은 꺾은선. 북쪽 방향 N은 왼쪽 위를 향하고, A에서 N과 AB 사이의 각은 80°이다. B는 위로 솟은 꼭짓점으로 아래쪽 각이 120°, C는 아래 꼭짓점으로 위쪽 각이 85°, D는 위로 솟은 꼭짓점으로 아래쪽 각이 75°이다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 그림에서 E⃗D⃗의 방위각은?\n측점 A, B, C, D, E를 차례로 이은 꺾은선. 북쪽 방향 N은 왼쪽 위를 향하고, A에서 N과 AB 사이의 각은 80°이다. B는 위로 솟은 꼭짓점으로 아래쪽 각이 120°, C는 아래 꼭짓점으로 위쪽 각이 85°, D는 위로 솟은 꼭짓점으로 아래쪽 각이 75°이다.\n①0 °\n②150 °\n③180 °\n④330 °",
+      "answer": 3,
+      "explanation": "AB의 방위각은 80°이다. B에서 오른쪽으로 180° − 120° = 60° 꺾여 BC는 140°, C에서 왼쪽으로 95° 꺾여 CD는 45°, D에서 오른쪽으로 105° 꺾여 DE는 150°이다. ED는 반대 방향이므로 150° + 180° = 330°이다.",
+      "choiceNotes": [
+        "각 측점에서 꺾인 각을 모두 더해도 ED가 북쪽을 향하지는 않는다.",
+        "DE의 방위각이며 문제가 묻는 ED와는 방향이 반대이다.",
+        "DE에 더해야 할 값 180° 자체이며 방위각이 아니다.",
+        "DE의 방위각 150°에 180°를 더한 역방위각이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 10,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-11",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "평판측량의 허용범위",
+      "prompt": "｢지적측량 시행규칙｣상 평판측량방법에 의한 세부측량 시 축척 1/1,200 지역에 있어서 도상에 영향을 미치지 않는 지상거리의 허용범위는?",
+      "options": [
+        "6 cm",
+        "12 cm",
+        "18 cm",
+        "24 cm"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적측량 시행규칙"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 평판측량방법에 의한 세부측량 시 축척 "
+            },
+            {
+              "type": "text",
+              "text": "1/1,200 지역에 있어서 도상에 영향을 미치지 않는 지상거리의 "
+            },
+            {
+              "type": "text",
+              "text": "허용범위는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "cm"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "12"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "cm"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "18"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "cm"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "24"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "cm"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적측량 시행규칙｣상 평판측량방법에 의한 세부측량 시 축척 1/1,200 지역에 있어서 도상에 영향을 미치지 않는 지상거리의 허용범위는?\n①6 cm\n②12 cm\n③18 cm\n④24 cm",
+      "answer": 1,
+      "explanation": "지적측량 시행규칙 제18조 제8항에서 도상에 영향을 미치지 않는 지상거리는 M/10 mm이다. M = 1,200이면 120 mm, 곧 12 cm이다.",
+      "choiceNotes": [
+        "축척 1/600일 때의 값이다.",
+        "1,200/10 = 120 mm를 cm로 바꾼 값이다.",
+        "M이 1,800이어야 나오는 값이다.",
+        "축척 1/2,400일 때의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 11,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-12",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "평판측량의 도선법",
+      "prompt": "｢지적측량 시행규칙｣상 평판측량방법에 따른 세부측량을 도선법으로 실시하는 경우의 기준으로 옳지 않은 것은?",
+      "options": [
+        "도선의 변은 20개 이하로 할 것",
+        "측량결과 시오삼각형이 생긴 경우 내접원의 지름이 1밀리미터 이하일 때에는 그 중심을 점의 위치로 할 것",
+        "위성기준점, 통합기준점, 삼각점, 지적삼각점, 지적삼각보조점 및 지적도근점, 그 밖에 명확한 기지점 사이를 서로 연결할 것",
+        "도선의 측선장은 도상길이 8센티미터 이하로 할 것 (단, 광파조준의 또는 광파측거기를 사용할 때에는 30센티미터 이하로 할 수 있다)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적측량 시행규칙"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 평판측량방법에 따른 세부측량을 도선법으로 "
+            },
+            {
+              "type": "text",
+              "text": "실시하는 경우의 기준으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "도선의 변은 20개 이하로 할 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "측량결과 시오삼각형이 생긴 경우 내접원의 지름이 1밀리미터 "
+              },
+              {
+                "type": "text",
+                "text": "이하일 때에는 그 중심을 점의 위치로 할 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성기준점, 통합기준점, 삼각점, 지적삼각점, 지적삼각보조점 및 "
+              },
+              {
+                "type": "text",
+                "text": "지적도근점, 그 밖에 명확한 기지점 사이를 서로 연결할 것"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "도선의 측선장은 도상길이 8센티미터 이하로 할 것 (단, 광파조준의 "
+              },
+              {
+                "type": "text",
+                "text": "또는 광파측거기를 사용할 때에는 30센티미터 이하로 할 수 있다)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적측량 시행규칙｣상 평판측량방법에 따른 세부측량을 도선법으로 실시하는 경우의 기준으로 옳지 않은 것은?\n①도선의 변은 20개 이하로 할 것\n②측량결과 시오삼각형이 생긴 경우 내접원의 지름이 1밀리미터 이하일 때에는 그 중심을 점의 위치로 할 것\n③위성기준점, 통합기준점, 삼각점, 지적삼각점, 지적삼각보조점 및 지적도근점, 그 밖에 명확한 기지점 사이를 서로 연결할 것\n④도선의 측선장은 도상길이 8센티미터 이하로 할 것 (단, 광파조준의 또는 광파측거기를 사용할 때에는 30센티미터 이하로 할 수 있다)",
+      "answer": 1,
+      "explanation": "시오삼각형은 세 방향선이 한 점에서 만나지 않을 때 생기므로 교회법의 기준이다. 지적측량 시행규칙 제18조 제3항에 있으며 도선법을 정한 제4항에는 없다.",
+      "choiceNotes": [
+        "도선의 변은 20개 이하로 한다는 도선법의 기준이다.",
+        "교회법으로 세부측량을 할 때의 기준이므로 답이다.",
+        "도선은 위성기준점부터 지적도근점까지의 명확한 기지점 사이를 이어야 한다.",
+        "측선장은 도상길이 8 cm 이하이며 광파조준의 등을 쓰면 30 cm 이하로 할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 12,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-13",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적도의 도곽선 수치",
+      "prompt": "종선좌표(X) ＝ 454,600.37 m, 횡선좌표(Y) ＝ 192,033.25 m인 지적도근점을 포용하는 축척 1/600 지적도 좌측하단의 종ㆍ횡선 수치는?\n종선수치(X)    횡선수치(Y)",
+      "options": [
+        "454,500 m  191,750 m",
+        "454,500 m  192,000 m",
+        "454,600 m  191,750 m",
+        "454,600 m  192,000 m"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "종선좌표("
+            },
+            {
+              "type": "text",
+              "text": "X)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "454,600.37"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m, "
+            },
+            {
+              "type": "text",
+              "text": "횡선좌표("
+            },
+            {
+              "type": "text",
+              "text": "Y)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "＝"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "192,033.25"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "인 지적"
+            },
+            {
+              "type": "text",
+              "text": "도근점을 포용하는 축척 1/600 지적도 좌측하단의 종ㆍ횡선 수치는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "종선수치(",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "X)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "횡선수치(",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "Y)",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "454,500"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "191,750"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "454,500"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "192,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "454,600"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "191,750"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "454,600"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "192,000"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "종선좌표(X) ＝ 454,600.37 m, 횡선좌표(Y) ＝ 192,033.25 m인 지적도근점을 포용하는 축척 1/600 지적도 좌측하단의 종ㆍ횡선 수치는?\n종선수치(X)    횡선수치(Y)\n①454,500 m  191,750 m\n②454,500 m  192,000 m\n③454,600 m  191,750 m\n④454,600 m  192,000 m",
+      "answer": 3,
+      "explanation": "축척 1/600 지적도의 도곽은 종선 200 m, 횡선 250 m이다. 종선은 (454,600.37 − 500,000)/200 = −226.998이므로 −227×200 + 500,000 = 454,600 m이다. 횡선은 (192,033.25 − 200,000)/250 = −31.87이므로 −32×250 + 200,000 = 192,000 m이다.",
+      "choiceNotes": [
+        "종선 454,500 m는 200 m 간격의 도곽선이 아니고 횡선도 한 도곽 왼쪽이다.",
+        "횡선은 맞지만 종선 454,500 m는 454,400 m와 454,600 m 사이의 값이다.",
+        "종선은 맞지만 191,750 m에서 192,000 m까지인 도곽은 192,033.25 m를 포함하지 않는다.",
+        "이 점은 종선 454,600~454,800 m, 횡선 192,000~192,250 m인 도곽 안에 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 13,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-14",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "촬영기선길이",
+      "prompt": "사진크기 20 cm × 20 cm, 종중복도 60 %, 사진축척 1/5,000일 때, 촬영기선길이는?",
+      "options": [
+        "200 m",
+        "400 m",
+        "600 m",
+        "800 m"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "사진크기 20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "cm"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "×"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "cm, "
+            },
+            {
+              "type": "text",
+              "text": "종중복도 60"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "%, 사진축척 1/5,000일 때, "
+            },
+            {
+              "type": "text",
+              "text": "촬영기선길이는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "200"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "400"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "600"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "800"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "m"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "사진크기 20 cm × 20 cm, 종중복도 60 %, 사진축척 1/5,000일 때, 촬영기선길이는?\n①200 m\n②400 m\n③600 m\n④800 m",
+      "answer": 1,
+      "explanation": "사진 한 변이 담는 지상길이는 0.2 m × 5,000 = 1,000 m이다. 종중복도가 60 %이면 다음 촬영까지 40 %를 나아가므로 B = 1,000 × (1 − 0.6) = 400 m이다.",
+      "choiceNotes": [
+        "중복도가 80 %일 때의 값이다.",
+        "1,000 m의 40 %를 나아간 거리이다.",
+        "1,000 × 0.6 = 600 m는 기선길이가 아니라 겹치는 길이이다.",
+        "중복도가 20 %일 때의 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 14,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-15",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "드론사진측량의 순서",
+      "prompt": "드론사진측량 작업공정과 관련된 절차를 순서대로 바르게 나열한 것은?\n(가)  정사영상 제작 \n(나)  촬영계획 수립 \n(다)  사진 촬영 \n(라)  항공삼각측량",
+      "options": [
+        "(나) － (라) － (다) － (가)",
+        "(나) － (라) － (가) － (다)",
+        "(나) － (다) － (라) － (가)",
+        "(나) － (다) － (가) － (라)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "드론사진측량 작업공정과 관련된 절차를 순서대로 바르게 나열한 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "(가)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "정사영상 제작"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n(나)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "촬영계획 수립"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n(다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "사진 촬영"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n(라)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "항공삼각측량"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(나)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(라)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(다)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(가)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(나)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(라)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(가)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(다)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(나)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(다)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(라)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(가)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "(나)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(다)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(가)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "(라)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "드론사진측량 작업공정과 관련된 절차를 순서대로 바르게 나열한 것은?\n(가)  정사영상 제작 \n(나)  촬영계획 수립 \n(다)  사진 촬영 \n(라)  항공삼각측량\n①(나) － (라) － (다) － (가)\n②(나) － (라) － (가) － (다)\n③(나) － (다) － (라) － (가)\n④(나) － (다) － (가) － (라)",
+      "answer": 2,
+      "explanation": "먼저 촬영계획을 세우고 사진을 촬영한다. 얻은 사진으로 항공삼각측량을 하여 촬영 위치와 자세를 정한 뒤 높이의 영향을 없앤 정사영상을 만든다.",
+      "choiceNotes": [
+        "항공삼각측량은 촬영한 사진이 있어야 하므로 촬영보다 앞설 수 없다.",
+        "정사영상까지 만든 뒤에 사진을 촬영할 수는 없다.",
+        "계획, 촬영, 항공삼각측량, 정사영상의 순서가 맞다.",
+        "정사영상은 항공삼각측량으로 외부표정요소를 정한 다음에 만든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 15,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-16",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "기복변위",
+      "prompt": "그림과 같이 항공사진상의 건물에서 나타나는 변위(Δr)에 대한 설명으로 옳은 것은?\n가운데에 중심점이 있는 네 칸의 정사각형 사진. 오른쪽 위 칸에 비스듬히 누운 건물이 있고 그 길이 방향의 변위가 Δr로 표시되어 있다.",
+      "options": [
+        "Δr의 크기는 건물의 높이에 반비례한다.",
+        "경사사진에서는 Δr이 발생하지 않는다.",
+        "Δr은 사진의 중심에서 가장 크다.",
+        "비행고도를 높이면 Δr의 크기를 줄일 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같이 항공사진상의 건물에서 나타나는 변위("
+            },
+            {
+              "type": "text",
+              "text": "Δr",
+              "sourceScript": "DELTAr"
+            },
+            {
+              "type": "text",
+              "text": ")에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2023/cadastralsurvey/dfa644c3cb01f0627e68bf6ac2b2760e38e5ddc784d346cf1ce10392649c83b7.webp",
+              "alt": "가운데에 중심점이 있는 네 칸의 정사각형 사진. 오른쪽 위 칸에 비스듬히 누운 건물이 있고 그 길이 방향의 변위가 Δr로 표시되어 있다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Δr",
+                "sourceScript": "DELTAr"
+              },
+              {
+                "type": "text",
+                "text": "의 크기는 건물의 높이에 반비례한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "경사사진에서는 "
+              },
+              {
+                "type": "text",
+                "text": "Δr",
+                "sourceScript": "DELTAr"
+              },
+              {
+                "type": "text",
+                "text": "이 발생하지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Δr",
+                "sourceScript": "DELTAr"
+              },
+              {
+                "type": "text",
+                "text": "은 사진의 중심에서 가장 크다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비행고도를 높이면 "
+              },
+              {
+                "type": "text",
+                "text": "Δr",
+                "sourceScript": "DELTAr"
+              },
+              {
+                "type": "text",
+                "text": "의 크기를 줄일 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2023/cadastralsurvey/dfa644c3cb01f0627e68bf6ac2b2760e38e5ddc784d346cf1ce10392649c83b7.webp",
+          "alt": "가운데에 중심점이 있는 네 칸의 정사각형 사진. 오른쪽 위 칸에 비스듬히 누운 건물이 있고 그 길이 방향의 변위가 Δr로 표시되어 있다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같이 항공사진상의 건물에서 나타나는 변위(Δr)에 대한 설명으로 옳은 것은?\n가운데에 중심점이 있는 네 칸의 정사각형 사진. 오른쪽 위 칸에 비스듬히 누운 건물이 있고 그 길이 방향의 변위가 Δr로 표시되어 있다.\n①Δr의 크기는 건물의 높이에 반비례한다.\n②경사사진에서는 Δr이 발생하지 않는다.\n③Δr은 사진의 중심에서 가장 크다.\n④비행고도를 높이면 Δr의 크기를 줄일 수 있다.",
+      "answer": 3,
+      "explanation": "기복변위는 Δr = h·r/H이다. h는 건물의 높이, r은 사진의 연직점에서 떨어진 거리, H는 비행고도이다. 비행고도를 높이면 변위가 작아진다.",
+      "choiceNotes": [
+        "Δr은 건물의 높이 h에 비례한다.",
+        "기복변위는 높이 차이 때문에 생기므로 경사사진에서도 나타난다.",
+        "연직사진의 중심에서는 r = 0이므로 변위가 0이고 바깥으로 갈수록 커진다.",
+        "H가 분모에 있으므로 고도를 높이면 Δr이 줄어든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 16,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-17",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적재조사 측량 방법",
+      "prompt": "｢지적재조사 측량규정｣상 위성수신기를 관측지점에 일정시간 동안 고정하여 연속적으로 위성데이터를 취득한 후 기선해석 및 조정계산을 수행하는 측량방법은?",
+      "options": [
+        "정지측량(Static)",
+        "토털스테이션측량(Total Station)",
+        "단일기준국실시간이동측량(Single-RTK)",
+        "다중기준국실시간이동측량(Network-RTK)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적재조사 측량규정"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 위성수신기를 관측지점에 일정시간 동안 "
+            },
+            {
+              "type": "text",
+              "text": "고정하여 연속적으로 위성데이터를 취득한 후 기선해석 및 조정계산을 "
+            },
+            {
+              "type": "text",
+              "text": "수행하는 측량방법은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "정지측량("
+              },
+              {
+                "type": "text",
+                "text": "Static)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "토털스테이션측량("
+              },
+              {
+                "type": "text",
+                "text": "Total Station)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "단일기준국실시간이동측량("
+              },
+              {
+                "type": "text",
+                "text": "Single-RTK)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다중기준국실시간이동측량("
+              },
+              {
+                "type": "text",
+                "text": "Network-RTK)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적재조사 측량규정｣상 위성수신기를 관측지점에 일정시간 동안 고정하여 연속적으로 위성데이터를 취득한 후 기선해석 및 조정계산을 수행하는 측량방법은?\n①정지측량(Static)\n②토털스테이션측량(Total Station)\n③단일기준국실시간이동측량(Single-RTK)\n④다중기준국실시간이동측량(Network-RTK)",
+      "answer": 0,
+      "explanation": "지적재조사 측량규정 제2조는 위성수신기를 일정시간 고정해 연속으로 자료를 얻고 기선해석과 조정계산을 하는 방법을 정지측량으로 정의한다.",
+      "choiceNotes": [
+        "수신기를 고정해 관측하고 나중에 계산한다는 정의와 일치한다.",
+        "토털스테이션으로 각과 거리를 재는 방법이며 위성 신호를 쓰지 않는다.",
+        "기준국 한 곳의 보정정보를 받아 현장에서 바로 위치를 구하는 이동측량이다.",
+        "여러 기준국의 보정정보를 이용해 현장에서 바로 위치를 구하는 이동측량이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 17,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-18",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적확정측량의 측점",
+      "prompt": "｢지적확정측량규정｣상 지적확정측량에서 사용하는 측점에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "“필계점”이란 일필지를 구획하는 경계점을 말한다.",
+        "“지구계점”이란 사업계획에서 정한 사업지구를 구획하는 외곽 경계점을 말한다.",
+        "“가구점”이란 가로중심선과 지구계의 경계를 상호 교차하여 구하는 기준점을 말한다.",
+        "“가로중심점”이란 공사가 완료된 현황을 측정하고 사업계획선과 대조하여 중심선을 구하고 상호 교차하여 구하는 점을 말한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적확정측량규정"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 지적확정측량에서 사용하는 측점에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "필계점"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 일필지를 구획하는 경계점을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "지구계점"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 사업계획에서 정한 사업지구를 구획하는 외곽 "
+              },
+              {
+                "type": "text",
+                "text": "경계점을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "가구점"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 가로중심선과 지구계의 경계를 상호 교차하여 "
+              },
+              {
+                "type": "text",
+                "text": "구하는 기준점을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "“"
+              },
+              {
+                "type": "text",
+                "text": "가로중심점"
+              },
+              {
+                "type": "text",
+                "text": "”"
+              },
+              {
+                "type": "text",
+                "text": "이란 공사가 완료된 현황을 측정하고 사업계획선과 "
+              },
+              {
+                "type": "text",
+                "text": "대조하여 중심선을 구하고 상호 교차하여 구하는 점을 말한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적확정측량규정｣상 지적확정측량에서 사용하는 측점에 대한 설명으로 옳지 않은 것은?\n①“필계점”이란 일필지를 구획하는 경계점을 말한다.\n②“지구계점”이란 사업계획에서 정한 사업지구를 구획하는 외곽 경계점을 말한다.\n③“가구점”이란 가로중심선과 지구계의 경계를 상호 교차하여 구하는 기준점을 말한다.\n④“가로중심점”이란 공사가 완료된 현황을 측정하고 사업계획선과 대조하여 중심선을 구하고 상호 교차하여 구하는 점을 말한다.",
+      "answer": 2,
+      "explanation": "지적확정측량규정의 가구점은 도로모퉁이 등 가구의 변장과 면적을 확정한 경계점이다. 가로중심선과 지구계의 경계를 교차하여 구하는 기준점이라는 설명은 규정과 다르다.",
+      "choiceNotes": [
+        "일필지를 구획하는 경계점이라는 정의와 같다.",
+        "사업지구를 구획하는 외곽 경계점이라는 정의와 같다.",
+        "가구점은 가구의 모양과 면적을 확정한 경계점이므로 틀리다.",
+        "공사가 완료된 현황과 사업계획선을 대조해 구한 중심선의 교차점이라는 정의와 같다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 18,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-19",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "GNSS 정지측량",
+      "prompt": "｢GNSS에 의한 지적측량규정｣상 GNSS측량기를 사용하여 정지측량방법으로 기초측량을 하는 경우의 기준으로 옳지 않은 것은?",
+      "options": [
+        "기지점과 소구점에 GNSS측량기를 동시에 설치하여 세션단위로 실시한다.",
+        "관측성과의 기선벡터 점검을 위하여 다른 세션에 속하는 관측망과 1변 이상이 중복되게 관측한다.",
+        "지적삼각보조측량은 기지점과의 거리가 5 km 미만이 되도록 한다.",
+        "지적삼각측량의 세션 관측시간은 30분 이상으로 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "GNSS"
+            },
+            {
+              "type": "text",
+              "text": "에 의한 지적측량규정"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 "
+            },
+            {
+              "type": "text",
+              "text": "GNSS"
+            },
+            {
+              "type": "text",
+              "text": "측량기를 사용하여 정지측량"
+            },
+            {
+              "type": "text",
+              "text": "방법으로 기초측량을 하는 경우의 기준으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기지점과 소구점에 "
+              },
+              {
+                "type": "text",
+                "text": "GNSS"
+              },
+              {
+                "type": "text",
+                "text": "측량기를 동시에 설치하여 세션단위로 "
+              },
+              {
+                "type": "text",
+                "text": "실시한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "관측성과의 기선벡터 점검을 위하여 다른 세션에 속하는 관측망과 "
+              },
+              {
+                "type": "text",
+                "text": "1변 이상이 중복되게 관측한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각보조측량은 기지점과의 거리가 5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "km "
+              },
+              {
+                "type": "text",
+                "text": "미만이 되도록 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적삼각측량의 세션 관측시간은 30분 이상으로 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢GNSS에 의한 지적측량규정｣상 GNSS측량기를 사용하여 정지측량방법으로 기초측량을 하는 경우의 기준으로 옳지 않은 것은?\n①기지점과 소구점에 GNSS측량기를 동시에 설치하여 세션단위로 실시한다.\n②관측성과의 기선벡터 점검을 위하여 다른 세션에 속하는 관측망과 1변 이상이 중복되게 관측한다.\n③지적삼각보조측량은 기지점과의 거리가 5 km 미만이 되도록 한다.\n④지적삼각측량의 세션 관측시간은 30분 이상으로 한다.",
+      "answer": 3,
+      "explanation": "GNSS에 의한 지적측량규정 제7조의 관측 기준에서 지적삼각측량의 세션 관측시간은 60분 이상이다. 30분 이상은 지적삼각보조측량의 기준이다.",
+      "choiceNotes": [
+        "두 점에 측량기를 동시에 설치하고 세션단위로 관측하도록 정하고 있다.",
+        "다른 세션과 1변 이상을 겹쳐 관측해야 기선벡터를 점검할 수 있다.",
+        "지적삼각보조측량에서 기지점과의 거리는 5 km 미만이다.",
+        "지적삼각측량은 60분 이상 관측해야 하므로 틀리다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 19,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2023-local-cadastralsurvey-20",
+      "subjectId": "cadastralsurvey",
+      "kind": "official",
+      "unit": "지적재조사 측량성과의 검사",
+      "prompt": "｢지적재조사 측량규정｣상 측량성과 검사방법에서, 측량성과 검사자가 관측데이터 파일(RINEX 포함)과 측량장비의 원시데이터 파일을 비교하여 분석해야 할 사항이 아닌 것은?",
+      "options": [
+        "GNSS 측량장비 케이블 및 배터리 상태의 적정성",
+        "위성수신기 제원과 안테나 높이 입력의 적정성",
+        "PDOP 및 수평ㆍ수직정밀도 허용범위 초과 여부",
+        "위성의 배치 및 동시 수신 위성 수의 적정성"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢"
+            },
+            {
+              "type": "text",
+              "text": "지적재조사 측량규정"
+            },
+            {
+              "type": "text",
+              "text": "｣"
+            },
+            {
+              "type": "text",
+              "text": "상 측량성과 검사방법에서, 측량성과 검사자가 "
+            },
+            {
+              "type": "text",
+              "text": "관측데이터 파일("
+            },
+            {
+              "type": "text",
+              "text": "RINEX "
+            },
+            {
+              "type": "text",
+              "text": "포함)과 측량장비의 원시데이터 파일을 "
+            },
+            {
+              "type": "text",
+              "text": "비교하여 분석해야 할 사항이 아닌 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "GNSS "
+              },
+              {
+                "type": "text",
+                "text": "측량장비 케이블 및 배터리 상태의 적정성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성수신기 제원과 안테나 높이 입력의 적정성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "PDOP "
+              },
+              {
+                "type": "text",
+                "text": "및 수평ㆍ수직정밀도 허용범위 초과 여부"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "위성의 배치 및 동시 수신 위성 수의 적정성"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적재조사 측량규정｣상 측량성과 검사방법에서, 측량성과 검사자가 관측데이터 파일(RINEX 포함)과 측량장비의 원시데이터 파일을 비교하여 분석해야 할 사항이 아닌 것은?\n①GNSS 측량장비 케이블 및 배터리 상태의 적정성\n②위성수신기 제원과 안테나 높이 입력의 적정성\n③PDOP 및 수평ㆍ수직정밀도 허용범위 초과 여부\n④위성의 배치 및 동시 수신 위성 수의 적정성",
+      "answer": 0,
+      "explanation": "지적재조사 측량규정은 관측데이터와 원시데이터를 비교해 위성의 배치와 동시 수신 위성 수, 수신기 제원과 안테나 높이, PDOP와 정밀도의 초과 여부를 분석하게 한다. 케이블과 배터리의 상태는 데이터로 분석할 사항이 아니다.",
+      "choiceNotes": [
+        "케이블과 배터리는 관측 전에 장비를 점검할 때 살피는 것이므로 답이다.",
+        "수신기 제원과 안테나 높이를 맞게 입력했는지는 분석 사항이다.",
+        "PDOP와 수평·수직정밀도가 허용범위를 넘는지는 분석 사항이다.",
+        "위성의 배치와 동시에 수신한 위성 수가 알맞은지는 분석 사항이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2023,
+      "number": 20,
+      "booklet": "B",
+      "examDate": "2023-06-10",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2023",
+      "answerPublished": "2023-06-19",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322",
+      "sourceSha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+      "answerSha256": "eab866c9995d9059e7e4ed5fca8c6e83e4833fb58c2fafe4b2fd3705b03cdba8",
+      "original": {
+        "file": "data/originals/archives/19953fe0fe8f0ec6eb3f2fed42d95968159541d5b6edbc618fac6cec2100d290/a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074.hwp",
+        "sha256": "a8c616b740446451f3900d4e65c6d71f58d6615ccf284379d706b449b401f074",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}
