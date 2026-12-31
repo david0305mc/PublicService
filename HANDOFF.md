@@ -1395,3 +1395,9 @@
 - [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2022-management.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 산림기본법·국유림법·임업진흥법 시행령 조문 대조. 수식 검산. 국유림경영계획 요령은 열지 않음
 - 앱 mobile-7904b0d7a6b8875b70a8, 기존 15,180문항 원장 유지, 총 15,200문항. 9급 누적 10,301개. Python 147개, Node 5개, Flutter 894개(360 폭 포함), 이미지 4,239개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,259개 번호에 무효 문항 포함. 다음은 2022 국가직 안전관리론 가책형 1번.
+
+### 2022년 국가직 안전관리론 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2022-safety.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 1개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 중대재해처벌법·식품안전기본법·시설물안전법·교통안전법 시행령·소방기본법·산업안전보건법 시행령 조문 대조. 5번 정의 문단을 인쇄면대로 복원. 소방시설법·산업안전보건법의 별표와 위험성평가 지침 원문은 따로 열지 않음
+- 앱 mobile-fff7f394c0b3701a3d00, 기존 15,200문항 원장 유지, 총 15,220문항. 9급 누적 10,321개. Python 147개, Node 5개, Flutter 895개(360 폭 포함), 이미지 4,240개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,239개 번호에 무효 문항 포함. 다음은 2022 국가직 재난관리론 가책형 1번.
