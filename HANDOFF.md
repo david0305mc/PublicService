@@ -857,3 +857,10 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-crop.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 3번 S 유전자 첨자와 14번 HWPX 중첩 분수 8개(각 ¼), 18번 비타민 아래첨자 대조. 4번 질소량 50÷0.46≈109kg 검산. [농촌진흥청 감자 저장](https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&currPage=1&dataNo=100000735068&mode=updateCnt&prgId=day_farmprmninfoEntry), [딸기 저온단일](https://rda.go.kr/webzine/2021/12/sub3-3.html), [켄터키대 MH 자료](https://burleytobaccoextension.mgcafe.uky.edu/topping) 참조.
 - 앱 mobile-dede65502472cc48b202, 기존 13,420문항 원장 유지, 총 13,440문항. 9급 누적 8,541개. Python 117개, Node 5개, Flutter 467개(360 폭 포함), 이미지 3,924개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,019개 번호에 무효 문항 포함. 다음은 2024 지방직 전기기기 C책형 1번, 이어 전기이론.
+
+### 2024년 지방직 전기기기 C책형
+
+- [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-machines.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 그림 13·19·20번은 원본 TIFF와 WebP 픽셀 일치 및 토크 곡선·돌극축·브리지 배치를 확인했다. 4번 10%, 10번 150/π N·m 검산. [유도전동기 구동](https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_10.pdf) 참조.
+- 앱 mobile-d6228e20b1e51eb14538, 기존 13,440문항 원장 유지, 총 13,460문항. 9급 누적 8,561개. Python 118개, Node 5개, Flutter 474개(360 폭 포함), 이미지 3,927개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 2,999개 번호에 무효 문항 포함. 다음은 2024 지방직 전기이론 C책형 1번, 이어 전자공학개론.
+- 스테이징한 전체 트리의 깨끗한 체크아웃에서 앱을 생성하고 원장·이력·앱 인덱스 일치를 확인했다.

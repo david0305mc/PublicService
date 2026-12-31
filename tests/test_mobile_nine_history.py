@@ -917,6 +917,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('¼WwGg  ¼Wwgg  ¼wwGg  ¼wwgg', rows[13]['prompt'])
         self.assertIn('B₁₂', rows[17]['prompt'])
 
+    def test_2024_local_machines(self):
+        rows = read('mobile/content/nine-history/local-2024-machines.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [4, 2, 1, 3, 3, 4, 3, 1, 4, 2, 1, 1, 3, 2, 1, 2, 1, 2, 4, 3])
+        self.assertEqual([q['number'] for q in rows if q['media']], [13, 19, 20])
+        self.assertEqual(rows[3]['options'][2], str(int(10000 / 1000 * abs(6 + 8j) / 1000 * 100)))
+        self.assertIn('150', rows[9]['options'][1])
+        self.assertIn('d축', rows[18]['media'][0]['alt'])
+        self.assertIn('S₃', rows[19]['media'][0]['alt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

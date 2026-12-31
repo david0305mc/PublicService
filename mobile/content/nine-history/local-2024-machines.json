@@ -1,0 +1,2826 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-local-machines-01",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 절연유의 보존",
+      "prompt": "변압기 오일의 절연내력 저하와 산화작용에 따른 열화를 방지하기 위해 설치하는 것은?",
+      "options": [
+        "부싱",
+        "바니시",
+        "오일 덕트",
+        "콘서베이터"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "변압기 오일의 절연내력 저하와 산화작용에 따른 열화를 방지하기 위해 설치하는 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부싱"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  바니시"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  오일 덕트"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  콘서베이터"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "변압기 오일의 절연내력 저하와 산화작용에 따른 열화를 방지하기 위해 설치하는 것은?\n①부싱\n②바니시\n③오일 덕트\n④콘서베이터",
+      "answer": 3,
+      "explanation": "콘서베이터는 온도에 따른 절연유의 부피 변화를 받아 주는 보존 탱크다. 본체 기름이 공기와 접촉하는 정도를 줄여 산화와 흡습을 억제한다.",
+      "choiceNotes": [
+        "부싱은 도체가 외함을 관통하는 곳의 절연을 맡는다.",
+        "바니시는 권선 등에 바르는 절연 재료다.",
+        "오일 덕트는 냉각유가 순환하는 통로다.",
+        "유면 변화를 수용하면서 절연유의 열화를 줄인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-02",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "게이트 턴오프 사이리스터",
+      "prompt": "턴온, 턴오프 모두 게이트 전류(i_(G))를 조절하여 제어할 수 있고, 온 상태를 유지하는 동안 문턱 전압을 감소하기 위해 지속적으로 i_(G)를 인가할 필요가 없으며, 음의 i_(G)를 흘리면 턴오프 동작을 하는 특성을 갖는 반도체 소자는?",
+      "options": [
+        "BJT",
+        "GTO",
+        "Thyristor",
+        "TRIAC"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "턴온, 턴오프 모두 게이트 전류("
+            },
+            {
+              "type": "equation",
+              "sourceScript": "i_{G}",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "i"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "G"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "i_(G)"
+            },
+            {
+              "type": "text",
+              "text": ")를 조절하여 제어할 수 있고, "
+            },
+            {
+              "type": "text",
+              "text": "온 상태를 유지하는 동안 문턱 전압을 감소하기 위해 지속적으로 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "i_{G}`",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "i"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "G"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "i_(G)"
+            },
+            {
+              "type": "text",
+              "text": "를 인가할 필요가 없으며, 음의 "
+            },
+            {
+              "type": "equation",
+              "sourceScript": "i_{G}`",
+              "math": [
+                "mrow",
+                [
+                  "msub",
+                  [
+                    "mi",
+                    "i"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "G"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "i_(G)"
+            },
+            {
+              "type": "text",
+              "text": "를 흘리면 턴오프 동작을 하는 특성을 갖는 반도체 소자는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  BJT"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  GTO"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Thyristor"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  TRIAC"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "턴온, 턴오프 모두 게이트 전류(i_(G))를 조절하여 제어할 수 있고, 온 상태를 유지하는 동안 문턱 전압을 감소하기 위해 지속적으로 i_(G)를 인가할 필요가 없으며, 음의 i_(G)를 흘리면 턴오프 동작을 하는 특성을 갖는 반도체 소자는?\n①BJT\n②GTO\n③Thyristor\n④TRIAC",
+      "answer": 1,
+      "explanation": "GTO는 양의 게이트 전류로 켜고 음의 게이트 전류로 끌 수 있다. 켜진 뒤에는 내부 재생작용으로 도통을 유지한다.",
+      "choiceNotes": [
+        "BJT는 도통을 유지하려면 베이스 구동이 필요하다.",
+        "게이트로 턴온과 턴오프를 모두 제어할 수 있다.",
+        "일반 사이리스터는 게이트 신호를 없애도 도통이 지속된다.",
+        "트라이액은 양방향 소자이며 통상 주전류가 유지전류 아래로 내려가야 꺼진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-03",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직권전동기 토크",
+      "prompt": "직권 직류전동기의 토크 특성에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "토크는 속도에 반비례한다.",
+        "토크는 전기자전류의 제곱에 비례한다.",
+        "전동차나 크레인과 같이 기동 토크가 큰 곳에 주로 사용된다.",
+        "토크가 0에 가까워지면 속도가 너무 빨라지므로 무부하 상태로 운전하면 안된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  직권 직류전동기의 토크 특성에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  토크는 속도에 반비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  토크는 전기자전류의 제곱에 비례한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전동차나 크레인과 같이 기동 토크가 큰 곳에 주로 사용된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  토크가 0에 가까워지면 속도가 너무 빨라지므로 무부하 상태로 운전하면 안된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직권 직류전동기의 토크 특성에 대한 설명으로 옳지 않은 것은?\n①토크는 속도에 반비례한다.\n②토크는 전기자전류의 제곱에 비례한다.\n③전동차나 크레인과 같이 기동 토크가 큰 곳에 주로 사용된다.\n④토크가 0에 가까워지면 속도가 너무 빨라지므로 무부하 상태로 운전하면 안된다.",
+      "answer": 0,
+      "explanation": "미포화 구간에서는 계자자속이 전기자전류에 비례한다. 따라서 토크는 전류의 제곱에 비례하고 전압강하를 무시하면 속도의 제곱에 반비례한다.",
+      "choiceNotes": [
+        "속도의 단순 역수로 표현한 것이 틀렸다.",
+        "자속과 전류의 곱에 전류가 두 번 반영된다.",
+        "기동 때 전류가 커지면서 큰 토크를 낸다.",
+        "부하가 작아지면 전류와 자속이 줄어 과속할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-04",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기의 최대 전압변동률",
+      "prompt": "10 [kVA], 1,000/100 [V] 단상 변압기에서 1차측으로 환산한 등가임피던스가 6 ＋ j8 [Ω]일 때, 이 변압기의 최대 전압변동률[%]은?",
+      "options": [
+        "√(10)",
+        "√(20)",
+        "10",
+        "20"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "10 [kVA], 1,000/100 [V] 단상 변압기에서 1차측으로 환산한 "
+            },
+            {
+              "type": "text",
+              "text": "등가임피던스가 6 ＋ j8 [Ω]일 때, 이 변압기의 최대 전압변동률[%]은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {10}",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "10"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "√(10)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "sqrt {20}",
+                "math": [
+                  "mrow",
+                  [
+                    "msqrt",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "20"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "√(20)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  20"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "10 [kVA], 1,000/100 [V] 단상 변압기에서 1차측으로 환산한 등가임피던스가 6 ＋ j8 [Ω]일 때, 이 변압기의 최대 전압변동률[%]은?\n①√(10)\n②√(20)\n③10\n④20",
+      "answer": 2,
+      "explanation": "1차 정격전류는 10,000÷1,000＝10A다. 등가임피던스 크기는 √(6²＋8²)＝10Ω이므로 최대 변동률은 10×10÷1,000×100＝10%다.",
+      "choiceNotes": [
+        "임피던스 크기는 10에 다시 제곱근을 취한 값이 아니다.",
+        "저항과 리액턴스를 제곱해 더한 값은 20이 아니라 100이다.",
+        "최대 전압강하 100V를 정격전압 1,000V와 비교한 결과다.",
+        "20%라면 전압강하가 200V여야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-05",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기속도와 극수",
+      "prompt": "극수를 모르는 3상 동기전동기의 전기자권선에 100 [Hz]의 3상 평형 전류를 인가할 때, 전동기의 동기속도[rpm]가 될 수 없는 것은?",
+      "options": [
+        "2,000",
+        "3,000",
+        "4,000",
+        "6,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "극수를 모르는 3상 동기전동기의 전기자권선에 100 [Hz]의 3상 "
+            },
+            {
+              "type": "text",
+              "text": "평형 전류를 인가할 때, 전동기의 동기속도[rpm]가 될 수 없는 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  3,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  6,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "극수를 모르는 3상 동기전동기의 전기자권선에 100 [Hz]의 3상 평형 전류를 인가할 때, 전동기의 동기속도[rpm]가 될 수 없는 것은?\n①2,000\n②3,000\n③4,000\n④6,000",
+      "answer": 2,
+      "explanation": "동기속도는 120f/P이므로 100Hz에서는 12,000을 극수 P로 나눈다. N극과 S극은 쌍을 이루므로 P는 짝수다.",
+      "choiceNotes": [
+        "6극이면 2,000rpm이 된다.",
+        "4극에서 가능한 속도다.",
+        "4,000rpm을 얻으려면 3극이어야 해서 불가능하다.",
+        "2극일 때 6,000rpm이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-06",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "전기자 반작용의 보상",
+      "prompt": "직류기의 전기자 반작용에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "자속의 총량이 줄어드는 감자효과가 나타난다.",
+        "전기자 반작용을 줄이기 위해 보상권선을 설치한다.",
+        "전기자 반작용의 영향으로 자기적 중성축이 이동한다.",
+        "보극의 코일은 일반적으로 전기자권선에 병렬로 연결하여 전기자 반작용을 개선한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  직류기의 전기자 반작용에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  자속의 총량이 줄어드는 감자효과가 나타난다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자 반작용을 줄이기 위해 보상권선을 설치한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자 반작용의 영향으로 자기적 중성축이 이동한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "보극의 코일은 일반적으로 전기자권선에 병렬로 연결하여 전기자 "
+              },
+              {
+                "type": "text",
+                "text": "반작용을 개선한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직류기의 전기자 반작용에 대한 설명으로 옳지 않은 것은?\n①자속의 총량이 줄어드는 감자효과가 나타난다.\n②전기자 반작용을 줄이기 위해 보상권선을 설치한다.\n③전기자 반작용의 영향으로 자기적 중성축이 이동한다.\n④보극의 코일은 일반적으로 전기자권선에 병렬로 연결하여 전기자 반작용을 개선한다.",
+      "answer": 3,
+      "explanation": "보극의 자속은 부하전류에 따라 달라져야 한다. 보극권선을 전기자와 직렬로 연결해 전기자전류가 그대로 흐르게 한다.",
+      "choiceNotes": [
+        "자극 한쪽의 포화 등으로 전체 자속이 감소할 수 있다.",
+        "보상권선은 전기자 기자력의 영향을 상쇄한다.",
+        "주자속 분포가 비대칭이 되면 자기적 중성축이 옮겨진다.",
+        "병렬로 연결하면 전기자전류와 같은 전류를 확보할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-07",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "변압기 여자전류의 고조파",
+      "prompt": "변압기의 여자전류에 3고조파가 포함되는 주된 이유는?",
+      "options": [
+        "철심이 도전율을 갖기 때문이다.",
+        "철심이 유전율을 갖기 때문이다.",
+        "철심에 자기포화 현상이 있기 때문이다.",
+        "철심에 히스테리시스 현상이 없기 때문이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  변압기의 여자전류에 3고조파가 포함되는 주된 이유는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철심이 도전율을 갖기 때문이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철심이 유전율을 갖기 때문이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철심에 자기포화 현상이 있기 때문이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  철심에 히스테리시스 현상이 없기 때문이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "변압기의 여자전류에 3고조파가 포함되는 주된 이유는?\n①철심이 도전율을 갖기 때문이다.\n②철심이 유전율을 갖기 때문이다.\n③철심에 자기포화 현상이 있기 때문이다.\n④철심에 히스테리시스 현상이 없기 때문이다.",
+      "answer": 2,
+      "explanation": "자속이 정현파여도 철심의 자화곡선은 포화 부근에서 기울기가 작아진다. 자속이 최대에 가까울 때 전류가 뾰족하게 증가해 홀수 고조파가 생긴다.",
+      "choiceNotes": [
+        "도전율은 주로 와전류 손실과 관계된다.",
+        "유전율은 전기장에 대한 분극 특성이다.",
+        "자기포화가 자화전류 파형을 왜곡한다.",
+        "히스테리시스가 없어야 고조파가 생기는 것은 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-08",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류전동기의 구조",
+      "prompt": "직류전동기가 전부하에서 운전되고 있을 때, 회전자와 동일한 속도로 회전하지 않는 것은?",
+      "options": [
+        "브러시",
+        "정류자",
+        "전기자 권선",
+        "전기자 철심"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "직류전동기가 전부하에서 운전되고 있을 때, 회전자와 동일한 속도로 "
+            },
+            {
+              "type": "text",
+              "text": "회전하지 않는 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  브러시"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정류자"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자 권선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전기자 철심"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "직류전동기가 전부하에서 운전되고 있을 때, 회전자와 동일한 속도로 회전하지 않는 것은?\n①브러시\n②정류자\n③전기자 권선\n④전기자 철심",
+      "answer": 0,
+      "explanation": "직류전동기의 브러시는 고정된 상태에서 회전하는 정류자 표면과 접촉해 전류를 전달한다.",
+      "choiceNotes": [
+        "외부 회로 쪽에 고정되어 축을 따라 돌지 않는다.",
+        "정류자는 축에 결합되어 회전한다.",
+        "전기자 권선은 회전하는 철심 슬롯에 놓인다.",
+        "전기자 철심은 회전자 본체에 해당한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-09",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "삼상 변압기의 결선",
+      "prompt": "다음과 같은 특징을 갖는 3상 변압기의 결선 방식은?\n○  절연이 우수하고 순환전류가 흐르지 않는다.\n○  중성점을 접지시키면 3고조파 성분에 의해 통신 장애를 일으킬 수 있다.",
+      "options": [
+        "Δ－Δ 결선",
+        "Δ－Y 결선",
+        "Y－Δ 결선",
+        "Y－Y 결선"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  다음과 같은 특징을 갖는 3상 변압기의 결선 방식은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "○  절연이 우수하고 순환전류가 흐르지 않는다.\n○  중성점을 접지시키면 3고조파 성분에 의해 통신 장애를 일으킬 수 있다."
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "TRIANGLE",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Δ"
+                  ]
+                ],
+                "label": "Δ"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "TRIANGLE",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Δ"
+                  ]
+                ],
+                "label": "Δ"
+              },
+              {
+                "type": "text",
+                "text": " 결선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "TRIANGLE",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Δ"
+                  ]
+                ],
+                "label": "Δ"
+              },
+              {
+                "type": "text",
+                "text": "－Y 결선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Y－"
+              },
+              {
+                "type": "equation",
+                "sourceScript": "TRIANGLE",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "Δ"
+                  ]
+                ],
+                "label": "Δ"
+              },
+              {
+                "type": "text",
+                "text": " 결선"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  Y－Y 결선"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음과 같은 특징을 갖는 3상 변압기의 결선 방식은?\n○  절연이 우수하고 순환전류가 흐르지 않는다.\n○  중성점을 접지시키면 3고조파 성분에 의해 통신 장애를 일으킬 수 있다.\n①Δ－Δ 결선\n②Δ－Y 결선\n③Y－Δ 결선\n④Y－Y 결선",
+      "answer": 3,
+      "explanation": "양쪽이 Y결선이면 각 상 권선에 걸리는 전압은 선간전압의 1/√3이다. 델타 폐회로가 없고 중성점 접지 시 제3고조파 전류가 문제가 될 수 있다.",
+      "choiceNotes": [
+        "양쪽 모두 순환전류가 흐를 폐회로가 있다.",
+        "1차 델타 안에서 제3고조파 전류가 순환할 수 있다.",
+        "2차에 델타 폐회로가 남는다.",
+        "양측 모두 별 모양이므로 제시한 특징에 맞는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-10",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "직류전동기의 발생토크",
+      "prompt": "전기자전류가 50 [A], 전기자저항이 0.2 [Ω]인 분권 직류전동기가 130 [V], 1,200 [rpm]에서 운전되고 있을 때, 토크[Nㆍm]는?",
+      "options": [
+        "(100)/(π)",
+        "(150)/(π)",
+        "(200)/(π)",
+        "(300)/(π)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  전기자전류가 50 [A], 전기자저항이 0.2 [Ω]인 분권 직류전동기가 130 [V], 1,200 [rpm]에서 운전되고 있을 때, 토크[Nㆍm]는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{100} over {pi }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "100"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(100)/(π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{150} over {pi }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "150"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(150)/(π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{200} over {pi }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "200"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(200)/(π)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{300} over {pi }",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "300"
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mi",
+                        "π"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(300)/(π)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전기자전류가 50 [A], 전기자저항이 0.2 [Ω]인 분권 직류전동기가 130 [V], 1,200 [rpm]에서 운전되고 있을 때, 토크[Nㆍm]는?\n①(100)/(π)\n②(150)/(π)\n③(200)/(π)\n④(300)/(π)",
+      "answer": 1,
+      "explanation": "역기전력은 130−50×0.2＝120V다. 변환전력 120×50＝6,000W를 각속도 2π×1,200÷60＝40π로 나누면 150/π N·m다.",
+      "choiceNotes": [
+        "이 토크에 각속도를 곱하면 4,000W에 그친다.",
+        "변환전력 6,000W와 일치한다.",
+        "8,000W를 가정해 입력전력보다 커진다.",
+        "각속도에서 계수 2를 빠뜨리면 두 배로 커진다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-11",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "고정자 슬롯 수",
+      "prompt": "3상 4극 유도전동기의 고정자가 가질 수 없는 슬롯 수는?",
+      "options": [
+        "4",
+        "12",
+        "24",
+        "36"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  3상 4극 유도전동기의 고정자가 가질 수 없는 슬롯 수는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  12"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  24"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  36"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "3상 4극 유도전동기의 고정자가 가질 수 없는 슬롯 수는?\n①4\n②12\n③24\n④36",
+      "answer": 0,
+      "explanation": "대칭 삼상 권선에서 각 상에 같은 수의 슬롯을 배정할 수 있어야 한다. 보기의 12, 24, 36은 극당 상당 슬롯 수가 각각 1, 2, 3이다.",
+      "choiceNotes": [
+        "4개는 세 상에 균등하게 나눌 수 없다.",
+        "4극×3상×1슬롯으로 구성된다.",
+        "극당 한 상에 두 슬롯씩 배정한다.",
+        "극당 한 상에 세 슬롯씩 배정한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-12",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기발전기의 파형 개선",
+      "prompt": "동기발전기에서 기전력의 파형을 개선하기 위한 방법으로 옳지 않은 것은?",
+      "options": [
+        "회전자를 회전 계자형으로 한다.",
+        "전기자 철심을 스큐(skew)슬롯으로 만든다.",
+        "권선의 권선 피치를 자극 피치보다 짧게 한다.",
+        "매극 매상의 코일을 2개 이상 슬롯에 분산하여 감는다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "동기발전기에서 기전력의 파형을 개선하기 위한 방법으로 옳지 않은 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "회전자를 회전 계자형으로 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전기자 철심을 스큐(skew)슬롯으로 만든다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "권선의 권선 피치를 자극 피치보다 짧게 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "매극 매상의 코일을 2개 이상 슬롯에 분산하여 감는다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "동기발전기에서 기전력의 파형을 개선하기 위한 방법으로 옳지 않은 것은?\n①회전자를 회전 계자형으로 한다.\n②전기자 철심을 스큐(skew)슬롯으로 만든다.\n③권선의 권선 피치를 자극 피치보다 짧게 한다.\n④매극 매상의 코일을 2개 이상 슬롯에 분산하여 감는다.",
+      "answer": 0,
+      "explanation": "스큐·단절권·분포권은 각각 유기전압 성분의 위상차를 이용해 특정 고조파가 상쇄되도록 한다.",
+      "choiceNotes": [
+        "계자를 회전시키는 구조만으로는 고조파를 선택적으로 줄이지 못한다.",
+        "슬롯을 비틀면 슬롯에 따른 파형의 요철이 줄어든다.",
+        "권선 피치를 짧게 잡아 특정 고조파의 기전력을 줄인다.",
+        "여러 슬롯에 나눠 감으면 고조파 전압의 벡터합이 줄어든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-13",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "유도전동기의 가변속 운전",
+      "prompt": "그림의 (가)와 (나) 영역에 적합한 3상 유도전동기의 속도제어 방법은?\n정격속도 왼쪽 (가)에서 최대토크가 일정하고 오른쪽 (나)에서는 감소하는 속도별 토크 곡선\n(가)    (나)",
+      "options": [
+        "주파수 제어법  전압 제어법",
+        "전압 제어법  주파수 제어법",
+        "전압/주파수 일정 제어법  주파수 제어법",
+        "주파수 제어법  전압/주파수 일정 제어법"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림의 (가)와 (나) 영역에 적합한 3상 유도전동기의 속도제어 방법은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/machines/83718d28750ee6ee062c5fb33bb85246ca55ea3377293f150d8855ddac98c903.webp",
+              "alt": "정격속도 왼쪽 (가)에서 최대토크가 일정하고 오른쪽 (나)에서는 감소하는 속도별 토크 곡선"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " (가) ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " (나) ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  주파수 제어법  전압 제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전압 제어법  주파수 제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  전압/주파수 일정 제어법  주파수 제어법"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  주파수 제어법  전압/주파수 일정 제어법"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/machines/83718d28750ee6ee062c5fb33bb85246ca55ea3377293f150d8855ddac98c903.webp",
+          "alt": "정격속도 왼쪽 (가)에서 최대토크가 일정하고 오른쪽 (나)에서는 감소하는 속도별 토크 곡선",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 (가)와 (나) 영역에 적합한 3상 유도전동기의 속도제어 방법은?\n정격속도 왼쪽 (가)에서 최대토크가 일정하고 오른쪽 (나)에서는 감소하는 속도별 토크 곡선\n(가)    (나)\n①주파수 제어법  전압 제어법\n②전압 제어법  주파수 제어법\n③전압/주파수 일정 제어법  주파수 제어법\n④주파수 제어법  전압/주파수 일정 제어법",
+      "answer": 2,
+      "explanation": "정격속도까지 V/f를 유지하면 자속과 최대토크를 거의 일정하게 할 수 있다. 이후에는 전압 한도 때문에 주파수만 더 높여 자속과 최대토크가 감소한다.",
+      "choiceNotes": [
+        "저속에서 주파수만 바꾸면 자속을 일정하게 유지하기 어렵다.",
+        "전압만 바꿔서는 동기속도를 이동시킬 수 없다.",
+        "왼쪽의 일정한 토크 정점과 오른쪽의 감소하는 정점에 맞는다.",
+        "정격속도 이후까지 V/f를 유지하려면 정격전압을 넘어야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-14",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "히스테리시스 전동기",
+      "prompt": "히스테리시스 전동기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "동기전동기의 일종이다.",
+        "회전자에 유도전류가 발생하지 않는다.",
+        "별다른 장치 없이 스스로 기동이 가능하다.",
+        "회전자에 도체 홈이 없어 소음과 진동 면에서 유리하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  히스테리시스 전동기에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  동기전동기의 일종이다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  회전자에 유도전류가 발생하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  별다른 장치 없이 스스로 기동이 가능하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  회전자에 도체 홈이 없어 소음과 진동 면에서 유리하다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "히스테리시스 전동기에 대한 설명으로 옳지 않은 것은?\n①동기전동기의 일종이다.\n②회전자에 유도전류가 발생하지 않는다.\n③별다른 장치 없이 스스로 기동이 가능하다.\n④회전자에 도체 홈이 없어 소음과 진동 면에서 유리하다.",
+      "answer": 1,
+      "explanation": "기동 시 회전자와 회전자계에 속도 차가 있어 회전자에 와전류가 유도될 수 있다. 동기 운전에서는 이 속도 차가 사라진다.",
+      "choiceNotes": [
+        "정상 운전에서는 회전자계와 같은 속도로 돈다.",
+        "기동 구간까지 포함해 유도전류가 전혀 없다고 단정했다.",
+        "히스테리시스 토크 등으로 스스로 기동할 수 있다.",
+        "매끈한 회전자 구조가 슬롯에 의한 진동을 줄인다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-15",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "삼상 유도전압조정기",
+      "prompt": "3상 유도전압조정기에 대한 설명으로 옳은 것은?",
+      "options": [
+        "단락권선이 필요 없다.",
+        "2차 권선은 회전자에 감는다.",
+        "1차 권선에 교번자계가 발생한다.",
+        "입력전압과 출력전압의 위상이 동일하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  3상 유도전압조정기에 대한 설명으로 옳은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  단락권선이 필요 없다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2차 권선은 회전자에 감는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1차 권선에 교번자계가 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  입력전압과 출력전압의 위상이 동일하다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "3상 유도전압조정기에 대한 설명으로 옳은 것은?\n①단락권선이 필요 없다.\n②2차 권선은 회전자에 감는다.\n③1차 권선에 교번자계가 발생한다.\n④입력전압과 출력전압의 위상이 동일하다.",
+      "answer": 0,
+      "explanation": "삼상 전원으로 회전자계를 만드는 조정기에서는 단상 방식의 직교축 자속 보상용 단락권선이 필요하지 않다.",
+      "choiceNotes": [
+        "삼상 회전자계의 특성으로 별도 단락권선을 생략한다.",
+        "통상 회전자에는 1차, 고정자에는 2차 권선을 둔다.",
+        "삼상 전류가 만드는 합성자계는 회전한다.",
+        "입력과 유도전압의 벡터합을 취하므로 출력 위상도 변할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-16",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "BLDC의 전자 정류",
+      "prompt": "브러시리스 직류전동기(BLDC)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "회전자의 위치를 구간별로 검출하여 인가전류를 결정한다.",
+        "1상 여자 방식이 2상 여자 방식보다 발생하는 토크가 크다.",
+        "구형파 형태의 전기자전류가 인가되면 토크리플이 발생한다.",
+        "직류전동기의 정류자와 브러시의 기능을 반도체 스위치로 구현한 것이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  브러시리스 직류전동기(BLDC)에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  회전자의 위치를 구간별로 검출하여 인가전류를 결정한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  1상 여자 방식이 2상 여자 방식보다 발생하는 토크가 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  구형파 형태의 전기자전류가 인가되면 토크리플이 발생한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "직류전동기의 정류자와 브러시의 기능을 반도체 스위치로 구현한 "
+              },
+              {
+                "type": "text",
+                "text": "것이다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "브러시리스 직류전동기(BLDC)에 대한 설명으로 옳지 않은 것은?\n①회전자의 위치를 구간별로 검출하여 인가전류를 결정한다.\n②1상 여자 방식이 2상 여자 방식보다 발생하는 토크가 크다.\n③구형파 형태의 전기자전류가 인가되면 토크리플이 발생한다.\n④직류전동기의 정류자와 브러시의 기능을 반도체 스위치로 구현한 것이다.",
+      "answer": 1,
+      "explanation": "BLDC는 회전자 위치에 따라 반도체 스위치로 전류를 전환한다. 같은 상전류 조건에서 두 상의 토크가 더해지는 방식이 한 상 여자보다 큰 토크를 낸다.",
+      "choiceNotes": [
+        "회전자 위치에 따라 통전할 상을 결정한다.",
+        "두 상이 만드는 토크 기여를 반대로 비교했다.",
+        "상전류가 바뀌는 구간 등에 토크 맥동이 생길 수 있다.",
+        "전자식 전류 전환이 기계식 정류를 대신한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-17",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기전동기의 부하 변화",
+      "prompt": "정상상태에서 운전 중인 동기전동기의 부하가 변화할 때, 이에 대한 설명으로 옳지 않은 것은? (단, 계자전류는 일정하고, 탈조는 발생하지 않는다)",
+      "options": [
+        "부하가 증가해도 역률이 변하지 않는다.",
+        "부하가 증가하면 전기자전류는 증가한다.",
+        "부하가 변하여도 역기전력의 크기는 동일하다.",
+        "부하 변화에 관계없이 일정한 속도로 운전된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  정상상태에서 운전 중인 동기전동기의 부하가 변화할 때, 이에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은? (단, 계자전류는 일정하고, 탈조는 "
+            },
+            {
+              "type": "text",
+              "text": "발생하지 않는다)"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부하가 증가해도 역률이 변하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부하가 증가하면 전기자전류는 증가한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부하가 변하여도 역기전력의 크기는 동일하다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부하 변화에 관계없이 일정한 속도로 운전된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정상상태에서 운전 중인 동기전동기의 부하가 변화할 때, 이에 대한 설명으로 옳지 않은 것은? (단, 계자전류는 일정하고, 탈조는 발생하지 않는다)\n①부하가 증가해도 역률이 변하지 않는다.\n②부하가 증가하면 전기자전류는 증가한다.\n③부하가 변하여도 역기전력의 크기는 동일하다.\n④부하 변화에 관계없이 일정한 속도로 운전된다.",
+      "answer": 0,
+      "explanation": "계자전류와 동기속도가 일정하면 역기전력의 크기는 유지된다. 부하가 변하면 부하각이 달라져 전기자전류의 위상과 역률도 변한다.",
+      "choiceNotes": [
+        "전류와 전압의 위상차가 고정된다고 볼 수 없다.",
+        "부하에 더 많은 유효전력을 공급하려면 전류의 유효분이 증가한다.",
+        "자속과 속도가 일정하므로 역기전력 크기가 유지된다.",
+        "탈조하지 않는 정상상태에서는 동기속도를 유지한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-18",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "슬립과 기계적 출력",
+      "prompt": "3상 유도전동기의 동작 특성에서 슬립이 0과 1일 때, 값이 모두 ‘0’인 것은?",
+      "options": [
+        "역률",
+        "출력",
+        "입력 전력",
+        "2차 동손"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "3상 유도전동기의 동작 특성에서 슬립이 0과 1일 때, 값이 모두 ‘0’인 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  역률"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  출력"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  입력 전력"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  2차 동손"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "3상 유도전동기의 동작 특성에서 슬립이 0과 1일 때, 값이 모두 ‘0’인 것은?\n①역률\n②출력\n③입력 전력\n④2차 동손",
+      "answer": 1,
+      "explanation": "기계적 변환전력은 공극전력에 1−s를 곱한 값이다. s＝1이면 회전속도가 0이고 s＝0이면 유도전류와 토크가 0이다.",
+      "choiceNotes": [
+        "정지 시에도 저항분이 있어 역률이 반드시 0은 아니다.",
+        "정지와 동기속도에서 모두 기계적 출력이 0이다.",
+        "정지 상태에서도 전류가 흘러 손실전력을 소비한다.",
+        "정지 시에는 공극전력이 모두 2차 동손이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-19",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "동기 릴럭턴스 전동기",
+      "prompt": "그림의 전동기에 대한 설명으로 옳지 않은 것은?\n돌극 회전자의 d축과 q축, 회전자계 방향과 d축 사이의 각 δ",
+      "options": [
+        "정현파 전류에 의해 구동한다.",
+        "d축 인덕턴스가 q축 인덕턴스보다 크다.",
+        "최대토크를 높이려면 돌극비가 커야 한다.",
+        "무부하에서 d축이 회전자계와 이루는 각도가 최대가 된다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  그림의 전동기에 대한 설명으로 옳지 않은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/machines/f6a4e5dbeff9d1912fab205f862061703ac5324bbcac38b900860a846f3e0aca.webp",
+              "alt": "돌극 회전자의 d축과 q축, 회전자계 방향과 d축 사이의 각 δ"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정현파 전류에 의해 구동한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "d`",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "d"
+                  ]
+                ],
+                "label": "d"
+              },
+              {
+                "type": "text",
+                "text": "축 인덕턴스가 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "q`",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "q"
+                  ]
+                ],
+                "label": "q"
+              },
+              {
+                "type": "text",
+                "text": "축 인덕턴스보다 크다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  최대토크를 높이려면 돌극비가 커야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  무부하에서 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "d`",
+                "math": [
+                  "mrow",
+                  [
+                    "mi",
+                    "d"
+                  ]
+                ],
+                "label": "d"
+              },
+              {
+                "type": "text",
+                "text": "축이 회전자계와 이루는 각도가 최대가 된다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/machines/f6a4e5dbeff9d1912fab205f862061703ac5324bbcac38b900860a846f3e0aca.webp",
+          "alt": "돌극 회전자의 d축과 q축, 회전자계 방향과 d축 사이의 각 δ",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림의 전동기에 대한 설명으로 옳지 않은 것은?\n돌극 회전자의 d축과 q축, 회전자계 방향과 d축 사이의 각 δ\n①정현파 전류에 의해 구동한다.\n②d축 인덕턴스가 q축 인덕턴스보다 크다.\n③최대토크를 높이려면 돌극비가 커야 한다.\n④무부하에서 d축이 회전자계와 이루는 각도가 최대가 된다.",
+      "answer": 3,
+      "explanation": "회전자는 자기저항이 작은 d축을 회전자계에 맞추려 한다. 이상적인 무부하에서는 두 방향이 일치하고 부하가 걸리면 각도 차가 생긴다.",
+      "choiceNotes": [
+        "정현파 삼상 전류로 회전자계를 형성한다.",
+        "d축은 자기저항이 작아 인덕턴스가 더 크다.",
+        "두 축 인덕턴스 차이를 키우면 릴럭턴스 토크를 높일 수 있다.",
+        "무부하에서 각도는 0에 가까워 최대라는 설명이 틀렸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-machines-20",
+      "subjectId": "machines",
+      "kind": "official",
+      "unit": "풀브리지 인버터의 단락",
+      "prompt": "그림과 같은 단상 풀브리지 인버터에서 발생하지 않아야 하는 스위칭상태는?\n왼쪽 위 S₁과 아래 S₄, 오른쪽 위 S₃과 아래 S₂의 두 중간점 사이에 부하가 연결된 풀브리지",
+      "options": [
+        "S_(1)과 S_(2) 동시 턴온",
+        "S_(1)과 S_(3) 동시 턴온",
+        "S_(2)과 S_(3) 동시 턴온",
+        "S_(3)과 S_(4) 동시 턴온"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "그림과 같은 단상 풀브리지 인버터에서 발생하지 않아야 하는 "
+            },
+            {
+              "type": "text",
+              "text": "스위칭상태는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "image",
+              "path": "images/local/2024/machines/301ba14cb259f2711c43660416ab89c2b99332ae5c91e8c142447268d21efd08.webp",
+              "alt": "왼쪽 위 S₁과 아래 S₄, 오른쪽 위 S₃과 아래 S₂의 두 중간점 사이에 부하가 연결된 풀브리지"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rmS _{1`}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(1)"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm S _{2}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(2)"
+              },
+              {
+                "type": "text",
+                "text": " 동시 턴온"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rmS _{1`}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(1)"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm S _{3}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(3)"
+              },
+              {
+                "type": "text",
+                "text": " 동시 턴온"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm S _{2}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "2"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(2)"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm S _{3}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(3)"
+              },
+              {
+                "type": "text",
+                "text": " 동시 턴온"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm S _{3}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "3"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(3)"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "rm S _{4}",
+                "math": [
+                  "mrow",
+                  [
+                    "msub",
+                    [
+                      "mi",
+                      "S"
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "4"
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "S_(4)"
+              },
+              {
+                "type": "text",
+                "text": " 동시 턴온"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2024/machines/301ba14cb259f2711c43660416ab89c2b99332ae5c91e8c142447268d21efd08.webp",
+          "alt": "왼쪽 위 S₁과 아래 S₄, 오른쪽 위 S₃과 아래 S₂의 두 중간점 사이에 부하가 연결된 풀브리지",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "그림과 같은 단상 풀브리지 인버터에서 발생하지 않아야 하는 스위칭상태는?\n왼쪽 위 S₁과 아래 S₄, 오른쪽 위 S₃과 아래 S₂의 두 중간점 사이에 부하가 연결된 풀브리지\n①S_(1)과 S_(2) 동시 턴온\n②S_(1)과 S_(3) 동시 턴온\n③S_(2)과 S_(3) 동시 턴온\n④S_(3)과 S_(4) 동시 턴온",
+      "answer": 2,
+      "explanation": "같은 다리의 위아래 스위치가 동시에 도통하면 직류 전원의 두 단자가 부하를 거치지 않고 연결된다. 그림 오른쪽의 S₃과 S₂가 그 조합이다.",
+      "choiceNotes": [
+        "서로 대각선에 있어 부하에 양의 전압이 걸린다.",
+        "위쪽 두 스위치로 부하 양단이 같은 전위가 된다.",
+        "오른쪽 다리에서 전원 단락이 발생한다.",
+        "반대편 대각선 조합으로 부하에 음의 전압이 걸린다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892.hwpx",
+        "sha256": "bbcc227c53364a46891585be230d140c0b9990fec60397b70777991aaa6cf892",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}
