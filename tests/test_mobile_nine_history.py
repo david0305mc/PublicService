@@ -969,6 +969,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('하층', rows[8]['media'][0]['alt'])
         self.assertIn('1.5세대', rows[17]['options'][2])
 
+    def test_2024_local_localtax(self):
+        rows = read('mobile/content/nine-history/local-2024-localtax.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 2, 4, 1, 2, 4, 2, 3, 3, 1, 2, 3, 4, 2, 4, 3, 4, 3, 4, 4])
+        self.assertIn('3개월 이하', rows[1]['options'][1])
+        self.assertIn('5백만원', rows[2]['prompt'])
+        self.assertIn('지방소비세', rows[10]['prompt'])
+        self.assertIn('3개월 이내', rows[12]['options'][3])
+        self.assertIn('100분의 80', rows[15]['options'][2])
+        self.assertIn('합유물', rows[16]['options'][3])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
