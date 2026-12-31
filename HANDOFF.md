@@ -851,3 +851,9 @@
 - [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-disaster.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 시험일 재난안전법 제14·22·34조의9·71조의2와 시행령 제12조의3·26조 및 [별표 1의3](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=149211835&gubun=), 자연재해대책법 제3·16조의4·16조의6 및 시행령 제5·18조, 지진·화산재해대책법 제3·8·18·20조, 기업재해경감법 제2조, 긴급구조대응활동 규칙 제22조와 [별표 7](https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=132347825&gubun=) 대조.
 - 앱 mobile-424e2eb235a785c89920, 기존 13,400문항 원장 유지, 총 13,420문항. 9급 누적 8,521개. Python 116개, Node 5개, Flutter 461개(360 폭 포함), 이미지 3,924개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,039개 번호에 무효 문항 포함. 다음은 2024 지방직 재배학개론 C책형 1번, 이어 전기기기.
+
+### 2024년 지방직 재배학개론 C책형
+
+- [2024-06-22 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526)와 [2024-07-01 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2024-crop.json) 대조. 공식 ZIP·HWPX와 정답 해시, 독립 추출 결과 확인. 20문항과 선지 해설 80개 수록. 공공데이터포털 15060917 이용허락범위 제한 없음. 3번 S 유전자 첨자와 14번 HWPX 중첩 분수 8개(각 ¼), 18번 비타민 아래첨자 대조. 4번 질소량 50÷0.46≈109kg 검산. [농촌진흥청 감자 저장](https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&currPage=1&dataNo=100000735068&mode=updateCnt&prgId=day_farmprmninfoEntry), [딸기 저온단일](https://rda.go.kr/webzine/2021/12/sub3-3.html), [켄터키대 MH 자료](https://burleytobaccoextension.mgcafe.uky.edu/topping) 참조.
+- 앱 mobile-dede65502472cc48b202, 기존 13,420문항 원장 유지, 총 13,440문항. 9급 누적 8,541개. Python 117개, Node 5개, Flutter 467개(360 폭 포함), 이미지 3,924개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 3,019개 번호에 무효 문항 포함. 다음은 2024 지방직 전기기기 C책형 1번, 이어 전기이론.

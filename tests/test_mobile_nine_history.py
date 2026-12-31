@@ -908,6 +908,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('사업연속성확보계획', rows[17]['prompt'])
         self.assertEqual(rows[19]['options'][2].split(), ['5년', '1년', '5년'])
 
+    def test_2024_local_crop(self):
+        rows = read('mobile/content/nine-history/local-2024-crop.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 1, 4, 4, 2, 3, 3, 4, 2, 1, 1, 3, 2, 1, 4, 2, 4, 3, 4, 1])
+        self.assertIn('S₁S₂, S₁S₃', rows[2]['prompt'])
+        self.assertEqual(int(rows[3]['options'][3]), round(50 / .46))
+        self.assertEqual(rows[13]['prompt'].count('¼'), 8)
+        self.assertIn('¼WwGg  ¼Wwgg  ¼wwGg  ¼wwgg', rows[13]['prompt'])
+        self.assertIn('B₁₂', rows[17]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

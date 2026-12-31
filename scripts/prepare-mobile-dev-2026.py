@@ -641,6 +641,24 @@ def table(xml, accounting=False, algorithms=False):
         assert list(map(len, rows)) == [2, 2, 3]
         return dict(type='table', caption='저자기호표',
                     rows=[['자음기호', *['모음기호 · ' + v for v in rows[1]]], rows[2]])
+    if rows[0] == ['(가)', '열성친(P)', '×', '이형접합체(F1)']:
+        # The eight probabilities are nested two-row tables, not the number 14.
+        fractions = [[cell(tr.find('./{*}tc')) for tr in tbl.findall('./{*}tr')]
+                     for tbl in root.iterfind('.//{*}tbl')]
+        assert fractions == [['1', '4']] * 8 and len(rows) == 7
+        pairs = [['WG', 'Wg', 'wG', 'wg'], ['WwGg', 'Wwgg', 'wwGg', 'wwgg']]
+        for i, names in zip((2, 4), pairs):
+            assert rows[i][-1].split() == ['14' + name for name in names]
+            rows[i][-1] = '  '.join('¼' + name for name in names)
+        rows[0][3] = '이형접합체(F₁)'
+        lines = [rows[0][0] + '  ' + rows[0][1] + ' ' + rows[1][0] + ' × ' + rows[0][3] + ' ' + rows[1][1],
+                 '배우자  ' + rows[2][1] + rows[3][0] + ' × ' + rows[2][-1] + rows[3][1]]
+        return dict(type='text', text='\n'.join(lines + ['  '.join(row) for row in rows[4:]]))
+    if '근류균에는' in xml and 'B12' in rows[0][0]:
+        return dict(type='text', text=rows[0][0].replace('B12', 'B₁₂'))
+    if '포자체형 자가불화합성' in xml:
+        assert 'S1S2, S1S3' in rows[0][0]
+        return dict(type='text', text=rows[0][0].replace('S1S2, S1S3', 'S₁S₂, S₁S₃'))
     header = [v.strip() for v in rows[0]]
     if header in (['', '본표제', '전사'], ['저자', '저작']) or header[:1] == ['245']:
         caption = {'': '본표제 전사', '저자': '저자와 저작', '245': '서지 레코드'}[rows[0][0]]
