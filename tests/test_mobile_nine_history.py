@@ -1321,6 +1321,16 @@ class ReviewedNineHistory(unittest.TestCase):
             with self.assertRaises(ValueError):
                 builder['build'](edited)
 
+    def test_2022_regional_english(self):
+        r = read('mobile/content/reviews/nine-regional9-2022-english.json')
+        rows = read('mobile/content/nine-history/regional9-2022-english.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [3, 2, 1, 3, 4, 2, 4, 2, 4, 1, 1, 1, 4, 3, 3, 2, 1, 1, 3, 3])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [1, 2, 3, 4, 5, 6, 7, 19, 20])
+        self.assertTrue(all(row['booklet'] == '나' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertEqual(rows[14]['options'], list('①②③④'))
+        self.assertIn('A: ____ B: Thank you!', rows[4]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),
