@@ -3547,3 +3547,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 조경학](mobile/content/reviews/nine-local-2022-landscape.json) 2022년 A책형 19문항과 선지 해설 76개를 추가했다. 5개년 8,920개 번호 중 8,399개 수록.
 
 [지방직 임업경영](mobile/content/reviews/nine-local-2022-management.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,419개 수록.
+
+[지방직 환경공학개론](mobile/content/reviews/nine-local-2022-engineering.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,439개 수록.
