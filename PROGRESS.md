@@ -3713,3 +3713,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 기계일반](mobile/content/reviews/nine-local-2021-machine.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,779개 수록.
 
 [지방직 전기기기](mobile/content/reviews/nine-local-2021-machines.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,799개 수록.
+
+[지방직 임업경영](mobile/content/reviews/nine-local-2021-management.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,819개 수록.
