@@ -3559,3 +3559,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 기계일반](mobile/content/reviews/nine-local-2022-machine.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,519개 수록.
 
 [지방직 지적전산학개론](mobile/content/reviews/nine-local-2022-cadastralcomputing.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,539개 수록.
+
+[지방직 지적측량](mobile/content/reviews/nine-local-2022-cadastralsurvey.json) 2022년 A책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,559개 수록.
