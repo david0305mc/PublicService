@@ -1,0 +1,4847 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2021-local-chemicalengineering-01",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "유효 숫자",
+      "prompt": "0.01440의 유효 숫자 개수는?",
+      "options": [
+        "3개",
+        "4개",
+        "5개",
+        "6개"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "0.01440의 유효 숫자 개수는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "3개"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4개"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "5개"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6개"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "0.01440의 유효 숫자 개수는?\n①3개\n②4개\n③5개\n④6개",
+      "answer": 1,
+      "explanation": "앞에 있는 0은 자릿수만 나타내므로 세지 않는다. 1, 4, 4와 소수점 아래 마지막 0을 세어 4개다.",
+      "choiceNotes": [
+        "마지막 0을 유효 숫자에서 뺀 개수다.",
+        "1, 4, 4, 0의 네 숫자를 센 개수다.",
+        "1 바로 앞의 0까지 센 개수다.",
+        "앞에 있는 0을 모두 센 개수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 1,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-02",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "멱법칙 유체",
+      "prompt": "다음 멱법칙(power－law)은 유체의 전단 변형률과 전단응력에 대한 관계를 기술한다. 이에 대한 설명으로 옳지 않은 것은? (단, τ는 전단응력, v는 유체의 속도, dv/dy는 전단 변형률이다)\nτ=m|(dv)/(dy)|^(n-1)(dv)/(dy)",
+      "options": [
+        "유사가소성(pseudoplastic) 유체에 대한 n값은 1보다 크다.",
+        "팽창성(dilatant) 유체의 점도는 전단 변형률이 증가함에 따라 증가한다.",
+        "뉴튼 유체의 경우 n값은 1이다.",
+        "m과 n의 값은 유체의 특성에 따라 달라진다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 멱법칙("
+            },
+            {
+              "type": "text",
+              "text": "power"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "law)"
+            },
+            {
+              "type": "text",
+              "text": "은 유체의 전단 변형률과 전단응력에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 관계를 기술한다. 이에 대한 설명으로 옳지 않은 것은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "text",
+              "text": "τ",
+              "sourceScript": "tau "
+            },
+            {
+              "type": "text",
+              "text": "는 전단응력,"
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "sourceScript": ""
+            },
+            {
+              "type": "text",
+              "text": "v",
+              "sourceScript": "v"
+            },
+            {
+              "type": "text",
+              "text": "는 유체의 속도, "
+            },
+            {
+              "type": "text",
+              "text": "dv/dy",
+              "sourceScript": "dv/dy"
+            },
+            {
+              "type": "text",
+              "text": "는 전단 변형률이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "equation",
+              "sourceScript": "tau =m LEFT | {dv} over {dy} RIGHT | ^{n-1} {dv} over {dy}",
+              "math": [
+                "mrow",
+                [
+                  "mi",
+                  "τ"
+                ],
+                [
+                  "mo",
+                  "="
+                ],
+                [
+                  "mi",
+                  "m"
+                ],
+                [
+                  "mo",
+                  "|"
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "dv"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "dy"
+                    ]
+                  ]
+                ],
+                [
+                  "msup",
+                  [
+                    "mo",
+                    "|"
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "n"
+                    ],
+                    [
+                      "mo",
+                      "-"
+                    ],
+                    [
+                      "mn",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  "mfrac",
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "dv"
+                    ]
+                  ],
+                  [
+                    "mrow",
+                    [
+                      "mi",
+                      "dy"
+                    ]
+                  ]
+                ]
+              ],
+              "label": "τ=m|(dv)/(dy)|^(n-1)(dv)/(dy)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "유사가소성("
+              },
+              {
+                "type": "text",
+                "text": "pseudoplastic) "
+              },
+              {
+                "type": "text",
+                "text": "유체에 대한 "
+              },
+              {
+                "type": "text",
+                "text": "n",
+                "sourceScript": "n"
+              },
+              {
+                "type": "text",
+                "text": "값은 1보다 크다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "팽창성("
+              },
+              {
+                "type": "text",
+                "text": "dilatant) "
+              },
+              {
+                "type": "text",
+                "text": "유체의 점도는 전단 변형률이 증가함에 "
+              },
+              {
+                "type": "text",
+                "text": "따라 증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "뉴튼 유체의 경우 "
+              },
+              {
+                "type": "text",
+                "text": "n",
+                "sourceScript": "n"
+              },
+              {
+                "type": "text",
+                "text": "값은 1이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "m",
+                "sourceScript": "m"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "text",
+                "text": "n",
+                "sourceScript": "n"
+              },
+              {
+                "type": "text",
+                "text": "의 값은 유체의 특성에 따라 달라진다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 멱법칙(power－law)은 유체의 전단 변형률과 전단응력에 대한 관계를 기술한다. 이에 대한 설명으로 옳지 않은 것은? (단, τ는 전단응력, v는 유체의 속도, dv/dy는 전단 변형률이다)\nτ=m|(dv)/(dy)|^(n-1)(dv)/(dy)\n①유사가소성(pseudoplastic) 유체에 대한 n값은 1보다 크다.\n②팽창성(dilatant) 유체의 점도는 전단 변형률이 증가함에 따라 증가한다.\n③뉴튼 유체의 경우 n값은 1이다.\n④m과 n의 값은 유체의 특성에 따라 달라진다.",
+      "answer": 0,
+      "explanation": "유사가소성 유체는 전단 변형률이 커질수록 점도가 줄어든다. n값은 1보다 작다.",
+      "choiceNotes": [
+        "1보다 작은 n값을 1보다 크다고 했다.",
+        "n이 1보다 커서 빨리 전단할수록 되직해진다.",
+        "n＝1이면 전단응력이 변형률에 비례한다.",
+        "유체마다 실험으로 구하는 상수다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 2,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-03",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "흑체의 복사",
+      "prompt": "흑체의 총복사방출능(emissive power)은 흑체 절대 온도의 4제곱에 비례한다는 법칙은?",
+      "options": [
+        "뉴튼의 냉각법칙(Newton’s law of cooling)",
+        "푸리에의 법칙(Fourier’s law)",
+        "슈테판－볼츠만의 법칙(Stefan－Boltzmann’s law)",
+        "플랑크의 법칙(Planck’s law)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "흑체의 총복사방출능("
+            },
+            {
+              "type": "text",
+              "text": "emissive power)"
+            },
+            {
+              "type": "text",
+              "text": "은 흑체 절대 온도의 4제곱에 "
+            },
+            {
+              "type": "text",
+              "text": "비례한다는 법칙은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "뉴튼의 냉각법칙("
+              },
+              {
+                "type": "text",
+                "text": "Newton"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s law of cooling)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "푸리에의 법칙("
+              },
+              {
+                "type": "text",
+                "text": "Fourier"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s law)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "슈테판"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "볼츠만의 법칙("
+              },
+              {
+                "type": "text",
+                "text": "Stefan"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "Boltzmann"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s law)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "플랑크의 법칙("
+              },
+              {
+                "type": "text",
+                "text": "Planck"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s law)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "흑체의 총복사방출능(emissive power)은 흑체 절대 온도의 4제곱에 비례한다는 법칙은?\n①뉴튼의 냉각법칙(Newton’s law of cooling)\n②푸리에의 법칙(Fourier’s law)\n③슈테판－볼츠만의 법칙(Stefan－Boltzmann’s law)\n④플랑크의 법칙(Planck’s law)",
+      "answer": 2,
+      "explanation": "흑체의 총복사방출능이 절대 온도의 4제곱에 비례한다는 것은 슈테판-볼츠만의 법칙이다.",
+      "choiceNotes": [
+        "대류 열전달이 온도차에 비례한다는 법칙이다.",
+        "전도 열전달이 온도구배에 비례한다는 법칙이다.",
+        "E＝σT⁴으로 나타내는 법칙이다.",
+        "파장에 따른 복사 에너지의 분포를 나타내는 법칙이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 3,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-04",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "충전탑의 높이",
+      "prompt": "전달단위 수(number of transfer unit)가 4이고 전달단위 높이(height of transfer unit)가 2 m인 충전 흡수탑의 높이[m]는?",
+      "options": [
+        "2",
+        "6",
+        "8",
+        "16"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전달단위 수("
+            },
+            {
+              "type": "text",
+              "text": "number of transfer unit)"
+            },
+            {
+              "type": "text",
+              "text": "가 4이고 전달단위 높이"
+            },
+            {
+              "type": "text",
+              "text": "(height of transfer unit)"
+            },
+            {
+              "type": "text",
+              "text": "가 2"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "인 충전 흡수탑의 높이"
+            },
+            {
+              "type": "text",
+              "text": "[m]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전달단위 수(number of transfer unit)가 4이고 전달단위 높이(height of transfer unit)가 2 m인 충전 흡수탑의 높이[m]는?\n①2\n②6\n③8\n④16",
+      "answer": 2,
+      "explanation": "충전탑의 높이는 전달단위 수와 전달단위 높이의 곱이다. 4×2＝8 m다.",
+      "choiceNotes": [
+        "전달단위 수를 전달단위 높이로 나눈 값이다.",
+        "두 값을 곱하지 않고 더한 값이다.",
+        "전달단위 수 4에 높이 2 m를 곱한 값이다.",
+        "높이를 제곱하여 곱한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 4,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-05",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "이중벽의 열전달",
+      "prompt": "창고의 단열을 위해 A층과 B층으로 이루어진 이중벽을 만들었다. A층과 B층의 열전달 저항[K․W－1]은 각각 RA, RB이고, 벽 내부와 외부의 온도[K]는 각각 TA, TB이며, 열은 정상상태로 x축 방향으로만 전달된다. 벽을 통한 열전달 속도[W]는? (단, TA > TB)\nA층과 B층이 나란히 붙은 이중벽 그림. 왼쪽 면의 온도는 T_A, 오른쪽 면의 온도는 T_B이고 x축은 오른쪽을 향한다.",
+      "options": [
+        "(T_A-T_B)/(1/R_A+1/R_B)",
+        "(T_A-T_B)/(R_A+R_B)",
+        "(1/R_A+1/R_B)/(T_A-T_B)",
+        "(R_A+R_B)/(T_A-T_B)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "창고의 단열을 위해 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "층과 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "층으로 이루어진 이중벽을 만들었다. "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "층과 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "층의 열전달 저항"
+            },
+            {
+              "type": "text",
+              "text": "[K"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "W"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "은 각각 "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{RM A}"
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "R",
+              "sourceScript": "R_{RM B}"
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "이고, 벽 "
+            },
+            {
+              "type": "text",
+              "text": "내부와 외부의 온도"
+            },
+            {
+              "type": "text",
+              "text": "[K]"
+            },
+            {
+              "type": "text",
+              "text": "는 각각 "
+            },
+            {
+              "type": "text",
+              "text": "T",
+              "sourceScript": "T_{ RM A}"
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "text",
+              "text": "T",
+              "sourceScript": "T_{ RM B}"
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": "이며, 열은 정상상태로 "
+            },
+            {
+              "type": "text",
+              "text": "x",
+              "sourceScript": "x"
+            },
+            {
+              "type": "text",
+              "text": "축 방향으로만 전달된다. 벽을 통한 열전달 속도"
+            },
+            {
+              "type": "text",
+              "text": "[W]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "T",
+              "sourceScript": "T_{ RM A}"
+            },
+            {
+              "type": "text",
+              "text": "A",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": ">"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "T",
+              "sourceScript": "T_{ RM B}"
+            },
+            {
+              "type": "text",
+              "text": "B",
+              "sub": true
+            },
+            {
+              "type": "text",
+              "text": ")"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2021/chemicalengineering/b4661a4910d6406d90dee66d11a3a0f2a5a52aaba8a8b93725f9bf9d06c583ff.webp",
+              "alt": "A층과 B층이 나란히 붙은 이중벽 그림. 왼쪽 면의 온도는 T_A, 오른쪽 면의 온도는 T_B이고 x축은 오른쪽을 향한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{T _{RMA} -T _{RMB}} over {1/R _{RMA} +1/R _{RMB}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "/"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "/"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(T_A-T_B)/(1/R_A+1/R_B)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{T _{RMA} -T _{RMB}} over {R _{RMA} +R _{RMB}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(T_A-T_B)/(R_A+R_B)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{1/R _{RMA} +1/R _{RMB}} over {T _{RMA} -T _{RMB}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "/"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "mn",
+                        "1"
+                      ],
+                      [
+                        "mo",
+                        "/"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(1/R_A+1/R_B)/(T_A-T_B)"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "equation",
+                "sourceScript": "{R _{RMA} +R _{RMB}} over {T _{RMA} -T _{RMB}}",
+                "math": [
+                  "mrow",
+                  [
+                    "mfrac",
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "+"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "R"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mrow",
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "A"
+                          ]
+                        ]
+                      ],
+                      [
+                        "mo",
+                        "-"
+                      ],
+                      [
+                        "msub",
+                        [
+                          "mi",
+                          "T"
+                        ],
+                        [
+                          "mrow",
+                          [
+                            "mi",
+                            "B"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "label": "(R_A+R_B)/(T_A-T_B)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2021/chemicalengineering/b4661a4910d6406d90dee66d11a3a0f2a5a52aaba8a8b93725f9bf9d06c583ff.webp",
+          "alt": "A층과 B층이 나란히 붙은 이중벽 그림. 왼쪽 면의 온도는 T_A, 오른쪽 면의 온도는 T_B이고 x축은 오른쪽을 향한다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "창고의 단열을 위해 A층과 B층으로 이루어진 이중벽을 만들었다. A층과 B층의 열전달 저항[K․W－1]은 각각 RA, RB이고, 벽 내부와 외부의 온도[K]는 각각 TA, TB이며, 열은 정상상태로 x축 방향으로만 전달된다. 벽을 통한 열전달 속도[W]는? (단, TA > TB)\nA층과 B층이 나란히 붙은 이중벽 그림. 왼쪽 면의 온도는 T_A, 오른쪽 면의 온도는 T_B이고 x축은 오른쪽을 향한다.\n①(T_A-T_B)/(1/R_A+1/R_B)\n②(T_A-T_B)/(R_A+R_B)\n③(1/R_A+1/R_B)/(T_A-T_B)\n④(R_A+R_B)/(T_A-T_B)",
+      "answer": 1,
+      "explanation": "직렬로 놓인 두 층의 저항은 더한다. 열전달 속도는 온도차를 저항의 합으로 나눈 (TA－TB)/(RA＋RB)다.",
+      "choiceNotes": [
+        "저항의 역수를 더해 직렬 저항이 아니다.",
+        "온도차를 전체 저항으로 나눈 식이다.",
+        "분자와 분모가 바뀌고 저항도 역수로 더했다.",
+        "온도차와 저항의 자리를 서로 바꾸었다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 5,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-06",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "재료의 경도",
+      "prompt": "분쇄공정에서 고려해야 할 재료 특성 중 마모에 대한 저항의 척도는?",
+      "options": [
+        "질김성(toughness)",
+        "응집성(cohesivity)",
+        "섬유성(fibrous nature)",
+        "경도(hardness)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "분쇄공정에서 고려해야 할 재료 특성 중 마모에 대한 저항의 척도는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "질김성("
+              },
+              {
+                "type": "text",
+                "text": "toughness)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "응집성("
+              },
+              {
+                "type": "text",
+                "text": "cohesivity)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "섬유성("
+              },
+              {
+                "type": "text",
+                "text": "fibrous nature)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "경도("
+              },
+              {
+                "type": "text",
+                "text": "hardness)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "분쇄공정에서 고려해야 할 재료 특성 중 마모에 대한 저항의 척도는?\n①질김성(toughness)\n②응집성(cohesivity)\n③섬유성(fibrous nature)\n④경도(hardness)",
+      "answer": 3,
+      "explanation": "긁히거나 닳는 것에 견디는 정도는 경도로 나타낸다. 단단한 재료일수록 분쇄기도 빨리 닳는다.",
+      "choiceNotes": [
+        "깨질 때까지 에너지를 흡수하는 능력이다.",
+        "입자끼리 서로 달라붙는 성질이다.",
+        "잘게 부서지지 않고 길게 갈라지는 성질이다.",
+        "마모와 긁힘에 견디는 정도를 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 6,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-07",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "불균일계 반응기",
+      "prompt": "불균일계 반응기에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "고정층 반응기(fixed bed reactor)에서는 고체촉매를 충진․고정한 층에 반응기체를 흘려 준다.",
+        "기포탑 반응기(bubble column reactor)는 탑 아래에 있는 기체 분산기를 통해 기체를 액상에 불어 넣는다.",
+        "이동층 반응기(moving bed reactor)는 고체 입자가 반응기 내를 중력이나 기계적 힘을 통해 이동하면서 반응이 진행된다.",
+        "유동층 반응기(fluidized bed reactor)는 유체의 유동을 크게 만들어 고정된 촉매와 유체 간의 강한 충돌을 유도하여 반응의 효율을 높일 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "불균일계 반응기에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "고정층 반응기("
+              },
+              {
+                "type": "text",
+                "text": "fixed bed reactor)"
+              },
+              {
+                "type": "text",
+                "text": "에서는 고체촉매를 충진"
+              },
+              {
+                "type": "text",
+                "text": "․"
+              },
+              {
+                "type": "text",
+                "text": "고정한 층에 반응기체를 흘려 준다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기포탑 반응기("
+              },
+              {
+                "type": "text",
+                "text": "bubble column reactor)"
+              },
+              {
+                "type": "text",
+                "text": "는 탑 아래에 있는 "
+              },
+              {
+                "type": "text",
+                "text": "기체 분산기를 통해 기체를 액상에 불어 넣는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "이동층 반응기("
+              },
+              {
+                "type": "text",
+                "text": "moving bed reactor)"
+              },
+              {
+                "type": "text",
+                "text": "는 고체 입자가 반응기 "
+              },
+              {
+                "type": "text",
+                "text": "내를 중력이나 기계적 힘을 통해 이동하면서 반응이 진행된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "유동층 반응기("
+              },
+              {
+                "type": "text",
+                "text": "fluidized bed reactor)"
+              },
+              {
+                "type": "text",
+                "text": "는 유체의 유동을 크게 "
+              },
+              {
+                "type": "text",
+                "text": "만들어 고정된 촉매와 유체 간의 강한 충돌을 유도하여 반응의 "
+              },
+              {
+                "type": "text",
+                "text": "효율을 높일 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "불균일계 반응기에 대한 설명으로 옳지 않은 것은?\n①고정층 반응기(fixed bed reactor)에서는 고체촉매를 충진․고정한 층에 반응기체를 흘려 준다.\n②기포탑 반응기(bubble column reactor)는 탑 아래에 있는 기체 분산기를 통해 기체를 액상에 불어 넣는다.\n③이동층 반응기(moving bed reactor)는 고체 입자가 반응기 내를 중력이나 기계적 힘을 통해 이동하면서 반응이 진행된다.\n④유동층 반응기(fluidized bed reactor)는 유체의 유동을 크게 만들어 고정된 촉매와 유체 간의 강한 충돌을 유도하여 반응의 효율을 높일 수 있다.",
+      "answer": 3,
+      "explanation": "유동층 반응기에서는 고체 촉매가 유체에 떠서 움직이며 섞인다. 고정된 촉매라는 설명이 틀렸다.",
+      "choiceNotes": [
+        "촉매를 채워 고정하고 기체를 흘리는 반응기다.",
+        "아래에서 기체를 기포로 불어 넣는 반응기다.",
+        "고체가 천천히 이동하면서 반응하는 반응기다.",
+        "촉매가 떠서 움직이는데 고정되어 있다고 했다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 7,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-08",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "배관계장도",
+      "prompt": "공정 엔지니어가 공정을 한눈에 파악할 수 있도록 장비, 밸브 및 이음 등을 포함한 상세 정보, 기술적 세부 사항과 물질사양, 제어라인 등을 포함한 정보를 제공할 수 있는 것은?",
+      "options": [
+        "블록선도(block diagram)",
+        "상평형도(phase diagram)",
+        "공정흐름도(process flow diagram)",
+        "배관계장도(piping and instrumentation diagram)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "공정 엔지니어가 공정을 한눈에 파악할 수 있도록 장비, 밸브 및 "
+            },
+            {
+              "type": "text",
+              "text": "이음 등을 포함한 상세 정보, 기술적 세부 사항과 물질사양, "
+            },
+            {
+              "type": "text",
+              "text": "제어라인 등을 포함한 정보를 제공할 수 있는 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "블록선도("
+              },
+              {
+                "type": "text",
+                "text": "block diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "상평형도("
+              },
+              {
+                "type": "text",
+                "text": "phase diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "공정흐름도("
+              },
+              {
+                "type": "text",
+                "text": "process flow diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "배관계장도("
+              },
+              {
+                "type": "text",
+                "text": "piping and instrumentation diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "공정 엔지니어가 공정을 한눈에 파악할 수 있도록 장비, 밸브 및 이음 등을 포함한 상세 정보, 기술적 세부 사항과 물질사양, 제어라인 등을 포함한 정보를 제공할 수 있는 것은?\n①블록선도(block diagram)\n②상평형도(phase diagram)\n③공정흐름도(process flow diagram)\n④배관계장도(piping and instrumentation diagram)",
+      "answer": 3,
+      "explanation": "장비와 밸브, 배관, 제어라인까지 자세히 담은 도면은 배관계장도(P&ID)다.",
+      "choiceNotes": [
+        "공정을 상자와 화살표로 간단히 나타낸 그림이다.",
+        "온도와 압력에 따른 물질의 상태를 나타낸 그림이다.",
+        "주요 장치와 흐름은 나오지만 밸브 등의 상세는 없다.",
+        "배관과 계측, 제어의 상세 정보를 담은 도면이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 8,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-09",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "원료 공급선",
+      "prompt": "50 mol% A와 50 mol% B로 구성된 원료(feed)가 과냉각된 액상으로 증류탑에 공급된다. 공급원료 1 mol당 원료 공급단(feed stage)으로 유입되는 증기 흐름 중 0.5 mol이 액화될 때, 원료 공급선(feed line)은?",
+      "options": [
+        "y = 3x−1",
+        "y = −x+1",
+        "y = x−1",
+        "y = −3x+1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "50"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "mol% A"
+            },
+            {
+              "type": "text",
+              "text": "와 50"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "mol% B"
+            },
+            {
+              "type": "text",
+              "text": "로 구성된 원료("
+            },
+            {
+              "type": "text",
+              "text": "feed)"
+            },
+            {
+              "type": "text",
+              "text": "가 과냉각된 액상으로 "
+            },
+            {
+              "type": "text",
+              "text": "증류탑에 공급된다. 공급원료 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "mol"
+            },
+            {
+              "type": "text",
+              "text": "당 원료 공급단("
+            },
+            {
+              "type": "text",
+              "text": "feed stage)"
+            },
+            {
+              "type": "text",
+              "text": "으로 "
+            },
+            {
+              "type": "text",
+              "text": "유입되는 증기 흐름 중 0.5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "mol"
+            },
+            {
+              "type": "text",
+              "text": "이 액화될 때, 원료 공급선("
+            },
+            {
+              "type": "text",
+              "text": "feed line)"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "y = 3x−1",
+                "sourceScript": "y=3x-1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "y = −x+1",
+                "sourceScript": "y=-x+1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "y = x−1",
+                "sourceScript": "y=x-1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "y = −3x+1",
+                "sourceScript": "y=-3x+1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "50 mol% A와 50 mol% B로 구성된 원료(feed)가 과냉각된 액상으로 증류탑에 공급된다. 공급원료 1 mol당 원료 공급단(feed stage)으로 유입되는 증기 흐름 중 0.5 mol이 액화될 때, 원료 공급선(feed line)은?\n①y = 3x−1\n②y = −x+1\n③y = x−1\n④y = −3x+1",
+      "answer": 0,
+      "explanation": "원료 1 mol당 증기 0.5 mol이 액화되므로 q＝1.5다. 기울기는 q/(q－1)＝3이고 절편은 －0.5/(q－1)＝－1이다. y＝3x－1이 된다.",
+      "choiceNotes": [
+        "q＝1.5와 원료 조성 0.5를 넣은 식이다.",
+        "q가 0.5인 기액 혼합 원료의 공급선이다.",
+        "점 (0.5, 0.5)를 지나지 않는 직선이다.",
+        "기울기가 음수라 과냉각 액상과 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 9,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-10",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "Navier-Stokes 식",
+      "prompt": "비압축성 뉴튼 유체의 흐름을 설명하는 Navier－Stokes 식을 유도할 수 있는 법칙은?",
+      "options": [
+        "아보가드로의 법칙",
+        "질량보존의 법칙",
+        "열역학 제2법칙",
+        "뉴튼의 운동 제2법칙"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비압축성 뉴튼 유체의 흐름을 설명하는 "
+            },
+            {
+              "type": "text",
+              "text": "Navier"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "Stokes "
+            },
+            {
+              "type": "text",
+              "text": "식을 "
+            },
+            {
+              "type": "text",
+              "text": "유도할 수 있는 법칙은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "아보가드로의 법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "질량보존의 법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "열역학 제2법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "뉴튼의 운동 제2법칙"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비압축성 뉴튼 유체의 흐름을 설명하는 Navier－Stokes 식을 유도할 수 있는 법칙은?\n①아보가드로의 법칙\n②질량보존의 법칙\n③열역학 제2법칙\n④뉴튼의 운동 제2법칙",
+      "answer": 3,
+      "explanation": "이 식은 유체에 작용하는 힘의 합이 운동량의 변화와 같다는 뉴튼의 운동 제2법칙에서 얻는다.",
+      "choiceNotes": [
+        "같은 부피의 기체에 든 분자 수에 관한 법칙이다.",
+        "질량보존에서는 연속방정식을 얻는다.",
+        "엔트로피의 증가를 말하는 법칙이다.",
+        "힘과 운동량 변화의 관계에서 유도한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 10,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-11",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "이상기체에 가까운 조건",
+      "prompt": "실제기체가 이상기체 상태 방정식을 근사적으로 만족시킬 수 있는 조건만을 모두 고르면?\nㄱ.  분자의 크기가 작을수록 \nㄴ.  온도가 낮을수록 \nㄷ.  압력이 낮을수록",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "실제기체가 이상기체 상태 방정식을 근사적으로 만족시킬 수 "
+            },
+            {
+              "type": "text",
+              "text": "있는 조건만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "분자의 크기가 작을수록"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "온도가 낮을수록"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "압력이 낮을수록"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "실제기체가 이상기체 상태 방정식을 근사적으로 만족시킬 수 있는 조건만을 모두 고르면?\nㄱ.  분자의 크기가 작을수록 \nㄴ.  온도가 낮을수록 \nㄷ.  압력이 낮을수록\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 1,
+      "explanation": "분자가 작고(ㄱ) 압력이 낮으면(ㄷ) 분자의 부피와 인력을 무시할 수 있다. 온도는 높아야 한다.",
+      "choiceNotes": [
+        "온도가 낮으면 분자 사이의 인력이 두드러진다.",
+        "분자의 부피와 인력이 작아지는 조건이다.",
+        "낮은 온도인 ㄴ을 넣고 ㄱ을 빠뜨렸다.",
+        "온도가 낮아야 한다는 ㄴ이 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 11,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-12",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "추출",
+      "prompt": "추출에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "고－액 추출은 침출(leaching)이라고도 한다.",
+        "증류에 의한 분리가 비효율적인 액체 혼합물에 대해 액－액 추출은 주요 대체공정 중 하나이다.",
+        "거의 같은 기포점을 갖는 석유제품들을 분리할 때 활용된다.",
+        "추출용매에 대해 유사한 용해도를 갖는 성분들로 구성된 액체 혼합물의 분리에 효과적이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "추출에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "고"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "액 추출은 침출("
+              },
+              {
+                "type": "text",
+                "text": "leaching)"
+              },
+              {
+                "type": "text",
+                "text": "이라고도 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "증류에 의한 분리가 비효율적인 액체 혼합물에 대해 액"
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": "액 "
+              },
+              {
+                "type": "text",
+                "text": "추출은 주요 대체공정 중 하나이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "거의 같은 기포점을 갖는 석유제품들을 분리할 때 활용된다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "추출용매에 대해 유사한 용해도를 갖는 성분들로 구성된 "
+              },
+              {
+                "type": "text",
+                "text": "액체 혼합물의 분리에 효과적이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "추출에 대한 설명으로 옳지 않은 것은?\n①고－액 추출은 침출(leaching)이라고도 한다.\n②증류에 의한 분리가 비효율적인 액체 혼합물에 대해 액－액 추출은 주요 대체공정 중 하나이다.\n③거의 같은 기포점을 갖는 석유제품들을 분리할 때 활용된다.\n④추출용매에 대해 유사한 용해도를 갖는 성분들로 구성된 액체 혼합물의 분리에 효과적이다.",
+      "answer": 3,
+      "explanation": "추출은 성분마다 용매에 녹는 정도가 달라야 쓸 수 있다. 용해도가 비슷하면 잘 분리되지 않는다.",
+      "choiceNotes": [
+        "고체에서 성분을 녹여 내는 조작을 침출이라 한다.",
+        "끓는점 차이가 작을 때 증류 대신 쓴다.",
+        "기포점이 비슷해도 용해도의 차이로 나눌 수 있다.",
+        "용해도가 비슷하면 분리 효과가 작다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 12,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-13",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "밸브의 종류",
+      "prompt": "유체가 흐르는 방향과 반대 방향으로의 흐름이 발생하는 것을 방지하기 위한 밸브는?",
+      "options": [
+        "게이트밸브",
+        "글로브밸브",
+        "체크밸브",
+        "볼밸브"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "유체가 흐르는 방향과 반대 방향으로의 흐름이 발생하는 것을 "
+            },
+            {
+              "type": "text",
+              "text": "방지하기 위한 밸브는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "게이트밸브"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "글로브밸브"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "체크밸브"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "볼밸브"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "유체가 흐르는 방향과 반대 방향으로의 흐름이 발생하는 것을 방지하기 위한 밸브는?\n①게이트밸브\n②글로브밸브\n③체크밸브\n④볼밸브",
+      "answer": 2,
+      "explanation": "체크밸브는 유체가 한쪽으로만 흐르게 하고 반대로 흐르면 저절로 닫힌다.",
+      "choiceNotes": [
+        "흐름을 완전히 열거나 막는 데 쓴다.",
+        "흐르는 양을 조절하는 데 쓴다.",
+        "거꾸로 흐르는 것을 막는 밸브다.",
+        "구멍 뚫린 공을 돌려 여닫는 밸브다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 13,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-14",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "벽의 열전도",
+      "prompt": "균일한 단열재로 만들어진 벽을 이용하여 보일러의 열손실을 20,000 W․m－2으로 유지하고자 한다. 단열재 벽의 내부와 외부 온도가 각각 500 °C와 100 °C일 때, 단열재 벽의 두께[m]는? (단, 단열재 벽의 열전도도는 0.5 W․m－1․K－1 이고, 정상상태 한 방향 열전도를 가정한다)",
+      "options": [
+        "0.01",
+        "0.02",
+        "0.05",
+        "0.1"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "균일한 단열재로 만들어진 벽을 이용하여 보일러의 열손실을 "
+            },
+            {
+              "type": "text",
+              "text": "20,000"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "W"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "으로 유지하고자 한다. 단열재 벽의 내부와 외부 "
+            },
+            {
+              "type": "text",
+              "text": "온도가 각각 500"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "°"
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": "와 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "°"
+            },
+            {
+              "type": "text",
+              "text": "C"
+            },
+            {
+              "type": "text",
+              "text": "일 때, 단열재 벽의 두께"
+            },
+            {
+              "type": "text",
+              "text": "[m]"
+            },
+            {
+              "type": "text",
+              "text": "는? (단, "
+            },
+            {
+              "type": "text",
+              "text": "단열재 벽의 열전도도는 0.5"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "W"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "K"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": " 이고, 정상상태 한 "
+            },
+            {
+              "type": "text",
+              "text": "방향 "
+            },
+            {
+              "type": "text",
+              "text": "열전도를 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.01"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.02"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.05"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "균일한 단열재로 만들어진 벽을 이용하여 보일러의 열손실을 20,000 W․m－2으로 유지하고자 한다. 단열재 벽의 내부와 외부 온도가 각각 500 °C와 100 °C일 때, 단열재 벽의 두께[m]는? (단, 단열재 벽의 열전도도는 0.5 W․m－1․K－1 이고, 정상상태 한 방향 열전도를 가정한다)\n①0.01\n②0.02\n③0.05\n④0.1",
+      "answer": 0,
+      "explanation": "푸리에의 법칙에서 두께는 kΔT/q다. 0.5×(500－100)÷20,000＝0.01 m다.",
+      "choiceNotes": [
+        "열전도도와 온도차를 곱해 열플럭스로 나눈 값이다.",
+        "이 두께이면 열손실이 10,000 W·m⁻²이 된다.",
+        "이 두께이면 열손실이 4,000 W·m⁻²이 된다.",
+        "이 두께이면 열손실이 2,000 W·m⁻²이 된다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 14,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-15",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "Fick의 제1법칙",
+      "prompt": "정상상태에서 분자확산을 기술하는 Fick의 제1법칙에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  플럭스(flux)는 농도구배에 비례한다. \nㄴ.  확산거리와 플럭스(flux)는 비례한다. \nㄷ.  확산계수가 커지면 플럭스(flux)는 증가한다.",
+      "options": [
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "정상상태에서 분자확산을 기술하는 "
+            },
+            {
+              "type": "text",
+              "text": "Fick"
+            },
+            {
+              "type": "text",
+              "text": "의 제1법칙에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳은 것만을 모두 고르면?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ㄱ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "플럭스("
+            },
+            {
+              "type": "text",
+              "text": "flux)"
+            },
+            {
+              "type": "text",
+              "text": "는 농도구배에 비례한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄴ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "확산거리와 플럭스("
+            },
+            {
+              "type": "text",
+              "text": "flux)"
+            },
+            {
+              "type": "text",
+              "text": "는 비례한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nㄷ."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "확산계수가 커지면 플럭스("
+            },
+            {
+              "type": "text",
+              "text": "flux)"
+            },
+            {
+              "type": "text",
+              "text": "는 증가한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ㄱ, ㄴ, ㄷ"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "정상상태에서 분자확산을 기술하는 Fick의 제1법칙에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.  플럭스(flux)는 농도구배에 비례한다. \nㄴ.  확산거리와 플럭스(flux)는 비례한다. \nㄷ.  확산계수가 커지면 플럭스(flux)는 증가한다.\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+      "answer": 1,
+      "explanation": "플럭스는 확산계수와 농도구배에 비례한다(ㄱ, ㄷ). 확산거리가 길면 농도구배가 작아져 플럭스가 줄어든다.",
+      "choiceNotes": [
+        "확산거리와 플럭스는 반비례하므로 ㄴ이 틀렸다.",
+        "법칙에 맞는 두 설명을 골랐다.",
+        "ㄴ을 넣고 맞는 ㄱ을 빠뜨렸다.",
+        "확산거리에 비례한다는 ㄴ이 맞지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 15,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-16",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "층류의 마찰계수",
+      "prompt": "내경 40 cm인 원통형 도관 내부를 비압축성 뉴튼 유체 A가 평균 유속 20 cm․s－1로 흐르고 있다. 이 흐름이 층류이고 패닝(Fanning) 마찰계수가 0.2일 때, 유체 A의 동점도[cm2․s－1]는?",
+      "options": [
+        "0.1",
+        "1",
+        "10",
+        "100"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "내경 "
+            },
+            {
+              "type": "text",
+              "text": "40"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "cm"
+            },
+            {
+              "type": "text",
+              "text": "인 원통형 도관 내부를 비압축성 뉴튼 유체 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "가 "
+            },
+            {
+              "type": "text",
+              "text": "평균 유속 20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "cm"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "－1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "로 흐르고 있다. 이 흐름이 층류이고 "
+            },
+            {
+              "type": "text",
+              "text": "패닝("
+            },
+            {
+              "type": "text",
+              "text": "Fanning) "
+            },
+            {
+              "type": "text",
+              "text": "마찰계수가 0.2일 때, 유체 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 동점도"
+            },
+            {
+              "type": "text",
+              "text": "[cm"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "100"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "내경 40 cm인 원통형 도관 내부를 비압축성 뉴튼 유체 A가 평균 유속 20 cm․s－1로 흐르고 있다. 이 흐름이 층류이고 패닝(Fanning) 마찰계수가 0.2일 때, 유체 A의 동점도[cm2․s－1]는?\n①0.1\n②1\n③10\n④100",
+      "answer": 2,
+      "explanation": "층류의 패닝 마찰계수는 f＝16/Re다. Re＝16÷0.2＝80이므로 동점도는 40×20÷80＝10 cm²·s⁻¹이다.",
+      "choiceNotes": [
+        "Re가 8,000이 되어 층류가 아니다.",
+        "Re가 800이 되어 마찰계수가 0.02다.",
+        "Re가 80이 되어 마찰계수가 0.2다.",
+        "Re가 8이 되어 마찰계수가 2다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 16,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-17",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "원관 층류의 유량",
+      "prompt": "비압축성 뉴튼 유체 A가 중심 유속이 4 m․s－1인 정상상태의 완전발달흐름으로 단면적 1 m2인 원통형 도관 내부를 층류로 흐를 때, 유체 A의 부피 유속[m3․s－1]은?",
+      "options": [
+        "0.5",
+        "2",
+        "4",
+        "6"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "비압축성 뉴튼 유체 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "가 중심 유속이 4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "인 정상상태의 "
+            },
+            {
+              "type": "text",
+              "text": "완전발달흐름으로 단면적 1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "2",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "인 원통형 도관 내부를 층류로 "
+            },
+            {
+              "type": "text",
+              "text": "흐를 때, 유체 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 부피 유속"
+            },
+            {
+              "type": "text",
+              "text": "[m"
+            },
+            {
+              "type": "text",
+              "text": "3",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "－",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "]"
+            },
+            {
+              "type": "text",
+              "text": "은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "0.5"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "2"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "4"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "비압축성 뉴튼 유체 A가 중심 유속이 4 m․s－1인 정상상태의 완전발달흐름으로 단면적 1 m2인 원통형 도관 내부를 층류로 흐를 때, 유체 A의 부피 유속[m3․s－1]은?\n①0.5\n②2\n③4\n④6",
+      "answer": 1,
+      "explanation": "원관의 완전발달 층류에서 평균 유속은 중심 유속의 절반이다. 유량은 2 m·s⁻¹×1 m²＝2 m³·s⁻¹이다.",
+      "choiceNotes": [
+        "평균 유속을 중심 유속의 8분의 1로 본 값이다.",
+        "평균 유속 2 m·s⁻¹에 단면적을 곱한 값이다.",
+        "중심 유속을 평균 유속으로 본 값이다.",
+        "중심 유속보다도 큰 평균 유속이 필요한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 17,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-18",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "촉매반응의 물질전달",
+      "prompt": "다공성 촉매를 이용한 불균일계 촉매반응에서의 물질전달에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "벌크(bulk) 유체의 속도가 충분히 빠르면 벌크 유체로부터 촉매 표면으로의 외부 물질전달 단계가 반응의 속도결정단계이다.",
+        "촉매 입자의 크기가 작을수록 경계층의 두께가 줄어들어 외부 물질전달 저항이 줄어든다.",
+        "벌크 유체의 속도는 촉매 입자 내부에서의 물질 확산에 영향을 주지 않는다.",
+        "기공의 크기가 기체 분자의 평균자유경로보다 작으면 다공성 촉매 기공 내부에서의 기체 확산은 Knudsen 확산으로 설명할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다공성 촉매를 이용한 불균일계 촉매반응에서의 물질전달에 "
+            },
+            {
+              "type": "text",
+              "text": "대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "벌크("
+              },
+              {
+                "type": "text",
+                "text": "bulk) "
+              },
+              {
+                "type": "text",
+                "text": "유체의 속도가 충분히 빠르면 벌크 유체로부터 "
+              },
+              {
+                "type": "text",
+                "text": "촉매 표면으로의 외부 물질전달 단계가 반응의 속도결정단계이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "촉매 입자의 크기가 작을수록 경계층의 두께가 줄어들어 "
+              },
+              {
+                "type": "text",
+                "text": "외부 물질전달 저항이 줄어든다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "벌크 유체의 속도는 촉매 입자 내부에서의 물질 확산에 영향을 "
+              },
+              {
+                "type": "text",
+                "text": "주지 않는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "기공의 크기가 기체 분자의 평균자유경로보다 작으면 다공성 촉매 "
+              },
+              {
+                "type": "text",
+                "text": "기공 내부에서의 기체 확산은 "
+              },
+              {
+                "type": "text",
+                "text": "Knudsen "
+              },
+              {
+                "type": "text",
+                "text": "확산으로 설명할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다공성 촉매를 이용한 불균일계 촉매반응에서의 물질전달에 대한 설명으로 옳지 않은 것은?\n①벌크(bulk) 유체의 속도가 충분히 빠르면 벌크 유체로부터 촉매 표면으로의 외부 물질전달 단계가 반응의 속도결정단계이다.\n②촉매 입자의 크기가 작을수록 경계층의 두께가 줄어들어 외부 물질전달 저항이 줄어든다.\n③벌크 유체의 속도는 촉매 입자 내부에서의 물질 확산에 영향을 주지 않는다.\n④기공의 크기가 기체 분자의 평균자유경로보다 작으면 다공성 촉매 기공 내부에서의 기체 확산은 Knudsen 확산으로 설명할 수 있다.",
+      "answer": 0,
+      "explanation": "벌크 유체가 충분히 빠르면 경계층이 얇아져 외부 물질전달이 빨라진다. 이 단계는 속도결정단계가 되지 않는다.",
+      "choiceNotes": [
+        "유속이 충분히 빠르면 외부 저항은 무시할 수 있다.",
+        "입자가 작으면 경계층이 얇아 전달이 빠르다.",
+        "기공 안의 확산은 바깥의 유속과 관계가 없다.",
+        "분자가 기공 벽에 더 자주 부딪치는 확산이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 18,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-19",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "상대 휘발도",
+      "prompt": "1 atm의 압력하에서 성분 A와 성분 B로 구성된 혼합물이 기－액 상평형을 이루고 있다. 액상에서 B의 몰분율이 0.2이고 기상에서 B의 부분압이 0.6 atm일 때, A에 대한 B의 상대 휘발도는?(단, 기상은 이상기체이고, 액상은 이상용액이다)",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "atm"
+            },
+            {
+              "type": "text",
+              "text": "의 압력하에서 성분 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "와 성분 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "로 구성된 혼합물이 "
+            },
+            {
+              "type": "text",
+              "text": "기"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "액 상평형을 이루고 있다. 액상에서 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 몰분율이 0.2이고 "
+            },
+            {
+              "type": "text",
+              "text": "기상에서 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 부분압이 0.6"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "atm"
+            },
+            {
+              "type": "text",
+              "text": "일 때, "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "B"
+            },
+            {
+              "type": "text",
+              "text": "의 상대 휘발도는?"
+            },
+            {
+              "type": "text",
+              "text": "(단, 기상은 이상기체이고, 액상은 이상용액이다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "8"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "10"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "12"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "1 atm의 압력하에서 성분 A와 성분 B로 구성된 혼합물이 기－액 상평형을 이루고 있다. 액상에서 B의 몰분율이 0.2이고 기상에서 B의 부분압이 0.6 atm일 때, A에 대한 B의 상대 휘발도는?(단, 기상은 이상기체이고, 액상은 이상용액이다)\n①6\n②8\n③10\n④12",
+      "answer": 0,
+      "explanation": "기상에서 B의 몰분율은 0.6, A는 0.4다. 액상은 B 0.2, A 0.8이다. 상대 휘발도는 (0.6/0.2)÷(0.4/0.8)＝3÷0.5＝6이다.",
+      "choiceNotes": [
+        "B와 A의 기액 조성비를 나눈 값이다.",
+        "기상에서 A의 몰분율이 0.3에 가까워야 나오는 값이다.",
+        "A와 B의 조성비가 맞지 않는 값이다.",
+        "기상에서 B의 몰분율이 0.75여야 나오는 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 19,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2021-local-chemicalengineering-20",
+      "subjectId": "chemicalengineering",
+      "kind": "official",
+      "unit": "Hagen-Poiseuille 식",
+      "prompt": "내경 0.1 m인 원통형 도관을 이용하여 유체 A를 4 cm․s－1의 평균 유속으로 100 m 이송할 때 발생하는 압력손실[Pa]은? (단, 유체 A의 밀도와 점도는 각각 0.8 g․cm－3, 0.1 Pa․s이고, 유체의 흐름은 Hagen－Poiseuille 식을 만족한다)",
+      "options": [
+        "1,080",
+        "1,280",
+        "1,480",
+        "1,680"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "내경 0.1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m"
+            },
+            {
+              "type": "text",
+              "text": "인 원통형 도관을 이용하여 유체 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "를 4"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "cm"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "－1",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": "의 "
+            },
+            {
+              "type": "text",
+              "text": "평균 유속으로 100"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "m "
+            },
+            {
+              "type": "text",
+              "text": "이송할 때 발생하는 압력손실"
+            },
+            {
+              "type": "text",
+              "text": "[Pa]"
+            },
+            {
+              "type": "text",
+              "text": "은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "유체 "
+            },
+            {
+              "type": "text",
+              "text": "A"
+            },
+            {
+              "type": "text",
+              "text": "의 밀도와 점도는 각각 0.8"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "g"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "cm"
+            },
+            {
+              "type": "text",
+              "text": "－3",
+              "sup": true
+            },
+            {
+              "type": "text",
+              "text": ", 0.1"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "Pa"
+            },
+            {
+              "type": "text",
+              "text": "․"
+            },
+            {
+              "type": "text",
+              "text": "s"
+            },
+            {
+              "type": "text",
+              "text": "이고, 유체의 "
+            },
+            {
+              "type": "text",
+              "text": "흐름은 "
+            },
+            {
+              "type": "text",
+              "text": "Hagen"
+            },
+            {
+              "type": "text",
+              "text": "－"
+            },
+            {
+              "type": "text",
+              "text": "Poiseuille "
+            },
+            {
+              "type": "text",
+              "text": "식을 만족한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,080"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,280"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,480"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "1,680"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "내경 0.1 m인 원통형 도관을 이용하여 유체 A를 4 cm․s－1의 평균 유속으로 100 m 이송할 때 발생하는 압력손실[Pa]은? (단, 유체 A의 밀도와 점도는 각각 0.8 g․cm－3, 0.1 Pa․s이고, 유체의 흐름은 Hagen－Poiseuille 식을 만족한다)\n①1,080\n②1,280\n③1,480\n④1,680",
+      "answer": 1,
+      "explanation": "압력손실은 32μvL/D²이다. 32×0.1×0.04×100÷0.1²＝1,280 Pa이다.",
+      "choiceNotes": [
+        "식으로 구한 값보다 200 Pa 작다.",
+        "점도와 유속, 길이, 내경을 SI 단위로 넣은 값이다.",
+        "식으로 구한 값보다 200 Pa 크다.",
+        "식으로 구한 값보다 400 Pa 크다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2021,
+      "number": 20,
+      "booklet": "A",
+      "examDate": "2021-06-05",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2021",
+      "answerPublished": "2021-06-14",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3963",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3966",
+      "sourceSha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+      "answerSha256": "001fed43da993741509f0828c57282e421c54a30cb5b228aacf104f9a2d0cb0b",
+      "original": {
+        "file": "data/originals/archives/37c3791811341578742110cadb12dd6a4ac1c048643b0663eca0bee9f0cce20d/5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f.hwp",
+        "sha256": "5f86f2b2a918643a8e75d73eabf9c7ae65883762eae253985c992615dc3a016f",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}

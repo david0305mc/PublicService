@@ -3679,3 +3679,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 지적전산학개론](mobile/content/reviews/nine-local-2021-cadastralcomputing.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,439개 수록.
 
 [지방직 지적측량](mobile/content/reviews/nine-local-2021-cadastralsurvey.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,459개 수록.
+
+[지방직 화학공학일반](mobile/content/reviews/nine-local-2021-chemicalengineering.json) 2021년 A책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,479개 수록.
