@@ -16,6 +16,8 @@
 
  해양경찰은 재개 지시 전까지 신규 수집·해설·검토를 중단하고 기존 자료와 기록을 보존한다. 이전 문서의 해경 후속 작업 예고보다 이 지시가 우선한다.
 
+기출 문항이나 해설을 추가·수정할 때는 [.agents/skills/exam-import/SKILL.md](.agents/skills/exam-import/SKILL.md)의 순서를 따른다.
+
 ## Actions APK 성공 후 자동 공개 (2026-12-30)
 
 사용자가 GitHub Actions APK 빌드·검증 성공 후 GitHub Releases 공개와 기존 다운로드 페이지 최신 버전 연결을 자동으로 수행하도록 명시 승인했다. 빌드 시작은 기존 `Android APK (manual)` 수동 실행을 유지한다. 성공한 main 원본 실행만 후속 `Publish Android APK`가 처리하며 APK 재빌드/재서명 없이 해시·패키지·버전·기존 인증서를 재검증한다. 예전 실행이 최신 공개본을 되돌리지 못하게 한다. 수동 재시도도 유지한다. 이 승인 범위에서 아래 APK 공개 중단/수동 공개 지침의 예외를 적용한다. push/PR/예약 빌드·Play 스토어 공개·웹 학습 화면/Worker/D1 변경은 포함하지 않는다. 다운로드 페이지는 기존 Releases latest 링크를 그대로 사용한다.

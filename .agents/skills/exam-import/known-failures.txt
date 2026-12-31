@@ -1,0 +1,14 @@
+# 작업 전부터 실패하던 검사. 고쳐지면 줄을 지운다. 새 실패를 숨기려고 줄을 추가하지 않는다.
+# 고정된 웹 화면을 검사하는 테스트
+node civil reader opens graphical choices, zooms, grades and retains progress after theme changes
+node home to graded answer, next question, timer persistence and progress dashboard
+node owner-only seeding, moderation, versioned writes and immutable official answers
+node new publication validates references and rejects duplicate or incomplete drafts atomically
+node admin UI registers a reviewed draft, updates the explanation and retains the first key
+node reader, O/X feedback, references, ink, deferred grades and mock pauses
+node full explanations cover all options and earlier papers have core explanations
+# data/originals가 링크인 작업 폴더에서만 경로 보호로 실패
+python setUpClass (tests.test_mobile_dev_2026.DevPapers)
+python test_papers (tests.test_mobile_nine_2026.NinePapers)
+# 운전면허 문서 문구 불일치
+python test_single_choice_review_boundary (tests.test_mobile_driving_audit.DrivingTests)
