@@ -950,6 +950,16 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('A̅B̅C', rows[12]['prompt'])
         self.assertEqual(round(1e6 / (.01 * 2000 * 60)), int(rows[19]['options'][3]))
 
+    def test_2024_local_libraryreference(self):
+        rows = read('mobile/content/nine-history/local-2024-libraryreference.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 4, 4, 2, 1, 3, 1, 1, 4, 1, 4, 3, 4, 3, 2, 3, 2, 2, 4, 3])
+        self.assertIn('KOLIS-NET', rows[2]['prompt'])
+        self.assertIn('기계 가독', rows[6]['prompt'])
+        self.assertEqual(rows[7]['options'][0], 'dCollection')
+        self.assertIn('Velocity', rows[11]['prompt'])
+        self.assertIn('OWL', rows[17]['prompt'])
+        self.assertIn('PLoS', rows[19]['options'][2])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

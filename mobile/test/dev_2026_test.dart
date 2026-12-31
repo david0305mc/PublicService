@@ -1056,6 +1056,24 @@ void main() {
     });
   }
 
+  for (final number in ['03', '07', '08', '09', '12', '13', '16', '18', '20']) {
+    testWidgets('2024 local libraryreference $number at phone width', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final q = bank.byId['official-2024-local-libraryreference-$number']!;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PaperHtml(q.body))),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNWidgets(0));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final number in ['06', '07', '19']) {
     testWidgets('2024 machine $number at phone width', (tester) async {
       tester.view.physicalSize = const Size(360, 800);
