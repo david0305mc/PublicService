@@ -157,6 +157,7 @@ def build(r, *, check=True):
         # The final key says "정답 없음", so the question cannot be graded.
         ('national', 2022, 'electrical'): [8],
         # Rules cited by these questions could not be read in the version in force.
+        ('national', 2021, 'structure'): [20],
         ('local', 2022, 'landscape'): [7],
         ('local', 2022, 'libraryorganization'): [5, 8, 9],
         ('local', 2022, 'structure'): [13, 17],

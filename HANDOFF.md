@@ -1767,3 +1767,10 @@
 - [2022-09-03 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4189)와 [2022-09-13 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4191) 1쪽, [검토 원장](mobile/content/reviews/nine-regional9-2022-history.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 20개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 공개 묶음의 HWP와 공고 PDF 본문을 대조하고 사진과 인쇄면을 확인
 - 앱 mobile-d02a96af4f8eefd94d9d, 기존 16,413문항 원장 유지, 총 16,433문항. 9급 누적 11,534개. Python 151개, Node 5개, Flutter 1013개(360 폭 포함), 이미지 4,450개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 26개 번호에 무효 문항 포함. 다음은 2021 국가직 누락 과목 나책형 1번.
+
+### 2022~2026년 9급 전체 재검증 (2026-12-31)
+
+- 268과목을 원본에서 다시 만들어 저장된 문항·이미지와 비교했다. 2024년 표 규칙이 2025년 지방직 재배학개론·자료조직개론에도 걸려 재생성이 실패했다. `scripts/prepare-mobile-dev-2026.py`의 두 규칙을 해당 표로 좁힌 뒤 268과목 모두 일치. 저장된 문항은 바뀌지 않았고 회귀 테스트를 추가했다.
+- Flutter 전체 1,434개, analyze, Node 앱 테스트 53개, 웹 고정 4,291개, 앱 자료 16,433문항·이미지 4,450개 검사 통과. Python 65개 파일 중 `test_mobile_driving_audit`의 1개만 실패한다. 테스트가 기대하는 운전면허 문서 문구가 `mobile/content/reviews/driving-ko-single-holds.md`에 없으며(커밋 317f8b0f) 9급 작업과 무관해 고치지 않았다.
+- 원본 폴더를 링크로 둔 이 워크트리에서는 `mobile:realtor:check`, `test_mobile_dev_2026`, `test_mobile_nine_2026`이 경로 보호 때문에 그대로는 실패한다. 링크된 원본 경로를 허용해 실행하면 통과한다.
+- 5개년 8,920개 번호 중 8,894개 수록, 26개 보류. 다음은 2021 국가직 누락 과목 나책형, 그 뒤 2021 지방직 A책형과 2020년이다. 진행은 [2021·2020년 대조표](mobile/content/reviews/nine-2020-2021.md)를 따른다.

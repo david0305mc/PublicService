@@ -23,6 +23,15 @@ class NineAuditTest(unittest.TestCase):
         self.assertEqual(records['national', 2023, 'history'][3][7], (1, 2))
         self.assertEqual(records['local', 2022, 'education'][4], set(range(1, 21)))
 
+    def test_stored_earlier_report(self):
+        self.assertEqual(audit.report(audit.EARLIER_YEARS), audit.EARLIER.read_text(encoding='utf8'))
+        records, _ = audit.inventory(audit.EARLIER_YEARS)
+        for y in audit.EARLIER_YEARS:
+            for label, count in (('national', 46), ('local', 33)):
+                self.assertEqual(sum(k[:2] == (label, y) for k in records), count)
+        self.assertEqual(records['national', 2021, 'structure'][3][19], (1, 4))
+        self.assertEqual(records['local', 2021, 'korean'][3][2], ())
+
     def test_reject_partial_key_wrong_book_duplicate_and_misaligned_number(self):
         key = [(1, 2)] + [(3,)]*19
         q = dict(number=1, id='example', answer=0, acceptedAnswers=[0, 1])

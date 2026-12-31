@@ -3595,3 +3595,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지역인재 영어](mobile/content/reviews/nine-regional9-2022-english.json) 2022년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,874개 수록.
 
 [지역인재 한국사](mobile/content/reviews/nine-regional9-2022-history.json) 2022년 나책형 20문항과 선지 해설 80개를 추가했다. 5개년 8,920개 번호 중 8,894개 수록.
+
+2022~2026년 9급 268과목을 원본에서 다시 만들어 저장된 원장·이미지와 비교했다. 뒤에 추가한 표 규칙이 2025년 지방직 재배학개론과 자료조직개론에도 걸리던 문제를 고쳤고 268과목이 모두 일치한다. 2021·2020년 [대조표](mobile/content/reviews/nine-2020-2021.md)를 새로 만들었다.

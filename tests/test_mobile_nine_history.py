@@ -1,3 +1,4 @@
+import json
 import runpy
 import unittest
 import sys
@@ -22,6 +23,15 @@ class ReviewedNineHistory(unittest.TestCase):
             self.assertEqual(len(row['options']), 4)
             self.assertEqual(len(row['choiceNotes']), 4)
             self.assertFalse(row['verification']['expertReviewed'])
+
+    def test_shared_table_rules_keep_earlier_papers(self):
+        # A rule written for one paper must not change another paper's tables.
+        for paper in ('local-2024-crop', 'local-2025-crop',
+                      'local-2024-libraryorganization', 'local-2025-libraryorganization'):
+            with self.subTest(paper=paper):
+                rows, _ = builder['build'](read(f'mobile/content/reviews/nine-{paper}.json'), check=True)
+                self.assertEqual(json.loads(json.dumps(rows)),
+                                 read(f'mobile/content/nine-history/{paper}.json')['questions'])
 
     def test_landscape_plan_units_and_citation(self):
         rows = read('mobile/content/nine-history/national-2025-landscapeplan.json')['questions']
@@ -1227,6 +1237,12 @@ class ReviewedNineHistory(unittest.TestCase):
             files = terms['files'].get(f"{s['examType']}-{s['year']}")
             if files and s['examType'] == 'national' and s['path'].endswith('.hwp'):
                 self.assertIn(s['sha256'], [f['sha256'] for f in files])
+
+    def test_tall_bracket_marks(self):
+        text = '\U000f000c 가 \U000f000d\U000f0018 나 \U000f0019 × 100'
+        layout = scope_layout.Layout(dict(layout={}), {'0': {}}, {})
+        got = layout.paragraphs([[dict(type='text', text=text, charStyle='0')]], '')
+        self.assertEqual(''.join(t['text'] for t in got[0]).split(), ['(', '가', ')', '나', '×', '100'])
 
     def test_choices_left_in_prompt(self):
         split = scope_layout.split_embedded

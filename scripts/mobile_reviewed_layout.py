@@ -217,6 +217,8 @@ class Layout:
             for t in paragraph:
                 if t['type'] == 'text':
                     text = t['text'].replace('\t', '  ').replace('\U000f0854', '『').replace('\U000f0855', '』').replace('\U000f081b', '|')
+                    # Hangul's private marks for a tall bracketed fraction: ( ) and two spacers.
+                    text = text.replace('\U000f000c', '(').replace('\U000f000d', ')').replace('\U000f0018', '').replace('\U000f0019', '')
                     if re.search('[\ue000-\uf8ff\U000f0000-\U0010ffff]', text):
                         raise ValueError('전용 글자 확인 필요 ' + ascii(text))
                     line.append(dict(type='text', text=text, **self.styles[t['charStyle']]))

@@ -674,15 +674,14 @@ def table(xml, accounting=False, algorithms=False):
         return dict(type='text', text='\n'.join(lines + ['  '.join(row) for row in rows[4:]]))
     if '근류균에는' in xml and 'B12' in rows[0][0]:
         return dict(type='text', text=rows[0][0].replace('B12', 'B₁₂'))
-    if '포자체형 자가불화합성' in xml:
-        assert 'S1S2, S1S3' in rows[0][0]
+    if '포자체형 자가불화합성' in xml and 'S1S2, S1S3' in rows[0][0]:
         return dict(type='text', text=rows[0][0].replace('S1S2, S1S3', 'S₁S₂, S₁S₃'))
     header = [v.strip() for v in rows[0]]
     if header == ['기지점 A', '기지점 B']:
         assert list(map(len, rows)) == [2, 4, 4]
         return dict(type='table', caption='기지점 좌표',
                     rows=[[header[i // 2]+' '+v for i, v in enumerate(rows[1])], rows[2]])
-    if header in (['', '본표제', '전사'], ['저자', '저작']) or header[:1] == ['245']:
+    if header in (['', '본표제', '전사'], ['저자', '저작']) or header[:1] == ['245'] and len(rows) != 3:
         caption = {'': '본표제 전사', '저자': '저자와 저작', '245': '서지 레코드'}[rows[0][0]]
         return dict(type='table', caption=caption, rows=rows)
     if len(rows) > 1 and header and header[0].startswith(('380\t풍습', '523.3\tMoon')):
