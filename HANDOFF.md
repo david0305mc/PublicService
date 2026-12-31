@@ -1509,3 +1509,9 @@
 - [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2022-laborintro.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 근로기준법·노동조합법·최저임금법 조문 대조. 조회되지 않은 판례는 사건번호를 적지 않음
 - 앱 mobile-cf15cdf419bba44a7e64, 기존 15,560문항 원장 유지, 총 15,580문항. 9급 누적 10,681개. Python 147개, Node 5개, Flutter 913개(360 폭 포함), 이미지 4,242개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 879개 번호에 무효 문항 포함. 다음은 2022 국가직 공직선거법 가책형 1번.
+
+### 2022년 국가직 공직선거법 가책형
+
+- [2022-04-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4107)와 [2022-04-11 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4112) 1쪽, [검토 원장](mobile/content/reviews/nine-national-2022-election.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 공직선거법 조문과 인용 헌재 결정·판례 대조. 낙선운동 판례 원문은 조회되지 않아 사건번호를 적지 않음
+- 앱 mobile-bfc2d76a6b40b6ae8dc3, 기존 15,580문항 원장 유지, 총 15,600문항. 9급 누적 10,701개. Python 147개, Node 5개, Flutter 914개(360 폭 포함), 이미지 4,242개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 859개 번호에 무효 문항 포함. 다음은 2022 국가직 무선공학개론 가책형 1번.
