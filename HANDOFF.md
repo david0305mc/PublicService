@@ -1611,3 +1611,9 @@
 - [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-forest.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 3개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 그림 3개와 인쇄면 전체 글자 대조
 - 앱 mobile-3c06a0cf410d81d1bec5, 기존 15,899문항 원장 유지, 총 15,919문항. 9급 누적 11,020개. Python 148개, Node 5개, Flutter 930개(360 폭 포함), 이미지 4,318개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 540개 번호에 무효 문항 포함. 다음은 2022 지방직 조경학 A책형 1번.
+
+### 2022년 지방직 조경학 A책형
+
+- [2022-06-18 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4144)와 [2022-06-27 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4145) 2쪽, [검토 원장](mobile/content/reviews/nine-local-2022-landscape.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 19문항, 선지 해설 76개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 생태면적률 가중치는 국가법령정보센터 별표 2의2로 확인. 조경설계기준과 관련 별표 원문은 열지 못해 7번 보류
+- 앱 mobile-4f91c55db9957358a97a, 기존 15,919문항 원장 유지, 총 15,938문항. 9급 누적 11,039개. Python 148개, Node 5개, Flutter 931개(360 폭 포함), 이미지 4,318개 및 웹 고정 4,291개 검사 통과.
+- 보류: 7번 현행 건설기준인 조경설계기준의 원문을 확인하지 못해 해설의 근거가 부족함 전문감수·현행 전수검토 미완료. 5개년 미수록 521개 번호에 무효 문항 포함. 다음은 2022 지방직 임업경영 A책형 1번.
