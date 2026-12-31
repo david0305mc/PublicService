@@ -851,6 +851,15 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertEqual(rows[16]['options'][0], '(π×D×N)/(1000)')
         self.assertIn('카운터싱킹', rows[19]['options'][3])
 
+    def test_2024_local_health(self):
+        rows = read('mobile/content/nine-history/local-2024-health.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [2, 1, 2, 4, 2, 3, 3, 4, 4, 4, 1, 2, 2, 2, 3, 3, 4, 1, 1, 1])
+        table = rows[1]['content']['prompt'][1][1]
+        self.assertEqual(table['caption'], '사회보험방식과 국가보건서비스방식')
+        self.assertEqual(table['rows'][1], ['(가)', '재원조달', '보험료', '조세'])
+        self.assertIn('100분의 □이다', rows[14]['prompt'])
+        self.assertEqual(rows[14]['options'], ['5', '10', '15', '20'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

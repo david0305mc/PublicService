@@ -634,6 +634,14 @@ def table(xml, accounting=False, algorithms=False):
         return '\n'.join(''.join(inline_text(t) for t in p.iterfind('.//{*}t'))
                           for p in c.findall('./{*}subList/{*}p'))
     rows = [[cell(c) for c in row.findall('./{*}tc')] for row in root.findall('./{*}tr')]
+    if rows[0] == ['', '구분', 'NHI', 'NHS']:
+        assert len(rows) == 5 and all(len(row) == 4 for row in rows)
+        return dict(type='table', caption='사회보험방식과 국가보건서비스방식', rows=rows)
+    if '장기요양보험가입자가 재가급여' in xml:
+        blank, = root.iterfind('.//{*}tbl')
+        assert not ''.join(blank.itertext()).strip() and len(rows) == len(rows[0]) == 1
+        assert rows[0][0].count('100분의 이다') == 1
+        return dict(type='text', text=rows[0][0].replace('100분의 이다', '100분의 □이다'))
     if '장해보상일시금' in xml and '장해등급표' in xml:
         blank, = root.iterfind('.//{*}tbl')
         assert not ''.join(blank.itertext()).strip() and len(rows) == len(rows[0]) == 1
