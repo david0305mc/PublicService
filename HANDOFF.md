@@ -1251,3 +1251,9 @@
 - [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2023-criminal.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 형법 1·35·56·57·59·59의2·328·365조는 시험일 원문 대조. 판례 문항은 확정된 대법원 판결의 결론으로 풀이했고 판결문 원문은 따로 열지 않음
 - 앱 mobile-da4daba1bec0ba74d7a8, 기존 14,700문항 원장 유지, 총 14,720문항. 9급 누적 9,821개. Python 142개, Node 5개, Flutter 870개(360 폭 포함), 이미지 4,173개 및 웹 고정 4,291개 검사 통과.
 - 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,739개 번호에 무효 문항 포함. 다음은 2023 국가직 형법총론 나책형 1번.
+
+### 2023년 국가직 형법총론 나책형
+
+- [2023-04-08 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4284)와 [2023-04-17 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4285) 4쪽, [검토 원장](mobile/content/reviews/nine-national-2023-criminalgeneral.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15060915 이용허락범위 제한 없음. 형법과 같은 문항은 같은 해설. 지방자치법 28·34조는 시험일 원문 대조. 판결문 원문은 따로 열지 않음
+- 앱 mobile-81638408495db7f6f9a1, 기존 14,720문항 원장 유지, 총 14,740문항. 9급 누적 9,841개. Python 142개, Node 5개, Flutter 871개(360 폭 포함), 이미지 4,173개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 5개년 미수록 1,719개 번호에 무효 문항 포함. 다음은 2023 국가직 형사소송법 나책형 1번.
