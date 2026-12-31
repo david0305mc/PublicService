@@ -1173,6 +1173,17 @@ class ReviewedNineHistory(unittest.TestCase):
         with self.assertRaises(ValueError):
             first['verify_parallel_text'](ROOT / r['archiveFile'], ROOT / r['sourceFile'], '한국사', suffix=' 한국사-가.hwp')
 
+    def test_2023_regional_english(self):
+        r = read('mobile/content/reviews/nine-regional9-2023-english.json')
+        rows = read('mobile/content/nine-history/regional9-2023-english.json')['questions']
+        self.assertEqual([row['answer'] + 1 for row in rows], [4, 1, 4, 4, 4, 2, 2, 3, 1, 3, 2, 3, 3, 2, 3, 4, 4, 1, 2, 2])
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuation' in v], [1, 2, 3, 4, 10, 11, 15, 16])
+        self.assertTrue(all(row['booklet'] == '가' and row['original']['includesChoices']
+                            and len(row['media']) == 1 for row in rows))
+        self.assertEqual([v['number'] for v in r['regions'] if 'continuationPage' in v], [11])
+        self.assertIn('④', rows[11]['prompt'])
+        self.assertIn('The tension is gone.', rows[19]['prompt'])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

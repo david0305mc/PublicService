@@ -623,6 +623,7 @@ void main() {
   for (final (id, count) in [
     for (final (year, subject) in [
       (2023, 'korean'),
+      (2023, 'english'),
       (2024, 'korean'),
       (2024, 'english'),
       (2024, 'history'),
